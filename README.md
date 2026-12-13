@@ -18,6 +18,7 @@ Tripudium réunit un instrument de live coding et une régie VJ dans un seul fic
 | Croydon · dubstep profond | 140 | [4 min 34](https://decarvalhoe.github.io/tripudium/?ecoute=croydon) | [26 min 03](https://decarvalhoe.github.io/tripudium/?ecoute=croydon&long=1) | [Plan](sets/Croydon-140.json) |
 | Gauteng · private school | 112 | [4 min 34](https://decarvalhoe.github.io/tripudium/?ecoute=gauteng) | [65 min 09](https://decarvalhoe.github.io/tripudium/?ecoute=gauteng&long=1) | [Plan](sets/Gauteng-112.json) |
 | San Juan · perreo 2004 | 94 | [7 min 29](https://decarvalhoe.github.io/tripudium/?ecoute=sanJuan) | [41 min 11](https://decarvalhoe.github.io/tripudium/?ecoute=sanJuan&long=1) | [Plan](sets/San-Juan-94.json) |
+| Vienne · dub downtempo | 88 | [7 min 16](https://decarvalhoe.github.io/tripudium/?ecoute=vienna) | [41 min 27](https://decarvalhoe.github.io/tripudium/?ecoute=vienna&long=1) | [Plan](sets/Vienne-88.json) |
 
 Clique sur **Lancer le set**. Les liens d’écoute ouvrent une session temporaire, avec le master à 32 %. Exporte tes changements avant de fermer. [Retour à ta session habituelle](https://decarvalhoe.github.io/tripudium/).
 
@@ -107,6 +108,7 @@ Dans **Composer** ou **Studio → Composer**, choisis **Boucle manuelle**, puis 
 | Croydon · dubstep profond | 404 | 140 | Caisse claire à mi-temps, sous-grave et harmoniques séparés |
 | Gauteng · private school | 217 | 112 | Shakers, accords de neuvième, guitare et log drum à hauteur variable |
 | San Juan · perreo 2004 | 718 | 94 | Dembow, caisse claire changeante, réponses de synthé et coupe sur huit mesures |
+| Vienne · dub downtempo | 413 | 88 | Orgue rééchantillonné à l’envers, batterie en double temps sur basse lente |
 
 1. Choisis le style avant tes autres réglages. Il propose un tempo, une tonalité et un swing, et libère les quatre cadenas. **Suivre A** copie une fois le tempo, la tonique et le mode de A.
 2. **Nouvelle idée** change la graine. Un cadenas conserve l’écriture d’une famille lors de ce tirage. Pour changer seulement la basse, clique sur **Basse** dans **Réécrire**. **Annuler** retrouve la version précédente après un tirage ou une édition de notes. Les degrés de basse et de mélodie suivent les accords même lorsque leurs rythmes sont conservés.
@@ -168,6 +170,7 @@ Ouvre **Set live** dans la barre des surfaces ou dans le Studio. Le moteur local
 | Filtre | 8 mesures | Ouverture du filtre de la platine entrante et retrait des graves de la sortante |
 | Basses | 8 mesures | Bascule plus rapide du fondu au centre |
 | Corte | 8 mesures | Le roulement annonce le passage du grave juste avant le premier temps de la cinquième mesure |
+| Bande | 16 mesures | Le clavier inversé mène au changement de basse et de batterie. Les anciens accords repartent dans l’écho |
 | Réponse | 16 mesures | Le piano et les syllabes de la première platine appellent la réponse de la seconde au bout de huit mesures |
 | Sillon | 16 mesures | La boucle arrive filtrée, s’ouvre sur huit mesures puis remplace l’ancienne basse et laisse partir les aigus |
 | Break | 16 mesures | Les deux jeux de cymbales se croisent. Le kick et la caisse claire passent ensemble à mi-fondu |
@@ -356,6 +359,10 @@ Avec `node tests/sub.cjs`, vérifie les attaques des deux tranches de basse de C
 Avec `node tests/logdrum.cjs`, contrôle l’entrée du log drum, la pulsation des shakers, les durées de frappe et la hauteur du grave après le glissé.
 
 Avec `node tests/dembow.cjs`, vérifie les accents, les changements de timbre de caisse claire, le registre de basse et le passage de l’image entre les deux platines, y compris en présence d’un verrouillage vidéo.
+
+Avec `node tests/reel.cjs`, contrôle la lecture du clavier dans les deux sens, la batterie en double temps et la compensation de hauteur du kick.
+
+Pour mesurer le temps de préparation des notes dans Chrome, lance `node tests/transport.cjs vienna`. Le test démarre le vrai transport, avance vers la première transition au tempo d'origine et vérifie la programmation de chaque attaque sur les deux platines. Le son du navigateur de test reste coupé. L’argument accepte aussi les autres identifiants des liens d’écoute.
 
 Avec `node tests/slices.cjs`, contrôle les extraits de batterie de Bristol à 106, 166 et 190 BPM, avant et après le filtre de tranche. Le test vérifie aussi la dynamique des notes fantômes.
 

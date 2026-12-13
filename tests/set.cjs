@@ -78,6 +78,14 @@ async function main() {
             check(pair[item.side].P.offset === item.start, 'local phase');
             if (blending) {
               transitions.add(item.blend);
+              if (item.blend === 'tape') {
+                const active = b - item.start < 8 ? out.side : item.side;
+                const a = pair[active].mix, other = pair[1 - active].mix;
+                check(item.span === 16 && a.bass.db - other.bass.db >= 16, 'tape bass transition');
+                check(a.kick.db - other.kick.db >= 16 && other.reel.hp >= 400, 'tape tone separation');
+                const mid = mixFrame(run, item.start + 8);
+                check(Math.abs(mid.cross - 0.5) < 0.00001 && Math.min(...mid.low) >= -3.02, 'tape midpoint');
+              }
               if (item.blend === 'corte') {
                 const frames = [3.81, 3.91, 4].map(delta => mixFrame(run, item.start + delta));
                 const front = frames.map(m => item.side ? m.cross : 1 - m.cross);
@@ -166,7 +174,7 @@ async function main() {
             check(loop.entries.length <= list.tracks.length * 2, 'unbounded history');
           }
         }
-      check(['long', 'swap', 'filter', 'dub', 'reply', 'vinyl', 'splice', 'drop', 'piano', 'corte'].every(type => transitions.has(type)) && original === live.code && !playing, 'plan side effect');
+      check(['long', 'swap', 'filter', 'dub', 'reply', 'vinyl', 'splice', 'drop', 'piano', 'corte', 'tape'].every(type => transitions.has(type)) && original === live.code && !playing, 'plan side effect');
       return { bars, transitions: [...transitions] };
     });
     console.log(counts);

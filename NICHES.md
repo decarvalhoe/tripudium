@@ -12,6 +12,7 @@ Les huit styles d’origine restent disponibles. Chaque étude ajoute un parcour
 | 06 · Croydon · dubstep profond | [4 min 34](https://decarvalhoe.github.io/tripudium/?ecoute=croydon) · [26 min 03](https://decarvalhoe.github.io/tripudium/?ecoute=croydon&long=1) | Les deux relais écoutés, 1 320 attaques alignées, 912 mesures vérifiées |
 | 07 · Gauteng · private school | [4 min 34](https://decarvalhoe.github.io/tripudium/?ecoute=gauteng) · [65 min 09](https://decarvalhoe.github.io/tripudium/?ecoute=gauteng&long=1) | Entrée du log drum et deux relais écoutés, 8 346 frappes et 1 824 mesures du set long contrôlées |
 | 08 · San Juan · perreo 2004 | [7 min 29](https://decarvalhoe.github.io/tripudium/?ecoute=sanJuan) · [41 min 11](https://decarvalhoe.github.io/tripudium/?ecoute=sanJuan&long=1) | Deux coupes écoutées, 3 360 accents et deux bascules VJ contrôlés, 968 mesures vérifiées |
+| 09 · Vienne · dub downtempo | [7 min 16](https://decarvalhoe.github.io/tripudium/?ecoute=vienna) · [41 min 27](https://decarvalhoe.github.io/tripudium/?ecoute=vienna&long=1) | Deux fondus écoutés, 372 accords à l’envers et 912 mesures de parcours long vérifiés |
 
 La première série vise seize études. L’ordre de travail privilégie des pratiques de club distinctes. Les références servent à dégager des contraintes de jeu. Les notes, les timbres et les réglages sont des propositions originales. Aucune piste de référence n’est importée, aucune mesure audio n’est attribuée aux disques cités.
 
@@ -180,3 +181,25 @@ L’entrée **Chute · 16** amène les aigus pendant huit mesures, inverse les r
 - Écoute de l’appel, des refrains et des passages vers 2 min 33 et 4 min 56. Le roulement et la réponse vocale du second passage diffèrent du premier. Dans le WAV final, à chaque passage, le signal franchit le seuil de −14 dBFS environ 9 ms après le temps prévu sur la grille. Cette observation porte sur le fichier. La latence de sortie matérielle n’a pas été mesurée.
 - WAV stéréo 48 kHz de 7 min 29, −15,7 LUFS intégrés, crête vraie −3,2 dBTP, plage de sonie 2,1 LU. Sur 128 graines, 127 motifs, 55 progressions et 26 placements de basse distincts dans la mesure témoin.
 - `node tests/dembow.cjs` contrôle 3 360 accents de caisse claire et autant de temps de grosse caisse, 5 613 notes graves et deux changements de visuel dans Chrome. `node tests/studies.cjs sanJuan` vérifie les huit titres et 968 mesures du parcours long de 41 min 11. Contrôle structurel du long et écoute d’extraits du court. Reprise FLX4 simulée par MIDI.
+
+## 09 · Vienne, dub downtempo
+
+### Repères
+
+- Dans le [DJ-Kicks du 19 août 1996, liste de !K7](https://k7records.com/products/kruder-dorfmeister-dj-kicks-1), *Shaolin Satellite* de Thievery Corporation précède *High Noon* de Kruder & Dorfmeister et *Keep On Believing* de Beanfield. Le duo termine avec *Black Baby*. Je retiens l’idée d’un centre de gravité qui tient quand l’instrument principal change.
+- [DJ Mag, *The K+D Sessions*](https://djmag.com/content/gamechanger-kruder-dorfmeister-kd-sessions-k7-1998-0) décrit l’orgue et les sons de thérémine dans la relecture de *Jazz Master* d’Alex Reece. Le passage de la basse chaloupée aux incursions drum and bass dans *Heroes* de Roni Size / Reprazent suggère deux vitesses de lecture du même tempo. Les motifs et les sons de cette étude sont originaux.
+- [Entretien et mix pour KEXP](https://www.kexp.org/read/2020/11/20/midnight-perfect-world-kruder-dorfmeister-interview/). Les musiciens évoquent leurs premières années avec l’Atari et l’échantillonneur Akai. [Dans Wax Poetics](https://magazine.waxpoetics.com/article/kruder-and-dorfmeister-crystalize-an-era/), Peter Kruder explique comment ils revenaient à leurs disques de référence pendant le travail. [Richard Dorfmeister dans Planet Interview](https://www.planet-interview.de/interviews/kruder-dorfmeister/52262/) défend le contraste de niveau, le poids du grave et des aigus mesurés.
+
+### Jouer et mixer
+
+- **Composer**, graine **413**, sol dorien à 88 BPM. Les caisses claires marquent le deuxième et le quatrième temps. Dans **Deux vitesses** et **Contrechamp**, les accents passent sur les quatre contretemps et donnent une sensation de 176 BPM. La basse ne double pas sa cadence. Les accords de septième, les réponses de guitare et les balais restent réglables séparément.
+- Le clavier `reel` lit une prise stéréo de trois secondes produite par le moteur, avec une modulation de vitesse lente, une seconde plus rapide et une légère saturation. Essaie `rewind 1` puis `rewind 0`. L’accord joué à rebours se termine juste avant l’accord suivant. Sur `aerial`, le paramètre `bend` règle le glissement de la ligne aiguë en demi-tons. Le vibrato croît en cours de note.
+- **Bande · 16** amène la platine entrante derrière un filtre. Au milieu du fondu, la batterie et la basse changent ensemble. L’ancien clavier est allégé dans le grave et son écho reste dans la queue du fondu. Pour prolonger l’attente, appuie sur **M** avant le changement et garde l’accord sur son retour d’écho. **Maj + M** relance la conduite du set.
+
+### Essai reproductible
+
+- [Plan court](sets/Vienne-88.json), graine **1996**. Sol dorien, sol mineur puis do dorien. Le premier rendu laissait trop de place aux balais et à la caisse claire. La prise de grosse caisse ralentie concentrait son énergie vers 34 Hz. Après correction de vitesse, le pic se situe vers 44 Hz et la part d’énergie sous 30 Hz du passage **Deux vitesses** descend de 2,6 % à 0,1 %.
+- À l’écoute, le gonflement du clavier précède les deux reprises vers 2 min 33 et 4 min 44. La caisse claire s’accélère sans déplacement de la pulsation de basse. Sur le WAV court stéréo 48 kHz de 7 min 16, niveau intégré −15,5 LUFS, plage de sonie 3,9 LU et crête vraie −3,3 dBTP.
+- Sur 128 graines, 128 motifs, 53 progressions et 25 placements de basse dans la mesure témoin. Sur douze tonalités, `node tests/reel.cjs` vérifie 372 accords inversés, 768 positions de caisse claire en double temps et 336 à la pulsation lente. Quatre notes isolées sont rendues dans les deux sens. Le rapport de lecture du kick reste stable sur cinq tempos de 70 à 190 BPM.
+- `node tests/studies.cjs vienna` contrôle les huit titres du parcours de 912 mesures, soit 41 min 27. Écoute d’extraits du court et contrôle programmatique du long. Reprise FLX4 simulée par messages MIDI.
+- Sur le fondu complet lancé par **Avancer**, `node tests/transport.cjs vienna` a compté 382 attaques sur A et 323 sur B. Aucune attaque omise, doublée ou tardive sur cet essai en temps réel dans Chrome. Marge minimale de programmation de 170,5 ms sur cette machine. La mesure s’arrête à la programmation Web Audio et exclut la latence physique.
