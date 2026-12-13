@@ -248,6 +248,8 @@ Dans **MIDI**, active l’accès, sélectionne une action puis **Apprendre**. Ut
 
 La session est conservée dans le stockage local du navigateur quand il est disponible. Le menu **Exporter le set** produit un JSON contenant les scènes, le programme actif, le brouillon, les deux platines, les réglages audio du mix, les affectations MIDI et les profils vidéo. **Importer** vérifie le fichier avant de remplacer la session à l’arrêt. Conserve une copie du JSON avant la représentation.
 
+Si la session locale ne peut pas être relue au démarrage, Tripudium charge le set initial et garde l’ancienne telle quelle. Les trois dernières copies distinctes restent dans le navigateur. **Session → Exporter la copie de secours** télécharge la plus récente. Si la copie est impossible, la sauvegarde automatique est suspendue pour ne pas écraser l’original.
+
 Les anciens sets sont acceptés. Un nouvel import restaure les phrases en boucle manuelle. Les samples, les clés d’API, la carte son, l’envoi audio NDI et le CUE ne sont pas enregistrés.
 
 Les permissions audio et MIDI, les fenêtres publiques, les mires, l’enregistrement et la lecture ne se réactivent pas automatiquement au chargement. Rouvre les sorties et vérifie chaque liaison à la balance.
@@ -255,5 +257,7 @@ Les permissions audio et MIDI, les fenêtres publiques, les mires, l’enregistr
 ## Vérification du moteur
 
 Lance `node tests/surfaces.cjs` pour vérifier les seize tranches, le déplacement et le redimensionnement des modules en cours de lecture, l’import et l’export des dispositions, la sauvegarde de B et l’affichage sur sept largeurs d’écran.
+
+Lance `node tests/session.cjs` pour vérifier qu’une session illisible est conservée au démarrage.
 
 La commande `node tests/audio.cjs` demande Chrome et `playwright-core` pour le développement. Elle vérifie les arrangements, les contrôles MIDI simulés, la compatibilité des sessions et rend le master et le casque hors ligne pour vérifier leur séparation. Sous Windows, `Tripudium.cmd --test` vérifie aussi le protocole du pont, dont le format des blocs audio.

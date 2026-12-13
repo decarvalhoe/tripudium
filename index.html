@@ -4101,6 +4101,10 @@ footer {
    <button id="export" class="go"><i data-i="download"></i>Exporter le set</button>
   </div>
   <p id="importMsg" role="status"></p>
+  <div id="rescueBox" hidden>
+   <p>Une session précédente n’a pas pu être relue. Elle est conservée telle quelle dans ce navigateur.</p>
+   <div class="actions"><button id="rescue"><i data-i="download"></i>Exporter la copie de secours</button></div>
+  </div>
   <h3>Éditeur</h3>
   <label>Charger un brouillon<select id="pre" aria-label="Charger un morceau"></select></label>
   <div class="row"><button id="copy">Copier le code</button><button id="restore">Reprendre le code en cours</button></div>
@@ -8388,7 +8392,8 @@ function flxControl(side, k, v) {
   return true;
 }
 /* ---------- Sessions locales et échanges JSON ---------- */
-const SESSION_KEY = 'tripudium.stage.1';
+const SESSION_KEY = 'tripudium.stage.1',
+  RESCUE_KEY = SESSION_KEY + '.secours';
 let saveTimer = 0,
   canSave = false;
 function snapshot() {
@@ -8430,6 +8435,26 @@ function saveSoon() {
   }
 }
 addEventListener('pagehide', saveNow);
+function rescues() {
+  try {
+    const list = JSON.parse(localStorage.getItem(RESCUE_KEY));
+    return Array.isArray(list) ? list.filter(v => typeof v?.raw === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+// Keep the unreadable text untouched. The three latest distinct copies are enough.
+function rescue(raw) {
+  const list = rescues();
+  if (list.some(v => v.raw === raw)) return;
+  localStorage.setItem(RESCUE_KEY, JSON.stringify([...list, { date: stamp(), raw }].slice(-3)));
+}
+$('rescue').onclick = () => {
+  const last = rescues().at(-1);
+  if (!last) return;
+  download(new Blob([last.raw], { type: 'application/json' }), 'Tripudium-secours-' + last.date + '.json');
+  $('importMsg').textContent = 'Copie de secours exportée.';
+};
 function validate(s) {
   const assert = (v, label = 'fichier') => {
     if (!v) throw Error('Donnée invalide · ' + label);
@@ -11001,13 +11026,25 @@ function boot() {
   initStudio();
   initVisual();
   let saved = null,
-    warning = '';
+    warning = '',
+    raw = null,
+    safe = true;
   try {
-    const raw = localStorage.getItem(SESSION_KEY);
+    raw = localStorage.getItem(SESSION_KEY);
     if (raw) saved = validate(JSON.parse(raw));
   } catch {
     warning = 'Session locale illisible · set initial chargé.';
+    if (raw)
+      try {
+        rescue(raw);
+        warning += ' Copie de secours dans le menu Session.';
+      } catch {
+        // Without a copy, never overwrite the only remaining original.
+        safe = false;
+        warning += ' Sauvegarde automatique suspendue · exporte le set via le menu.';
+      }
   }
+  $('rescueBox').hidden = !rescues().length;
   if (saved) restore(saved);
   else {
     ta.value = scenes[0].code;
@@ -11017,7 +11054,7 @@ function boot() {
   }
   initConsole();
   initBoards();
-  canSave = true;
+  canSave = safe;
   if (glFailed) say('WebGL2 indisponible · aperçu simplifié, projection désactivée.', true);
   else if (warning) say(warning, true);
   else say(saved ? 'Session restaurée' : 'Prêt à jouer');
