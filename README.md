@@ -22,6 +22,77 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Ouvre [la régie locale](http://127.0.0.1:8000/). Utilise de préférence cette adresse pour les autorisations du navigateur et les périphériques. Sauvegarde ton set avant de changer de navigateur, de port ou de passer du fichier local au serveur.
 
+## Studio audio
+
+**Essai rapide** — Dans le mixeur, clique sur **Studio → Composer → Charger A + B · Duo 8 + 8**. Les deux programmes en cours sont remplacés, les six emplacements de scène sont conservés. Choisis **Boucle manuelle** avant le chargement pour garder la main. Le duo joue en la dorien à 128 BPM.
+
+1. Place le fondu à gauche et clique sur **Jouer**. A joue un thème deep house. La platine B, calée sur la même horloge, prépare une relance techno.
+2. Baisse les graves de B puis amène progressivement le fondu au centre sur huit mesures. Au premier temps de la phrase suivante, remonte les graves de B en baissant ceux de A. Termine le fondu vers B. Les faders, le filtre et l’égaliseur restent indépendants.
+3. Clique sur le nom d’un instrument pour ouvrir sa tranche. Essaie le panoramique, le coupe-bas, la réverbération et l’écho synchronisé. Les envois s’ajoutent aux effets écrits dans le motif. Le bouton **CUE** de la tranche permet d’entendre la piste avant son fader, même en mute.
+4. **Code A** et **Code B** ouvrent les partitions. **Évaluer** vérifie le programme avant un changement quantifié. L’éditeur principal, les visuels de scène et le tempo restent pilotés par A. B conserve sa gamme et son swing. Son BPM écrit est ignoré pendant la synchronisation.
+5. **Figer** maintient la phrase de huit mesures d’une platine. **Manuel** fige les deux et coupe aussi l’autopilote de code. Le jeu sur les faders, les effets, les mutes et les solos reste disponible pendant toute évolution automatique.
+
+**Capacité.** Une banque expose huit pistes par platine, soit seize tranches en accès direct. Au-delà de huit pistes, utilise **Banque**. Le moteur accepte trois banques par platine. La charge dépend de la polyphonie, des effets, du navigateur et du GPU occupé par la régie VJ. Fais la balance avec les deux platines et toutes les sorties actives.
+
+### Composition et jeu
+
+- **Composer** propose deep house, techno mélodique, acid et breaks. Le choix de la graine permet de retrouver les mêmes motifs. Règle tonalité, mode et énergie. Pour un fondu harmonique, commence par **Reprendre tempo et tonalité de A**. Le choix de la partie de départ et de la suite s’applique au prochain chargement.
+- **Évolution automatique** fait avancer les deux platines indépendamment par phrases de huit mesures. Les huit parties forment un cycle de 64 mesures. Le motif, ses réponses et les accents varient au fil des cycles. Les réglages manuels des tranches restent en place entre les phrases.
+- Les rythmes et les notes sont originaux. Les principes de construction viennent notamment des analyses de [la basse d’Oblivion](https://learningmusic.ableton.com/make-basslines/oblivion.html) et des [phrases de Ni - Ten - Ichi - Ryu](https://learningmusic.ableton.com/song-structure/ni-ten-ichi-ryu.html) par Ableton, ainsi que du [passage de basses entre deux morceaux](https://wearecrossfader.co.uk/blog/creative-trick-for-genre-transitions-128bpm-150bpm/) de Crossfader.
+- **Piste → Charger un son** associe un sample au nom de la piste de cette platine. Le son suit le motif. Sur une voix mélodique, le degré zéro joue le sample à sa hauteur d’origine. Sur une percussion, `tune` règle sa transposition. **Déclencher** le joue en direct pendant la lecture. **Retirer** revient au synthétiseur. Limites par fichier de 8 Mo et 12 secondes, mono ou stéréo, avec un total de 64 Mio décodés par platine. Les samples sont conservés en mémoire seulement. Ils suivent le nom de piste lors d’un changement de scène, et sont retirés à l’import ou au rechargement. Garde les fichiers de ton kit avec le set.
+- Deux voix supplémentaires, `keys` et `pluck`, complètent les synthés. `tune` transpose les voix mélodiques et le kick en demi-tons. `punch` règle l’attaque du kick de 0 à 1. `width` règle l’écartement des oscillateurs stéréo de 0 à 1. `attack` s’exprime en secondes sur les sons à enveloppe réglable.
+
+```text
+bpm 128
+scale a dorian
+swing .22
+kick "x*4" punch .72 decay .32
+hat "[o ~ x o]*4" pan -.2 gain .4
+bass "[~ 0]*4" cut 380 dist .12
+keys "~ [0,2,4,6] ~ [3,5,7]" room .34 gain .65
+pluck "4 ~ 7 9 ~ 7 ~ 2" delay .42 width .7
+```
+
+### Agent de composition
+
+**Exemple local** permet d’essayer le parcours sans compte. Avec un abonnement à un assistant de chat, utilise **Copier la consigne**, envoie-la dans ton assistant puis colle sa réponse dans **Partition proposée**. Tripudium ne se connecte pas à ton abonnement.
+
+Pour une API compatible Chat Completions, ouvre **Modèle local ou API**, saisis l’adresse complète de la requête POST, le nom du modèle et la clé éventuelle. L’adresse proposée vise un serveur local sur le port 11434. Le serveur doit être démarré séparément et autoriser l’origine de la régie dans sa configuration CORS. Utilise HTTPS pour un serveur distant. Vérifie le destinataire avant de donner une clé. Privilégie un relais local pour les secrets permanents.
+
+**Demander une partition** transmet uniquement la consigne et les paramètres musicaux au service choisi. La clé est utilisée pour une requête, puis retirée du champ. Elle ne figure jamais dans le JSON du set. Un appel distant peut être facturé. La réponse doit fournir un style, une graine, un tempo, une tonalité, un mode, une énergie, quatre degrés d’accords et huit pas de mélodie. Tripudium vérifie les valeurs, construit le code localement et attend **Charger la proposition**. Tu peux ensuite laisser tourner le moteur sans autre appel réseau.
+
+### Master, préécoute et enregistrement
+
+**Master & FX** donne accès à l’EQ, à la largeur stéréo, au sidechain du kick, à la réverbération et à l’écho ping-pong. Le master utilise un coupe-bas à 25 Hz, un recentrage progressif du grave, une compression liée et une saturation douce de fin de chaîne. Le spectre est pris avant le volume général. La corrélation et les crêtes sont mesurées après volume. Les indicateurs affichent les crêtes des échantillons, sans mesure certifiée de crête vraie ou de LUFS.
+
+Dans **Studio → Sorties**, à l’arrêt, choisis la carte puis applique le routage. Si les périphériques sont masqués, **Autoriser la liste des sorties** lance le sélecteur du navigateur ou demande brièvement le micro pour obtenir la liste. Le flux temporaire est refermé immédiatement. Consulte les [conditions de sélection de sortie dans Chrome](https://developer.chrome.com/blog/audiocontext-setsinkid).
+
+| Routage | Façade | Préécoute |
+| --- | --- | --- |
+| Stéréo | 1–2 | Inactive |
+| Carte quatre canaux, par exemple DDJ-FLX4 USB | 1–2 | 3–4 |
+| Stéréo séparée avec câble de séparation | Gauche mono | Droite mono |
+
+Le mode quatre canaux est refusé si le navigateur n’en expose que deux. La préécoute de platine est prise après EQ et filtre, avant fader et fondu. Vérifie le casque à bas niveau avec le fondu sur A et le CUE de B. Le master général et la préécoute ont des niveaux distincts. **REC** et **NDI** conservent le master stéréo après volume dans les trois modes. La préécoute n’entre dans aucun des deux.
+
+### DDJ-FLX4 et autres contrôleurs
+
+Connecte la FLX4 en USB puis active **MIDI**. Le profil s’applique aux entrées nommées DDJ-FLX4. Les affectations apprises ont priorité. Tu peux choisir un port précis et désactiver le profil. Les commandes continues du profil attendent que le potentiomètre physique rejoigne sa valeur dans le Studio. Cette reprise évite un saut au premier mouvement.
+
+| Commande FLX4 | Fonction |
+| --- | --- |
+| PLAY de gauche ou droite | Démarrer la lecture puis ouvrir ou couper A ou B, en gardant la synchronisation |
+| Faders, TRIM, LOW / MID / HI, CFX | Niveau, gain, EQ et filtre de la platine |
+| Crossfader, MASTER LEVEL | Fondu A/B et volume général |
+| CUE de tranche, HEADPHONE MIX et LEVEL | Sélection de la platine à écouter, mélange CUE/master et niveau du casque |
+| CUE à côté de PLAY | Passer à la prochaine banque de huit pistes |
+| Mode HOT CUE, pads 1 à 8 | Mute de la piste, solo avec Shift |
+| Mode PAD FX1, pads 1 à 8 | Choisir une piste. TRIM règle son gain, LOW sa réverbération, MID son panoramique, HI son écho et CFX son coupe-bas |
+| HOT CUE ou même pad FX1 | Revenir aux commandes de platine |
+| Mode SAMPLER, pads 1 à 8 | Déclencher l’instrument ou le sample de la piste en cours de lecture |
+
+Le profil suit la [table MIDI officielle DDJ-FLX4](https://downloads.support.alphatheta.com/software_info/dj-controllers/DDJ-FLX4/DDJ-FLX4_MIDI_message_List_E1.pdf). Il utilise les messages de notes et les octets principaux des contrôleurs continus. Les jogs et le retour des voyants ne sont pas pilotés. Pour un autre contrôleur, recherche une commande dans **MIDI** puis utilise **Apprendre**. Une affectation « Banque » suit la banque sélectionnée sur la platine concernée.
+
 ## Jouer un set
 
 Les six emplacements contiennent des arrangements modifiables. Le numéro de scène en surbrillance indique la sélection. Un emplacement en attente est marqué en orange.
@@ -66,7 +137,7 @@ acid  "0 0 7 0 <3 5> 0 1 8" cut 320..1800/8 reso 12
 pad   "<[0,2,4] [1,3,5]>" room .55 gain .42
 ```
 
-Le bouton **?** décrit les voix, les motifs, les rythmes euclidiens, les notes et les effets. Le moteur vérifie les branches alternatives et limite la densité à 24 voix, 256 événements par motif et 512 notes par mesure, avant probabilités. Pour les changements lourds, teste le passage le plus dense sur la machine du concert.
+Le bouton **?** décrit les voix, les motifs, les rythmes euclidiens, les notes et les effets. Le moteur vérifie les branches alternatives et limite chaque platine à 24 voix, 256 événements par motif et 512 notes par mesure, avant probabilités. Pour les changements lourds, teste le passage le plus dense sur la machine du concert.
 
 ## Régie VJ
 
@@ -103,7 +174,7 @@ Une horloge commune dans le navigateur ne garantit pas une synchronisation maté
 
 ### Envoi direct vers Resolume et OBS
 
-Le pont Windows crée une source **Spout** sur la machine de régie et/ou une source **[NDI®](https://ndi.video/)** sur le réseau. Les deux protocoles partagent la même image. Aucune fenêtre de projection ni capture du bureau n’est nécessaire. L’envoi est uniquement vidéo. Pour le son, route le master séparément dans ta régie.
+Le pont Windows crée une source **Spout** sur la machine de régie et/ou une source **[NDI®](https://ndi.video/)** sur le réseau. Les deux protocoles partagent la même image. Aucune fenêtre de projection ni capture du bureau n’est nécessaire. Spout transporte l’image. NDI peut inclure le master stéréo sur demande dans **Studio → Sorties → Inclure le master dans NDI**. Utilise la version à jour du pont et un navigateur avec AudioWorklet. Dans OBS, active l’audio de la source NDI et évite de capturer deux fois le master. Vérifie le niveau côté réception. Tripudium utilise la [référence EBU de NDI](https://docs.ndi.video/all/developing-with-ndi/sdk/frame-types), où 1,0 en virgule flottante correspond à −14 dBFS. Vérifie aussi le décalage image/son à la balance. Le noir vidéo ne coupe pas le son.
 
 NDI® is a registered trademark of Vizrt NDI AB.
 
@@ -132,7 +203,7 @@ En cas d’image noire sous Spout, vérifie le bouton Noir, le nom de source et 
 
 #### Fonctionnement du pont
 
-Le pont écoute uniquement sur `127.0.0.1:17843`. Il accepte une seule régie à la fois avec un code renouvelé au lancement. Il charge les shaders du fichier local et reçoit les paramètres du programme, les niveaux d’analyse audio et, si nécessaire, les pixels de la mire ou de l’incrustation. Le brouillon et le flux du microphone ne lui sont jamais transmis. Après 1,5 seconde sans mise à jour, il passe au noir. Au bout de 6 secondes, il libère les sources. Le démarrage de l’application ne déclenche aucun envoi.
+Le pont écoute uniquement sur `127.0.0.1:17843`. Il accepte une seule régie à la fois avec un code renouvelé au lancement. Il charge les shaders du fichier local et reçoit les paramètres du programme, les niveaux d’analyse audio et, si nécessaire, les pixels de la mire ou de l’incrustation. Quand le son NDI est activé, le navigateur transmet aussi des blocs stéréo de 1 024 échantillons à la fréquence de son contexte audio. Le brouillon et le flux du microphone ne lui sont jamais transmis. Après 1,5 seconde sans mise à jour, il passe au noir. Au bout de 6 secondes, il libère les sources. Le démarrage de l’application ne déclenche aucun envoi.
 
 La commande `Tripudium.cmd --test` vérifie les paramètres, les textures, le contrôle d’accès et la mise au noir sans ouvrir de source. Pour un poste sans pont, la capture de fenêtre **Tripudium · Sortie A** reste disponible. Syphon nécessite un outil externe.
 
@@ -140,6 +211,12 @@ La commande `Tripudium.cmd --test` vérifie les paramètres, les textures, le co
 
 Dans **MIDI**, active l’accès, sélectionne une action puis **Apprendre**. Utilise un potentiomètre CC pour une commande continue, une note ou un bouton CC pour un déclenchement. Les pistes correspondent à leur position dans le mixeur. Les commandes MIDI couvrent notamment les scènes, le transport, le tap tempo, les gains, les mutes, les solos, le noir et l’envoi VJ. Le navigateur doit proposer Web MIDI. L’horloge MIDI externe n’est pas prise en charge.
 
-La session est conservée dans le stockage local du navigateur quand il est disponible. Le menu **Exporter le set** produit un JSON contenant les scènes, le programme actif, le brouillon, le mixage, les affectations MIDI et les profils vidéo. **Importer** vérifie le fichier avant de remplacer la session à l’arrêt. Conserve une copie du JSON avant la représentation.
+La session est conservée dans le stockage local du navigateur quand il est disponible. Le menu **Exporter le set** produit un JSON contenant les scènes, le programme actif, le brouillon, les deux platines, les réglages audio du mix, les affectations MIDI et les profils vidéo. **Importer** vérifie le fichier avant de remplacer la session à l’arrêt. Conserve une copie du JSON avant la représentation.
+
+Les anciens sets sont acceptés. Un nouvel import restaure les phrases en boucle manuelle. Les samples, les clés d’API, la carte son, l’envoi audio NDI et le CUE ne sont pas enregistrés.
 
 Les permissions audio et MIDI, les fenêtres publiques, les mires, l’enregistrement et la lecture ne se réactivent pas automatiquement au chargement. Rouvre les sorties et vérifie chaque liaison à la balance.
+
+## Vérification du moteur
+
+La commande `node tests/audio.cjs` demande Chrome et `playwright-core` pour le développement. Elle vérifie les arrangements, les contrôles MIDI simulés, la compatibilité des sessions et rend le master et le casque hors ligne pour vérifier leur séparation. Sous Windows, `Tripudium.cmd --test` vérifie aussi le protocole du pont, dont le format des blocs audio.

@@ -100,6 +100,21 @@ def decode_labels(packet):
     return w, h, rgba
 
 
+def decode_audio(packet):
+    """AUD1, sample rate, samples per channel, then two planes of little-endian PCM."""
+    if len(packet) != 12 + 2 * 1024 * 4:
+        raise ValueError("Taille audio invalide.")
+    tag, rate, count = struct.unpack_from("<4sII", packet)
+    if tag != b"AUD1" or not 8000 <= rate <= 192000 or count != 1024:
+        raise ValueError("Format audio invalide.")
+    import numpy as np
+    pcm = np.frombuffer(packet, dtype="<f4", offset=12).reshape(2, count)
+    if not np.isfinite(pcm).all():
+        raise ValueError("Échantillon non fini.")
+    # NDI EBU alignment: +4 dBu (1.0) corresponds to -14 dBFS.
+    return rate, np.clip(pcm, -1, 1) * np.float32(5.01)
+
+
 class Output:
     """Own and release the GL context and sender handles on a single thread."""
 
@@ -162,6 +177,15 @@ class Output:
         self.labels.release()
         self.labels = tex
 
+    def audio(self, packet):
+        if not self.ndi:
+            raise ValueError("Audio reçu sans sortie NDI.")
+        rate, pcm = decode_audio(packet)
+        frame = self.ndi.AudioFrameV2()
+        frame.sample_rate = rate
+        frame.data = pcm
+        self.ndi.send_send_audio_v2(self.sender, frame)
+
     def render(self, params, dark=False):
         for k in (*VECTORS, *SCALARS, *FLAGS, "mode", "prevMode", "turn"):
             self.program[k].value = params[k]
@@ -187,7 +211,7 @@ class Output:
 
 
 def stream(ws, output, fps):
-    ws.send(json.dumps({"type": "ready"}))
+    ws.send(json.dumps({"type": "ready", "audio": "AUD1"}))
     last_state = report = deadline = time.monotonic()
     frame = None
     count = 0
@@ -211,7 +235,10 @@ def stream(ws, output, fps):
             packet = ws.recv(timeout=max(0, deadline - time.monotonic()) if frame is not None else 1)
         except TimeoutError:
             continue
-        if isinstance(packet, bytes):
+        if isinstance(packet, bytes) and packet.startswith(b"AUD1"):
+            if frame is not None and age <= 1.5:
+                output.audio(packet)
+        elif isinstance(packet, bytes):
             output.upload(packet)
         elif packet == "stop":
             return

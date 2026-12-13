@@ -45,6 +45,20 @@ class BridgeTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 bridge.decode_labels(bad)
 
+    def test_stereo_pcm(self):
+        pcm = struct.pack("<1024f", *([0.1] * 1024)) + struct.pack("<1024f", *([-0.2] * 1024))
+        for rate in [44100, 48000, 96000]:
+            header = struct.pack("<4sII", b"AUD1", rate, 1024)
+            actual, planes = bridge.decode_audio(header + pcm)
+            self.assertEqual(actual, rate)
+            self.assertEqual(planes.shape, (2, 1024))
+            self.assertAlmostEqual(float(planes[0, 0]), 0.501, places=5)
+            self.assertAlmostEqual(float(planes[1, -1]), -1.002, places=5)
+        for bad in [pcm, header + pcm[4:], header + struct.pack("<f", float("nan")) + pcm[4:],
+                    struct.pack("<4sII", b"AUD1", 0, 1024) + pcm, header + pcm + pcm]:
+            with self.assertRaises(ValueError):
+                bridge.decode_audio(bad)
+
     def test_failed_auth_does_not_initialize_hardware(self):
         class Client:
             def recv(self, timeout):
