@@ -104,7 +104,7 @@ async function main() {
             check(loop.entries.length <= list.tracks.length * 2, 'unbounded history');
           }
         }
-      check(transitions.size === 3 && original === live.code && !playing, 'plan side effect');
+      check(['long', 'swap', 'filter', 'dub'].every(type => transitions.has(type)) && original === live.code && !playing, 'plan side effect');
       return { bars, transitions: [...transitions] };
     });
     console.log(counts);

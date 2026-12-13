@@ -140,14 +140,17 @@ async function main() {
       }
       return { counts, bars };
     });
-    assert.equal(coverage.bars, 4608);
+    assert.ok(Object.hasOwn(coverage.counts, 'roDub'));
+    assert.equal(coverage.bars, Object.keys(coverage.counts).length * 576);
     console.log(coverage);
     for (const style of Object.keys(coverage.counts)) {
       await p.selectOption('#songDemo', style);
       const midi = await p.evaluate(async () =>
         Array.from(new Uint8Array(await midiSong(arrangement(recipeFromControls())).arrayBuffer()))
       );
-      checkMidi(midi, 64);
+      const bars = await p.evaluate(() => recipeFromControls().length);
+      assert.ok([64, 128, 256].includes(bars));
+      checkMidi(midi, bars);
     }
     await p.selectOption('#songDemo', 'garage');
     const before = await p.evaluate(() => recipeFromControls());

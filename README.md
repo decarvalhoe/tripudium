@@ -6,6 +6,14 @@ Le *tripudium* était une danse rituelle romaine où l’on frappait le sol du p
 
 Tripudium réunit un instrument de live coding et une régie VJ dans un seul fichier `index.html`. Le son est synthétisé avec Web Audio et les images sont calculées avec WebGL2. Le set fonctionne hors ligne, sans compilation. Pour transmettre les visuels directement à une autre application, utilise le [pont Windows](#envoi-direct-vers-resolume-et-obs).
 
+### Écouter un set
+
+[București · deep dub, 4 min 08](https://decarvalhoe.github.io/tripudium/?ecoute=roDub) · [Version club, 58 min 50](https://decarvalhoe.github.io/tripudium/?ecoute=roDub&long=1) · [Plan à importer](sets/Bucuresti-124.json)
+
+Clique sur **Lancer le set**. Les liens d’écoute ouvrent une session temporaire, avec le master à 32 %. Exporte tes changements avant de fermer. [Retour à ta session habituelle](https://decarvalhoe.github.io/tripudium/).
+
+Le [carnet d’écoute](NICHES.md) relie chaque étude aux disques, aux entretiens, aux choix de composition et aux essais audio.
+
 ## Première balance
 
 1. Ouvre `index.html` dans un navigateur récent avec l’accélération graphique active. La régie démarre sans son et sans ouvrir de sortie.
@@ -29,7 +37,7 @@ Les onglets changent la disposition de la régie pendant la lecture. Les deux pl
 | Surface | Usage |
 | --- | --- |
 | Mix live | Mixer deux banques de huit pistes, surveiller le master et préparer les scènes |
-| Composition | Écrire le code de A, régler une tranche et tester une scène |
+| Composition | Écrire le code de A ou B, régler une tranche et tester une scène |
 | Performance | Déclencher les instruments, couper et isoler les pistes, agir sur les effets audio et vidéo |
 | Régie VJ | Agrandir le moniteur, préparer le prochain visuel et gérer les transitions |
 
@@ -82,6 +90,7 @@ Dans **Composer** ou **Studio → Composer**, choisis **Boucle manuelle**, puis 
 | Acid | 224 | 138 | Résonance et doubles croches |
 | Breaks | 221 | 142 | Frappes syncopées et motif FM |
 | Downtempo | 335 | 94 | Piano électrique, notes longues et silences |
+| București · deep dub | 413 | 124 | Rim déphasé, basse courte et réponses dub |
 
 1. Choisis le style avant tes autres réglages. Il propose un tempo, une tonalité et un swing, et libère les quatre cadenas. **Suivre A** copie une fois le tempo, la tonique et le mode de A.
 2. **Nouvelle idée** change la graine. Un cadenas conserve l’écriture d’une famille lors de ce tirage. Pour changer seulement la basse, clique sur **Basse** dans **Réécrire**. **Annuler** retrouve la version précédente après un tirage ou une édition de notes. Les degrés de basse et de mélodie suivent les accords même lorsque leurs rythmes sont conservés.
@@ -89,7 +98,7 @@ Dans **Composer** ou **Studio → Composer**, choisis **Boucle manuelle**, puis 
 4. **Énergie** règle la densité et l’ouverture des filtres. **Variations** agit sur les réponses et les fins de phrase. **Swing** retarde les doubles croches alternées. **Toucher** nuance les attaques et les vélocités en gardant le kick en place.
 5. Choisis une section de départ, une destination et la suite, puis **Charger**. Pour entendre le morceau depuis le début, sélectionne **Intro → A → Évolution automatique**, place le fondu à gauche et lance **Jouer**. En live, prépare B au casque. B suit toujours le tempo de A. **Garder le mix** conserve les réglages des pistes de même nom lors du chargement.
 
-Chaque platine peut tourner en **Boucle manuelle** de huit mesures ou développer les huit sections en **Évolution automatique**. Un cycle de 64 mesures joue une phrase par section. En 128 mesures, chaque section ajoute une seconde phrase. Les cycles suivants font varier le jeu. **Manuel** fige la phrase en cours. Le code reste modifiable.
+Chaque platine peut tourner en **Boucle manuelle** de huit mesures ou développer les huit sections en **Évolution automatique**. Un cycle de 64 mesures joue une phrase par section. Sur 128 ou 256 mesures, chaque section comporte deux ou quatre phrases. Les cycles suivants font varier le jeu. **Manuel** fige la phrase en cours. Le code reste modifiable.
 
 Dans **MIDI**, cherche « Composer ». Tu peux assigner la préparation des idées, la réécriture par famille, les quatre réglages continus, l’annulation et le choix de la section suivante. Assigne séparément **Charger sur A** ou **Charger sur B** pour envoyer le résultat à la prochaine limite de quantification. Un brouillon non évalué sur A empêche son remplacement par cette commande MIDI.
 
@@ -130,7 +139,7 @@ Pour une API compatible Chat Completions, ouvre **Modèle local ou API**, saisis
 
 Ouvre **Set live** dans la barre des surfaces ou dans le Studio. Le moteur local écrit les partitions pendant le jeu et alterne les platines A et B sur l’horloge audio. Le set fonctionne hors ligne avec les instruments internes. Les samples déjà associés aux pistes restent actifs.
 
-1. Choisis un parcours, une courbe d’énergie, un tempo commun et 2 à 32 titres de 64 ou 128 mesures chacun. **Depuis Composer** reprend la partition préparée pour le premier titre et son style pour la suite. **Composer le set** reconstruit le plan avec la graine affichée. La flèche à côté de la graine en tire une autre.
+1. Choisis un parcours, une courbe d’énergie, un tempo commun et 2 à 32 titres de 64, 128 ou 256 mesures chacun. **Depuis Composer** reprend la partition préparée pour le premier titre et son style pour la suite. **Composer le set** reconstruit le plan avec la graine affichée. La flèche à côté de la graine en tire une autre.
 2. Ajuste les lignes du plan. Chaque entrée indique la façon de passer **au** titre concerné. Le tout premier démarre directement à l’arrêt. Son entrée sert lors d’un relais ou d’une nouvelle boucle. La durée affichée tient compte du chevauchement des titres.
 3. **Lancer le set** remplace les programmes et initialise les tranches des deux platines. Sauvegarde ton travail avant le départ. Pendant une lecture manuelle, **Prendre le relais** conserve le tempo de A et rejoint progressivement la platine dominante avant de charger le premier titre sur l’autre. Évalue ou annule tout brouillon en attente et coupe l’autopilote de code avant le relais.
 4. L’agent écrit une phrase toutes les huit mesures. Il fait varier les instruments, l’intensité, les niveaux de pistes et les envois d’effets. Il prépare l’intro suivante sur la platine silencieuse pour la préécoute. Le visuel du titre entrant prend le relais à mi-transition si la vidéo est déverrouillée.
@@ -142,12 +151,13 @@ Ouvre **Set live** dans la barre des surfaces ou dans le Studio. Le moteur local
 | Fondu | 16 mesures | Fondu progressif entre les deux platines |
 | Filtre | 8 mesures | Ouverture du filtre de la platine entrante et retrait des graves de la sortante |
 | Basses | 8 mesures | Bascule plus rapide du fondu au centre |
+| Dub | 32 mesures | Les percussions, les accords et les graves passent le relais en quatre phrases de huit mesures |
 
-Les trois entrées échangent le grave autour du milieu du fondu. Le master et le casque restent disponibles. **REC** enregistre le résultat du mix. Le WAV de **Composer** exporte seulement la composition de cet onglet.
+Les quatre entrées échangent le grave autour du milieu du fondu. Le master et le casque restent disponibles. **REC** enregistre le résultat du mix. Le WAV de **Composer** exporte seulement la composition de cet onglet.
 
 **Reprise immédiate.** Utilise **Manuel**, **M** hors des champs de saisie ou **BEAT SYNC** sur la FLX4. Bouger le crossfader, un fader de platine, le trim, l’EQ ou le filtre suspend aussi l’agent. Les deux phrases bouclent, le fondu reste en place et les commandes physiques rattrapent les positions logicielles. Les déclenchements appris dans MIDI restent prioritaires. La préécoute, le volume du casque et le master laissent l’agent actif.
 
-Avec **Relancer l’agent** ou **Shift + BEAT SYNC**, la régie rejoint la platine dominante puis enchaîne le titre suivant sur l’autre platine à une limite de huit mesures. **Libérer le plan** permet de rester aux commandes et de préparer un autre set. L’arrêt d’urgence reste disponible.
+Avec **Relancer l’agent**, **Maj + M** ou **Shift + BEAT SYNC**, la régie retrouve la platine dominante. Si tu as terminé le fondu à la main, elle poursuit le titre entrant à la prochaine phrase et prépare le suivant sur l’autre platine. La barre du set suit les titres, les mesures restantes et l’avancement du fondu sur la surface en cours. **Libérer le plan** permet de rester aux commandes et de préparer un autre set. L’arrêt d’urgence reste disponible.
 
 **Plan JSON** sauvegarde l’ordre des titres et leurs paramètres. **Ouvrir** lit ce format distinct du fichier de session. Essaie [Relais 128](sets/Relais-128.json), un set de sept minutes à 128 BPM. La deep house ouvre le set. L’afro house entre à 1 min 30, le UK garage à 3 min 15 et la techno mélodique à 5 min. Le rechargement de la session conserve le plan et les programmes, sans relancer l’agent ni la lecture.
 
@@ -174,7 +184,7 @@ Connecte la FLX4 en USB puis active **MIDI**. Le profil s’applique aux entrée
 | Commande FLX4 | Fonction |
 | --- | --- |
 | BEAT SYNC, à gauche ou à droite | Rendre la main au DJ au relâchement du bouton |
-| Shift + BEAT SYNC | Relancer l’agent suspendu au titre suivant |
+| Shift + BEAT SYNC | Confier à l’agent la suite du titre dominant |
 | PLAY de gauche ou droite | Démarrer la lecture puis ouvrir ou couper A ou B, en gardant la synchronisation |
 | Faders, TRIM, LOW / MID / HI, CFX | Niveau, gain, EQ et filtre de la platine |
 | Crossfader, MASTER LEVEL | Fondu A/B et volume général |
@@ -191,7 +201,7 @@ Le profil suit la [table MIDI officielle DDJ-FLX4](https://downloads.support.alp
 
 Les six emplacements contiennent des arrangements modifiables. Le numéro de scène en surbrillance indique la sélection. Un emplacement en attente est marqué en orange.
 
-- **Code live** conserve un brouillon séparé du programme actif. **Évaluer** vérifie le code avant de le transmettre. En lecture, le changement tombe au début du prochain cycle de 1, 2, 4 ou 8 mesures. Un nouvel envoi valide remplace celui en attente. Les toutes dernières millisecondes du cycle sont déjà réservées par le moteur audio.
+- **Code live** conserve un brouillon par platine. **Mix** suit la platine dominante et garde la cible stable pendant la saisie. Choisis **A** ou **B** pour fixer la destination. **Évaluer** vérifie le code avant de le transmettre. En lecture, le changement tombe au début du prochain cycle de 1, 2, 4 ou 8 mesures. Un nouvel envoi valide remplace celui en attente. Les toutes dernières millisecondes du cycle sont déjà réservées par le moteur audio.
 - **Variation** prépare une modification dans le brouillon. La flèche de retour rappelle une version précédente. Pour repartir exactement de ce que l’on entend, ouvre le menu puis **Reprendre le code en cours**.
 - **Autopilote** écrit et joue ses variations. Un clic dans le code reprend la main. Les anciens morceaux Acide, Cobalt et Final restent disponibles dans le menu de session.
 - **Tempo** se règle avec les boutons − et +, au clavier dans le nombre, ou en cliquant au rythme sur le libellé **BPM** au moins trois fois. Le changement évalue le brouillon en entier.
@@ -206,6 +216,7 @@ Les six emplacements contiennent des arrangements modifiables. Le numéro de sc�
 | Ctrl ou ⌘ + Entrée | Évaluer le brouillon |
 | Ctrl ou ⌘ + . | Démarrer ou arrêter |
 | Ctrl ou ⌘ + M | Couper ou rétablir la voix à la ligne du curseur |
+| M ou Maj + M hors saisie | Prendre la main sur le set ou le rendre à l’agent |
 | Alt + 1 à 6 | Lancer une scène sur la platine sélectionnée dans Scènes |
 | Ctrl ou ⌘ + Alt + 1 à 9 | Rappeler une surface |
 | ← et → hors saisie | Parcourir les visuels |
@@ -316,9 +327,13 @@ Les permissions audio et MIDI, les fenêtres publiques, les mires, l’enregistr
 
 ## Vérification du moteur
 
-Lance `node tests/set.cjs` pour vérifier les parcours, les trois fondus, les boucles, les révisions du plan et le retour au mode manuel par MIDI simulé. Le test intervient aussi après programmation du premier temps suivant par Web Audio et vérifie que la régie ne redémarre pas après rechargement.
+Avec Chrome et `playwright-core`, lance `node tests/studies.cjs roDub` pour vérifier la démo, l’isolation de la session, sept largeurs d’écran et les huit titres du parcours long. Ajoute `- test.wav` pour rendre le set court à 48 kHz ou remplace le tiret par l’URL de la régie en ligne à tester. Le test utilise un master de référence à 0,795 et passe par le planificateur Web Audio.
 
-Lance `node tests/generation.cjs` avec Chrome et `playwright-core` pour vérifier la diversité des graines, les deux durées, les huit styles, les six gammes, le mix manuel, la restauration et les exports. Le test relit les événements MIDI de chaque exemple et vérifie un rendu WAV hors ligne.
+Lance `node tests/booth.cjs` pour vérifier le fondu de 32 mesures, la reprise avec une FLX4 simulée et les brouillons de A et B.
+
+Lance `node tests/set.cjs` pour vérifier les parcours, les différents fondus, les boucles, les révisions du plan et le retour au mode manuel par MIDI simulé. Le test intervient aussi après programmation du premier temps suivant par Web Audio et vérifie que la régie ne redémarre pas après rechargement.
+
+Lance `node tests/generation.cjs` avec Chrome et `playwright-core` pour vérifier la diversité des graines, les durées, les styles, les six gammes, le mix manuel, la restauration et les exports. Le test relit les événements MIDI de chaque exemple et vérifie un rendu WAV hors ligne.
 
 Lance `node tests/surfaces.cjs` pour vérifier les seize tranches, le déplacement et le redimensionnement des modules en cours de lecture, l’import et l’export des dispositions, la sauvegarde de B et l’affichage sur sept largeurs d’écran.
 

@@ -412,6 +412,7 @@ header {
   --top: 1.1em;
 }
 #hl,
+#codeB,
 #code,
 #gutter {
   display: block;
@@ -431,6 +432,7 @@ header {
   letter-spacing: 0;
   font-variant-ligatures: none;
 }
+#codeB,
 #code {
   background: transparent;
   color: transparent;
@@ -438,6 +440,7 @@ header {
   scrollbar-color: #393c46 transparent;
   scrollbar-width: thin;
 }
+#codeB::selection,
 #code::selection {
   background: #7782b75c;
 }
@@ -2082,6 +2085,7 @@ footer {
 }
 .timeline .playline {
   position: absolute;
+  left: 10px;
   top: 0;
   bottom: 0;
   border-left: 1px solid #f6faff;
@@ -4624,6 +4628,288 @@ footer {
   }
 }
 
+#livePlan {
+  --ink: #bafa56;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 100px minmax(110px, 1fr) minmax(250px, 2fr) minmax(110px, 1fr) auto;
+  background: #15181d;
+  flex: none;
+  border-bottom: 1px solid #30363d;
+  gap: clamp(10px, 1.6vw, 36px);
+  padding: 8px var(--pad);
+}
+#livePlan[data-mode="Manuel"] {
+  --ink: #ffd18a;
+}
+#livePlan[data-mode="Transition"],
+#livePlan[data-mode="Relais"] {
+  --ink: #82deff;
+}
+#livePlan strong,
+#livePlan small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#liveState {
+  border-right: var(--edge);
+}
+#liveState strong {
+  font: 700 12px var(--mono);
+  color: var(--ink);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+#livePlan small {
+  font: 11px/1.4 var(--mono);
+  color: #a8b4c5;
+}
+.liveTrack,
+#liveTools,
+#liveProgress > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.liveTrack div,
+#liveProgress,
+.liveTrack,
+#liveTools {
+  min-width: 0;
+}
+.liveTrack > b {
+  color: var(--a);
+  font: 700 16px var(--mono);
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 30px;
+  background: #273420;
+  border-radius: 4px;
+}
+.liveTrack[data-side="1"] > b {
+  color: #73dbff;
+  background: #173442;
+}
+.liveTrack[data-side="null"] > b {
+  display: none;
+}
+.liveTrack strong {
+  font-size: 14px;
+  line-height: 1.3;
+}
+#liveProgress > div:first-child {
+  justify-content: space-between;
+  line-height: 1.3;
+  font-size: 13px;
+}
+#liveLeft {
+  white-space: nowrap;
+  color: var(--ink);
+  font-size: 12px;
+}
+#liveRuler {
+  height: 6px;
+  border-radius: 1px;
+  background: #353a43;
+  position: relative;
+  margin-top: 7px;
+  overflow: hidden;
+}
+#liveRuler i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--ink);
+  transform-origin: left;
+}
+#liveRuler::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to right, transparent 0 calc(6.25% - 2px), #15181d calc(6.25% - 2px) 6.25%);
+}
+#liveTools {
+  gap: 5px;
+}
+#liveTools button {
+  height: 32px;
+  min-width: 34px;
+  font-weight: 650;
+  padding: 0 8px;
+  font-size: 16px;
+}
+#liveTools #liveNext {
+  font-size: 12px;
+  margin-left: 8px;
+  min-width: 70px;
+}
+#liveDrive {
+  font-size: 12px;
+  color: var(--ink);
+  min-width: 29px;
+  text-align: center;
+}
+#surfaceActions #setTake {
+  height: 32px;
+  font-weight: 660;
+}
+.stripKeys {
+  max-width: 135px;
+  gap: 3px;
+}
+.stripKeys button {
+  height: clamp(28px, 7cqh, 40px);
+  font-size: 13px;
+}
+@container module (min-width:581px) and (max-width:790px) {
+  .lanes .strip {
+    padding-inline: 3px;
+    min-width: 59px;
+  }
+  .stripKeys {
+    gap: 2px;
+  }
+}
+@container module (max-width:580px) {
+  .stripKeys button {
+    height: 26px;
+  }
+}
+@container module (max-height:330px) {
+  .stripKeys button {
+    height: 24px;
+  }
+}
+@media (max-width: 1140px) {
+  #livePlan {
+    grid-template-columns: 92px minmax(0, 1fr) minmax(247px, 2.1fr) minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+  #liveTools #liveNext {
+    margin: 0;
+  }
+  #liveProgress > div:first-child {
+    font-size: 12px;
+  }
+  #livePlan small {
+    font-size: 10px;
+  }
+}
+@media (max-width: 990px) {
+  #liveTools {
+    display: none;
+  }
+  #livePlan {
+    grid-template-columns: 90px minmax(0, 1fr) minmax(258px, 2.2fr) minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  #livePlan {
+    padding-block: 6px;
+    gap: 6px;
+    grid-template-columns: 76px 1fr 1fr;
+  }
+  #liveState strong {
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+  #liveProgress {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  #liveRuler {
+    margin-top: 3px;
+    height: 4px;
+  }
+  .liveTrack {
+    gap: 5px;
+  }
+  .liveTrack strong {
+    font-size: 12px;
+  }
+  .liveTrack > b {
+    min-width: 19px;
+    height: 23px;
+    font-size: 13px;
+  }
+  #livePlan small {
+    font-size: 10px;
+  }
+}
+@media (max-height: 760px) and (min-width: 761px) {
+  #livePlan {
+    padding-block: 5px;
+  }
+  #livePlan + #customize[hidden] + #surface {
+    padding-top: 7px;
+  }
+}
+
+#editor #editTarget {
+  color: var(--a);
+  width: 80px;
+  flex: none;
+  font: 600 12px var(--mono);
+  padding-inline: 5px;
+}
+#editor[data-side="1"] #editTarget {
+  color: #72dcff;
+}
+#editor #codeB[hidden],
+#editor #code[hidden],
+#editor #auto[hidden] {
+  display: none;
+}
+@container module (max-width:615px) {
+  #editor .head h2 {
+    display: none;
+  }
+  #editor .head #run kbd {
+    display: none;
+  }
+}
+@container module (max-width:440px) {
+  #editor .head button#auto {
+    font-size: 0;
+  }
+  #editor .head button#auto::after {
+    content: "Auto";
+    font-size: 11px;
+  }
+}
+
+@container module (max-width:735px) {
+  .stripKeys {
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+  }
+  .stripKeys button {
+    height: 27px;
+  }
+  .stripKeys .pfl {
+    grid-column: 1/-1;
+    height: 23px;
+  }
+}
+@container module (max-width:480px) {
+  .deckPanel .head .freeze {
+    max-width: 60px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    justify-content: flex-start;
+  }
+}
+@container module (max-height:330px) {
+  .stripKeys button {
+    height: 24px;
+  }
+  .stripKeys .pfl {
+    height: 21px;
+  }
+}
 </style>
 </head>
 <body>
@@ -4663,6 +4949,21 @@ footer {
     <button id="arrange" aria-label="Modifier la surface" aria-pressed="false" title="Déplacer, redimensionner et ajouter des modules"><i data-i="layout"></i><span>Modifier la surface</span></button>
   </div>
 </nav>
+<section id="livePlan" aria-label="Suivi du set" hidden>
+ <div id="liveState"><strong id="liveMode"></strong><small id="liveNumber"></small></div>
+ <div class="liveTrack" id="liveFrom"><b></b><div><strong></strong><small></small></div></div>
+ <div id="liveProgress">
+  <div><strong id="liveEvent"></strong><span class="nums" id="liveLeft"></span></div>
+  <div id="liveRuler" aria-hidden="true"><i></i></div>
+ </div>
+ <div class="liveTrack" id="liveTo"><b></b><div><strong></strong><small></small></div></div>
+ <div id="liveTools">
+  <button id="liveDown" aria-label="Alléger la prochaine phrase" title="Alléger la prochaine phrase">−</button>
+  <span class="nums" id="liveDrive" title="Énergie de la prochaine phrase"></span>
+  <button id="liveUp" aria-label="Renforcer la prochaine phrase" title="Renforcer la prochaine phrase">+</button>
+  <button id="liveNext" title="Avancer la transition à la prochaine phrase">Avancer</button>
+ </div>
+</section>
 <div id="customize" hidden>
  <button id="addPanel" class="tint"><i data-i="add"></i>Module</button>
  <button id="layoutUndo" title="Annuler le dernier changement de disposition" class="sq"><i data-i="undo"></i></button>
@@ -4714,6 +5015,7 @@ footer {
   <section class="panel" id="editor">
     <div class="head">
       <h2><i data-i="code"></i>Code live</h2>
+<select id="editTarget" title="Suivre le mix ou fixer la platine à modifier" aria-label="Platine de l’éditeur"><option value="auto">Mix · A</option><option value="0">A</option><option value="1">B</option></select>
       <div class="spacer"></div>
       <button id="auto" title="L’autopilote joue et écrit le code" aria-pressed="false" aria-label="Autopilote">Autopilote</button>
       <div class="sep"></div>
@@ -4725,6 +5027,7 @@ footer {
     </div>
     <div class="editor">
       <pre id="gutter" aria-hidden="true"></pre><pre id="hl" aria-hidden="true"></pre>
+      <textarea id="codeB" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" maxlength="32000" aria-label="Code de B" hidden></textarea>
       <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" maxlength="32000" aria-label="Code du live"></textarea>
     </div>
     <div class="bottomLine">
@@ -4810,7 +5113,7 @@ footer {
   <p>Préparer permet de choisir un visuel et une couleur en privé. Envoyer lance le fondu vers le public. Le menu Aperçu VJ permet de contrôler le rendu d’une sortie corrigée. La mire globale affiche une seule grille commune à toutes les sorties.</p>
   <h3>Langage</h3><p>Une ligne par voix avec un nom unique, un motif entre guillemets et ses réglages. Un motif dure une mesure de quatre temps.</p>
   <h3>Motifs</h3><dl><dt>x ~ x o</dt><dd>coup, silence, coup, coup doux</dd><dt>0 2 4 / a2 c3</dt><dd>degrés de la gamme, ou notes</dd><dt>[a b]</dt><dd>groupe dans un seul temps</dd><dt>[0,2,4]</dt><dd>accord</dd><dt>&lt;a b&gt;</dt><dd>un élément différent par mesure</dd><dt>x*4 &nbsp; x/2</dt><dd>accélérer, ralentir</dd><dt>x!3 &nbsp; x@3</dt><dd>répéter, allonger</dd><dt>x(3,8) &nbsp; x(3,8,2)</dt><dd>rythme euclidien, avec rotation</dd><dt>x?</dt><dd>une chance sur deux</dd></dl>
-<h3>Set live</h3><p>Choisis un parcours, le nombre de titres et leur durée. Lancer le set compose puis mixe les deux platines. En lecture, Prendre le relais utilise le tempo de A. La touche M, Manuel, BEAT SYNC sur la FLX4 ou un mouvement de tranche fige les phrases au mix actuel. Shift + BEAT SYNC passe le relais à l’agent au titre suivant. Le casque et le master restent libres. Aucun appel réseau sans demande explicite dans Agent.</p><h3>Studio audio</h3><p>Les deux platines de Mix live sont synchronisées. Studio ouvre les réglages audio. B suit le tempo de A. Charge B puis déplace le fondu vers la droite. Choisis Pan, Coupe-bas, Écho ou Réverb. pour les potentiomètres d’une banque. Clique sur un nom pour ouvrir la tranche. Les réglages fins se font en glissant avec Maj. Double-clique pour réinitialiser un réglage. Dans Composer, choisis un exemple puis écoute une section de huit mesures à l’arrêt. Les cadenas gardent des parties lors du prochain tirage. Tu peux modifier les accords et les degrés du motif. L’évolution automatique développe 64 ou 128 mesures. Les exports WAV et MIDI commencent à l’intro. Manuel fige le morceau en cours.</p><h3>Voix</h3><p>kick snare clap hat open rim tom cow riser conga acid bass lead fm stab pad keys pluck tine wood prism. Ajoute un chiffre pour doubler une voix, comme fm2.</p>
+<h3>Set live</h3><p>Choisis un parcours, le nombre de titres et leur durée. Lancer le set compose puis mixe les deux platines. En lecture, Prendre le relais utilise le tempo de A. La touche M, Manuel, BEAT SYNC sur la FLX4 ou un mouvement de tranche fige les phrases au mix actuel. Maj + M ou Shift + BEAT SYNC rend le mix à l’agent. Il poursuit le titre dominant à la prochaine phrase puis prépare le suivant. Le casque et le master restent libres. Aucun appel réseau sans demande explicite dans Agent.</p><h3>Studio audio</h3><p>Les deux platines de Mix live sont synchronisées. Studio ouvre les réglages audio. B suit le tempo de A. Charge B puis déplace le fondu vers la droite. Choisis Pan, Coupe-bas, Écho ou Réverb. pour les potentiomètres d’une banque. Clique sur un nom pour ouvrir la tranche. Les réglages fins se font en glissant avec Maj. Double-clique pour réinitialiser un réglage. Dans Composer, choisis un exemple puis écoute une section de huit mesures à l’arrêt. Les cadenas gardent des parties lors du prochain tirage. Tu peux modifier les accords et les degrés du motif. L’évolution automatique développe 64, 128 ou 256 mesures. Les exports WAV et MIDI commencent à l’intro. Manuel fige le morceau en cours.</p><h3>Voix</h3><p>kick snare clap hat open rim tom cow riser conga acid bass lead fm stab pad keys pluck tine wood prism dub haze. Ajoute un chiffre pour doubler une voix, comme fm2.</p>
 <h3>Réglages</h3><dl><dt>gain pan cut reso dist delay room decay hpf oct tune width attack punch</dt><dd>un nombre, un balayage 300..2000/8 (sur 8 mesures), rand, ou un motif "&lt;400 900&gt;"</dd><dt>fast 2, slow 2, late .25</dt><dd>temps de la ligne</dd><dt>chance .7</dt><dd>probabilité de chaque note</dd><dt>every 4 rev</dt><dd>rev, fast, ply ou mute toutes les quatre mesures</dd></dl>
 <h3>Global</h3><dl><dt>bpm 134</dt><dd>tempo, de 40 à 240</dd><dt>scale a phrygian</dt><dd>minor, major, dorian, phrygian, harmonic, penta</dd><dt>swing .3 &nbsp; duck .7</dt><dd>swing, et creux des synthés sous le kick</dd><dt>visu tunnel rouge</dt><dd>flux, orbite, tunnel, kaleido, ondes, moire, damier ou noir. Palettes disponibles en lime, bleu, rose, rouge, jaune, blanc, ambre et glacier</dd></dl>
 
@@ -4994,7 +5297,7 @@ footer {
     <label>Tonique<select id="keyGen"></select></label>
     <label>Gamme<select id="scaleGen"></select></label>
     <button id="matchKey" title="Copier le tempo, la tonique et le mode de la platine A">Suivre A</button>
-    <label>Durée<select id="formGen"><option value="64">64 mesures</option><option value="128">128 mesures</option></select></label>
+    <label>Durée<select id="formGen"><option value="64">64 mesures</option><option value="128">128 mesures</option><option value="256">256 mesures</option></select></label>
     <label>Graine<input id="seed" type="number" min="1" max="999999" value="164"></label>
     <button class="go" id="reroll" title="Réécrire toutes les parties non verrouillées">Nouvelle idée</button>
     <button id="undoGen" title="Retrouver la version précédente" disabled>Annuler</button>
@@ -5044,7 +5347,7 @@ footer {
     <label>Énergie<select id="setArc"><option value="wave">Vagues</option><option value="rise">Montée</option><option value="peak">Soutenue</option></select></label>
     <label>Titres<input id="setCount" type="number" min="2" max="32" value="8"></label>
     <label>BPM<input id="setTempo" type="number" min="70" max="190" value="126"></label>
-    <label>Par titre<select id="setLength"><option value="64">64 mesures</option><option value="128">128 mesures</option></select></label>
+    <label>Par titre<select id="setLength"><option value="64">64 mesures</option><option value="128">128 mesures</option><option value="256">256 mesures</option></select></label>
     <label>Graine<input type="number" id="setSeed" min="1" max="999999" value="513"></label>
     <button id="rollSet" aria-label="Nouvelle graine" title="Nouvelle graine et nouveau plan">↻</button>
     <button id="makeSet">Composer le set</button>
@@ -5067,7 +5370,7 @@ footer {
     <div id="liveEnergy" hidden><button id="softenSet" title="Alléger la prochaine phrase" aria-label="Réduire l’énergie">−</button><span id="liveEnergyText">Énergie</span><button id="liftSet" title="Intensifier la prochaine phrase" aria-label="Augmenter l’énergie">+</button></div>
     <button id="forgetSet" hidden>Libérer le plan</button>
     <button id="setSkip" disabled>Avancer</button>
-    <button id="setGo" class="go">Lancer le set</button>
+    <button id="seeMix" hidden>Voir la console</button><button id="setGo" class="go">Lancer le set</button>
    </div>
   </section>
   <section data-pane="agent" hidden>
@@ -5455,8 +5758,9 @@ const STEPS = SET.flatMap(t => t.s);
 
 /* ---------- langage ---------- */
 const DR = 'kick snare clap hat open rim tom cow riser conga'.split(' '),
-  SY = 'acid bass lead fm stab pad keys pluck tine wood prism'.split(' ');
-const NUM = 'gain pan cut reso dist delay room decay hpf oct tune width attack punch feel color swell'.split(' '),
+  SY = 'acid bass lead fm stab pad keys pluck tine wood prism dub haze'.split(' ');
+const NUM =
+    'gain pan cut reso dist delay room decay hpf oct tune width attack punch feel color swell gate pocket'.split(' '),
   LIM = {
     gain: [0, 1.5],
     pan: [-1, 1],
@@ -5474,7 +5778,9 @@ const NUM = 'gain pan cut reso dist delay room decay hpf oct tune width attack p
     punch: [0, 1],
     feel: [0, 1],
     color: [0, 1],
-    swell: [0, 1]
+    swell: [0, 1],
+    gate: [0.05, 1],
+    pocket: [0, 1.5]
   };
 const SC = {
   minor: [0, 2, 3, 5, 7, 8, 10],
@@ -5763,7 +6069,7 @@ function cyc(V, P, c) {
   return E.map(e => {
     let b = (e.b + V.late) % 1;
     const s = Math.round(b * 16);
-    if (P.swing && s % 2 && Math.abs(b * 16 - s) < 0.01) b += P.swing / 32;
+    if (P.swing && s % 2 && Math.abs(b * 16 - s) < 0.01) b += (P.swing * (V.p.pocket?.(c + e.b) ?? 1)) / 32;
     if (V.p.feel) {
       const amount = V.p.feel(c + e.b),
         hard = V.kind === 'kick',
@@ -5797,6 +6103,8 @@ function midi(v, P, V, oct) {
         tine: 48,
         wood: 60,
         prism: 60,
+        dub: 48,
+        haze: 48,
         conga: 48
       }[V.kind] || 48;
   return b + P.root + P.scale[((d % L) + L) % L] + 12 * Math.floor(d / L) + 12 * oct;
@@ -6056,7 +6364,7 @@ function syncEcho(r, bpm, t) {
     }
   r.delaySet = true;
 }
-function applySound(r = R, init = false) {
+function applySound(r = R, init = false, transition = false) {
   if (!r) return;
   const t = r.x.currentTime,
     master = r.reference ?? sound,
@@ -6065,19 +6373,25 @@ function applySound(r = R, init = false) {
     if (init) p.value = v;
     else smooth(p, v, t);
   };
-  for (const k of ['bass', 'presence', 'air']) set(r[k].gain, master[k]);
-  set(r.width.gain, master.width);
-  set(r.monitor.gain, phones);
-  set(r.cueLevel.gain, Math.cos((blend * Math.PI) / 2));
-  set(r.mixLevel.gain, Math.sin((blend * Math.PI) / 2));
+  if (!transition) {
+    for (const k of ['bass', 'presence', 'air']) set(r[k].gain, master[k]);
+    set(r.width.gain, master.width);
+    set(r.monitor.gain, phones);
+    set(r.cueLevel.gain, Math.cos((blend * Math.PI) / 2));
+    set(r.mixLevel.gain, Math.sin((blend * Math.PI) / 2));
+  }
   [r, r.other].forEach((u, i) => {
     const d = r.reference ? newDeck(!i) : consoleMix[i];
     set(u.fader.gain, d.on ? d.level ** 2 * Math.sin(((i ? fadePosition : 1 - fadePosition) * Math.PI) / 2) : 0);
-    set(u.pfl.gain, d.cue ? 1 : 0);
-    set(u.trim.gain, dbAmp(d.trim));
-    for (const k of ['low', 'mid', 'high']) set(u[k].gain, d[k]);
+    if (!transition) {
+      set(u.pfl.gain, d.cue ? 1 : 0);
+      set(u.trim.gain, dbAmp(d.trim));
+      for (const k of ['mid', 'high']) set(u[k].gain, d[k]);
+    }
+    set(u.low.gain, d.low);
     set(u.hpf.frequency, 12 * 380 ** Math.max(0, d.filter));
     set(u.lpf.frequency, Math.min(r.x.sampleRate * 0.47, 21800 * 185 ** Math.min(0, d.filter)));
+    if (transition) return;
     set(u.room.gain, master.room);
     for (const g of u.feedback) set(g.gain, master.feedback);
   });
@@ -6233,8 +6547,17 @@ function hit(R, P, V, e, t, bar, pos, track) {
         break;
       }
       case 'rim':
-        osc('square', 1720)
-          .connect(fil('bandpass', 1800, 4))
+        if (o.color) {
+          const brush = gainNode(x, 0.65);
+          brush.gain.exponentialRampToValueAtTime(0.0001, t + 0.023);
+          noi()
+            .connect(fil('bandpass', 3080, 1))
+            .connect(brush)
+            .connect(mix);
+          osc('sine', 610).connect(gainNode(x, 0.56)).connect(mix);
+        }
+        osc(o.color ? 'triangle' : 'square', 1720 - (o.color ?? 0) * 840)
+          .connect(fil('bandpass', 1800 - (o.color ?? 0) * 820, 4))
           .connect(mix);
         end = env(0.001, 0.42, o.decay ?? 0.044);
         break;
@@ -6328,6 +6651,59 @@ function hit(R, P, V, e, t, bar, pos, track) {
         amp.linearRampToValueAtTime(wood ? 0.48 : 0.26, t + Math.min(d * 0.4, o.attack ?? (wood ? 0.0018 : 0.006)));
         amp.linearRampToValueAtTime(0, t + d);
         end = d;
+        break;
+      }
+      case 'dub': {
+        // A short, band-limited chord, with a rounded attack and detuned upper partial.
+        const d = o.decay ?? 0.4,
+          c = o.cut ?? 1900,
+          a = Math.min(d * 0.22, o.attack ?? 0.008),
+          width = o.width ?? 0.67;
+        const lp = fil('lowpass', 700, o.reso ?? 3),
+          bright = clamp(c * (e.velocity ?? 1), 380, 10400);
+        const color = o.color ?? 0.6;
+        for (const sign of [-1, 1]) {
+          const side = x.createStereoPanner();
+          side.pan.value = sign * width;
+          osc(sign < 0 ? 'sawtooth' : 'triangle', hz, sign * (2 + color * 6))
+            .connect(side)
+            .connect(lp);
+        }
+        osc('triangle', hz * 2, 3)
+          .connect(gainNode(x, color * 0.34))
+          .connect(lp);
+        lp.frequency.setValueAtTime(bright * 0.34, t);
+        lp.frequency.exponentialRampToValueAtTime(bright, t + a + 0.012);
+        lp.frequency.exponentialRampToValueAtTime(Math.max(140, bright * 0.19), t + d * 0.94);
+        lp.connect(fil('highpass', 185, -3)).connect(mix);
+        amp.setValueAtTime(0, t);
+        amp.linearRampToValueAtTime(0.255, t + a);
+        amp.exponentialRampToValueAtTime(0.125, t + d * 0.39);
+        amp.exponentialRampToValueAtTime(0.0002, t + d);
+        end = d;
+        break;
+      }
+      case 'haze': {
+        // A distant pitched layer. Its noise and upper partial drift across the stereo field.
+        const length = Math.min(9, dur),
+          c = o.cut ?? 1470;
+        for (const k of [-1, 1]) {
+          const side = x.createStereoPanner(),
+            f = fil('bandpass', Math.min(hz * 3, 4200), 3);
+          side.pan.value = k * (o.width ?? 0.8);
+          f.frequency.setValueAtTime(Math.max(220, c * (k > 0 ? 0.6 : 1)), t);
+          f.frequency.exponentialRampToValueAtTime(Math.max(220, c * (k > 0 ? 1 : 0.56)), t + length);
+          noi().connect(gainNode(x, 0.38)).connect(f);
+          osc('triangle', hz * (k > 0 ? 1 : 2), k * 5)
+            .connect(gainNode(x, 0.32))
+            .connect(f);
+          f.connect(side).connect(mix);
+        }
+        osc('sine', hz).connect(gainNode(x, 0.24)).connect(mix);
+        amp.setValueAtTime(0, t);
+        amp.linearRampToValueAtTime(0.23, t + length * 0.41);
+        end = length + (o.decay ?? 0.43);
+        amp.linearRampToValueAtTime(0, t + end);
         break;
       }
       case 'prism': {
@@ -6459,8 +6835,10 @@ function hit(R, P, V, e, t, bar, pos, track) {
           amp.linearRampToValueAtTime(0, t + end);
         } else {
           const d =
-            o.decay ??
-            { acid: Math.min(0.4, dur * 1.5), bass: Math.min(0.62, dur * 1.48), lead: 0.35, stab: 0.31 }[K];
+            bass && o.gate
+              ? Math.min(o.decay ?? 0.54, dur * o.gate)
+              : (o.decay ??
+                { acid: Math.min(0.4, dur * 1.5), bass: Math.min(0.62, dur * 1.48), lead: 0.35, stab: 0.31 }[K]);
           const a = Math.min(o.attack ?? 0.003, d * 0.4);
           f.frequency.setValueAtTime(cut(C * (acid ? 3.65 : 2.25)), t);
           f.frequency.exponentialRampToValueAtTime(cut(C * (acid ? 0.59 : 0.76)), t + d * 0.62);
@@ -6522,12 +6900,110 @@ let spans = new Map(),
   step = 1,
   job = 0;
 const CUR_ = '<u></u>';
+// The transport always reads A's tempo. Each editor has a separate draft.
+// Automatic following never changes the target underneath a typing performer.
+const tb = $('codeB'),
+  editTarget = $('editTarget');
+let editorSide = 0,
+  editorLines = [],
+  paintPending = true,
+  badB = -1,
+  bHistory = [],
+  dirtyB = false;
+function editorVisible() {
+  return $('surface').contains($('editor'));
+}
+function editB() {
+  return editorSide === 1 && editorVisible();
+}
+function syncEditor(force = false) {
+  if (!editorVisible()) {
+    paintPending = true;
+    return;
+  }
+  const autoSide = editTarget.value === 'auto';
+  const i = autoSide ? ([ta, tb].includes(document.activeElement) ? editorSide : masterSide()) : +editTarget.value;
+  if (!force && !paintPending && i === editorSide) return;
+  editorSide = i;
+  ta.hidden = !!i;
+  tb.hidden = !i;
+  if (!dirtyB && tb.value !== (queuedB || deckB).code) tb.value = (queuedB || deckB).code;
+  $('auto').hidden = !!i;
+  editTarget.options[0].text = 'Mix · ' + names[i];
+  $('editor').dataset.side = i;
+  paint();
+  updateState();
+}
+editTarget.onchange = () => syncEditor(true);
+function rememberB() {
+  if (bHistory.at(-1) !== tb.value) bHistory.push(tb.value);
+  if (bHistory.length > 32) bHistory.shift();
+}
+function updateDraftB(text) {
+  tb.value = text;
+  dirtyB = text !== (queuedB || deckB).code;
+  badB = -1;
+  paint();
+  updateState();
+  saveSoon();
+}
+function cancelB() {
+  queuedB = null;
+  if (!dirtyB) updateDraftB(deckB.code);
+  renderScenes();
+  refreshStudio();
+  updateState();
+}
+function sendB() {
+  const code = tb.value;
+  try {
+    const p = compile(code);
+    if (!p.v.length) throw Error('Ajoute au moins une piste.');
+    const levels = Object.fromEntries(p.v.filter(v => deckB.mix[v.name]).map(v => [v.name, deckB.mix[v.name]]));
+    rememberB();
+    badB = -1;
+    dirtyB = false;
+    setB(code, 'Code B', structuredClone(levels));
+    say(queuedB ? 'B · envoi mesure ' + (queuedB.target + 1) : 'Code B chargé');
+  } catch (e) {
+    badB = e.line ?? 0;
+    say('B · ligne ' + (badB + 1) + ' · ' + e.message, true);
+  }
+  paint();
+  updateState();
+  saveSoon();
+}
+tb.onfocus = () => {
+  takeControl('Éditeur B');
+  freezeScore(1);
+};
+tb.oninput = () => updateDraftB(tb.value);
+function editorStateB() {
+  const queued = queuedB || marks.find(m => m.changeB && !m.changeB.generated)?.changeB;
+  const el = $('state');
+  el.className = badB >= 0 ? 'error' : queued || dirtyB ? 'dirty' : '';
+  el.textContent =
+    'B · ' +
+    (badB >= 0
+      ? 'Erreur ligne ' + (badB + 1)
+      : queued
+        ? 'Mes. ' + (queued.target + 1) + (dirtyB ? ' · modifié' : '')
+        : dirtyB
+          ? 'Brouillon'
+          : 'SYNC');
+  $('cancel').hidden = !queuedB;
+}
 function paint() {
+  if (!editorVisible()) {
+    paintPending = true;
+    return;
+  }
+  paintPending = false;
   let off = 0;
-  const L = ta.value.split('\n');
+  const L = (editorLines = (editorSide ? tb : ta).value.split('\n'));
   hl.innerHTML =
     L.map((l, li) => {
-      const at = caret >= off && caret <= off + l.length ? caret - off : -1;
+      const at = !editorSide && caret >= off && caret <= off + l.length ? caret - off : -1;
       off += l.length + 1;
       let h = '',
         i = 0;
@@ -6566,7 +7042,7 @@ function paint() {
       });
       if (cm >= 0) put(l.slice(cm), 'm');
       if (at == i) h += CUR_;
-      return `<span class="l${li == badLine ? ' bad' : ''}">${h || '&#8203;'}</span>`;
+      return `<span class="l${li == (editorSide ? badB : badLine) ? ' bad' : ''}">${h || '&#8203;'}</span>`;
     }).join('\n') + '\n';
   spans = new Map();
   hl.querySelectorAll('[data-k]').forEach(s => {
@@ -6790,12 +7266,20 @@ function commitB(data) {
   deckB = {
     code: data.code,
     P: data.P,
+    origin: data.agentEntry,
+    age: data.age,
     mix: data.mix
       ? structuredClone(data.mix)
       : Object.fromEntries(data.P.v.filter(v => deckB.mix[v.name]).map(v => [v.name, deckB.mix[v.name]])),
     name: data.name
   };
   scores[1] = data.score || null;
+  if (!dirtyB || tb.value === deckB.code) {
+    tb.value = deckB.code;
+    dirtyB = false;
+    badB = -1;
+  }
+  if (editB()) syncEditor(true);
   if (sceneDeck) renderScenes();
   refreshStudio(true);
   saveSoon();
@@ -6848,13 +7332,26 @@ function advance(now) {
   while (events.length && events[0].t <= now) {
     const { V, e, t, side } = events.shift();
     if (side) {
+      if (
+        editorSide &&
+        !calm &&
+        editorVisible() &&
+        V.raw === editorLines[V.line] &&
+        now - t < 0.18 &&
+        consoleMix[1].on &&
+        cross > 0 &&
+        audible(V.name, deckB.P, deckB.mix)
+      )
+        spans
+          .get(V.line + '|' + e.col)
+          ?.animate([{ background: '#75dfff', color: '#111' }, { background: 'transparent' }], { duration: 210 });
       if (V.kind === 'kick' && audible(V.name, deckB.P, deckB.mix) && consoleMix[1].on && cross > 0) energy.kick = 1;
       continue;
     }
     if (now - t > 0.18 || !consoleMix[0].on || cross >= 1 || !audible(V.name, live.P, mix)) continue;
     if (V.kind === 'kick') energy.kick = 1;
 
-    if (!calm && V.raw === ta.value.split('\n')[V.line])
+    if (!calm && editorVisible() && editorSide === 0 && V.raw === editorLines[V.line])
       spans.get(V.line + '|' + e.col)?.animate(
         [
           { background: '#bcfa55', color: '#111' },
@@ -6871,7 +7368,7 @@ function schedule() {
   advance(now - (R.x.outputLatency || 0));
   clockSet();
   if (!playing) return;
-  const horizon = now + (document.hidden ? 1.25 : 0.135);
+  const horizon = now + (document.hidden ? 1.25 : isDirecting() ? 0.21 : 0.135);
   // Skip missed hits after a long stall instead of playing a burst.
   if (nextTime < now - 2) {
     const bars = Math.floor((now - nextTime) / plan.dur) + 1;
@@ -7086,12 +7583,12 @@ $('rec').onclick = async () => {
 };
 function renderClock() {
   const i = playing ? Math.floor(atBeat) % 4 : 0;
-  $('measure').textContent = pad(curBar + 1, 3);
-  $('beat').textContent = i + 1;
+  putText('measure', pad(curBar + 1, 3));
+  putText('beat', String(i + 1));
   Array.from($('beats').children).forEach((el, n) => el.classList.toggle('on', n === i));
   if (playing) {
     const s = Math.max(0, Math.floor(R.x.currentTime - startTime));
-    $('elapsed').textContent = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(n => pad(n)).join(':');
+    putText('elapsed', [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(n => pad(n)).join(':'));
   }
 }
 const meterData = new Float32Array(2048),
@@ -7116,14 +7613,15 @@ function drawMeter() {
 
 /* ---------- Brouillon, envoi à la mesure et transport ---------- */
 const syncScroll = () => {
-  hl.scrollTop = $('gutter').scrollTop = ta.scrollTop;
-  hl.scrollLeft = ta.scrollLeft;
+  const area = editorSide ? tb : ta;
+  hl.scrollTop = $('gutter').scrollTop = area.scrollTop;
+  hl.scrollLeft = area.scrollLeft;
 };
 function scrollCaret() {
   ta.scrollTop = ta.scrollHeight;
   syncScroll();
 }
-ta.onscroll = syncScroll;
+ta.onscroll = tb.onscroll = syncScroll;
 function remember(text) {
   if (hist.at(-1) !== text) hist.push(text);
   if (hist.length > 60) hist.shift();
@@ -7137,7 +7635,7 @@ function draft(text, keep = true) {
   saveSoon();
 }
 function updateState() {
-  const waiting = pend || marks.find(m => m.change)?.data;
+  const waiting = pend || marks.find(m => m.change && !m.change.generated)?.data;
   const el = $('state'),
     dirty = ta.value !== live?.code;
   el.className = badLine >= 0 ? 'error' : waiting || dirty ? 'dirty' : '';
@@ -7151,10 +7649,11 @@ function updateState() {
           : icon('check') + 'Synchronisé';
   $('cancel').hidden = !pend;
   if (document.activeElement !== $('bpm')) $('bpm').value = waiting?.P.bpm ?? live?.P.bpm ?? 134;
+  if (editB()) editorStateB();
 }
 function commit(data, c = 0) {
   if (data.generated && ta.value === live.code) draft(data.code, false);
-  live = { code: data.code, P: data.P };
+  live = { code: data.code, P: data.P, origin: data.agentEntry, age: data.age };
   scores[0] = data.score || null;
   if (data.mix) mix = structuredClone(data.mix);
   selected = data.slot ?? scenes.findIndex(s => s.code === data.code);
@@ -7259,6 +7758,7 @@ async function pilot() {
 $('play').onclick = toggle;
 $('panic').onclick = () => stop(true);
 $('cancel').onclick = () => {
+  if (editB()) return cancelB();
   hand();
   cancel();
 };
@@ -7270,10 +7770,18 @@ $('auto').onclick = () => {
   }
 };
 $('run').onclick = () => {
+  if (editB()) return sendB();
   hand();
   evaluate();
 };
 $('mut').onclick = () => {
+  if (editB()) {
+    takeControl();
+    freezeScore(1);
+    rememberB();
+    updateDraftB(mutate(tb.value));
+    return;
+  }
   hand();
   const t = mutate(ta.value);
   if (t !== ta.value) {
@@ -7282,6 +7790,14 @@ $('mut').onclick = () => {
   } else say('Aucune variation disponible.');
 };
 $('undo').onclick = () => {
+  if (editB()) {
+    takeControl();
+    freezeScore(1);
+    if (queuedB) cancelB();
+    while (bHistory.at(-1) === tb.value) bHistory.pop();
+    updateDraftB(bHistory.pop() ?? deckB.code);
+    return;
+  }
   hand();
   if (pend) cancel();
   while (hist.length && hist.at(-1) === ta.value) hist.pop();
@@ -7296,13 +7812,20 @@ ta.oninput = () => {
   updateState();
   saveSoon();
 };
-function muteLine() {
-  const lines = ta.value.split('\n'),
-    i = ta.value.slice(0, ta.selectionStart).split('\n').length - 1;
+function muteLine(area = ta) {
+  const lines = area.value.split('\n'),
+    i = area.value.slice(0, area.selectionStart).split('\n').length - 1;
   if (!/^\s*_?[a-z]+\d*\s+"/.test(lines[i])) return;
-  const old = ta.selectionStart,
+  const old = area.selectionStart,
     unset = /^\s*_/.test(lines[i]);
   lines[i] = lines[i].replace(/^(\s*)_?/, '$1' + (unset ? '' : '_'));
+  if (area === tb) {
+    rememberB();
+    updateDraftB(lines.join('\n'));
+    tb.setSelectionRange(old + (unset ? -1 : 1), old + (unset ? -1 : 1));
+    sendB();
+    return;
+  }
   draft(lines.join('\n'));
   ta.setSelectionRange(old + (unset ? -1 : 1), old + (unset ? -1 : 1));
   evaluate();
@@ -7351,6 +7874,8 @@ $('menu').onclick = () => {
   $('session').showModal();
 };
 function showDraft() {
+  editTarget.value = '0';
+  syncEditor(true);
   if (panelEdit) toggleEditing(false);
   if (!$('surface').contains($('editor'))) maximize('editor');
 }
@@ -7406,6 +7931,20 @@ function hotkey(e) {
     takeControl('Clavier');
     return;
   }
+  if (
+    showRun &&
+    !isDirecting() &&
+    e.shiftKey &&
+    !e.ctrlKey &&
+    !e.metaKey &&
+    !e.altKey &&
+    e.key.toLowerCase() === 'm' &&
+    !e.target.matches?.('textarea,input:not([type=range]),select')
+  ) {
+    e.preventDefault();
+    startSet();
+    return;
+  }
   if (e.key === 'Escape') {
     if (!document.querySelector('dialog[open]') && !document.fullscreenElement) stop(true);
     return;
@@ -7419,7 +7958,8 @@ function hotkey(e) {
   if (e.ctrlKey || e.metaKey) {
     if (e.key === 'Enter') $('run').click();
     else if (e.key === '.') toggle();
-    else if (e.key.toLowerCase() === 'm' && document.activeElement === ta) muteLine();
+    else if (e.key.toLowerCase() === 'm' && [ta, tb].includes(document.activeElement))
+      muteLine(document.activeElement);
     else return;
   } else if (e.altKey && /^Digit[1-6]$/.test(e.code)) launchToTarget(+e.code.slice(-1) - 1);
   else if (e.target.matches?.('input,textarea,select')) return;
@@ -7479,6 +8019,15 @@ function launchToTarget(i) {
 function renderScenes() {
   const chosen = sceneDeck ? scenes.findIndex(s => s.code === deckB.code) : selected;
   const root = $('scenes');
+  const fingerprint = JSON.stringify([
+    chosen,
+    sceneDeck,
+    pend?.slot,
+    queuedB?.code,
+    scenes.map(s => [s.name, s.code])
+  ]);
+  if (fingerprint === root._signature) return;
+  root._signature = fingerprint;
   root.replaceChildren();
   scenes.forEach((s, i) => {
     const el = document.createElement('div'),
@@ -8227,8 +8776,11 @@ let lastFrame = -1e4,
   lastClock = -1e4,
   fpsStart = 0,
   frames = 0;
+let previewScale = 1,
+  lightFrames = 0,
+  heavyFrames = 0;
 function paintPreview(now) {
-  const d = Math.min(1.5, devicePixelRatio),
+  const d = Math.min(1.5, devicePixelRatio) * (document.fullscreenElement === $('view') ? 1 : previewScale),
     w = Math.round(canvas.clientWidth * d),
     h = Math.round(canvas.clientHeight * d);
   if (!w || !h) return;
@@ -8271,7 +8823,26 @@ function frame(now) {
   if (link?.ready) sendLinkState(now);
   frames++;
   if (now - fpsStart >= 1000) {
-    $('fps').textContent = Math.round((frames * 1000) / (now - fpsStart)) + ' fps';
+    const measured = (frames * 1000) / (now - fpsStart);
+    // Reduce the preview buffer alone. Projectors, video links and audio keep their settings.
+    if (!playing || !canvas.clientWidth) {
+      previewScale = 1;
+      heavyFrames = lightFrames = 0;
+    } else if (document.visibilityState === 'visible' && !document.fullscreenElement) {
+      heavyFrames = measured < rate * 0.75 ? heavyFrames + 1 : 0;
+      lightFrames = measured > rate * 0.92 ? lightFrames + 1 : 0;
+      if (heavyFrames >= 2 && previewScale > 0.6) {
+        previewScale = +(previewScale - 0.2).toFixed(1);
+        heavyFrames = 0;
+      }
+      if (lightFrames >= 10 && previewScale < 1) {
+        previewScale = +(previewScale + 0.2).toFixed(1);
+        lightFrames = 0;
+      }
+    }
+    $('fps').textContent =
+      Math.round(measured) + ' fps' + (previewScale < 1 ? ' · ' + Math.round(previewScale * 100) + ' %' : '');
+    $('fps').title = 'Fréquence et résolution interne de l’aperçu. Sorties vidéo indépendantes.';
     fpsStart = now;
     frames = 0;
     updateOutputStats();
@@ -9120,6 +9691,8 @@ const onDeck = i => (i ? deckB : live),
 let bank = [0, 0],
   pickup = new Map();
 function soundEdit() {
+  syncEditor();
+  if (showRun && !isDirecting()) updateSetView();
   applySound();
   saveSoon();
   refreshStudio();
@@ -9237,6 +9810,7 @@ function pick(tag, v, current, run) {
     Math.abs(v - current) < 0.025 ||
     (prev !== undefined && ((v - current) * (prev - current) <= 0 || Math.abs(prev - current) < 0.015))
   ) {
+    if (showRun && !isDirecting() && showRun.reason?.includes('rejoins')) showRun.reason = 'FLX4 · ' + tag;
     run(v);
     $('flxStatus').textContent = 'FLX4 · ' + tag + ' · ' + Math.round(v * 100) + ' %';
   } else {
@@ -9318,7 +9892,7 @@ function saveStudio() {
     mixers: consoleMix.map(d => ({ ...d, cue: false })),
     sound,
     cross,
-    b: { name: deckB.name, code: deckB.code, mix: deckB.mix }
+    b: { name: deckB.name, code: deckB.code, mix: deckB.mix, ...(dirtyB ? { draft: tb.value } : {}) }
   };
 }
 function validateStudio(s, assert, checkMix, num) {
@@ -9333,6 +9907,7 @@ function validateStudio(s, assert, checkMix, num) {
     'console'
   );
   assert(typeof s.b?.name === 'string' && s.b.name.length <= 40 && typeof s.b.code === 'string', 'platine B');
+  if (s.b.draft !== undefined) assert(typeof s.b.draft === 'string' && s.b.draft.length <= 32000, 'brouillon B');
   compile(s.b.code);
   checkMix(s.b.mix);
   if (s.showList !== undefined) checkSetPlan(s.showList);
@@ -9377,6 +9952,11 @@ function restoreStudio(s) {
   flxStrip.fill(null);
   kits.forEach(kit => kit.clear());
   deckB = s ? { ...s.b, P: compile(s.b.code) } : { ...structuredClone(DEFAULTS[1]), P: compile(DEFAULTS[1].code) };
+  tb.value = s?.b.draft ?? deckB.code;
+  dirtyB = tb.value !== deckB.code;
+  badB = -1;
+  bHistory = [];
+  editTarget.value = 'auto';
   consoleMix = s ? s.mixers.map(d => ({ ...d, cue: false })) : [newDeck(true), newDeck(false)];
   cross = s?.cross ?? 0;
   sound = s?.sound ?? newMaster();
@@ -9872,7 +10452,401 @@ function streamFor(r, i, offset = 0) {
   n = Math.imul(n ^ (n >>> 16), 0x7feb352d);
   return seeded(n ^ (n >>> 15));
 }
+/* A set of related club studies. Every study writes the same editable language
+   as the live coder, so monitoring, the stage, MIDI and offline renders agree. */
+const studies = {
+  roDub: {
+    label: 'București · deep dub',
+    bpm: 124,
+    mode: 'dorian',
+    root: 'd',
+    swing: 0.32,
+    seed: 413,
+    sections: ['Seuil', 'Pulsation', 'Empreinte', 'Échos', 'Suspension', 'Retour', 'Entrelacs', 'Sillage'],
+    titles: ['Calcar', 'Nisip', 'Sticlă', 'Umbră', 'Izvor', 'Lemn', 'Zori', 'Vapori', 'Ploaie', 'Lună', 'Mal', 'Lac'],
+    chords: [
+      [0, 0, 3, 0],
+      [0, 3, 0, 6],
+      [0, 0, 2, 3],
+      [0, 6, 3, 0],
+      [0, 4, 3, 6]
+    ],
+    hook: [null, 0, null, 4, null, null, 2, null],
+    length: 256,
+    blend: 'dub',
+    feel: 63,
+    note: 'București · 124 BPM. Motif discret, basse en contretemps et relais dub sur 32 mesures. Les quatre accords et les huit pas restent éditables.',
+    prompt:
+      'Reste en roDub. Centre le set sur un pédalier dorien, évite de changer la tonique à chaque disque. Garde 2 à 4 notes par motif, du silence, des réponses syncopées, une progression lente et des entrées dub. Conserve le tempo et les longueurs proposées.',
+    harmony: roHarmony,
+    melody: roHook,
+    write: roPhrase,
+    plan: roPlan
+  }
+};
+Object.assign(styles, studies);
+function sectionLabel(r, part) {
+  return (studies[r.style]?.sections ?? parts)[part];
+}
+function titleOf(r) {
+  const study = studies[r.style];
+  return study ? study.titles[r.seed % study.titles.length] : styles[r.style].label;
+}
+function roHarmony(r) {
+  const roll = streamFor(r, 2, 511),
+    s = SC[r.mode].length;
+  const roots = [0, 0, 0, 2, 3, Math.min(4, s - 1), s - 1];
+  const pedal = roll(4) ? 0 : rollOf(roll, [3, s - 1]);
+  const p = [pedal, rollOf(roll, roots), rollOf(roll, roots), rollOf(roll, [0, s - 1, 3, 0, 2])];
+  if (p.every(n => n === pedal)) p[2] = pedal === 0 ? 3 : 0;
+  return p;
+}
+function roHook(r) {
+  const roll = streamFor(r, 3, 917),
+    s = SC[r.mode].length,
+    shape = rollOf(roll, [
+      '136',
+      '036',
+      '025',
+      '147',
+      '257',
+      '126',
+      '357',
+      '1467',
+      '046',
+      '1357',
+      '247',
+      '0356',
+      '1367',
+      '0247'
+    ]),
+    d = rollOf(roll, [0, 2, 4, s, s - 1]),
+    sign = roll(2) ? 1 : -1;
+  const cell = [d, d + sign * (1 + roll(3)), rollOf(roll, [0, 2, 3, 4, s - 1]), d];
+  const notes = Array(8).fill(null);
+  stepsOf(shape).forEach((n, j) => (notes[n] = cell[j]));
+  return notes;
+}
+function roPlan(count, seed, arc) {
+  const roll = seeded(seed),
+    result = [];
+  // A chain of neighbouring Dorian centres; move a fifth, stay or return home.
+  const home = rollOf(roll, [0, 2, 5, 7, 9]),
+    tonics = [0, 0, 7, 7, 0, 5, 5, 0];
+  let prev = 2;
+  for (let n = 0; n < count; n++) {
+    const t = n / (count - 1),
+      contour =
+        arc === 'rise'
+          ? 2 + 3 * t
+          : arc === 'peak'
+            ? 4 + (n % 4 === 2)
+            : 2 + 2.1 * Math.sin(Math.PI * t) + 0.7 * Math.sin(5 * Math.PI * t);
+    const energy = clamp(Math.round(contour), Math.max(1, prev - 1), Math.min(5, prev + 1));
+    const root = keysList[(home + tonics[n % 8]) % 12];
+    let number = 1 + roll(999980);
+    while (
+      result.some(x => x.seed === number) ||
+      result.slice(-3).some(x => x.seed % 12 === number % 12) ||
+      result.at(-1)?.seed % 3 === number % 3
+    )
+      number++;
+    result.push({
+      style: 'roDub',
+      seed: number,
+      root,
+      mode: 'dorian',
+      energy,
+      blend: 'dub',
+      feel: 58 + roll(14),
+      swing: 29 + roll(7),
+      variation: energy >= 4 ? 4 : 3
+    });
+    prev = energy;
+  }
+  return result;
+}
+function phraseWriter(r, part, cycle, pass, visu, duck) {
+  const spec = studies[r.style],
+    bars = Array.from({ length: 8 }, () => []);
+  const header = [
+    '// ' +
+      titleOf(r) +
+      ' · ' +
+      sectionLabel(r, part) +
+      ['', ' II', ' III', ' IV'][pass] +
+      ' · ' +
+      spec.label +
+      ' · ' +
+      r.seed,
+    'bpm ' + r.bpm,
+    'scale ' + r.root + ' ' + r.mode,
+    'swing ' + (r.swing ?? Math.round(spec.swing * 100)) / 100,
+    'duck ' + duck,
+    'visu ' + visu,
+    ''
+  ];
+  const pos = part * ((r.length ?? 64) / 64) + pass;
+  return {
+    pos,
+    bar: pos * 8,
+    first: pos === 0,
+    last: pos === (r.length ?? 64) / 8 - 1,
+    add: (i, notes, gate) => bars[i].push(pattern(notes, gate)),
+    finish: voices =>
+      header
+        .concat(
+          voices.map(
+            ([name, sound], i) =>
+              name + ' "<' + bars[i].join(' ') + '>" ' + sound + ' feel ' + (r.feel ?? spec.feel) / 100
+          )
+        )
+        .join('\n')
+  };
+}
+function roPhrase(r, part, cycle, pass) {
+  const { energy, mode, root } = r,
+    motion = r.variation ?? 3,
+    scale = SC[mode],
+    s = scale.length,
+    pitch = pc(root),
+    fifth = s === 5 ? 3 : 4,
+    third = s === 5 ? 1 : 2;
+  const air = part === 4,
+    busy = part === 6,
+    entrance = part === 0,
+    exit = part === 7;
+  const { pos, bar, first, last, add, finish } = phraseWriter(r, part, cycle, pass, 'ondes glacier', 0.46);
+  const drum = streamFor(r, 0, 41),
+    low = streamFor(r, 1, 45),
+    harmony = streamFor(r, 2, 46),
+    timbre = streamFor(r, 3, 47);
+  const hatSide = drum(2) ? 1 : -1,
+    rimCycle = rollOf(drum, [5, 7, 9]),
+    rimPhase = drum(rimCycle);
+  const cell = rollOf(low, [
+    '269d',
+    '36ae',
+    '16b',
+    '269',
+    '369e',
+    '256b',
+    '26bd',
+    '16ad',
+    '27a',
+    '369',
+    '26a',
+    '167b',
+    '37be',
+    '25ad',
+    '36af',
+    '269e',
+    '26de',
+    '36b'
+  ]);
+  const answer = rollOf(low, ['269e', '26b', '36ad', '26af', '26a', '37ae', '16ad', '269', '369f', '269d']);
+  const high = rollOf(low, [2, fifth, s, s, third]),
+    profile = familySeed(r, 1) % 3;
+  const comp = rollOf(harmony, ['2b', '69', '3a', '5e', '29', '6d', '1a', '79']),
+    lift = harmony(3);
+  const chordAt = (degree, shadow) => {
+    // Omit the bass note. Keep a close 7th/9th shell around middle C.
+    const degrees = s === 5 ? [1, 3, 4] : shadow ? [2, 4, 6] : [2, 6, 8];
+    return degrees.map((d, j) => register(scale, degree + d, 5 - pitch + (lift === j ? 5 : 0))).sort((a, b) => a - b);
+  };
+  const motif = r.hook.flatMap((v, n) => (v === null ? [] : [[n, v]]));
+  const echo = [],
+    tone = [],
+    touch = [],
+    airLevel = [0.35, 0.54, 0.71, 0.82, 0.64, 0.78, 0.94, 0.38][part];
+  const baseFilter = 800 + harmony(1150),
+    colour = 0.27 + harmony(46) / 100;
+  const cutBar = 2 + timbre(4),
+    accent = low(2) ? 1 : -1;
+  const unwind = pos % 4 === 3 && motion > 1,
+    halfOpen = pass % 2 === 1,
+    turn = (part === 3 && halfOpen) || (air && pass % 2 === 0);
+  const dubOffset = (lift + pos) % 4,
+    phrasePhase = (pos + cycle) % 4;
+  const pocket = drum(3),
+    hatTone = 9900 + drum(3500),
+    snap = drum(4);
+  const breaths = [],
+    envelope = [],
+    replies = [];
+  for (let b = 0; b < 8; b++) {
+    const z = bar + b,
+      odd = b % 2,
+      end = b === 7,
+      pair = b >> 1,
+      chord = r.chords[pair],
+      dice = streamFor(r, 0, 213 + z + cycle * 257),
+      run = streamFor(r, 1, 213 + z + cycle * 257);
+    const shadow = air && b < 4,
+      open = energy >= 4 || busy,
+      thin = (first && b < 4) || (last && b >= 4);
+    const pull = (end && (part === 3 || part === 5) && motion >= 2) || (air && b === 3);
+    const kick = [0, 4, 8, 12].filter(n => !(pull && n === 12) && !(last && end && n >= 8)).map(n => [n, 'x']);
+    if (!thin && busy && end && motion > 3) kick.push([15, 'o']);
+    add(0, kick);
+    const back =
+      thin || shadow || (entrance && !halfOpen && b < 2)
+        ? []
+        : [
+            [4, (b + pocket) % 4 === 1 ? 'o' : 'x'],
+            [12, odd && (motion === 1 || turn) ? 'o' : 'x']
+          ];
+    if (!thin && (part === 2 || busy) && (b + snap) % 4 === 2 && motion >= 2) back.push([3, 'o']);
+    if ((unwind && b === 6) || (turn && b === 5)) back.length = 0;
+    if (!thin && !shadow && b % 4 === 2 && motion > 1) back.push([hatSide > 0 ? 11 : 7, 'o']);
+    if (pull) back.splice(1);
+    add(1, back);
+    const hats = [];
+    for (const n of [2, 6, 10, 14]) {
+      if (((shadow || thin) && n % 8 === 6) || (pull && n === 14)) continue;
+      hats.push([n, n === 10 && odd && energy <= 3 ? 'o' : 'x']);
+      if (!shadow && !thin && (n === 6 || open) && dice(8) < motion) hats.push([n + 1, 'o']);
+      if (!shadow && !thin && n === 10 && odd && motion > 1) hats.push([9, 'x']);
+      if (!thin && !shadow && n === 2 && pocket === 1 && open) hats.push([0, 'o']);
+    }
+    add(2, hats);
+    // One two-bar bass idea per title. Keep the fundamental at 39–77 Hz.
+    const bass = [],
+      positions = stepsOf(odd ? answer : cell);
+    const pedal = register(scale, chord, 4 - pitch);
+    // A tide lasting four phrases, with a short pickup in the last one.
+    if (motion > 1 && phrasePhase === 2 && b % 4 === 3) positions.push(13);
+    if (motion > 1 && phrasePhase === 1 && b % 4 === 2) positions.splice(-1, 1);
+    if (unwind && b === 5) positions.splice(1);
+    if (motion >= 3 && b === 2 && profile === 2) positions.push(7);
+    if (part === 3 && halfOpen && b === 7) positions.splice(1);
+    breaths.push((0.73 + Math.sin(z * 0.37) * 0.048 - (shadow ? 0.095 : 0)).toFixed(3));
+    envelope.push(Math.round((290 + energy * 44) * (1 + 0.31 * Math.sin(0.34 * z + profile))));
+    if (!thin && !shadow && end && motion > 1) positions.push(run(2) ? 14 : 15);
+    if (!thin && odd && motion > 2 && run(5) < motion) positions.push(1 + run(7) * 2);
+    let head = 0;
+    for (const n of [...new Set(positions)].sort((a, b) => a - b)) {
+      if (((thin || shadow) && head++ % 2) || (pull && n >= 11) || (last && end && n >= 8)) continue;
+      let d = pedal;
+      if (bass.length && n >= 9 && n < 13 && (odd || profile === 1)) d += high;
+      if (n >= 13 && odd && b % 4 === 3 && motion >= 2)
+        d = register(scale, r.chords[(pair + 1) % 4] + (run(2) ? -1 : 1), 4 - pitch);
+      if (!thin && motion >= 3 && phrasePhase === 3 && n >= 13 && b % 4 === 1) d += accent;
+      if (scalePitch(scale, d) + pitch > 20) d -= s;
+      bass.push([n, d]);
+    }
+    add(3, bass, profile === 0 ? 2 : profile === 1 ? 4 : 3);
+    const stab = [],
+      voices = chordAt(chord, odd && pair % 2);
+    const throwIt = (b === 2 + dubOffset || b === 6) && part !== 0;
+    if (
+      !thin &&
+      !(exit && odd) &&
+      !(part === 1 && b % 4 === 0) &&
+      (air || !odd || b === cutBar || (busy && energy > 2)) &&
+      !(turn && b === 3) &&
+      !(pass === 2 && b === 0)
+    ) {
+      if (halfOpen && b === 3 && motion > 2) stab.push([1, '[' + voices.slice(1).join(',') + ']']);
+      const steps = stepsOf(comp),
+        n = steps[odd ? 1 : 0];
+      stab.push([n, '[' + voices.join(',') + ']']);
+      if ((throwIt || busy) && !odd && n < 7 && motion > 1)
+        stab.push([steps[1], '[' + voices.slice(1).join(',') + ']']);
+    }
+    add(4, stab, 3);
+    echo.push(throwIt ? 1 : air ? 0.74 : odd ? 0.48 : 0.29);
+    tone.push(
+      Math.round(
+        (baseFilter + energy * 165) * airLevel * (1 + 0.3 * Math.sin(0.44 * z + lift)) + (throwIt ? 660 : 210)
+      )
+    );
+    // A dry wooden answer in the holes, including a single displaced reply.
+    const wood = [];
+    if (
+      !entrance &&
+      !exit &&
+      (b === 1 || b === cutBar || (busy && b === 7) || (part === 2 && b === 3) || (pass === 2 && b === 5))
+    ) {
+      for (const [j, [n, value]] of motif.entries()) {
+        const step = n * 2 + (j === 1 && b === cutBar && motion >= 3 ? 1 : 0);
+        if (
+          (turn && j > 0) ||
+          (part === 1 && j > 1) ||
+          (pull && step >= 12) ||
+          stab.some(([t]) => Math.abs(t - step) < 2)
+        )
+          continue;
+        const d = register(scale, chord + value + (b === 7 && j === 0 ? 1 : 0), -5 - pitch);
+        wood.push([step, d]);
+      }
+    }
+    if (unwind && b === 6 && !exit && !entrance) wood.push([11, voices.at(-1) - s], [14, voices[1]]);
+    replies.push((0.36 + timbre(23) * 0.01).toFixed(2));
+    add(5, wood, 2);
+    const mist = !thin && (b === 0 || b === 4 || (air && odd) || (part === 3 && b === 6));
+    add(6, mist ? [[0, voices[1] + s]] : [], 16);
+    const rim = [];
+    if (!thin)
+      for (let step = 0; step < 16; step++) {
+        if ((z * 16 + step + rimPhase + cycle) % rimCycle !== 0 || step % 4 === 0 || (pull && step >= 12)) continue;
+        if (step % 4 === 2 && dice(3)) continue;
+        rim.push([step, dice(5) < (shadow ? 1 : energy) ? 'x' : 'o']);
+      }
+    if (!thin && b === cutBar && motion >= 3) rim.push([11, 'o'], [13, 'x']);
+    if (!thin && odd && open) rim.push([pocket === 0 ? 5 : 3, 'o']);
+    if (!thin && b === 4 && halfOpen) rim.push([7, 'x'], [9, 'o'], [10, 'o']);
+    add(7, rim);
+    touch.push((0.28 + 0.047 * energy + (b === cutBar ? 0.09 : 0)).toFixed(2));
+  }
+  const tune = [-1.36, 0.64, -0.28, 1.25][pitch % 4],
+    color = [0.14, 0.31, 0.22][profile];
+  const param = values => '"<' + values.join(' ') + '>"';
+  return finish([
+    ['kick', 'punch .48 decay ' + (0.263 + drum(45) / 1000).toFixed(3) + ' tune ' + tune + ' dist .095 gain .86'],
+    ['clap', 'gain .52 decay .11..0.18/8 cut 5700..9200/4 room .19 pan .057 pocket .5'],
+    [
+      'hat',
+      'gain "[.34 .44 .55 .37 .33 .39 .46 .28]*2" pocket 1.12 cut ' +
+        hatTone +
+        ' pan ' +
+        0.13 * hatSide +
+        ' decay .059..0.118/4'
+    ],
+    [
+      'bass',
+      'gain ' +
+        param(breaths) +
+        ' color ' +
+        color +
+        ' cut ' +
+        param(envelope) +
+        ' dist .064 gate .88 decay .42 pocket .64'
+    ],
+    [
+      'dub',
+      'gain .96 cut ' +
+        param(tone) +
+        ' decay ' +
+        (air ? 0.68 : 0.39) +
+        ' width .89 color ' +
+        colour +
+        ' room .53 delay ' +
+        param(echo)
+    ],
+    [
+      'wood',
+      'gain ' + param(replies) + ' decay .15..0.29/4' + ' cut 2650 pan ' + -0.16 * hatSide + ' delay .48 room .36'
+    ],
+    ['haze', 'gain ' + (air ? 0.92 : 0.68) + ' decay .94 cut 750..2150/8 width .92 room .77 delay .13'],
+    [
+      'rim',
+      'gain ' + param(touch) + ' color .6 decay .059 cut 6800 room .31 delay .22 pocket 1.26 pan ' + -0.27 * hatSide
+    ]
+  ]);
+}
 function progression(r) {
+  if (studies[r.style]) return studies[r.style].harmony(r);
   const roll = streamFor(r, 2),
     pool = styles[r.style].chords,
     scale = SC[r.mode];
@@ -9888,6 +10862,7 @@ function progression(r) {
   return p.map(d => d % scale.length);
 }
 function writeHook(r) {
+  if (studies[r.style]) return studies[r.style].melody(r);
   const roll = streamFor(r, 3),
     s = SC[r.mode].length,
     acid = r.style === 'acid',
@@ -9959,7 +10934,7 @@ function checkRecipe(r) {
     ('swing' in r && !int(r.swing, 0, 65)) ||
     ('feel' in r && !int(r.feel, 0, 100)) ||
     ('variation' in r && !int(r.variation, 1, 5)) ||
-    ('length' in r && ![64, 128].includes(r.length)) ||
+    ('length' in r && ![64, 128, 256].includes(r.length)) ||
     Object.keys(r).some(k => !fields.includes(k))
   )
     throw Error('Partition invalide · vérifie les réglages, les 4 accords et les 8 pas du motif.');
@@ -10193,6 +11168,7 @@ function leadLine(r, section, b, degree) {
   return notes;
 }
 function scoreCode(r, part = 1, round = 0, second = 0) {
+  if (studies[r.style]) return studies[r.style].write(r, part, round, second);
   const { style, energy } = r,
     spec = styles[style],
     g = grooves[style],
@@ -10201,7 +11177,7 @@ function scoreCode(r, part = 1, round = 0, second = 0) {
     outro = part === 7,
     quiet = part === 4,
     peak = part === 5 || part === 6;
-  const extended = r.length === 128,
+  const extended = r.length >= 128,
     rise = part === 3 && (!extended || second),
     turn = r.variation ?? 3;
   const segment = {
@@ -10298,7 +11274,7 @@ function scoreCode(r, part = 1, round = 0, second = 0) {
     acid: 'gain .78 cut 330..' + Math.floor(glow * 0.58) + '/8 delay .32 room .24 reso 10 dist .18'
   };
   return [
-    '// ' + spec.label + ' · ' + parts[part] + (second ? ' II' : '') + ' · ' + r.seed,
+    '// ' + spec.label + ' · ' + parts[part] + ['', ' II', ' III', ' IV'][second] + ' · ' + r.seed,
     'bpm ' + r.bpm,
     'scale ' + r.root + ' ' + r.mode,
     'swing ' + swing / 100,
@@ -10365,12 +11341,12 @@ function scoreCode(r, part = 1, round = 0, second = 0) {
   ].join('\n');
 }
 function phraseAt(r, index) {
-  const width = r.length === 128 ? 2 : 1;
+  const width = (r.length ?? 64) / 64;
   return { part: Math.floor(index / width) % 8, round: Math.floor(index / (8 * width)), second: index % width };
 }
 function scoreName(score, bar) {
   const pos = phraseAt(score.recipe, score.part + Math.max(0, Math.floor((bar - score.start) / 8)));
-  return parts[pos.part] + (pos.second ? ' II' : '');
+  return sectionLabel(score.recipe, pos.part) + ['', ' II', ' III', ' IV'][pos.second];
 }
 function phraseCode(r, index) {
   const { part, round, second } = phraseAt(r, index);
@@ -10570,7 +11546,11 @@ function refreshRecipe() {
   $('motionRead').textContent = r.variation + ' / 5';
   $('swingRead').textContent = r.swing + ' %';
   $('feelRead').textContent = r.feel + ' %';
-  $('currentSection').textContent = parts[part];
+  $('currentSection').textContent = sectionLabel(r, part);
+  for (const [i, b] of [...$('partGrid').children].entries()) {
+    const label = sectionLabel(r, i);
+    if (b.textContent !== label) b.textContent = $('partGen').options[i].text = label;
+  }
   $('genPreview').textContent = 'Mes. ' + (1 + (part * r.length) / 8) + ' – ' + (8 + (part * r.length) / 8);
   const seconds = Math.round((r.length * 240) / r.bpm);
   $('songLength').textContent = Math.floor(seconds / 60) + ' min ' + String(seconds % 60).padStart(2, '0') + ' s';
@@ -10591,6 +11571,7 @@ function refreshRecipe() {
 const examples = { house: 218, pulse: 287, acid: 224, breaks: 221, garage: 203, liquid: 219, afro: 239, dusk: 335 };
 function initComposer() {
   bindComposer();
+  for (const [id, spec] of Object.entries(studies)) examples[id] = spec.seed;
   for (const [style, seed] of Object.entries(examples))
     $('songDemo').add(new Option(styles[style].label + ' · ' + seed, style));
   $('songDemo').onchange = () => {
@@ -10602,8 +11583,8 @@ function initComposer() {
     $('seed').value = examples[style];
     $('driveGen').value = style === 'dusk' ? 3 : 4;
     $('motionGen').value = 3;
-    $('feelGen').value = 54;
-    $('formGen').value = 64;
+    $('feelGen').value = studies[style]?.feel ?? 54;
+    $('formGen').value = studies[style]?.length ?? 64;
     $('partGen').value = '2';
     $('songDemo').value = '';
     refreshRecipe();
@@ -10654,12 +11635,14 @@ function initComposer() {
     $('scaleGen').value = spec.mode;
     $('tempoGen').value = spec.bpm;
     $('swingGen').value = Math.round(spec.swing * 100);
+    $('formGen').value = spec.length ?? 64;
+    $('feelGen').value = spec.feel ?? 54;
     for (let i = 0; i < 4; i++) {
       freeGroup(i);
       locks[i] = false;
     }
     refreshRecipe();
-    studioNote('Nouveau style · tempo, tonalité, swing et familles réinitialisés.');
+    studioNote(spec.note || 'Nouveau style · tempo, tonalité, swing et familles réinitialisés.');
   };
   for (const id of [
     'keyGen',
@@ -10743,7 +11726,11 @@ function bindComposer() {
     }
     useScore(side, recipeFromControls(), $('scoreMode').value === 'cycle');
     say(
-      'Composition sur ' + names[side] + ' · ' + parts[+$('partGen').value] + (playing ? ' · en attente' : ' · prête')
+      'Composition sur ' +
+        names[side] +
+        ' · ' +
+        sectionLabel(recipeFromControls(), +$('partGen').value) +
+        (playing ? ' · en attente' : ' · prête')
     );
   };
   midiAction('musicIdea', 'Composer · Nouvelle idée', false, () => $('reroll').click());
@@ -10773,7 +11760,7 @@ function bindComposer() {
   midiAction('musicNext', 'Composer · Section suivante', false, () => {
     $('partGen').value = (+$('partGen').value + 1) % 8;
     refreshRecipe();
-    say('Section prête · ' + parts[+$('partGen').value]);
+    say('Section prête · ' + sectionLabel(recipeFromControls(), +$('partGen').value));
   });
   for (const side of [0, 1])
     midiAction('musicLoad' + side, 'Composer · Charger sur ' + names[side], false, () => load(side));
@@ -10924,7 +11911,7 @@ function midiSong(song) {
   meta(0, 0, 3, text('Tripudium ' + r.seed));
   meta(0, 0, 81, be(Math.round(60000000 / r.bpm), 3));
   meta(0, 0, 88, [4, 2, 24, 8]);
-  const drums = { kick: 36, snare: 38, clap: 39, hat: 42, open: 46, conga: 64 };
+  const drums = { kick: 36, snare: 38, clap: 39, hat: 42, open: 46, rim: 37, conga: 64 };
   const programs = {
     bass: 38,
     keys: 0,
@@ -10935,7 +11922,9 @@ function midiSong(song) {
     wood: 12,
     acid: 80,
     fm: 11,
-    pad: 89
+    pad: 89,
+    dub: 89,
+    haze: 95
   };
   song.programs[0].v.forEach((v, i) => {
     meta(i + 1, 0, 3, text(v.name));
@@ -10947,7 +11936,11 @@ function midiSong(song) {
         0,
         b * barTicks,
         6,
-        text(song.programs.length === 1 ? parts[song.part ?? 0] : scoreName({ recipe: r, start: 0, part: 0 }, b))
+        text(
+          song.programs.length === 1
+            ? sectionLabel(r, song.part ?? 0)
+            : scoreName({ recipe: r, start: 0, part: 0 }, b)
+        )
       );
     visitMeasure(song, b, (p, v, e, i) => {
       const drum = DR.includes(v.kind),
@@ -11034,8 +12027,9 @@ const setRoutes = {
   dusk: { title: 'Downtempo', tempo: 94, pool: ['dusk'] },
   writer: { title: 'Depuis Composer', pool: [] }
 };
-const blends = { long: 'Fondu · 16', filter: 'Filtre · 8', swap: 'Basses · 8' };
-const overlap = track => (track.blend === 'long' ? 16 : 8);
+for (const [id, v] of Object.entries(studies)) setRoutes[id] = { title: v.label, tempo: v.bpm, pool: [id] };
+const blends = { dub: 'Dub · 32', long: 'Fondu · 16', filter: 'Filtre · 8', swap: 'Basses · 8' };
+const overlap = track => (track.blend === 'dub' ? 32 : track.blend === 'long' ? 16 : 8);
 let showList = null,
   showRun = null;
 const isDirecting = () => !!showRun?.active;
@@ -11048,7 +12042,7 @@ function setRecipe(list, entry, round = 0) {
   const r = {
     mode: styles[fields.style].mode,
     variation: 3,
-    feel: 54,
+    feel: studies[fields.style]?.feel ?? 54,
     ...fields,
     bpm: list.bpm,
     length: list.length
@@ -11072,12 +12066,12 @@ function checkSetPlan(list) {
     !Number.isInteger(list.bpm) ||
     list.bpm < 70 ||
     list.bpm > 190 ||
-    ![64, 128].includes(list.length) ||
+    ![64, 128, 256].includes(list.length) ||
     !Array.isArray(list.tracks) ||
     list.tracks.length < 2 ||
     list.tracks.length > 32
   )
-    throw Error('Prévois 2 à 32 titres, 64 ou 128 mesures et un tempo de 70 à 190 BPM.');
+    throw Error('Prévois 2 à 32 titres, 64, 128 ou 256 mesures et un tempo de 70 à 190 BPM.');
   const keys = 'style seed root mode energy blend hook chords variation feel swing lanes'.split(' ');
   for (const [index, item] of list.tracks.entries()) {
     try {
@@ -11118,6 +12112,7 @@ function parseSetPlan(text) {
   );
 }
 function buildSet(route, count, bpm, length, seed, arc) {
+  if (studies[route]) return checkSetPlan({ bpm, length, tracks: studies[route].plan(count, seed, arc) });
   const roll = seeded(seed),
     base = recipeFromControls(),
     fromWriter = route === 'writer';
@@ -11142,7 +12137,7 @@ function buildSet(route, count, bpm, length, seed, arc) {
     const style = !n ? pool[0] : options.length ? rollOf(roll, options) : pool[0];
     let blend = energy > previous ? 'swap' : energy < previous ? 'long' : 'filter';
     if (n > 1 && tracks[n - 1].blend === blend) {
-      const other = Object.keys(blends).filter(k => k !== blend && k !== tracks[n - 2].blend);
+      const other = ['long', 'filter', 'swap'].filter(k => k !== blend && k !== tracks[n - 2].blend);
       blend = rollOf(roll, other);
     }
     const item = {
@@ -11180,6 +12175,7 @@ function setTimeline(list, start, side, first = 0, round = 0, join = false) {
   return entries;
 }
 function locateSet(run, bar) {
+  if (run.join && bar < run.join.until) return { index: -1, next: run.entries[0], blending: false };
   let index = run.entries.findLastIndex(e => e.start <= bar);
   const item = run.entries[index],
     next = run.entries[index + 1],
@@ -11190,7 +12186,7 @@ function endMeasure(run) {
   return run.entries.at(-1).start + run.list.length;
 }
 function extendSet(run, bar) {
-  if (!run.repeat || bar < endMeasure(run) - 32) return;
+  if (!run.repeat || bar < endMeasure(run) - (run.list.tracks[0].blend === 'dub' ? 40 : 32)) return;
   const tail = run.entries.at(-1);
   const start = endMeasure(run) - overlap(run.list.tracks[0]);
   run.entries = run.entries
@@ -11204,7 +12200,7 @@ function writeSetPhrase(entry, bar) {
     r = entry.recipe,
     section = phraseAt(r, age / 8);
   const part = section.part;
-  const intensity = [-1, 0, 0, 1, -1, 0, 1, -1][part];
+  const intensity = (studies[r.style] ? [-1, 0, 0, 0, -1, 0, 1, -1] : [-1, 0, 0, 1, -1, 0, 1, -1])[part];
   const recipe = { ...r, energy: clamp((entry.energyTarget ?? r.energy) + intensity, 1, 5) };
   const code = phraseCode(recipe, age / 8),
     P = compile(code);
@@ -11225,19 +12221,63 @@ function writeSetPhrase(entry, bar) {
     }
     if (i === 7) a.db = part === 0 || part === 7 ? -2 : 0;
     if (i === 2) a.db = part === 3 ? 0.5 : part === 4 ? -3 : -0.4;
+    if (r.style === 'roDub') {
+      // The eight strips remain editable if the DJ cuts out of a transition.
+      const drift = (age / 8) % 4,
+        sparse = part === 0 || part === 7;
+      a.db = [
+        0,
+        sparse ? -2 : 0,
+        sparse ? -1 : 0.35,
+        0,
+        part === 4 ? 0.25 : -0.7,
+        -0.9,
+        part === 4 ? 0.9 : -0.5,
+        0.4
+      ][i];
+      if (i === 4) {
+        a.echo = [0.025, 0.08, 0.015, 0.2][drift];
+        a.space = part === 4 ? 0.16 : 0.06;
+      }
+      if (i === 5) {
+        a.echo = drift === 3 ? 0.21 : 0.025;
+        a.space = 0.055;
+      }
+      if (i === 6) a.space = 0.12;
+    }
     levels[v.name] = a;
   }
   P.offset = entry.start;
   return {
-    name: styles[r.style].label,
+    name: titleOf(r),
     generated: true,
     code,
     P,
     mix: levels,
     agentEntry: entry,
+    age,
     first: age === 0,
     arm: entry.side === 1 && age === 0
   };
+}
+function dubExchange(pair, item, bar) {
+  const step = (bar - item.start) / 8;
+  // Four separate functions over the overlap. Low EQ alone would leave
+  // both clap transients and both chord attacks fighting at the centre.
+  for (const side of [0, 1]) {
+    const incoming = side === item.side,
+      data = pair[side];
+    if (!data) continue;
+    for (const v of data.P.v) {
+      const m = data.mix[v.name];
+      if (v.kind === 'clap' || v.kind === 'snare') m.db += (incoming ? [-10, -6, 0, 0] : [0, 0, -6, -10])[step];
+      if (v.kind === 'hat') m.db += (incoming ? [0.5, 0, 0, 0] : [0, -2, -4, -7])[step];
+      if (['wood', 'haze', 'dub', 'pad', 'keys', 'tine', 'stab'].includes(v.kind)) {
+        m.db += (incoming ? [-9, -4, -1, 0] : [0, -1, -4, -7])[step];
+        if (!incoming && step === 1 && v.kind === 'dub') m.echo = 0.33;
+      }
+    }
+  }
 }
 function planSetBar(run, c) {
   const pair = [null, null];
@@ -11247,8 +12287,9 @@ function planSetBar(run, c) {
   if (!item || c >= endMeasure(run)) return pair;
   pair[item.side] = writeSetPhrase(item, c);
   if (blending && out) pair[out.side] = writeSetPhrase(out, c);
+  if (blending && item.blend === 'dub') dubExchange(pair, item, c);
   // A silent deck can be cued before the handoff. Its intro restarts on the actual downbeat.
-  if (!blending && next && (c === next.start - 8 || c === item.start + item.span)) {
+  if (!blending && next && (c === next.start - 8 || c === item.start + item.span || c === run.join?.until)) {
     const ready = writeSetPhrase(next, next.start);
     ready.P.offset = c;
     pair[next.side] = ready;
@@ -11265,7 +12306,7 @@ function mixFrame(run, bar) {
     filter = [0, 0];
   if (!item) {
     const a = run.join,
-      progress = eased((bar - a.time) / (run.entries[0].start - a.time));
+      progress = eased((bar - a.time) / (a.until - a.time));
     return {
       cross: a.cross + (a.side - a.cross) * progress,
       low: a.low.map(v => v * (1 - progress)),
@@ -11278,12 +12319,25 @@ function mixFrame(run, bar) {
   let fader = i;
   if (blending) {
     const u = clamp((bar - item.start) / item.span, 0, 1);
-    const progress = style === 'swap' ? 0.32 * u + 0.68 * eased((u - 0.31) / 0.38) : eased(u);
+    const progress =
+      style === 'dub'
+        ? 0.42 * eased(u) + 0.58 * eased((u - 0.29) / 0.42)
+        : style === 'swap'
+          ? 0.32 * u + 0.68 * eased((u - 0.31) / 0.38)
+          : eased(u);
     fader = i ? progress : 1 - progress;
     // Hand off the low end over one beat around the centre of the blend.
     const exchange = eased((u - 0.5) * 4 * item.span + 0.5);
     low[i] = -25 * (1 - exchange);
     low[1 - i] = -25 * exchange;
+    if (style === 'dub') {
+      const x = eased((u - 0.5) * item.span * 2 + 0.5);
+      low[i] = Math.max(-28, 20 * Math.log10(Math.sin((x * Math.PI) / 2)));
+      low[1 - i] = Math.max(-28, 20 * Math.log10(Math.cos((x * Math.PI) / 2)));
+      // Introduce the hats through a dark tail. The outgoing dub stays audible after the sub has left.
+      filter[i] = -0.26 * (1 - eased(u * 3.3));
+      filter[1 - i] = 0.34 * eased((u - 0.54) / 0.46);
+    }
     if (style === 'filter') {
       filter[i] = 0.29 * (1 - eased(u * 2));
       filter[1 - i] = 0.38 * eased((u - 0.49) * 2);
@@ -11301,7 +12355,7 @@ function canRevise(index) {
     { item } = locateSet(run, agentPosition());
   if (!item || item.index >= index) return false;
   const target = run.entries.find(e => e.index === index && e.round === item.round);
-  return !!target && target.start >= nextBar && target.start + target.span - 16 >= nextBar;
+  return !!target && target.start >= nextBar;
 }
 function reviseTitle(index, fields, rewrite = false) {
   if (!canRevise(index)) return false;
@@ -11314,6 +12368,7 @@ function reviseTitle(index, fields, rewrite = false) {
     const position = run.entries.findIndex(e => e.round === current.round && e.index === index);
     const old = run.entries[position],
       start = old.start + old.span - overlap(changed);
+    if (start < nextBar || start < run.entries[position - 1].start + run.entries[position - 1].span) return false;
     const updated = structuredClone(run.list);
     updated.tracks[index] = changed;
     checkSetPlan(updated);
@@ -11346,7 +12401,9 @@ function agentPosition() {
 }
 function masterSide() {
   const power = i =>
-    consoleMix[i].on ? consoleMix[i].level ** 2 * Math.sin(((i ? cross : 1 - cross) * Math.PI) / 2) : 0;
+    consoleMix[i].on
+      ? dbAmp(consoleMix[i].trim) * consoleMix[i].level ** 2 * Math.sin(((i ? cross : 1 - cross) * Math.PI) / 2)
+      : 0;
   return power(1) > power(0) ? 1 : 0;
 }
 function prepareAgentChannel(i, data) {
@@ -11383,15 +12440,30 @@ function retractSetChanges() {
   setGains(live.P, mix, now);
   setGains(deckB.P, deckB.mix, now, false, R.other);
 }
+// The operator may have moved the crossfader since BEAT SYNC. A guarded
+// identity check excludes a replacement scene, a former set, or a rewritten cue.
+function resumeSource(run) {
+  const deck = onDeck(masterSide()),
+    entry = deck.origin;
+  if (!entry || !run.entries.includes(entry)) return run.fallback || run.entries[0];
+  const after = run.list.tracks[entry.index + 1] ?? (run.repeat ? run.list.tracks[0] : null);
+  const limit = run.list.length - (after ? overlap(after) : 8);
+  return {
+    index: entry.index,
+    round: entry.round,
+    energy: entry.energyTarget,
+    continue: true,
+    offset: Math.min(limit, (deck.age ?? 0) + 8)
+  };
+}
 function takeControl(reason = 'Manuel') {
   if (!isDirecting()) return false;
   const run = showRun;
   run.active = false;
   retractSetChanges();
-  const { item, out, blending } = locateSet(run, agentPosition());
-  const current = blending && masterSide() !== item.side ? out : item;
-  run.resumeIndex = current ? (current.index + 1) % run.list.tracks.length : run.entries[0].index;
-  run.resumeRound = current ? current.round + Number(run.resumeIndex === 0) : run.entries[0].round;
+  const { item, next } = locateSet(run, agentPosition());
+  run.fallback = next || item || run.entries[0];
+  run.resumeIndex = resumeSource(run).index;
   run.reason = reason;
   run.tailSide = null;
   pickup.clear();
@@ -11403,9 +12475,9 @@ function takeControl(reason = 'Manuel') {
 }
 function stopSet() {
   if (!showRun) return;
-  const tailSide = showRun.tailSide;
+  const { tailSide, tailGain } = showRun;
   showRun = null;
-  if (tailSide != null) consoleMix[tailSide].level = 1;
+  if (tailSide != null) consoleMix[tailSide].level = tailGain ?? 1;
   pickup.clear();
   updateSetView(true);
   saveSoon();
@@ -11413,14 +12485,15 @@ function stopSet() {
 function startSet() {
   try {
     if (starting || isDirecting()) return;
-    if (ta.value !== live.code || pend || queuedB || auto || marks.some(m => m.change || m.changeB))
+    if (ta.value !== live.code || dirtyB || pend || queuedB || auto || marks.some(m => m.change || m.changeB))
       throw Error(
         'Valide le brouillon ou attends le changement en cours. Désactive l’autopilote de code avant le relais.'
       );
     const list = structuredClone(checkSetPlan(showList));
     const previous = showRun;
-    let first = previous?.resumeIndex ?? 0,
-      round = previous?.resumeRound ?? 0,
+    const resume = previous && playing ? resumeSource(previous) : null;
+    let first = resume?.index ?? 0,
+      round = resume?.round ?? 0,
       start = 0,
       side = 0,
       join = null;
@@ -11432,10 +12505,23 @@ function startSet() {
       const time = agentPosition(),
         keep = masterSide();
       start = Math.ceil(Math.max(time + 2, nextBar) / 8) * 8;
-      side = 1 - keep;
-      join = { time, cross, side: keep, low: consoleMix.map(d => d.low), filter: consoleMix.map(d => d.filter) };
+
+      side = resume?.continue ? keep : 1 - keep;
+      join = {
+        time,
+        until: start,
+        cross,
+        side: keep,
+        low: consoleMix.map(d => d.low),
+        filter: consoleMix.map(d => d.filter),
+        continuing: !!resume?.continue
+      };
+      // The kept deck is already audible. Continue at its next phrase, without
+      // loading a second copy, even if the DJ crossed the centre while holding.
+      if (resume?.continue) start -= resume.offset;
     }
-    const entries = setTimeline(list, start, side, first, round, playing);
+    const entries = setTimeline(list, start, side, first, round, playing && !resume?.continue);
+    if (resume?.continue && resume.energy) entries[0].energyTarget = resume.energy;
     const run = { list, entries, join, repeat: $('loopSet').checked, active: true, tailSide: null, lastPaint: -1 };
     endAudition();
     scores = [null, null];
@@ -11454,7 +12540,7 @@ function startSet() {
     updateSetView(true);
     studioNote(
       join
-        ? 'Relais prévu à la mesure ' + (start + 1) + ' · tempo de A conservé.'
+        ? 'Relais prévu à la mesure ' + (join.until + 1) + ' · tempo de A conservé.'
         : 'Agent actif · BEAT SYNC ou Manuel pour reprendre la main.'
     );
   } catch (e) {
@@ -11503,6 +12589,33 @@ function replaceUpcoming(list) {
   drawSetList();
   saveSoon();
 }
+function putText(id, value) {
+  const el = $(id);
+  if (el.textContent !== value) el.textContent = value;
+}
+function syncCross() {
+  const xf = $('liveCross');
+  xf.value = cross;
+  const text = Math.round((1 - cross) * 100) + ' % A · ' + Math.round(cross * 100) + ' % B';
+  if (xf.getAttribute('aria-valuetext') !== text) xf.setAttribute('aria-valuetext', text);
+}
+// Never rebuild the whole console at the clock rate. Only these controls
+// follow the set automation between two phrase changes.
+function refreshFade() {
+  if (!deskReady) return;
+  syncCross();
+  for (const fn of knobList) fn();
+  for (const i of [0, 1]) {
+    const d = consoleMix[i];
+    controls[i].level.set(d.level, db(40 * Math.log10(d.level)));
+  }
+  if ($('studioDlg').open) {
+    $('xf').value = cross;
+    putText('xfRead', 'A ' + Math.round((1 - cross) * 100) + '   /   ' + Math.round(cross * 100) + ' B');
+    if (pageStudio === 'mix') for (const fn of dialReaders.values()) fn();
+  }
+  syncEditor();
+}
 function clockSet() {
   if (!isDirecting() || !playing) return;
   const run = showRun,
@@ -11523,7 +12636,8 @@ function clockSet() {
   }
   if (frame.tail < 1) {
     run.tailSide = run.entries.at(-1).side;
-    consoleMix[run.tailSide].level = frame.tail;
+    run.tailGain ??= consoleMix[run.tailSide].level;
+    consoleMix[run.tailSide].level = frame.tail * run.tailGain;
     change = true;
   }
   // A prepared, silent deck must not change the public image. Follow the
@@ -11535,11 +12649,11 @@ function clockSet() {
     if (!locked) setVisual(p.visu, p.pal, false);
   }
   // The worker wakes every 25 ms. No future fader ramp can survive a takeover.
-  if (change) applySound();
+  if (change) applySound(R, false, true);
   if (R.x.currentTime - run.lastPaint >= 0.105) {
     run.lastPaint = R.x.currentTime;
     updateSetView();
-    if (change || run.repaint) refreshStudio();
+    if (change || run.repaint) refreshFade();
     run.repaint = false;
   } else if (change) run.repaint = true;
 }
@@ -11547,7 +12661,7 @@ function showSection(side) {
   if (!isDirecting()) return '';
   const { item, out, blending } = locateSet(showRun, atBeat / 4);
   const e = item?.side === side ? item : blending && out?.side === side ? out : null;
-  if (!e) return 'En attente';
+  if (!e) return showRun.join && agentPosition() < showRun.join.until ? 'Relais' : 'En attente';
   return scoreName({ recipe: e.recipe, start: e.start, part: 0 }, curBar);
 }
 /* ---------- Set live · préparation et suivi ---------- */
@@ -11685,25 +12799,134 @@ function drawSetList() {
   }
   updateSetView(true);
 }
+function followSet(run, bar, { item, next, out, blending }, end, held) {
+  const strip = $('livePlan');
+  if (!run) {
+    strip.hidden = true;
+    return;
+  }
+  strip.hidden = false;
+  const join = !item && !held,
+    tail = !next && !run.repeat && !held,
+    info = held ? resumeSource(run) : null;
+  const section = entry => (entry ? scoreName({ recipe: entry.recipe, start: entry.start, part: 0 }, curBar) : '');
+  const label = (id, side, name, detail) => {
+    const el = $(id);
+    const text = (child, str) => {
+      if (child.textContent !== str) child.textContent = str;
+    };
+    text(el.firstElementChild, names[side] ?? '·');
+    text(el.lastElementChild.firstElementChild, name);
+    text(el.lastElementChild.lastElementChild, detail);
+    if (el.dataset.side !== String(side)) el.dataset.side = side;
+  };
+  const track = (id, entry, detail) => label(id, entry.side, titleOf(entry.recipe), detail);
+  const loaded = (id, side, detail) => label(id, side, controls[side].source.options[0]?.text ?? names[side], detail);
+  let caption = '',
+    remaining = '',
+    progress = 0;
+  const mode = held
+    ? 'Manuel'
+    : join
+      ? 'Relais'
+      : blending
+        ? 'Transition'
+        : tail && end - bar <= 4
+          ? 'Sortie'
+          : 'Agent';
+  if (strip.dataset.mode !== mode) strip.dataset.mode = mode;
+  putText('liveMode', mode);
+  putText(
+    'liveNumber',
+    pad((item?.index ?? info?.index ?? next?.index ?? 0) + 1) + ' / ' + pad(run.list.tracks.length)
+  );
+  const count = (finish, start) => {
+    progress = clamp((bar - start) / Math.max(1, finish - start), 0, 1);
+    const n = Math.max(0, finish - bar),
+      seconds = Math.ceil((n * 240) / run.list.bpm);
+    remaining = Math.ceil(n) + ' mes. · ' + pad(Math.floor(seconds / 60)) + ':' + pad(seconds % 60);
+  };
+  if (held) {
+    const i = masterSide();
+    loaded('liveFrom', i, 'Mix manuel · ' + Math.round(100 * (i ? cross : 1 - cross)) + ' %');
+    label(
+      'liveTo',
+      info.continue ? i : 1 - i,
+      titleOf(run.list.tracks[info.index]),
+      info.continue ? 'Reprise · mes. ' + (info.offset + 1) : 'Suite du set'
+    );
+    caption = run.reason?.includes('rejoins') ? run.reason : 'Phrases en boucle';
+    progress = cross;
+    remaining = 'A ' + Math.round(100 * (1 - cross)) + ' % · B ' + Math.round(100 * cross) + ' %';
+  } else if (join) {
+    loaded('liveFrom', run.join.side, 'Mix conservé');
+    track('liveTo', next, run.join.continuing ? 'Poursuite du titre' : 'Prochain titre');
+    caption = run.join.continuing ? 'Reprise sur ' + names[next.side] : 'Relais vers ' + names[next.side];
+    count(run.join.until, run.join.time);
+  } else if (blending) {
+    if (out) track('liveFrom', out, 'Sortie · ' + section(out));
+    else loaded('liveFrom', 1 - item.side, 'Sortie');
+    track('liveTo', item, 'Entrée · ' + section(item));
+    const u = (bar - item.start) / item.span;
+    caption = names[1 - item.side] + ' → ' + names[item.side] + '   ' + blends[item.blend] + ' mes.';
+    if (item.blend === 'dub') caption += ' · ' + ['Percussions', 'Échos', 'Basse', 'Retrait'][Math.floor(u * 4)];
+    count(item.start + item.span, item.start);
+  } else {
+    track('liveFrom', item, section(item) + ' · mes. ' + (Math.floor(bar - item.start) + 1));
+    if (next) {
+      track('liveTo', next, 'Suite · ' + next.recipe.root.toUpperCase() + ' ' + next.recipe.mode);
+      caption = names[item.side] + ' → ' + names[next.side] + '   ' + blends[next.blend] + ' mes.';
+      count(next.start, item.start);
+    } else {
+      label(
+        'liveTo',
+        null,
+        run.repeat ? 'Boucle évolutive' : 'Fin du set',
+        run.repeat ? 'Cycle suivant' : 'Fondu sur 4 mesures'
+      );
+      caption = run.repeat ? 'Fin du cycle' : end - bar <= 4 ? 'Sortie progressive' : 'Dernier titre';
+      count(end, item.start);
+    }
+  }
+  putText('liveEvent', caption);
+  putText('liveLeft', remaining);
+  $('liveRuler').firstElementChild.style.transform = 'scaleX(' + progress.toFixed(4) + ')';
+  const energy = item?.energyTarget ?? item?.recipe.energy;
+  const canChange =
+    item && locateSet(run, Math.ceil(nextBar / 8) * 8).item === item && Math.ceil(nextBar / 8) * 8 < end;
+  putText('liveDrive', energy ? energy + '/5' : '—');
+  $('liveDown').disabled = !canChange || energy === 1;
+  $('liveUp').disabled = !canChange || energy === 5;
+  $('liveNext').disabled = !item || blending || !next || next.start - nextBar < 8;
+}
 function updateSetView(full = false) {
   if (!showList) return;
   const run = showRun,
     active = isDirecting(),
     held = run && !active,
     list = run?.list ?? showList;
+  if (held) run.resumeIndex = resumeSource(run).index;
   const bar = active ? agentPosition() : 0;
-  const { item, next, blending } = active ? locateSet(run, bar) : {};
+  const location = active ? locateSet(run, bar) : {};
+  const { item, next, blending } = location;
   const count = list.tracks.length;
   const lastThisRound = active ? run.entries.findLast(e => e.round === (item ?? next)?.round) : null;
   const end = active ? lastThisRound.start + list.length : setBars(list);
-  const idx = item?.index ?? (held ? run.resumeIndex : 0),
-    title = styles[list.tracks[idx].style].label;
+  const idx = item?.index ?? (held ? run.resumeIndex : (next?.index ?? 0)),
+    title = titleOf(list.tracks[idx]);
   const tag = pad(idx + 1) + ' / ' + pad(count);
+  if (deskReady) followSet(run, bar, location, end, held);
+
   $('setTake').hidden = !run;
   $('setTake').dataset.pause = String(!!held);
-  $('setTake').textContent = active ? 'Manuel' : 'Relancer';
-  $('setLink').textContent = active ? 'Set ' + pad(idx + 1) : 'Set live';
-  $('setLink').title = active ? tag + ' · ' + title + (blending ? ' · transition' : '') : 'Composer et mixer un set';
+  putText('setTake', active ? 'Manuel' : 'Relancer');
+  $('setTake').title = active
+    ? 'Reprendre les deux platines sans arrêter la lecture · M'
+    : 'Poursuivre sur la platine dominante · ⇧ M';
+  putText('setLink', active ? 'Set ' + pad(idx + 1) : 'Set live');
+  const linkTitle = active ? tag + ' · ' + title + (blending ? ' · transition' : '') : 'Composer et mixer un set';
+  if ($('setLink').title !== linkTitle) $('setLink').title = linkTitle;
+  if (!full && (!$('studioDlg').open || pageStudio !== 'set')) return;
   $('setGo').textContent = active
     ? 'Reprendre la main'
     : held
@@ -11712,6 +12935,7 @@ function updateSetView(full = false) {
         ? 'Prendre le relais'
         : 'Lancer le set';
   $('setGo').dataset.active = String(active);
+  $('seeMix').hidden = !run;
   $('setGo').disabled = starting && !active;
   $('setMode').textContent = held
     ? 'MANUEL'
@@ -11742,7 +12966,7 @@ function updateSetView(full = false) {
       : 'A · ' + styles[list.tracks[0].style].label;
   $('setAfter').textContent = active
     ? next
-      ? names[next.side] + ' · ' + styles[next.recipe.style].label + ' dans ' + Math.ceil(next.start - bar) + ' mes.'
+      ? names[next.side] + ' · ' + titleOf(next.recipe) + ' dans ' + Math.ceil(next.start - bar) + ' mes.'
       : 'Sortie progressive'
     : held
       ? 'Reprise au titre ' + pad(idx + 1)
@@ -11797,7 +13021,10 @@ function updateSetView(full = false) {
 function initSet() {
   for (const [k, v] of Object.entries(setRoutes)) $('setRoute').add(new Option(v.title, k));
   $('setRoute').onchange = () => {
+    const study = studies[$('setRoute').value];
+    $('setLength').value = study?.length ?? 64;
     $('setTempo').value = setRoutes[$('setRoute').value].tempo ?? recipeFromControls().bpm;
+    if (study) studioNote(study.note);
     loadSetList(localSet());
   };
   for (const id of ['setArc', 'setCount', 'setLength', 'setSeed']) $(id).onchange = () => loadSetList(localSet());
@@ -11810,9 +13037,18 @@ function initSet() {
     loadSetList(localSet());
     studioNote('Plan prêt · choisis les entrées ou lance le set.');
   };
+
   $('setLink').onclick = () => studioPage('set');
+  $('liveNext').onclick = requestSetNext;
+  $('liveUp').onclick = () => cueEnergy(1);
+  $('liveDown').onclick = () => cueEnergy(-1);
+  $('seeMix').onclick = () => $('studioDlg').close();
   $('setTake').onclick = returnSet;
-  $('setGo').onclick = () => (isDirecting() ? takeControl() : startSet());
+  $('setGo').onclick = () => {
+    if (isDirecting()) return takeControl();
+    startSet();
+    if (demoStyle && isDirecting()) $('studioDlg').close();
+  };
   $('setSkip').onclick = requestSetNext;
   $('liftSet').onclick = () => cueEnergy(1);
   $('softenSet').onclick = () => cueEnergy(-1);
@@ -11885,6 +13121,7 @@ function agentSetPrompt() {
         item.recipe.energy +
         '.'
       : '') +
+    (studies[livePlan.tracks[0].style]?.prompt ?? '') +
     ' Organise une progression harmonique, des respirations et une montée. Réponds uniquement en JSON valide avec bpm ' +
     livePlan.bpm +
     ', length ' +
@@ -11895,7 +13132,7 @@ function agentSetPrompt() {
     keysList.join(' ') +
     ', mode parmi ' +
     noteOptions.join(' ') +
-    ', seed entier distinct entre 1 et 999999, energy entier entre 1 et 5, blend parmi long (16 mesures), filter et swap (8 mesures). Pour chaque titre, compose si possible chords (4 degrés entiers de -4 à 7) et hook (8 degrés relatifs entre -5 et 14 ou null, deux notes au moins). Pas de code ni de paramètres de mixage supplémentaires. Exemple de structure ' +
+    ', seed entier distinct entre 1 et 999999, energy entier entre 1 et 5, blend parmi dub (32 mesures), long (16 mesures), filter et swap (8 mesures). Pour chaque titre, compose si possible chords (4 degrés entiers de -4 à 7) et hook (8 degrés relatifs entre -5 et 14 ou null, deux notes au moins). Pas de code ni de paramètres de mixage supplémentaires. Exemple de structure ' +
     JSON.stringify(example)
   );
 }
@@ -11965,17 +13202,18 @@ function setB(code, name, m = {}, score = null, phrase = false) {
     data.target = Math.ceil(nextBar / +$('quant').value) * +$('quant').value;
     if (phrase) data.P.offset = data.target;
     queuedB = data;
+    if (editB()) syncEditor(true);
     refreshStudio();
   } else commitB(data);
 }
 function useScore(side, recipe, cycle, keep = $('keepMix').checked) {
   const levels = keep ? null : {};
   checkRecipe(recipe);
-  const part = +$('partGen').value * (recipe.length === 128 ? 2 : 1);
+  const part = +$('partGen').value * ((recipe.length ?? 64) / 64);
   const code = phraseCode(recipe, part),
     start = playing ? Math.ceil(nextBar / +$('quant').value) * +$('quant').value : 0;
   const score = cycle ? { part, recipe, start } : null;
-  if (side) setB(code, styles[recipe.style].label, levels, score, true);
+  if (side) setB(code, titleOf(recipe), levels, score, true);
   else {
     hand();
     draft(code);
@@ -11991,6 +13229,7 @@ function useScore(side, recipe, cycle, keep = $('keepMix').checked) {
 function agentPrompt() {
   return (
     'Compose une partition originale pour Tripudium. ' +
+    (studies[$('genre').value]?.prompt ?? '') +
     $('idea').value.slice(0, 800) +
     '\nRéponds uniquement par un objet JSON sans commentaire. Garde les clés de cet exemple. style parmi ' +
     Object.keys(styles).join(', ') +
@@ -11998,7 +13237,7 @@ function agentPrompt() {
     keysList.join(' ') +
     ', mode parmi ' +
     noteOptions.join(' ') +
-    ', energy entier 1..5. chords contient quatre degrés entiers de -4 à 7 sur deux mesures chacun, 0 est la tonique. hook contient huit croches sur une mesure, degrés relatifs à chaque accord entre -5 et 14 ou null pour les silences. Au moins deux notes. variation entier 1..5, swing entier 0..65, feel entier 0..100, length 64 ou 128 mesures. Crée un motif mémorisable, laisse respirer le contretemps. Valeurs de départ ' +
+    ', energy entier 1..5. chords contient quatre degrés entiers de -4 à 7 sur deux mesures chacun, 0 est la tonique. hook contient huit croches sur une mesure, degrés relatifs à chaque accord entre -5 et 14 ou null pour les silences. Au moins deux notes. variation entier 1..5, swing entier 0..65, feel entier 0..100, length 64, 128 ou 256 mesures. Crée un motif mémorisable, laisse respirer le contretemps. Valeurs de départ ' +
     JSON.stringify(agentExample())
   );
 }
@@ -13118,6 +14357,7 @@ function displayBoard() {
   positionModules();
   area.scrollTo(0, 0);
   if (live) {
+    syncEditor(true);
     refreshConsole(true);
     syncScroll();
   }
@@ -13800,7 +15040,7 @@ function updateDeck(i, force) {
     d.source.replaceChildren(new Option('', ''), ...scenes.map((s, j) => new Option(pad(j + 1) + ' · ' + s.name, j)));
   }
   const name = score
-    ? styles[score.recipe.style].label
+    ? titleOf(score.recipe)
     : i
       ? p.name
       : scenes[selected]?.name || p.code.match(/^\/\/ ([^·\n]+) · /)?.[1] || 'Code live';
@@ -13821,10 +15061,20 @@ function updateDeck(i, force) {
   d.freeze.title = pending ? 'Annuler le changement de ' + names[i] : 'Reprise manuelle de ' + names[i];
   if (!d.freeze.hidden)
     d.freeze.textContent = pending ? 'Annuler' : score ? scoreName(score, curBar) + ' · Figer' : 'Manuel';
-  if (isDirecting()) d.freeze.textContent = showSection(i) + ' · Figer';
+  if (isDirecting()) {
+    const phase = showSection(i);
+    d.freeze.textContent = (phase === 'En attente' ? 'Prêt' : phase) + ' · Figer';
+    d.freeze.title = phase + ' · figer le mix et passer en manuel';
+  }
   d.level.set(a.level, db(40 * Math.log10(a.level)));
-  if (d.program !== p.P || d.from !== start || d.field !== d.layer.value) {
-    d.program = p.P;
+  if (d.program !== p.P) force = true;
+  d.program = p.P;
+  const signature = voices
+    .slice(start, start + 8)
+    .map(v => v.name + Number(v.mute))
+    .join('|');
+  if (d.signature !== signature || d.from !== start || d.field !== d.layer.value) {
+    d.signature = signature;
     d.from = start;
     d.field = d.layer.value;
     stripRoot(i).replaceChildren();
@@ -13840,9 +15090,7 @@ function refreshConsole(force = false) {
   if (!deskReady || !live) return;
   for (const i of [0, 1]) updateDeck(i, force);
   for (const fn of knobList) fn();
-  const xf = $('liveCross');
-  xf.value = cross;
-  xf.setAttribute('aria-valuetext', Math.round((1 - cross) * 100) + ' % A · ' + Math.round(cross * 100) + ' % B');
+  syncCross();
   $('cueVol').value = phones;
   $('division').value = $('syncDelay').value = String(sound.time).replace(/^0\./, '.');
   $('listenOut').classList.toggle('routed', routeMode !== 'main');
@@ -14014,7 +15262,7 @@ function drawPhrase(side) {
   if (!width || !height) return;
   const base = 4 * Math.floor(Math.max(0, curBar - (p.offset || 0)) / 4),
     first = base + (p.offset || 0);
-  d.playline.style.left = 10 + Math.round(width * clamp((atBeat - first * 4) / 16, 0, 1)) + 'px';
+  d.playline.style.transform = 'translateX(' + Math.round(width * clamp((atBeat - first * 4) / 16, 0, 1)) + 'px)';
   const key = [
     width,
     height,
@@ -14098,9 +15346,34 @@ function consoleFrame() {
     d.level.meter(unit?.levels);
     drawPhrase(i);
   }
-  if ($('surface').contains($('mixer'))) $('peakDB').textContent = db(20 * Math.log10(Math.max(...peaks))) + ' dB';
+  if ($('surface').contains($('mixer'))) putText('peakDB', db(20 * Math.log10(Math.max(...peaks))) + ' dB');
 }
 /* ---------- Départ muet, sans ouvrir d’écran ni de périphérique ---------- */
+// Audition links are isolated. Opening a demo must never rewrite the artist's saved session.
+const demoQuery = new URLSearchParams(location.search);
+const demoStyle = Object.hasOwn(studies, demoQuery.get('ecoute')) ? demoQuery.get('ecoute') : null;
+function openDemo() {
+  const spec = studies[demoStyle],
+    long = demoQuery.get('long') === '1';
+  $('setRoute').value = demoStyle;
+  $('setSeed').value = spec.demo ?? 541;
+  $('setTempo').value = spec.bpm;
+  $('setLength').value = long ? spec.length : 64;
+  $('setCount').value = long ? 8 : 3;
+  $('genre').value = demoStyle;
+  $('genre').onchange();
+  $('seed').value = spec.seed;
+  refreshRecipe();
+  loadSetList(localSet());
+  $('vol').value = 0.32;
+  $('vol').oninput();
+  studioPage('set');
+  studioNote(
+    'Écoute isolée · ' +
+      spec.label +
+      ' · master à 32 % · session habituelle préservée. Exporte pour garder les modifications.'
+  );
+}
 function boot() {
   initStudio();
   initVisual();
@@ -14109,7 +15382,7 @@ function boot() {
     raw = null,
     safe = true;
   try {
-    raw = localStorage.getItem(SESSION_KEY);
+    raw = demoStyle ? null : localStorage.getItem(SESSION_KEY);
     if (raw) saved = validate(JSON.parse(raw));
   } catch {
     warning = 'Session locale illisible · set initial chargé.';
@@ -14133,7 +15406,8 @@ function boot() {
   }
   initConsole();
   initBoards();
-  canSave = safe;
+  canSave = safe && !demoStyle;
+  if (demoStyle) openDemo();
   if (glFailed) say('WebGL2 indisponible · aperçu simplifié, projection désactivée.', true);
   else if (warning) say(warning, true);
   else say(saved ? 'Session restaurée' : 'Prêt à jouer');

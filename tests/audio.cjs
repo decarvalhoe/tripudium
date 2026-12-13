@@ -138,10 +138,11 @@ async function main() {
       const checks = [];
       for (const mode of ['main', 'split', 'four'])
         for (const cueOnly of [true, false]) checks.push(await render(mode, cueOnly));
-      return { bars, checks };
+      return { bars, checks, styles: Object.keys(styles).length };
     });
     assert.deepEqual(errors, []);
-    assert.equal(result.bars, 8 * 8 * 8); // styles × sections × bars
+    assert.ok(result.styles >= 9);
+    assert.equal(result.bars, result.styles * 8 * 8); // styles × sections × bars
     console.log(result);
   } finally {
     await chrome.close();
