@@ -78,6 +78,16 @@ async function main() {
             check(pair[item.side].P.offset === item.start, 'local phase');
             if (blending) {
               transitions.add(item.blend);
+              if (item.blend === 'drop') {
+                const main = b < item.start + 8 ? out.side : item.side;
+                const a = pair[main].mix, other = pair[1 - main].mix;
+                check(a.bass.db - other.bass.db >= 17 && a.throat.db - other.throat.db >= 10, 'double drop');
+                for (let n = -32; n <= 32; n++) {
+                  const m = mixFrame(run, item.start + 8 + n / 64);
+                  const power = m.low.reduce((sum, db) => sum + 10 ** (db / 10), 0);
+                  check(power >= 0.9999 && power <= 1.0011, 'sub handoff');
+                }
+              }
               if (item.blend === 'splice') {
                 const main = b - item.start < 8 ? out.side : item.side;
                 const a = pair[main].mix, other = pair[1 - main].mix;
@@ -137,7 +147,7 @@ async function main() {
             check(loop.entries.length <= list.tracks.length * 2, 'unbounded history');
           }
         }
-      check(['long', 'swap', 'filter', 'dub', 'reply', 'vinyl', 'splice'].every(type => transitions.has(type)) && original === live.code && !playing, 'plan side effect');
+      check(['long', 'swap', 'filter', 'dub', 'reply', 'vinyl', 'splice', 'drop'].every(type => transitions.has(type)) && original === live.code && !playing, 'plan side effect');
       return { bars, transitions: [...transitions] };
     });
     console.log(counts);

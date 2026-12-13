@@ -9,6 +9,7 @@ Les huit styles d’origine restent disponibles. Chaque étude ajoute un parcour
 | 03 · Paris · disco filtrée | [5 min 05](https://decarvalhoe.github.io/tripudium/?ecoute=parisCut) · [28 min 57](https://decarvalhoe.github.io/tripudium/?ecoute=parisCut&long=1) | Refrain, break et transitions écoutés, 912 mesures de parcours long vérifiées |
 | 04 · Berlin · dub techno | [3 min 53](https://decarvalhoe.github.io/tripudium/?ecoute=berlinArc) · [55 min 16](https://decarvalhoe.github.io/tripudium/?ecoute=berlinArc&long=1) | Deux relais écoutés, décroissance des deux retours mesurée, 1 824 mesures contrôlées |
 | 05 · Bristol · jazz jungle | [3 min 51](https://decarvalhoe.github.io/tripudium/?ecoute=bristolRoll) · [21 min 59](https://decarvalhoe.github.io/tripudium/?ecoute=bristolRoll&long=1) | Réponses de contrebasse et deux fondus écoutés, 912 mesures vérifiées |
+| 06 · Croydon · dubstep profond | [4 min 34](https://decarvalhoe.github.io/tripudium/?ecoute=croydon) · [26 min 03](https://decarvalhoe.github.io/tripudium/?ecoute=croydon&long=1) | Les deux relais écoutés, 1 320 attaques alignées, 912 mesures vérifiées |
 
 La première série vise seize études. L’ordre de travail privilégie des pratiques de club distinctes. Les références servent à dégager des contraintes de jeu. Les notes, les timbres et les réglages sont des propositions originales. Aucune piste de référence n’est importée, aucune mesure audio n’est attribuée aux disques cités.
 
@@ -114,3 +115,23 @@ L’entrée **Break · 16** laisse se croiser les aigus. Sur la platine de souti
 - [Plan court](sets/Bristol-166.json), graine **1997**. Les transitions commencent vers 1 min 09 et 2 min 19. Le passage des graves arrive à 1 min 21 puis 2 min 30, d’abord en mi dorien, puis vers si mineur. L’écoute des graines 760 et 257 a conduit à accentuer l’attaque de la contrebasse, à alléger la caisse claire et à distinguer davantage les frappes faibles du roulement.
 - `node tests/studies.cjs bristolRoll - bristol.wav` rend 160 mesures en stéréo à 48 kHz, soit 231,46 s. Niveau intégré de −15,6 LUFS, crête vraie de −3,2 dBTP et plage de dynamique de 1,7 LU. Sur 128 graines, 117 motifs, 54 progressions et 24 empreintes de basse distinctes. Huit titres et 912 mesures de set long vérifiés par programme.
 - `node tests/slices.cjs` compare les attaques avant et après filtre à 106, 166 et 190 BPM. La coupe brute s’arrête dans la durée prévue. Le filtre passe-haut laisse une courte résonance mesurée séparément. À 166 BPM, l’amplitude des trois coups faibles vaut 47 à 59 % de celle des accents. L’export MIDI garde les différences de vélocité et attribue des notes distinctes aux deux pistes de charleston. Ces essais ne remplacent pas une écoute complète en salle ni un jeu manuel sur le matériel physique.
+
+## 06 · Croydon, dubstep profond de 2004 à 2006
+
+### Repères
+
+- [La scène DMZ dans DMY](https://dmy.co/features/dmz) décrit le dépouillement de *Horror Show* de Loefah et son rapport au halfstep. Dans cette étude, la caisse claire tombe un peu après le troisième temps. La grosse caisse alterne deux mesures, avec une réponse retenue à la fin de certaines phrases. Les [conseils de production de MusicRadar](https://www.musicradar.com/tuition/tech/14-dubstep-production-tips-178489) évoquent précisément cette tension entre motifs de deux mesures et percussions légèrement tardives.
+- [Dans l’entretien de Skream avec MusicRadar](https://www.musicradar.com/artists/thats-all-i-had-fl-studio-and-four-plugins-made-midnight-request-line-skream-on-how-he-made-his-biggest-track-why-he-doesnt-mix-his-own-music-and-dropping-his-13-year-old-sons-tune-in-a-boiler-room-set), le séquençage des filtres note par note et les glissements de hauteur font partie de son travail avec Benga. Ici la partie modulée porte ses propres vitesses et ouvertures de filtre tandis que la fondamentale reste sur une tranche séparée.
+- [*Dubstep Warz*, BBC Radio 1, 10 janvier 2006, relevé du set](https://www.mixesdb.com/w/2006-01-10_-_Breezeblock_-_Dubstep_Warz). Le mix de Mala comprend *Haunted* et son remix de *Midnight Request Line*. Skream ouvre avec l’original et Loefah commence par *Mud* puis *Rufage*. On retient le contraste entre quelques hauteurs bien distinctes et des séquences plus nues centrées sur le système de basses.
+
+### Geste de jeu
+
+Choisir **Croydon · dubstep profond**, graine **404**, puis comparer *Poids*, *Distance* et *Impact*. Sur la platine en jeu, couper *throat* pour entendre la fondamentale de *bass* seule sous la batterie. Remonter cette tranche pour rétablir la modulation. Dans le code de *throat*, `rate` indique le nombre de mouvements par temps, `cut` dose l’ouverture. `bend` indique l’écart de départ en demi-tons par rapport à la note cible. Reporter les mêmes glissements sur les deux pistes pour les garder accordées.
+
+L’entrée **Chute · 16** amène les aigus pendant huit mesures, inverse les rôles sur le premier temps de la neuvième puis retire progressivement l’ancien motif. La tranche de grave en soutien est atténuée de 18 dB en plus du filtre et de l’égalisation. En manuel, garder cette tranche basse jusqu’au passage du premier temps.
+
+### Essai reproductible
+
+- [Plan court](sets/Croydon-140.json), graine **2006**, 140 BPM. Les basses passent le relais à 1 min 36 puis à 2 min 58. Le second passage quitte ré dièse mineur pour sol dièse mineur. Après écoute, les tenues sont moins fortes et certaines réponses sont confiées à la fondamentale seule. Les petits coups de cercle sont plus lisibles au retour de la caisse claire.
+- `node tests/studies.cjs croydon - croydon.wav` produit 160 mesures à 48 kHz sur 274,42 s. Niveau intégré de −16,6 LUFS, crête vraie de −3,2 dBTP et plage de dynamique de 5,1 LU. Les contrôles de composition donnent 126 motifs, 87 progressions et 24 empreintes de basse sur 128 graines. Le parcours long de huit titres est vérifié par programme.
+- `node tests/sub.cjs` contrôle 1 320 attaques communes, dont 404 avec glissement. Sur trois notes tenues, la fondamentale mesurée est à 38,89, 43,65 puis 51,91 Hz. Le signal de la seule tranche *bass* est identique sur les deux canaux. Cette mesure ne prédit pas la réponse acoustique d’une salle. Les deux passages écoutés proviennent du rendu court et les messages de reprise FLX4 restent simulés.

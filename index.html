@@ -5113,7 +5113,7 @@ footer {
   <p>Préparer permet de choisir un visuel et une couleur en privé. Envoyer lance le fondu vers le public. Le menu Aperçu VJ permet de contrôler le rendu d’une sortie corrigée. La mire globale affiche une seule grille commune à toutes les sorties.</p>
   <h3>Langage</h3><p>Une ligne par voix avec un nom unique, un motif entre guillemets et ses réglages. Un motif dure une mesure de quatre temps.</p>
   <h3>Motifs</h3><dl><dt>x ~ x o</dt><dd>coup, silence, coup, coup doux</dd><dt>0 2 4 / a2 c3</dt><dd>degrés de la gamme, ou notes</dd><dt>[a b]</dt><dd>groupe dans un seul temps</dd><dt>[0,2,4]</dt><dd>accord</dd><dt>&lt;a b&gt;</dt><dd>un élément différent par mesure</dd><dt>x*4 &nbsp; x/2</dt><dd>accélérer, ralentir</dd><dt>x!3 &nbsp; x@3</dt><dd>répéter, allonger</dd><dt>x(3,8) &nbsp; x(3,8,2)</dt><dd>rythme euclidien, avec rotation</dd><dt>x?</dt><dd>une chance sur deux</dd></dl>
-<h3>Set live</h3><p>Choisis un parcours, le nombre de titres et leur durée. Lancer le set compose puis mixe les deux platines. En lecture, Prendre le relais utilise le tempo de A. La touche M, Manuel, BEAT SYNC sur la FLX4 ou un mouvement de tranche fige les phrases au mix actuel. Maj + M ou Shift + BEAT SYNC rend le mix à l’agent. Il poursuit le titre dominant à la prochaine phrase puis prépare le suivant. Le casque et le master restent libres. Aucun appel réseau sans demande explicite dans Agent.</p><h3>Studio audio</h3><p>Les deux platines de Mix live sont synchronisées. Studio ouvre les réglages audio. B suit le tempo de A. Charge B puis déplace le fondu vers la droite. Choisis Pan, Coupe-bas, Écho ou Réverb. pour les potentiomètres d’une banque. Clique sur un nom pour ouvrir la tranche. Les réglages fins se font en glissant avec Maj. Double-clique pour réinitialiser un réglage. Dans Composer, choisis un exemple puis écoute une section de huit mesures à l’arrêt. Les cadenas gardent des parties lors du prochain tirage. Tu peux modifier les accords et les degrés du motif. L’évolution automatique développe 64, 128 ou 256 mesures. Les exports WAV et MIDI commencent à l’intro. Manuel fige le morceau en cours.</p><h3>Voix</h3><p>kick snare clap hat open rim tom cow riser conga acid bass lead fm stab pad keys pluck tine wood prism dub haze vowel chank satin oxide wire mutehorn. Ajoute un chiffre pour doubler une voix, comme fm2.</p>
+<h3>Set live</h3><p>Choisis un parcours, le nombre de titres et leur durée. Lancer le set compose puis mixe les deux platines. En lecture, Prendre le relais utilise le tempo de A. La touche M, Manuel, BEAT SYNC sur la FLX4 ou un mouvement de tranche fige les phrases au mix actuel. Maj + M ou Shift + BEAT SYNC rend le mix à l’agent. Il poursuit le titre dominant à la prochaine phrase puis prépare le suivant. Le casque et le master restent libres. Aucun appel réseau sans demande explicite dans Agent.</p><h3>Studio audio</h3><p>Les deux platines de Mix live sont synchronisées. Studio ouvre les réglages audio. B suit le tempo de A. Charge B puis déplace le fondu vers la droite. Choisis Pan, Coupe-bas, Écho ou Réverb. pour les potentiomètres d’une banque. Clique sur un nom pour ouvrir la tranche. Les réglages fins se font en glissant avec Maj. Double-clique pour réinitialiser un réglage. Dans Composer, choisis un exemple puis écoute une section de huit mesures à l’arrêt. Les cadenas gardent des parties lors du prochain tirage. Tu peux modifier les accords et les degrés du motif. L’évolution automatique développe 64, 128 ou 256 mesures. Les exports WAV et MIDI commencent à l’intro. Manuel fige le morceau en cours.</p><h3>Voix</h3><p>kick snare clap hat open rim tom cow riser conga acid bass lead fm stab pad keys pluck tine wood prism dub haze vowel chank satin oxide wire mutehorn throat chime. Ajoute un chiffre pour doubler une voix, comme fm2.</p>
 <h3>Réglages</h3><dl><dt>gain pan cut reso dist delay room decay hpf oct tune width attack punch</dt><dd>un nombre, un balayage 300..2000/8 (sur 8 mesures), rand, ou un motif "&lt;400 900&gt;"</dd><dt>fast 2, slow 2, late .25</dt><dd>temps de la ligne</dd><dt>chance .7</dt><dd>probabilité de chaque note</dd><dt>every 4 rev</dt><dd>rev, fast, ply ou mute toutes les quatre mesures</dd></dl>
 <h3>Global</h3><dl><dt>bpm 134</dt><dd>tempo, de 40 à 240</dd><dt>scale a phrygian</dt><dd>minor, major, dorian, phrygian, harmonic, penta</dd><dt>swing .3 &nbsp; duck .7</dt><dd>swing, et creux des synthés sous le kick</dd><dt>visu tunnel rouge</dt><dd>flux, orbite, tunnel, kaleido, ondes, moire, damier ou noir. Palettes disponibles en lime, bleu, rose, rouge, jaune, blanc, ambre et glacier</dd></dl>
 
@@ -5758,11 +5758,12 @@ const STEPS = SET.flatMap(t => t.s);
 
 /* ---------- langage ---------- */
 const DR = 'kick snare clap hat open rim tom cow riser conga'.split(' '),
-  SY = 'acid bass lead fm stab pad keys pluck tine wood prism dub haze vowel chank satin oxide wire mutehorn'.split(
-    ' '
-  );
+  SY =
+    'acid bass lead fm stab pad keys pluck tine wood prism dub haze vowel chank satin oxide wire mutehorn throat chime'.split(
+      ' '
+    );
 const NUM =
-    'gain pan cut reso dist delay room decay hpf oct tune width attack punch feel color swell gate pocket organ pick phase slice upright'.split(
+    'gain pan cut reso dist delay room decay hpf oct tune width attack punch feel color swell gate pocket organ pick phase slice upright sub bend rate shell'.split(
       ' '
     ),
   LIM = {
@@ -5789,7 +5790,11 @@ const NUM =
     pick: [0, 1],
     phase: [0, 1],
     slice: [0, 1],
-    upright: [0, 1]
+    upright: [0, 1],
+    sub: [0, 1],
+    bend: [-12, 12],
+    rate: [0.125, 4],
+    shell: [0, 1]
   };
 const SC = {
   minor: [0, 2, 3, 5, 7, 8, 10],
@@ -6082,7 +6087,7 @@ function cyc(V, P, c) {
     if (V.p.feel) {
       const amount = V.p.feel(c + e.b),
         hard = V.kind === 'kick',
-        tight = hard || V.kind === 'bass';
+        tight = hard || V.kind === 'bass' || V.kind === 'throat';
       const hash = Math.sin((1 + (c % 8) * 19 + s * 31 + V.kind.charCodeAt(0) * 7) * 132.47) * 413.39;
       const noise = hash - Math.floor(hash);
       // Micro-delay never moves an onset into the previous bar. Chord tones move as a unit.
@@ -6120,6 +6125,8 @@ function midi(v, P, V, oct) {
         oxide: 48,
         wire: 60,
         mutehorn: 60,
+        throat: 24,
+        chime: 60,
         conga: 48
       }[V.kind] || 48;
   return b + P.root + P.scale[((d % L) + L) % L] + 12 * Math.floor(d / L) + 12 * oct;
@@ -6726,6 +6733,34 @@ function hit(R, P, V, e, t, bar, pos, track) {
         break;
       }
       case 'snare': {
+        if (o.shell) {
+          const d = clamp(o.decay ?? 0.29, 0.08, 1);
+          const membrane = osc('sine', 169),
+            ring = gainNode(x, 0.87);
+          membrane.frequency.setValueAtTime(329, t);
+          membrane.frequency.exponentialRampToValueAtTime(174, t + 0.032);
+          ring.gain.setValueAtTime(0.9, t);
+          ring.gain.exponentialRampToValueAtTime(0.001, t + 0.176);
+          membrane.connect(ring).connect(mix);
+          const tail = noi().connect(fil('highpass', 830, -1));
+          tail.connect(fil('bandpass', 2460, 0.71)).connect(mix);
+          for (const [at, f] of [
+            [0, 1360],
+            [0.011, 3110],
+            [0.019, 1550]
+          ]) {
+            const rasp = gainNode(x, 0);
+            rasp.gain.setValueAtTime(0, t + at);
+            rasp.gain.linearRampToValueAtTime(0.93 * o.shell, t + at + 0.0018);
+            rasp.gain.exponentialRampToValueAtTime(0.0001, t + at + 0.052);
+            tail
+              .connect(fil('bandpass', f, 1.35))
+              .connect(rasp)
+              .connect(mix);
+          }
+          end = env(0.001, 0.64, d);
+          break;
+        }
         const s = osc('sine', 198),
           body = x.createGain();
         s.frequency.setValueAtTime(338, t);
@@ -7095,6 +7130,62 @@ function hit(R, P, V, e, t, bar, pos, track) {
         end = d;
         break;
       }
+      case 'throat': {
+        // A moving band of harmonics above the sub. Per-note values of rate and cut retrigger
+        // the contour, so the response can be slower or faster than the call.
+        const d = clamp(dur * (o.gate ?? 0.85), 0.062, Math.max(0.062, o.decay ?? 1.42)),
+          f = fil('lowpass', 430, o.reso ?? 4);
+        const h = fil('highpass', 123, -4),
+          stop = fil('highpass', 112, -3);
+        const rate = ((o.rate ?? 1) * P.bpm) / 60,
+          color = o.color ?? 0.57;
+        for (const k of [-1, 1]) {
+          const voice = osc(k < 0 ? 'sawtooth' : 'square', hz * (k < 0 ? 2 : 3), k * 4);
+          const from = clamp(hz * 2 ** ((o.bend ?? 0) / 12), Math.min(32, hz), hz * 2);
+          voice.frequency.setValueAtTime(from * (k < 0 ? 2 : 3), t);
+          voice.frequency.exponentialRampToValueAtTime(hz * (k < 0 ? 2 : 3), t + Math.min(d * 0.46, 0.118));
+          voice.connect(gainNode(x, k > 0 ? 0.34 : 0.79)).connect(f);
+        }
+        const steps = Math.max(6, Math.ceil(d * rate * 16));
+        for (let i = 0; i <= steps; i++) {
+          const elapsed = (d * i) / steps;
+          const vowel = 0.5 + 0.5 * Math.cos(elapsed * rate * 2 * Math.PI - color * 0.9);
+          const hz0 = 105 + (o.cut ?? 700) * (0.11 + 0.89 * vowel * vowel) * (0.74 + 0.26 * (1 - i / steps));
+          if (!i) f.frequency.setValueAtTime(hz0, t);
+          else f.frequency.exponentialRampToValueAtTime(hz0, t + elapsed);
+        }
+        f.connect(h).connect(stop).connect(mix);
+        amp.setValueAtTime(0, t);
+        amp.linearRampToValueAtTime(0.37, t + 0.009);
+        amp.exponentialRampToValueAtTime(0.225, t + d * 0.65);
+        amp.linearRampToValueAtTime(0, t + d);
+        end = d;
+        break;
+      }
+      case 'chime': {
+        const d = Math.max(0.025, o.decay ?? 0.66),
+          c = o.color ?? 0.54;
+        for (const [k, ratio] of [1, 2.007, 3.51].entries()) {
+          if (hz * ratio > x.sampleRate * 0.46) continue;
+          const carrier = osc('sine', hz * ratio),
+            level = gainNode(x, 0.01),
+            side = x.createStereoPanner();
+          side.pan.value = (k === 0 ? 0 : k === 1 ? -0.78 : 0.78) * (o.width ?? 0.89);
+          const mod = osc('sine', hz * (k === 0 ? 2.03 : 1.45)),
+            depth = gainNode(x, hz * c);
+          depth.gain.setValueAtTime(hz * c, t);
+          depth.gain.exponentialRampToValueAtTime(0.01, t + 0.07);
+          mod.connect(depth).connect(carrier.frequency);
+          level.gain.setValueAtTime([1, 0.36, 0.24][k], t);
+          level.gain.exponentialRampToValueAtTime(0.001, t + d / (k + 0.98));
+          carrier.connect(level).connect(side).connect(mix);
+        }
+        amp.setValueAtTime(0, t);
+        amp.linearRampToValueAtTime(0.38, t + 0.003);
+        amp.linearRampToValueAtTime(0, t + d);
+        end = d;
+        break;
+      }
       case 'dub': {
         // A short, band-limited chord, with a rounded attack and detuned upper partial.
         const d = o.decay ?? 0.4,
@@ -7201,6 +7292,22 @@ function hit(R, P, V, e, t, bar, pos, track) {
         break;
       }
       case 'bass': {
+        if (o.sub) {
+          // The fundamental never goes through a moving filter. Only the other strip modulates.
+          const d = clamp(dur * (o.gate ?? 0.89), 0.055, Math.max(0.055, o.decay ?? 1.65));
+          const s = osc('sine', hz);
+          const initial = clamp(hz * 2 ** ((o.bend ?? 0) / 12), Math.min(32, hz), hz * 2);
+          s.frequency.setValueAtTime(initial, t);
+          s.frequency.exponentialRampToValueAtTime(hz, t + Math.min(d * 0.46, 0.118));
+          s.connect(mix);
+          const top = 0.51 * o.sub;
+          amp.setValueAtTime(0, t);
+          amp.linearRampToValueAtTime(top, t + Math.min(d * 0.22, o.attack ?? 0.012));
+          amp.exponentialRampToValueAtTime(top * 0.83, t + d * 0.74);
+          amp.linearRampToValueAtTime(0, t + d);
+          end = d;
+          break;
+        }
         if (o.upright) {
           const h = hz < 35 ? hz * 2 : hz,
             c = o.upright;
@@ -11200,6 +11307,48 @@ const studies = {
     plan: bristolPlan,
     mix: bristolMix
   },
+  croydon: {
+    label: 'Croydon · dubstep profond',
+    bpm: 140,
+    mode: 'minor',
+    root: 'f',
+    swing: 0.29,
+    seed: 404,
+    demo: 2006,
+    sections: ['Signal', 'Caisse claire', 'Poids', 'Rupture', 'Distance', 'Impact', 'Réponse', 'Éclipse'],
+    titles: [
+      'Yard',
+      'North End',
+      'Kiln',
+      'Antenna',
+      'The Arch',
+      'Turnpike',
+      'White Label',
+      'Eastbound',
+      'Rain Check',
+      'Lines',
+      'Overpass',
+      'Red Light'
+    ],
+    chords: [
+      [0, 0, 3, 0],
+      [0, 0, 4, 0],
+      [0, 6, 0, 3],
+      [0, 3, 0, 6]
+    ],
+    hook: [0, null, 4, null, null, 2, 6, null],
+    length: 128,
+    blend: 'drop',
+    feel: 56,
+    note: 'Croydon · 140 BPM. Caisse claire sur le troisième temps, grave mono et timbre séparé sur throat. Coupe les harmoniques pour garder seulement la fondamentale.',
+    prompt:
+      'Reste en croydon à 140 BPM, centre mineur stable. Place le poids dans le silence après une tenue. Un motif de 2 à 4 hauteurs qui revient en réponse. Prépare une entrée drop sur 16 mesures. ',
+    harmony: croydonHarmony,
+    melody: croydonHook,
+    write: croydonPhrase,
+    plan: croydonPlan,
+    mix: croydonMix
+  },
   roDub: {
     label: 'București · deep dub',
     bpm: 124,
@@ -12923,6 +13072,303 @@ function spliceExchange(pair, item, bar) {
     }
   }
 }
+function croydonPlan(count, seed, arc) {
+  return studyPlan('croydon', count, seed, arc, {
+    homes: [2, 3, 4, 5, 7],
+    keys: [0, 0, 5, 5, 0, 0, 7, 0],
+    contour: [2, 3, 4, 3, 4, 5, 4, 2]
+  });
+}
+function croydonHarmony(r) {
+  const roll = streamFor(r, 2, 1003),
+    len = SC[r.mode].length;
+  const pedal = rollOf(roll, [0, 0, 0, 0, 3, 4]);
+  const pull = rollOf(roll, [0, 0, 1, 3, 4, len - 1]);
+  const p = [pedal, rollOf(roll, [pedal, 0, 3, len - 1]), pull, rollOf(roll, [0, pedal, 3, 1, 4, len - 1])];
+  if (p.every(v => v === pedal)) p[2] = pedal === 0 ? 3 : 0;
+  return p;
+}
+function croydonHook(r) {
+  const roll = streamFor(r, 3, 280),
+    len = SC[r.mode].length,
+    root = rollOf(roll, [0, 2, 3, 4, len - 1, len, len + 1]);
+  const cell = [root, root + rollOf(roll, [-4, -2, -1, 1, 2, 4]), rollOf(roll, [0, 2, 3, 4, len - 1, len]), root];
+  const motif = Array(8).fill(null);
+  const time = rollOf(roll, [
+    '025',
+    '036',
+    '147',
+    '256',
+    '0136',
+    '267',
+    '146',
+    '0267',
+    '0347',
+    '236',
+    '057',
+    '257',
+    '124',
+    '0256',
+    '37',
+    '0157',
+    '157'
+  ]);
+  stepsOf(time).forEach((n, j) => (motif[n] = cell[j]));
+  return motif;
+}
+function croydonPhrase(r, part, cycle, pass) {
+  const { energy, root, mode } = r,
+    scale = SC[mode],
+    pitch = pc(root),
+    len = scale.length,
+    motion = r.variation ?? 3;
+  const { pos, bar, first, last, add, finish } = phraseWriter(r, part, cycle, pass, 'flux bleu', 0.48);
+  const intro = part === 0,
+    out = part === 7,
+    lull = part === 4,
+    drop = part === 5,
+    reply = part === 6;
+  const drum = streamFor(r, 0, 556),
+    bass = streamFor(r, 1, 78),
+    air = streamFor(r, 2, 92),
+    bell = streamFor(r, 3, 297);
+  const pair = rollOf(drum, [
+    ['0', '06b'],
+    ['0a', '03'],
+    ['0', '03a'],
+    ['06', '0a'],
+    ['0b', '06'],
+    ['03', '0'],
+    ['0', '0b'],
+    ['07', '03b']
+  ]);
+  const hats = rollOf(drum, ['026ae', '2369e', '027ae', '236abde', '0367ae', '0679ae', '02569be']);
+  const taps = rollOf(drum, ['17d', '36b', '59e', '37a', '16d', '7be', '35d']);
+  const statement = rollOf(bass, ['0', '06', '0a', '03a', '09', '0b', '26', '1a', '0d', '04a']);
+  const answer = rollOf(bass, [
+    '1a',
+    '07',
+    '09',
+    '0c',
+    '03a',
+    '26a',
+    '36b',
+    '16a',
+    '19',
+    '06d',
+    '269',
+    '0b',
+    '2d',
+    '079',
+    '03d',
+    '2a',
+    '3b',
+    '05a',
+    '26',
+    '6c',
+    '17',
+    '0ad',
+    '09e',
+    '15a'
+  ]);
+  const bends = rollOf(bass, [-4, -2, 2, 3, 5]),
+    rate = rollOf(bass, [
+      [0.5, 1, 2],
+      [1, 0.5, 1.5],
+      [1, 2, 3],
+      [0.5, 1, 1.5]
+    ]);
+  const cell = rollOf(bass, [
+    [0, 3, 0],
+    [0, 4, 3],
+    [0, len - 1, 3],
+    [0, 1, 4],
+    [0, 4, 1]
+  ]);
+  const tone = air(3),
+    pocket = drum(2) ? 1 : -1;
+  const hook = r.hook.flatMap((v, j) => (v === null ? [] : [[j * 2, v]])),
+    phrase = bell(2);
+  const movement = [],
+    opening = [],
+    gain = [],
+    sub = [],
+    sweep = [],
+    skin = [],
+    wash = [],
+    chink = [],
+    hatCut = [];
+  for (let b = 0; b < 8; b++) {
+    const odd = b % 2,
+      n = b >> 1,
+      z = bar + b,
+      ch = r.chords[n],
+      tail = b === 7;
+    const beat = streamFor(r, 0, z + cycle * 1339 + 496),
+      weight = streamFor(r, 1, z + cycle * 1301 + 544);
+    const cut = tail && motion >= 2 && (part === 3 || part === 6 || lull || pass === 1),
+      vacuum = lull && b < 4;
+    const spare = (first && b < 4) || (last && b >= 4);
+    const k = vacuum ? (odd ? '' : '0') : spare ? '0' : pair[odd];
+    const kicks = stepsOf(k)
+      .filter(s => !(cut && s >= 8))
+      .map(s => [s, 'x']);
+    if (!spare && !lull && !cut && b % 4 === 3 && energy >= 3 && motion >= 2) kicks.push([beat(2) ? 13 : 14, 'o']);
+    add(0, kicks);
+    // The third beat is invariant. The late ghost anticipates the next bar.
+    const hits = vacuum && !odd ? [] : [[8, 'x']];
+    if (!spare && !lull && odd && motion >= 2 && (b === 3 || drop || reply)) hits.push([beat(2) ? 14 : 15, 'o']);
+    if (cut && energy > 2) hits.push([5, 'o'], [6, 'o']);
+    add(1, hits);
+    skin.push((0.45 + drum(7) / 100).toFixed(2));
+    const top = [];
+    for (const t of stepsOf(spare || vacuum ? '26ae' : hats)) {
+      if (cut && t >= 12) continue;
+      top.push([t, t % 2 || vacuum ? 'o' : 'x']);
+    }
+    if (reply && energy >= 3 && odd && !tail) top.push([13, '[o x o]']);
+    if (!spare && !cut && beat(6) < energy - 1 && b % 2) top.push([15, 'o']);
+    add(2, top);
+    hatCut.push(8700 + beat(4200));
+    // Mono fundamentals share an onset with the upper voice. Intentional rests
+    // across the end of bars let the kick breathe on the next downbeat.
+    const floor = [],
+      grain = [];
+    const shape = odd ? answer : statement;
+    const stop = (first && b !== 6) || (last && b >= 4) || vacuum || (b === 7 && (lull || part === 3));
+    const timings = stop ? [] : (drop && b === 0) || (b === 0 && pos === 1) ? [0] : stepsOf(shape);
+    if (!stop && b === 5 && pass % 2 && motion > 1 && !intro && !out) timings.splice(0, timings.length, 3, 11);
+    if (!stop && b === 3 && motion > 2 && part === 3) timings.splice(0, timings.length, 2, 6);
+    const timbres = [],
+      rates = [],
+      bendsAt = [];
+    for (const [j, t] of timings.entries()) {
+      if ((cut && t >= 9) || (first && j > 0) || (out && j > 1) || (n === 1 && b === 3 && t > 10)) continue;
+      let degree = j === 0 ? 0 : cell[j % 3];
+      if (n >= 2 && odd && j === 0) degree = ch;
+      if (t >= 12 && odd) degree = r.chords[(n + 1) % 4];
+      if (reply && pass && j && motion >= 3) degree += 1;
+      const d = register(scale, degree, 1 - pitch);
+      floor.push([t, d]);
+      const speak =
+        drop ||
+        reply ||
+        part === 3 ||
+        (part === 2 && (!odd || b === 3)) ||
+        (b === 0 && pos === 1) ||
+        (part === 1 && odd);
+      const leaveGap = (odd && j === 0 && (b === 3 || (pass === 1 && b === 5))) || (n === 3 && j > 1 && part === 3);
+      if (speak && !leaveGap && !(drop && b === 4 && j === 0)) grain.push([t, d]);
+      const accent = drop && b === 0 ? 1.56 : odd && j ? 1.24 : 1;
+      rates.push([t, rate[(n + j + pass + cycle) % rate.length]]);
+      timbres.push([t, Math.round((237 + 104 * energy + weight(361)) * accent)]);
+      bendsAt.push([t, odd && motion > 1 && (j > 0 || b === 3) ? bends : 0]);
+    }
+    // Repeat the value over each note's span, including any swung offset.
+    const param = (points, defaultValue) =>
+      points.length
+        ? pattern(points[0][0] === 0 ? points : [[0, defaultValue], ...points], 16)
+        : '[' + defaultValue + ']';
+    movement.push(param(rates, 1));
+    opening.push(param(timbres, 530));
+    sweep.push(param(bendsAt, 0));
+    sub.push((first ? 0.56 : drop ? 0.7 : 0.67).toFixed(2));
+    gain.push((0.5 + 0.04 * energy).toFixed(2));
+    const gate = first ? 3 : out ? 6 : cut ? 5 : odd ? 7 : drop || part === 2 ? 13 : 10;
+    add(3, floor, gate);
+    add(4, grain, gate);
+    const line = [];
+    if (
+      (b === phrase || b === phrase + 4 || (part === 3 && b === 3) || (reply && odd) || (first && b === 6)) &&
+      !(last && b >= 4)
+    ) {
+      const call = reply && odd ? hook.slice(-2) : hook;
+      for (const [j, [t, v]] of call.entries()) {
+        if ((cut && t >= 11) || (intro && j >= 2) || (drop && b < 4 && j > 1)) continue;
+        const key = register(scale, ch + v + (j === 0 && pass && b >= 4 ? 1 : 0), -4 - pitch);
+        line.push([t + (odd && j === 1 && motion > 2 ? 1 : 0), key]);
+      }
+    }
+    add(5, line, 2);
+    chink.push((0.43 + 0.01 * bell(16)).toFixed(2));
+    const dust = (!odd || vacuum || (b === 7 && cut)) && !(last && b >= 5);
+    add(6, dust ? [[0, register(scale, ch + (tone === 1 ? 3 : 0), 9 - pitch)]] : [], 16);
+    wash.push(Math.round((lull ? 1820 : 1130) + 450 * Math.sin(0.67 * z + tone) + air(370)));
+    const clicks = [];
+    if (!spare && !vacuum)
+      for (const [j, t] of stepsOf(taps).entries()) {
+        if ((cut && t > 10) || (j !== 1 && !odd && beat(5) >= energy)) continue;
+        clicks.push([t, j === 1 && odd ? 'x' : 'o']);
+      }
+    if (energy > 2 && !spare && b === 6) clicks.push([11, '[x o o]']);
+    add(7, clicks);
+  }
+  const pitchSweep = perBar(sweep);
+  return finish([
+    ['kick', 'gain .92 punch .66 decay .25 tune 1.3 dist .082 pocket .46'],
+    ['snare', 'gain ' + perBar(skin) + ' shell .91 decay .284 room .33 cut 7950 late .004 pocket .55'],
+    [
+      'hat',
+      'gain "[.41 .54 .32 .47]*4" decay .061..0.143/4 pocket 1.13 cut ' + perBar(hatCut) + ' pan ' + -0.21 * pocket
+    ],
+    ['bass', 'gain ' + perBar(sub) + ' sub 1 bend ' + pitchSweep + ' gate .9 decay 1.56 pocket .42'],
+    [
+      'throat',
+      'gain ' +
+        perBar(gain) +
+        ' bend ' +
+        pitchSweep +
+        ' gate .86 decay 1.46 rate ' +
+        perBar(movement) +
+        ' cut ' +
+        perBar(opening) +
+        ' color .62 reso 4.2 pocket .42'
+    ],
+    ['chime', 'gain ' + perBar(chink) + ' decay .69 color .72 width .9 room .51 delay .43 pan ' + 0.14 * pocket],
+    ['haze', 'gain ' + (lull ? 0.82 : 0.75) + ' width .92 cut ' + perBar(wash) + ' decay 1.14 room .85 delay .27'],
+    ['rim', 'gain .55 color .74 cut 6800 decay .109 pocket 1.21 pan ' + 0.26 * pocket + ' room .35 delay .27']
+  ]);
+}
+function croydonMix(m, i, { part, second }) {
+  m.db = [
+    0,
+    -0.32,
+    part === 4 ? -2 : 0,
+    0,
+    part === 5 ? 0.42 : -0.26,
+    part === 4 ? 0.42 : -0.31,
+    part === 4 ? 0.84 : 0,
+    0
+  ][i];
+  if (i === 4) {
+    m.hp = 110;
+    m.space = 0;
+    m.echo = 0;
+  }
+  if (i === 5) {
+    m.space = part === 4 ? 0.16 : 0.07;
+    m.echo = second ? 0.17 : 0.035;
+  }
+  if (i === 6) {
+    m.hp = 225;
+    m.space = 0.15;
+  }
+}
+function dropExchange(pair, item, bar) {
+  for (const [side, data] of pair.entries()) {
+    if (!data) continue;
+    const front = (side === item.side) === bar - item.start >= 8;
+    for (const v of data.P.v) {
+      const m = data.mix[v.name];
+      if (!front) {
+        if (v.kind === 'bass' || v.kind === 'kick') m.db -= 18;
+        else if (['throat', 'snare', 'clap'].includes(v.kind)) m.db -= 12;
+        else if (v.kind !== 'hat') m.db -= 3;
+      }
+      if (!front && v.kind === 'chime') m.echo = 0.24;
+    }
+  }
+}
 function progression(r) {
   if (studies[r.style]) return studies[r.style].harmony(r);
   const roll = streamFor(r, 2),
@@ -14010,7 +14456,9 @@ function midiSong(song) {
     satin: 48,
     oxide: 89,
     wire: 11,
-    mutehorn: 59
+    mutehorn: 59,
+    throat: 39,
+    chime: 10
   };
   song.programs[0].v.forEach((v, i) => {
     meta(i + 1, 0, 3, text(v.name));
@@ -14134,6 +14582,7 @@ const setRoutes = {
 };
 for (const [id, v] of Object.entries(studies)) setRoutes[id] = { title: v.label, tempo: v.bpm, pool: [id] };
 const blends = {
+  drop: 'Chute · 16',
   splice: 'Break · 16',
   vinyl: 'Sillon · 16',
   reply: 'Réponse · 16',
@@ -14143,7 +14592,7 @@ const blends = {
   swap: 'Basses · 8'
 };
 const overlap = track =>
-  track.blend === 'dub' ? 32 : ['long', 'reply', 'vinyl', 'splice'].includes(track.blend) ? 16 : 8;
+  track.blend === 'dub' ? 32 : ['long', 'reply', 'vinyl', 'splice', 'drop'].includes(track.blend) ? 16 : 8;
 let showList = null,
   showRun = null;
 const isDirecting = () => !!showRun?.active;
@@ -14414,6 +14863,7 @@ function planSetBar(run, c) {
   if (blending && item.blend === 'reply') replyExchange(pair, item, c);
   if (blending && item.blend === 'vinyl') vinylExchange(pair, item, c);
   if (blending && item.blend === 'splice') spliceExchange(pair, item, c);
+  if (blending && item.blend === 'drop') dropExchange(pair, item, c);
   // A silent deck can be cued before the handoff. Its intro restarts on the actual downbeat.
   if (!blending && next && (c === next.start - 8 || c === item.start + item.span || c === run.join?.until)) {
     const ready = writeSetPhrase(next, next.start);
@@ -14492,6 +14942,16 @@ function mixFrame(run, bar) {
       low[1 - i] = Math.max(-29, 20 * Math.log10(Math.cos(angle)));
       filter[i] = 0.24 * (1 - eased(u * 2.5));
       filter[1 - i] = 0.38 * eased((u - 0.5) * 2);
+    }
+    if (style === 'drop') {
+      // A fast downbeat handoff within a long intro. Keep one low shelf fully open on both sides of it.
+      const q = 0.25 * eased(u) + 0.75 * eased((u - 0.475) / 0.05);
+      fader = i ? q : 1 - q;
+      const a = (eased((u - 0.5) * item.span * 4 + 0.5) * Math.PI) / 2;
+      low[i] = Math.max(-30, 20 * Math.log10(Math.sin(a)));
+      low[1 - i] = Math.max(-30, 20 * Math.log10(Math.cos(a)));
+      filter[i] = 0.37 * (1 - eased(u * 2.6));
+      filter[1 - i] = 0.44 * eased((u - 0.5) * 2.8);
     }
     if (style === 'filter') {
       filter[i] = 0.29 * (1 - eased(u * 2));
@@ -15024,6 +15484,7 @@ function followSet(run, bar, { item, next, out, blending }, end, held) {
     track('liveTo', item, 'Entrée · ' + section(item));
     const u = (bar - item.start) / item.span;
     caption = names[1 - item.side] + ' → ' + names[item.side] + '   ' + blends[item.blend] + ' mes.';
+    if (item.blend === 'drop') caption += u < 0.438 ? ' · Annonce' : u < 0.5 ? ' · Retenue' : ' · Impact';
     if (item.blend === 'splice') caption += u < 0.5 ? ' · Annonce' : ' · Reprise';
     if (item.blend === 'vinyl') caption += ' · ' + ['Boucle', 'Ouverture', 'Relais', 'Découpe'][Math.floor(u * 4)];
     if (item.blend === 'reply') caption += u < 0.5 ? ' · Appel' : ' · Réponse';
@@ -15290,7 +15751,7 @@ function agentSetPrompt() {
     keysList.join(' ') +
     ', mode parmi ' +
     noteOptions.join(' ') +
-    ', seed entier distinct entre 1 et 999999, energy entier entre 1 et 5, blend parmi dub (32 mesures), long, reply, vinyl et splice (16 mesures), filter et swap (8 mesures). Pour chaque titre, compose si possible chords (4 degrés entiers de -4 à 7) et hook (8 degrés relatifs entre -5 et 14 ou null, deux notes au moins). Pas de code ni de paramètres de mixage supplémentaires. Exemple de structure ' +
+    ', seed entier distinct entre 1 et 999999, energy entier entre 1 et 5, blend parmi dub (32 mesures), long, reply, vinyl, splice et drop (16 mesures), filter et swap (8 mesures). Pour chaque titre, compose si possible chords (4 degrés entiers de -4 à 7) et hook (8 degrés relatifs entre -5 et 14 ou null, deux notes au moins). Pas de code ni de paramètres de mixage supplémentaires. Exemple de structure ' +
     JSON.stringify(example)
   );
 }
