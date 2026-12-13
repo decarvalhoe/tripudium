@@ -141,7 +141,7 @@ async function main() {
       return { bars, checks };
     });
     assert.deepEqual(errors, []);
-    assert.equal(result.bars, 256);
+    assert.equal(result.bars, 8 * 8 * 8); // styles × sections × bars
     console.log(result);
   } finally {
     await chrome.close();

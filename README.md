@@ -58,7 +58,7 @@ Essaie [Régie 16](surfaces/Regie-16.json) avec le duo. Les deux platines occupe
 
 ## Studio audio
 
-**Essai rapide** — Dans **Composer** ou **Studio → Composer**, choisis **Boucle manuelle**, puis **Charger A + B · Duo 8 + 8**. Les deux programmes en cours sont remplacés, les six emplacements de scène sont conservés. Le duo joue en la dorien à 128 BPM. Ferme le Studio pour retrouver la surface de mix.
+Dans **Composer** ou **Studio → Composer**, choisis **Boucle manuelle**, puis **Duo A + B**. Les deux programmes en cours sont remplacés, les six emplacements de scène sont conservés. Le duo joue en la dorien à 128 BPM. Ferme le Studio pour retrouver la surface de mix.
 
 1. Place le fondu à gauche et clique sur **Jouer**. A joue un thème deep house. La platine B, calée sur la même horloge, prépare une relance techno.
 2. Baisse les graves de B puis amène progressivement le fondu au centre sur huit mesures. Au premier temps de la phrase suivante, remonte les graves de B en baissant ceux de A. Termine le fondu vers B. Les faders, le filtre et l’égaliseur restent indépendants.
@@ -70,11 +70,42 @@ Essaie [Régie 16](surfaces/Regie-16.json) avec le duo. Les deux platines occupe
 
 ### Composition et jeu
 
-- **Composer** propose deep house, techno mélodique, acid et breaks. Le choix de la graine permet de retrouver les mêmes motifs. Règle tonalité, mode et énergie. Pour un fondu harmonique, commence par **Reprendre tempo et tonalité de A**. Le choix de la partie de départ et de la suite s’applique au prochain chargement.
-- **Évolution automatique** fait avancer les deux platines indépendamment par phrases de huit mesures. Les huit parties forment un cycle de 64 mesures. Le motif, ses réponses et les accents varient au fil des cycles. Les réglages manuels des tranches restent en place entre les phrases.
+**Pour écouter tout de suite**, ouvre **Composer → Exemples → Deep house · 218**, puis clique sur **Écouter**. Tu entends huit mesures sur la sortie système, au volume du master. Cette écoute fonctionne à l’arrêt et laisse les deux platines intactes. **Jouer** commande toujours le transport du set.
+
+| Style | Graine de l’exemple | BPM | À écouter |
+| --- | ---: | ---: | --- |
+| Deep house | 218 | 124 | Piano électrique en contretemps et mélodie pincée |
+| UK garage | 203 | 132 | Kick décalé, swing et réponses de basse |
+| Liquid DnB | 219 | 172 | Basse tenue sur une batterie rapide |
+| Afro house | 239 | 120 | Congas accordées et son de bois |
+| Techno mélodique | 287 | 132 | Synthé stéréo et accords brefs |
+| Acid | 224 | 138 | Résonance et doubles croches |
+| Breaks | 221 | 142 | Frappes syncopées et motif FM |
+| Downtempo | 335 | 94 | Piano électrique, notes longues et silences |
+
+1. Choisis le style avant tes autres réglages. Il propose un tempo, une tonalité et un swing, et libère les quatre cadenas. **Suivre A** copie une fois le tempo, la tonique et le mode de A.
+2. **Nouvelle idée** change la graine. Un cadenas conserve l’écriture d’une famille lors de ce tirage. Pour changer seulement la basse, clique sur **Basse** dans **Réécrire**. **Annuler** retrouve la version précédente après un tirage ou une édition de notes. Les degrés de basse et de mélodie suivent les accords même lorsque leurs rythmes sont conservés.
+3. Modifie les **Accords** par blocs de deux mesures. Le moteur cherche des renversements proches entre accords voisins. Dans **Motif**, chaque case est une croche du thème de départ, en degrés relatifs à l’accord. `0` joue sa fondamentale, `+2` sa tierce dans une gamme à sept notes et `·` un silence. La grille représente les huit pistes après arrangement, avec anticipations, réponses et silences.
+4. **Énergie** règle la densité et l’ouverture des filtres. **Variations** agit sur les réponses et les fins de phrase. **Swing** retarde les doubles croches alternées. **Toucher** nuance les attaques et les vélocités en gardant le kick en place.
+5. Choisis une section de départ, une destination et la suite, puis **Charger**. Pour entendre le morceau depuis le début, sélectionne **Intro → A → Évolution automatique**, place le fondu à gauche et lance **Jouer**. En live, prépare B au casque. B suit toujours le tempo de A. **Garder le mix** conserve les réglages des pistes de même nom lors du chargement.
+
+Chaque platine peut tourner en **Boucle manuelle** de huit mesures ou développer les huit sections en **Évolution automatique**. Un cycle de 64 mesures joue une phrase par section. En 128 mesures, chaque section ajoute une seconde phrase. Les cycles suivants font varier le jeu. **Manuel** fige la phrase en cours. Le code reste modifiable.
+
+Dans **MIDI**, cherche « Composer ». Tu peux assigner la préparation des idées, la réécriture par famille, les quatre réglages continus, l’annulation et le choix de la section suivante. Assigne séparément **Charger sur A** ou **Charger sur B** pour envoyer le résultat à la prochaine limite de quantification. Un brouillon non évalué sur A empêche son remplacement par cette commande MIDI.
+
+### Exporter une composition
+
+Les trois boutons de **Morceau entier** utilisent la partition du compositeur. Les exports audio et MIDI partent de l’intro, au tempo écrit, sur un cycle complet.
+
+- **JSON** conserve la partition, les graines et les paramètres. **Ouvrir JSON** la reprend sans charger les platines. La session du navigateur mémorise aussi la section et les cadenas.
+- **MIDI** produit un fichier de type 1 à 480 impulsions par noire, avec huit pistes instrumentales et une piste de tempo et de repères. Les notes incluent le swing et le toucher. Affecte les sons et les effets dans ton séquenceur.
+- **WAV** calcule à l’arrêt un rendu PCM stéréo 48 kHz, 16 bits, avec les synthés internes et un mix neutre. Le bouton permet d’annuler. Lancer le live interrompt ce calcul. Pour capturer les samples, les effets de tranche, les fondus et tes gestes, utilise **REC** dans la régie.
+
+### Sons et jeu manuel
+
 - Les rythmes et les notes sont originaux. Les principes de construction viennent notamment des analyses de [la basse d’Oblivion](https://learningmusic.ableton.com/make-basslines/oblivion.html) et des [phrases de Ni - Ten - Ichi - Ryu](https://learningmusic.ableton.com/song-structure/ni-ten-ichi-ryu.html) par Ableton, ainsi que du [passage de basses entre deux morceaux](https://wearecrossfader.co.uk/blog/creative-trick-for-genre-transitions-128bpm-150bpm/) de Crossfader.
 - **Piste → Charger un son** associe un sample au nom de la piste de cette platine. Le son suit le motif. Sur une voix mélodique, le degré zéro joue le sample à sa hauteur d’origine. Sur une percussion, `tune` règle sa transposition. **Déclencher** le joue en direct pendant la lecture. **Retirer** revient au synthétiseur. Limites par fichier de 8 Mo et 12 secondes, mono ou stéréo, avec un total de 64 Mio décodés par platine. Les samples sont conservés en mémoire seulement. Ils suivent le nom de piste lors d’un changement de scène, et sont retirés à l’import ou au rechargement. Garde les fichiers de ton kit avec le set.
-- Deux voix supplémentaires, `keys` et `pluck`, complètent les synthés. `tune` transpose les voix mélodiques et le kick en demi-tons. `punch` règle l’attaque du kick de 0 à 1. `width` règle l’écartement des oscillateurs stéréo de 0 à 1. `attack` s’exprime en secondes sur les sons à enveloppe réglable.
+- Aux voix `keys` et `pluck` s’ajoutent `tine` (piano électrique), `wood` (lame frappée), `prism` (synthé stéréo) et `conga` (percussion). De 0 à 1, `feel` nuance le jeu, `color` ajoute des harmoniques à `bass` et `swell` ajoute une montée de bruit filtré à `pad`. `tune` transpose les voix mélodiques et le kick en demi-tons. `punch` règle l’attaque du kick de 0 à 1. `width` règle l’écartement des oscillateurs stéréo de 0 à 1. `attack` s’exprime en secondes sur les sons à enveloppe réglable.
 
 ```text
 bpm 128
@@ -89,7 +120,7 @@ pluck "4 ~ 7 9 ~ 7 ~ 2" delay .42 width .7
 
 ### Agent de composition
 
-**Exemple local** permet d’essayer le parcours sans compte. Avec un abonnement à un assistant de chat, utilise **Copier la consigne**, envoie-la dans ton assistant puis colle sa réponse dans **Partition proposée**. Tripudium ne se connecte pas à ton abonnement.
+**Exemple local** permet d’essayer le parcours sans compte. Avec un abonnement à un assistant de chat, utilise **Copier la consigne**, envoie-la dans ton assistant puis colle sa réponse dans **Partition proposée**. Avec **Écouter et modifier**, tu peux l’ouvrir dans le compositeur, la retravailler et l’exporter avant de charger une platine. Tripudium ne se connecte pas à ton abonnement.
 
 Pour une API compatible Chat Completions, ouvre **Modèle local ou API**, saisis l’adresse complète de la requête POST, le nom du modèle et la clé éventuelle. L’adresse proposée vise un serveur local sur le port 11434. Le serveur doit être démarré séparément et autoriser l’origine de la régie dans sa configuration CORS. Utilise HTTPS pour un serveur distant. Vérifie le destinataire avant de donner une clé. Privilégie un relais local pour les secrets permanents.
 
@@ -255,6 +286,8 @@ Les anciens sets sont acceptés. Un nouvel import restaure les phrases en boucle
 Les permissions audio et MIDI, les fenêtres publiques, les mires, l’enregistrement et la lecture ne se réactivent pas automatiquement au chargement. Rouvre les sorties et vérifie chaque liaison à la balance.
 
 ## Vérification du moteur
+
+Lance `node tests/generation.cjs` avec Chrome et `playwright-core` pour vérifier la diversité des graines, les deux durées, les huit styles, les six gammes, le mix manuel, la restauration et les exports. Le test relit les événements MIDI de chaque exemple et vérifie un rendu WAV hors ligne.
 
 Lance `node tests/surfaces.cjs` pour vérifier les seize tranches, le déplacement et le redimensionnement des modules en cours de lecture, l’import et l’export des dispositions, la sauvegarde de B et l’affichage sur sept largeurs d’écran.
 
