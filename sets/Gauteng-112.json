@@ -1,0 +1,39 @@
+{
+  "bpm": 112,
+  "length": 64,
+  "tracks": [
+    {
+      "style": "gauteng",
+      "seed": 914160,
+      "root": "g",
+      "mode": "major",
+      "energy": 2,
+      "blend": "piano",
+      "feel": 70,
+      "swing": 19,
+      "variation": 3
+    },
+    {
+      "style": "gauteng",
+      "seed": 241441,
+      "root": "g",
+      "mode": "major",
+      "energy": 3,
+      "blend": "piano",
+      "feel": 74,
+      "swing": 20,
+      "variation": 3
+    },
+    {
+      "style": "gauteng",
+      "seed": 106961,
+      "root": "c",
+      "mode": "major",
+      "energy": 3,
+      "blend": "piano",
+      "feel": 70,
+      "swing": 25,
+      "variation": 3
+    }
+  ]
+}

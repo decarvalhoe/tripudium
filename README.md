@@ -16,6 +16,7 @@ Tripudium réunit un instrument de live coding et une régie VJ dans un seul fic
 | Berlin · dub techno | 132 | [3 min 53](https://decarvalhoe.github.io/tripudium/?ecoute=berlinArc) | [55 min 16](https://decarvalhoe.github.io/tripudium/?ecoute=berlinArc&long=1) | [Plan](sets/Berlin-132.json) |
 | Bristol · jazz jungle | 166 | [3 min 51](https://decarvalhoe.github.io/tripudium/?ecoute=bristolRoll) | [21 min 59](https://decarvalhoe.github.io/tripudium/?ecoute=bristolRoll&long=1) | [Plan](sets/Bristol-166.json) |
 | Croydon · dubstep profond | 140 | [4 min 34](https://decarvalhoe.github.io/tripudium/?ecoute=croydon) | [26 min 03](https://decarvalhoe.github.io/tripudium/?ecoute=croydon&long=1) | [Plan](sets/Croydon-140.json) |
+| Gauteng · private school | 112 | [4 min 34](https://decarvalhoe.github.io/tripudium/?ecoute=gauteng) | [65 min 09](https://decarvalhoe.github.io/tripudium/?ecoute=gauteng&long=1) | [Plan](sets/Gauteng-112.json) |
 
 Clique sur **Lancer le set**. Les liens d’écoute ouvrent une session temporaire, avec le master à 32 %. Exporte tes changements avant de fermer. [Retour à ta session habituelle](https://decarvalhoe.github.io/tripudium/).
 
@@ -103,6 +104,7 @@ Dans **Composer** ou **Studio → Composer**, choisis **Boucle manuelle**, puis 
 | Berlin · dub techno | 909 | 132 | Accord bref, échos croisés et longues basses centrées |
 | Bristol · jazz jungle | 760 | 166 | Break découpé, contrebasse et cuivre en sourdine |
 | Croydon · dubstep profond | 404 | 140 | Caisse claire à mi-temps, sous-grave et harmoniques séparés |
+| Gauteng · private school | 217 | 112 | Shakers, accords de neuvième, guitare et log drum à hauteur variable |
 
 1. Choisis le style avant tes autres réglages. Il propose un tempo, une tonalité et un swing, et libère les quatre cadenas. **Suivre A** copie une fois le tempo, la tonique et le mode de A.
 2. **Nouvelle idée** change la graine. Un cadenas conserve l’écriture d’une famille lors de ce tirage. Pour changer seulement la basse, clique sur **Basse** dans **Réécrire**. **Annuler** retrouve la version précédente après un tirage ou une édition de notes. Les degrés de basse et de mélodie suivent les accords même lorsque leurs rythmes sont conservés.
@@ -346,6 +348,8 @@ Les permissions audio et MIDI, les fenêtres publiques, les mires, l’enregistr
 Avec Chrome et `playwright-core`, lance `node tests/studies.cjs roDub` pour vérifier la démo, l’isolation de la session, sept largeurs d’écran et les huit titres du parcours long. Ajoute `- test.wav` pour rendre le set court à 48 kHz ou remplace le tiret par l’URL de la régie en ligne à tester. Le test utilise un master de référence à 0,795 et passe par le planificateur Web Audio. Pour Londres, utilise `node tests/studies.cjs ldnSoul - london.wav london.json`. Le dernier argument facultatif sauvegarde le plan court.
 
 Avec `node tests/sub.cjs`, vérifie les attaques des deux tranches de basse de Croydon dans les douze tonalités, puis mesure la hauteur et la séparation sur trois notes isolées.
+
+Avec `node tests/logdrum.cjs`, contrôle l’entrée du log drum, la pulsation des shakers, les durées de frappe et la hauteur du grave après le glissé.
 
 Avec `node tests/slices.cjs`, contrôle les extraits de batterie de Bristol à 106, 166 et 190 BPM, avant et après le filtre de tranche. Le test vérifie aussi la dynamique des notes fantômes.
 

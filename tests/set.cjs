@@ -78,6 +78,14 @@ async function main() {
             check(pair[item.side].P.offset === item.start, 'local phase');
             if (blending) {
               transitions.add(item.blend);
+              if (item.blend === 'piano') {
+                const main = b < item.start + 16 ? out.side : item.side;
+                const a = pair[main].mix, other = pair[1 - main].mix;
+                check(item.span === 32 && a.bass.db - other.bass.db >= 20, 'log drum handoff');
+                check(a.felt.db - other.felt.db >= 18 && other.hat.db > -11, 'piano handoff');
+                const mid = mixFrame(run, item.start + 16);
+                check(Math.abs(mid.cross - 0.5) < 0.0001 && Math.min(...mid.low) > -3.02, 'piano alignment');
+              }
               if (item.blend === 'drop') {
                 const main = b < item.start + 8 ? out.side : item.side;
                 const a = pair[main].mix, other = pair[1 - main].mix;
@@ -147,7 +155,7 @@ async function main() {
             check(loop.entries.length <= list.tracks.length * 2, 'unbounded history');
           }
         }
-      check(['long', 'swap', 'filter', 'dub', 'reply', 'vinyl', 'splice', 'drop'].every(type => transitions.has(type)) && original === live.code && !playing, 'plan side effect');
+      check(['long', 'swap', 'filter', 'dub', 'reply', 'vinyl', 'splice', 'drop', 'piano'].every(type => transitions.has(type)) && original === live.code && !playing, 'plan side effect');
       return { bars, transitions: [...transitions] };
     });
     console.log(counts);
