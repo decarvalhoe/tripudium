@@ -2265,6 +2265,12 @@
     <script>
       const all = (sel) => Array.from(document.querySelectorAll(sel));
       const audioPlayers = all('audio');
+      // The downloadable project keeps its local recordings. Pages serves the same files from GitHub.
+      if (location.hostname === 'decarvalhoe.github.io') {
+        const source = 'https://raw.githubusercontent.com/decarvalhoe/tripudium/2e68922e27076ebdd26afccbca747e6491ffa3e0/recherche/';
+        for (const a of all('a[href^="Ecoutes/"]')) a.href = source + a.getAttribute('href');
+        for (const player of audioPlayers) player.src = source + player.getAttribute('src');
+      }
       async function playFrom(p, t) {
         p.currentTime = t;
         try {

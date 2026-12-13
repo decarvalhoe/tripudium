@@ -1,0 +1,3 @@
+# Keep the recordings in the offline ZIP. The web player reads the same commit on GitHub.
+exclude:
+  - recherche/Ecoutes

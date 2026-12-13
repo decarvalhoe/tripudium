@@ -4283,6 +4283,13 @@ footer {
   }
 }
 
+#surfaceActions #daQuick {
+  color: var(--a);
+  white-space: nowrap;
+}
+@media (max-width: 1279px) {
+  #surfaceActions #daQuick { display: none; }
+}
 #surfaceActions #setLink {
   border: 1px solid #455437;
   color: var(--a);
@@ -5580,6 +5587,7 @@ html[data-da] #liveState strong::after {
   <div id="surfaceTabs"></div>
   <button class="flat sq" id="newBoard" title="Créer une surface de contrôle" aria-label="Créer une surface"><i data-i="add"></i></button>
   <div id="surfaceActions">
+    <button id="daQuick" class="flat" title="Direction artistique · écouter ou conduire un set"><i data-i="spark"></i>Direction</button>
     <button id="setLink" title="Composer et mixer un set" aria-label="Set live">Set live</button><button id="setTake" hidden>Manuel</button>
     <button id="createMusic" aria-label="Composer" class="flat" title="Composition et agent"><i data-i="notes"></i><span>Composer</span></button>
     <button id="studio" aria-label="Studio" class="flat" title="Ouvrir le studio audio"><i data-i="sliders"></i>Studio</button>
@@ -23788,7 +23796,7 @@ const daUI = (() => {
       dlg.close();
       studioPage('set');
     };
-    $('daEdit').onclick = open;
+    $('daQuick').onclick = $('daEdit').onclick = open;
     dlg.addEventListener('keydown', e => {
       if (!dlg.hasAttribute('data-live') || e.altKey || e.ctrlKey || e.metaKey || e.key.toLowerCase() !== 'm')
         return;

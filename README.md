@@ -8,9 +8,9 @@ Tripudium réunit un instrument de live coding et une régie VJ dans un seul fic
 
 ## Direction artistique
 
-[Essayer la direction à București](https://decarvalhoe.github.io/tripudium/?direction=story) · [Carnet, 11 comparaisons et guide de régie](https://decarvalhoe.github.io/tripudium/recherche/) · [Set de 10 min 19](https://decarvalhoe.github.io/tripudium/recherche/Ecoutes/Set-Bucuresti.mp3)
+[Essayer la direction à București](https://decarvalhoe.github.io/tripudium/?direction=story) · [Carnet, 11 comparaisons et guide de régie](https://decarvalhoe.github.io/tripudium/recherche/) · [Set de 10 min 19](https://decarvalhoe.github.io/tripudium/recherche/#set)
 
-Le lien d’essai ouvre une session temporaire avec le master à 32 %. Dans ta session habituelle, ouvre **Set live → Direction**. La régie reste silencieuse jusqu’à une commande de lecture. Les anciens sets s’ouvrent en mode **Original**.
+Le lien d’essai ouvre une session temporaire avec le master à 32 %. Dans ta session habituelle, ouvre **Direction** sur grand écran ou **Set live → Direction**. Les écoutes en ligne utilisent les MP3 du dépôt GitHub. Le ZIP contient aussi ces enregistrements pour une écoute hors ligne. La régie reste silencieuse jusqu’à une commande de lecture. Les anciens sets s’ouvrent en mode **Original**.
 
 1. Choisis une scène, une intention et une graine. Sur **București**, laisse **Récit**, trois titres et la graine 541. Chaque barre de la frise représente huit mesures. Sa hauteur indique la densité d’attaques du titre.
 2. Clique sur **Écouter**. Bascule entre **Original** et **Dirigé** sur la même phrase, puis compare la cinquième phrase du premier et du deuxième titre. Les fondus s’écoutent dans le set complet.
