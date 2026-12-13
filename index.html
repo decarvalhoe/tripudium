@@ -5556,6 +5556,751 @@ html[data-da] #liveState strong::after {
     height: 39px;
   }
 }
+/* Banques locales. Keep transport accessible on every surface. */
+#surfaceActions #crOpen {
+  color: var(--fg);
+  background: #22262d;
+  border: 1px solid #383e48;
+}
+#surfaceActions #crOpen[data-filled] {
+  color: var(--a);
+}
+#surfaceActions #crOpen svg {
+  width: 17px;
+  height: 17px;
+}
+@media (max-width: 1080px) {
+  #surfaceActions #crOpen span {
+    display: none;
+  }
+  #surfaceActions #crOpen {
+    padding: 0;
+    width: 30px;
+  }
+}
+#crDock {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 5px var(--pad);
+  flex: none;
+  background: #111418;
+  border-bottom: var(--edge);
+}
+#crDock > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  --side: var(--a);
+}
+#crDock > div:last-child,
+#crPlayers > article:last-child {
+  --side: var(--b);
+}
+#crDock button {
+  height: 29px;
+  font-size: 12px;
+  min-width: 0;
+}
+#crDock button:first-child {
+  padding: 0 9px;
+  color: var(--side);
+  flex: none;
+}
+#crDock .crMini {
+  flex: 1;
+  display: flex;
+  gap: 10px;
+  color: var(--fg);
+  justify-content: flex-start;
+  box-shadow: inset 0 -2px #303641;
+  position: relative;
+}
+#crDock .crMini::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: var(--progress, 0%);
+  height: 2px;
+  background: var(--side);
+}
+#crDock .crMini span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#crDock small {
+  margin-left: auto;
+  font: 11px var(--mono);
+  color: #b9c2d0;
+}
+#crates {
+  width: min(1100px, calc(100vw - 32px));
+  height: min(888px, 94dvh);
+  max-height: 96dvh;
+  background: #12151a;
+  border: 1px solid #393f49;
+  overflow: hidden;
+  color: #f0f3f7;
+}
+#crates[open],
+#crContent,
+#crLibrary {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+#crates .head {
+  position: static;
+  flex: none;
+  height: 50px;
+  background: #14171c;
+  padding: 0 16px;
+}
+#crates h2 {
+  font-size: 17px;
+  letter-spacing: -0.35px;
+}
+#crContent {
+  flex: 1;
+}
+#crPlayers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 12px 16px 0;
+}
+#crPlayers article {
+  --side: var(--a);
+  --tint: color-mix(in srgb, var(--side) 8%, #16191e);
+  padding: 11px 13px;
+  border: 1px solid #363c46;
+  border-radius: 9px;
+  background: linear-gradient(112deg, var(--tint), #1a1e25 56%);
+  min-width: 0;
+}
+#crPlayers article[data-live] {
+  border-color: color-mix(in srgb, var(--side) 55%, #3c434b);
+}
+#crates button,
+#crates select,
+#crates input:not([type='range']) {
+  font-size: 12px;
+  height: 30px;
+  border-radius: 6px;
+  letter-spacing: 0;
+}
+#crates button {
+  font-weight: 570;
+  padding: 0 10px;
+  gap: 6px;
+}
+#crates button:disabled {
+  opacity: 0.42;
+}
+#crates button.sq {
+  width: 29px;
+  padding: 0;
+}
+#crates .crTitle,
+#crates .crTransport,
+#crates .crTweak,
+#crBus,
+#crAdd,
+#crTools,
+#crInfo,
+#crPages,
+#crates .crFader {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  min-width: 0;
+}
+#crates .crTitle {
+  gap: 10px;
+}
+.crTitle b {
+  color: var(--side);
+  font: 700 22px var(--mono);
+}
+.crTitle > div {
+  flex: 1;
+  min-width: 0;
+}
+#crates strong,
+#crates small,
+#crates .crClip {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+#crates strong {
+  font-size: 13px;
+  font-weight: 620;
+  line-height: 1.45;
+}
+#crates small {
+  font-size: 11px;
+  color: #aab5c5;
+  line-height: 1.5;
+}
+#crates .crClock {
+  font: 12px var(--mono);
+  color: var(--side);
+}
+#crates .crWave {
+  position: relative;
+  height: 39px;
+  border-radius: 5px;
+  background: #0f1216;
+  overflow: hidden;
+  margin: 9px 0;
+}
+#crates .crWave canvas,
+#crates .crWave input,
+#crates .crWave i,
+#crates .crWave em {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  pointer-events: none;
+}
+#crates .crWave em {
+  background: color-mix(in srgb, var(--side) 15%, transparent);
+  width: var(--pos, 0%);
+  border-right: 2px solid var(--side);
+}
+#crates .crWave i {
+  left: var(--mark, 0%);
+  width: 1px;
+  background: #ffc07a;
+}
+#crates .crWave input {
+  opacity: 0;
+  pointer-events: auto;
+  cursor: pointer;
+}
+#crates .crWave:focus-within {
+  outline: 2px solid var(--side);
+}
+#crates .crTransport,
+#crates .crTweak {
+  gap: 5px;
+}
+#crates .crTransport button {
+  flex: 1;
+  padding-inline: 6px;
+}
+#crates .crTransport .crPlay {
+  min-width: 72px;
+  color: #101317;
+  background: var(--side);
+}
+#crates .crTweak {
+  margin-top: 8px;
+  gap: 8px;
+  color: #b7c1cf;
+  font-size: 11px;
+}
+#crates .crTweak input[type='range'] {
+  flex: 1;
+  min-width: 46px;
+  max-width: 190px;
+  accent-color: var(--side);
+  width: 0;
+  margin: 0;
+}
+#crates .crTweak input[type='number'] {
+  width: 63px;
+  padding: 0 2px 0 7px;
+  color: var(--fg);
+  height: 25px;
+  text-align: center;
+}
+#crates .crTweak button {
+  height: 25px;
+  padding: 0 7px;
+  font-size: 11px;
+}
+#crates .crPitch {
+  color: var(--side);
+  font: 11px var(--mono);
+  min-width: 46px;
+  text-align: right;
+}
+#crBus {
+  justify-content: center;
+  padding: 9px 16px;
+  border-bottom: 1px solid #2b3038;
+}
+#crBus .crFader {
+  width: 36%;
+  gap: 10px;
+  margin-right: 12px;
+}
+#crates #crXF {
+  min-width: 48px;
+  flex: 1 1 0;
+  width: 0;
+  margin: 0;
+}
+#crates #crToA,
+#crates .crA {
+  color: var(--a);
+}
+#crates #crToB,
+#crates .crB {
+  color: var(--b);
+}
+#crates #crHalt {
+  color: #ffc3b6;
+}
+#crates #crHalt svg {
+  width: 11px;
+}
+#crLibrary {
+  flex: 1;
+  background: #181b21;
+  padding: 13px 16px 8px;
+}
+#crAdd,
+#crTools {
+  flex: none;
+  gap: 8px;
+}
+#crTools {
+  margin-top: 9px;
+}
+#crStat {
+  font: 11px var(--mono);
+  color: var(--muted);
+  margin-left: 6px;
+}
+#crFavFilter {
+  margin-left: auto;
+}
+#crates #crSearch {
+  background: #101318;
+  color: var(--fg);
+  border: 1px solid #3b424e;
+  flex: 1;
+  min-width: 0;
+  padding: 0 11px;
+}
+#crChoose {
+  min-width: 0;
+  max-width: 34%;
+  width: 245px;
+}
+#crInfo {
+  justify-content: space-between;
+  min-height: 30px;
+  color: #aebacd;
+  font-size: 12px;
+}
+#crNotice[data-error] {
+  color: #ffb397;
+}
+#crProgress {
+  font: 11px var(--mono);
+  color: var(--a);
+  white-space: nowrap;
+}
+#crItems {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+  flex: 1;
+  min-height: 0;
+  background: #13161b;
+  border-bottom: var(--edge);
+}
+#crates .crRow {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 28px minmax(160px, 1.6fr) minmax(120px, 1fr) 58px 54px 82px;
+  gap: 14px;
+  padding: 6px 12px;
+  border-bottom: 1px solid #262c34;
+}
+#crates .crRow > span:nth-child(n + 4) {
+  text-align: right;
+  font: 12px var(--mono);
+  color: #c2ccd9;
+}
+#crates .crRow > span:last-child {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
+#crates .crRow > span:last-child button {
+  min-width: 36px;
+}
+#crates #crHeader {
+  color: #9daab9;
+  background: #21262e;
+  border-radius: 6px 6px 0 0;
+  padding-right: 22px;
+}
+#crates #crHeader span {
+  color: inherit;
+  text-transform: uppercase;
+  font:
+    600 10px 'Segoe UI',
+    sans-serif;
+  letter-spacing: 0.8px;
+}
+#crItems .crRow:hover,
+#crItems .crRow:focus-within {
+  background: #20252d;
+}
+#crates .crMark {
+  background: none;
+  border: 0;
+  color: #8d99ac;
+  padding: 0;
+  font-size: 19px;
+}
+#crates .crMark[aria-pressed='true'] {
+  color: #f7ce7b;
+}
+#crates .crEmpty {
+  text-align: center;
+  display: grid;
+  place-content: center;
+  min-height: 100%;
+  padding: 12px;
+  gap: 6px;
+  color: #c1cbd8;
+}
+#crates .crEmpty strong {
+  font-size: 15px;
+  white-space: normal;
+}
+#crates .crEmpty small {
+  white-space: normal;
+  font-size: 12px;
+  max-width: 420px;
+}
+#crates .crEmpty svg {
+  color: var(--a);
+  width: 26px;
+  height: 26px;
+  justify-self: center;
+}
+#crPages {
+  padding-top: 7px;
+  flex: none;
+}
+#crPages #crCount {
+  font: 11px var(--mono);
+  color: var(--muted);
+  margin-right: auto;
+}
+#crBack {
+  margin-left: 10px;
+}
+#crates.crDropping {
+  outline: 2px solid var(--a);
+}
+#crates [aria-pressed='true']:not(.crMark) {
+  box-shadow: inset 0 0 0 1px var(--a);
+}
+@media (max-width: 960px) {
+  #crates .crTransport button {
+    padding: 0 5px;
+    font-size: 11px;
+  }
+  #crates .crTweak {
+    gap: 4px;
+  }
+  #crates .crTweak button {
+    padding: 0 5px;
+  }
+  #crPlayers article {
+    padding: 9px;
+  }
+  #crates .crTransport .crPlay {
+    min-width: 51px;
+  }
+  #crates .crRow {
+    gap: 8px;
+  }
+}
+@media (max-width: 835px), (max-height: 665px) {
+  #crates {
+    width: calc(100vw - 12px);
+    height: 96dvh;
+  }
+  #crContent {
+    overflow: auto;
+    display: block;
+  }
+  #crLibrary {
+    min-height: 390px;
+    height: 61dvh;
+  }
+  #crPlayers {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+    padding: 8px 10px 0;
+  }
+  #crates .head {
+    height: 41px;
+  }
+  #crates .crRow {
+    grid-template-columns: 25px minmax(0, 1fr) 42px 43px 75px;
+    padding: 5px 6px;
+  }
+  #crates .crRow > span:nth-child(3) {
+    display: none;
+  }
+  #crBus {
+    flex-wrap: wrap;
+    padding-inline: 9px;
+  }
+  #crates .crFader {
+    width: min(100%, 390px);
+    margin: 0;
+  }
+  #crLibrary {
+    padding: 10px;
+  }
+  #crStat {
+    display: none;
+  }
+  #crTools {
+    flex-wrap: wrap;
+  }
+  #crTools #crSearch {
+    flex: 1 0 63%;
+  }
+  #crChoose {
+    flex: 1;
+    width: 50%;
+    max-width: 100%;
+  }
+  #crSort {
+    margin-left: auto;
+  }
+  #crDock small {
+    display: none;
+  }
+  #crates .crTitle,
+  .crMini {
+    gap: 5px;
+  }
+}
+@media (max-width: 530px) {
+  #crTools #crSearch {
+    flex-basis: 55%;
+  }
+  #crTools:after {
+    content: '';
+    order: 1;
+    width: 100%;
+    height: 0;
+    margin-top: -8px;
+  }
+  #crSort,
+  #crSearch {
+    order: 2;
+  }
+  #crates .crRow {
+    grid-template-columns: 20px minmax(0, 1fr) 39px 69px;
+    gap: 5px;
+  }
+  #crates .crRow > span:nth-child(4) {
+    display: none;
+  }
+  #crates .crRow > span:last-child button {
+    min-width: 30px;
+  }
+  #crates #crHeader {
+    padding-right: 12px;
+  }
+  #crates #crBus .crFader {
+    width: 100%;
+    margin-right: 0;
+  }
+  #crates #crBus button,
+  #crates #crAdd button {
+    font-size: 11px;
+    padding: 0 6px;
+    gap: 4px;
+  }
+  #crAdd,
+  #crBus {
+    gap: 4px;
+  }
+  #crates .crTweak {
+    flex-wrap: wrap;
+  }
+  #crates .crTimer {
+    font-size: 10px;
+  }
+  #crates .crTitle b {
+    font-size: 17px;
+  }
+  #crates .crTransport {
+    flex-wrap: wrap;
+  }
+  #crates .crTitle .crClock {
+    font-size: 11px;
+  }
+  #crates .crTransport .crPlay {
+    min-width: 55px;
+  }
+  #crates #crAdd button svg {
+    display: none;
+  }
+  #crDock {
+    gap: 4px;
+  }
+  #crDock > div {
+    gap: 3px;
+  }
+  #crDock button:first-child {
+    padding: 0 4px;
+  }
+  #crDock .crMini {
+    padding: 0 5px;
+  }
+}
+@media (max-height: 665px) and (min-width: 836px) {
+  #crPlayers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* A stereo record owns a deck, not eight fictitious stems. */
+.crConsole {
+  display: none;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  padding: 10px 14px;
+  overflow: auto;
+  background: #15191e;
+  border-top: var(--edge);
+}
+.deckPanel.crFile .crConsole {
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  gap: 10px;
+}
+.deckPanel.crFile .lanes,
+.deckPanel.crFile .stripLayer,
+.deckPanel.crFile [data-dj='bank'],
+.deckPanel.crFile [data-dj='reset'] {
+  display: none;
+}
+.deckPanel.crFile .timeline {
+  cursor: pointer;
+}
+.deckPanel.crFile .sourceName:disabled {
+  opacity: 1;
+  color: var(--fg);
+  appearance: none;
+  cursor: default;
+}
+.crConsole .crLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.crConsole .crLine strong {
+  flex: 1;
+  min-width: 62px;
+  font-size: 14px;
+  color: #e8edf4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.crConsole .crLine span {
+  color: var(--accent);
+  font: 12px var(--mono);
+  margin-left: auto;
+}
+.crConsole small {
+  color: #acb5c3;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+}
+.crConsole .crLine button {
+  font-size: 12px;
+  height: 28px;
+  padding: 0 9px;
+}
+.crConsole button[data-file='play'] {
+  background: var(--accent);
+  color: #101318;
+}
+.crConsole input {
+  accent-color: var(--accent);
+  min-width: 48px;
+  flex: 1 1 50px;
+  margin: 0;
+}
+.crConsole .crLine output {
+  color: var(--accent);
+  font: 12px var(--mono);
+}
+@container (max-height:400px) {
+  .crConsole small {
+    display: none;
+  }
+  .deckPanel.crFile .crConsole {
+    gap: 5px;
+    padding: 5px 8px;
+  }
+}
+#crates .crTransport .crDraw {
+  color: #c8d8ee;
+  flex: 1.1;
+}
+#crates .crTransport .crDraw svg {
+  width: 15px;
+  height: 15px;
+}
+#crates #crOnce {
+  justify-self: center;
+  color: var(--b);
+  font-size: 12px;
+}
+#crates .crEmpty {
+  justify-items: center;
+}
+@media (max-width: 1040px) and (min-width: 836px), (max-width: 526px) {
+  #crates .crDraw span {
+    display: none;
+  }
+  #crates .crTransport .crDraw {
+    padding: 0 4px;
+    flex: 0 1 30px;
+  }
+}
+@media (max-width: 420px) {
+  #crates .crEmpty {
+    padding: 8px;
+  }
+  #crates .crEmpty strong {
+    font-size: 13px;
+  }
+}
 </style>
 </head>
 <body>
@@ -5587,6 +6332,7 @@ html[data-da] #liveState strong::after {
   <div id="surfaceTabs"></div>
   <button class="flat sq" id="newBoard" title="Créer une surface de contrôle" aria-label="Créer une surface"><i data-i="add"></i></button>
   <div id="surfaceActions">
+    <button id="crOpen" class="flat" title="Banques de morceaux locaux · Alt + L" aria-label="Banques de morceaux"><i data-i="folder"></i><span>Banques</span></button>
     <button id="daQuick" class="flat" title="Direction artistique · écouter ou conduire un set"><i data-i="spark"></i>Direction</button>
     <button id="setLink" title="Composer et mixer un set" aria-label="Set live">Set live</button><button id="setTake" hidden>Manuel</button>
     <button id="createMusic" aria-label="Composer" class="flat" title="Composition et agent"><i data-i="notes"></i><span>Composer</span></button>
@@ -5596,6 +6342,7 @@ html[data-da] #liveState strong::after {
     <button id="arrange" aria-label="Modifier la surface" aria-pressed="false" title="Déplacer, redimensionner et ajouter des modules"><i data-i="layout"></i><span>Modifier la surface</span></button>
   </div>
 </nav>
+<section id="crDock" aria-label="Lecture des morceaux locaux" hidden></section>
 <section id="livePlan" aria-label="Suivi du set" hidden>
  <div id="liveState"><strong id="liveMode"></strong><small id="liveNumber"></small></div>
  <div class="liveTrack" id="liveFrom"><b></b><div><strong></strong><small></small></div></div>
@@ -6135,6 +6882,45 @@ html[data-da] #liveState strong::after {
   <div id="studioMsg" role="status"></div>
  </div>
 </dialog>
+<dialog id="crates" data-title="Banques de morceaux">
+  <div id="crContent">
+    <section id="crPlayers" aria-label="Platine des fichiers"></section>
+    <div id="crBus">
+      <div class="crFader"><button id="crToA" aria-label="Fondu à gauche">A</button><input id="crXF" aria-label="Fondu des platines A et B" type="range" min="0" max="1" step=".001"><button id="crToB" aria-label="Fondu à droite">B</button></div>
+      <button id="crFade" title="Lancer la platine opposée et faire un fondu en huit secondes">Fondu 8 s</button>
+      <button id="crWait" aria-pressed="false" title="Démarrer le fondu huit secondes avant la fin du morceau">À la fin</button>
+      <button id="crHalt" title="Couper le son, arrêter le transport et l’enregistrement"><i data-i="stop"></i>Tout arrêter</button>
+    </div>
+    <div id="crLibrary">
+      <div id="crAdd">
+        <button class="go" id="crFolder"><i data-i="folder"></i>Ajouter un dossier</button>
+        <button id="crFiles"><i data-i="add"></i>Fichiers</button>
+        <input type="file" id="crFolderInput" webkitdirectory multiple hidden>
+        <input type="file" id="crFileInput" multiple accept=".flac,.mp3,.wav,.wave,.ogg,.opus,.m4a,.aac,.oga,.webm,audio/*" hidden>
+        <span id="crStat" class="nums"></span>
+        <button class="flat" id="crFavFilter" aria-pressed="false" title="Afficher les favoris">☆ Favoris</button>
+      </div>
+      <div id="crTools">
+        <select id="crChoose" aria-label="Banque de morceaux"></select>
+        <button id="crAgain" hidden>Actualiser</button>
+        <button id="crRemove" class="flat sq" title="Oublier cette banque sans supprimer les fichiers" aria-label="Oublier cette banque" hidden><i data-i="close"></i></button>
+        <input id="crSearch" type="search" aria-label="Rechercher un morceau" placeholder="Titre, artiste, album, style, dossier…">
+        <select id="crSort" aria-label="Trier les morceaux">
+          <option value="path">Dossier</option><option value="title">Titre</option><option value="artist">Artiste</option><option value="album">Album</option><option value="bpm">BPM</option><option value="duration">Durée</option>
+        </select>
+      </div>
+      <div id="crInfo"><span id="crNotice" role="status">Fichiers locaux · aucune copie sur le site</span><span id="crProgress"></span></div>
+      <div id="crHeader" class="crRow"><span></span><span>Morceau / artiste</span><span>Album / dossier</span><span>BPM</span><span>Durée</span><span>Charger</span></div>
+      <div id="crItems" aria-label="Morceaux" tabindex="0"></div>
+      <div id="crPages">
+        <span id="crCount" class="nums"></span>
+        <button class="flat sq" id="crPrev" aria-label="Page précédente"><i data-i="left"></i></button>
+        <button class="flat sq" id="crNext" aria-label="Page suivante"><i data-i="right"></i></button>
+        <button id="crBack" data-close>Retour au mix</button>
+      </div>
+    </div>
+  </div>
+</dialog>
 <dialog id="midiDlg" data-title="Contrôleur MIDI">
  <div class="body">
   <p id="midiStatus">Branche un contrôleur, puis active l’entrée MIDI. Utilise un navigateur compatible sur localhost si nécessaire.</p>
@@ -6157,6 +6943,7 @@ const $ = id => document.getElementById(id),
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)),
   pad = (n, k = 2) => String(n).padStart(k, '0');
 const icons = {
+  folder:'M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z M3 10h18',
   levels:
     'M3 11h2m-2 4h2m-2 4h2M9 7h2M9 3h2m-2 8h2m-2 4h2m-2 4h2m4-12h2m-2 4h2m-2 4h2m-2 4h2m4-8h.4M21 15h.4M21 19h.4',
   visuals: 'M2 12Q12-3 22 12Q12 27 2 12ZM15.3 12a3.3 3.3 0 1 1-6.6 0a3.3 3.3 0 0 1 6.6 0Z',
@@ -7527,8 +8314,10 @@ function mk(x, renderSeed = 0) {
     });
     echoes.connect(unit.syn);
     unit.pre = stereo(G(1));
-    unit.syn.connect(unit.pre);
-    unit.drum.connect(unit.pre);
+    unit.program = stereo(G(1));
+    unit.syn.connect(unit.program);
+    unit.drum.connect(unit.program);
+    unit.program.connect(unit.pre);
     unit.low = tone(x, 'lowshelf', 180);
     unit.mid = tone(x, 'peaking', 1080, 0.52);
     unit.high = tone(x, 'highshelf', 4800);
@@ -9865,6 +10654,7 @@ function advance(now) {
   if (mark) atBeat = mark.c * 4 + clamp(((now - mark.t) * 4) / mark.dur, 0, 4);
   while (events.length && events[0].t <= now) {
     const { V, e, t, side } = events.shift();
+    if (crates.muted(side)) continue;
     if (side) {
       if (
         editorSide &&
@@ -9915,6 +10705,7 @@ function schedule() {
         const { V, e, t, side, P, barIndex } = plan.notes[plan.i++];
         if (t < now - 0.022) continue;
         try {
+          if (crates.muted(side)) continue;
           if (side && !plan.dataB.arm && !consoleMix[1].on && !consoleMix[1].cue && !cueTrack[1]) continue;
           const unit = side ? R.other : R;
           const sources = hit(unit, P, V, e, Math.max(now + 0.002, t), plan.dur, barIndex + e.b, bus(V, unit));
@@ -9948,10 +10739,11 @@ function transport() {
   refreshStudio();
   $('play').setAttribute('aria-label', playing ? 'Arrêter' : 'Jouer');
   $('play').innerHTML = playing ? icon('stop') + 'Arrêter' : icon('play') + 'Jouer';
+  crates.refresh();
   $('signal').classList.toggle('idle', !playing);
   $('audioState').textContent = playing ? R.x.sampleRate / 1000 + ' kHz' : 'Audio prêt';
 }
-async function play() {
+async function play(fileSide = null) {
   daUI.stop();
   endAudition();
   if (printing) printing.cancel = true;
@@ -9959,7 +10751,8 @@ async function play() {
   starting = true;
   const token = ++startToken;
   const text = ta.value;
-  if (text !== live.code && !evaluate(text)) {
+  const initial = isDirecting() ? -1 : (fileSide ?? crates.first());
+  if (initial < 0 && text !== live.code && !evaluate(text)) {
     starting = false;
     return;
   }
@@ -9968,6 +10761,7 @@ async function play() {
     x = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
     const ready = x.resume();
     const next = (R = mk(x));
+    if (initial >= 0) crates.prime(next);
     await ready;
     if (startToken !== token) return;
     await routeAudio(next);
@@ -9987,11 +10781,15 @@ async function play() {
     schedule();
     clockOn();
     say(auto ? 'L’autopilote joue. Clique dans le code pour reprendre la main.' : 'Lecture en cours');
-    if (auto) pilot();
+    if (initial >= 0) {
+      const ok = await crates.start(initial, true);
+      if (!ok && R === next) stop(true);
+    } else if (auto) pilot();
   } catch (e) {
     x?.close().catch(() => {});
     if (token === startToken) {
       playing = starting = false;
+      crates.reset();
       R = null;
       transport();
       stopSet();
@@ -10000,6 +10798,7 @@ async function play() {
   }
 }
 function stop(panic = false) {
+  crates.reset();
   stopSet();
   endAudition();
   startToken++;
@@ -12391,6 +13190,7 @@ const onDeck = i => (i ? deckB : live),
 let bank = [0, 0],
   pickup = new Map();
 function soundEdit() {
+  if ($('crates').open) crates.refresh();
   syncEditor();
   if (showRun && !isDirecting()) updateSetView();
   applySound();
@@ -12398,7 +13198,7 @@ function soundEdit() {
   refreshStudio();
 }
 function setDeck(i, k, value) {
-  if (k !== 'cue') takeControl();
+  if (k !== 'cue') { crates.interrupt(); takeControl(); }
   if (i && k === 'on' && queuedB) queuedB.arm = false;
   const d = consoleMix[i],
     range = deckLimits[k];
@@ -12427,12 +13227,15 @@ function audition(i) {
   if (routeMode === 'main') studioNote('Casque inactif · choisis un routage dans Sorties.');
 }
 function playDeck(i) {
+  if (crates.has(i)) return crates.toggleFile(i);
+  if (crates.muted(i)) { crates.code(i); return setDeck(i, 'on', true); }
   if (!playing && !starting) {
     setDeck(i, 'on', true);
-    play();
+    play(-1);
   } else setDeck(i, 'on');
 }
 function crossTo(v) {
+  crates.interrupt();
   takeControl();
   cross = clamp(v, 0, 1);
   soundEdit();
@@ -12468,6 +13271,8 @@ for (const i of [0, 1]) {
     midiAction('deck' + i + k, label + word, true, v => setDeck(i, k, turn(k, v)));
   midiAction('deck' + i + 'cue', label + 'CUE', false, () => audition(i));
   midiAction('deck' + i + 'on', label + 'Activer / couper', false, () => playDeck(i));
+  midiAction('fileCue' + i, label + 'Morceau · retour au repère', false, () => crates.cue(i));
+  midiAction('fileMark' + i, label + 'Morceau · poser le repère', false, () => crates.cue(i, true));
   midiAction('hold' + i, label + 'Reprise manuelle', false, () => manual(i));
   midiAction('bank' + i, label + 'Banque de 8 pistes suivante', false, () => stepBank(i));
   for (let j = 0; j < 6; j++)
@@ -12530,13 +13335,13 @@ function flxMessage(status, key, n) {
     i = ch === 1 ? 1 : 0;
   if (op === 144 && n) {
     if (ch <= 1) {
-      if (key === 88) takeControl('FLX4 · BEAT SYNC');
+      if (key === 88) { crates.interrupt(); takeControl('FLX4 · BEAT SYNC'); }
       else if (key === 96) {
         if (showRun && !isDirecting()) startSet();
       } else if (key === 27) selectFlx(i);
       else if (key === 84) audition(i);
       else if (key === 11) playDeck(i);
-      else if (key === 12) stepBank(i);
+      else if (key === 12) crates.has(i) ? crates.cue(i) : stepBank(i);
     } else if ((ch === 7 || ch === 9) && key >= 16 && key < 24) {
       const d = ch === 9 ? 1 : 0;
       selectFlx(d, bank[d] * 8 + key - 16);
@@ -12918,6 +13723,7 @@ $('file').onchange = async () => {
     if (playing || starting) throw Error('Lecture en cours');
     if (!confirm('Remplacer la session, les scènes et les réglages des sorties par ceux de ce fichier ?')) return;
     hand();
+    crates.reset(true);
     restore(s);
     $('session').close();
     say('Session importée');
@@ -19187,6 +19993,7 @@ function stopSet() {
 function startSet() {
   try {
     if (starting || isDirecting()) return;
+    if (crates.inUse()) throw Error('Repasse les platines sur Code dans Banques ou arrête la lecture avant de lancer le set.');
     if (ta.value !== live.code || dirtyB || pend || queuedB || auto || marks.some(m => m.change || m.changeB))
       throw Error(
         'Valide le brouillon ou attends le changement en cours. Désactive l’autopilote de code avant le relais.'
@@ -21803,14 +22610,19 @@ function updateDeck(i, force) {
     : i
       ? p.name
       : scenes[selected]?.name || p.code.match(/^\/\/ ([^·\n]+) · /)?.[1] || 'Code live';
-  const label = pending
+  const label = crates.title(i) || (pending
     ? (pending.name || scenes[pending.slot]?.name || 'Code') + ' → ' + (pending.target + 1)
-    : name;
+    : name);
   if (d.source.options[0].text !== label) d.source.options[0].text = label;
   d.source.title = name + ' · charger une scène';
   d.source.classList.toggle('waiting', !!pending);
   d.tone.textContent = keysList[p.P.root].toUpperCase() + ' ' + scaleName(p.P);
-  if (!i) d.sync.textContent = p.P.bpm + ' BPM';
+  if (crates.muted(i)) {
+    d.tone.textContent = 'FICHIER';
+    d.sync.textContent = crates.tempo(i) + ' BPM';
+    d.source.title = label + ' · Banques';
+  } else if (!i) d.sync.textContent = p.P.bpm + ' BPM';
+  else if (!d.sync.querySelector('svg')) d.sync.innerHTML = icon('link') + 'SYNC';
   d.on.setAttribute('aria-pressed', a.on);
   d.cue.setAttribute('aria-pressed', a.cue);
   d.panel.classList.toggle('deckOff', !a.on);
@@ -22019,6 +22831,11 @@ function drawPhrase(side) {
   const width = canvas.clientWidth,
     height = canvas.clientHeight;
   if (!width || !height) return;
+  if (crates.muted(side)) {
+    scopeCache[side].key = '';
+    crates.scope(side, d, width, height);
+    return;
+  }
   const base = 4 * Math.floor(Math.max(0, curBar - (p.offset || 0)) / 4),
     first = base + (p.offset || 0);
   d.playline.style.transform = 'translateX(' + Math.round(width * clamp((atBeat - first * 4) / 16, 0, 1)) + 'px)';
@@ -23893,7 +24710,1324 @@ function relay(now) {
 }
   return { show, init, open, relay, render, report, stop, restorePrefs, playing: () => !!player?.channels };
 })();
+
+/* ---------- Banques de morceaux locaux. No file data in session exports or agent requests. ---------- */
+const crates = (() => {
+  const dialog = $('crates'),
+    entries = new Map(),
+    slots = [null, null],
+    revision = [0, 0],
+    ready = [false, false],
+    ui = [],
+    pageSize = 64;
+  const audioName = /\.(flac|mp3|wav|wave|m4a|aac|ogg|oga|opus|webm)$/i;
+  const plain = (str) =>
+    str
+      .normalize('NFKD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase();
+  const collator = new Intl.Collator('fr', { numeric: true, sensitivity: 'base' });
+  const time = (s) => (!Number.isFinite(s) || s < 0 ? '—' : Math.floor(s / 60) + ':' + pad(Math.floor(s % 60)));
+  const readable = (n) => n.toLocaleString('fr-FR');
+  const note = (s, bad = false) => {
+    $('crNotice').textContent = s;
+    $('crNotice').toggleAttribute('data-error', bad);
+    if (!dialog.open && (bad || inUse())) say(s, bad);
+  };
+  const prefName = 'tripudium.crates.prefs.v1';
+  const prefs = new Map();
+  try {
+    for (const [id, p] of JSON.parse(localStorage.getItem(prefName) || '[]'))
+      if (typeof id === 'string' && p && typeof p === 'object') prefs.set(id, p);
+  } catch {}
+  function updatePref(rec, changes) {
+    Object.assign(rec, changes);
+    const { star, cue, bpm } = rec;
+    prefs.set(rec.key, { star, cue, bpm: rec.estimated ? 0 : bpm });
+    try {
+      localStorage.setItem(prefName, JSON.stringify([...prefs]));
+    } catch {
+      note('Préférences conservées pour cette session uniquement.', true);
+    }
+  }
+  // Keep relative paths and file names out of preference keys.
+  function fingerprint(str) {
+    let a = 2166136261,
+      b = 5381;
+    for (let i = 0; i < str.length; i++) {
+      a = Math.imul(a ^ str.charCodeAt(i), 16777619);
+      b = Math.imul(b, 33) ^ str.charCodeAt(i);
+    }
+    return (a >>> 0).toString(36) + '-' + (b >>> 0).toString(36);
+  }
+  const utf8 = new TextDecoder(),
+    latin = new TextDecoder('windows-1252');
+  function readText(bytes) {
+    const enc = bytes[0],
+      data = bytes.subarray(1);
+    if (enc === 3) return utf8.decode(data);
+    if (enc === 0) return latin.decode(data);
+    return new TextDecoder(enc === 2 || data[0] === 254 ? 'utf-16be' : 'utf-16le').decode(data);
+  }
+  // Skip cover art entirely, bound work even on a corrupt header.
+  async function tags(file) {
+    const out = {},
+      first = new Uint8Array(await file.slice(0, 16384).arrayBuffer());
+    const read = async (pos, n) =>
+      pos + n <= first.length
+        ? first.subarray(pos, pos + n)
+        : new Uint8Array(await file.slice(pos, pos + n).arrayBuffer());
+    const put = (label, text) => {
+      const key = {
+        TITLE: 'title',
+        ARTIST: 'artist',
+        ALBUM: 'album',
+        BPM: 'bpm',
+        GENRE: 'genre',
+        INITIALKEY: 'keyText',
+        KEY: 'keyText'
+      }[label];
+      if (typeof key !== 'string' || out[key]) return;
+      const v = text
+        .replace(/[\u0000-\u001f]/g, ' ')
+        .trim()
+        .slice(0, 200);
+      if (key === 'bpm') {
+        const bpm = parseFloat(v.replace(',', '.'));
+        if (bpm >= 35 && bpm <= 280) out.bpm = Math.round(bpm * 100) / 100;
+      } else if (v) out[key] = v;
+    };
+    const sig = latin.decode(first.subarray(0, 4));
+    if (sig === 'fLaC') {
+      let pos = 4;
+      for (let k = 0; k < 24 && pos + 4 <= file.size; k++) {
+        const h = await read(pos, 4),
+          type = h[0] & 127,
+          n = h[1] * 65536 + h[2] * 256 + h[3];
+        pos += 4;
+        if (pos + n > file.size) break;
+        if (type === 0 && n >= 18) {
+          const d = await read(pos, 18),
+            rate = d[10] * 4096 + d[11] * 16 + (d[12] >> 4);
+          const frames = (d[13] & 15) * 4294967296 + d[14] * 16777216 + d[15] * 65536 + d[16] * 256 + d[17];
+          if (rate && frames) out.duration = frames / rate;
+        } else if (type === 4 && n >= 8) {
+          const block = await read(pos, Math.min(n, 98304));
+          const dv = new DataView(block.buffer, block.byteOffset, block.length);
+          let at = 4 + dv.getUint32(0, true);
+          if (at + 4 > block.length) break;
+          const count = Math.min(256, dv.getUint32(at, true));
+          at += 4;
+          for (let j = 0; j < count && at + 4 <= block.length; j++) {
+            const len = dv.getUint32(at, true);
+            at += 4;
+            if (at + len > block.length) break;
+            if (len <= 2048) {
+              const tag = utf8.decode(block.subarray(at, at + len)),
+                eq = tag.indexOf('=');
+              if (eq > 0) put(tag.slice(0, eq).toUpperCase(), tag.slice(eq + 1));
+            }
+            at += len;
+          }
+          break;
+        }
+        if (h[0] & 128) break;
+        pos += n;
+      }
+    } else if (sig.startsWith('ID3') && [3, 4].includes(first[3])) {
+      const size = (a, i, sync) => a.subarray(i, i + 4).reduce((total, v) => total * (sync ? 128 : 256) + v, 0);
+      const end = Math.min(file.size, 10 + size(first, 6, true)),
+        v4 = first[3] === 4;
+      const labels = { TIT2: 'TITLE', TPE1: 'ARTIST', TALB: 'ALBUM', TBPM: 'BPM', TCON: 'GENRE', TKEY: 'KEY' };
+      let pos = 10;
+      if (first[5] & 64) pos += size(first, 10, v4) + (v4 ? 0 : 4);
+      for (let k = 0; k < 80 && pos + 10 <= end; k++) {
+        const h = await read(pos, 10),
+          key = latin.decode(h.subarray(0, 4)),
+          n = size(h, 4, v4);
+        pos += 10;
+        if (n <= 0 || pos + n > end || !/^[A-Z0-9]{4}$/.test(key)) break;
+        if (labels[key] && n < 2048) put(labels[key], readText(await read(pos, n)));
+        pos += n;
+      }
+    }
+    return out;
+  }
+  function cleanAudio(audio) {
+    audio.pause();
+    const src = audio.getAttribute('src');
+    audio.removeAttribute('src');
+    audio.load();
+    if (src?.startsWith('blob:')) URL.revokeObjectURL(src);
+  }
+  // Preparing a record never routes it to the speakers.
+  function media(file, preload = 'metadata') {
+    const a = new Audio();
+    a.preload = preload;
+    a.src = URL.createObjectURL(file);
+    return a;
+  }
+  function metadata(a, limit = 6500) {
+    return new Promise((resolve, reject) => {
+      const end = (ok) => {
+        clearTimeout(timer);
+        a.onloadedmetadata = a.onerror = null;
+        if (ok && a.duration > 0 && Number.isFinite(a.duration)) resolve(a.duration);
+        else reject(Error('Fichier illisible ou format non reconnu.'));
+      };
+      const timer = setTimeout(() => end(false), limit);
+      a.onloadedmetadata = () => end(true);
+      a.onerror = () => end(false);
+      if (a.readyState >= 1) end(true);
+    });
+  }
+  async function record(source, entry) {
+    const file = source.handle ? await source.handle.getFile() : source.file;
+    const key = fingerprint(entry.label + '/' + source.path + ':' + file.size + ':' + file.lastModified);
+    const keep = prefs.get(key);
+    const meta = await tags(file).catch(() => ({}));
+    if (!meta.duration && file.size > 0) {
+      const audio = media(file);
+      try {
+        meta.duration = await metadata(audio, 4000);
+      } catch {
+      } finally {
+        cleanAudio(audio);
+      }
+    }
+    const title = file.name.replace(audioName, ''),
+      parts = title.split(/\s+-\s+/);
+    const rec = {
+      source,
+      folder: entry.label,
+      key,
+      fileName: file.name,
+      ext: file.name.split('.').pop().toUpperCase(),
+      title: parts.length > 1 ? parts.slice(1).join(' - ') : title,
+      artist: parts.length > 1 ? parts[0] : '',
+      album: '',
+      genre: '',
+      bpm: 0,
+      ...meta,
+      star: keep?.star === true,
+      cue: Number.isFinite(keep?.cue) ? Math.max(0, keep.cue) : 0
+    };
+    if (keep?.bpm >= 35 && keep.bpm <= 280) rec.bpm = Number(keep.bpm);
+    rec.path = source.path;
+    rec.dir = source.path.split('/').slice(0, -1).join(' / ') || entry.label;
+    rec.search = plain(
+      [rec.path, rec.folder, rec.title, rec.artist, rec.album, rec.keyText, rec.genre].join(' ')
+    );
+    return rec;
+  }
+
+  // Only directory handles are persisted. A renewed grant always requires an explicit click.
+  let database,
+    restoring,
+    filter = '',
+    page = 0,
+    favorites = false,
+    seq = 0;
+  function directoryStore(action, value) {
+    database ??= new Promise((resolve, reject) => {
+      const open = indexedDB.open('tripudium-local-folders', 1);
+      open.onupgradeneeded = () => open.result.createObjectStore('roots', { keyPath: 'id' });
+      open.onsuccess = () => resolve(open.result);
+      open.onerror = open.onblocked = () => reject(Error('Stockage local indisponible.'));
+    });
+    return database.then(
+      (db) =>
+        new Promise((resolve, reject) => {
+          const tx = db.transaction('roots', action === 'getAll' ? 'readonly' : 'readwrite');
+          const s = tx.objectStore('roots'),
+            req = action === 'getAll' ? s.getAll() : s[action](value);
+          tx.oncomplete = () => resolve(req.result);
+          tx.onabort = tx.onerror = () => reject(Error('Accès local indisponible.'));
+        })
+    );
+  }
+  const current = () => entries.get(filter);
+  function options() {
+    const sel = $('crChoose');
+    sel.replaceChildren(new Option('Toutes les banques', ''));
+    for (const e of entries.values())
+      sel.add(new Option(e.label + (e.locked ? ' · accès requis' : ' · ' + readable(e.rows.length)), e.id));
+    if (!entries.has(filter)) filter = '';
+    sel.value = filter;
+    $('crRemove').hidden = !current();
+    $('crAgain').hidden = !current()?.root;
+    $('crAgain').disabled = !!current()?.scanning;
+    $('crAgain').textContent = current()?.locked ? 'Reconnecter' : 'Actualiser';
+  }
+  function pending() {
+    const active = [...entries.values()].filter((e) => e.scanning);
+    $('crProgress').textContent = active.length
+      ? active.reduce((n, e) => n + e.count, 0) + ' / ' + active.reduce((n, e) => n + e.total, 0)
+      : '';
+  }
+  async function walk(root, base, entry, result) {
+    for await (const item of root.values()) {
+      if (entries.get(entry.id) !== entry) return;
+      if (item.kind === 'directory') await walk(item, base + item.name + '/', entry, result);
+      else if (audioName.test(item.name)) result.push({ handle: item, path: base + item.name });
+    }
+  }
+  async function scan(entry, list, request = false) {
+    if (entry.scanning) return;
+    entry.scanning = true;
+    entry.count = entry.total = 0;
+    const good = () => entries.get(entry.id) === entry;
+    options();
+    pending();
+    try {
+      if (entry.root) {
+        const root = entry.root;
+        const access = await (request
+          ? root.requestPermission({ mode: 'read' })
+          : root.queryPermission({ mode: 'read' }));
+        if (access !== 'granted') {
+          entry.locked = true;
+          return;
+        }
+        entry.locked = false;
+        list = [];
+        await walk(root, '', entry, list);
+      }
+      if (!good()) return;
+      entry.total = list.length;
+      const items = [],
+        seen = new Set();
+      let idx = 0,
+        skipped = 0;
+      async function next() {
+        while (good() && idx < list.length) {
+          const item = list[idx++];
+          try {
+            const rec = await record(item, entry);
+            if (!seen.has(rec.key)) {
+              seen.add(rec.key);
+              items.push(rec);
+            }
+          } catch {
+            skipped++;
+          }
+          entry.count++;
+          if (entry.count % 20 === 0) pending();
+        }
+      }
+      await Promise.all([next(), next(), next(), next()]);
+      if (!good()) return;
+      entry.rows = items;
+      if (!items.length) note('Aucun morceau lisible dans cette sélection.', true);
+      else if (skipped) note(skipped + ' fichiers inaccessibles · les autres sont prêts.', true);
+      else
+        note(
+          readable(items.length) +
+            ' morceaux · ' +
+            (entry.saved ? 'accès mémorisé dans ce navigateur' : 'sélection disponible pour cette session')
+        );
+    } catch {
+      entry.locked = !!entry.root;
+      if (good())
+        note('Accès au dossier interrompu. Reconnecte la banque ou ajoute de nouveau le dossier.', true);
+    } finally {
+      entry.scanning = false;
+      options();
+      pending();
+      render();
+    }
+  }
+  function restoreRoots() {
+    if (restoring) return restoring;
+    restoring = directoryStore('getAll')
+      .then((roots) => {
+        for (const { id, label, root } of roots) {
+          if (!root || root.kind !== 'directory' || entries.has(id)) continue;
+          const entry = { id, label, root, saved: true, rows: [] };
+          entries.set(id, entry);
+          scan(entry);
+        }
+        options();
+        render();
+      })
+      .catch(() => {});
+    return restoring;
+  }
+  async function addRoot(root) {
+    await restoreRoots();
+    for (const other of entries.values()) {
+      if (other.root && (await root.isSameEntry(other.root).catch(() => false))) {
+        filter = other.id;
+        page = 0;
+        options();
+        render();
+        await scan(other, null, true);
+        return;
+      }
+    }
+    const id = crypto.randomUUID?.() || Date.now() + '-' + ++seq;
+    const entry = { id, label: root.name, root, rows: [] };
+    entries.set(id, entry);
+    selectBank(id, true);
+    try {
+      await directoryStore('put', { id, label: entry.label, root });
+      entry.saved = true;
+    } catch {}
+    if (entries.has(id)) await scan(entry, null, true);
+  }
+  async function files(input) {
+    const list = Array.from(input)
+      .filter((f) => audioName.test(f.name))
+      .map((file) => ({
+        file,
+        path: file.webkitRelativePath?.split('/').slice(1).join('/') || file.name
+      }));
+    if (!list.length) return note('Sélectionne des morceaux audio, par exemple en FLAC, MP3 ou WAV.', true);
+    const folder = list[0].file.webkitRelativePath?.split('/')[0];
+    const id = folder ? 'input-' + fingerprint(folder) : 'files-' + ++seq;
+    const entry = { id, label: folder || 'Sélection ' + seq, rows: [] };
+    entries.set(id, entry);
+    selectBank(id, true);
+    await scan(entry, list);
+  }
+  function selectBank(id, clear = false) {
+    filter = id;
+    page = 0;
+    if (clear) {
+      $('crSearch').value = '';
+      favorites = false;
+    }
+    options();
+    render();
+  }
+  function forget() {
+    const e = current();
+    if (!e) return;
+    entries.delete(e.id);
+    selectBank('');
+    if (e.root)
+      directoryStore('delete', e.id).catch(() =>
+        note('Accès à oublier dans les réglages du navigateur.', true)
+      );
+    note('Banque retirée · les morceaux déjà chargés restent disponibles.');
+  }
+  const textNode = (tag, text) => {
+    const el = document.createElement(tag);
+    el.textContent = text;
+    return el;
+  };
+  function row(rec) {
+    const el = document.createElement('div');
+    el.className = 'crRow';
+    const cell = (tag, text) => el.appendChild(textNode(tag, text));
+    const star = cell('button', rec.star ? '★' : '☆');
+    star.className = 'crMark';
+    star.setAttribute('aria-pressed', String(rec.star));
+    star.setAttribute('aria-label', 'Favori · ' + rec.title);
+    star.onclick = () => {
+      updatePref(rec, { star: !rec.star });
+      if (favorites) render();
+      else {
+        star.textContent = rec.star ? '★' : '☆';
+        star.setAttribute('aria-pressed', String(rec.star));
+      }
+    };
+    const label = cell('span', ''),
+      album = cell('span', '');
+    label.title = rec.path;
+    label.append(
+      textNode('strong', rec.title),
+      textNode('small', [rec.artist, rec.ext, rec.keyText].filter(Boolean).join(' · '))
+    );
+    album.append(
+      textNode('strong', rec.album || rec.dir),
+      textNode('small', rec.genre || (rec.album ? rec.dir : rec.dir !== rec.folder ? rec.folder : ''))
+    );
+    album.title = rec.dir;
+    cell('span', rec.bpm ? (rec.estimated ? '≈' : '') + String(rec.bpm) : '—');
+    cell('span', time(rec.duration));
+    const send = cell('span', '');
+    for (const [i, n] of names.entries()) {
+      const btn = textNode('button', n);
+      btn.className = 'cr' + n;
+      btn.title = 'Charger sur ' + n + ' · ' + rec.title;
+      btn.setAttribute('aria-label', btn.title);
+      btn.onclick = () => load(i, rec);
+      send.append(btn);
+    }
+    return el;
+  }
+  function render() {
+    const all = [...entries.values()],
+      selected = current(),
+      term = plain($('crSearch').value.trim()).split(/\s+/);
+    const rows = (selected ? [selected] : all)
+      .flatMap((e) => e.rows)
+      .filter(
+        (rec) =>
+          (!favorites || rec.star) && term.every((q) => rec.search.includes(q) || String(rec.bpm).includes(q))
+      );
+    const by = $('crSort').value;
+    rows.sort(
+      (a, b) =>
+        (by === 'bpm' || by === 'duration'
+          ? (a[by] || Infinity) - (b[by] || Infinity)
+          : collator.compare(a[by] || '', b[by] || '')) || collator.compare(a.path, b.path)
+    );
+    const total = rows.length;
+    page = clamp(page, 0, Math.max(0, Math.ceil(total / pageSize) - 1));
+    const offset = page * pageSize;
+    $('crPrev').disabled = !page;
+    $('crNext').disabled = total <= offset + pageSize;
+    $('crCount').textContent = total
+      ? offset + 1 + '–' + Math.min(total, offset + pageSize) + ' / ' + readable(total)
+      : '0 morceau';
+    $('crStat').textContent =
+      all.length +
+      ' banque' +
+      (all.length === 1 ? '' : 's') +
+      '  ·  ' +
+      readable(all.reduce((n, e) => n + e.rows.length, 0)) +
+      ' titres';
+    $('crFavFilter').setAttribute('aria-pressed', String(favorites));
+    const container = $('crItems');
+    container.replaceChildren(...rows.slice(offset, offset + pageSize).map(row));
+    container.scrollTop = 0;
+    if (!total) {
+      const empty = document.createElement('div');
+      empty.className = 'crEmpty';
+      empty.innerHTML = icon('folder');
+      const locked = selected?.locked ? selected : !selected && all.find((e) => e.locked);
+      const busy = selected ? selected.scanning : all.some((e) => e.scanning);
+      const [head, body] = locked
+        ? ['Autorisation requise', locked.label]
+        : busy
+          ? ['Lecture des métadonnées…', 'Tu peux continuer à mixer.']
+          : !all.length
+            ? [
+                'Ajoute un dossier ou dépose tes morceaux ici',
+                'Les sous-dossiers sont inclus. Les fichiers restent sur cet ordinateur. FLAC, MP3, WAV et formats reconnus par le navigateur.'
+              ]
+            : [
+                'Aucun morceau trouvé',
+                favorites
+                  ? 'Désactive le filtre Favoris ou marque un morceau avec l’étoile.'
+                  : 'Modifie la recherche ou ajoute un dossier audio.'
+              ];
+      empty.append(textNode('strong', head), textNode('small', body));
+      if (!all.length && window.showDirectoryPicker) {
+        const once = textNode('button', 'Ouvrir un dossier pour cette session');
+        once.id = 'crOnce';
+        once.className = 'flat';
+        once.onclick = () => $('crFolderInput').click();
+        empty.append(once);
+      }
+      if (locked) {
+        const b = textNode('button', 'Reconnecter le dossier');
+        b.onclick = () => scan(locked, null, true);
+        empty.append(b);
+      }
+      container.append(empty);
+    }
+  }
+
+  // The only active decoders are the two players. Media elements cannot be
+  // rebound after the Web Audio context is closed; rebuild them on restart.
+  let fade = null,
+    tickId = 0,
+    analysisBusy = false;
+  const active = (i) => !!slots[i]?.audio && !slots[i].audio.paused && !slots[i].audio.ended;
+  const has = (i) => !!slots[i];
+  const first = () => (has(cross >= 0.5 ? 1 : 0) ? (cross >= 0.5 ? 1 : 0) : slots.findIndex(Boolean));
+  const inUse = () => ready.some(Boolean);
+  function gate(i, on) {
+    ready[i] = on;
+    if (!R) return;
+    const u = i ? R.other : R;
+    smooth(u.program.gain, on ? 0 : 1, R.x.currentTime, 0.009);
+  }
+  function prime(r) {
+    for (const [i, u] of [r, r.other].entries()) {
+      ready[i] = true;
+      u.program.gain.value = 0;
+    }
+  }
+  function release(s) {
+    if (!s?.audio) return;
+    s.audio.onended = s.audio.onerror = null;
+    s.node?.disconnect();
+    s.gain?.disconnect();
+    cleanAudio(s.audio);
+    s.audio = s.node = s.gain = null;
+  }
+  function interrupt() {
+    if (!fade) return;
+    fade = null;
+    note('Fondu interrompu · la main est au mixeur.');
+    refresh();
+    saveSoon();
+  }
+  function reset(drop = false) {
+    fade = null;
+    for (const i of [0, 1]) {
+      revision[i]++;
+      ready[i] = false;
+      const s = slots[i];
+      if (!s) continue;
+      release(s);
+      s.cursor = s.rec.cue;
+      s.starting = false;
+      if (drop) slots[i] = null;
+    }
+    refresh();
+  }
+  function cue(i, set = false) {
+    const s = slots[i];
+    if (!s) return;
+    interrupt();
+    if (set) {
+      updatePref(s.rec, { cue: position(s) });
+      note('Repère ' + names[i] + ' mémorisé à ' + time(s.rec.cue) + '.');
+    } else {
+      if (s.audio) s.audio.pause();
+      seek(i, s.rec.cue);
+    }
+    refresh();
+  }
+  function position(s) {
+    return s.audio?.currentTime ?? s.cursor;
+  }
+  function seek(i, t) {
+    const s = slots[i];
+    if (!s) return;
+    interrupt();
+    s.cursor = clamp(t, 0, Math.max(0, s.duration - 0.02));
+    if (s.audio) s.audio.currentTime = s.cursor;
+    progress(i);
+  }
+  function eject(i) {
+    const s = slots[i];
+    if (active(i) || s?.starting || starting)
+      return note('Mets ' + names[i] + ' en pause avant d’éjecter.', true);
+    interrupt();
+    revision[i]++;
+    release(s);
+    slots[i] = null;
+    refresh();
+    refreshConsole();
+    note('Fichier retiré de ' + names[i] + (ready[i] ? ' · active Code pour reprendre la partition.' : '.'));
+  }
+  function code(i) {
+    if (starting || slots[i]?.starting) return;
+    interrupt();
+    takeControl('Code live');
+    const s = slots[i];
+    s?.audio?.pause();
+    gate(i, false);
+    setDeck(i, 'on', true);
+    refresh();
+    note('Platine ' + names[i] + ' · partition active. Le morceau reste prêt.');
+  }
+  async function load(i, rec) {
+    if (starting || active(i) || slots[i]?.starting || fade)
+      return note(
+        'Platine occupée · mets-la en pause ou interromps le fondu avant de remplacer le titre.',
+        true
+      );
+    const token = ++revision[i];
+    let a;
+    note('Préparation de ' + names[i] + '…');
+    try {
+      const file = rec.source.handle ? await rec.source.handle.getFile() : rec.source.file;
+      a = media(file);
+      const duration = await metadata(a);
+      if (token !== revision[i] || starting || active(i) || slots[i]?.starting || fade) return;
+      const cursor = rec.cue < duration ? rec.cue : 0;
+      const s = { rec, file, audio: a, duration, cursor, speed: 1, starting: false, peaks: null, taps: [] };
+      if (cursor) a.currentTime = cursor;
+      release(slots[i]);
+      slots[i] = s;
+      a = null;
+      refresh();
+      refreshConsole();
+      note(
+        names[i] +
+          ' prête · Jouer lance le morceau' +
+          (playing && !ready[i] ? ' à la place du code de ' + names[i] : '') +
+          '.' +
+          (!playing ? ' Analyser affiche l’onde et estime le tempo manquant.' : '')
+      );
+    } catch (err) {
+      if (token === revision[i])
+        note(
+          err.name === 'NotAllowedError'
+            ? 'Reconnecte le dossier pour lire ce morceau.'
+            : 'Impossible de charger ce fichier. La platine est conservée.',
+          true
+        );
+    } finally {
+      if (a) cleanAudio(a);
+    }
+  }
+  function connect(i, s) {
+    if (s.node) return;
+    if (!s.audio) s.audio = media(s.file);
+    const a = s.audio,
+      r = R,
+      u = i ? r.other : r;
+    s.node = r.x.createMediaElementSource(a);
+    s.gain = gainNode(r.x, 0);
+    s.node.connect(s.gain).connect(u.pre);
+    if (s.cursor) a.currentTime = s.cursor;
+    a.onended = () => {
+      if (slots[i] !== s) return;
+      refresh();
+    };
+    a.onerror = () => {
+      if (slots[i] !== s) return;
+      interrupt();
+      release(s);
+      refresh();
+      note('Lecture interrompue sur ' + names[i] + ' · vérifie l’accès au fichier.', true);
+    };
+  }
+  async function start(i, booting = false, autoFade = false) {
+    const s = slots[i];
+    if (!s || s.starting || !playing || !R) return false;
+    if (!autoFade) interrupt();
+    const r = R;
+    s.starting = true;
+    try {
+      connect(i, s);
+      const a = s.audio;
+      if (a.ended || a.currentTime >= s.duration - 0.02) a.currentTime = s.rec.cue;
+      a.preservesPitch = true;
+      a.playbackRate = s.speed;
+      await a.play();
+      if (r !== R || a !== s.audio || slots[i] !== s || a.paused) return false;
+      takeControl('Morceau sur ' + names[i]);
+      if (auto) hand();
+      gate(i, true);
+      // Preserve a live fader position even for a silent PFL preparation.
+      if (booting && Math.abs(cross - i) > 0.999) cross = i;
+      consoleMix[i].on = true;
+      applySound();
+      smooth(s.gain.gain, 0.72, r.x.currentTime, 0.008);
+      note(names[i] + ' · ' + s.rec.title + (Math.abs(cross - i) > 0.999 ? ' · côté fermé au fondu' : ''));
+      soundEdit();
+      return true;
+    } catch {
+      if (R === r && slots[i] === s) {
+        release(s);
+        note('Lecture impossible sur ' + names[i] + ' · recharge le morceau.', true);
+      }
+      return false;
+    } finally {
+      if (R === r) s.starting = false;
+      refresh();
+    }
+  }
+  async function toggleFile(i) {
+    if (!slots[i] || starting || slots[i].starting) return;
+    interrupt();
+    if (!playing) {
+      await play(i);
+      return;
+    }
+    if (active(i)) {
+      slots[i].audio.pause();
+      refresh();
+      note('Pause · ' + names[i]);
+    } else await start(i);
+  }
+  function adjust(i, rate) {
+    const s = slots[i];
+    if (!s) return;
+    s.speed = clamp(rate, 0.84, 1.16);
+    if (ready[i] && s.rec.bpm) controls[i].sync.textContent = (s.rec.bpm * s.speed).toFixed(1) + ' BPM';
+    if (s.audio) s.audio.playbackRate = s.speed;
+    progress(i);
+  }
+  function setBpm(i, bpm) {
+    const s = slots[i];
+    if (!s) return;
+    if (bpm >= 35 && bpm <= 280) updatePref(s.rec, { bpm: Math.round(bpm * 100) / 100, estimated: false });
+    else note('Indique un tempo de 35 à 280 BPM.', true);
+    ui[i].bpm.value = s.rec.bpm || '';
+    render();
+    refresh();
+    refreshConsole();
+  }
+  function tap(i) {
+    const s = slots[i];
+    if (!s) return;
+    const now = performance.now(),
+      taps = s.taps;
+    if (now - taps.at(-1) > 1950) taps.length = 0;
+    taps.push(now);
+    if (taps.length > 9) taps.shift();
+    if (taps.length >= 3) setBpm(i, (60000 * (taps.length - 1)) / (now - taps[0]) / s.speed);
+    else note('Tape le tempo au moins trois fois.');
+  }
+  function match(i) {
+    const s = slots[i],
+      other = slots[1 - i];
+    if (!s) return;
+    if (!s.rec.bpm) return note('Indique le BPM d’origine ou utilise Tap.', true);
+    const target = active(1 - i) && other.rec.bpm ? other.rec.bpm * other.speed : live.P.bpm;
+    const rate = target / s.rec.bpm;
+    if (rate < 0.84 || rate > 1.16) return note('Écart supérieur à 16 % · tempo inchangé.', true);
+    adjust(i, rate);
+    note(names[i] + ' · ' + target.toFixed(1) + ' BPM. Ajuste le départ au repère.');
+  }
+
+  // Two-file handoff. Drive the mixer's existing equal-power curve from its
+  // own clock. Hardware moves cancel ownership immediately without a reset.
+  function arm(wait) {
+    if (fade) return interrupt();
+    const from = active(0) && active(1) ? (cross >= 0.5 ? 1 : 0) : active(0) ? 0 : active(1) ? 1 : -1;
+    if (from < 0 || !slots[1 - from] || !playing)
+      return note('Charge les deux platines et lance un des morceaux.', true);
+    const to = 1 - from;
+    if (!ready[to] && consoleMix[to].on && Math.abs(cross - from) > 0.01)
+      return note('Ferme d’abord le côté ' + names[to] + ' au fondu pour protéger le code en cours.', true);
+    fade = { from, to, wait };
+    note(
+      (wait ? 'Enchaînement en fin de titre' : 'Fondu') +
+        ' · ' +
+        names[from] +
+        ' → ' +
+        names[to] +
+        ' · M pour reprendre.'
+    );
+    refresh();
+    transition();
+  }
+  async function transition() {
+    const f = fade;
+    if (!f || f.busy || !R) return;
+    const s = slots[f.from],
+      dest = slots[f.to];
+    if (!s || !dest || !playing) return interrupt();
+    if (f.start == null) {
+      const left = (s.duration - position(s)) / s.speed;
+      if (f.wait && left > 8) return;
+      f.busy = true;
+      const ok = active(f.to) || (await start(f.to, false, true));
+      if (f !== fade) return;
+      if (!ok) {
+        fade = null;
+        refresh();
+        return;
+      }
+      f.busy = false;
+      f.start = R.x.currentTime;
+      f.origin = cross;
+      f.duration = Math.max(0.1, Math.min(left, 8));
+      refresh();
+    }
+    if (!active(f.to)) return interrupt();
+    const t = clamp((R.x.currentTime - f.start) / f.duration, 0, 1);
+    cross = f.origin + (f.to - f.origin) * t;
+    applySound(R, false, true);
+    syncCross();
+    $('crXF').value = cross;
+    if (t >= 1) {
+      fade = null;
+      s.audio?.pause();
+      soundEdit();
+      refresh();
+      note('Relais sur ' + names[f.to] + ' · ' + names[f.from] + ' en pause.');
+    }
+  }
+  // Optional overview, never decode the whole collection. A single file at
+  // a time is reduced to 640 peak bins, and the PCM is discarded afterwards.
+  // Look for recurring kick and transient onsets, not just the loudest peaks.
+  // Work on a bounded window at 200 envelopes/s. A suggestion never retimes a player.
+  function estimateTempo(samples) {
+    const hop = 40,
+      n = Math.min(200 * 90, Math.floor(samples.length / hop));
+    if (n < 1600) return 0;
+    const offset = Math.floor((samples.length - n * hop) / 3);
+    const flux = new Float32Array(n);
+    let sub = 0,
+      bass = 0,
+      air = 0,
+      total = 0;
+    for (let j = 0; j < n; j++) {
+      let lo = 0,
+        hi = 0;
+      for (let k = 0; k < hop; k++) {
+        const x = samples[offset + j * hop + k];
+        sub += 0.115 * (x - sub);
+        lo += sub * sub;
+        hi += (x - sub) ** 2;
+      }
+      lo = Math.log1p(lo * 160);
+      hi = Math.log1p(hi * 40);
+      const hit = Math.max(0, lo - bass) + 0.45 * Math.max(0, hi - air);
+      bass = 0.6 * bass + 0.4 * lo;
+      air = 0.6 * air + 0.4 * hi;
+      flux[j] = Math.min(3, hit);
+      total += flux[j];
+    }
+    const mean = total / n;
+    let power = 0;
+    for (let j = 0; j < n; j++) {
+      flux[j] -= mean;
+      power += flux[j] * flux[j];
+    }
+    if (power / n < 0.001) return 0;
+    const corr = new Float32Array(680);
+    for (let lag = 63; lag < corr.length; lag++) {
+      let sum = 0;
+      for (let j = lag; j < n; j++) sum += flux[j] * flux[j - lag];
+      corr[lag] = sum / power;
+    }
+    const at = (k) => {
+      const j = Math.floor(k);
+      return corr[j] + (k - j) * (corr[j + 1] - corr[j]);
+    };
+    let peak = 0.115,
+      best = 0;
+    for (let j = 720; j <= 1800; j++) {
+      const bpm = j / 10,
+        lag = 12000 / bpm;
+      const score =
+        (at(lag) + 0.58 * at(lag * 2) + 0.37 * at(lag * 3) + 0.29 * at(lag * 4)) *
+        (1 - 0.0016 * Math.abs(124 - bpm));
+      if (score > peak) {
+        best = bpm;
+        peak = score;
+      }
+    }
+    return best;
+  }
+
+  async function waveform(i) {
+    const s = slots[i];
+    if (!s || analysisBusy) return;
+    if (playing || starting) return note('Arrête le transport avant de calculer la forme d’onde.', true);
+    if (s.duration > 720 || s.file.size > 90 * 1024 ** 2)
+      return note('Aperçu limité à 12 min et 90 Mo. La lecture reste disponible.', true);
+    analysisBusy = true;
+    note('Calcul de la forme d’onde de ' + names[i] + '…');
+    refresh();
+    try {
+      const decoder = new OfflineAudioContext(1, 1, 8000);
+      const pcm = await decoder.decodeAudioData(await s.file.arrayBuffer());
+      if (slots[i] !== s) return;
+      const data = pcm.getChannelData(0),
+        peaks = new Float32Array(640);
+      for (let j = 0; j < data.length; j++) {
+        const k = Math.floor((j * peaks.length) / data.length);
+        peaks[k] = Math.max(peaks[k], Math.abs(data[j]));
+      }
+      s.peaks = peaks;
+      const estimate = s.rec.bpm ? 0 : estimateTempo(data);
+      if (estimate) {
+        s.rec.bpm = estimate;
+        s.rec.estimated = true;
+        render();
+      }
+      note(
+        estimate
+          ? 'Tempo estimé à ' + estimate + ' BPM · vérifie le tempo avec Tap.'
+          : 'Forme d’onde prête · clique pour déplacer la tête de lecture.'
+      );
+    } catch {
+      note('Forme d’onde indisponible pour ce morceau.', true);
+    } finally {
+      analysisBusy = false;
+      refresh();
+    }
+  }
+  function paint(i) {
+    const canvas = ui[i].canvas,
+      ctx = canvas.getContext('2d'),
+      s = slots[i];
+    ctx.clearRect(0, 0, 640, 58);
+    if (!s) return;
+    ctx.fillStyle = i ? '#70cff4' : '#bcf65d';
+    if (s.peaks) {
+      const max = Math.max(0.01, ...s.peaks);
+      for (let j = 0; j < 640; j++) {
+        const y = Math.max(1, Math.sqrt(s.peaks[j] / max) * 26);
+        ctx.fillRect(j, 29 - y, 1, 2 * y);
+      }
+    } else {
+      ctx.fillStyle = '#424c58';
+      ctx.fillRect(0, 29, 640, 1);
+      const step = s.duration > 400 ? 30 : s.duration > 90 ? 10 : s.duration > 30 ? 5 : 1;
+      for (let j = 0; j < s.duration; j += step) {
+        const h = j % (step * 3) === 0 ? 11 : 5;
+        ctx.fillRect((j / s.duration) * 640, 29 - h, 1, h * 2);
+      }
+    }
+  }
+  function progress(i) {
+    const d = ui[i],
+      s = slots[i];
+    if (!s) return;
+    const t = position(s),
+      pos = ((t * 100) / s.duration).toFixed(3) + '%';
+    d.mini.style.setProperty('--progress', pos);
+    d.miniTime.textContent = '−' + time(Math.max(0, s.duration - t));
+    d.side.time.textContent = time(t) + ' / ' + time(s.duration);
+    d.side.pitch.value = s.speed;
+    d.side.rate.textContent = ((s.speed - 1) * 100).toFixed(1) + ' %';
+    if (!dialog.open) return;
+    d.clock.textContent = time(t) + ' / ' + time(s.duration);
+    d.wave.style.setProperty('--pos', pos);
+    d.wave.style.setProperty('--mark', (s.rec.cue / s.duration) * 100 + '%');
+    d.seek.value = t;
+    d.seek.setAttribute('aria-valuetext', time(t));
+    d.pitch.value = s.speed;
+    d.rate.textContent = s.rec.bpm
+      ? (s.rec.estimated ? '≈' : '') + (s.rec.bpm * s.speed).toFixed(1)
+      : ((s.speed - 1) * 100).toFixed(1) + '%';
+  }
+  function refresh() {
+    if (!ui.length) return;
+    const any = slots.some(Boolean) || inUse();
+    $('crDock').hidden = !any;
+    $('crOpen').toggleAttribute('data-filled', any);
+    $('crHalt').disabled = !playing && !starting;
+    $('crFade').disabled = !slots.every(Boolean) || (!active(0) && !active(1));
+    $('crWait').disabled = $('crFade').disabled;
+    $('crWait').setAttribute('aria-pressed', String(!!fade?.wait));
+    $('crFade').textContent = fade ? 'Reprendre' : 'Fondu 8 s';
+    $('crXF').value = cross;
+    for (const [i, d] of ui.entries()) {
+      const s = slots[i],
+        rec = s?.rec,
+        label = names[i];
+      d.dock.hidden = !s && !ready[i];
+      d.dockPlay.disabled = !s;
+      d.title.textContent = s ? rec.title : 'Platine ' + label;
+      d.artist.textContent = s
+        ? [rec.artist || rec.dir, rec.ext, rec.keyText].filter(Boolean).join(' · ')
+        : ready[i]
+          ? 'Silence · Code pour activer la partition'
+          : 'Choisis un morceau dans la liste';
+      d.article.toggleAttribute('data-live', active(i));
+      d.play.textContent = active(i) ? 'Pause' : 'Jouer';
+      d.dockPlay.textContent = label + (active(i) ? ' Ⅱ' : ' ▶');
+      d.dockPlay.setAttribute('aria-label', (active(i) ? 'Pause ' : 'Jouer ') + label);
+      d.dockName.textContent = s ? rec.title : 'Silence · activer le code';
+      const c = d.side;
+      controls[i].panel.classList.toggle('crFile', ready[i]);
+      controls[i].source.disabled = ready[i];
+      c.title.textContent = s ? rec.title : 'Platine en attente';
+      c.artist.textContent = s
+        ? [rec.artist, rec.album || rec.dir, rec.ext].filter(Boolean).join(' · ')
+        : 'Charge un autre morceau ou active le code live.';
+      c.play.textContent = active(i) ? 'Pause' : 'Jouer';
+      for (const el of [c.play, c.cue, c.mark, c.pitch, c.prev, c.next, c.match]) el.disabled = !s;
+      if (!s) {
+        c.time.textContent = '';
+        c.rate.textContent = '';
+        c.pitch.value = 1;
+      }
+      d.mini.title = (s ? rec.title + ' · ' : '') + 'Ouvrir les banques';
+      for (const btn of [d.eject, d.play, d.seek, d.mark, d.cue, d.bpm, d.pitch, d.tap, d.match, d.reset])
+        btn.disabled = !s;
+      d.draw.disabled = !s || analysisBusy || !!s.peaks;
+      d.cue.title = 'Retour au repère · ' + time(rec?.cue);
+      d.code.disabled = !ready[i];
+      d.pfl.setAttribute('aria-pressed', String(consoleMix[i].cue));
+      d.bpm.title = rec?.estimated ? 'Estimation · ajuste si nécessaire' : 'Tempo d’origine';
+      if (document.activeElement !== d.bpm) d.bpm.value = rec?.bpm || '';
+      if (s) {
+        d.seek.max = s.duration;
+        progress(i);
+      } else {
+        d.clock.textContent = '0:00 / —';
+        d.miniTime.textContent = '';
+        d.rate.textContent = '—';
+        d.pitch.value = 1;
+        d.wave.style.setProperty('--pos', '0%');
+        d.wave.style.setProperty('--mark', '0%');
+        d.mini.style.setProperty('--progress', '0%');
+      }
+      if (d.painted !== s || d.drawn !== s?.peaks) {
+        paint(i);
+        d.painted = s;
+        d.drawn = s?.peaks;
+      }
+    }
+    if (tickId && !slots.some((s, i) => active(i)) && !fade) {
+      clearInterval(tickId);
+      tickId = 0;
+    }
+    if (!tickId && (active(0) || active(1) || fade))
+      tickId = setInterval(() => {
+        if (fade) transition();
+        progress(0);
+        progress(1);
+      }, 65);
+  }
+
+  function deckPanel(i, d) {
+    const panel = controls[i].panel;
+    const box = document.createElement('div');
+    box.className = 'crConsole';
+    box.innerHTML =
+      '<div><div class="crLine"><strong></strong><span></span></div><small></small></div>' +
+      '<div class="crLine"><button data-file="play">Jouer</button><button data-file="cue">Retour</button><button data-file="mark">Repère</button><button data-file="open">Banques</button><button data-file="code">Code</button></div>' +
+      '<div class="crLine"><button data-file="prev" title="Reculer de 50 ms">−50 ms</button><button data-file="next" title="Avancer de 50 ms">+50 ms</button><input aria-label="Vitesse du fichier ' +
+      names[i] +
+      '" type="range" min=".84" max="1.16" step=".0001"><output></output><button data-file="match">Caler</button></div>';
+    panel.querySelector('.lanes').after(box);
+    d.side = {};
+    for (const el of box.querySelectorAll('[data-file]')) d.side[el.dataset.file] = el;
+    const c = d.side;
+    c.play.onclick = () => toggleFile(i);
+    c.cue.onclick = () => cue(i);
+    c.mark.onclick = () => cue(i, true);
+    c.open.onclick = open;
+    c.code.onclick = () => code(i);
+    c.match.onclick = () => match(i);
+    c.prev.onclick = () => seek(i, position(slots[i]) - 0.05);
+    c.next.onclick = () => seek(i, position(slots[i]) + 0.05);
+    c.title = box.querySelector('strong');
+    c.artist = box.querySelector('small');
+    c.time = box.querySelector('span');
+    c.pitch = box.querySelector('input');
+    c.rate = box.querySelector('output');
+    c.pitch.oninput = () => adjust(i, +c.pitch.value);
+    c.pitch.ondblclick = () => adjust(i, 1);
+    panel.querySelector('.timeline').addEventListener('click', (e) => {
+      if (!slots[i] || !ready[i]) return;
+      const r = e.currentTarget.getBoundingClientRect();
+      seek(i, (slots[i].duration * (e.clientX - r.left)) / r.width);
+    });
+  }
+
+  function player(i) {
+    const n = names[i],
+      d = {};
+    ui.push(d);
+    d.article = document.createElement('article');
+    d.article.id = 'crDeck' + n;
+    d.article.setAttribute('aria-label', 'Platine ' + n);
+    d.article.innerHTML =
+      '<div class="crTitle"><b>' +
+      n +
+      '</b><div><strong></strong><small></small></div><span class="crClock"></span><button class="flat sq" data-cr="eject" title="Éjecter ' +
+      n +
+      '" aria-label="Éjecter ' +
+      n +
+      '">' +
+      icon('close') +
+      '</button></div>' +
+      '<div class="crWave"><canvas width="640" height="58" aria-hidden="true"></canvas><em></em><i></i><input type="range" min="0" step=".01" aria-label="Position de ' +
+      n +
+      '" data-cr="seek"></div>' +
+      '<div class="crTransport"><button class="crPlay" data-cr="play">Jouer</button><button data-cr="cue">Retour</button><button data-cr="mark" title="Poser le repère ici">Repère</button>' +
+      '<button data-cr="pfl" title="Préécoute de la platine au casque">CUE</button><button data-cr="code" title="Remettre la partition en direct à la place du fichier">Code</button>' +
+      '<button data-cr="draw" class="crDraw" aria-label="Analyser la forme d’onde de ' +
+      n +
+      '" title="À l’arrêt · forme d’onde et estimation du BPM manquant">' +
+      icon('waves') +
+      '<span>Analyser</span></button></div>' +
+      '<div class="crTweak">BPM <input data-cr="bpm" type="number" min="35" max="280" step=".01" placeholder="—" aria-label="BPM d’origine de ' +
+      n +
+      '"><button data-cr="tap" title="Taper le tempo du morceau">Tap</button>' +
+      '<input type="range" data-cr="pitch" min=".84" max="1.16" step=".0001" aria-label="Vitesse de ' +
+      n +
+      '"><span class="crPitch"></span><button data-cr="reset" title="Vitesse d’origine">1×</button>' +
+      '<button data-cr="match" title="Aligner le tempo sur l’autre morceau ou sur l’horloge">Caler</button></div>';
+    $('crPlayers').append(d.article);
+    for (const el of d.article.querySelectorAll('[data-cr]')) d[el.dataset.cr] = el;
+    const find = (x) => d.article.querySelector(x);
+    d.wave = find('.crWave');
+    d.canvas = find('canvas');
+    d.title = find('strong');
+    d.artist = find('small');
+    d.clock = find('.crClock');
+    d.rate = find('.crPitch');
+    d.dock = document.createElement('div');
+    d.dock.innerHTML = '<button></button><button class="crMini"><span></span><small></small></button>';
+    $('crDock').append(d.dock);
+    [d.dockPlay, d.mini] = d.dock.children;
+    d.miniTime = d.mini.querySelector('small');
+    d.dockName = d.mini.querySelector('span');
+    deckPanel(i, d);
+    d.mini.onclick = open;
+    d.play.onclick = d.dockPlay.onclick = () => toggleFile(i);
+    d.seek.oninput = () => seek(i, +d.seek.value);
+    d.eject.onclick = () => eject(i);
+    d.code.onclick = () => code(i);
+    d.cue.onclick = () => cue(i);
+    d.mark.onclick = () => cue(i, true);
+    d.pfl.onclick = () => {
+      audition(i);
+      refresh();
+      note(
+        routeMode === 'main'
+          ? 'CUE · configure le casque dans Studio → Sorties.'
+          : 'Préécoute ' + n + ' · ' + (consoleMix[i].cue ? 'activée' : 'coupée')
+      );
+    };
+    d.pitch.oninput = () => adjust(i, +d.pitch.value);
+    d.pitch.ondblclick = d.reset.onclick = () => adjust(i, 1);
+    d.tap.onclick = () => tap(i);
+    d.match.onclick = () => match(i);
+    d.bpm.onchange = () => setBpm(i, +d.bpm.value);
+    d.draw.onclick = () => waveform(i);
+  }
+  function open() {
+    if (!dialog.open) dialog.showModal();
+    options();
+    render();
+    refresh();
+    restoreRoots();
+  }
+  function init() {
+    player(0);
+    player(1);
+    refresh();
+    $('crOpen').onclick = open;
+    $('crFolder').onclick = async () => {
+      if (!window.showDirectoryPicker) return $('crFolderInput').click();
+      try {
+        const handle = await window.showDirectoryPicker({
+          mode: 'read',
+          id: 'tripudium-music',
+          startIn: 'music'
+        });
+        await addRoot(handle);
+      } catch (err) {
+        if (err.name === 'AbortError') return;
+        note('Sélecteur indisponible · utilise le dépôt de fichiers ou la sélection classique.', true);
+        $('crFolderInput').click();
+      }
+    };
+    $('crFiles').onclick = () => $('crFileInput').click();
+    for (const id of ['crFolderInput', 'crFileInput'])
+      $(id).onchange = (e) => {
+        if (e.target.files.length) files(e.target.files);
+        e.target.value = '';
+      };
+    dialog.addEventListener('dragover', (e) => {
+      if (e.dataTransfer.types.includes('Files')) {
+        e.preventDefault();
+        dialog.classList.add('crDropping');
+      }
+    });
+    dialog.addEventListener('dragleave', (e) => {
+      if (!dialog.contains(e.relatedTarget)) dialog.classList.remove('crDropping');
+    });
+    dialog.addEventListener('drop', async (e) => {
+      e.preventDefault();
+      dialog.classList.remove('crDropping');
+      const fallback = [...e.dataTransfer.files];
+      try {
+        const handles = await Promise.all(
+          [...e.dataTransfer.items]
+            .filter((item) => item.kind === 'file')
+            .map((item) => item.getAsFileSystemHandle?.())
+        );
+        const folders = handles.filter((h) => h?.kind === 'directory');
+        for (const folder of folders) await addRoot(folder);
+        if (fallback.some((f) => audioName.test(f.name))) await files(fallback);
+        else if (!folders.length) note('Utilise Ajouter un dossier pour lire les sous-dossiers.', true);
+      } catch {
+        note('Impossible d’ouvrir la sélection. Utilise Ajouter un dossier.', true);
+      }
+    });
+    $('crSearch').oninput = $('crSort').onchange = () => {
+      page = 0;
+      render();
+    };
+    $('crChoose').onchange = (e) => selectBank(e.target.value);
+    $('crAgain').onclick = () => {
+      if (current()?.root) scan(current(), null, true);
+    };
+    $('crRemove').onclick = forget;
+    $('crFavFilter').onclick = () => {
+      favorites = !favorites;
+      page = 0;
+      render();
+    };
+    $('crPrev').onclick = () => {
+      page--;
+      render();
+    };
+    $('crNext').onclick = () => {
+      page++;
+      render();
+    };
+    $('crXF').oninput = (e) => crossTo(+e.target.value);
+    $('crToA').onclick = () => crossTo(0);
+    $('crToB').onclick = () => crossTo(1);
+    $('crHalt').onclick = () => stop(true);
+    $('crFade').onclick = () => arm(false);
+    $('crWait').onclick = () => arm(true);
+    addEventListener('keydown', (e) => {
+      if (e.defaultPrevented || e.repeat || e.isComposing) return;
+      if (
+        !e.altKey &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        e.key.toLowerCase() === 'm' &&
+        fade &&
+        !e.target.matches('input:not([type=range]),textarea,select')
+      ) {
+        e.preventDefault();
+        interrupt();
+      } else if (e.altKey && e.code === 'KeyL' && !document.querySelector('dialog[open]')) {
+        e.preventDefault();
+        open();
+      }
+    });
+    window.addEventListener('pagehide', () => {
+      if (slots.some(Boolean) && (playing || starting)) stop(true);
+    });
+    if (
+      new URLSearchParams(location.search).has('banques') &&
+      !demoStyle &&
+      !document.querySelector('dialog[open]')
+    )
+      open();
+  }
+  function scope(i, d, width, height) {
+    if (!ui[i]) return;
+    const s = slots[i];
+    d.playline.style.transform = 'translateX(' + Math.round(s ? (width * position(s)) / s.duration : 0) + 'px)';
+    if (d.canvas.width !== width || d.canvas.height !== height) {
+      d.canvas.width = width;
+      d.canvas.height = height;
+    }
+    const ctx = d.canvas.getContext('2d');
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+    if (s) ctx.drawImage(ui[i].canvas, 0, 0, width, height);
+  }
+  return {
+    init,
+    has,
+    first,
+    inUse,
+    scope,
+    muted: (i) => ready[i],
+    prime,
+    reset,
+    open,
+    refresh,
+    interrupt,
+    start,
+    toggleFile,
+    cue,
+    code,
+    title: (i) => (ready[i] ? slots[i]?.rec.title || 'En attente' : null),
+    tempo: (i) => (slots[i]?.rec.bpm ? (slots[i].rec.bpm * slots[i].speed).toFixed(1) : '—')
+  };
+})();
+
 boot();
+crates.init();
 
 daUI.init(daShowcase);
 </script></body></html>

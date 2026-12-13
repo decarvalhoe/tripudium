@@ -6,6 +6,20 @@ Le *tripudium* était une danse rituelle romaine où l’on frappait le sol du p
 
 Tripudium réunit un instrument de live coding et une régie VJ dans un seul fichier `index.html`. Le son est synthétisé avec Web Audio et les images sont calculées avec WebGL2. Le set fonctionne hors ligne, sans compilation. Pour transmettre les visuels directement à une autre application, utilise le [pont Windows](#envoi-direct-vers-resolume-et-obs).
 
+## Banques de morceaux locaux
+
+[Ouvrir les banques](https://decarvalhoe.github.io/tripudium/?banques=1) ou cliquer sur **Banques** dans la barre des surfaces (icône dossier sur petit écran, **Alt + L**). Le lecteur utilise les platines A et B et leurs sorties habituelles. Sur chaque platine on choisit un morceau stéréo ou le code live. Les banques de huit tranches de synthèse restent disponibles en mode Code.
+
+1. **Ajouter un dossier** donne accès en lecture au dossier choisi et à ses sous-dossiers. Pour un accès temporaire, utilise **Ouvrir un dossier pour cette session** ou **Fichiers**. Tu peux aussi déposer des morceaux dans la fenêtre. Ajoute plusieurs dossiers et choisis une banque ou toutes les banques.
+2. Recherche par titre, artiste, album, style, nom de fichier ou sous-dossier. L’étoile marque un favori. Trie par BPM ou durée pour préparer la suite. Les formats dépendent du navigateur, notamment FLAC, MP3 et WAV.
+3. Les boutons **A** et **B** chargent le titre en silence. Une platine en lecture refuse le remplacement du fichier. À l’arrêt, **Jouer** sur le lecteur lance le disque seul. Si une partition tourne déjà, son code reste actif jusqu’au démarrage du morceau sur cette même platine. Le mixeur conserve la position du crossfader pendant le live.
+4. À l’arrêt, **Analyser** (icône onde) donne un aperçu du signal et une estimation du BPM manquant (≈) sur les fichiers de 12 minutes et 90 Mo au plus. La lecture ordinaire se fait en continu. Si le tempo est dédoublé, imprécis ou absent, saisis le BPM d’origine ou clique au moins trois fois sur **Tap**. **Caler** adapte la vitesse à l’autre morceau en lecture si son tempo est connu, sinon à l’horloge du studio, dans une plage de ±16 %. Il faut aligner les temps à l’oreille. Clique dans la forme d’onde et affine le départ par pas de 50 ms dans **Mix live**.
+5. **Repère** mémorise la position. **Retour** y ramène la tête en pause. Pour préparer B, garde le fondu sur A, configure le casque dans **Studio → Sorties**, active **CUE** sur B et lance B. Le gain, l’EQ, le filtre, les faders, le master, l’enregistrement et l’analyse VJ passent par le même moteur audio.
+6. **Fondu 8 s** lance le morceau opposé et déplace le crossfader. **À la fin** arme ce même relais pour les huit dernières secondes du titre. La platine sortante se met en pause. Bouge le crossfader ou appuie sur **M** hors saisie pour reprendre le fondu. Sur la FLX4, **PLAY** joue ou suspend le fichier chargé, **CUE** près de PLAY revient au repère et **BEAT SYNC** interrompt le fondu. Le CUE de tranche reste celui du casque.
+7. **Retour au mix** laisse les disques tourner. La barre des morceaux reste visible sur les autres surfaces. **Code** remet la partition à l’antenne sur cette platine. Pour relancer le directeur de set génératif, réactive les deux partitions ou arrête le transport. Après un arrêt, tu peux éjecter les morceaux pour retrouver le comportement habituel de **Jouer**.
+
+Le navigateur peut mémoriser l’accès au dossier dans son stockage local. **Reconnecter** redemande l’accès et **Actualiser** réindexe la sélection. La croix à côté de la banque l’oublie sans toucher aux originaux ni interrompre le morceau chargé. Les fichiers, leurs chemins et les autorisations restent sur l’ordinateur. L’export JSON et les requêtes de composition n’incluent pas la bibliothèque. Comme tout signal du mix, les morceaux joués sont audibles dans le master enregistré et les sorties audio activées.
+
 ## Direction artistique
 
 [Essayer la direction à București](https://decarvalhoe.github.io/tripudium/?direction=story) · [Carnet, 11 comparaisons et guide de régie](https://decarvalhoe.github.io/tripudium/recherche/) · [Set de 10 min 19](https://decarvalhoe.github.io/tripudium/recherche/#set)
@@ -248,7 +262,7 @@ Connecte la FLX4 en USB puis active **MIDI**. Le profil s’applique aux entrée
 | Faders, TRIM, LOW / MID / HI, CFX | Niveau, gain, EQ et filtre de la platine |
 | Crossfader, MASTER LEVEL | Fondu A/B et volume général |
 | CUE de tranche, HEADPHONE MIX et LEVEL | Sélection de la platine à écouter, mélange CUE/master et niveau du casque |
-| CUE à côté de PLAY | Passer à la prochaine banque de huit pistes |
+| CUE à côté de PLAY | Retour au repère du fichier chargé ou banque de huit pistes suivante en synthèse |
 | Mode HOT CUE, pads 1 à 8 | Mute de la piste, solo avec Shift |
 | Mode PAD FX1, pads 1 à 8 | Choisir une piste. TRIM règle son gain, LOW sa réverbération, MID son panoramique, HI son écho et CFX son coupe-bas |
 | HOT CUE ou même pad FX1 | Revenir aux commandes de platine |
@@ -410,6 +424,8 @@ Les anciens sets sont acceptés. Un nouvel import restaure les phrases en boucle
 Les permissions audio et MIDI, les fenêtres publiques, les mires, l’enregistrement et la lecture ne se réactivent pas automatiquement au chargement. Rouvre les sorties et vérifie chaque liaison à la balance.
 
 ## Vérification du moteur
+
+`node tests/banques.cjs` vérifie deux lecteurs locaux avec des signaux synthétiques, le fondu, le retour au code, le profil MIDI simulé et la réouverture d’un dossier de test dans Chrome. Aucun accès à une bibliothèque personnelle n’est nécessaire.
 
 Les tests de navigateur utilisent Node, Chrome et `playwright-core`. Lance `node tests/publication.cjs` pour vérifier les comparaisons, l’isolation des liens d’écoute, la restauration de la conduite et le retour en manuel. Lance `node tests/direction.cjs index.html audit.json --plein` pour vérifier les 132 configurations et `node tests/extraits.cjs index.html extraits` pour régénérer les 33 rendus WAV.
 
