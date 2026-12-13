@@ -109,7 +109,8 @@ textarea {
 button,
 select,
 input[type="number"],
-input[type="text"] {
+input[type="text"],
+input[type="password"] {
   border: 1px solid var(--line);
   border-radius: 7px;
   background: #212328;
@@ -1681,6 +1682,68 @@ a {
     transition: none !important;
   }
 }
+.routeTabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-bottom: 14px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--well);
+}
+.routeTabs button:not([aria-pressed=true]) { background: transparent; color: var(--muted); border-color: transparent }
+.routeTabs button:hover { color: white }
+.routeTabs .dot {width:6px;height:6px}
+#nativePanel {max-width: 790px; margin: 0 auto}
+.linkHead {margin: 16px 0; flex-wrap: nowrap}
+#nativePanel h3 {font-size: 18px;margin: 0; overflow-wrap:anywhere}
+#linkStats {margin: 4px 0 0; font: 12px/1.5 var(--mono); overflow-wrap: anywhere}
+#linkAccess {
+  background: var(--well);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 12px 16px;
+  font-size: 13px;
+}
+#linkAccess label {margin-bottom: 0}
+#linkKey {font: 13px var(--mono); width: min(100%, 245px)}
+#linkAccess .dot {margin: 0 6px 1px 0}
+#linkControls {padding: 0;border: 0;margin: 16px 0 12px}
+#linkControls:disabled {opacity: .78}
+.protocols,.linkOptions {display:grid; grid-template-columns:1fr 1fr;gap: 12px}
+#linkControls label {margin:0}
+.protocols label {background:#212329;border:1px solid #333740;border-radius:9px;padding:13px;justify-content:flex-start;gap:12px}
+.protocols label:has(input:checked) {background:#232e1d;border-color:#647842}
+.protocols label:has(input:checked) b {color:var(--a)}
+.protocols b {font-size:15px}
+.protocols small {display:block;font-size:12px;font-weight:400;margin-top:2px}
+.linkOptions {margin-top:16px}
+.linkOptions label {display:grid; gap:5px;grid-template-columns:minmax(0,1fr);color:#b9beca}
+.linkOptions :is(input,select) {width:100%;color:var(--fg);height:36px}
+#linkNote {color:var(--muted);margin:12px 0}
+#linkNote.warn {color:var(--amber)}
+#nativePanel .linkInfo {font-size:12px;color:var(--muted);margin:12px 0}
+#nativePanel .actions {position:sticky;bottom:0;background:var(--panel);padding:12px 0; margin:12px 0 -12px}
+#linkFlag {color:var(--a)}
+#linkFlag .dot {width:6px;height:6px}
+#linkFlag:disabled {opacity:1}
+#stopLink {border-color:#8b454a;background:#442126}
+@media(max-height:820px) {
+  #nativePanel .linkHead, #nativePanel .linkInfo, #linkNote {margin:8px 0}
+  #linkControls {margin:10px 0}
+  #linkAccess,.protocols label {padding:8px 12px}
+  #linkAccess label {margin-top:6px}
+  .linkOptions {gap:8px 14px;margin-top:10px}
+  #nativePanel .actions {padding:9px 0;margin-top:8px}
+}
+@media(max-width:620px) {
+  .linkOptions,.protocols {grid-template-columns:1fr;gap:8px}
+  #linkPair label {display:grid;grid-template-columns:1fr;gap:5px}
+  #linkAccess {padding:10px}
+  #linkBlack svg {display:none}
+  .routeTabs button {padding:0 3px}
+  #linkStats {font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -1777,6 +1840,7 @@ a {
   <span class="sep"></span><button id="inputFlag" class="flat" title="Désactiver l’entrée externe" hidden>Entrée VJ ×</button><span id="fps" class="nums">— fps</span>
   <button id="midi" class="flat" title="Affectations MIDI"><i data-i="midi"></i>MIDI</button>
   <span class="sep"></span><span id="msg" role="status"></span>
+  <button class="flat" id="linkFlag" hidden title="Gérer l’envoi vidéo"><span class="dot"></span><span id="linkFlagText"></span></button>
   <button id="panic" class="flat" title="Couper le son et tous les effets immédiatement"><kbd>Échap</kbd> Arrêt d’urgence</button>
 </footer>
 <dialog id="dlg" data-title="Jouer en direct">
@@ -1847,6 +1911,55 @@ a {
 </dialog>
 <dialog id="outputs" data-title="Sorties vidéo">
  <div class="body">
+  <div class="routeTabs row" role="group" aria-label="Type de sortie">
+   <button id="screenTab" aria-pressed="true" aria-controls="screenPanel"><i data-i="display"></i>Écrans</button>
+   <button id="nativeTab" aria-pressed="false" aria-controls="nativePanel"><i data-i="link"></i>Spout / NDI® <span class="dot" id="nativeOn" hidden></span></button>
+  </div>
+  <div id="nativePanel" hidden>
+   <div class="linkHead row">
+    <div>
+     <h3 id="linkTitle">Envoi direct</h3>
+     <p id="linkStats" role="status">Image seule, sans interface ni prévisualisation privée.</p>
+    </div>
+    <span class="spacer"></span>
+    <button id="linkBlack" aria-pressed="false"><i data-i="black"></i>Noir général</button>
+   </div>
+   <div id="linkAccess">
+    <div id="linkLocal" hidden><span class="dot"></span> Pont local disponible sur ce PC</div>
+    <div id="linkPair">
+     <b>Relier ce navigateur au pont Windows</b>
+     <p><a href="https://github.com/decarvalhoe/tripudium/archive/refs/heads/main.zip">Télécharge Tripudium</a>, extrais le ZIP et lance <code>Tripudium.cmd</code> avec Python 3.12 x64. Utilise la <a href="http://127.0.0.1:17843/" target="_blank" rel="noopener noreferrer">régie locale</a> ou saisis ici le code du terminal et autorise l’accès local.</p>
+     <label>Code du pont<input id="linkKey" type="password" autocomplete="off" spellcheck="false" maxlength="24" placeholder="16 caractères"></label>
+    </div>
+   </div>
+   <fieldset id="linkControls">
+    <div class="protocols">
+     <label><input id="sendSpout" type="checkbox" checked><span><b>Spout</b><small>Texture partagée sur ce PC</small></span></label>
+     <label><input id="sendNdi" type="checkbox"><span><b>NDI®</b><small>Source visible sur le réseau local</small></span></label>
+    </div>
+    <div class="linkOptions">
+     <label>Nom de source<input id="linkName" type="text" value="Tripudium" maxlength="40" autocomplete="off" spellcheck="false"></label>
+     <label>Image diffusée<select id="linkSource">
+      <option value="">Toile entière</option><option value="0">Sortie A</option><option value="1">Sortie B</option><option value="2">Sortie C</option><option value="3">Sortie D</option>
+     </select></label>
+     <label>Format<select id="linkSize">
+      <option value="1280x720">1280 × 720 · HD</option><option value="1920x1080" selected>1920 × 1080 · Full HD</option>
+      <option value="3840x2160">3840 × 2160 · UHD</option><option value="1080x1080">1080 × 1080 · Carré</option>
+      <option value="1080x1920">1080 × 1920 · Portrait</option><option value="3840x1080">3840 × 1080 · Double HD</option>
+     </select></label>
+     <label>Cadence<select id="linkFps"><option value="24">24 i/s</option><option value="25">25 i/s</option><option value="30" selected>30 i/s</option><option value="50">50 i/s</option><option value="60">60 i/s</option></select></label>
+    </div>
+   </fieldset>
+   <p id="linkNote"></p>
+   <p class="linkInfo">Dans Resolume, ouvre Sources. Dans OBS, utilise <a href="https://github.com/Off-World-Live/obs-spout2-plugin/releases" target="_blank" rel="noopener noreferrer">Spout2 Capture</a> ou <a href="https://github.com/DistroAV/DistroAV/releases" target="_blank" rel="noopener noreferrer">DistroAV</a>.<br>
+   <a href="https://ndi.video/" target="_blank" rel="noopener noreferrer">NDI®</a> is a registered trademark of Vizrt NDI AB.</p>
+   <div class="actions">
+    <button data-close>Fermer</button>
+    <button id="startLink" class="go"><i data-i="link"></i>Démarrer l’envoi</button>
+    <button id="stopLink" class="danger" hidden><i data-i="stop"></i>Arrêter l’envoi</button>
+   </div>
+  </div>
+  <div id="screenPanel">
   <div class="row"><label>Format de la toile<select id="aspect">
     <option value="1.7777777777777777">16:9</option><option value="1.6">16:10</option><option value="1.3333333333333333">4:3</option><option value="1">1:1</option><option value=".5625">9:16</option><option value="2.3333333333333335">21:9</option><option value="3.5555555555555554">32:9</option><option value="custom">Sur mesure</option>
    </select></label><input id="ratio" type="number" min=".1" max="12" step=".01" aria-label="Rapport largeur sur hauteur" hidden>
@@ -1881,6 +1994,7 @@ a {
    <label>Recouvrement %<input id="overlap" type="number" value="10" min="0" max="40"></label><button id="distribute">Répartir</button></div>
   </details>
   <div class="actions"><button id="resetOut">Réinitialiser la sortie</button><button id="allClose">Fermer les sorties</button><div class="spacer"></div><button class="go" data-close>Terminé</button></div>
+  </div>
  </div>
 </dialog>
 <dialog id="midiDlg" data-title="Contrôleur MIDI">
@@ -1901,6 +2015,7 @@ const $ = id => document.getElementById(id),
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)),
   pad = (n, k = 2) => String(n).padStart(k, '0');
 const icons = {
+  link: 'M2 12a10 10 0 0 1 3-7m14 0a10 10 0 0 1 0 14M5 19a10 10 0 0 1-3-7m6-4a6 6 0 0 0 0 8m8-8a6 6 0 0 1 0 8m-2-4a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
   play: 'M6 4v16l14-8Z',
   stop: 'M5 5h14v14H5z',
   display: 'M3 4h18v13H3ZM12 17v4m-4 0h8',
@@ -3860,6 +3975,7 @@ function syncVis() {
   [...$('swatches').children].forEach(el => el.setAttribute('aria-pressed', visible.pal === el.title));
   pressed('black', blackout);
   pressed('outBlack', blackout);
+  pressed('linkBlack', blackout);
   pressed('hold', locked);
   $('hold').innerHTML = icon(locked ? 'lock' : 'unlock');
 }
@@ -3868,6 +3984,8 @@ function setBlack(v) {
   syncVis();
   say(v ? 'Noir général · le son continue' : 'Sortie vidéo rétablie');
   if (v) renderNow();
+  sendLinkState(performance.now(), true);
+  linkNote();
 }
 function browse(delta) {
   const s = cue || vis,
@@ -4221,6 +4339,54 @@ function newOutput() {
   };
 }
 const plain = { ...newOutput(), fit: 'stretch' };
+// Share projection and performance uniforms with the local GPU sender.
+// An override is only used for cueing on the operator's private monitor.
+function outputGeometry(w, h, out, ratio) {
+  const zone = (ratio * out.crop[2]) / out.crop[3];
+  const scale = w / h / (out.rot % 2 ? 1 / zone : zone);
+  const fit = out.fit === 'contain' ? Math.max : out.fit === 'cover' ? Math.min : () => 1;
+  return {
+    stretch: [fit(1, scale), fit(1, 1 / scale)],
+    flip: [out.flipX ? -1 : 1, out.flipY ? -1 : 1],
+    turn: out.rot,
+    H: projectionMatrix(out.corners),
+    crop: out.crop,
+    edges: out.edges,
+    gammaV: out.gamma,
+    ratio
+  };
+}
+function outputState(now, grid, monitorId, thumb = null, override = null) {
+  const S = thumb || override || vis;
+  const sharedGrid = !thumb && !override && wallGrid;
+  const v = thumb ? 0 : fx.react;
+  return {
+    grid: grid || sharedGrid,
+    sharedGrid,
+    caption: !thumb && overlay && !!monitorId,
+    black: !thumb && !override && blackout,
+    T: thumb?.t ?? phase,
+    light: thumb ? 1 : fx.light,
+    detail: thumb ? 0.74 : fx.detail,
+    fadeT: thumb || override || !fadeMs ? 1 : clamp((now - fadeStart) / fadeMs, 0, 1),
+    amp: [v * (inputAudio ? energy.bass : 0.6 * energy.kick + 0.62 * energy.bass), v * energy.mid, v * energy.high],
+    mode: VIS.indexOf(S.mode),
+    prevMode: VIS.indexOf(prior.mode),
+    colA: rgb(PAL[S.pal][0]),
+    colB: rgb(PAL[S.pal][1]),
+    oldA: rgb(PAL[prior.pal][0]),
+    oldB: rgb(PAL[prior.pal][1])
+  };
+}
+function labelSpec(state, id, out, ratio) {
+  const { grid, sharedGrid, caption } = state;
+  if (!grid && !caption) return null;
+  const zone = (ratio * out.crop[2]) / out.crop[3];
+  return {
+    key: grid ? (sharedGrid ? 'shared' + ratio : 'grid' + id + zone) : live.code + ':' + ratio,
+    create: () => labelTexture(sharedGrid ? '＋' : id, grid, grid && !sharedGrid ? zone : ratio)
+  };
+}
 function createRenderer(cv, id = '') {
   const gl = cv.getContext('webgl2', {
     alpha: false,
@@ -4287,61 +4453,30 @@ function createRenderer(cv, id = '') {
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.viewport((cw - w) / 2, (ch - h) / 2, w, h);
     } else gl.viewport(0, 0, w, h);
-    const S = thumb || override || vis,
-      ratio = thumb ? w / h : aspect;
-    const shared = !thumb && !override && wallGrid;
-    grid = grid || shared;
+    const ratio = thumb ? w / h : aspect;
+    const state = outputState(now, grid, monitorId, thumb, override);
     const cache = [w, h, ratio, JSON.stringify(out)].join(':');
-    const zone = (ratio * out.crop[2]) / out.crop[3];
     if (cache !== cacheKey) {
       cacheKey = cache;
-      const scale = w / h / (out.rot % 2 ? 1 / zone : zone);
-      const fn = out.fit === 'contain' ? Math.max : out.fit === 'cover' ? Math.min : () => 1;
-      gl.uniform2f(uniform('stretch'), fn(1, scale), fn(1, 1 / scale));
-      gl.uniform2f(uniform('flip'), out.flipX ? -1 : 1, out.flipY ? -1 : 1);
-      gl.uniform1i(uniform('turn'), out.rot);
-      gl.uniformMatrix3fv(uniform('H'), false, projectionMatrix(out.corners));
-      gl.uniform4fv(uniform('crop'), out.crop);
-      gl.uniform4fv(uniform('edges'), out.edges);
-      gl.uniform1f(uniform('gammaV'), out.gamma);
+      const geo = outputGeometry(w, h, out, ratio);
+      gl.uniform2fv(uniform('stretch'), geo.stretch);
+      gl.uniform2fv(uniform('flip'), geo.flip);
+      gl.uniform1i(uniform('turn'), geo.turn);
+      gl.uniformMatrix3fv(uniform('H'), false, geo.H);
+      gl.uniform4fv(uniform('crop'), geo.crop);
+      gl.uniform4fv(uniform('edges'), geo.edges);
+      gl.uniform1f(uniform('gammaV'), geo.gammaV);
       gl.uniform1f(uniform('ratio'), ratio);
     }
-    const caption = !thumb && overlay && !!monitorId;
-    if (grid || caption) {
-      const key = grid ? (shared ? 'shared' + ratio : 'grid' + monitorId + zone) : live.code + ':' + ratio;
-      if (key !== textureKey) {
-        gl.texImage2D(
-          gl.TEXTURE_2D,
-          0,
-          gl.RGBA,
-          gl.RGBA,
-          gl.UNSIGNED_BYTE,
-          labelTexture(shared ? '＋' : monitorId, grid, grid && !shared ? zone : ratio)
-        );
-        textureKey = key;
-      }
+    const spec = labelSpec(state, monitorId, out, ratio);
+    if (spec && spec.key !== textureKey) {
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, spec.create());
+      textureKey = spec.key;
     }
-    gl.uniform1i(uniform('grid'), grid);
-    gl.uniform1i(uniform('sharedGrid'), shared);
-    gl.uniform1i(uniform('caption'), caption);
-    gl.uniform1i(uniform('black'), !thumb && !override && blackout);
-    gl.uniform1f(uniform('T'), thumb?.t ?? phase);
-    gl.uniform1f(uniform('light'), thumb ? 1 : fx.light);
-    gl.uniform1f(uniform('detail'), thumb ? 0.74 : fx.detail);
-    gl.uniform1f(uniform('fadeT'), thumb || override || !fadeMs ? 1 : clamp((now - fadeStart) / fadeMs, 0, 1));
-    const v = thumb ? 0 : fx.react;
-    gl.uniform3f(
-      uniform('amp'),
-      v * (inputAudio ? energy.bass : 0.6 * energy.kick + 0.62 * energy.bass),
-      v * energy.mid,
-      v * energy.high
-    );
-    gl.uniform1i(uniform('mode'), VIS.indexOf(S.mode));
-    gl.uniform1i(uniform('prevMode'), VIS.indexOf(prior.mode));
-    gl.uniform3fv(uniform('colA'), rgb(PAL[S.pal][0]));
-    gl.uniform3fv(uniform('colB'), rgb(PAL[S.pal][1]));
-    gl.uniform3fv(uniform('oldA'), rgb(PAL[prior.pal][0]));
-    gl.uniform3fv(uniform('oldB'), rgb(PAL[prior.pal][1]));
+    for (const k of ['grid', 'sharedGrid', 'caption', 'black', 'mode', 'prevMode'])
+      gl.uniform1i(uniform(k), state[k]);
+    for (const k of ['T', 'light', 'detail', 'fadeT']) gl.uniform1f(uniform(k), state[k]);
+    for (const k of ['amp', 'colA', 'colB', 'oldA', 'oldB']) gl.uniform3fv(uniform(k), state[k]);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
 }
@@ -4457,6 +4592,7 @@ function frame(now) {
   lastFrame = now;
   sample(now);
   paintPreview(now);
+  if (link?.ready) sendLinkState(now);
   frames++;
   if (now - fpsStart >= 1000) {
     $('fps').textContent = Math.round((frames * 1000) / (now - fpsStart)) + ' fps';
@@ -4587,7 +4723,7 @@ function closePort(i) {
 function updateOutputStats() {
   const count = ports.filter((_, i) => active(i)).length;
   const calibration = wallGrid || grids.some((v, i) => v && active(i));
-  $('outs').querySelector('b').hidden = !count && !calibration;
+  $('outs').querySelector('b').hidden = !count && !calibration && !link?.live;
   $('outs').querySelector('b').style.background = calibration ? 'var(--amber)' : 'var(--a)';
   $('outs').title = count ? count + ' sortie(s) vidéo active(s)' : 'Configurer les sorties vidéo';
   if (!$('outputs').open) return;
@@ -4770,6 +4906,7 @@ ports.forEach((id, i) => {
 $('outs').onclick = () => {
   $('outputs').showModal();
   syncOutput();
+  if (link) outputTab(true);
 };
 $('openOut').onclick = openOutput;
 $('closeOut').onclick = () => closePort(port);
@@ -4810,6 +4947,222 @@ $('distribute').onclick = () => {
   $('outputSummary').textContent = 'Répartition appliquée · ' + nx + ' × ' + ny;
 };
 addEventListener('pagehide', () => ports.forEach((_, i) => closePort(i)));
+
+/* ---------- Pont vidéo Windows · aucun envoi au chargement ---------- */
+const linkAddress = 'ws://127.0.0.1:17843/live';
+const localKey =
+  location.origin === 'http://127.0.0.1:17843'
+    ? document.querySelector('meta[name="tripudium-local"]')?.content
+    : null;
+let link = null;
+
+function outputTab(native) {
+  $('screenPanel').hidden = native;
+  $('nativePanel').hidden = !native;
+  pressed('nativeTab', native);
+  pressed('screenTab', !native);
+  $('outputs').scrollTop = 0;
+  if (native) linkNote();
+}
+$('screenTab').onclick = () => outputTab(false);
+$('nativeTab').onclick = () => outputTab(true);
+$('linkFlag').onclick = () => {
+  if (!$('outputs').open) $('outs').click();
+  outputTab(true);
+};
+$('linkLocal').hidden = !localKey;
+$('linkPair').hidden = !!localKey;
+$('linkBlack').onclick = () => setBlack(!blackout);
+
+function linkNote() {
+  const route = $('linkSource').value;
+  const info =
+    route === ''
+      ? 'Toile entière sans correction des coins.'
+      : 'Sortie ' + ports[+route] + ' avec cadrage, correction et fondus, même sans fenêtre ouverte.';
+  const extras = [];
+  if (blackout) extras.push('Noir général actif');
+  if (wallGrid || (route !== '' && grids[+route])) extras.push('Mire active');
+  if (overlay) extras.push('Code validé visible');
+  $('linkNote').textContent = info + (extras.length ? ' ' + extras.join(' · ') + '.' : '');
+  $('linkNote').classList.toggle('warn', extras.length > 0);
+}
+$('linkSource').onchange = linkNote;
+function linkStatus(title, text, error = false) {
+  $('linkTitle').textContent = title;
+  $('linkStats').textContent = text;
+  $('linkStats').classList.toggle('err', error);
+}
+function linkControls() {
+  const busy = !!link;
+  $('linkControls').disabled = busy;
+  $('linkKey').disabled = busy;
+  $('startLink').hidden = busy;
+  $('stopLink').hidden = !busy;
+  $('nativeOn').hidden = !link?.live;
+  $('linkFlag').hidden = !busy;
+  $('linkFlagText').textContent = link?.live ? link.protocols : 'Connexion…';
+  updateOutputStats();
+}
+function endLink(current, reason = '') {
+  if (!current || link !== current) return;
+  link = null;
+  clearTimeout(current.timeout);
+  current.worker?.terminate();
+  clearInterval(current.fallback);
+  if (current.ws.readyState === WebSocket.OPEN) current.ws.send('stop');
+  current.ws.close();
+  linkControls();
+  linkStatus(reason ? 'Envoi interrompu' : 'Envoi arrêté', reason || 'Les sources vidéo ont été libérées.', !!reason);
+  if (reason) say(reason, true);
+}
+$('stopLink').onclick = () => endLink(link);
+addEventListener('pagehide', () => endLink(link));
+
+// The optional code overlay or calibration card is uploaded only when it changes.
+// Never send the draft, a microphone stream, arbitrary shaders, or a screen capture.
+async function sendLinkLabel(current, spec) {
+  if (current.uploading) return;
+  current.uploading = true;
+  try {
+    const c = spec.create();
+    const pixels = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+    const header = new DataView(new ArrayBuffer(8));
+    header.setUint32(0, c.width);
+    header.setUint32(4, c.height);
+    const compressed = await new Response(
+      new Blob([pixels]).stream().pipeThrough(new CompressionStream('deflate'))
+    ).blob();
+    if (link !== current || current.wanted !== spec.key || current.ws.readyState !== WebSocket.OPEN) return;
+    current.ws.send(new Blob([header, compressed]));
+    current.label = spec.key;
+  } catch {
+    endLink(current, 'Impossible de transférer la mire ou le code. Vérifie la compatibilité du navigateur.');
+  } finally {
+    current.uploading = false;
+  }
+}
+function sendLinkState(now, force = false) {
+  const current = link;
+  if (!current?.ready || current.ws.readyState !== WebSocket.OPEN) return;
+  if (!force && (now < current.due - 0.5 || current.ws.bufferedAmount > 32768)) return;
+  const period = 1000 / current.fps;
+  current.due = force || now - current.due > period ? now + period : current.due + period;
+  if (playing) advance(R.x.currentTime - (R.x.outputLatency || 0));
+  sample(now);
+  const i = current.route;
+  const out = i === '' ? fullPreview : outputs[+i];
+  const id = i === '' ? 'Toile' : ports[+i];
+  const state = outputState(now, i !== '' && grids[+i], id);
+  const spec = labelSpec(state, id, out, aspect);
+  current.wanted = spec?.key;
+  if (spec && current.label !== spec.key) {
+    sendLinkLabel(current, spec);
+    // Do not display a previous title or put an uncalibrated image on air.
+    if (state.grid) state.black = true;
+    state.caption = state.grid = state.sharedGrid = false;
+  }
+  const key = aspect + ':' + JSON.stringify(out);
+  if (key !== current.geometryKey) {
+    current.geometry = outputGeometry(current.width, current.height, out, aspect);
+    current.geometryKey = key;
+  }
+  current.ws.send(JSON.stringify({ ...current.geometry, ...state }));
+}
+function startLinkClock(current) {
+  current.ready = true;
+  sendLinkState(performance.now(), true);
+  // Continue updating the program when the mixer window covers the browser.
+  const tick = () => {
+    if (link === current) sendLinkState(performance.now());
+  };
+  const ms = Math.max(8, Math.floor(500 / current.fps));
+  try {
+    const url = URL.createObjectURL(
+      new Blob(['setInterval(()=>postMessage(0),' + ms + ')'], { type: 'text/javascript' })
+    );
+    current.worker = new Worker(url);
+    URL.revokeObjectURL(url);
+    current.worker.onmessage = tick;
+    current.worker.onerror = () => {
+      if (link === current) current.fallback ??= setInterval(tick, ms);
+    };
+  } catch {
+    current.fallback = setInterval(tick, ms);
+  }
+}
+function linkMessage(current, message) {
+  if (link !== current) return;
+  if (message.type === 'error') return endLink(current, message.message);
+  if (message.type === 'ready' && !current.ready) return startLinkClock(current);
+  if (message.type !== 'live') return;
+  if (!current.live) {
+    current.live = true;
+    linkControls();
+  }
+  clearTimeout(current.timeout);
+  current.timeout = setTimeout(() => endLink(current, 'Le pont vidéo ne répond plus.'), 7500);
+  const stats = [current.width + ' × ' + current.height, (message.fps ?? current.fps) + ' i/s'];
+  if (message.spout) stats.push('Spout ' + message.spout);
+  if (message.connections !== null)
+    stats.push('NDI · ' + message.connections + (message.connections > 1 ? ' connexions' : ' connexion'));
+  linkStatus(
+    current.name + ' · ' + (message.stale ? 'Noir de secours' : 'En direct'),
+    stats.join('   /   '),
+    message.stale
+  );
+  $('linkStats').title = message.gpu;
+  linkNote();
+  sendLinkState(performance.now());
+}
+$('startLink').onclick = () => {
+  if (link) return;
+  const code = localKey || $('linkKey').value.trim().toUpperCase();
+  const name = $('linkName').value.trim();
+  const spout = $('sendSpout').checked;
+  const ndi = $('sendNdi').checked;
+  const [width, height] = $('linkSize').value.split('x').map(Number);
+  const fps = +$('linkFps').value;
+  const fail = msg => linkStatus('Envoi direct', msg, true);
+  if (!spout && !ndi) return fail('Sélectionne au moins un protocole.');
+  if (!/^[a-zA-Z0-9][a-zA-Z0-9 _.-]{0,39}$/.test(name))
+    return fail('Commence le nom par une lettre ou un chiffre. Utilise 40 caractères sans accents au maximum.');
+  if (!/^[A-F0-9]{16}$/.test(code)) return fail('Saisis le code de 16 caractères du pont Windows.');
+  const unavailable = 'Lance Tripudium.cmd. Si le navigateur bloque la liaison, autorise le réseau local ou ouvre la régie locale.';
+  let ws;
+  try {
+    ws = new WebSocket(linkAddress);
+  } catch {
+    return fail(unavailable);
+  }
+  const current = (link = {
+    ws,
+    name,
+    width,
+    height,
+    fps,
+    route: $('linkSource').value,
+    protocols: [spout && 'Spout', ndi && 'NDI'].filter(Boolean).join(' + '),
+    due: 0,
+    ready: false,
+    live: false
+  });
+  linkControls();
+  linkStatus('Connexion au pont…', 'Initialisation du moteur vidéo Windows');
+  current.timeout = setTimeout(() => endLink(current, unavailable), 15000);
+  ws.onopen = () => {
+    if (link === current) ws.send(JSON.stringify({ version: 1, code, name, spout, ndi, width, height, fps }));
+  };
+  ws.onmessage = e => {
+    try {
+      linkMessage(current, JSON.parse(e.data));
+    } catch {
+      endLink(current, 'Réponse du pont illisible. Vérifie la version du dossier local.');
+    }
+  };
+  ws.onerror = () => endLink(current, unavailable);
+  ws.onclose = () => endLink(current, 'Liaison vidéo fermée. Relance le pont puis réessaie.');
+};
 
 /* ---------- Entrée facultative pour un set externe, sans écoute ni enregistrement ---------- */
 let inputAudio = null,

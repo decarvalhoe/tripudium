@@ -4,7 +4,7 @@
 
 Le *tripudium* était une danse rituelle romaine où l’on frappait le sol du pied en cadence.
 
-Tripudium réunit un instrument de live coding et une régie VJ dans un seul fichier `index.html`. Le son est synthétisé avec Web Audio et les images sont calculées avec WebGL2. Les polices sont locales. Le set fonctionne hors ligne, sans compilation.
+Tripudium réunit un instrument de live coding et une régie VJ dans un seul fichier `index.html`. Le son est synthétisé avec Web Audio et les images sont calculées avec WebGL2. Le set fonctionne hors ligne, sans compilation. Pour transmettre les visuels directement à une autre application, utilise le [pont Windows](#envoi-direct-vers-resolume-et-obs).
 
 ## Première balance
 
@@ -101,11 +101,40 @@ Toutes les sorties rendent la même toile et partagent l’horloge. Chacune poss
 
 Une horloge commune dans le navigateur ne garantit pas une synchronisation matérielle à l’image près. Pour des sorties verrouillées par genlock, confie la distribution à un processeur ou à une régie adaptée. Quatre rendus 4K simultanés peuvent dépasser la capacité du GPU. Commence à 720p et 30 images/s, puis monte par paliers.
 
-### OBS, Resolume et MadMapper
+### Envoi direct vers Resolume et OBS
 
-- Pour OBS, sélectionne une capture de fenêtre sur **Tripudium · Sortie A** et ajoute séparément le son de l’application ou de la carte audio. Pour un signal propre, retire les mires et désactive l’option d’affichage du code.
-- Pour Resolume ou MadMapper, utilise la capture de fenêtre disponible dans ton installation, une carte d’acquisition ou un pont vidéo compatible avec la régie. Si le mapping est réalisé en aval, laisse les quatre coins à leurs valeurs initiales.
-- Cette version produit des fenêtres vidéo. Les protocoles Spout, Syphon et NDI nécessitent un pont externe. REC capture uniquement l’audio.
+Le pont Windows crée une source **Spout** sur la machine de régie et/ou une source **[NDI®](https://ndi.video/)** sur le réseau. Les deux protocoles partagent la même image. Aucune fenêtre de projection ni capture du bureau n’est nécessaire. L’envoi est uniquement vidéo. Pour le son, route le master séparément dans ta régie.
+
+NDI® is a registered trademark of Vizrt NDI AB.
+
+#### Préparer le PC Windows
+
+1. Installe [Python 3.12 x64](https://www.python.org/downloads/windows/) avec le lanceur Python. Utilise un pilote graphique qui prend en charge OpenGL 3.3.
+2. [Télécharge le projet complet](https://github.com/decarvalhoe/tripudium/archive/refs/heads/main.zip) et extrais le ZIP. Garde `index.html`, `Tripudium.cmd` et le dossier `bridge` ensemble.
+3. Double-clique sur **Tripudium.cmd**. Au premier lancement, le pont télécharge ses dépendances vérifiées par empreinte dans `%LOCALAPPDATA%\Tripudium`. Fais cette préparation avant le concert. Pour installer uniquement les dépendances, lance `Tripudium.cmd --prepare`.
+4. Laisse le terminal ouvert. La [régie locale](http://127.0.0.1:17843/) s’ouvre avec la liaison préconfigurée. Pour retrouver le set du site, exporte son JSON puis importe-le dans cette régie. Tu peux aussi garder le site en ligne et saisir le code à 16 caractères affiché dans le terminal. Autorise alors l’accès local si ton navigateur le demande. En cas de blocage, utilise la régie locale.
+
+#### Passer à l’antenne
+
+1. Dans **Sorties → Spout / NDI**, coche Spout, NDI ou les deux. N’active NDI que sur un réseau de confiance. La source y sera annoncée aux récepteurs.
+2. Nomme la source, par exemple **Tripudium**. Sélectionne **Toile entière** pour faire le mapping dans Resolume, ou **Sortie A à D** pour conserver la zone, les coins, les miroirs et les fondus d’un projecteur. Choisis une taille et une cadence. Commence à 1920 × 1080 et 30 images/s.
+3. Clique sur **Démarrer l’envoi**. Vérifie la cadence et, pour NDI, le nombre de connexions signalées par le moteur. Ce nombre peut inclure plusieurs connexions d’un même logiciel. Fermer le panneau laisse la diffusion active. L’indicateur en bas de la régie le rouvre.
+4. Dans le logiciel de réception, choisis la source qui porte le nom configuré. Pour NDI, le nom du PC peut le précéder.
+
+| Réception | Spout sur le même PC | NDI sur le réseau |
+| --- | --- | --- |
+| Resolume | Dans [Sources](https://resolume.com/support/en/syphonspout), glisse la source Spout sur un emplacement du deck. | Dans [Sources](https://resolume.com/support/en/NDI_inputs_and_outputs), choisis l’entrée NDI. |
+| OBS Studio | Installe [Spout2 Plugin](https://github.com/Off-World-Live/obs-spout2-plugin), redémarre OBS et ajoute **Spout2 Capture**. | Installe [DistroAV et le runtime demandé](https://github.com/DistroAV/DistroAV), redémarre OBS et ajoute **NDI Source**. |
+
+Utilise la mire pour contrôler l’orientation, puis désactive-la. Le code validé est visible si son affichage est activé. **Préparer** laisse le programme à l’antenne jusqu’à **Envoyer**. **Noir général** agit sur les deux flux. Pour libérer les sources, clique sur **Arrêter l’envoi**. Ferme ensuite le pont avec Ctrl+C.
+
+En cas d’image noire sous Spout, vérifie le bouton Noir, le nom de source et le GPU choisi par les deux applications, surtout sur un portable à deux cartes graphiques. Si le flux NDI est introuvable, vérifie le réseau de production et les autorisations de pare-feu de chaque poste. Si la cadence chute, baisse la résolution. Un navigateur suspendu peut interrompre les mises à jour.
+
+#### Fonctionnement du pont
+
+Le pont écoute uniquement sur `127.0.0.1:17843`. Il accepte une seule régie à la fois avec un code renouvelé au lancement. Il charge les shaders du fichier local et reçoit les paramètres du programme, les niveaux d’analyse audio et, si nécessaire, les pixels de la mire ou de l’incrustation. Le brouillon et le flux du microphone ne lui sont jamais transmis. Après 1,5 seconde sans mise à jour, il passe au noir. Au bout de 6 secondes, il libère les sources. Le démarrage de l’application ne déclenche aucun envoi.
+
+La commande `Tripudium.cmd --test` vérifie les paramètres, les textures, le contrôle d’accès et la mise au noir sans ouvrir de source. Pour un poste sans pont, la capture de fenêtre **Tripudium · Sortie A** reste disponible. Syphon nécessite un outil externe.
 
 ## Contrôleur MIDI et sauvegardes
 

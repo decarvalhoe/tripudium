@@ -1,0 +1,6 @@
+glcontext==3.2.0 --hash=sha256:2774c27a2cc2efd70c5ddbf2c447fec5b9da1b84db94da057abf421c3249f15a
+moderngl==5.13.0 --hash=sha256:9fa18165d2e1d4c2e7587540fb7938b45f576c66cf14dc2ca672dc63dd124d64
+ndi-python==6.3.2.6 --hash=sha256:df91b2e7faf137a3182e4c4b61b0584605daecf2f0c5e04d3fb19f5f9e7865db
+numpy==2.5.5 --hash=sha256:919eb420662b0b4ba34889df503f3d5329775b0c1d5f7e5f5af4fba8315b1e30
+SpoutGL==0.1.2 --hash=sha256:0b62232918c512dd43bbdeaf2c57d3fb7586751b82bd1fbe15bf85aa72239b70
+websockets==17.4 --hash=sha256:dde9cd67f18803949ebf96de8aba12b8ec5ee3115e34c75a2db85a3b0a6c20d5
