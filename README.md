@@ -8,13 +8,13 @@ Tripudium réunit un instrument de live coding et une régie VJ dans un seul fic
 
 ### Écouter un set
 
-[București · deep dub, 4 min 08](https://decarvalhoe.github.io/tripudium/?ecoute=roDub) · [Version club, 58 min 50](https://decarvalhoe.github.io/tripudium/?ecoute=roDub&long=1) · [Plan à importer](sets/Bucuresti-124.json)
-
-[Écouter London · 2-step soul · 4 min 51](https://decarvalhoe.github.io/tripudium/?ecoute=ldnSoul) · [Version club, 28 min 07](https://decarvalhoe.github.io/tripudium/?ecoute=ldnSoul&long=1) · [Plan à importer](sets/London-132.json)
-
-[Écouter Paris · disco filtrée · 5 min 05](https://decarvalhoe.github.io/tripudium/?ecoute=parisCut) · [Version club, 28 min 57](https://decarvalhoe.github.io/tripudium/?ecoute=parisCut&long=1) · [Plan à importer](sets/Paris-126.json)
-
-[Écouter Berlin · dub techno · 3 min 53](https://decarvalhoe.github.io/tripudium/?ecoute=berlinArc) · [Version club, 55 min 16](https://decarvalhoe.github.io/tripudium/?ecoute=berlinArc&long=1) · [Plan à importer](sets/Berlin-132.json)
+| Étude | BPM | Démo | Version club | JSON |
+| --- | ---: | ---: | ---: | --- |
+| București · deep dub | 124 | [4 min 08](https://decarvalhoe.github.io/tripudium/?ecoute=roDub) | [58 min 50](https://decarvalhoe.github.io/tripudium/?ecoute=roDub&long=1) | [Plan](sets/Bucuresti-124.json) |
+| London · 2-step soul | 132 | [4 min 51](https://decarvalhoe.github.io/tripudium/?ecoute=ldnSoul) | [28 min 07](https://decarvalhoe.github.io/tripudium/?ecoute=ldnSoul&long=1) | [Plan](sets/London-132.json) |
+| Paris · disco filtrée | 126 | [5 min 05](https://decarvalhoe.github.io/tripudium/?ecoute=parisCut) | [28 min 57](https://decarvalhoe.github.io/tripudium/?ecoute=parisCut&long=1) | [Plan](sets/Paris-126.json) |
+| Berlin · dub techno | 132 | [3 min 53](https://decarvalhoe.github.io/tripudium/?ecoute=berlinArc) | [55 min 16](https://decarvalhoe.github.io/tripudium/?ecoute=berlinArc&long=1) | [Plan](sets/Berlin-132.json) |
+| Bristol · jazz jungle | 166 | [3 min 51](https://decarvalhoe.github.io/tripudium/?ecoute=bristolRoll) | [21 min 59](https://decarvalhoe.github.io/tripudium/?ecoute=bristolRoll&long=1) | [Plan](sets/Bristol-166.json) |
 
 Clique sur **Lancer le set**. Les liens d’écoute ouvrent une session temporaire, avec le master à 32 %. Exporte tes changements avant de fermer. [Retour à ta session habituelle](https://decarvalhoe.github.io/tripudium/).
 
@@ -100,6 +100,7 @@ Dans **Composer** ou **Studio → Composer**, choisis **Boucle manuelle**, puis 
 | London · 2-step soul | 919 | 132 | Kick brisé, basse d’orgue et syllabes synthétiques |
 | Paris · disco filtrée | 707 | 126 | Basse en octaves, guitare au phaser et refrain de cordes |
 | Berlin · dub techno | 909 | 132 | Accord bref, échos croisés et longues basses centrées |
+| Bristol · jazz jungle | 760 | 166 | Break découpé, contrebasse et cuivre en sourdine |
 
 1. Choisis le style avant tes autres réglages. Il propose un tempo, une tonalité et un swing, et libère les quatre cadenas. **Suivre A** copie une fois le tempo, la tonique et le mode de A.
 2. **Nouvelle idée** change la graine. Un cadenas conserve l’écriture d’une famille lors de ce tirage. Pour changer seulement la basse, clique sur **Basse** dans **Réécrire**. **Annuler** retrouve la version précédente après un tirage ou une édition de notes. Les degrés de basse et de mélodie suivent les accords même lorsque leurs rythmes sont conservés.
@@ -162,6 +163,7 @@ Ouvre **Set live** dans la barre des surfaces ou dans le Studio. Le moteur local
 | Basses | 8 mesures | Bascule plus rapide du fondu au centre |
 | Réponse | 16 mesures | Le piano et les syllabes de la première platine appellent la réponse de la seconde au bout de huit mesures |
 | Sillon | 16 mesures | La boucle arrive filtrée, s’ouvre sur huit mesures puis remplace l’ancienne basse et laisse partir les aigus |
+| Break | 16 mesures | Les deux jeux de cymbales se croisent. Le kick et la caisse claire passent ensemble à mi-fondu |
 | Dub | 32 mesures | Les percussions, les accords et les graves passent le relais en quatre phrases de huit mesures |
 
 Les entrées échangent le grave autour du milieu du fondu. Le master et le casque restent disponibles. **REC** enregistre le résultat du mix. Le WAV de **Composer** exporte seulement la composition de cet onglet.
@@ -339,6 +341,8 @@ Les permissions audio et MIDI, les fenêtres publiques, les mires, l’enregistr
 ## Vérification du moteur
 
 Avec Chrome et `playwright-core`, lance `node tests/studies.cjs roDub` pour vérifier la démo, l’isolation de la session, sept largeurs d’écran et les huit titres du parcours long. Ajoute `- test.wav` pour rendre le set court à 48 kHz ou remplace le tiret par l’URL de la régie en ligne à tester. Le test utilise un master de référence à 0,795 et passe par le planificateur Web Audio. Pour Londres, utilise `node tests/studies.cjs ldnSoul - london.wav london.json`. Le dernier argument facultatif sauvegarde le plan court.
+
+Avec `node tests/slices.cjs`, contrôle les extraits de batterie de Bristol à 106, 166 et 190 BPM, avant et après le filtre de tranche. Le test vérifie aussi la dynamique des notes fantômes.
 
 Avec `node tests/echo.cjs`, mesure les deux lignes de délai des pistes *oxide* et *wire* à trois tempos. Le test vérifie la séparation des platines, la position des répétitions, la course complète de la réinjection et la décroissance du signal.
 

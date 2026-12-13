@@ -5,7 +5,7 @@ const assert = require('node:assert/strict'),
   { pathToFileURL } = require('node:url');
 
 // Independent SMF decoder for the event types emitted by the arranger.
-function checkMidi(bytes, length) {
+function checkMidi(bytes, length, style) {
   const b = Buffer.from(bytes);
   assert.equal(b.toString('ascii', 0, 4), 'MThd');
   assert.deepEqual([b.readUInt16BE(8), b.readUInt16BE(10), b.readUInt16BE(12)], [1, 9, 480]);
@@ -27,7 +27,7 @@ function checkMidi(bytes, length) {
       notes = 0,
       markers = 0,
       eot = 0;
-    const active = new Set();
+    const active = new Set(), velocities = [], pitches = new Set();
     while (cursor < end) {
       ticks += variable();
       const status = b[cursor++];
@@ -45,6 +45,8 @@ function checkMidi(bytes, length) {
         if (status >> 4 === 9) {
           assert.ok(!active.has(note) && velocity > 0);
           active.add(note);
+          velocities.push(velocity);
+          pitches.add(note);
           notes++;
         } else {
           assert.equal(status >> 4, 8);
@@ -56,6 +58,11 @@ function checkMidi(bytes, length) {
     assert.equal(eot, 1);
     assert.equal(active.size, 0);
     assert.equal(ticks, length * 1920);
+    if (style === 'bristolRoll') {
+      if (track === 2) assert.ok(Math.min(...velocities) < 45 && Math.max(...velocities) > 75, 'snare accents');
+      if (track === 3) assert.deepEqual([...pitches].sort(), [42, 44], 'sliced hats');
+      if (track === 8) assert.deepEqual([...pitches], [46], 'open hat on a separate MIDI note');
+    }
     if (track) assert.ok(notes > 0);
     else assert.equal(markers, length / 8);
   }
@@ -150,7 +157,7 @@ async function main() {
       );
       const bars = await p.evaluate(() => recipeFromControls().length);
       assert.ok([64, 128, 256].includes(bars));
-      checkMidi(midi, bars);
+      checkMidi(midi, bars, style);
     }
     await p.selectOption('#songDemo', 'garage');
     const before = await p.evaluate(() => recipeFromControls());

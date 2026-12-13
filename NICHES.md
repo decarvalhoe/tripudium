@@ -8,6 +8,7 @@ Les huit styles d’origine restent disponibles. Chaque étude ajoute un parcour
 | 02 · London · 2-step soul | [4 min 51](https://decarvalhoe.github.io/tripudium/?ecoute=ldnSoul) · [28 min 07](https://decarvalhoe.github.io/tripudium/?ecoute=ldnSoul&long=1) | Deux relais écoutés, 928 mesures de parcours long vérifiées |
 | 03 · Paris · disco filtrée | [5 min 05](https://decarvalhoe.github.io/tripudium/?ecoute=parisCut) · [28 min 57](https://decarvalhoe.github.io/tripudium/?ecoute=parisCut&long=1) | Refrain, break et transitions écoutés, 912 mesures de parcours long vérifiées |
 | 04 · Berlin · dub techno | [3 min 53](https://decarvalhoe.github.io/tripudium/?ecoute=berlinArc) · [55 min 16](https://decarvalhoe.github.io/tripudium/?ecoute=berlinArc&long=1) | Deux relais écoutés, décroissance des deux retours mesurée, 1 824 mesures contrôlées |
+| 05 · Bristol · jazz jungle | [3 min 51](https://decarvalhoe.github.io/tripudium/?ecoute=bristolRoll) · [21 min 59](https://decarvalhoe.github.io/tripudium/?ecoute=bristolRoll&long=1) | Réponses de contrebasse et deux fondus écoutés, 912 mesures vérifiées |
 
 La première série vise seize études. L’ordre de travail privilégie des pratiques de club distinctes. Les références servent à dégager des contraintes de jeu. Les notes, les timbres et les réglages sont des propositions originales. Aucune piste de référence n’est importée, aucune mesure audio n’est attribuée aux disques cités.
 
@@ -91,3 +92,25 @@ Sur **Dub · 32**, ouvrir momentanément **Écho** sur *oxide* puis refermer l�
 - [Plan court](sets/Berlin-132.json), graine **1995**, trois titres en fa mineur. À 132 BPM, les relais débutent vers 0 min 58 puis 1 min 56. Les graves basculent vers 1 min 27 et 2 min 25. À l’écoute initiale, les frappes directes couvraient les répétitions. La version retenue atténue le kick et l’accord, et rend les deux retours plus présents. Le test long passe en si bémol mineur pour les quatrième et cinquième titres.
 - `node tests/studies.cjs berlinArc - berlin.wav` rend 128 mesures en stéréo à 48 kHz. Sur 232,86 s, −16,3 LUFS intégrés, crête vraie de −3,3 dBTP, plage de dynamique de 3,5 LU. Le test de composition donne 125 motifs, 68 progressions et 22 empreintes de basse distinctes sur 128 graines.
 - `node tests/echo.cjs` utilise une impulsion de 24 ms sur A. À 132 BPM et avec la réinjection au maximum, le retour mesuré entre 8 et 10 secondes descend à environ −60 dBFS en crête. Aucune fuite détectée sur B. Les deux trajets sont aussi testés à 120 et 144 BPM. Les essais portent sur le signal numérique du navigateur et des extraits du set court. L’écoute intégrale du parcours de 55 minutes sur une sonorisation de club et la prise en main physique de la FLX4 restent à faire.
+
+## 05 · Bristol, jazz jungle et son de Full Cycle autour de 1997
+
+### Repères
+
+- [Roni Size sur *New Forms*, The Guardian](https://www.theguardian.com/music/2018/jul/17/how-we-made-roni-size-on-the-mercury-winning-album-new-forms). Pour *Brown Paper Bag*, le découpage des phrases de contrebasse a donné naissance au thème. Dans [son entretien piste par piste pour MusicRadar](https://www.musicradar.com/news/tech/classic-album-new-forms-by-roni-size-and-reprazent-588473), Size décrit aussi les prises de batterie retravaillées au Roland S-760 sur *Mad Cat*. L’étude fait répondre une basse pincée à une batterie préalablement rendue.
+- [Roni Size et Krust à la soirée Full Cycle de The End, Londres, le 25 avril 1997](https://www.mixesdb.com/w/1997-04-25_-_Roni_Size_%26_Krust_%40_Full_Cycle%2C_The_End%2C_London_%28One_In_The_Jungle%29). Dans la sélection, *It’s Jazzy* de Size précède *War & Peace* de Die et Suv, puis viennent le remix de *Flylife* et *Warhead (Steppa Mix)* de Krust. Le parcours travaille cette alternance entre des passages harmoniques et d’autres où la batterie et la basse occupent l’avant-plan.
+- [Paradox, *Breakbeat Mastery*, Ableton](https://www.ableton.com/en/blog/paradox-breakbeat-mastery/). L’idée de tester les combinaisons de blocs et d’écouter les cymbales en arrière-plan se traduit ici par trois pistes de batterie synchronisées. Le moteur calcule ses propres sons, sans utiliser les boucles proposées dans l’entretien.
+
+### Geste de jeu
+
+Choisir **Bristol · jazz jungle**, graine **760**. Comparer *Bois*, *Quartet*, *Reprise* et *Montage*. Une mesure est d’abord synthétisée à 106 BPM. Les trois signaux gardent les premières réflexions de la pièce. À 166 BPM, les frappes sont lues environ 1,57 fois plus vite. Le kick, la caisse claire et le charleston restent mixables indépendamment.
+
+Dans **Code live**, sur les pistes avec `slice 1`, le nombre représente la position d’une attaque source sur les seize doubles croches du break. Essayer `snare "[~ 4 ~ 12]" slice 1 gain .55`, puis remplacer `12` par `[7 12]` pour précéder l’accent d’une note fantôme. Les positions de caisse claire sont 4 et 12 pour les accents, 7, 9 et 15 pour les coups faibles. Sur *bass*, `upright` contrôle la contribution des cordes et de la caisse de résonance.
+
+L’entrée **Break · 16** laisse se croiser les aigus. Sur la platine de soutien, le moteur réduit le kick et la caisse claire de 17 dB. Les rôles s’inversent à la neuvième mesure. Pour prolonger les roulements à la main, utiliser **M**, choisir les pistes à garder, puis **Maj + M** depuis la platine devenue dominante.
+
+### Essai reproductible
+
+- [Plan court](sets/Bristol-166.json), graine **1997**. Les transitions commencent vers 1 min 09 et 2 min 19. Le passage des graves arrive à 1 min 21 puis 2 min 30, d’abord en mi dorien, puis vers si mineur. L’écoute des graines 760 et 257 a conduit à accentuer l’attaque de la contrebasse, à alléger la caisse claire et à distinguer davantage les frappes faibles du roulement.
+- `node tests/studies.cjs bristolRoll - bristol.wav` rend 160 mesures en stéréo à 48 kHz, soit 231,46 s. Niveau intégré de −15,6 LUFS, crête vraie de −3,2 dBTP et plage de dynamique de 1,7 LU. Sur 128 graines, 117 motifs, 54 progressions et 24 empreintes de basse distinctes. Huit titres et 912 mesures de set long vérifiés par programme.
+- `node tests/slices.cjs` compare les attaques avant et après filtre à 106, 166 et 190 BPM. La coupe brute s’arrête dans la durée prévue. Le filtre passe-haut laisse une courte résonance mesurée séparément. À 166 BPM, l’amplitude des trois coups faibles vaut 47 à 59 % de celle des accents. L’export MIDI garde les différences de vélocité et attribue des notes distinctes aux deux pistes de charleston. Ces essais ne remplacent pas une écoute complète en salle ni un jeu manuel sur le matériel physique.
