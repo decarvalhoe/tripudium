@@ -4225,6 +4225,405 @@ footer {
   }
 }
 
+#surfaceActions #setLink {
+  border: 1px solid #455437;
+  color: var(--a);
+  white-space: nowrap;
+}
+#surfaceActions #setTake,
+#setGo[data-active="true"] {
+  background: #ffd28a;
+  color: #191710;
+  border: 1px solid #ffcf7c;
+}
+#surfaceActions #setTake[hidden] {
+  display: none;
+}
+#surfaceActions #setTake[data-pause="true"] {
+  background: var(--a);
+  border-color: var(--a);
+}
+#studioDlg #setPanel {
+  --blue: #71ddff;
+}
+#setPanel label {
+  font-size: 12px;
+  color: #c6cdda;
+  margin: 0;
+}
+#studioDlg #setPanel select,
+#studioDlg #setPanel input[type="number"] {
+  max-width: 100%;
+  width: 100%;
+  height: 30px;
+  padding: 0 6px;
+}
+#setTop {
+  display: grid;
+  grid-template-columns: 1.6fr 1.1fr 0.58fr 0.68fr 1.13fr 0.85fr 32px auto;
+  align-items: end;
+  gap: 7px;
+}
+#setTop label {
+  display: grid;
+  justify-content: stretch;
+  gap: 4px;
+}
+#studioDlg #setTop button {
+  height: 30px;
+}
+#studioDlg #rollSet {
+  font-size: 18px;
+}
+#setPanel #djCard {
+  background: #191d23;
+  border: 1px solid #383f48;
+  border-radius: 10px;
+  margin: 12px 0 10px;
+  padding: 10px 14px;
+}
+.setLine {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+#setTitle {
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#setMode {
+  font: 700 11px var(--mono);
+  color: var(--a);
+  letter-spacing: 0.07em;
+  border: 1px solid #475437;
+  border-radius: 4px;
+  padding: 3px 6px;
+}
+#setMode[data-pause="true"] {
+  color: #ffd38d;
+  border-color: #705c36;
+}
+#setTime {
+  margin-left: auto;
+  font: 12px var(--mono);
+  color: #e1e7ed;
+  white-space: nowrap;
+}
+#setMap {
+  display: flex;
+  gap: 3px;
+  margin: 10px 0;
+  position: relative;
+  height: 52px;
+}
+#setMap > div {
+  position: relative;
+  overflow: hidden;
+  background: #101319;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  flex: 1;
+}
+#setMap > div.current {
+  border-color: var(--track);
+}
+#setMap span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: var(--track);
+  opacity: 0.24;
+}
+#setMap > div.current span {
+  opacity: 0.51;
+}
+#setMap b {
+  position: absolute;
+  bottom: 3px;
+  left: 5px;
+  font: 11px var(--mono);
+  color: var(--track);
+}
+#setMap i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #fff;
+}
+#setPosition {
+  display: grid;
+  grid-template-columns: 1fr 17% 1fr;
+  font: 12px var(--mono);
+}
+#setAfter {
+  text-align: right;
+  color: var(--blue);
+}
+#setNow {
+  color: var(--a);
+}
+#setFader {
+  position: relative;
+  height: 4px;
+  background: linear-gradient(90deg, var(--a), var(--blue));
+  border-radius: 3px;
+}
+#setFader span {
+  position: absolute;
+  width: 8px;
+  height: 15px;
+  top: -5px;
+  background: #fff;
+  border: 2px solid #202632;
+  border-radius: 2px;
+  transform: translateX(-50%);
+}
+.showRow {
+  display: grid;
+  grid-template-columns: 46px 1.35fr 1.45fr 1fr 1fr 0.65fr 34px;
+  gap: 10px;
+  align-items: center;
+  padding: 4px 8px;
+}
+.showRow > div {
+  display: grid;
+  grid-template-columns: 0.75fr 1.25fr;
+  gap: 4px;
+}
+.showRow > label {
+  display: grid;
+  grid-template-columns: 1fr 20px;
+  gap: 6px;
+}
+#studioDlg .showRow input[type="range"] {
+  width: 100%;
+  margin: 0;
+}
+.showRow > label b {
+  font: 12px var(--mono);
+  color: var(--a);
+}
+.showRow > span {
+  font: 12px var(--mono);
+  color: var(--ink);
+}
+#setListHead {
+  color: #a5aebd;
+}
+#setListHead span {
+  font:
+    11px "Segoe UI",
+    sans-serif;
+}
+#setList {
+  max-height: clamp(142px, 25vh, 335px);
+  overflow: auto;
+  scrollbar-width: thin;
+  background: #171a20;
+  border-radius: 6px;
+  border: 1px solid #30343d;
+}
+#setList .showRow + .showRow {
+  border-top: 1px solid #282e35;
+}
+#setList .showRow.current {
+  background: #222932;
+  box-shadow: inset 3px 0 var(--ink);
+}
+#setList .showRow:first-child:not(.joining) .inMix {
+  opacity: 0.7;
+}
+#studioDlg .showRow button {
+  height: 30px;
+  padding: 0 6px;
+  font-size: 16px;
+}
+#setFiles {
+  margin: 10px 0;
+  flex-wrap: wrap;
+}
+#djCommands {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+#setHelp {
+  font-size: 12px;
+  color: #b3becb;
+  margin-right: auto;
+}
+#studioDlg #setGo {
+  min-width: 155px;
+}
+#studioDlg #setScope {
+  margin-bottom: 10px;
+}
+#studioDlg #setScope select {
+  max-width: 76%;
+}
+#studioDlg #setAnswer {
+  justify-content: space-between;
+}
+@media (max-width: 1030px) {
+  #setTop {
+    grid-template-columns: 1.5fr 1.25fr 0.85fr 1fr;
+  }
+  .showRow {
+    grid-template-columns: 32px 1.25fr 1.55fr 0.9fr 1.05fr 0.75fr 30px;
+    gap: 5px;
+  }
+  #setHelp {
+    max-width: 45%;
+  }
+  #surfaceActions #setTake {
+    font-size: 11px;
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 760px) {
+  #setPanel #setListHead {
+    display: none;
+  }
+  #setList {
+    max-height: 262px;
+  }
+  .showRow {
+    grid-template-columns: 27px 1fr 1.15fr 30px;
+    gap: 5px;
+    padding: 8px 6px;
+  }
+  .showRow > button {
+    grid-column: 4;
+    grid-row: 1;
+  }
+  .showRow > label {
+    grid-column: 1 / span 2;
+  }
+  .showRow > .inMix {
+    grid-column: 3;
+  }
+  .showRow > .showSeed {
+    display: none;
+  }
+  #setPosition {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    font-size: 11px;
+  }
+  #setFader {
+    grid-row: 2;
+    grid-column: 1/-1;
+    margin: 0 4px 5px;
+  }
+  #djCommands {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  #setHelp {
+    max-width: none;
+    flex: 0 0 100%;
+  }
+  #setTime {
+    font-size: 11px;
+  }
+  #studioDlg #setPanel select,
+  #studioDlg #setPanel input[type="number"] {
+    font-size: 11px;
+    padding: 0 2px;
+  }
+}
+@media (max-width: 580px) {
+  #setTop {
+    grid-template-columns: 1.3fr 1fr 1fr;
+  }
+  #setTop #makeSet {
+    grid-column: 2/-1;
+  }
+  #setTitle {
+    font-size: 12px;
+  }
+  #djCard .setLine:first-child {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  #setTime {
+    margin-left: 0;
+  }
+  #setMap {
+    height: 42px;
+    gap: 2px;
+  }
+  #setMap b {
+    font-size: 10px;
+    left: 2px;
+  }
+  #setFiles .spacer {
+    display: none;
+  }
+  #surfaceActions #setLink {
+    padding-inline: 6px;
+    font-size: 11px;
+  }
+  #surfaceActions:has(#setTake:not([hidden])) #studio {
+    display: none;
+  }
+  #surfaceActions:has(#setTake:not([hidden])) #setLink {
+    max-width: 60px;
+  }
+}
+#studioDlg .studioNav button {
+  flex-shrink: 0;
+}
+#liveEnergy {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+#liveEnergyText {
+  font: 12px var(--mono);
+  color: var(--a);
+}
+#liveEnergy button {
+  font-size: 16px;
+  width: 32px;
+}
+#djCommands {
+  flex-wrap: wrap;
+}
+#studioDlg #setList select:disabled,
+#studioDlg #setList input:disabled {
+  opacity: 0.84;
+  color: #b8bfca;
+}
+@media (max-width: 760px) {
+  #studioDlg #setPanel #setHelp {
+    flex-basis: 100%;
+  }
+  #setPanel #djCommands {
+    justify-content: flex-start;
+    gap: 5px;
+  }
+}
+@media (max-width: 420px) {
+  #setPanel .showRow {
+    grid-template-columns: 23px 0.9fr 1.15fr 28px;
+    gap: 3px;
+    padding: 6px 4px;
+  }
+  #setList .showRow > div {
+    grid-template-columns: 0.65fr 1fr;
+  }
+  #setPanel #djCard {
+    padding: 9px;
+  }
+  #studioDlg #setGo {
+    min-width: 0;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -4256,6 +4655,7 @@ footer {
   <div id="surfaceTabs"></div>
   <button class="flat sq" id="newBoard" title="Créer une surface de contrôle" aria-label="Créer une surface"><i data-i="add"></i></button>
   <div id="surfaceActions">
+    <button id="setLink" title="Composer et mixer un set" aria-label="Set live">Set live</button><button id="setTake" hidden>Manuel</button>
     <button id="createMusic" aria-label="Composer" class="flat" title="Composition et agent"><i data-i="notes"></i><span>Composer</span></button>
     <button id="studio" aria-label="Studio" class="flat" title="Ouvrir le studio audio"><i data-i="sliders"></i>Studio</button>
     <button id="focusExit" class="flat" hidden><i data-i="expand"></i>Retour</button>
@@ -4410,7 +4810,7 @@ footer {
   <p>Préparer permet de choisir un visuel et une couleur en privé. Envoyer lance le fondu vers le public. Le menu Aperçu VJ permet de contrôler le rendu d’une sortie corrigée. La mire globale affiche une seule grille commune à toutes les sorties.</p>
   <h3>Langage</h3><p>Une ligne par voix avec un nom unique, un motif entre guillemets et ses réglages. Un motif dure une mesure de quatre temps.</p>
   <h3>Motifs</h3><dl><dt>x ~ x o</dt><dd>coup, silence, coup, coup doux</dd><dt>0 2 4 / a2 c3</dt><dd>degrés de la gamme, ou notes</dd><dt>[a b]</dt><dd>groupe dans un seul temps</dd><dt>[0,2,4]</dt><dd>accord</dd><dt>&lt;a b&gt;</dt><dd>un élément différent par mesure</dd><dt>x*4 &nbsp; x/2</dt><dd>accélérer, ralentir</dd><dt>x!3 &nbsp; x@3</dt><dd>répéter, allonger</dd><dt>x(3,8) &nbsp; x(3,8,2)</dt><dd>rythme euclidien, avec rotation</dd><dt>x?</dt><dd>une chance sur deux</dd></dl>
-<h3>Studio audio</h3><p>Les deux platines de Mix live sont synchronisées. Studio ouvre les réglages audio. B suit le tempo de A. Charge B puis déplace le fondu vers la droite. Choisis Pan, Coupe-bas, Écho ou Réverb. pour les potentiomètres d’une banque. Clique sur un nom pour ouvrir la tranche. Les réglages fins se font en glissant avec Maj. Double-clique pour réinitialiser un réglage. Dans Composer, choisis un exemple puis écoute une section de huit mesures à l’arrêt. Les cadenas gardent des parties lors du prochain tirage. Tu peux modifier les accords et les degrés du motif. L’évolution automatique développe 64 ou 128 mesures. Les exports WAV et MIDI commencent à l’intro. Manuel fige le morceau en cours.</p><h3>Voix</h3><p>kick snare clap hat open rim tom cow riser conga acid bass lead fm stab pad keys pluck tine wood prism. Ajoute un chiffre pour doubler une voix, comme fm2.</p>
+<h3>Set live</h3><p>Choisis un parcours, le nombre de titres et leur durée. Lancer le set compose puis mixe les deux platines. En lecture, Prendre le relais utilise le tempo de A. La touche M, Manuel, BEAT SYNC sur la FLX4 ou un mouvement de tranche fige les phrases au mix actuel. Shift + BEAT SYNC passe le relais à l’agent au titre suivant. Le casque et le master restent libres. Aucun appel réseau sans demande explicite dans Agent.</p><h3>Studio audio</h3><p>Les deux platines de Mix live sont synchronisées. Studio ouvre les réglages audio. B suit le tempo de A. Charge B puis déplace le fondu vers la droite. Choisis Pan, Coupe-bas, Écho ou Réverb. pour les potentiomètres d’une banque. Clique sur un nom pour ouvrir la tranche. Les réglages fins se font en glissant avec Maj. Double-clique pour réinitialiser un réglage. Dans Composer, choisis un exemple puis écoute une section de huit mesures à l’arrêt. Les cadenas gardent des parties lors du prochain tirage. Tu peux modifier les accords et les degrés du motif. L’évolution automatique développe 64 ou 128 mesures. Les exports WAV et MIDI commencent à l’intro. Manuel fige le morceau en cours.</p><h3>Voix</h3><p>kick snare clap hat open rim tom cow riser conga acid bass lead fm stab pad keys pluck tine wood prism. Ajoute un chiffre pour doubler une voix, comme fm2.</p>
 <h3>Réglages</h3><dl><dt>gain pan cut reso dist delay room decay hpf oct tune width attack punch</dt><dd>un nombre, un balayage 300..2000/8 (sur 8 mesures), rand, ou un motif "&lt;400 900&gt;"</dd><dt>fast 2, slow 2, late .25</dt><dd>temps de la ligne</dd><dt>chance .7</dt><dd>probabilité de chaque note</dd><dt>every 4 rev</dt><dd>rev, fast, ply ou mute toutes les quatre mesures</dd></dl>
 <h3>Global</h3><dl><dt>bpm 134</dt><dd>tempo, de 40 à 240</dd><dt>scale a phrygian</dt><dd>minor, major, dorian, phrygian, harmonic, penta</dd><dt>swing .3 &nbsp; duck .7</dt><dd>swing, et creux des synthés sous le kick</dd><dt>visu tunnel rouge</dt><dd>flux, orbite, tunnel, kaleido, ondes, moire, damier ou noir. Palettes disponibles en lime, bleu, rose, rouge, jaune, blanc, ambre et glacier</dd></dl>
 
@@ -4561,7 +4961,8 @@ footer {
 </dialog>
 <dialog id="studioDlg" data-title="Studio">
  <div class="studioNav" role="group" aria-label="Espace audio">
-  <button data-page="mix">Platines</button><button data-page="track">Piste</button><button data-page="compose">Composer</button><button data-page="agent">Agent</button><button data-page="master">Master &amp; FX</button><button data-page="route">Sorties</button>
+  <button data-page="mix">Platines</button><button data-page="track">Piste</button><button data-page="compose">Composer</button><button data-page="set">Set live</button>
+<button data-page="agent">Agent</button><button data-page="master">Master &amp; FX</button><button data-page="route">Sorties</button>
  </div>
  <div id="deskBar">
   <button class="go" id="deskPlay">Jouer</button><strong id="deskBpm"></strong><span id="deskBarNo"></span><div class="spacer"></div>
@@ -4637,9 +5038,41 @@ footer {
     <button id="saveWav" title="Rendu stéréo 48 kHz, instruments internes, mix neutre">WAV</button>
    </div>
   </section>
+<section data-pane="set" id="setPanel" hidden>
+   <div id="setTop">
+    <label>Parcours<select id="setRoute"></select></label>
+    <label>Énergie<select id="setArc"><option value="wave">Vagues</option><option value="rise">Montée</option><option value="peak">Soutenue</option></select></label>
+    <label>Titres<input id="setCount" type="number" min="2" max="32" value="8"></label>
+    <label>BPM<input id="setTempo" type="number" min="70" max="190" value="126"></label>
+    <label>Par titre<select id="setLength"><option value="64">64 mesures</option><option value="128">128 mesures</option></select></label>
+    <label>Graine<input type="number" id="setSeed" min="1" max="999999" value="513"></label>
+    <button id="rollSet" aria-label="Nouvelle graine" title="Nouvelle graine et nouveau plan">↻</button>
+    <button id="makeSet">Composer le set</button>
+   </div>
+   <div id="djCard">
+    <div class="setLine"><b id="setMode">PRÊT</b><strong id="setTitle"></strong><span id="setTime"></span></div>
+    <div id="setMap" aria-label="Énergie par titre"></div>
+    <div class="setLine" id="setPosition"><span id="setNow"></span><div id="setFader"><span></span></div><span id="setAfter"></span></div>
+   </div>
+   <div id="setListHead" class="showRow"><span>N°</span><span>Style</span><span>Tonalité</span><span>Énergie</span><span>Entrée</span><span>Graine</span><span></span></div>
+   <div id="setList" aria-label="Ordre des titres"></div>
+   <div class="setLine" id="setFiles">
+    <button id="setAgent">Avec un modèle</button>
+    <button id="readSet">Ouvrir</button><input type="file" hidden id="setFile" accept=".json,application/json">
+    <button id="writeSet">Plan JSON</button>
+    <div class="spacer"></div><label><input type="checkbox" id="loopSet">Boucle évolutive</label>
+   </div>
+   <div class="setLine" id="djCommands">
+    <div id="setHelp">FLX4 · BEAT SYNC rend la main. Shift + BEAT SYNC relance l’agent.</div>
+    <div id="liveEnergy" hidden><button id="softenSet" title="Alléger la prochaine phrase" aria-label="Réduire l’énergie">−</button><span id="liveEnergyText">Énergie</span><button id="liftSet" title="Intensifier la prochaine phrase" aria-label="Augmenter l’énergie">+</button></div>
+    <button id="forgetSet" hidden>Libérer le plan</button>
+    <button id="setSkip" disabled>Avancer</button>
+    <button id="setGo" class="go">Lancer le set</button>
+   </div>
+  </section>
   <section data-pane="agent" hidden>
    <div class="pair">
-    <article><h3>Assistant de composition</h3>
+    <article><h3>Assistant de composition</h3><label id="setScope">Format<select id="agentKind"><option value="track">Un titre</option><option value="set">Set live · plusieurs titres</option></select></label>
      <label for="idea">Intention musicale</label>
      <textarea id="idea" rows="3" maxlength="800">Un groove de club souple, un motif court en question-réponse et des silences avant la relance.</textarea>
      <div class="row"><button id="copyPrompt">Copier la consigne</button></div>
@@ -4652,9 +5085,9 @@ footer {
       <button id="askComposer">Demander une partition</button>
      </details>
     </article>
-    <article><h3>Partition proposée</h3>
+    <article><h3 id="agentTitle">Partition proposée</h3>
      <textarea id="agentScore" rows="7" maxlength="4096" spellcheck="false" aria-label="Réponse JSON" placeholder="Colle la réponse JSON…"></textarea>
-     <div class="row"><button id="exampleScore">Exemple local</button><button id="editScore" disabled>Écouter et modifier</button></div>
+     <div class="row"><button id="exampleScore">Exemple local</button><button id="acceptSet" disabled hidden>Préparer le set</button><button id="editScore" disabled>Écouter et modifier</button></div>
      <p id="agentInfo" role="status">Toute partition est vérifiée avant chargement. L’agent ne contrôle ni les faders ni le transport.</p>
     </article>
    </div>
@@ -4697,7 +5130,7 @@ footer {
   <p id="midiStatus">Branche un contrôleur, puis active l’entrée MIDI. Utilise un navigateur compatible sur localhost si nécessaire.</p>
   <button id="connect">Activer le MIDI</button>
   <label class="flxCheck"><input id="flxMode" type="checkbox" checked>Profil automatique DDJ-FLX4</label>
-  <p id="flxStatus">HOT CUE + pad coupe la piste. Avec Shift, il l’isole. PAD FX1 + pad affecte les boutons à une piste. HOT CUE rétablit la platine. Les liens appris sont prioritaires.</p>
+  <p id="flxStatus">Set live · BEAT SYNC rend la main, Shift + BEAT SYNC relance l’agent. HOT CUE + pad coupe la piste. Avec Shift, il l’isole. PAD FX1 + pad affecte les boutons à une piste. HOT CUE rétablit la platine. Les liens appris sont prioritaires.</p>
   <label>Entrée<select id="midiInput"><option value="">Tous les contrôleurs</option></select></label>
   <label>Rechercher<input id="midiSearch" type="text" placeholder="Gain, CUE, B · Banque…"></label>
   <label>Action<select id="mapping"></select></label>
@@ -6075,6 +6508,7 @@ function hit(R, P, V, e, t, bar, pos, track) {
     pn.disconnect();
     tap.forEach(s => s.disconnect());
   };
+  return src;
 }
 
 const ta = $('code'),
@@ -6371,8 +6805,12 @@ function makeBar(c, t) {
     changeB = queuedB && c >= queuedB.target ? queuedB : null;
   if (change) pend = null;
   if (changeB) queuedB = null;
-  if (!change && !pend && !auto) change = advanceScore(0, c);
-  if (!changeB && !queuedB) changeB = advanceScore(1, c);
+  if (isDirecting()) {
+    [change, changeB] = planSetBar(showRun, c);
+  } else {
+    if (!change && !pend && !auto) change = advanceScore(0, c);
+    if (!changeB && !queuedB) changeB = advanceScore(1, c);
+  }
   const data = change || plan?.data || live,
     dataB = changeB || plan?.dataB || deckB,
     P = data.P,
@@ -6401,6 +6839,8 @@ function advance(now) {
   while (marks.length && marks[0].t <= now) {
     mark = marks.shift();
     curBar = mark.c;
+    prepareAgentChannel(0, mark.change);
+    prepareAgentChannel(1, mark.changeB);
     if (mark.changeB) commitB(mark.changeB);
     if (mark.change) commit(mark.data, mark.c);
   }
@@ -6429,6 +6869,8 @@ function schedule() {
   const now = R.x.currentTime;
   if (!plan && nextTime < now) nextTime = now + 0.02;
   advance(now - (R.x.outputLatency || 0));
+  clockSet();
+  if (!playing) return;
   const horizon = now + (document.hidden ? 1.25 : 0.135);
   // Skip missed hits after a long stall instead of playing a burst.
   if (nextTime < now - 2) {
@@ -6444,8 +6886,8 @@ function schedule() {
         try {
           if (side && !plan.dataB.arm && !consoleMix[1].on && !consoleMix[1].cue && !cueTrack[1]) continue;
           const unit = side ? R.other : R;
-          hit(unit, P, V, e, Math.max(now + 0.002, t), plan.dur, barIndex + e.b, bus(V, unit));
-          events.push({ t, V, e, side });
+          const sources = hit(unit, P, V, e, Math.max(now + 0.002, t), plan.dur, barIndex + e.b, bus(V, unit));
+          events.push({ t, V, e, side, agentSources: isDirecting() ? sources : null });
         } catch (err) {
           say('Note ignorée · ' + err.message, true);
         }
@@ -6471,6 +6913,7 @@ function clockOn() {
   }
 }
 function transport() {
+  updateSetView(true);
   refreshStudio();
   $('play').setAttribute('aria-label', playing ? 'Arrêter' : 'Jouer');
   $('play').innerHTML = playing ? icon('stop') + 'Arrêter' : icon('play') + 'Jouer';
@@ -6519,11 +6962,13 @@ async function play() {
       playing = starting = false;
       R = null;
       transport();
+      stopSet();
       say('Audio indisponible · ' + e.message, true);
     }
   }
 }
 function stop(panic = false) {
+  stopSet();
   endAudition();
   startToken++;
   starting = false;
@@ -6713,7 +7158,7 @@ function commit(data, c = 0) {
   scores[0] = data.score || null;
   if (data.mix) mix = structuredClone(data.mix);
   selected = data.slot ?? scenes.findIndex(s => s.code === data.code);
-  if (!locked) {
+  if (!locked && !data.agentEntry) {
     if (data.fx) {
       fx = { ...data.fx };
       syncFx();
@@ -6728,6 +7173,7 @@ function commit(data, c = 0) {
     say((selected >= 0 ? scenes[selected].name : 'Code appliqué') + ' · mesure ' + pad(c + 1, 3));
 }
 function evaluate(text = ta.value, opts = {}) {
+  takeControl();
   let P;
   try {
     P = compile(text);
@@ -6769,6 +7215,7 @@ function cancel() {
   say('Envoi annulé');
 }
 function hand() {
+  takeControl();
   freezeScore(0);
   if (auto) {
     if (caret >= 0) ta.value = live.code;
@@ -6779,6 +7226,7 @@ function hand() {
   }
 }
 function setAuto(on) {
+  if (on) takeControl();
   auto = on;
   job++;
   caret = -1;
@@ -6946,6 +7394,18 @@ $('pre').onchange = e => {
 };
 function hotkey(e) {
   if (e.defaultPrevented || e.repeat || e.isComposing) return;
+  if (
+    isDirecting() &&
+    !e.ctrlKey &&
+    !e.metaKey &&
+    !e.altKey &&
+    e.key.toLowerCase() === 'm' &&
+    !e.target.matches?.('textarea,input:not([type=range]),select')
+  ) {
+    e.preventDefault();
+    takeControl('Clavier');
+    return;
+  }
   if (e.key === 'Escape') {
     if (!document.querySelector('dialog[open]') && !document.fullscreenElement) stop(true);
     return;
@@ -6974,6 +7434,7 @@ const colors = ['#b9f75b', '#ff9f64', '#63d6e8', '#afa0ff', '#ff7cac', '#f8d36f'
 const db = v => (v <= -60 ? '−∞' : (v > 0 ? '+' : '') + v.toFixed(1));
 
 function channel(i, field, value) {
+  takeControl();
   const V = live.P.v[i];
   if (!V) return;
   const key = V.name,
@@ -8664,6 +9125,7 @@ function soundEdit() {
   refreshStudio();
 }
 function setDeck(i, k, value) {
+  if (k !== 'cue') takeControl();
   if (i && k === 'on' && queuedB) queuedB.arm = false;
   const d = consoleMix[i],
     range = deckLimits[k];
@@ -8671,6 +9133,7 @@ function setDeck(i, k, value) {
   soundEdit();
 }
 function deckStrip(i, j, field, value) {
+  takeControl();
   if (!i) return channel(j, field, value);
   const v = deckB.P.v[j];
   if (!v || v.mute) return;
@@ -8697,6 +9160,7 @@ function playDeck(i) {
   } else setDeck(i, 'on');
 }
 function crossTo(v) {
+  takeControl();
   cross = clamp(v, 0, 1);
   soundEdit();
 }
@@ -8779,6 +9243,10 @@ function pick(tag, v, current, run) {
     const msg = tag + ' · rejoins ' + Math.round(current * 100) + ' % ' + (v < current ? '↑' : '↓');
     $('flxStatus').textContent = msg;
     studioNote(msg);
+    if (showRun && !isDirecting()) {
+      showRun.reason = msg;
+      updateSetView();
+    }
   }
   pickup.set(tag, v);
 }
@@ -8788,7 +9256,10 @@ function flxMessage(status, key, n) {
     i = ch === 1 ? 1 : 0;
   if (op === 144 && n) {
     if (ch <= 1) {
-      if (key === 27) selectFlx(i);
+      if (key === 88) takeControl('FLX4 · BEAT SYNC');
+      else if (key === 96) {
+        if (showRun && !isDirecting()) startSet();
+      } else if (key === 27) selectFlx(i);
       else if (key === 84) audition(i);
       else if (key === 11) playDeck(i);
       else if (key === 12) stepBank(i);
@@ -8807,7 +9278,10 @@ function flxMessage(status, key, n) {
   if (op !== 176) return;
   const v = n / 127;
   if (ch === 6) {
-    if (key === 31) return pick('A / B', v, cross, crossTo);
+    if (key === 31) {
+      takeControl('FLX4 · fondu');
+      return pick('A / B', v, cross, crossTo);
+    }
     if (key === 8) return pick('Master', v, +$('vol').value, actions.get('level').run);
     if (key === 12 || key === 13)
       return pick(
@@ -8826,6 +9300,7 @@ function flxMessage(status, key, n) {
         : null;
   if (!k) return;
   const position = k !== 'level' && (n === 63 || n === 64) ? 0.5 : v;
+  takeControl('FLX4 · ' + names[side] + ' · ' + deckFields[k]);
   if (flxControl(side, k, position)) return;
   pick(names[side] + ' · ' + deckFields[k], position, norm(k, consoleMix[side][k]), p =>
     setDeck(side, k, turn(k, p))
@@ -8833,6 +9308,12 @@ function flxMessage(status, key, n) {
 }
 function saveStudio() {
   return {
+    showList: showRun?.list ?? showList,
+    showPrefs: {
+      route: $('setRoute').value,
+      arc: $('setArc').value,
+      seed: clamp(Math.round(+$('setSeed').value), 1, 999999)
+    },
     composer: composerState(),
     mixers: consoleMix.map(d => ({ ...d, cue: false })),
     sound,
@@ -8854,6 +9335,20 @@ function validateStudio(s, assert, checkMix, num) {
   assert(typeof s.b?.name === 'string' && s.b.name.length <= 40 && typeof s.b.code === 'string', 'platine B');
   compile(s.b.code);
   checkMix(s.b.mix);
+  if (s.showList !== undefined) checkSetPlan(s.showList);
+  if (s.showPrefs !== undefined) {
+    const v = s.showPrefs;
+    assert(
+      v &&
+        typeof v.route === 'string' &&
+        Object.hasOwn(setRoutes, v.route) &&
+        ['wave', 'rise', 'peak'].includes(v.arc) &&
+        Number.isInteger(v.seed) &&
+        v.seed >= 1 &&
+        v.seed <= 999999,
+      'réglages du set'
+    );
+  }
   if (s.composer !== undefined) {
     const c = s.composer;
     assert(
@@ -8869,6 +9364,13 @@ function validateStudio(s, assert, checkMix, num) {
   }
 }
 function restoreStudio(s) {
+  showRun = null;
+  if (s?.showPrefs) {
+    $('setRoute').value = s.showPrefs.route;
+    $('setArc').value = s.showPrefs.arc;
+    $('setSeed').value = s.showPrefs.seed;
+  }
+  if (s?.showList) loadSetList(s.showList);
   recipeHistory.length = 0;
   if (s?.composer) showRecipe(s.composer);
   else $('undoGen').disabled = true;
@@ -10523,6 +11025,914 @@ async function printScore(type) {
     studioNote(e.message, true);
   }
 }
+/* ---------- Set live · plan musical, sans accès au transport ---------- */
+const setRoutes = {
+  club: { title: 'Club', tempo: 126, pool: ['house', 'afro', 'house', 'garage', 'pulse', 'house'] },
+  rave: { title: 'Rave', tempo: 138, pool: ['pulse', 'breaks', 'acid', 'pulse', 'acid', 'breaks'] },
+  twoStep: { title: 'Deux temps', tempo: 134, pool: ['garage', 'breaks', 'garage', 'house', 'breaks'] },
+  liquid: { title: 'Liquid DnB', tempo: 172, pool: ['liquid'] },
+  dusk: { title: 'Downtempo', tempo: 94, pool: ['dusk'] },
+  writer: { title: 'Depuis Composer', pool: [] }
+};
+const blends = { long: 'Fondu · 16', filter: 'Filtre · 8', swap: 'Basses · 8' };
+const overlap = track => (track.blend === 'long' ? 16 : 8);
+let showList = null,
+  showRun = null;
+const isDirecting = () => !!showRun?.active;
+const setClock = (bars, bpm) => {
+  const seconds = Math.round((bars * 240) / bpm);
+  return Math.floor(seconds / 60) + ' min ' + String(seconds % 60).padStart(2, '0') + ' s';
+};
+function setRecipe(list, entry, round = 0) {
+  const { blend, ...fields } = entry;
+  const r = {
+    mode: styles[fields.style].mode,
+    variation: 3,
+    feel: 54,
+    ...fields,
+    bpm: list.bpm,
+    length: list.length
+  };
+  r.chords ??= progression(r);
+  r.hook ??= writeHook(r);
+  if (round) {
+    // Keep the harmonic progression recognizable, answer with new drums, bass and melody.
+    r.lanes = [0, 1, 2, 3].map(i =>
+      i === 2 ? familySeed(r, i) : 1 + ((familySeed(r, i) + round * (3239 + 809 * i)) % 999999)
+    );
+    r.hook = writeHook(r);
+  }
+  return checkRecipe(r);
+}
+function checkSetPlan(list) {
+  const valid = (o, keys) =>
+    o && typeof o === 'object' && !Array.isArray(o) && Object.keys(o).every(k => keys.includes(k));
+  if (
+    !valid(list, ['bpm', 'length', 'tracks']) ||
+    !Number.isInteger(list.bpm) ||
+    list.bpm < 70 ||
+    list.bpm > 190 ||
+    ![64, 128].includes(list.length) ||
+    !Array.isArray(list.tracks) ||
+    list.tracks.length < 2 ||
+    list.tracks.length > 32
+  )
+    throw Error('Prévois 2 à 32 titres, 64 ou 128 mesures et un tempo de 70 à 190 BPM.');
+  const keys = 'style seed root mode energy blend hook chords variation feel swing lanes'.split(' ');
+  for (const [index, item] of list.tracks.entries()) {
+    try {
+      if (
+        !valid(item, keys) ||
+        typeof item.blend !== 'string' ||
+        !Object.hasOwn(blends, item.blend) ||
+        typeof item.style !== 'string' ||
+        !Object.hasOwn(styles, item.style)
+      )
+        throw Error();
+      // Validate before using supplied fields as parameters to the composer.
+      const { blend, ...fields } = item;
+      checkRecipe({
+        mode: styles[item.style].mode,
+        chords: [0, 0, 0, 0],
+        hook: styles[item.style].hook,
+        ...fields,
+        bpm: list.bpm,
+        length: list.length
+      });
+      setRecipe(list, item);
+    } catch {
+      throw Error('Titre ' + (index + 1) + ' invalide · vérifie style, notes, énergie, graine et transition.');
+    }
+  }
+  return list;
+}
+function parseSetPlan(text) {
+  if (text.length > 24576) throw Error('Plan trop long.');
+  return checkSetPlan(
+    JSON.parse(
+      text
+        .trim()
+        .replace(/^```(?:json)?\s*/i, '')
+        .replace(/```$/, '')
+    )
+  );
+}
+function buildSet(route, count, bpm, length, seed, arc) {
+  const roll = seeded(seed),
+    base = recipeFromControls(),
+    fromWriter = route === 'writer';
+  const pool = fromWriter ? [base.style] : setRoutes[route].pool;
+  let key = pc(fromWriter ? base.root : styles[pool[0]].root),
+    last = '',
+    previous = 2;
+  const tracks = [];
+  for (let n = 0; n < count; n++) {
+    const time = n / (count - 1);
+    let energy =
+      arc === 'peak'
+        ? 4 + (n % 3 === 1 ? 1 : 0)
+        : arc === 'rise'
+          ? 2 + Math.round(3 * time)
+          : Math.round(2.4 + 1.8 * Math.sin(time * Math.PI) + 0.8 * Math.sin(time * 4 * Math.PI));
+    energy = clamp(energy, Math.max(1, previous - 1), Math.min(5, previous + 1));
+    if (n && roll(4) !== 0) key = (key + (roll(2) ? 5 : 7)) % 12;
+    const recent = tracks.slice(-2).map(t => t.style);
+    let options = pool.filter(k => !recent.includes(k));
+    if (!options.length) options = pool.filter(k => k !== last);
+    const style = !n ? pool[0] : options.length ? rollOf(roll, options) : pool[0];
+    let blend = energy > previous ? 'swap' : energy < previous ? 'long' : 'filter';
+    if (n > 1 && tracks[n - 1].blend === blend) {
+      const other = Object.keys(blends).filter(k => k !== blend && k !== tracks[n - 2].blend);
+      blend = rollOf(roll, other);
+    }
+    const item = {
+      style,
+      seed: 1 + roll(999998),
+      root: keysList[key],
+      mode: fromWriter ? base.mode : route === 'rave' ? 'minor' : styles[style].mode,
+      energy,
+      blend,
+      variation: Math.min(5, energy + 1)
+    };
+    if (!n && fromWriter) {
+      const { length, bpm, ...first } = base;
+      Object.assign(item, first);
+    }
+    tracks.push(item);
+    last = style;
+    previous = item.energy;
+  }
+  return checkSetPlan({ bpm, length, tracks });
+}
+function setBars(list) {
+  return list.tracks.reduce((bars, item, i) => bars + list.length - (i ? overlap(item) : 0), 0);
+}
+// The timeline is in measures. Every start and every handoff lies on an eight-bar boundary.
+function setTimeline(list, start, side, first = 0, round = 0, join = false) {
+  const entries = [];
+  for (let index = first; index < list.tracks.length; index++) {
+    const item = list.tracks[index],
+      span = entries.length || join ? overlap(item) : 0;
+    if (entries.length) start += list.length - span;
+    entries.push({ index, round, side, start, span, blend: item.blend, recipe: setRecipe(list, item, round) });
+    side = 1 - side;
+  }
+  return entries;
+}
+function locateSet(run, bar) {
+  let index = run.entries.findLastIndex(e => e.start <= bar);
+  const item = run.entries[index],
+    next = run.entries[index + 1],
+    out = run.entries[index - 1];
+  return { index, item, out, next, blending: !!item && bar < item.start + item.span };
+}
+function endMeasure(run) {
+  return run.entries.at(-1).start + run.list.length;
+}
+function extendSet(run, bar) {
+  if (!run.repeat || bar < endMeasure(run) - 32) return;
+  const tail = run.entries.at(-1);
+  const start = endMeasure(run) - overlap(run.list.tracks[0]);
+  run.entries = run.entries
+    .filter(e => e.round >= tail.round)
+    .concat(setTimeline(run.list, start, 1 - tail.side, 0, tail.round + 1, true));
+}
+// Phrase orchestration is written into the actual channel strips, so it remains
+// editable at takeover. Never change a performer's master, monitoring or kit.
+function writeSetPhrase(entry, bar) {
+  const age = bar - entry.start,
+    r = entry.recipe,
+    section = phraseAt(r, age / 8);
+  const part = section.part;
+  const intensity = [-1, 0, 0, 1, -1, 0, 1, -1][part];
+  const recipe = { ...r, energy: clamp((entry.energyTarget ?? r.energy) + intensity, 1, 5) };
+  const code = phraseCode(recipe, age / 8),
+    P = compile(code);
+  const levels = {};
+  for (const [i, v] of P.v.entries()) {
+    const a = freshMix();
+    if (i === 4) {
+      a.db = part === 4 ? 0.6 : -0.65;
+      a.space = part === 4 ? 0.17 : 0.05;
+    }
+    if (i === 5) {
+      a.db = part === 6 ? 0.5 : part === 1 ? -2 : 0;
+      a.echo = part === 3 || part === 7 ? 0.19 : part === 4 ? 0.12 : 0;
+    }
+    if (i === 6) {
+      a.db = part === 4 ? 0.8 : -1.2;
+      a.space = part === 4 ? 0.19 : 0;
+    }
+    if (i === 7) a.db = part === 0 || part === 7 ? -2 : 0;
+    if (i === 2) a.db = part === 3 ? 0.5 : part === 4 ? -3 : -0.4;
+    levels[v.name] = a;
+  }
+  P.offset = entry.start;
+  return {
+    name: styles[r.style].label,
+    generated: true,
+    code,
+    P,
+    mix: levels,
+    agentEntry: entry,
+    first: age === 0,
+    arm: entry.side === 1 && age === 0
+  };
+}
+function planSetBar(run, c) {
+  const pair = [null, null];
+  if (c % 8) return pair;
+  extendSet(run, c);
+  const { item, out, blending, next } = locateSet(run, c);
+  if (!item || c >= endMeasure(run)) return pair;
+  pair[item.side] = writeSetPhrase(item, c);
+  if (blending && out) pair[out.side] = writeSetPhrase(out, c);
+  // A silent deck can be cued before the handoff. Its intro restarts on the actual downbeat.
+  if (!blending && next && (c === next.start - 8 || c === item.start + item.span)) {
+    const ready = writeSetPhrase(next, next.start);
+    ready.P.offset = c;
+    pair[next.side] = ready;
+  }
+  return pair;
+}
+function eased(x) {
+  const v = clamp(x, 0, 1);
+  return v * v * (3 - 2 * v);
+}
+function mixFrame(run, bar) {
+  const { item, blending } = locateSet(run, bar),
+    low = [0, 0],
+    filter = [0, 0];
+  if (!item) {
+    const a = run.join,
+      progress = eased((bar - a.time) / (run.entries[0].start - a.time));
+    return {
+      cross: a.cross + (a.side - a.cross) * progress,
+      low: a.low.map(v => v * (1 - progress)),
+      filter: a.filter.map(v => v * (1 - progress)),
+      tail: 1
+    };
+  }
+  const i = item.side,
+    style = item.blend;
+  let fader = i;
+  if (blending) {
+    const u = clamp((bar - item.start) / item.span, 0, 1);
+    const progress = style === 'swap' ? 0.32 * u + 0.68 * eased((u - 0.31) / 0.38) : eased(u);
+    fader = i ? progress : 1 - progress;
+    // Hand off the low end over one beat around the centre of the blend.
+    const exchange = eased((u - 0.5) * 4 * item.span + 0.5);
+    low[i] = -25 * (1 - exchange);
+    low[1 - i] = -25 * exchange;
+    if (style === 'filter') {
+      filter[i] = 0.29 * (1 - eased(u * 2));
+      filter[1 - i] = 0.38 * eased((u - 0.49) * 2);
+    }
+  }
+  const tail = run.repeat ? 1 : 1 - eased((bar - endMeasure(run) + 4) / 4);
+  return { cross: fader, low, filter, tail };
+}
+// An edit may move the next downbeat by up to eight measures. Keep everything
+// already queued for playback intact, including any transition in progress.
+function canRevise(index) {
+  if (!showRun) return true;
+  if (!isDirecting()) return false;
+  const run = showRun,
+    { item } = locateSet(run, agentPosition());
+  if (!item || item.index >= index) return false;
+  const target = run.entries.find(e => e.index === index && e.round === item.round);
+  return !!target && target.start >= nextBar && target.start + target.span - 16 >= nextBar;
+}
+function reviseTitle(index, fields, rewrite = false) {
+  if (!canRevise(index)) return false;
+  const item = showList.tracks[index];
+  const changed = { ...item, ...fields };
+  if (rewrite) for (const key of ['hook', 'chords', 'lanes']) delete changed[key];
+  if (isDirecting()) {
+    const run = showRun,
+      { item: current } = locateSet(run, agentPosition());
+    const position = run.entries.findIndex(e => e.round === current.round && e.index === index);
+    const old = run.entries[position],
+      start = old.start + old.span - overlap(changed);
+    const updated = structuredClone(run.list);
+    updated.tracks[index] = changed;
+    checkSetPlan(updated);
+    run.entries = run.entries
+      .slice(0, position)
+      .concat(setTimeline(updated, start, old.side, index, old.round, true));
+    run.list = updated;
+  }
+  if (rewrite) for (const key of ['hook', 'chords', 'lanes']) delete item[key];
+  Object.assign(item, fields);
+  saveSoon();
+  return true;
+}
+function cueEnergy(delta) {
+  if (!isDirecting()) return;
+  const { item } = locateSet(showRun, agentPosition());
+  if (!item) return;
+  const at = Math.ceil(nextBar / 8) * 8;
+  const { item: future } = locateSet(showRun, at);
+  if (future !== item) return studioNote('Le prochain titre a déjà sa propre énergie.');
+  item.energyTarget = clamp((item.energyTarget ?? item.recipe.energy) + delta, 1, 5);
+  studioNote(
+    'Énergie ' + item.energyTarget + ' / 5 dès la mesure ' + (at + 1) + ' · titre ' + (item.index + 1) + '.'
+  );
+}
+/* ---------- Set live · horloge, relais et reprise ---------- */
+function agentPosition() {
+  if (!playing || !mark || !R) return atBeat / 4;
+  return mark.c + clamp((R.x.currentTime - mark.t) / mark.dur, 0, 1);
+}
+function masterSide() {
+  const power = i =>
+    consoleMix[i].on ? consoleMix[i].level ** 2 * Math.sin(((i ? cross : 1 - cross) * Math.PI) / 2) : 0;
+  return power(1) > power(0) ? 1 : 0;
+}
+function prepareAgentChannel(i, data) {
+  if (!data?.agentEntry || !data.first) return;
+  const cue = consoleMix[i].cue;
+  consoleMix[i] = { ...newDeck(true), cue };
+  flxStrip[i] = null;
+  bank[i] = 0;
+  pickup.clear();
+  applySound();
+}
+// The scheduler may already have sent the next phrase to Web Audio. Cancel
+// only that future material. Tails and notes from the playing bar keep ringing.
+function retractSetChanges() {
+  if (!playing || !R) return;
+  const now = R.x.currentTime;
+  advance(now);
+  const index = marks.findIndex(m => m.change?.agentEntry || m.changeB?.agentEntry);
+  if (index < 0) return;
+  const boundary = marks[index];
+  marks.splice(index);
+  events = events.filter(e => {
+    if (e.t < boundary.t) return true;
+    for (const node of e.agentSources || []) node.stop(now);
+    return false;
+  });
+  for (const u of [R, R.other]) {
+    u.syn.gain.cancelScheduledValues(boundary.t);
+    u.syn.gain.setTargetAtTime(1, boundary.t, 0.05);
+  }
+  nextBar = boundary.c;
+  nextTime = boundary.t;
+  plan = null;
+  setGains(live.P, mix, now);
+  setGains(deckB.P, deckB.mix, now, false, R.other);
+}
+function takeControl(reason = 'Manuel') {
+  if (!isDirecting()) return false;
+  const run = showRun;
+  run.active = false;
+  retractSetChanges();
+  const { item, out, blending } = locateSet(run, agentPosition());
+  const current = blending && masterSide() !== item.side ? out : item;
+  run.resumeIndex = current ? (current.index + 1) % run.list.tracks.length : run.entries[0].index;
+  run.resumeRound = current ? current.round + Number(run.resumeIndex === 0) : run.entries[0].round;
+  run.reason = reason;
+  run.tailSide = null;
+  pickup.clear();
+  refreshStudio();
+  updateSetView(true);
+  saveSoon();
+  studioNote(reason + ' · agent suspendu, les deux phrases restent en boucle.');
+  return true;
+}
+function stopSet() {
+  if (!showRun) return;
+  const tailSide = showRun.tailSide;
+  showRun = null;
+  if (tailSide != null) consoleMix[tailSide].level = 1;
+  pickup.clear();
+  updateSetView(true);
+  saveSoon();
+}
+function startSet() {
+  try {
+    if (starting || isDirecting()) return;
+    if (ta.value !== live.code || pend || queuedB || auto || marks.some(m => m.change || m.changeB))
+      throw Error(
+        'Valide le brouillon ou attends le changement en cours. Désactive l’autopilote de code avant le relais.'
+      );
+    const list = structuredClone(checkSetPlan(showList));
+    const previous = showRun;
+    let first = previous?.resumeIndex ?? 0,
+      round = previous?.resumeRound ?? 0,
+      start = 0,
+      side = 0,
+      join = null;
+    if (playing) {
+      if (live.P.bpm < 70 || live.P.bpm > 190 || !Number.isInteger(live.P.bpm))
+        throw Error('Choisis un tempo entier de 70 à 190 BPM sur A.');
+      // Join at the current clock without replacing either audible program.
+      list.bpm = live.P.bpm;
+      const time = agentPosition(),
+        keep = masterSide();
+      start = Math.ceil(Math.max(time + 2, nextBar) / 8) * 8;
+      side = 1 - keep;
+      join = { time, cross, side: keep, low: consoleMix.map(d => d.low), filter: consoleMix.map(d => d.filter) };
+    }
+    const entries = setTimeline(list, start, side, first, round, playing);
+    const run = { list, entries, join, repeat: $('loopSet').checked, active: true, tailSide: null, lastPaint: -1 };
+    endAudition();
+    scores = [null, null];
+    pickup.clear();
+    flxStrip.fill(null);
+    showRun = run;
+    if (!playing) {
+      // Commit the first phrase via makeBar, like every other title. No sound
+      // can leave the desk until play() has finished opening the selected output.
+      cross = 0;
+      consoleMix[0] = { ...newDeck(true), cue: consoleMix[0].cue };
+      consoleMix[1].on = false;
+      play();
+    }
+    refreshStudio();
+    updateSetView(true);
+    studioNote(
+      join
+        ? 'Relais prévu à la mesure ' + (start + 1) + ' · tempo de A conservé.'
+        : 'Agent actif · BEAT SYNC ou Manuel pour reprendre la main.'
+    );
+  } catch (e) {
+    studioNote(e.message, true);
+  }
+}
+function returnSet() {
+  if (isDirecting()) return takeControl();
+  if (showRun && playing) startSet();
+}
+function requestSetNext() {
+  if (!isDirecting()) return;
+  const run = showRun,
+    bar = agentPosition(),
+    { item, next, blending, index } = locateSet(run, bar);
+  if (!item || blending) return studioNote('Un relais est déjà en cours.');
+  if (!next) return studioNote('Dernier titre du set.');
+  const start = Math.ceil(Math.max(nextBar, bar + 0.25) / 8) * 8;
+  const shift = next.start - start;
+  if (shift <= 0) return;
+  for (const e of run.entries.slice(index + 1)) e.start -= shift;
+  updateSetView(true);
+  studioNote('Prochain titre avancé à la mesure ' + (start + 1) + '.');
+}
+function replaceUpcoming(list) {
+  const run = showRun;
+  if (!isDirecting()) throw Error('Le set est en pause.');
+  const { item, next, index } = locateSet(run, agentPosition());
+  if (!item || !next || next.start < nextBar) throw Error('Aucun titre libre à remplacer pour le moment.');
+  const checked = checkSetPlan(list);
+  const tracks = [...run.list.tracks.slice(0, item.index + 1), ...checked.tracks];
+  if (tracks.length > 32) throw Error('La suite dépasserait 32 titres. Propose moins de titres.');
+  if (next.index === 0) throw Error('La boucle suivante est déjà préparée.');
+  const merged = checkSetPlan({ bpm: run.list.bpm, length: run.list.length, tracks });
+  const start = Math.min(
+    next.start + next.span - overlap(checked.tracks[0]),
+    item.start + merged.length - overlap(checked.tracks[0])
+  );
+  if (start < nextBar || start <= item.start + item.span)
+    throw Error('Transition trop proche. Réessaie au titre suivant.');
+  run.entries = run.entries
+    .slice(0, index + 1)
+    .concat(setTimeline(merged, start, 1 - item.side, item.index + 1, item.round, true));
+  run.list = merged;
+  showList = structuredClone(merged);
+  drawSetList();
+  saveSoon();
+}
+function clockSet() {
+  if (!isDirecting() || !playing) return;
+  const run = showRun,
+    bar = agentPosition();
+  if (!run.repeat && bar >= endMeasure(run)) {
+    stop();
+    studioNote('Set terminé · sortie progressive.');
+    return;
+  }
+  const frame = mixFrame(run, bar);
+  let change = Math.abs(cross - frame.cross) > 1e-7;
+  cross = frame.cross;
+  for (const i of [0, 1]) {
+    const d = consoleMix[i];
+    if (d.low !== frame.low[i] || d.filter !== frame.filter[i]) change = true;
+    d.low = frame.low[i];
+    d.filter = frame.filter[i];
+  }
+  if (frame.tail < 1) {
+    run.tailSide = run.entries.at(-1).side;
+    consoleMix[run.tailSide].level = frame.tail;
+    change = true;
+  }
+  // A prepared, silent deck must not change the public image. Follow the
+  // current title once at the crossover, respecting the operator's visual lock.
+  const focus = locateSet(run, bar).item;
+  if (focus && mark && run.visual !== focus && bar >= focus.start + focus.span / 2) {
+    run.visual = focus;
+    const p = onDeck(focus.side).P;
+    if (!locked) setVisual(p.visu, p.pal, false);
+  }
+  // The worker wakes every 25 ms. No future fader ramp can survive a takeover.
+  if (change) applySound();
+  if (R.x.currentTime - run.lastPaint >= 0.105) {
+    run.lastPaint = R.x.currentTime;
+    updateSetView();
+    if (change || run.repaint) refreshStudio();
+    run.repaint = false;
+  } else if (change) run.repaint = true;
+}
+function showSection(side) {
+  if (!isDirecting()) return '';
+  const { item, out, blending } = locateSet(showRun, atBeat / 4);
+  const e = item?.side === side ? item : blending && out?.side === side ? out : null;
+  if (!e) return 'En attente';
+  return scoreName({ recipe: e.recipe, start: e.start, part: 0 }, curBar);
+}
+/* ---------- Set live · préparation et suivi ---------- */
+function localSet() {
+  const number = (id, min, max) => clamp(Math.round(+$(id).value), min, max);
+  const route = $('setRoute').value,
+    seed = number('setSeed', 1, 999999);
+  $('setSeed').value = seed;
+  return buildSet(
+    route,
+    number('setCount', 2, 32),
+    number('setTempo', 70, 190),
+    +$('setLength').value,
+    seed,
+    $('setArc').value
+  );
+}
+function loadSetList(data) {
+  const list = checkSetPlan(data);
+  if (isDirecting()) return replaceUpcoming(list);
+  showRun = null;
+  showList = structuredClone(list);
+  drawSetList();
+  saveSoon();
+}
+function setStatus(action) {
+  try {
+    action();
+  } catch (e) {
+    studioNote(e.message, true);
+  }
+}
+function chooseSetValue(options, selected, label, apply) {
+  const el = document.createElement('select');
+  for (const [k, v] of Object.entries(options)) el.add(new Option(v, k));
+  el.value = selected;
+  el.setAttribute('aria-label', label);
+  el.onchange = () => apply(el.value);
+  return el;
+}
+function drawSetList() {
+  const list = showList;
+  $('setCount').value = list.tracks.length;
+  $('setTempo').value = list.bpm;
+  $('setLength').value = list.length;
+  const rows = $('setList'),
+    map = $('setMap');
+  rows.replaceChildren();
+  map.replaceChildren();
+  const stylesByKey = Object.fromEntries(Object.entries(styles).map(([k, s]) => [k, s.label]));
+  const roots = Object.fromEntries(keysList.map(k => [k, k.toUpperCase()]));
+  const modes = Object.fromEntries(noteOptions.map(k => [k, k]));
+  for (const [index, track] of list.tracks.entries()) {
+    track.mode ??= styles[track.style].mode;
+    const label = pad(index + 1),
+      row = document.createElement('div'),
+      num = document.createElement('span');
+    row.className = 'showRow';
+    num.textContent = label;
+    const visual = document.createElement('div'),
+      height = document.createElement('span'),
+      text = document.createElement('b'),
+      needle = document.createElement('i');
+    visual.append(height, text, needle);
+    text.textContent = label;
+    needle.hidden = true;
+    const paint = () => {
+      height.style.height = track.energy * 16 + 10 + '%';
+      visual.title =
+        label +
+        ' · ' +
+        styles[track.style].label +
+        ' · ' +
+        track.root.toUpperCase() +
+        ' ' +
+        (track.mode ?? styles[track.style].mode);
+      visual.style.flexGrow = list.length - (index ? overlap(track) : 0);
+    };
+    paint();
+    map.append(visual);
+    function edit(key, value) {
+      if (!reviseTitle(index, { [key]: value })) {
+        drawSetList();
+        return;
+      }
+      paint();
+      updateSetView(true);
+    }
+    const style = chooseSetValue(stylesByKey, track.style, 'Style ' + label, v => edit('style', v));
+    const key = document.createElement('div');
+    key.append(
+      chooseSetValue(roots, track.root, 'Tonique ' + label, v => edit('root', v)),
+      chooseSetValue(modes, track.mode ?? styles[track.style].mode, 'Mode ' + label, v => edit('mode', v))
+    );
+    const power = document.createElement('label'),
+      energy = document.createElement('input'),
+      read = document.createElement('b');
+    energy.type = 'range';
+    energy.min = 1;
+    energy.max = 5;
+    energy.setAttribute('aria-label', 'Énergie ' + label);
+    energy.value = read.textContent = track.energy;
+    energy.oninput = () => {
+      read.textContent = energy.value;
+      edit('energy', +energy.value);
+    };
+    power.append(energy, read);
+    const blend = chooseSetValue(blends, track.blend, 'Transition ' + label, v => edit('blend', v));
+    blend.className = 'inMix';
+    if (!index) blend.title = 'Entrée du premier titre en relais ou en boucle';
+    const seed = document.createElement('input'),
+      reroll = document.createElement('button');
+    seed.type = 'number';
+    seed.className = 'showSeed';
+    seed.min = 1;
+    seed.max = 999999;
+    seed.value = track.seed;
+    seed.setAttribute('aria-label', 'Graine ' + label);
+    const rewrite = n => {
+      if (!reviseTitle(index, { seed: n }, true)) {
+        drawSetList();
+        return;
+      }
+      seed.value = n;
+      paint();
+      updateSetView(true);
+    };
+    seed.onchange = () => rewrite(clamp(Math.round(+seed.value), 1, 999999));
+    reroll.textContent = '↻';
+    reroll.title = 'Réécrire le titre ' + label;
+    reroll.setAttribute('aria-label', reroll.title);
+    reroll.onclick = () => rewrite(randomSeed(track.seed));
+    row.append(num, style, key, power, blend, seed, reroll);
+    rows.append(row);
+  }
+  updateSetView(true);
+}
+function updateSetView(full = false) {
+  if (!showList) return;
+  const run = showRun,
+    active = isDirecting(),
+    held = run && !active,
+    list = run?.list ?? showList;
+  const bar = active ? agentPosition() : 0;
+  const { item, next, blending } = active ? locateSet(run, bar) : {};
+  const count = list.tracks.length;
+  const lastThisRound = active ? run.entries.findLast(e => e.round === (item ?? next)?.round) : null;
+  const end = active ? lastThisRound.start + list.length : setBars(list);
+  const idx = item?.index ?? (held ? run.resumeIndex : 0),
+    title = styles[list.tracks[idx].style].label;
+  const tag = pad(idx + 1) + ' / ' + pad(count);
+  $('setTake').hidden = !run;
+  $('setTake').dataset.pause = String(!!held);
+  $('setTake').textContent = active ? 'Manuel' : 'Relancer';
+  $('setLink').textContent = active ? 'Set ' + pad(idx + 1) : 'Set live';
+  $('setLink').title = active ? tag + ' · ' + title + (blending ? ' · transition' : '') : 'Composer et mixer un set';
+  $('setGo').textContent = active
+    ? 'Reprendre la main'
+    : held
+      ? 'Relancer l’agent'
+      : playing
+        ? 'Prendre le relais'
+        : 'Lancer le set';
+  $('setGo').dataset.active = String(active);
+  $('setGo').disabled = starting && !active;
+  $('setMode').textContent = held
+    ? 'MANUEL'
+    : !active
+      ? 'PRÊT'
+      : !item
+        ? 'RELAIS'
+        : blending
+          ? 'TRANSITION'
+          : 'AGENT';
+  $('setMode').dataset.pause = String(!!held);
+  $('setTitle').textContent = held
+    ? 'Suite · ' + tag + ' · ' + title
+    : active
+      ? tag + ' · ' + title + (item ? ' · ' + showSection(item.side) : '')
+      : count + ' titres · ' + list.bpm + ' BPM';
+  $('setTime').textContent =
+    (active ? (run.repeat ? 'Cycle · ' : 'Reste · ') : '') + setClock(Math.max(0, end - bar), list.bpm);
+  const side = item?.side ?? 0;
+  $('setNow').textContent = held
+    ? run.reason
+    : active
+      ? item
+        ? names[side] +
+          ' · ' +
+          (blending ? blends[item.blend] : 'Mes. ' + (1 + Math.floor(bar - item.start)) + ' / ' + list.length)
+        : 'Conservation du mix'
+      : 'A · ' + styles[list.tracks[0].style].label;
+  $('setAfter').textContent = active
+    ? next
+      ? names[next.side] + ' · ' + styles[next.recipe.style].label + ' dans ' + Math.ceil(next.start - bar) + ' mes.'
+      : 'Sortie progressive'
+    : held
+      ? 'Reprise au titre ' + pad(idx + 1)
+      : 'B · ' + styles[list.tracks[1].style].label;
+  $('setFader').firstElementChild.style.left = cross * 100 + '%';
+  $('liveEnergy').hidden = !active || !item;
+  if (active && item) $('liveEnergyText').textContent = 'Énergie ' + (item.energyTarget ?? item.recipe.energy);
+  $('setSkip').disabled = !active || !item || blending || !next || next.start - nextBar < 8;
+  if (full) {
+    const frozen = !!run;
+    if (document.activeElement !== $('setTempo')) $('setTempo').value = list.bpm;
+    for (const el of document.querySelectorAll('#setTop input,#setTop select,#setTop button')) el.disabled = frozen;
+    $('readSet').disabled = frozen;
+    $('loopSet').disabled = frozen;
+    $('forgetSet').hidden = !held;
+    $('setAgent').disabled = !!held;
+    $('setHelp').textContent = active
+      ? 'BEAT SYNC ou touche M · le son continue.'
+      : held
+        ? 'Shift + BEAT SYNC · prochain titre sur la platine libre.'
+        : 'À l’arrêt, le set remplace les deux platines. En lecture, il suit le tempo de A.';
+  }
+  for (const [i, visual] of [...$('setMap').children].entries()) {
+    const current = !!item && item.index === i;
+    const tone =
+      ((item ? item.side + item.index : active ? run.entries[0].side + run.entries[0].index : 0) + i) % 2
+        ? '#71ddff'
+        : '#bcfa55';
+    const row = $('setList').children[i];
+    const editable = canRevise(i);
+    if (full || row.dataset.editable !== String(editable)) {
+      row.dataset.editable = String(editable);
+      for (const el of row.querySelectorAll('input,select,button')) el.disabled = !editable;
+    }
+    if (full || row.dataset.tone !== tone) {
+      visual.style.setProperty('--track', tone);
+      row.style.setProperty('--ink', tone);
+      row.dataset.tone = tone;
+    }
+    if (current !== row.classList.contains('current')) {
+      row.classList.toggle('current', current);
+      visual.classList.toggle('current', current);
+      if (current && $('studioDlg').open && pageStudio === 'set') row.scrollIntoView({ block: 'nearest' });
+    }
+    const needle = visual.lastElementChild;
+    needle.hidden = !current;
+    if (current)
+      needle.style.left =
+        clamp((100 * (bar - item.start)) / (next ? next.start - item.start : list.length), 0, 99) + '%';
+  }
+}
+function initSet() {
+  for (const [k, v] of Object.entries(setRoutes)) $('setRoute').add(new Option(v.title, k));
+  $('setRoute').onchange = () => {
+    $('setTempo').value = setRoutes[$('setRoute').value].tempo ?? recipeFromControls().bpm;
+    loadSetList(localSet());
+  };
+  for (const id of ['setArc', 'setCount', 'setLength', 'setSeed']) $(id).onchange = () => loadSetList(localSet());
+  $('setTempo').onchange = () => loadSetList({ ...showList, bpm: clamp(Math.round(+$('setTempo').value), 70, 190) });
+  $('rollSet').onclick = () => {
+    $('setSeed').value = randomSeed(+$('setSeed').value);
+    loadSetList(localSet());
+  };
+  $('makeSet').onclick = () => {
+    loadSetList(localSet());
+    studioNote('Plan prêt · choisis les entrées ou lance le set.');
+  };
+  $('setLink').onclick = () => studioPage('set');
+  $('setTake').onclick = returnSet;
+  $('setGo').onclick = () => (isDirecting() ? takeControl() : startSet());
+  $('setSkip').onclick = requestSetNext;
+  $('liftSet').onclick = () => cueEnergy(1);
+  $('softenSet').onclick = () => cueEnergy(-1);
+  midiAction('setLift', 'Set live · Intensifier la prochaine phrase', false, () => cueEnergy(1));
+  midiAction('setSoften', 'Set live · Alléger la prochaine phrase', false, () => cueEnergy(-1));
+  $('forgetSet').onclick = () => {
+    showRun = null;
+    updateSetView(true);
+    studioNote('Agent libéré · le mix reste manuel.');
+  };
+  $('writeSet').onclick = () =>
+    download(
+      new Blob([JSON.stringify(showRun?.list ?? showList, null, 2)], { type: 'application/json' }),
+      'Tripudium-plan-' + stamp() + '.json'
+    );
+  $('readSet').onclick = () => $('setFile').click();
+  $('setFile').onchange = async () => {
+    const file = $('setFile').files[0];
+    $('setFile').value = '';
+    if (!file) return;
+    try {
+      if (file.size > 24576) throw Error('Plan trop long.');
+      const result = parseSetPlan(await file.text());
+      if (showRun) throw Error('Arrête l’agent avant de remplacer le plan.');
+      loadSetList(result);
+      studioNote('Plan chargé · la lecture reste inchangée.');
+    } catch (e) {
+      studioNote(e.message, true);
+    }
+  };
+  $('setAgent').onclick = () => {
+    if (!agentIsSet()) {
+      $('agentKind').value = 'set';
+      changeAgentKind();
+    }
+    selectStudio('agent');
+  };
+  midiAction('setManual', 'Set live · Reprendre la main', false, () => takeControl('MIDI'));
+  midiAction('setResume', 'Set live · Relancer l’agent', false, () => {
+    if (showRun && !isDirecting()) startSet();
+  });
+  midiAction('setStart', 'Set live · Lancer le set', false, startSet);
+  midiAction('setNext', 'Set live · Avancer la transition', false, requestSetNext);
+  loadSetList(localSet());
+}
+// Models may propose data only. No model callback can operate the transport.
+function agentSetPrompt() {
+  const run = showRun,
+    livePlan = isDirecting() ? run.list : showList;
+  const { item } = isDirecting() ? locateSet(run, agentPosition()) : {};
+  const maximum = item ? Math.max(2, 32 - item.index - 1) : 32;
+  const count = Math.min(
+    maximum,
+    item ? Math.max(2, livePlan.tracks.length - item.index - 1) : livePlan.tracks.length
+  );
+  const example = { bpm: livePlan.bpm, length: livePlan.length, tracks: livePlan.tracks.slice(0, 2) };
+  return (
+    'Écris un set DJ original de ' +
+    count +
+    ' titres. ' +
+    $('idea').value.slice(0, 800) +
+    (item
+      ? ' Prépare la suite après ' +
+        item.recipe.style +
+        ' en ' +
+        item.recipe.root +
+        ' ' +
+        item.recipe.mode +
+        ' énergie ' +
+        item.recipe.energy +
+        '.'
+      : '') +
+    ' Organise une progression harmonique, des respirations et une montée. Réponds uniquement en JSON valide avec bpm ' +
+    livePlan.bpm +
+    ', length ' +
+    livePlan.length +
+    ' et tracks. Chaque titre doit fournir style parmi ' +
+    Object.keys(styles).join(', ') +
+    ', root parmi ' +
+    keysList.join(' ') +
+    ', mode parmi ' +
+    noteOptions.join(' ') +
+    ', seed entier distinct entre 1 et 999999, energy entier entre 1 et 5, blend parmi long (16 mesures), filter et swap (8 mesures). Pour chaque titre, compose si possible chords (4 degrés entiers de -4 à 7) et hook (8 degrés relatifs entre -5 et 14 ou null, deux notes au moins). Pas de code ni de paramètres de mixage supplémentaires. Exemple de structure ' +
+    JSON.stringify(example)
+  );
+}
+function agentIsSet() {
+  return $('agentKind').value === 'set';
+}
+function composerRequest() {
+  return agentIsSet() ? agentSetPrompt() : agentPrompt();
+}
+function changeAgentKind() {
+  $('agentScore').value = '';
+  $('agentScore').maxLength = agentIsSet() ? 24576 : 4096;
+  $('askComposer').textContent = agentIsSet() ? 'Demander un set' : 'Demander une partition';
+  $('agentTitle').textContent = agentIsSet() ? 'Plan proposé' : 'Partition proposée';
+  $('editScore').hidden = agentIsSet();
+  $('acceptSet').hidden = !agentIsSet();
+  $('acceptSet').textContent = isDirecting() ? 'Remplacer la suite' : 'Préparer le set';
+  if (pageStudio === 'agent') $('genActions').hidden = agentIsSet();
+  inspectScore();
+}
+function initSetAgent() {
+  $('agentKind').onchange = changeAgentKind;
+  $('acceptSet').onclick = () =>
+    setStatus(() => {
+      const list = parseSetPlan($('agentScore').value);
+      if (showRun && !isDirecting()) throw Error('Libère ou relance l’agent avant de changer de plan.');
+      if (isDirecting() && $('acceptSet').textContent !== 'Remplacer la suite')
+        throw Error('Rouvre Agent pour confirmer le remplacement de la suite.');
+      loadSetList(list);
+      selectStudio('set');
+      studioNote(
+        isDirecting()
+          ? 'Suite remplacée · tempo et durée des titres conservés.'
+          : 'Plan accepté · lance le set quand tu es prêt.'
+      );
+    });
+}
 function advanceScore(i, c) {
   const score = scores[i];
   if (!score || c <= score.start || (c - score.start) % 8) return null;
@@ -10548,6 +11958,7 @@ function freezeScore(i) {
   refreshStudio();
 }
 function setB(code, name, m = {}, score = null, phrase = false) {
+  takeControl();
   const data = { code, P: compile(code), name, mix: m, score };
   data.arm = !consoleMix[1].on;
   if (playing) {
@@ -10608,6 +12019,7 @@ async function askComposer() {
   const btn = $('askComposer'),
     info = $('agentInfo');
   btn.disabled = true;
+  const wantSet = agentIsSet();
   const secret = $('apiKey').value.trim();
   $('apiKey').value = '';
   try {
@@ -10634,11 +12046,16 @@ async function askComposer() {
       referrerPolicy: 'no-referrer',
       signal: AbortSignal.timeout(45000),
       headers: { 'Content-Type': 'application/json', ...(secret ? { Authorization: 'Bearer ' + secret } : {}) },
-      body: JSON.stringify({ model, messages: [{ role: 'user', content: agentPrompt() }], max_tokens: 400 })
+      body: JSON.stringify({
+        model,
+        messages: [{ role: 'user', content: composerRequest() }],
+        max_tokens: wantSet ? 5200 : 400
+      })
     });
     if (!res.ok) throw Error('API · HTTP ' + res.status);
     const obj = await res.json(),
-      recipe = parseScore(obj.choices?.[0]?.message?.content || '');
+      recipe = (wantSet ? parseSetPlan : parseScore)(obj.choices?.[0]?.message?.content || '');
+    if (wantSet !== agentIsSet()) return;
     $('agentScore').value = JSON.stringify(recipe);
     inspectScore();
   } catch (e) {
@@ -10650,6 +12067,20 @@ async function askComposer() {
 function inspectScore() {
   const info = $('agentInfo');
   try {
+    if (agentIsSet()) {
+      $('acceptSet').disabled = true;
+      const list = parseSetPlan($('agentScore').value);
+      info.textContent =
+        list.tracks.length +
+        ' titres · ' +
+        list.bpm +
+        ' BPM · ' +
+        setClock(setBars(list), list.bpm) +
+        ' · ' +
+        list.tracks.map(t => styles[t.style].label).join(' → ');
+      $('acceptSet').disabled = false;
+      return;
+    }
     const r = parseScore($('agentScore').value);
     info.textContent =
       styles[r.style].label +
@@ -10722,6 +12153,7 @@ function loadScene(i, id) {
   studioNote(names[i] + ' · ' + s.name + (playing ? ' · en attente de la mesure' : ''));
 }
 function manual(i) {
+  takeControl();
   if (!i) hand();
   else freezeScore(1);
   refreshStudio();
@@ -10783,6 +12215,7 @@ function buildDeck(i) {
   $('bank' + i).onclick = () => stepBank(i);
   $('script' + i).onclick = () => editProgram(i);
   $('undo' + i).onclick = () => {
+    takeControl();
     consoleMix[i] = { ...newDeck(consoleMix[i].on), cue: consoleMix[i].cue };
     pickup.clear();
     soundEdit();
@@ -10865,7 +12298,11 @@ function refreshLanes(i, rebuild) {
       : !i && auto
         ? 'Autopilote'
         : 'Manuel';
-  $('hold' + i).hidden = !sc && (!auto || i) && !queued?.score;
+  if (isDirecting()) {
+    $('mode' + i).textContent = showSection(i);
+    $('load' + i).options[0].text = onDeck(i).code.match(/^\/\/ ([^·\n]+) · /)?.[1] || title;
+  }
+  $('hold' + i).hidden = !isDirecting() && !sc && (!auto || i) && !queued?.score;
   $('key' + i).textContent =
     keysList[p.P.root].toUpperCase() + ' ' + noteOptions.find(k => SC[k] === p.P.scale) + (i ? ' · SYNC' : '');
   if (flxStrip[i] && !p.P.v.some(v => v.name === flxStrip[i])) flxStrip[i] = null;
@@ -10913,10 +12350,11 @@ function refreshStudio(rebuild = false) {
   if (rebuild) for (const i of [0, 1]) if (!onDeck(i).P.v.some(v => v.name === cueTrack[i])) cueTrack[i] = null;
   $('deskPlay').textContent = playing ? 'Arrêter' : 'Jouer';
   $('deskBpm').textContent = live.P.bpm + ' BPM';
-  pressed('manual', !auto && !scores.some(Boolean) && !pend?.score && !queuedB?.score);
+  pressed('manual', !isDirecting() && !auto && !scores.some(Boolean) && !pend?.score && !queuedB?.score);
   $('deskMidi').textContent = midiAccess ? 'MIDI · ' + midiAccess.inputs.size : 'MIDI';
   $('deskVol').value = $('vol').value;
   $('deskDB').textContent = $('voldb').textContent;
+  if (pageStudio === 'set') $('setFader').firstElementChild.style.left = cross * 100 + '%';
   $('xf').value = cross;
   $('xfRead').textContent = 'A ' + Math.round((1 - cross) * 100) + '   /   ' + Math.round(cross * 100) + ' B';
   $('syncDelay').value = String(sound.time).replace(/^0\./, '.');
@@ -10932,7 +12370,9 @@ function selectStudio(tab) {
   if (tab === 'route' && !playing && $('audioTarget').options.length === 1) listAudio();
   for (const b of document.querySelectorAll('[data-page]')) b.setAttribute('aria-pressed', b.dataset.page === tab);
   for (const p of document.querySelectorAll('[data-pane]')) p.hidden = p.dataset.pane !== tab;
-  $('genActions').hidden = !['compose', 'agent'].includes(tab);
+  if (tab === 'set') updateSetView(true);
+  if (tab === 'agent') $('acceptSet').textContent = isDirecting() ? 'Remplacer la suite' : 'Préparer le set';
+  $('genActions').hidden = !['compose', 'agent'].includes(tab) || (tab === 'agent' && agentIsSet());
   $('makeScore').hidden = tab !== 'compose';
   $('useAgent').hidden = tab !== 'agent';
   $('studioDlg').scrollTop = 0;
@@ -10943,6 +12383,7 @@ function selectStudio(tab) {
       master: 'Grave centré sous 130 Hz · compression stéréo et limitation douce.',
       compose:
         'Écoute sur la sortie système à l’arrêt. B suit le tempo de A. Le cadenas garde une partie quand tu changes de graine.',
+      set: 'Agent local · intro, développement, transitions, sortie. Les réglages du master et du casque restent libres.',
       agent: 'Aucun appel externe automatique.',
       route: ''
     }[tab]
@@ -11001,6 +12442,7 @@ function triggerVoice(side, j, strength = 1) {
   hit(unit, p, v, e, R.x.currentTime + 0.004, dur, beat, bus(v, unit));
 }
 function editProgram(side) {
+  takeControl();
   $('scriptTitle').textContent = 'Code de la platine ' + names[side];
   $('deckCode').value = side ? (queuedB || deckB).code : ta.value;
   $('codeInfo').textContent = side
@@ -11116,6 +12558,7 @@ function initStudio() {
   $('trackSolo').onclick = () => deckStrip(stripSide, stripIndex, 'solo');
   $('trackCue').onclick = () => soloCue(stripSide, stripIndex);
   $('resetTrack').onclick = () => {
+    takeControl();
     const v = onDeck(stripSide).P.v[stripIndex];
     if (!v) return;
     (stripSide ? deckB.mix : mix)[v.name] = freshMix();
@@ -11183,12 +12626,14 @@ function initStudio() {
     0
   );
   initComposer();
+  initSet();
+  initSetAgent();
   $('copyPrompt').onclick = async () => {
     try {
-      await navigator.clipboard.writeText(agentPrompt());
+      await navigator.clipboard.writeText(composerRequest());
       studioNote('Consigne copiée.');
     } catch {
-      $('agentScore').value = agentPrompt();
+      $('agentScore').value = composerRequest();
       $('agentScore').select();
       inspectScore();
       studioNote('Copie la sélection avec Ctrl+C.');
@@ -11196,7 +12641,7 @@ function initStudio() {
   };
   $('agentScore').oninput = inspectScore;
   $('exampleScore').onclick = () => {
-    $('agentScore').value = JSON.stringify(recipeFromControls());
+    $('agentScore').value = JSON.stringify(agentIsSet() ? showList : recipeFromControls());
     inspectScore();
   };
   $('askComposer').onclick = askComposer;
@@ -12202,6 +13647,7 @@ function makeConsoleDeck(side) {
   act('code').onclick = () => editProgram(side);
   if (!side) act('reset').id = 'resetmix';
   act('reset').onclick = () => {
+    takeControl();
     if (!side) {
       mix = {};
       renderMix();
@@ -12371,10 +13817,11 @@ function updateDeck(i, force) {
   d.panel.classList.toggle('deckOff', !a.on);
   d.bank.hidden = n <= 8;
   d.bank.textContent = bank[i] + 1 + '/' + Math.ceil(n / 8);
-  d.freeze.hidden = !pending && !score && (i || !auto);
+  d.freeze.hidden = !isDirecting() && !pending && !score && (i || !auto);
   d.freeze.title = pending ? 'Annuler le changement de ' + names[i] : 'Reprise manuelle de ' + names[i];
   if (!d.freeze.hidden)
     d.freeze.textContent = pending ? 'Annuler' : score ? scoreName(score, curBar) + ' · Figer' : 'Manuel';
+  if (isDirecting()) d.freeze.textContent = showSection(i) + ' · Figer';
   d.level.set(a.level, db(40 * Math.log10(a.level)));
   if (d.program !== p.P || d.from !== start || d.field !== d.layer.value) {
     d.program = p.P;

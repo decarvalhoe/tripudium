@@ -1,0 +1,38 @@
+{
+  "bpm": 128,
+  "length": 64,
+  "tracks": [
+    {
+      "style": "house",
+      "seed": 218,
+      "root": "a",
+      "mode": "dorian",
+      "energy": 3,
+      "blend": "long"
+    },
+    {
+      "style": "afro",
+      "seed": 239,
+      "root": "d",
+      "mode": "dorian",
+      "energy": 4,
+      "blend": "long"
+    },
+    {
+      "style": "garage",
+      "seed": 203,
+      "root": "a",
+      "mode": "dorian",
+      "energy": 4,
+      "blend": "filter"
+    },
+    {
+      "style": "pulse",
+      "seed": 287,
+      "root": "e",
+      "mode": "minor",
+      "energy": 5,
+      "blend": "swap"
+    }
+  ]
+}

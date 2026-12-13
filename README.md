@@ -126,6 +126,33 @@ Pour une API compatible Chat Completions, ouvre **Modèle local ou API**, saisis
 
 **Demander une partition** transmet uniquement la consigne et les paramètres musicaux au service choisi. La clé est utilisée pour une requête, puis retirée du champ. Elle ne figure jamais dans le JSON du set. Un appel distant peut être facturé. La réponse doit fournir un style, une graine, un tempo, une tonalité, un mode, une énergie, quatre degrés d’accords et huit pas de mélodie. Tripudium vérifie les valeurs, construit le code localement et attend **Charger la proposition**. Tu peux ensuite laisser tourner le moteur sans autre appel réseau.
 
+### Set live · laisser l’agent mixer
+
+Ouvre **Set live** dans la barre des surfaces ou dans le Studio. Le moteur local écrit les partitions pendant le jeu et alterne les platines A et B sur l’horloge audio. Le set fonctionne hors ligne avec les instruments internes. Les samples déjà associés aux pistes restent actifs.
+
+1. Choisis un parcours, une courbe d’énergie, un tempo commun et 2 à 32 titres de 64 ou 128 mesures chacun. **Depuis Composer** reprend la partition préparée pour le premier titre et son style pour la suite. **Composer le set** reconstruit le plan avec la graine affichée. La flèche à côté de la graine en tire une autre.
+2. Ajuste les lignes du plan. Chaque entrée indique la façon de passer **au** titre concerné. Le tout premier démarre directement à l’arrêt. Son entrée sert lors d’un relais ou d’une nouvelle boucle. La durée affichée tient compte du chevauchement des titres.
+3. **Lancer le set** remplace les programmes et initialise les tranches des deux platines. Sauvegarde ton travail avant le départ. Pendant une lecture manuelle, **Prendre le relais** conserve le tempo de A et rejoint progressivement la platine dominante avant de charger le premier titre sur l’autre. Évalue ou annule tout brouillon en attente et coupe l’autopilote de code avant le relais.
+4. L’agent écrit une phrase toutes les huit mesures. Il fait varier les instruments, l’intensité, les niveaux de pistes et les envois d’effets. Il prépare l’intro suivante sur la platine silencieuse pour la préécoute. Le visuel du titre entrant prend le relais à mi-transition si la vidéo est déverrouillée.
+5. Utilise **− / +** pour alléger ou intensifier les prochaines phrases du titre courant. Les lignes encore éditables permettent de changer la tonalité, le style, l’énergie, la graine et l’entrée des titres à venir. **Avancer** rapproche la transition de la prochaine limite de huit mesures. Les changements déjà engagés sont protégés.
+6. À la fin du dernier titre, le niveau descend progressivement sur quatre mesures, puis le transport s’arrête. Active **Boucle évolutive** avant le départ pour enchaîner un nouveau cycle avec les mêmes progressions d’accords et de nouveaux motifs.
+
+| Entrée | Durée | Jeu du mixeur |
+| --- | ---: | --- |
+| Fondu | 16 mesures | Fondu progressif entre les deux platines |
+| Filtre | 8 mesures | Ouverture du filtre de la platine entrante et retrait des graves de la sortante |
+| Basses | 8 mesures | Bascule plus rapide du fondu au centre |
+
+Les trois entrées échangent le grave autour du milieu du fondu. Le master et le casque restent disponibles. **REC** enregistre le résultat du mix. Le WAV de **Composer** exporte seulement la composition de cet onglet.
+
+**Reprise immédiate.** Utilise **Manuel**, **M** hors des champs de saisie ou **BEAT SYNC** sur la FLX4. Bouger le crossfader, un fader de platine, le trim, l’EQ ou le filtre suspend aussi l’agent. Les deux phrases bouclent, le fondu reste en place et les commandes physiques rattrapent les positions logicielles. Les déclenchements appris dans MIDI restent prioritaires. La préécoute, le volume du casque et le master laissent l’agent actif.
+
+Avec **Relancer l’agent** ou **Shift + BEAT SYNC**, la régie rejoint la platine dominante puis enchaîne le titre suivant sur l’autre platine à une limite de huit mesures. **Libérer le plan** permet de rester aux commandes et de préparer un autre set. L’arrêt d’urgence reste disponible.
+
+**Plan JSON** sauvegarde l’ordre des titres et leurs paramètres. **Ouvrir** lit ce format distinct du fichier de session. Essaie [Relais 128](sets/Relais-128.json), un set de sept minutes à 128 BPM. La deep house ouvre le set. L’afro house entre à 1 min 30, le UK garage à 3 min 15 et la techno mélodique à 5 min. Le rechargement de la session conserve le plan et les programmes, sans relancer l’agent ni la lecture.
+
+**Avec un modèle** ouvre **Agent → Set live**. Utilise la consigne à copier ou demande un plan à l’API de ton choix. Le modèle peut écrire le style, la gamme, les accords, le motif, l’énergie et le type de transition de chaque titre. Chaque demande à l’API est explicite et peut être facturée. Tripudium valide le JSON et attend **Préparer le set** ou **Remplacer la suite**. En live, une nouvelle proposition remplace uniquement les titres à venir et conserve le tempo et la durée par titre du set en cours. Une absence de réponse laisse le plan actuel en place.
+
 ### Master, préécoute et enregistrement
 
 **Master & FX** donne accès à l’EQ, à la largeur stéréo, au sidechain du kick, à la réverbération et à l’écho ping-pong. Le master utilise un coupe-bas à 25 Hz, un recentrage progressif du grave, une compression liée et une saturation douce de fin de chaîne. Le spectre est pris avant le volume général. La corrélation et les crêtes sont mesurées après volume. Les indicateurs affichent les crêtes des échantillons, sans mesure certifiée de crête vraie ou de LUFS.
@@ -146,6 +173,8 @@ Connecte la FLX4 en USB puis active **MIDI**. Le profil s’applique aux entrée
 
 | Commande FLX4 | Fonction |
 | --- | --- |
+| BEAT SYNC, à gauche ou à droite | Rendre la main au DJ au relâchement du bouton |
+| Shift + BEAT SYNC | Relancer l’agent suspendu au titre suivant |
 | PLAY de gauche ou droite | Démarrer la lecture puis ouvrir ou couper A ou B, en gardant la synchronisation |
 | Faders, TRIM, LOW / MID / HI, CFX | Niveau, gain, EQ et filtre de la platine |
 | Crossfader, MASTER LEVEL | Fondu A/B et volume général |
@@ -286,6 +315,8 @@ Les anciens sets sont acceptés. Un nouvel import restaure les phrases en boucle
 Les permissions audio et MIDI, les fenêtres publiques, les mires, l’enregistrement et la lecture ne se réactivent pas automatiquement au chargement. Rouvre les sorties et vérifie chaque liaison à la balance.
 
 ## Vérification du moteur
+
+Lance `node tests/set.cjs` pour vérifier les parcours, les trois fondus, les boucles, les révisions du plan et le retour au mode manuel par MIDI simulé. Le test intervient aussi après programmation du premier temps suivant par Web Audio et vérifie que la régie ne redémarre pas après rechargement.
 
 Lance `node tests/generation.cjs` avec Chrome et `playwright-core` pour vérifier la diversité des graines, les deux durées, les huit styles, les six gammes, le mix manuel, la restauration et les exports. Le test relit les événements MIDI de chaque exemple et vérifie un rendu WAV hors ligne.
 

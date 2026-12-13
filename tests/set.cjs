@@ -1,0 +1,194 @@
+// node tests/set.cjs [URL]. Uses headless Chrome with the system output muted.
+const { chromium } = require('playwright-core');
+const assert = require('node:assert/strict'),
+  path = require('node:path'),
+  { pathToFileURL } = require('node:url');
+async function main() {
+  const browser = await chromium.launch({
+    channel: 'chrome',
+    headless: true,
+    args: ['--mute-audio', '--enable-unsafe-swiftshader']
+  });
+  try {
+    const p = await browser.newPage({ viewport: { width: 1366, height: 768 } });
+    const errors = [],
+      click = s => p.click(s),
+      ev = s => p.evaluate(s),
+      wait = s => p.waitForFunction(s);
+    p.on('pageerror', e => errors.push(e.message));
+    p.setDefaultTimeout(22000);
+    await p.goto(process.argv[2] || pathToFileURL(path.join(__dirname, '..', 'index.html')).href);
+    await click('#setLink');
+    const counts = await ev(() => {
+      function check(condition, message) {
+        if (!condition) throw Error(message);
+      }
+      const old = structuredClone(snapshot());
+      delete old.studio.showList;
+      validate(old);
+      const original = live.code;
+      for (const invalid of [
+        null,
+        { tracks: [] },
+        { ...showList, bpm: 0 },
+        { ...showList, level: 2 },
+        { ...showList, tracks: Array(34).fill(showList.tracks[0]) },
+        ...[
+          { blend: 'jump' },
+          { style: 'constructor' },
+          { root: 'ab' },
+          { energy: 9 },
+          { seed: 0 },
+          { hook: [99] },
+          { mix: {} },
+          { code: 'bad' },
+          { url: 'other' }
+        ].map(fields => ({ ...showList, tracks: [showList.tracks[0], { ...showList.tracks[1], ...fields }] }))
+      ]) {
+        let rejected = false;
+        try {
+          parseSetPlan(JSON.stringify(invalid));
+        } catch {
+          rejected = true;
+        }
+        check(rejected, 'invalid plan');
+      }
+      const transitions = new Set();
+      let bars = 0;
+      for (const route of Object.keys(setRoutes))
+        for (const length of [64, 128]) {
+          const list = buildSet(route, 6, 128, length, 119, 'wave');
+          check(
+            JSON.stringify(list) === JSON.stringify(buildSet(route, 6, 128, length, 119, 'wave')),
+            'repeatability'
+          );
+          const run = { list, entries: setTimeline(list, 0, 0) };
+          check(endMeasure(run) === setBars(list), 'set length');
+          for (let b = 0; b < endMeasure(run); b += 8) {
+            const { item, blending, out } = locateSet(run, b),
+              pair = planSetBar(run, b);
+            check(pair[item.side]?.P.v.length === 8 && pair[item.side].P.bpm === 128, 'phrase');
+            check(pair[item.side].P.offset === item.start, 'local phase');
+            if (blending) {
+              transitions.add(item.blend);
+              check(pair[out.side]?.P.v.length === 8 && out.side !== item.side, 'independent decks');
+            }
+            for (let t = b; t < b + 8; t += 0.25) {
+              const m = mixFrame(run, t);
+              check(
+                m.cross >= 0 &&
+                  m.cross <= 1 &&
+                  m.low.every(v => v >= -30 && v <= 0) &&
+                  m.filter.every(v => v >= -1 && v <= 1),
+                'bounds'
+              );
+              check(
+                m.low.some(v => v >= -13),
+                'low end'
+              );
+              check(blending || m.cross === item.side, 'fade leaked past transition');
+            }
+            bars += 8;
+          }
+          check(mixFrame(run, endMeasure(run)).tail === 0, 'end fade');
+          const loop = { list, entries: setTimeline(list, 0, 0), repeat: true };
+          for (let cycle = 0; cycle < 4; cycle++) {
+            const prev = loop.entries.at(-1),
+              time = endMeasure(loop) - 32;
+            extendSet(loop, time);
+            const first = loop.entries.find(e => e.round === prev.round + 1);
+            check(
+              first.side !== prev.side && first.start === prev.start + length - first.span && first.recipe.lanes,
+              'continuous loop'
+            );
+            check(loop.entries.length <= list.tracks.length * 2, 'unbounded history');
+          }
+        }
+      check(transitions.size === 3 && original === live.code && !playing, 'plan side effect');
+      return { bars, transitions: [...transitions] };
+    });
+    console.log(counts);
+    await click('#setAgent');
+    await click('#exampleScore');
+    await click('#acceptSet');
+    assert.ok(await ev("pageStudio==='set'&&!showRun&&!playing"));
+    await p.fill('#setTempo', '190');
+    await p.press('#setTempo', 'Tab');
+    await click('#setGo');
+    await wait('playing&&mark&&isDirecting()&&Math.max(...peaks)>.01');
+    assert.ok(await ev('live.P.bpm===190&&deckB.P.v.length===8&&cross===0'));
+    await click('#liftSet');
+    assert.ok(await ev('showRun.entries[0].energyTarget===showRun.entries[0].recipe.energy+1'));
+    await p.selectOption('#setList .showRow:nth-child(2) .inMix', 'filter');
+    await p.selectOption('#setList [aria-label="Style 02"]', 'breaks');
+    assert.ok(
+      await ev(
+        "showRun.entries[1].recipe.style==='breaks'&&showRun.entries[1].span===8&&showRun.entries[1].start===56"
+      )
+    );
+    await ev(() => {
+      const send = (window.send = (...data) => midiMessage({ data, target: { name: 'DDJ-FLX4' } }));
+      send(144, 84, 127);
+      send(182, 12, 48);
+      send(182, 13, 66);
+      send(182, 8, 90);
+    });
+    assert.ok(await ev('consoleMix[0].cue&&isDirecting()'));
+    await click('#setSkip');
+    assert.equal(await ev('showRun.entries[1].start'), 8);
+    await wait('cross>.1&&cross<.6');
+    const frozen = await ev(() => {
+      const f = cross;
+      send(182, 31, 127);
+      if (cross !== f || isDirecting()) throw Error('fader jumped');
+      return JSON.stringify([cross, consoleMix, live.code, deckB.code]);
+    });
+    await p.waitForTimeout(500);
+    assert.equal(await ev('JSON.stringify([cross,consoleMix,live.code,deckB.code])'), frozen);
+    assert.ok(await ev('playing&&Math.max(...peaks)>.01'));
+    await ev('send(182,31,Math.round(cross*127));send(182,31,51)');
+    assert.ok(Math.abs((await ev('cross')) - 51 / 127) < 0.001);
+    await ev('send(145,96,127)');
+    assert.ok(await ev('isDirecting()&&showRun.entries[0].start%8===0&&showRun.join!==null'));
+    await ev('send(144,88,127)');
+    assert.ok(await ev('playing&&!isDirecting()'));
+    await ev('send(144,96,127);send(176,15,0)');
+    assert.ok(await ev('playing&&!isDirecting()&&consoleMix[0].low>-29'));
+    await click('#setGo');
+    await click('#manual');
+    assert.ok(await ev('!isDirecting()&&playing'));
+    await click('#setGo');
+    await p.keyboard.press('m');
+    assert.ok(await ev('!isDirecting()&&playing'));
+    await click('#deskPlay');
+    assert.ok(await ev('!playing&&!showRun'));
+    // Intercept a future phrase just inside the Web Audio lookahead window.
+    await click('#setGo');
+    await wait('playing&&isDirecting()&&mark');
+    await click('#setSkip');
+    await wait(() => {
+      if (!marks.some(m => m.c === 8 && m.changeB?.agentEntry && m.t > R.x.currentTime)) return false;
+      window.holdCodes = [live.code, deckB.code].join('|');
+      send(144, 88, 127);
+      return true;
+    });
+    await wait('curBar>=8');
+    assert.ok(await ev("playing&&!isDirecting()&&holdCodes===[live.code,deckB.code].join('|')"));
+    await click('#setGo');
+    await ev('saveNow()');
+    const stored = await ev('JSON.stringify(showRun.list)');
+    await p.reload();
+    assert.ok(await ev('!showRun&&!playing&&!starting'));
+    assert.equal(await ev('JSON.stringify(showList)'), stored);
+    assert.deepEqual(errors, []);
+    console.log(
+      'OK · set, loop, live changes, FLX4 pickup, manual release before a queued downbeat, silent restore.'
+    );
+  } finally {
+    await browser.close();
+  }
+}
+main().catch(e => {
+  console.error(e);
+  process.exitCode = 1;
+});
