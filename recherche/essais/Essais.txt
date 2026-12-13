@@ -1,0 +1,112 @@
+# Régressions · 0 indique la réussite
+audio.cjs 0
+boogie.cjs 0
+booth.cjs 0
+composition.cjs 0
+dembow.cjs 0
+echo.cjs 0
+ensemble.cjs 0
+generation.cjs 0
+logdrum.cjs 0
+motor.cjs 0
+previews.cjs 0
+reel.cjs 0
+session.cjs 0
+set.cjs 0
+slices.cjs 0
+studies.cjs 0
+sub.cjs 0
+surfaces.cjs 0
+
+# Transport
+{
+  span: 32,
+  bpm: 124,
+  sides: [ 630, 571 ],
+  violations: [],
+  missing: 0,
+  changes: [
+     8,  9, 10, 11, 12, 13, 14, 15, 16,
+    17, 18, 19, 20, 21, 22, 23, 24, 25,
+    26, 27, 28, 29, 30, 31, 32, 33, 34,
+    35, 36, 37, 38, 39
+  ],
+  late: 0,
+  shortestMs: 174.1,
+  slowestBarMs: 4.8,
+  deck: 1,
+  visible: 1,
+  audible: true,
+  playing: true
+}
+OK · simulated FLX4, next phrase on B, title 3 ready on A { until: 48, age: 32, seed: 809854 }
+
+# Pupitre et relais
+OK · A/B, 11 profils, export, live, reprise manuelle, retour agent, contrôle VJ, noir et déconnexion, préparation. OSC 13 paquets · 16 valeurs.
+
+# Commande d’opacité
+OK · OSC local · couche 3, rampe, débrayage, noir, perte de liaison. 0.082 0.213 0.000 0.043 0.000
+
+# Pont Windows, sans émetteur
+test_failed_auth_does_not_initialize_hardware (test_bridge.BridgeTests.test_failed_auth_does_not_initialize_hardware) ... ok
+test_frame_rejects_wrong_dimensions_and_non_finite_values (test_bridge.BridgeTests.test_frame_rejects_wrong_dimensions_and_non_finite_values) ... ok
+test_label_dimensions_and_unpack_limit (test_bridge.BridgeTests.test_label_dimensions_and_unpack_limit) ... ok
+test_only_local_html_provides_pairing (test_bridge.BridgeTests.test_only_local_html_provides_pairing) ... ok
+test_protocol_and_settings (test_bridge.BridgeTests.test_protocol_and_settings) ... ok
+test_stale_source_blacks_out_then_stops (test_bridge.BridgeTests.test_stale_source_blacks_out_then_stops) ... ok
+test_stereo_pcm (test_bridge.BridgeTests.test_stereo_pcm) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.182s
+
+OK
+
+# Audit de la conduite
+roDub 889/1224 mix 192 ms95 0.6 vocab 12 []
+ldnSoul 718/948 mix 84 ms95 0.6 vocab 13 []
+parisCut 732/936 mix 96 ms95 0.7 vocab 12 []
+berlinArc 874/1224 mix 192 ms95 0.5 vocab 13 []
+bristolRoll 720/936 mix 96 ms95 0.6 vocab 13 []
+croydon 715/936 mix 96 ms95 0.5 vocab 11 []
+gauteng 859/1224 mix 192 ms95 0.7 vocab 15 []
+sanJuan 798/984 mix 48 ms95 0.7 vocab 11 []
+vienna 701/936 mix 96 ms95 0.6 vocab 13 []
+detroit 793/984 mix 48 ms95 0.7 vocab 15 []
+nyDub 716/936 mix 96 ms95 0.9 vocab 13 []
+VOCAB add arp chunk cut echo follow form holes iter jux loop mask motif off rarely roll struct strum thread walk missing []
+
+# Formats de régie
+1366 [ [ 'daDlg', 1108, 1108, 659, 714 ], [ 'daStart', 100, 100, 34, 700 ] ]
+390 [ [ 'daDlg', 376, 376, 819, 833 ], [ 'daStart', 112, 112, 34, 811 ] ]
+320 [ [ 'daDlg', 306, 306, 854, 838 ], [ 'daStart', 89, 89, 34, 827 ] ]
+1024 [ [ 'daDlg', 996, 996, 705, 776 ], [ 'daStart', 100, 100, 34, 758 ] ]
+[
+  [ 1, 33, 'Exposition' ],
+  [ 1, 89, 'Réponse' ],
+  [ 2, 33, 'Rappel' ],
+  [ 3, 33, 'Rappel' ],
+  [ 3, 97, 'Réponse' ]
+]
+
+# Rendu intégral
+{ style: 'roDub', bpm: 124, bars: 1824, length: 256, titles: 8 }
+{
+  peak: 0.6859713196754456,
+  quietSeconds: 0.23952083333333332,
+  seconds: 619.4898541666666,
+  starts: [ 0, 96, 192 ]
+}
+
+# Mesure avant encodage
+Integrated loudness:
+    I:         -15.6 LUFS
+    Threshold: -25.7 LUFS
+
+  Loudness range:
+    LRA:         1.6 LU
+    Threshold: -35.7 LUFS
+    LRA low:   -16.4 LUFS
+    LRA high:  -14.8 LUFS
+
+  True peak:
+    Peak:       -3.3 dBFS

@@ -4988,6 +4988,567 @@ footer {
     height: 21px;
   }
 }
+/* Studio privé de direction */
+#daDlg {
+  --a: #bafa56;
+  --outline: #323842;
+  --muted: #a5afbf;
+  width: min(1110px, calc(100% - 26px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  color: #f1f4fa;
+  background: #12151a;
+  border: 1px solid #323942;
+  border-radius: 12px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+#daDlg::backdrop {
+  background: #07080be8;
+  backdrop-filter: blur(7px);
+}
+#daDlg > .head {
+  height: 45px;
+  padding: 0 18px;
+  background: #14171b;
+}
+#daDlg h2 {
+  font-size: 14px;
+  font-weight: 580;
+  letter-spacing: 0.01em;
+}
+#daDlg .daGrid {
+  display: grid;
+  grid-template-columns: 212px minmax(0, 1fr);
+}
+#daAside {
+  border-right: 1px solid var(--outline);
+  padding: 20px 11px;
+  background: #15181d;
+}
+#daAside .daCap {
+  margin: 0 8px 14px;
+}
+#daDlg #daShort {
+  display: none;
+}
+#daDlg .daCap {
+  font: 600 11px/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.115em;
+  color: var(--muted);
+}
+#daChoices {
+  display: grid;
+  gap: 3px;
+}
+#daChoices button {
+  display: grid;
+  height: 43px;
+  text-align: left;
+  grid-template-columns: 24px 1fr 30px;
+  gap: 4px;
+  justify-items: start;
+  align-items: center;
+  border: 1px solid transparent;
+  background: none;
+  color: #dce0e8;
+  font-size: 14px;
+  padding: 0 9px;
+}
+#daChoices button span {
+  font: 12px var(--mono);
+  color: #8f99ab;
+}
+#daChoices button span:last-child {
+  justify-self: end;
+}
+#daChoices button:hover {
+  background: #ffffff0b;
+}
+#daChoices button[aria-pressed='true'] {
+  background: #bafa5611;
+  border-color: #bafa5640;
+  color: var(--a);
+}
+#daChoices button[aria-pressed='true'] span {
+  color: var(--a);
+}
+#daMain {
+  padding: 21px 25px 17px;
+  min-width: 0;
+}
+#daHeadline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(185px, 28%);
+  align-items: center;
+  gap: 20px;
+}
+#daDlg #daKicker {
+  color: var(--a);
+}
+#daDlg h3 {
+  margin: 4px 0 8px;
+  font-size: clamp(30px, 3.5vw, 43px);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 1.07;
+}
+#daDlg p {
+  margin: 0;
+  color: #c3cbd6;
+  font-size: 14px;
+  line-height: 1.42;
+}
+#daLook {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  aspect-ratio: 16/9;
+  border: 1px solid #ffffff17;
+  background: #0a0c10;
+}
+#daCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#daCaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 19px 9px 7px;
+  background: linear-gradient(transparent, #06070cd9);
+  font: 11px var(--mono);
+  color: white;
+}
+#daDlg .daRow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+#daDlg #daPicker {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 0.81fr 1.2fr;
+  padding: 15px 0;
+}
+#daDlg label {
+  min-width: 0;
+  margin: 0;
+  justify-content: stretch;
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+  gap: 6px;
+  color: #abb5c3;
+  font: 12px/1.25 var(--mono);
+}
+#daDlg :is(button, select, input[type='number']) {
+  min-height: 36px;
+  border-radius: 6px;
+}
+#daDlg :is(select, input[type='number']) {
+  width: 100%;
+  min-width: 0;
+  padding-inline: 9px;
+  color: white;
+  font: 14px var(--sans, system-ui);
+  background-color: #1c2027;
+  border: 1px solid #363d46;
+}
+#daDlg select {
+  padding-right: 24px;
+}
+#daDlg :is(button:focus-visible, input:focus-visible, select:focus-visible) {
+  outline: 2px solid #82deff;
+  outline-offset: 2px;
+}
+#daTracks {
+  display: flex;
+  align-items: stretch;
+  gap: 5px;
+  margin-top: 1px;
+  border-top: 1px solid var(--outline);
+  padding-top: 13px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+#daTracks button {
+  flex: 1;
+  background: #232932;
+  color: #bdc6d3;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  min-width: 86px;
+  border: 1px solid transparent;
+  padding: 4px 9px;
+  text-align: left;
+}
+#daTracks button div {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#daTracks button[aria-pressed='true'] {
+  color: #f3f6fa;
+  border-color: #939eaf;
+  background: #303643;
+}
+#daTracks button:hover {
+  border-color: #939eaf;
+}
+#daKey,
+#daLegend,
+#daRecipe {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  color: var(--muted);
+  font: 11.5px/1.35 var(--mono);
+}
+#daKey {
+  margin: 12px 0 6px;
+  flex-wrap: wrap;
+}
+#daWhich {
+  color: #e6eaf1;
+}
+#daRibbon {
+  display: grid;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  gap: 3px;
+}
+#daDlg #daRibbon button {
+  background: #1c2129;
+  padding: 0;
+  position: relative;
+  height: 52px;
+  border: 1px solid #ffffff0a;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 4px;
+}
+#daRibbon button i {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--fill);
+  background: var(--t);
+  opacity: 0.72;
+}
+#daRibbon button span {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  right: 0;
+  color: white;
+  text-shadow: 0 1px 4px black;
+  font: 10px var(--mono);
+}
+#daDlg #daRibbon button[aria-pressed='true'],
+#daDlg #daRibbon button:hover {
+  border: 1px solid #fff;
+  outline: 1px solid #fff;
+  outline-offset: -2px;
+}
+#daRibbon button[aria-pressed='true'] i {
+  opacity: 1;
+}
+#daLegend {
+  justify-content: flex-start;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 7px;
+}
+#daLegend span::before {
+  content: '';
+  display: inline-block;
+  height: 7px;
+  width: 7px;
+  margin-right: 6px;
+  border-radius: 2px;
+  background: #bafa56;
+}
+#daLegend span:nth-child(2)::before {
+  background: #73caff;
+}
+#daLegend span:nth-child(3)::before {
+  background: #b496fb;
+}
+#daLegend span:last-child::before {
+  background: #7a8290;
+}
+#daDlg .daFocus,
+#daLive {
+  background: #1b2027;
+  margin: 14px 0 12px;
+  padding: 13px 15px;
+  border-left: 3px solid var(--signal, #8199ea);
+  border-radius: 0 7px 7px 0;
+}
+#daDlg #daPosition {
+  color: var(--signal, #aad8ff);
+  letter-spacing: 0.055em;
+}
+#daDlg h4,
+#daNow {
+  font-size: 19px;
+  letter-spacing: -0.02em;
+  margin: 4px 0 2px;
+  line-height: 1.2;
+  display: block;
+}
+#daRecipe {
+  margin-top: 8px;
+  color: #cfdbec;
+  word-break: break-word;
+}
+#daDlg #daToggle {
+  display: flex;
+  gap: 2px;
+}
+#daDlg #daToggle button {
+  border-radius: 5px;
+}
+#daDlg #daToggle [aria-pressed='true'] {
+  color: #101318;
+  background: #e6eaf0;
+}
+#daClock {
+  height: 4px;
+  min-width: 48px;
+  flex: 1;
+  background: #323946;
+  border-radius: 2px;
+  overflow: hidden;
+}
+#daClock i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #bafa56;
+}
+#daDlg label.daVol {
+  display: flex;
+  gap: 8px;
+}
+#daVol {
+  width: 95px;
+  margin: 0;
+}
+#daMsg,
+#daWire {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.35;
+  min-height: 16px;
+  margin-top: 8px;
+}
+#daFooter {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--outline);
+}
+#daRelayBox label {
+  display: flex;
+  align-items: center;
+  margin-top: 13px;
+}
+.daBook {
+  color: var(--a);
+  font-size: 13px;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+#daAside .daBook {
+  display: inline-block;
+  margin-top: 12px;
+}
+html[data-da] #liveState {
+  cursor: pointer;
+}
+html[data-da] #liveState strong::after {
+  content: ' ↗';
+}
+#daLive .daRow {
+  margin-top: 19px;
+}
+#daDlg[data-live] .daGrid {
+  grid-template-columns: 1fr;
+}
+#daDlg[data-live] {
+  width: min(778px, calc(100% - 24px));
+}
+#daDlg[data-live] :is(#daAside, #daStudy, #daPicker label:nth-child(2), #daPicker label:nth-child(3), #daSave) {
+  display: none;
+}
+#daDlg[data-live] #daPicker {
+  grid-template-columns: 1fr 1fr;
+}
+@media (max-width: 925px) {
+  #daDlg .daGrid {
+    grid-template-columns: 1fr;
+  }
+  #daAside {
+    border: none;
+    padding: 12px 19px 0;
+    background: none;
+  }
+  #daAside .daBook,
+  #daAside .daCap,
+  #daChoices {
+    display: none;
+  }
+  #daDlg #daShort {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+  }
+  #daMain {
+    padding: 14px 19px;
+  }
+  #daDlg #daRibbon.daLong {
+    grid-template-columns: repeat(16, minmax(0, 1fr));
+  }
+}
+@media (max-width: 624px) {
+  #daDlg {
+    width: calc(100% - 12px);
+    max-height: calc(100dvh - 12px);
+  }
+  #daMain {
+    padding: 11px;
+  }
+  #daAside {
+    padding: 9px 11px 0;
+  }
+  #daHeadline {
+    display: block;
+    position: relative;
+  }
+  #daDlg #daKicker {
+    font-size: 10px;
+    letter-spacing: 0.02em;
+    max-width: 70%;
+  }
+  #daLook {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 28%;
+    height: 52px;
+    aspect-ratio: auto;
+  }
+  #daCaption {
+    font-size: 9px;
+    padding: 6px;
+  }
+  #daDlg h3 {
+    font-size: 28px;
+  }
+  #daDlg p {
+    font-size: 13px;
+  }
+  #daDlg #daPicker {
+    grid-template-columns: 1fr 1fr;
+    padding: 12px 0;
+    gap: 8px;
+  }
+  #daDlg #daRibbon,
+  #daDlg #daRibbon.daLong {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  #daDlg #daRibbon button {
+    height: 36px;
+  }
+  #daLegend {
+    gap: 7px;
+    font-size: 10px;
+  }
+  #daLegend span:before {
+    margin-right: 3px;
+  }
+  #daDlg .daRow {
+    gap: 6px;
+  }
+  #daDlg .daRow button {
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+  #daDlg #daFooter .spacer {
+    display: none;
+  }
+  #daDlg #daFooter button {
+    flex: 1;
+    white-space: nowrap;
+  }
+  #daDlg #daFooter {
+    position: sticky;
+    bottom: 0;
+    background: #12151afa;
+    padding: 10px 0;
+    z-index: 3;
+  }
+  #daDlg #daFooter button {
+    padding-inline: 5px;
+    font-size: 11px;
+  }
+  #daDlg #daSave {
+    font-size: 0 !important;
+    flex: 0 0 39px;
+  }
+  #daDlg #daSave::before {
+    content: '↓';
+    font-size: 20px;
+  }
+  #daClock {
+    flex-basis: 100%;
+    order: 3;
+  }
+  #daTracks button {
+    min-width: 89px;
+  }
+  #daRecipe {
+    font-size: 10.5px;
+  }
+  #daDlg #daVol {
+    width: 62px;
+  }
+  #daDlg label.daVol {
+    font-size: 0;
+    gap: 0;
+  }
+  #daDlg .daFocus {
+    padding: 10px;
+  }
+}
+@media (max-height: 775px) and (min-width: 926px) {
+  #daMain {
+    padding: 13px 21px;
+  }
+  #daDlg .daFocus {
+    padding: 10px 13px;
+    margin-block: 9px;
+  }
+  #daDlg #daPicker {
+    padding-block: 9px;
+  }
+  #daLook {
+    max-height: 105px;
+    justify-self: end;
+  }
+  #daFooter {
+    padding-top: 9px;
+    margin-top: 9px;
+  }
+  #daChoices button {
+    height: 39px;
+  }
+}
 </style>
 </head>
 <body>
@@ -5335,6 +5896,52 @@ footer {
   </div>
  </div>
 </dialog>
+<dialog id="daDlg" data-title="Tripudium  /  Direction artistique">
+ <div class="daGrid">
+  <aside id="daAside"><div class="daCap">Scènes de club</div><div id="daChoices"></div><a class="daBook" href="recherche/index.html" target="_blank" rel="noopener noreferrer">Carnet d’écoute ↗</a><label id="daShort">Scène<select id="daStyle"></select></label></aside>
+  <div id="daMain">
+   <div id="daHeadline">
+    <div><div class="daCap" id="daKicker"></div><h3 id="daCity"></h3><p id="daManifesto"></p></div>
+    <figure id="daLook"><canvas width="416" height="232" id="daCanvas" aria-label="Aperçu du langage visuel"></canvas><figcaption id="daCaption"></figcaption></figure>
+   </div>
+   <div class="daRow" id="daPicker">
+    <label>Intention<select id="daBrief"></select></label>
+    <label>Parcours<select id="daLength"><option value="3">3 titres · 128 mes.</option><option value="8">8 titres · club</option></select></label>
+    <label>Graine<input type="number" id="daSeed" min="1" max="999999" step="1"></label>
+    <label>Image<select id="daVideo"><option value="on">Liée au thème</option><option value="off">VJ d’origine</option></select></label>
+   </div>
+   <div id="daLive" hidden>
+    <div class="daCap">Maintenant</div><strong id="daNow"></strong><p id="daCurrent"></p>
+    <div class="daRow"><button id="daLess">− Énergie</button><button id="daMore">+ Énergie</button><button id="daNext">Avancer</button><button id="daHand">Manuel</button></div>
+   </div>
+   <div id="daStudy">
+    <div id="daTracks"></div>
+    <div id="daKey"><span id="daWhich"></span><span id="daTotal"></span></div>
+    <div id="daRibbon" aria-label="Phrases du titre"></div>
+    <div id="daLegend"><span>Motif</span><span>Variation</span><span>Retrait</span><span>Relais</span></div>
+    <div class="daFocus">
+     <div class="daCap" id="daPosition"></div>
+     <h4 id="daAction"></h4>
+     <p id="daReason"></p>
+     <div id="daRecipe"></div>
+    </div>
+    <div class="daRow" id="daListen">
+     <button id="daHear" title="Écouter cette phrase en boucle">▶ Écouter</button>
+     <div id="daToggle"><button id="daA">Original</button><button id="daB">Dirigé</button></div>
+     <div id="daClock"><i></i></div>
+     <label class="daVol">Niveau<input type="range" id="daVol" min="0" max="0.65" step="0.01" value="0.27"></label>
+    </div>
+   </div>
+   <div id="daMsg" role="status"></div>
+   <div id="daRelayBox" hidden><label><input type="checkbox" id="daRelay">Sortie locale · image et signaux OSC</label><span id="daWire"></span></div>
+   <div class="daRow" id="daFooter">
+    <button class="flat" id="daSave">Plan + conduite ↓</button>
+    <div class="spacer"></div>
+    <button id="daSet">Set live</button><button class="go" id="daStart">Lancer le set</button>
+   </div>
+  </div>
+ </div>
+</dialog>
 <dialog id="craftDlg" data-title="Techniques de composition">
  <div class="body">
   <p>Choisis une voix, puis une technique. Elle s’ajoute au brouillon. Le son change quand tu cliques sur Évaluer.</p>
@@ -5450,6 +6057,8 @@ footer {
    <div id="setListHead" class="showRow"><span>N°</span><span>Style</span><span>Tonalité</span><span>Énergie</span><span>Entrée</span><span>Graine</span><span></span></div>
    <div id="setList" aria-label="Ordre des titres"></div>
    <div class="setLine" id="setFiles">
+    <button id="daEdit" aria-label="Direction artistique" title="Composer avec un motif et piloter le suivi visuel">Direction</button>
+    <a class="daBook" href="recherche/index.html" target="_blank" rel="noopener noreferrer">Carnet ↗</a>
     <button id="setAgent">Avec un modèle</button>
     <button id="readSet">Ouvrir</button><input type="file" hidden id="setFile" accept=".json,application/json">
     <button id="writeSet">Plan JSON</button>
@@ -9335,6 +9944,7 @@ function transport() {
   $('audioState').textContent = playing ? R.x.sampleRate / 1000 + ' kHz' : 'Audio prêt';
 }
 async function play() {
+  daUI.stop();
   endAudition();
   if (printing) printing.cancel = true;
   if (playing || starting) return;
@@ -9750,6 +10360,7 @@ const CRAFT = [
 let craftPast = [];
 const craftArea = () => (editB() ? tb : ta);
 function craftDraft(text) {
+  if (isDirecting() && artDirection.policy.brief !== 'source') throw Error('Direction active. Reprends la main avec M avant de modifier une voix.');
   if (editB()) {
     takeControl();
     freezeScore(1);
@@ -9768,7 +10379,7 @@ function arrange(lines) {
     [/^(snare|clap)$/, 'B']
   ];
   return lines.map(l => {
-    if (!/^\s*_?[a-z]+\d*\s+"/.test(l)) return l;
+    if (!/^\s*_?[a-z]+\d*\s+"/.test(l) || ['chords','form'].includes(keyOf(l))) return l;
     const kind = keyOf(l).replace(/\d+$/, '');
     return addTo('in ' + (roles.find(([r]) => r.test(kind))?.[1] ?? 'B'))(l);
   });
@@ -9797,7 +10408,7 @@ function craftLines() {
   return craftArea()
     .value.split('\n')
     .map((l, i) => [l, i])
-    .filter(([l]) => /^\s*_?[a-z]+\d*\s+"/.test(l));
+    .filter(([l]) => /^\s*_?[a-z]+\d*\s+"/.test(l) && !["chords","form"].includes(keyOf(l)));
 }
 function refreshCraft(keep) {
   const area = craftArea(),
@@ -10238,6 +10849,7 @@ function setVisual(mode, pal, manual = true) {
     syncVis();
     return;
   }
+  if (manual && !cue) daImage.take();
   if (mode !== vis.mode || pal !== vis.pal) {
     prior = vis;
     vis = { mode, pal };
@@ -10889,6 +11501,7 @@ function frame(now) {
   requestAnimationFrame(frame);
   if (playing) advance(R.x.currentTime - (R.x.outputLatency || 0));
   if (now - lastClock > 32) {
+    daUI.relay(now);
     drawMeter();
     studioFrame();
     consoleFrame();
@@ -11963,6 +12576,8 @@ function saveStudio() {
   return {
     showList: showRun?.list ?? showList,
     showPrefs: {
+      brief: artDirection.policy.brief,
+      image: daImage.control.linked,
       route: $('setRoute').value,
       arc: $('setArc').value,
       seed: clamp(Math.round(+$('setSeed').value), 1, 999999)
@@ -11992,6 +12607,8 @@ function validateStudio(s, assert, checkMix, num) {
   if (s.showList !== undefined) checkSetPlan(s.showList);
   if (s.showPrefs !== undefined) {
     const v = s.showPrefs;
+    assert(v && (v.brief === undefined || (typeof v.brief === 'string' && Object.hasOwn(artDirection.briefs, v.brief))) &&
+      (v.image === undefined || typeof v.image === 'boolean'), 'direction artistique');
     assert(
       v &&
         typeof v.route === 'string' &&
@@ -12019,6 +12636,7 @@ function validateStudio(s, assert, checkMix, num) {
 }
 function restoreStudio(s) {
   showRun = null;
+  daUI.restorePrefs(s?.showPrefs);
   if (s?.showPrefs) {
     $('setRoute').value = s.showPrefs.route;
     $('setArc').value = s.showPrefs.arc;
@@ -18267,6 +18885,8 @@ function planSetBar(run, c) {
   const { item, out, blending, next } = locateSet(run, c);
   if (!item || c >= endMeasure(run)) return pair;
   pair[item.side] = writeSetPhrase(item, c);
+  if (artDirection.policy.brief !== 'source' && !blending)
+    pair[item.side] = artDirection.direct(run, item, c, pair[item.side]);
   if (blending && out) pair[out.side] = writeSetPhrase(out, c);
   if (blending && item.blend === 'dub') dubExchange(pair, item, c);
   if (blending && item.blend === 'reply') replyExchange(pair, item, c);
@@ -18699,6 +19319,7 @@ function followSetVisual(run, bar) {
     deck = consoleMix[side];
   if (!deck.on || deck.level <= 0 || (side === 1 ? cross <= 0 : cross >= 1)) return;
   const focus = item.side === side ? item : blending && out?.side === side ? out : null;
+  if (daImage.select(run, focus, bar, side, blending)) return;
   if (!focus || run.visual === focus) return;
   run.visual = focus;
   if (!locked) {
@@ -18891,6 +19512,7 @@ function followSet(run, bar, { item, next, out, blending }, end, held) {
     return;
   }
   strip.hidden = false;
+  daUI.show(run, bar, item, blending, held);
   const join = !item && !held,
     tail = !next && !run.repeat && !held,
     info = held ? resumeSource(run) : null;
@@ -19169,10 +19791,25 @@ function initSet() {
     $('setFile').value = '';
     if (!file) return;
     try {
-      if (file.size > 24576) throw Error('Plan trop long.');
-      const result = parseSetPlan(await file.text());
       if (showRun) throw Error('Arrête l’agent avant de remplacer le plan.');
-      loadSetList(result);
+      if (file.size > 524288) throw Error('Plan trop long.');
+      const text = await file.text();
+      const data = text.trim().startsWith('{') ? JSON.parse(text) : null;
+      if (showRun) throw Error('Arrête l’agent avant de remplacer le plan.');
+      if (data?.format === 'tripudium-direction-1') {
+        if (typeof data.intention !== 'string' || !Object.hasOwn(artDirection.briefs, data.intention) ||
+            typeof data.imageLiee !== 'boolean') throw Error('Direction artistique invalide.');
+        // Only take validated settings and plan. Rebuild the score, ignoring cached instructions.
+        const plan = parseSetPlan(JSON.stringify(data.plan));
+        if (typeof data.scene !== 'string' || !Object.hasOwn(studies, data.scene) ||
+            !plan.tracks.every(t => t.style === data.scene) || !Number.isInteger(data.graine) ||
+            data.graine < 1 || data.graine > 999999) throw Error('Scène ou graine invalide.');
+        $('setRoute').value = data.scene;
+        $('setSeed').value = data.graine;
+        $('setArc').value = 'wave';
+        daUI.restorePrefs({ brief: data.intention, image: data.imageLiee });
+        loadSetList(plan);
+      } else loadSetList(parseSetPlan(text));
       studioNote('Plan chargé · la lecture reste inchangée.');
     } catch (e) {
       studioNote(e.message, true);
@@ -21465,7 +22102,1005 @@ function consoleFrame() {
 /* ---------- Départ muet, sans ouvrir d’écran ni de périphérique ---------- */
 // Audition links are isolated. Opening a demo must never rewrite the artist's saved session.
 const demoQuery = new URLSearchParams(location.search);
-const demoStyle = Object.hasOwn(studies, demoQuery.get('ecoute')) ? demoQuery.get('ecoute') : null;
+// Policy code runs inside Tripudium's script before boot. No timer, disk, API, MIDI or network.
+const artDirection = (() => {
+  // Each study owns a cast, a rhythmic fingerprint, an articulation and a repertoire.
+// Indices 0,1,3 never enter the candidate pool. The two bass registers in Croydon stay locked.
+const portraits = {
+  roDub: {
+    label: 'București',
+    detail: 'Minimal deep & dub',
+    thesis:
+      'Le bois dessine une question courte. Le rim se décale entre les retours de l’accord. Laisser deux mesures vides avant la réponse.',
+    voice: 'wood',
+    pair: 'dub',
+    shade: 'haze',
+    hand: 'rim',
+    home: 58,
+    gain: 0.49,
+    gate: 2,
+    call: '259',
+    answer: '16b',
+    silence: [0, 2, 3, 4, 6],
+    turns: [0, 2, 4, 6],
+    keys: ['drift', 'dust', 'holes', 'space', 'ghost', 'steps', 'lift', 'tide'],
+    breathe: ['dub', 'mask "<x x ~ ~ x x ~ ~>"'],
+    turn: ['rim', 'iter 8'],
+    push: ['rim', 'chunk 4 ply'],
+    echo: 'echo 2 3/16 .39',
+    move: 'off 3/16 2 .42',
+    split: '<A A B B A A B B>',
+    bridge: 'B',
+    contour: [0, 1, 1, 0, 1, 2, 1, 0],
+    swing: 'Rim en rotation sur huit mesures'
+  },
+  ldnSoul: {
+    label: 'London',
+    detail: '2-step soul',
+    thesis:
+      'La syllabe tombe après la caisse claire. Le piano conserve ses renversements et cède la fin de la phrase au chant.',
+    voice: 'vowel',
+    pair: 'tine',
+    shade: 'pad',
+    hand: 'rim',
+    home: 61,
+    gain: 0.47,
+    gate: 3,
+    call: '36b',
+    answer: '27ad',
+    silence: [1, 3, 4, 5, 7],
+    turns: [0, 2, 4, 6],
+    keys: ['ghost', 'strum', 'answer', 'dust', 'steps', 'arch', 'drift'],
+    breathe: ['tine', 'mask "<x x x ~ x x x ~>"'],
+    turn: ['vowel', 'add "<0 0 0 2 0 0 0 -2>"'],
+    push: ['hat', 'rarely ply'],
+    echo: 'echo 2 3/16 .36',
+    move: 'off 1/8 2 .47',
+    split: '<A B A C A B A C>',
+    bridge: 'AC',
+    contour: [0, 2, 1, 2, 0, 1, 2, 0],
+    swing: 'Fin de la réponse vocale transposée'
+  },
+  parisCut: {
+    label: 'Paris',
+    detail: 'Disco filtrée',
+    thesis:
+      'Le motif reste identifiable quand le filtre se ferme. Une découpe de guitare répond au premier éclat des cordes.',
+    voice: 'satin',
+    pair: 'chank',
+    shade: 'tine',
+    hand: 'open',
+    home: 63,
+    gain: 0.41,
+    gate: 3,
+    call: '036a',
+    answer: '259e',
+    silence: [1, 3, 4, 7],
+    turns: [0, 2, 4, 6],
+    keys: ['tide', 'clip', 'drift', 'strum', 'dust', 'steps', 'pulse'],
+    breathe: ['chank', 'mask "<x x x ~ x x ~ ~>"'],
+    turn: ['chank', 'every 4 stut'],
+    push: ['chank', 'every 4 fast'],
+    echo: 'echo 2 1/8 .32',
+    move: 'off 1/8 -2 .37',
+    split: '<A A A B A A B B>',
+    bridge: 'A',
+    contour: [0, 1, 2, 2, 0, 2, 2, 0],
+    swing: 'Boucle d’un temps de guitare'
+  },
+  berlinArc: {
+    label: 'Berlin',
+    detail: 'Dub techno',
+    thesis:
+      'Un impact ouvre l’espace. La corde métallique ponctue la queue du dub. Éviter d’empiler deux réseaux de retards.',
+    voice: 'wire',
+    pair: 'oxide',
+    shade: 'haze',
+    hand: 'open',
+    home: 57,
+    gain: 0.41,
+    gate: 2,
+    call: '2b',
+    answer: '5e',
+    silence: [0, 1, 3, 4, 5, 7],
+    turns: [0, 4, 6],
+    keys: ['tide', 'space', 'walk', 'ghost', 'pulse', 'drift', 'steps', 'veil'],
+    breathe: ['oxide', 'mask "<x ~ x x ~ x ~ x>"'],
+    turn: ['oxide', 'every 4 shift'],
+    push: ['hat', 'iter 8'],
+    echo: 'echo 1 3/16 .31',
+    move: 'off 3/16 4 .32',
+    split: '<A B B B A B B B>',
+    bridge: 'B',
+    contour: [0, 0, 1, 1, 0, 1, 2, 0],
+    swing: 'Accord retardé d’un temps'
+  },
+  bristolRoll: {
+    label: 'Bristol',
+    detail: 'Jazz jungle',
+    thesis:
+      'Le cuivre en demi-temps donne un point fixe aux breaks. Les cymbales relancent la danse au départ du cuivre.',
+    voice: 'mutehorn',
+    pair: 'tine',
+    shade: 'pad',
+    hand: 'open',
+    home: 58,
+    gain: 0.49,
+    gate: 4,
+    call: '07b',
+    answer: '25a',
+    silence: [1, 2, 3, 5, 7],
+    turns: [0, 2, 4, 6],
+    keys: ['strum', 'thread', 'lift', 'arch', 'ghost', 'drift', 'roll', 'steps'],
+    breathe: ['tine', 'mask "<x ~ x x x ~ x x>"'],
+    turn: ['tine', 'strum .29'],
+    push: ['hat', 'chunk 4 ply'],
+    echo: 'echo 1 3/16 .34',
+    move: 'off 1/4 -2 .38',
+    split: '<A B B A A B B C>',
+    bridge: 'AC',
+    contour: [0, 2, 1, 2, 0, 2, 2, 0],
+    swing: 'Entrée du piano en notes égrenées'
+  },
+  croydon: {
+    label: 'Croydon',
+    detail: 'Dubstep profond',
+    thesis:
+      'Le carillon appelle au-dessus du sub. Retirer une frappe avant le retour. Ne déplacer ni le grave ni sa réponse filtrée.',
+    voice: 'chime',
+    pair: 'haze',
+    shade: 'rim',
+    hand: 'rim',
+    home: 61,
+    gain: 0.45,
+    gate: 2,
+    call: '3a',
+    answer: '1bd',
+    silence: [0, 2, 3, 4, 6, 7],
+    turns: [0, 3, 4, 6],
+    keys: ['space', 'pulse', 'ghost', 'dust', 'drift', 'veil', 'echo'],
+    breathe: ['rim', 'mask "<x x ~ ~ x x x ~>"'],
+    turn: ['rim', 'every 4 rev'],
+    push: ['rim', 'chunk 4 ply'],
+    echo: 'echo 2 3/16 .38',
+    move: 'off 3/16 4 .36',
+    split: '<A A B C A A B C>',
+    bridge: 'AB',
+    contour: [0, 0, 1, 1, 0, 2, 1, 0],
+    swing: 'Rim retourné toutes les quatre mesures'
+  },
+  gauteng: {
+    label: 'Gauteng',
+    detail: 'Private school amapiano',
+    thesis:
+      'Le piano dialogue avec l’anche. Attendre le log drum sans le doubler. Les congas répondent au clavier, puis se retirent.',
+    voice: 'reed',
+    pair: 'felt',
+    shade: 'chank',
+    hand: 'conga',
+    home: 59,
+    gain: 0.45,
+    gate: 3,
+    call: '259c',
+    answer: '169',
+    silence: [1, 3, 4, 6, 7],
+    turns: [0, 2, 4, 6],
+    keys: ['strum', 'answer', 'arch', 'dust', 'drift', 'pulse', 'steps'],
+    breathe: ['chank', 'mask "<x ~ x ~ x ~ x x>"'],
+    turn: ['conga', 'iter 4'],
+    push: ['conga', 'chunk 4 ply'],
+    echo: 'echo 1 3/16 .41',
+    move: 'off 1/8 2 .43',
+    split: '<A A B B A B B C>',
+    bridge: 'BC',
+    contour: [0, 0, 1, 1, 0, 2, 2, 0],
+    swing: 'Réponse de conga déplacée d’un temps'
+  },
+  sanJuan: {
+    label: 'San Juan',
+    detail: 'Perreo 2004',
+    thesis:
+      'Le coro laisse un trou pour les cuivres. Garder la caisse claire du dembow sur ses appuis et préparer une coupe brève.',
+    voice: 'vowel',
+    pair: 'brass',
+    shade: 'ping',
+    hand: 'conga',
+    home: 60,
+    gain: 0.55,
+    gate: 2,
+    call: '0369',
+    answer: '27ae',
+    silence: [1, 3, 5, 7],
+    turns: [0, 2, 3, 4],
+    keys: ['turn', 'clip', 'lift', 'pulse', 'roll', 'answer', 'drift'],
+    breathe: ['ping', 'mask "<x x ~ ~ x x x ~>"'],
+    turn: ['ping', 'every 4 stut'],
+    push: ['conga', 'every 8 roll'],
+    echo: 'echo 2 1/8 .32',
+    move: 'off 1/8 2 .43',
+    split: '<A B A B A B B C>',
+    bridge: 'A',
+    contour: [0, 1, 1, 2, 0, 2, 2, 0],
+    swing: 'Découpe du synthé en quatre appels'
+  },
+  vienna: {
+    label: 'Vienne',
+    detail: 'Dub downtempo',
+    thesis:
+      'L’orgue lu à rebours relie deux plans. Une mélodie aérienne revient en retard, la guitare se tait pour dégager sa trajectoire.',
+    voice: 'aerial',
+    pair: 'reel',
+    shade: 'chank',
+    hand: 'hat',
+    home: 58,
+    gain: 0.43,
+    gate: 5,
+    call: '29',
+    answer: '05b',
+    silence: [1, 2, 3, 4, 6, 7],
+    turns: [0, 2, 4, 6],
+    keys: ['space', 'tide', 'veil', 'ghost', 'walk', 'steps', 'echo'],
+    breathe: ['chank', 'mask "<~ x ~ x x ~ x ~>"'],
+    turn: ['chank', 'iter 8'],
+    push: ['hat', 'rarely ply'],
+    echo: 'echo 2 3/16 .32',
+    move: 'off 1/4 -2 .35',
+    split: '<A B A C A B A C>',
+    bridge: 'A',
+    contour: [0, 1, 0, 1, 0, 1, 2, 0],
+    swing: 'Déphasage progressif de la guitare'
+  },
+  detroit: {
+    label: 'Detroit',
+    detail: 'Techno bass',
+    thesis:
+      'Un code vocal bref répond à la FM. Les accents restent droits et laissent les deux voix graves s’imbriquer.',
+    voice: 'cipher',
+    pair: 'fm',
+    shade: 'prism',
+    hand: 'hat',
+    home: 53,
+    gain: 0.6,
+    gate: 2,
+    call: '025a',
+    answer: '16b',
+    silence: [1, 3, 4, 7],
+    turns: [0, 2, 3, 4],
+    keys: ['pulse', 'walk', 'roll', 'clip', 'answer', 'drift', 'dust', 'steps'],
+    breathe: ['fm', 'mask "<~ x ~ x ~ x x ~>"'],
+    turn: ['fm', 'every 4 rev'],
+    push: ['hat', 'chunk 4 ply'],
+    echo: 'echo 2 1/16 .34',
+    move: 'off 1/8 4 .36',
+    split: '<A B A B A B A C>',
+    bridge: 'B',
+    contour: [0, 2, 1, 2, 0, 2, 2, 0],
+    swing: 'Inversion rythmique de la FM'
+  },
+  nyDub: {
+    label: 'New York',
+    detail: 'Boogie dub',
+    thesis:
+      'Le clavinet répond aux cuivres par mesures entières. Conserver ensemble le piano anticipé et la basse au pouce.',
+    voice: 'brass',
+    pair: 'clav',
+    shade: 'conga',
+    hand: 'conga',
+    home: 57,
+    gain: 0.54,
+    gate: 3,
+    call: '035a',
+    answer: '16be',
+    silence: [1, 3, 5, 7],
+    turns: [0, 2, 4, 6],
+    keys: ['pulse', 'answer', 'lift', 'dust', 'ghost', 'drift', 'space'],
+    breathe: ['clav', 'mask "<x x x ~ x x x ~>"'],
+    turn: ['clav', 'every 4 rev'],
+    push: ['conga', 'every 8 roll'],
+    echo: 'echo 1 3/16 .35',
+    move: 'off 1/8 2 .39',
+    split: '<A B A B A B A B>',
+    bridge: 'B',
+    contour: [0, 1, 1, 2, 0, 1, 2, 0],
+    swing: 'Fin de la phrase de clavinet renversée'
+  }
+};
+  // Listen to the score, not the sound card. Interlock a single percussion with another
+// instrument by looking for vacancies, preserving the attack before a downbeat.
+function negativeSpace(ctx, data) {
+  const partner = {
+    roDub: 'wood',
+    bristolRoll: 'snare',
+    berlinArc: 'oxide',
+    ldnSoul: 'snare',
+    croydon: 'snare',
+    sanJuan: 'snare',
+    gauteng: 'bass',
+    nyDub: 'clav',
+    vienna: 'snare',
+    parisCut: 'chank',
+    detroit: 'fm'
+  }[ctx.r.style];
+  const voice = data.P.v.find(v => v.name === partner);
+  const perBar = ctx.r.style === 'roDub' || ctx.r.style === 'berlinArc' ? 2 : 3;
+  const bars = [];
+  for (let i = 0; i < 8; i++) {
+    const blocked = new Set(cyc(voice, data.P, ctx.age + i).map(e => Math.round(e.b * 16) % 16));
+    const target = stepsOf(i % 2 === 0 ? ctx.who.call : ctx.who.answer);
+    const points = [];
+    if (i < 7 || ctx.energy > 3)
+      for (let k = 0; k < Math.min(target.length, perBar); k++) {
+        const spot = (target[k] + (i % 4) * 3) % 16;
+        const place = [0, 1, -1, 2, -2, 3]
+          .map(d => (spot + 16 + d) % 16)
+          .find(t => t % 4 !== 0 && !blocked.has(t) && !points.some(([p]) => Math.abs(p - t) < 2));
+        if (place != null) points.push([place, k % 2 ? 'o' : 'x']);
+      }
+    bars.push(pattern(points));
+  }
+  return { notes: '<' + bars.join(' ') + '>', partner };
+}
+// Map three chord ranks to efficient paths through four harmonies.
+// Rank changes can leave a pitch fixed. A large leap is expensive, a complete drone too.
+function thread(ctx) {
+  const { r, who } = ctx,
+    scale = SC[r.mode],
+    base = register0({ kind: who.pair }) + pc(r.root);
+  const ranks = [-1, 0, 1, 2, 3, 4, 5];
+  const layers = r.chords.map(c => {
+    const d = scalePitch(scale, c),
+      root = base + ((((d + 6) % 12) + 12) % 12) - 6;
+    return ranks
+      .map(i => ({ i, n: root + scalePitch(scale, c + 2 * (((i % 3) + 3) % 3)) - d + Math.floor(i / 3) * 12 }))
+      .filter(o => o.n >= 48 && o.n <= 73);
+  });
+  let best = null;
+  // Bounded dynamic programming with an explicit cost for the last-to-first move.
+  const travel = (a, b) => Math.abs(a - b) + Math.max(0, Math.abs(a - b) - 4) * 4 + (a === b ? 0.35 : 0);
+  for (const first of layers[0]) {
+    let prev = [{ last: first, score: Math.abs(first.n - who.home) * 0.46, path: [first] }];
+    for (const layer of layers.slice(1))
+      prev = layer.map(
+        o =>
+          prev
+            .map(z => ({
+              last: o,
+              score: z.score + travel(z.last.n, o.n) + Math.abs(o.n - who.home) * 0.21,
+              path: [...z.path, o]
+            }))
+            .sort((a, b) => a.score - b.score)[0]
+      );
+    for (const result of prev) {
+      result.score += 0.8 * travel(result.last.n, first.n);
+      if (result.path.every(k => k.n === first.n)) result.score += 8;
+      if (!best || result.score < best.score) best = result;
+    }
+  }
+  const placement = stepsOf(who.answer);
+  const bars = best.path.flatMap(({ i }, j) => [
+    pattern(
+      [
+        [placement[0], i],
+        [placement.at(-1), i]
+      ],
+      3
+    ),
+    pattern([[placement[(j + 1) % placement.length], i]], 2)
+  ]);
+  return {
+    notes: '<' + bars.join(' ') + '>',
+    ranks: best.path.map(z => z.i),
+    pitches: best.path.map(z => z.n)
+  };
+}
+// Compare four reproducible calls in the actual interpreter. Prefer a short contour
+// with a small final jump, then answer it in the second half instead of looping forever.
+function contourWalk(ctx) {
+  const { r, who: p, salt0, q } = ctx;
+  let best = null;
+  for (let i = 0; i < 4; i++) {
+    const seed = 1 + Math.floor(salt(salt0, q, 79 + i) * 99998);
+    const notes = '<[0 ~ ~ 0] [~ 0 ~ ~] [0 ~ 0 ~] [~ ~ 0 ~]>';
+    const fx = 'walk 0..5/1 loop 4 seed ' + seed + ' add "<0 0 0 0 0 0 -2 0>"';
+    const P = compile('scale ' + r.root + ' ' + r.mode + '\n' + p.voice + ' "' + notes + '" ' + fx);
+    const line = Array.from({ length: 8 }, (_, b) =>
+      cyc(P.v[0], P, b).map(e => midi(e.v, P, P.v[0], 0))
+    ).flat();
+    const span = Math.max(...line) - Math.min(...line);
+    const steps = line.map((n, j) => Math.abs(n - line[(j + 1) % line.length]));
+    const score =
+      steps.reduce((s, d) => s + Math.max(0, d - 4) ** 2, 0) +
+      Math.abs(7 - span) +
+      steps.at(-1) * 0.6 +
+      Math.abs(4 - new Set(line).size);
+    if (!best || score < best.score) best = { score, notes, fx };
+  }
+  return best;
+}
+  const briefs = {
+    source: { name: 'Original', tilt: 0, detail: 'Le set existant, sans intervention supplémentaire.' },
+    deep: { name: 'Retenue', tilt: -1, detail: 'Moins d’attaques, davantage de silence entre les réponses.' },
+    story: {
+      name: 'Récit',
+      tilt: 0,
+      detail: 'Exposer une idée, l’éloigner puis la rappeler sur les accords du titre suivant.'
+    },
+    peak: {
+      name: 'Pression',
+      tilt: 1,
+      detail: 'Augmenter la tension par le rythme. Garder les respirations et le grave.'
+    }
+  };
+  const labels = {
+    leave: 'Sortie en creux',
+    text: 'Version originale',
+    rest: 'Laisser jouer',
+    blend: 'Transition protégée',
+    bridge: 'Entrée réservée',
+    end: 'Sortie réservée',
+    motif: 'Exposition',
+    reply: 'Réponse',
+    memory: 'Rappel',
+    lift: 'Relance',
+    turn: 'Déplacement',
+    breath: 'Respiration',
+    pulse: 'Rythme emprunté',
+    space: 'Miroir stéréo',
+    drift: 'Motif tournant',
+    tide: 'Ouverture',
+    steps: 'Réponse transposée',
+    dust: 'Accents légers',
+    echo: 'Écho pointé',
+    roll: 'Roulement',
+    ghost: 'Canon',
+    strum: 'Accord égrené',
+    walk: 'Marche bornée',
+    arch: 'Arpège',
+    clip: 'Fragment',
+    veil: 'Suspension',
+    answer: 'Accords partagés',
+    holes: 'Dans les silences',
+    thread: 'Voix commune',
+    bypass: 'Phrase conservée'
+  };
+  const policy = { brief: 'source', onIssue: null };
+  const hint = (state, why) => ({
+    state,
+    title: labels[state],
+    why,
+    changed: [],
+    tags: [],
+    motif: [],
+    patch: [],
+    origin: null
+  });
+  const profile = id => (Object.hasOwn(portraits, id) ? portraits[id] : null);
+  const cap = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
+
+  const salt = (seed, slot, k = 0) => {
+    let x = (seed ^ Math.imul(slot + 113, 0x85ebca6b) ^ Math.imul(k + 371, 0xc2b2ae35)) >>> 0;
+    x = Math.imul(x ^ (x >>> 16), 0x7feb352d);
+    x = Math.imul(x ^ (x >>> 15), 0x846ca68b);
+    return ((x ^ (x >>> 16)) >>> 0) / 4294967296;
+  };
+  function context(run, item, bar, brief) {
+    const { recipe: r, round, index } = item,
+      who = profile(r.style),
+      tracks = run.list.tracks;
+    const age = bar - item.start,
+      q = age / 8,
+      span = r.length / 8,
+      width = span / 8,
+      part = Math.floor(q / width);
+    const following = tracks[index + 1] ?? (run.repeat ? tracks[0] : null);
+    const frontier = span - (following ? overlap(following) / 8 : 1);
+    const start = Math.max(1, item.span / 8);
+    // Preserve the first subject of a contiguous family across keys and loops, never across genres.
+    let a = index;
+    while (a > 0 && tracks[a - 1].style === r.style) a--;
+    const original = setRecipe(run.list, tracks[a], 0);
+    const hooks = original.hook.filter(x => x !== null);
+    // Keep interval direction and recurrence but choose the degrees of the local scale.
+    const fingerprint = Array.from({ length: 4 }, (_, j) => {
+      const delta = hooks[j % hooks.length] - hooks[0];
+      return cap(delta, -5, 5);
+    });
+    if (fingerprint.every(v => v === 0)) fingerprint[1] = who.turns[1];
+    if (!fingerprint[1] && !fingerprint[2]) fingerprint[2] = 2;
+    const motifAt = Math.max(start, 2 * width);
+    const reprise = Math.min(6 * width, frontier - 1);
+    const e = item.energyTarget ?? r.energy,
+      t = briefs[brief].tilt,
+      role = index - a;
+    const arc = who.contour[part],
+      energy = cap(e + t + (arc - 1), 1, 5);
+    const salt0 = r.seed + round * 731 + role * 223;
+    const focus = role % 3 === 1 ? 1 : role % 3 === 2 ? -1 : 0;
+    return {
+      r,
+      who,
+      age,
+      q,
+      index,
+      span,
+      role,
+      following,
+      original,
+      origin: a,
+      round,
+      part,
+      start,
+      width,
+      frontier,
+      fingerprint,
+      motifAt,
+      reprise,
+      focus,
+      salt0,
+      energy,
+      brief
+    };
+  }
+  const cost = {
+    breath: -3,
+    veil: -2,
+    clip: -1,
+    pulse: 0,
+    turn: 0,
+    steps: 0,
+    drift: 0,
+    tide: 0,
+    strum: 0,
+    walk: 0,
+    answer: 0,
+    ghost: 1,
+    echo: 1,
+    space: 1,
+    arch: 1,
+    dust: 1,
+    roll: 2,
+    lift: 2
+  };
+  const rhythm = new Set(['holes', 'roll', 'lift', 'drift', 'dust', 'turn', 'pulse', 'clip']);
+  // Reconstruct the planned history from the score, never from reads of the scheduler.
+  // Repeated requests, CUE and rendering out of order must pick the same events.
+  function choices(ctx, pressure) {
+    const { q, span, start, part, frontier, who, role, motifAt, reprise, round, salt0, energy, brief } = ctx;
+    const decision = (kind, reason) => [kind, reason];
+    if (q >= span - 1) return [decision('end', 'Dernière phrase. Laisser la sortie au mixeur.')];
+    if (q === 0) return [decision('rest', 'Installer la pulsation et la couleur du titre.')];
+    if (q === motifAt)
+      return [
+        decision(
+          role || round ? 'memory' : 'motif',
+          role || round
+            ? 'Le motif du premier titre revient sur les accords d’ici.'
+            : 'Présenter le motif qui reliera les titres.'
+        )
+      ];
+    if (
+      ctx.r.style === 'roDub' &&
+      ctx.following?.style === 'roDub' &&
+      q === frontier - 1 &&
+      (role + round) % 2 === 1 &&
+      q > motifAt
+    )
+      return [
+        decision(
+          'leave',
+          'Avant le second relais, garder la pulsation et laisser s’éteindre les accords. La place est libre pour le titre suivant.'
+        )
+      ];
+    if (q === reprise && q >= motifAt + 2)
+      return [decision('reply', 'Reprendre le contour du thème avec un autre placement.')];
+    const recent = [];
+    let candidates = [];
+    for (let m = start; m <= q; m++) {
+      const stage = Math.floor(m / ctx.width),
+        arc = who.contour[stage],
+        inBreak = stage === 4;
+      const reserve = stage === 7 || m + 1 === frontier || (inBreak && m % ctx.width === 0);
+      // A new chord, silence and groove change do not have the same musical cost.
+      const drive = cap(energy + arc - 1 + (m === q ? pressure : 0), 1, 5);
+      const target = reserve ? -2 : drive - 3;
+      let keys = [
+        ...new Set([
+          ...who.keys,
+          'holes',
+          ...(['tine', 'felt', 'clav', 'brass'].includes(who.pair) ? ['thread'] : []),
+          'turn',
+          'lift',
+          'breath',
+          ...(inBreak ? ['veil'] : [])
+        ])
+      ];
+      if (m === motifAt || (m === reprise && m >= motifAt + 2)) {
+        recent.push('motif');
+        continue;
+      }
+      if (!reserve && m < q && salt(salt0, m, 8) < (brief === 'deep' ? 0.29 : 0.17)) {
+        recent.push('rest');
+        continue;
+      }
+      candidates = keys
+        .map((k, i) => {
+          const value = cost[k] ?? 0;
+          let rating =
+            1.62 * salt(salt0, m, i) + 0.4 * (who.keys.includes(k) ? 1 : 0) - 0.79 * Math.abs(target - value);
+          if (recent.slice(-3).includes(k)) rating -= 2.7;
+          if (recent.length && rhythm.has(k) && rhythm.has(recent.at(-1))) rating -= 0.86;
+          if (reserve && value > 0) rating -= 5;
+          if (m % ctx.width === ctx.width - 1 && [2, 3, 5].includes(stage) && rhythm.has(k)) rating += 0.55;
+          if (inBreak && ['tide', 'veil', 'walk', 'strum', 'space'].includes(k)) rating += 1.3;
+          if (motifAt - m === 1 && value < 0) rating += 0.8;
+          if (brief === 'peak' && stage === 6 && k === 'lift') rating += 1.3;
+          return { k, rating };
+        })
+        .sort((a, b) => b.rating - a.rating)
+        .map(o => o.k);
+      recent.push(candidates[0]);
+    }
+    if (
+      q !== start &&
+      !([4, 7].includes(part) || q + 1 === frontier) &&
+      salt(salt0, q, 8) < (brief === 'deep' ? 0.29 : 0.17)
+    )
+      return [decision('rest', 'Conserver un repère avant le prochain changement.')];
+    return candidates
+      .slice(0, 3)
+      .map(k =>
+        decision(
+          k,
+          part === 4
+            ? 'Créer un vide au milieu du morceau.'
+            : q + 1 === frontier || part === 7
+              ? 'Préparer le relais sans charger le mix.'
+              : pressure < 0
+                ? 'La phrase est déjà dense. Faire de la place.'
+                : energy >= 4
+                  ? 'Renforcer le mouvement sans monter le master.'
+                  : energy < 3
+                    ? 'Laisser de la place au motif suivant.'
+                    : 'Changer un seul rôle et garder la pulsation.'
+        )
+      );
+  }
+  const colorTag = {
+    lift: 'chunk',
+    pulse: 'struct',
+    dust: 'rarely',
+    roll: 'roll',
+    drift: 'iter',
+    strum: 'strum',
+    ghost: 'off',
+    echo: 'echo',
+    space: 'jux',
+    walk: 'walk',
+    arch: 'arp',
+    answer: 'follow',
+    tide: 'cut',
+    veil: 'form',
+    breath: 'mask',
+    clip: 'half',
+    steps: 'add'
+  };
+  // Quote the first theme using today's harmony. Silence and accents belong to the destination style.
+  function subject(ctx, answer) {
+    const { r, who, fingerprint: f, role, round } = ctx,
+      sc = SC[r.mode],
+      pc0 = pc(r.root);
+    const reg = register0({ kind: who.voice }),
+      floor = who.home - reg - pc0;
+    const pickup = role % 2 === 1 || round % 2 === 1;
+    const bars = [];
+    for (let b = 0; b < 8; b++) {
+      if (who.silence.includes(b)) {
+        bars.push('[~]');
+        continue;
+      }
+      const chord = r.chords[b >> 1],
+        turn = answer || b >= 4;
+      const grid = stepsOf(turn ? who.answer : who.call);
+      const target = turn && b >= 4 ? who.turns[1] : 0;
+      const anchor = register(sc, chord + target, floor - 3);
+      const voiced = grid.map((t, i) => {
+        const j = i % 4,
+          late = turn && i === grid.length - 1;
+        const offset = late ? (pickup ? who.turns[1] : 0) : turn && i === 1 ? -f[j] : f[j];
+        let d = anchor + offset;
+        // Avoid an accidental leap into a different instrument register.
+        const pitch = () => reg + pc0 + scalePitch(sc, d);
+        while (pitch() > who.home + 14) d -= sc.length;
+        while (pitch() < who.home - 7) d += sc.length;
+        return [t, d];
+      });
+      bars.push(pattern(voiced, who.gate));
+    }
+    return '<' + bars.join(' ') + '>';
+  }
+  function rewrite(data, ctx, state, why) {
+    const { who: p, r, energy, brief } = ctx,
+      raw = data.code.split('\n'),
+      prefix = [],
+      shift = {},
+      changed = new Set(),
+      tags = new Set(),
+      edits = [];
+    const find = voice => {
+      const v = data.P.v.find(v => v.kind === voice);
+      if (!v || ['kick', 'bass', 'snare', 'clap', 'throat'].includes(v.kind) || (v.p.slice && v.kind !== 'hat'))
+        throw Error('voix protégée ' + voice);
+      if (r.style === 'nyDub' && voice === 'tine') throw Error('anticipation protégée');
+      return v;
+    };
+    function put(voice, fx, { notes, gain, db = 0, cut } = {}) {
+      const v = find(voice);
+      let line = raw[v.line];
+      if (!line.startsWith(v.name + ' "')) throw Error('ligne non reconnue');
+      if (notes != null) line = line.replace(/"[^"]*"/, () => '"' + notes + '"');
+      const param = (key, value) => {
+        const re = new RegExp(' ' + key + ' (?:"[^"]*"|\\S+)');
+        line = re.test(line) ? line.replace(re, () => ' ' + key + ' ' + value) : line + ' ' + key + ' ' + value;
+      };
+      if (gain != null) param('gain', gain);
+      if (cut != null) param('cut', cut);
+      raw[v.line] = line + (fx ? ' ' + fx : '');
+      changed.add(voice);
+      shift[v.name] = db;
+      edits.push(voice + '  ' + (fx || (cut ? 'cut ' + cut : 'motif écrit')));
+      for (const op of [
+        'chunk',
+        'roll',
+        'rarely',
+        'iter',
+        'struct',
+        'off',
+        'echo',
+        'walk',
+        'add',
+        'jux',
+        'follow',
+        'arp',
+        'strum',
+        'mask',
+        'in',
+        'loop'
+      ])
+        if ((' ' + fx + ' ').includes(' ' + op + ' ')) tags.add(op === 'in' ? 'form' : op);
+      if (cut != null) tags.add('cut');
+    }
+    const close = () => {
+      put(p.breathe[0], p.breathe[1], { db: -0.8 });
+    };
+    const silence = () => {
+      prefix.push('form "' + p.split + '"');
+      put(p.pair, 'in ' + p.bridge, { db: -0.72 });
+    };
+    const strong = brief === 'peak',
+      gentle = brief === 'deep';
+    let annotation = '';
+    if (['motif', 'memory', 'reply'].includes(state)) {
+      const reply = state === 'reply',
+        motif = subject(ctx, reply);
+      const fx = gentle ? '' : reply ? p.move : state === 'memory' && ctx.role % 2 === 0 ? p.echo : '';
+      put(p.voice, fx, { notes: motif, gain: p.gain, db: fx ? -1.35 : 0 });
+      if (r.style === 'nyDub' || r.style === 'sanJuan' || (strong && reply)) silence();
+      else if (!reply) close();
+      else if (gentle) close();
+      tags.add('motif');
+    } else if (state === 'leave') {
+      put('dub', 'mask "<x x x ~ ~ ~ ~ ~>"');
+      put('wood', 'mask "<x x x x ~ ~ ~ ~>"');
+    } else if (state === 'breath') close();
+    else if (state === 'veil') silence();
+    else if (state === 'turn') put(...p.turn);
+    else if (state === 'lift') put(...p.push, { db: -0.9 });
+    else if (state === 'holes') {
+      const fit = negativeSpace(ctx, data);
+      put(p.hand, '', { notes: fit.notes, db: -0.75 });
+      tags.add('holes');
+      annotation = 'Répondre à ' + fit.partner + ' en évitant ses attaques à la double croche.';
+    } else if (state === 'thread') {
+      const path = thread(ctx);
+      prefix.push('chords "<' + r.chords.flatMap(d => [d, d]).join(' ') + '>"');
+      put(p.pair, 'follow', { notes: path.notes, db: -0.84 });
+      tags.add('thread');
+      annotation = 'Lier les accords en limitant les sauts · MIDI ' + path.pitches.join(' → ');
+    } else if (state === 'pulse') {
+      const rhythm =
+        r.style === 'gauteng'
+          ? 'x(5,16,2)'
+          : r.style === 'detroit'
+            ? 'x(7,16,1)'
+            : r.style === 'sanJuan'
+              ? 'x(5,16,3)'
+              : r.style === 'berlinArc'
+                ? 'x(3,16,1)'
+                : 'x(5,16,1)';
+      put(p.hand, 'struct "' + rhythm + '"', { notes: 'x', db: -1.4 });
+    } else if (state === 'space') put(p.voice, 'jux rev', { db: -2.5 });
+    else if (state === 'drift') put(p.hand, 'iter ' + (r.style === 'roDub' || r.style === 'berlinArc' ? 8 : 4));
+    else if (state === 'steps') put(p.voice, 'add "<0 0 0 2 0 0 0 -2>"');
+    else if (state === 'dust')
+      put(p.hand, 'rarely ply seed ' + (1 + Math.floor(salt(ctx.salt0, ctx.q, 12) * 99998)), { db: -1 });
+    else if (state === 'roll') put(p.hand, 'every 8 roll', { db: -1.12 });
+    else if (state === 'ghost') put(p.voice, p.move, { db: -1.45 });
+    else if (state === 'echo') put(p.voice, p.echo, { db: -1.68 });
+    else if (state === 'tide')
+      put(p.pair, '', {
+        cut:
+          (r.style === 'berlinArc' ? '420..2800' : r.style === 'parisCut' ? '620..5900' : '700..3850') +
+          '/8:up',
+        db: -0.75
+      });
+    else if (state === 'clip') put(p.pair, 'every 2 half');
+    else if (state === 'strum') put(p.pair, 'strum .36');
+    else if (state === 'walk') {
+      const winner = contourWalk(ctx);
+      put(p.voice, winner.fx, { notes: winner.notes, gain: p.gain, db: -1 });
+      annotation = 'Quatre lignes comparées. Retour modifié à la septième mesure.';
+    } else if (state === 'arch' || state === 'answer') {
+      if (!['tine', 'felt', 'clav', 'fm', 'brass'].includes(p.pair)) throw Error('rôle harmonique');
+      const progression = r.chords.flatMap(d => [d, d]).join(' ');
+      prefix.push('chords "<' + progression + '>"');
+      // Single ranks for clav, FM and brass. Full harmony stays on the piano.
+      if (state === 'arch')
+        put(p.pair, 'follow arp updown 6', { notes: '<[~ x] ~ [~ x] [~ ~ ~ x]>', db: -1.2 });
+      else put(p.pair, 'follow', { notes: '<[~ 1 ~ 2] [~ ~ 1 ~] [~ 2 ~ 1] [~ ~ 0 2]>', db: -0.77 });
+    } else throw Error('geste inconnu');
+    if (r.style === 'nyDub' && changed.has('clav') && !changed.has('brass')) {
+      const brass = data.P.v.find(v => v.kind === 'brass'),
+        clav = find('clav');
+      const mute = Array.from({ length: 8 }, (_, j) => (cyc(brass, data.P, ctx.age + j).length ? '~' : 'x'));
+      if (!raw[clav.line].includes(' mask ')) {
+        raw[clav.line] += ' mask "<' + mute.join(' ') + '>"';
+        tags.add('mask');
+      }
+    }
+    const code = prefix.concat(raw).join('\n');
+    const P = compile(code);
+    P.offset = data.P.offset;
+    const mix = { ...data.mix };
+    for (const [voice, db] of Object.entries(shift))
+      mix[voice] = { ...mix[voice], db: cap(mix[voice].db + db, -60, 6) };
+    const trace = {
+      ...hint(state, annotation || why),
+      title: state === 'turn' ? p.swing : labels[state],
+      changed: [...changed],
+      tags: [...tags],
+      patch: prefix.concat(edits),
+      origin: ctx.origin,
+      motif: tags.has('motif') ? ctx.fingerprint : [],
+      energy
+    };
+    return { ...data, code, P, mix, trace };
+  }
+
+  // No waveform analysis on the audio clock. Inspect the committed score at the exact
+  // playback offset, including swing, and keep one safe copy of the source phrase.
+  function scan(P, age, only = null) {
+    const totals = Array(8).fill(0),
+      stats = Object.create(null);
+    for (const v of P.v) {
+      if (only && !only.includes(v.name)) continue;
+      let count = 0,
+        hash = 0,
+        min = 999,
+        max = 0;
+      for (let b = 0; b < 8; b++) {
+        const attacks = cyc(v, P, age + b);
+        totals[b] += attacks.length;
+        for (const e of attacks) {
+          const pitch = SY.includes(v.kind) ? midi(e.v, P, v, Math.round(v.p.oct?.(age + b + e.b) ?? 0)) : 0;
+          if (!(e.d > 0 && e.b >= 0 && e.b < 1 && Number.isFinite(pitch) && pitch >= 0 && pitch <= 127))
+            throw Error('événement hors limites');
+          if (pitch) {
+            min = Math.min(min, pitch);
+            max = Math.max(max, pitch);
+          }
+          hash =
+            (Math.imul(hash, 31) +
+              Math.round(e.b * 49152) +
+              pitch * 11 +
+              b * 5 +
+              Math.round(100 * (e.velocity ?? 1))) |
+            0;
+          count++;
+        }
+      }
+      stats[v.name] = { count, hash, min, max };
+    }
+    return { stats, totals, sum: totals.reduce((a, b) => a + b, 0) };
+  }
+  function accept(before, after, source, age) {
+    const t = after.trace,
+      delta = scan(after.P, age, t.changed),
+      totals = source.totals.slice();
+    if (after.P.bpm !== before.P.bpm || after.P.offset !== before.P.offset || after.P.v.length !== 8)
+      throw Error('horloge incompatible');
+    if (
+      after.P.v.some(
+        (v, j) => v.name !== before.P.v[j].name || (!t.changed.includes(v.name) && v.raw !== before.P.v[j].raw)
+      )
+    )
+      throw Error('distribution modifiée');
+    const prior = scan(before.P, age, t.changed);
+    for (let b = 0; b < 8; b++) {
+      totals[b] += delta.totals[b] - prior.totals[b];
+      if (totals[b] < 1 || totals[b] > Math.max(54, source.totals[b] + 7) || totals[b] > 80) return false;
+    }
+    if (!delta.sum || delta.sum - prior.sum > Math.max(17, 0.18 * source.sum)) return false;
+    if (
+      t.changed.some(
+        name =>
+          delta.stats[name].count &&
+          delta.stats[name].max &&
+          (delta.stats[name].min < 40 || delta.stats[name].max > 91)
+      )
+    )
+      return false;
+    if (t.motif.length && !delta.stats[t.changed[0]].count) return false;
+    if (
+      !t.changed.some(
+        name => delta.stats[name].hash !== source.stats[name].hash || (t.tags.includes('cut') && prior.sum)
+      )
+    )
+      return false;
+    t.before = source.sum;
+    t.after = source.sum + delta.sum - prior.sum;
+    return true;
+  }
+  function qualify(run, item, bar, data, brief, blending) {
+    const preserve = (state, why) => ({ ...data, trace: hint(state, why) });
+    if (brief === 'source' || !profile(item.recipe.style)) return preserve('text', 'Écriture d’origine.');
+    if (blending) return preserve('blend', 'Les deux platines suivent leur transition. Aucun ajout.');
+    if (run.active === false || (run.join && bar < run.join.until) || data.age < 0 || data.age % 8)
+      return preserve('bridge', 'La main reste au DJ.');
+    const ctx = context(run, item, bar, brief);
+    const stats = scan(data.P, ctx.age);
+    const pressure = stats.sum > 204 ? -1 : stats.sum < 104 ? 1 : 0;
+    const pool = choices(ctx, pressure);
+    for (const [kind, why] of pool) {
+      if (kind === 'rest' || kind === 'end') return preserve(kind, why);
+      const modified = rewrite(data, ctx, kind, why);
+      if (accept(data, modified, stats, ctx.age)) return modified;
+    }
+    return preserve('rest', 'La proposition était trop dense, inaudible ou hors du registre prévu.');
+  }
+  function direct(run, item, bar, data, brief = policy.brief, blending = false) {
+    if (!data || brief === 'source' || !profile(item.recipe.style) || run.active === false) return data;
+    let result;
+    try {
+      if (!Object.hasOwn(briefs, brief)) throw Error('intention inconnue');
+      result = qualify(run, item, bar, data, brief, blending);
+    } catch (e) {
+      // Never abort makeBar for an optional transformation.
+      result = { ...data, trace: hint('bypass', String(e.message)) };
+      if (policy.onIssue) policy.onIssue(result.trace.why);
+    }
+    if (result.trace) {
+      result.trace.brief = brief;
+      result.P.art = result.trace;
+    }
+    return result;
+  }
+  function inspect(list, index, q, brief = policy.brief, round = 0) {
+    const run = { list, active: true, entries: setTimeline(list, 0, 0, 0, round) };
+    const item = run.entries[index];
+    const age = 8 * q,
+      bar = item.start + age,
+      base = writeSetPhrase(item, bar),
+      here = locateSet(run, bar);
+    const mixed = here.item !== item || here.blending;
+    const result = direct(run, item, bar, { ...base, P: { ...base.P } }, brief, mixed);
+    return { item, base, result, bar, age, mixed, trace: result.trace ?? hint('text', 'Écriture d’origine.') };
+  }
+  return { briefs, policy, portraits, labels, direct, inspect, scan };
+})();
+const daShowcase = Object.hasOwn(artDirection.briefs, demoQuery.get('direction')) ||
+  !!document.querySelector('meta[name="tripudium-regie"]');
+
+const demoStyle = Object.hasOwn(studies, demoQuery.get('ecoute')) ? demoQuery.get('ecoute') : daShowcase ? 'roDub' : null;
 function openDemo() {
   const spec = studies[demoStyle],
     long = demoQuery.get('long') === '1';
@@ -21529,5 +23164,728 @@ function boot() {
   fpsStart = performance.now();
   requestAnimationFrame(frame);
 }
+// A visual subject, its space, its response. Keep the current visual throughout
+// an incoming phrase, until the deck the audience hears has actually changed.
+const daImage = (() => {
+  const looks = {
+    roDub: ['ondes', 'moire', 'orbite', 'glacier', 'bleu', 'Ondes, trame et anneau'],
+    ldnSoul: ['orbite', 'ondes', 'flux', 'rose', 'bleu', 'Anneaux et traînées de lumière'],
+    parisCut: ['kaleido', 'moire', 'damier', 'ambre', 'rose', 'Facettes et découpe chaude'],
+    berlinArc: ['tunnel', 'ondes', 'moire', 'bleu', 'glacier', 'Profondeur et strates froides'],
+    bristolRoll: ['flux', 'orbite', 'kaleido', 'lime', 'glacier', 'Flux brisé et prismes'],
+    croydon: ['orbite', 'moire', 'tunnel', 'rouge', 'bleu', 'Centre fixe et profondeur'],
+    gauteng: ['ondes', 'orbite', 'kaleido', 'jaune', 'ambre', 'Cercles et éventail doré'],
+    sanJuan: ['damier', 'ondes', 'flux', 'rouge', 'ambre', 'Coupe en diagonale'],
+    vienna: ['moire', 'ondes', 'orbite', 'rose', 'ambre', 'Trame lente et contrechamp'],
+    detroit: ['damier', 'tunnel', 'moire', 'lime', 'blanc', 'Grille et signal'],
+    nyDub: ['kaleido', 'orbite', 'flux', 'rose', 'jaune', 'Reflets chauds et volutes']
+  };
+  const control = { linked: true, manual: false };
+  let last = null,
+    previousFocus = null;
+  const musical = new Set(['motif', 'memory', 'reply']);
+  const thin = new Set(['leave', 'breath', 'veil', 'space', 'clip', 'end']);
+  const high = new Set(['turn', 'dust', 'lift', 'pulse', 'roll', 'holes', 'drift']);
+  function cueFor(id, kind, part = 1) {
+    const s = looks[id];
+    if (!s) return null;
+    let k = musical.has(kind) ? 1 : thin.has(kind) || part === 4 ? 2 : high.has(kind) || part === 6 ? 3 : 0;
+    const mode = s[k === 2 ? 1 : k === 3 ? 2 : 0],
+      pal = k === 0 || k === 2 || (k === 3 && part === 6) ? s[4] : s[3];
+    return { mode, pal, role: k, scene: TITLES[VIS.indexOf(mode)], detail: s[5] };
+  }
+  function active() {
+    return control.linked && artDirection.policy.brief !== 'source' && isDirecting();
+  }
+  function select(run, focus, bar, side, blending) {
+    if (!active()) return false;
+    if (!focus || locked || blackout || wallGrid || cue || control.manual) return true;
+    const deck = onDeck(side);
+    if (deck.origin !== focus || !deck.P) return true;
+    if (blending && previousFocus === focus) return true;
+    if (last === deck.P && previousFocus === focus) return true;
+    const style = focus.recipe.style,
+      part = phraseAt(focus.recipe, Math.floor(Math.max(0, bar - focus.start) / 8)).part;
+    const picture = cueFor(style, deck.P.art?.state, part);
+    last = deck.P;
+    previousFocus = focus;
+    run.visual = focus;
+    if (!picture) return false;
+    // Use exactly the renderer and fades consumed by the existing Windows bridge.
+    if (vis.mode !== picture.mode || vis.pal !== picture.pal) setVisual(picture.mode, picture.pal, false);
+    return true;
+  }
+  function setLink(on) {
+    control.linked = on;
+    control.manual = false;
+    last = previousFocus = null;
+    if (showRun) showRun.visual = null;
+  }
+  function take() {
+    if (active()) {
+      control.manual = true;
+    }
+  }
+  function packet() {
+    const side = masterSide(),
+      deck = onDeck(side),
+      entry = deck?.origin;
+    const id = entry?.recipe.style,
+      trace = deck?.P?.art,
+      age = deck?.age || 0;
+    const bpm = live?.P?.bpm || 120,
+      now = R?.x?.currentTime ?? 0;
+    const playhead =
+      playing && mark ? mark.c + clamp((now - (R.x.outputLatency || 0) - mark.t) / mark.dur, 0, 1) : 0;
+    const picture = entry ? cueFor(id, trace?.state, phraseAt(entry.recipe, Math.floor(age / 8)).part) : null;
+    const auto = Number(
+      !!(active() && playing && !locked && !control.manual && !blackout && !cue && !wallGrid)
+    );
+    const blend = Number(!!(showRun && isDirecting() && locateSet(showRun, playhead).blending));
+    return {
+      bpm,
+      bar: Math.floor(playhead),
+      phase: playhead % 1,
+      phrase: (playhead % 8) / 8,
+      deck: side,
+      cross,
+      blend,
+      style: 1 + Object.keys(looks).indexOf(id),
+      role: auto && !blend ? (picture?.role ?? 0) : 0,
+      motif: Number(auto && !blend && musical.has(trace?.state)),
+      drive: (entry?.energyTarget ?? entry?.recipe.energy ?? 0) / 5,
+      auto,
+      black: Number(blackout || wallGrid || !playing || vis.mode === 'noir'),
+      running: Number(playing),
+      mode: VIS.indexOf(vis.mode),
+      palette: Object.keys(PAL).indexOf(vis.pal)
+    };
+  }
+  return { cueFor, select, take, control, setLink, packet, active };
+})();
+const daUI = (() => {
+  const D = artDirection,
+    V = daImage,
+    dlg = $('daDlg'),
+    profiles = D.portraits,
+    cityIds = Object.keys(profiles);
+  let id = 'roDub',
+    deck = 0,
+    q = 4,
+    list = null,
+    rows = [],
+    picked = null,
+    player = null,
+    ref = 1,
+    visual = null,
+    renderer,
+    frameId,
+    lastFrameTime = 0,
+    prepared = false;
+  const palette = ['#bafa56', '#73caff', '#b496fb', '#7a8290', '#536175'];
+  const msg = (s, bad = false) => {
+    putText('daMsg', s);
+    $('daMsg').style.color = bad ? '#ffbc95' : '';
+  };
+  function markButtons(group, n) {
+    [...$(group).children].forEach((b, j) => b.setAttribute('aria-pressed', String(n === j)));
+  }
+  function color(row) {
+    const state = row.trace.state;
+    return palette[
+      row.mixed
+        ? 3
+        : row.trace.motif.length
+          ? 0
+          : ['leave', 'breath', 'veil', 'clip', 'end'].includes(state)
+            ? 2
+            : row.trace.changed.length
+              ? 1
+              : 4
+    ];
+  }
+  function nameOf(entry) {
+    return titleOf(entry.recipe);
+  }
+  function screen(row) {
+    const p = row.result.P,
+      v = V.cueFor(row.item.recipe.style, row.trace.state, phraseAt(row.item.recipe, row.age / 8).part);
+    visual =
+      $('daVideo').value === 'on' && $('daBrief').value !== 'source' && !row.mixed && v
+        ? v
+        : { mode: p.visu, pal: p.pal, scene: TITLES[VIS.indexOf(p.visu)] };
+    putText('daCaption', visual.scene + ' · ' + visual.pal);
+  }
+  function paint(time) {
+    if (!dlg.open) return;
+    frameId = requestAnimationFrame(paint);
+    if (time - lastFrameTime < 66) return;
+    lastFrameTime = time;
+    if (player && player.started) {
+      const n = Math.max(0, player.x.currentTime - player.started) / player.duration;
+      $('daClock').firstElementChild.style.width = (100 * (n % 1)).toFixed(2) + '%';
+    }
+    if (!visual || !renderer) return;
+    const live = dlg.hasAttribute('data-live');
+    const v = live ? vis : visual;
+    renderer(time, 416, 232, plain, false, {
+      mode: live && blackout ? 'noir' : v.mode,
+      pal: v.pal,
+      t: calm ? 2.51 : live ? phase : time / 2800
+    });
+  }
+  function stop() {
+    const p = player;
+    if (p) {
+      player = null;
+      if (p.bus) p.bus.gain.setTargetAtTime(0, p.x.currentTime, 0.008);
+      setTimeout(() => p.x.close().catch(() => {}), 60);
+    }
+    putText('daHear', '▶ Écouter');
+    $('daClock').firstElementChild.style.width = '0%';
+  }
+  // Prepare both alternatives with identical time, noise seed and nominal master.
+  async function render(row, which, master = 0.76) {
+    const d = which ? row.result : row.base,
+      P = d.P,
+      sec = 240 / P.bpm;
+    const ctx = new OfflineAudioContext(2, Math.ceil(48000 * (0.025 + 8 * sec + 0.35)), 48000);
+    const unit = mk(ctx, row.item.recipe.seed);
+    unit.vol.gain.value = master;
+    syncEcho(unit, P.bpm, 0);
+    setGains(P, d.mix, 0, true, unit);
+    for (let i = 0; i < 8; i++) {
+      for (const v of P.v)
+        for (const e of cyc(v, P, row.age + i)) {
+          hit(unit, P, v, e, 0.025 + (i + e.b) * sec, sec, row.age + i + e.b, bus(v, unit));
+        }
+    }
+    return ctx.startRendering();
+  }
+  function compare(n) {
+    ref = n;
+    markButtons('daToggle', n);
+    if (player?.channels)
+      player.channels.forEach((g, i) => g.gain.setTargetAtTime(i === ref ? 1 : 0, player.x.currentTime, 0.01));
+  }
+  async function hear() {
+    if (player) {
+      stop();
+      msg('Écoute arrêtée.');
+      return;
+    }
+    if (playing || starting || !picked || picked.mixed) return;
+    let p;
+    try {
+      const x = new AudioContext();
+      p = player = { x };
+      const row = picked;
+      putText('daHear', '■ Arrêter');
+      msg('Préparation des deux versions en local…');
+      await x.resume();
+      const a = await render(row, 0);
+      if (player !== p) return;
+      const b = await render(row, 1);
+      if (player !== p || !dlg.open || playing || starting) {
+        if (player === p) stop();
+        return;
+      }
+      const duration = (p.duration = (8 * 240) / list.bpm);
+      const bus = (p.bus = x.createGain());
+      bus.gain.value = +$('daVol').value;
+      bus.connect(x.destination);
+      const start = (p.started = x.currentTime + 0.064);
+      p.channels = [a, b].map((buf, i) => {
+        // Short fades at the isolated loop boundary. Live transitions use the normal scheduler.
+        for (let k = 0; k < 2; k++) {
+          const y = buf.getChannelData(k),
+            head = Math.round(0.025 * buf.sampleRate),
+            end = head + Math.round(duration * buf.sampleRate);
+          for (let j = 0; j < 295; j++) {
+            y[head + j] *= j / 295;
+            y[end - 1 - j] *= j / 295;
+          }
+        }
+        const v = x.createBufferSource(),
+          level = x.createGain();
+        v.buffer = buf;
+        v.loop = true;
+        v.loopStart = 0.025;
+        v.loopEnd = 0.025 + duration;
+        level.gain.value = i === ref ? 1 : 0;
+        v.connect(level).connect(bus);
+        v.start(start, 0.025);
+        return level;
+      });
+      msg('Les deux versions tournent ensemble. Bascule entre Original et Dirigé pour les comparer.');
+    } catch (e) {
+      if (player === p) {
+        stop();
+        msg('Écoute indisponible · ' + e.message, true);
+      }
+    }
+  }
+  function choose(k) {
+    stop();
+    q = k;
+    const row = (picked = rows[k]),
+      t = row.trace,
+      part = phraseAt(row.item.recipe, k).part;
+    markButtons('daRibbon', k);
+    dlg.style.setProperty('--signal', color(row));
+    screen(row);
+    putText(
+      'daPosition',
+      'Mes. ' +
+        (k * 8 + 1) +
+        '–' +
+        (k * 8 + 8) +
+        '   /   ' +
+        studies[id].sections[part] +
+        '   /   ' +
+        (t.changed.join(' + ') || 'Ensemble')
+    );
+    putText('daAction', t.title);
+    putText('daReason', t.why);
+    putText(
+      'daRecipe',
+      t.patch.join('   ·   ') ||
+        (row.mixed
+          ? 'Écoute le passage sur les deux platines dans le set.'
+          : 'Aucun traitement supplémentaire.')
+    );
+    $('daHear').disabled = row.mixed || playing;
+    $('daB').disabled = !t.changed.length;
+    compare(t.changed.length ? 1 : 0);
+    msg(
+      row.mixed
+        ? 'Le fondu complet reste sous le contrôle du mixeur.'
+        : t.motif.length
+          ? 'Motif du titre ' +
+            pad(t.origin + 1) +
+            '  ·  contour en degrés  ' +
+            t.motif.map(n => (n > 0 ? '+' + n : n)).join(' / ')
+          : D.briefs[$('daBrief').value].detail
+    );
+  }
+  function selectTrack(i) {
+    deck = i;
+    markButtons('daTracks', i);
+    rows = Array.from({ length: list.length / 8 }, (_, k) => D.inspect(list, i, k, $('daBrief').value));
+    const entry = rows[0].item;
+    const counts = rows.map(({ result, age }) => D.scan(result.P, age).sum);
+    const maximum = Math.max(1, ...counts);
+    putText(
+      'daWhich',
+      pad(i + 1) + '  ' + nameOf(entry) + '  ·  ' + entry.recipe.root.toUpperCase() + ' ' + entry.recipe.mode
+    );
+    putText('daTotal', list.length + ' mesures  /  set ' + setClock(setBars(list), list.bpm));
+    const root = $('daRibbon');
+    root.style.setProperty('--count', rows.length);
+    root.classList.toggle('daLong', rows.length > 16);
+    root.replaceChildren(
+      ...rows.map((row, k) => {
+        const b = document.createElement('button'),
+          fill = document.createElement('i'),
+          n = document.createElement('span');
+        b.style.setProperty('--t', color(row));
+        b.style.setProperty('--fill', Math.max(5, Math.round((83 * counts[k]) / maximum)) + '%');
+        n.textContent = k + 1;
+        b.append(fill, n);
+        b.title =
+          'Mesures ' +
+          (8 * k + 1) +
+          '–' +
+          (8 * k + 8) +
+          ' · ' +
+          row.trace.title +
+          ' · ' +
+          counts[k] +
+          ' attaques';
+        b.setAttribute('aria-label', b.title);
+        b.onclick = () => choose(k);
+        return b;
+      })
+    );
+    choose(Math.min(rows.length - 1, q));
+  }
+  function headline(id) {
+    if (!profiles[id]) return;
+    const p = profiles[id],
+      s = studies[id];
+    putText('daCity', p.label);
+    putText('daKicker', s.bpm + ' BPM  /  ' + p.detail);
+    putText('daManifesto', p.thesis);
+  }
+  function prepare(reset = true, current = null) {
+    const n = +$('daLength').value,
+      spec = studies[id];
+    stop();
+    headline(id);
+    markButtons('daChoices', cityIds.indexOf(id));
+    $('daStyle').value = id;
+    if (reset) {
+      deck = 0;
+      $('daSeed').value = spec.demo ?? 541;
+    }
+    const seed = Math.max(1, Math.min(999999, Math.round(+$('daSeed').value || 1)));
+    $('daSeed').value = seed;
+    list = current ? structuredClone(current) : buildSet(id, n, spec.bpm, n === 8 ? spec.length : 128, seed, 'wave');
+    const titles = setTimeline(list, 0, 0);
+    $('daTracks').replaceChildren(
+      ...titles.map((entry, i) => {
+        const b = document.createElement('button'),
+          l = document.createElement('div');
+        l.textContent = pad(i + 1) + '  ' + nameOf(entry);
+        b.append(l);
+        b.title = l.textContent;
+        b.onclick = () => selectTrack(i);
+        return b;
+      })
+    );
+    q = list.length / 32;
+    selectTrack(Math.min(deck, n - 1));
+    prepared = true;
+  }
+  function load() {
+    if (playing || starting || !list || isDirecting()) return false;
+    if (pend || queuedB || auto || dirtyB || ta.value !== live.code) {
+      msg('Un brouillon ou une modification est en attente dans la régie.', true);
+      return false;
+    }
+    stop();
+    for (const [k, v] of Object.entries({
+      setRoute: id,
+      setArc: 'wave',
+      setLength: list.length,
+      setCount: list.tracks.length,
+      setSeed: +$('daSeed').value,
+      setTempo: list.bpm
+    })) {
+      $(k).value = v;
+    }
+    applyChoice();
+    loadSetList(list);
+    return true;
+  }
+  function report() {
+    const plan = structuredClone(list);
+    const timeline = plan.tracks.flatMap((_, i) =>
+      Array.from({ length: plan.length / 8 }, (_, k) => {
+        const p = D.inspect(plan, i, k, $('daBrief').value),
+          t = p.trace;
+        return {
+          titre: i + 1,
+          mesureLocale: k * 8 + 1,
+          mesureSet: p.bar + 1,
+          repere: t.title,
+          raison: t.why,
+          voix: t.changed,
+          vocabulaire: t.tags,
+          motif: t.motif,
+          traitement: t.patch,
+          image:
+            p.mixed || $('daVideo').value !== 'on' || $('daBrief').value === 'source'
+              ? null
+              : V.cueFor(id, t.state, phraseAt(p.item.recipe, k).part)
+        };
+      })
+    );
+    return {
+      format: 'tripudium-direction-1',
+      revision: '12c4dba',
+      scene: id,
+      graine: +$('daSeed').value,
+      intention: $('daBrief').value,
+      imageLiee: $('daVideo').value === 'on',
+      plan,
+      timeline
+    };
+  }
+  function show(run, bar, item, blending, held) {
+    if (!document.documentElement.dataset.da) return;
+    const deckNow = onDeck(masterSide()),
+      t = deckNow?.P?.art;
+    const state = held ? 'Manuel' : blending ? 'Transition' : (t?.title ?? 'Version originale');
+    const tag = deckNow?.origin?.recipe?.style;
+    $('liveState').title = 'Direction · ' + state + ' · ouvrir les réglages';
+    if (!dlg.open || !dlg.hasAttribute('data-live')) return;
+    if (tag && profiles[tag]) headline(tag);
+    putText(
+      'daNow',
+      state + '  /  ' + names[masterSide()] + '  ·  ' + (deckNow.origin ? nameOf(deckNow.origin) : 'Mix')
+    );
+    putText(
+      'daCurrent',
+      held
+        ? 'Le DJ a la main. Les phrases déjà chargées continuent.'
+        : blending
+          ? 'Aucune réécriture pendant le fondu.'
+          : t?.why || 'Le programme en cours reste intact.'
+    );
+    $('daHand').disabled = false;
+    putText('daHand', held ? 'Relancer l’agent' : 'Manuel');
+    $('daLess').disabled = $('daMore').disabled = held || !item;
+    $('daNext').disabled = held || blending || !item || !locateSet(run, bar).next;
+    putText(
+      'daCaption',
+      blackout
+        ? 'Noir'
+        : locked
+          ? 'Verrouillée'
+          : V.control.manual
+            ? 'VJ manuel'
+            : TITLES[VIS.indexOf(vis.mode)] + ' · ' + vis.pal
+    );
+  }
+  function open() {
+    if (dlg.open) return;
+    const liveMode = playing || starting || isDirecting();
+    if (liveMode) {
+      $('daBrief').value = D.policy.brief;
+      $('daVideo').value = V.control.linked ? 'on' : 'off';
+    }
+    dlg.toggleAttribute('data-live', liveMode);
+    $('daLive').hidden = !liveMode;
+    putText('daSet', liveMode ? 'Set live' : 'Préparer le set');
+    putText('daStart', liveMode ? 'Retour régie' : 'Lancer le set');
+    if (!liveMode) {
+      if (!prepared) {
+        const route = $('setRoute').value, count = showList?.tracks.length;
+        const resume = Object.hasOwn(profiles, route) && [3, 8].includes(count) &&
+          showList.length === (count === 8 ? studies[route].length : 128) &&
+          showList.tracks.every(t => t.style === route);
+        if (resume) {
+          id = route;
+          deck = 0;
+          $('daLength').value = String(count);
+          $('daSeed').value = $('setSeed').value;
+          prepare(false, showList);
+        } else {
+          if (D.policy.brief === 'source' && !daShowcase) $('daBrief').value = 'story';
+          if (Object.hasOwn(profiles, route)) id = route;
+          prepare();
+        }
+      } else {
+        headline(id);
+        selectTrack(deck);
+      }
+    } else {
+      visual = vis;
+      msg(
+        'L’intention prend effet sur les prochaines phrases libres. M reprend le mix. Maj + M le rend à l’agent.'
+      );
+      if (showRun) updateSetView(true);
+      else {
+        putText('daNow', 'Mix manuel');
+        putText('daCurrent', 'Lance un set pour activer la direction.');
+        for (const n of ['daLess', 'daMore', 'daNext', 'daHand']) $(n).disabled = true;
+      }
+    }
+    if (!renderer)
+      try {
+        renderer = createRenderer($('daCanvas'), 'Direction');
+      } catch {}
+    dlg.showModal();
+    dlg.scrollTop = 0;
+    updateSetView(true);
+    cancelAnimationFrame(frameId);
+    frameId = requestAnimationFrame(paint);
+  }
+  function refreshLabel() {
+    const brief = D.policy.brief;
+    putText('daEdit', brief === 'source' ? 'Direction' : 'Direction · ' + D.briefs[brief].name);
+  }
+  function restorePrefs(settings) {
+    D.policy.brief = settings?.brief ?? 'source';
+    V.setLink(settings?.image ?? true);
+    prepared = false;
+    $('daBrief').value = D.policy.brief;
+    $('daVideo').value = V.control.linked ? 'on' : 'off';
+    refreshLabel();
+  }
+  // Previewing an idea must never alter the current plan until it is applied.
+  function applyChoice(changeVideo = true) {
+    D.policy.brief = $('daBrief').value;
+    if (changeVideo) V.setLink($('daVideo').value === 'on');
+    refreshLabel();
+    saveSoon();
+  }
+  function init(showcase) {
+    // Regular sessions restore their chosen policy. A listening link always runs in isolation.
+    if (showcase) restorePrefs({ brief: demoQuery.get('direction') || 'story', image: true });
+    if (location.hostname === '127.0.0.1' && (document.querySelector('meta[name="tripudium-regie"]') || location.port === '17843'))
+      for (const link of document.querySelectorAll('.daBook')) link.href = 'https://decarvalhoe.github.io/tripudium/recherche/';
+    document.documentElement.dataset.da = '1';
+    $('daVideo').value = V.control.linked ? 'on' : 'off';
+    const select = $('daBrief');
+    for (const [k, v] of Object.entries(D.briefs)) select.add(new Option(v.name, k));
+    select.value = D.policy.brief;
+    for (const [j, k] of cityIds.entries()) {
+      const p = profiles[k],
+        s = studies[k];
+      $('daStyle').add(new Option(p.label + ' · ' + p.detail, k));
+      const btn = document.createElement('button');
+      for (const t of [pad(j + 1), p.label, String(s.bpm)]) {
+        const el = document.createElement(t === p.label ? 'b' : 'span');
+        el.textContent = t;
+        btn.append(el);
+      }
+      btn.onclick = () => {
+        id = k;
+        prepare();
+      };
+      $('daChoices').append(btn);
+    }
+    $('daStyle').onchange = () => {
+      id = $('daStyle').value;
+      prepare();
+    };
+    select.onchange = () => {
+      if (!dlg.hasAttribute('data-live')) selectTrack(deck);
+      else {
+        applyChoice(false);
+        msg(D.briefs[select.value].detail);
+      }
+    };
+    $('daVideo').onchange = () => {
+      if (!dlg.hasAttribute('data-live')) screen(picked);
+      else applyChoice();
+    };
+    $('daLength').onchange = $('daSeed').onchange = () => prepare(false);
+    $('daA').onclick = () => compare(0);
+    $('daB').onclick = () => compare(1);
+    $('daVol').oninput = () => {
+      if (player?.bus) player.bus.gain.setTargetAtTime(+$('daVol').value, player.x.currentTime, 0.015);
+    };
+    $('daHear').onclick = hear;
+    $('daSave').onclick = () => {
+      const file = report();
+      download(
+        new Blob([JSON.stringify(file, null, 2)], { type: 'application/json' }),
+        'Conduite-' + id + '-' + file.graine + '.json'
+      );
+    };
+    $('daLess').onclick = () => cueEnergy(-1);
+    $('daMore').onclick = () => cueEnergy(1);
+    $('daNext').onclick = requestSetNext;
+    $('daHand').onclick = returnSet;
+    $('daStart').onclick = () => {
+      if (dlg.hasAttribute('data-live')) {
+        dlg.close();
+        if ($('studioDlg').open) $('studioDlg').close();
+        return;
+      }
+      if (!load()) return;
+      startSet();
+      if (isDirecting()) {
+        dlg.close();
+        $('studioDlg').close();
+      } else msg('Valide le brouillon ou attends le changement en cours.', true);
+    };
+    $('daSet').onclick = () => {
+      if (!dlg.hasAttribute('data-live') && !load()) return;
+      dlg.close();
+      studioPage('set');
+    };
+    $('daEdit').onclick = open;
+    dlg.addEventListener('keydown', e => {
+      if (!dlg.hasAttribute('data-live') || e.altKey || e.ctrlKey || e.metaKey || e.key.toLowerCase() !== 'm')
+        return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (!e.repeat && showRun && isDirecting() !== e.shiftKey) returnSet();
+    });
+    const liveState = $('liveState');
+    liveState.tabIndex = 0;
+    liveState.setAttribute('role', 'button');
+    liveState.setAttribute('aria-label', 'Direction artistique');
+    liveState.onclick = open;
+    liveState.onkeydown = e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        e.stopPropagation();
+        open();
+      }
+    };
+    dlg.addEventListener('close', () => {
+      stop();
+      cancelAnimationFrame(frameId);
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stop();
+    });
+    window.addEventListener('pagehide', stop);
+    if (demoStyle && profiles[demoStyle]) id = demoStyle;
+    if (demoQuery.get('long') === '1') $('daLength').value = '8';
+    if (showcase) {
+      $('studioDlg').close();
+      open();
+    }
+    initRelay();
+  }
+  // La page autonome ne contacte jamais ce relais. Seule la régie locale injecte la balise.
+let endpoint = null,
+  sent = 0,
+  busy = false,
+  faults = 0,
+  port = 0;
+function initRelay() {
+  const tag = document.querySelector('meta[name="tripudium-regie"]');
+  if (!tag || location.protocol !== 'http:' || location.hostname !== '127.0.0.1') return;
+  endpoint = new URL('frame', location.href);
+  port = Number(tag.content);
+  $('daRelayBox').hidden = false;
+  $('daRelay').nextSibling.textContent = tag.dataset.layer
+    ? ' Sortie locale · image et opacité de la couche ' + tag.dataset.layer + ' de Resolume'
+    : port
+      ? ' Sortie locale · image et OSC ' + port
+      : ' Sortie locale · image pour OBS';
+  $('daRelay').onchange = () => {
+    faults = 0;
+    putText('daWire', $('daRelay').checked ? '  Connexion…' : '  Hors ligne');
+  };
+}
+function relay(now) {
+  if (!endpoint || !$('daRelay').checked || busy || now - sent < 45) return;
+  sent = now;
+  busy = true;
+  const signal = V.packet();
+  const view = outputState(now, false, '');
+  view.speed = signal.running ? (fx.speed * signal.bpm * Math.PI) / 480 : 0;
+  for (const k of ['grid', 'sharedGrid', 'caption', 'black']) delete view[k];
+  const ctrl = new AbortController(),
+    timeout = setTimeout(() => ctrl.abort(), 700);
+  fetch(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ signal, view }),
+    signal: ctrl.signal,
+    credentials: 'omit',
+    cache: 'no-store',
+    referrerPolicy: 'no-referrer',
+    redirect: 'error'
+  })
+    .then(r => {
+      if (!r.ok) throw Error();
+      faults = 0;
+      if ($('daRelay').checked) putText('daWire', signal.black ? '  Noir · sortie armée' : '  Envoi en cours');
+    })
+    .catch(() => {
+      if (!$('daRelay').checked) return;
+      if (++faults >= 3) {
+        $('daRelay').checked = false;
+        putText('daWire', '  Relais interrompu · réarmer pour reprendre');
+      } else putText('daWire', '  Relais indisponible');
+    })
+    .finally(() => {
+      clearTimeout(timeout);
+      busy = false;
+    });
+}
+  return { show, init, open, relay, render, report, stop, restorePrefs, playing: () => !!player?.channels };
+})();
 boot();
+
+daUI.init(daShowcase);
 </script></body></html>

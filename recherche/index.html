@@ -1,0 +1,2311 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Tripudium — Composer un set et ses images</title>
+    <style>
+      :root {
+        --ink: #141e21;
+        --grey: #526268;
+        --pale: #f4f4ef;
+        --green: #c4fb60;
+        --blue: #135bb4;
+        --night: #101617;
+        scroll-padding-top: 24px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--pale);
+        color: var(--ink);
+        font:
+          17px/1.64 'Segoe UI',
+          Arial,
+          sans-serif;
+      }
+      header {
+        background: var(--night);
+        color: #fff;
+        position: relative;
+        overflow: hidden;
+      }
+      header:before {
+        content: '';
+        position: absolute;
+        inset: 0 0 0 43%;
+        background:
+          linear-gradient(90deg, var(--night), transparent 75%),
+          url('essais/Scene.png') right center / cover no-repeat;
+        opacity: 0.91;
+      }
+      .top,
+      .page {
+        margin: auto;
+        width: min(1180px, 92vw);
+      }
+      .top {
+        position: relative;
+        padding: 33px 0 52px;
+      }
+      .badge,
+      figcaption,
+      nav,
+      label,
+      code,
+      .btn,
+      .cities {
+        font:
+          600 13px/1.45 Consolas,
+          monospace;
+      }
+      .badge {
+        letter-spacing: 0.1em;
+        color: var(--green);
+      }
+      h1 {
+        font-size: clamp(38px, 5.6vw, 76px);
+        line-height: 1;
+        letter-spacing: -0.052em;
+        margin: 35px 0 25px;
+      }
+      header p {
+        max-width: 535px;
+        color: #d4dfdf;
+        margin: 0 0 26px;
+        text-shadow: 1px 1px 3px #060b0b;
+      }
+      a {
+        color: var(--blue);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+      }
+      a:hover {
+        text-decoration-thickness: 2px;
+      }
+      a:focus-visible,
+      button:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid #fd8b48;
+        outline-offset: 3px;
+      }
+      .btn,
+      .cities a,
+      button,
+      .scene,
+      .jump a {
+        display: inline-block;
+        padding: 9px 14px;
+        border-radius: 5px;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .btn {
+        color: var(--ink);
+        background: var(--green);
+        margin: 3px 4px 0 0;
+      }
+      .btn + .btn {
+        background: #2d393d;
+        color: white;
+      }
+      .page {
+        display: grid;
+        grid-template-columns: 220px minmax(0, 825px);
+        gap: clamp(28px, 6.5vw, 110px);
+        align-items: start;
+      }
+      nav {
+        position: sticky;
+        top: 18px;
+        padding-top: 39px;
+        line-height: 1.6;
+      }
+      nav span {
+        letter-spacing: 0.12em;
+        display: block;
+        margin-bottom: 16px;
+        color: #51625e;
+      }
+      nav a {
+        padding: 8px 0;
+        color: var(--grey);
+        border-bottom: 1px solid #cdd1cb;
+        display: block;
+        text-decoration: none;
+      }
+      nav a[aria-current] {
+        color: #052140;
+        background: #dce9fb;
+        padding-left: 7px;
+      }
+      section {
+        padding: 47px 0 24px;
+        border-bottom: 1px solid #b3bdb9;
+      }
+      h2,
+      h3 {
+        line-height: 1.12;
+        letter-spacing: -0.034em;
+        text-wrap: balance;
+      }
+      h2 {
+        font-size: clamp(30px, 3.4vw, 45px);
+        margin: 0 0 26px;
+      }
+      h3 {
+        font-size: 1.5em;
+        margin: 2em 0 0.6em;
+      }
+      li {
+        margin-block: 13px;
+      }
+      p,
+      li,
+      td,
+      th,
+      summary {
+        overflow-wrap: anywhere;
+      }
+      li::marker {
+        color: #126357;
+        font-weight: bold;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 28px 0;
+        font-size: 0.91em;
+        line-height: 1.5;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 14px;
+        vertical-align: top;
+        border-bottom: 1px solid #b1bdb8;
+      }
+      th {
+        background: #dfe7e4;
+      }
+      td:first-child {
+        font-weight: 600;
+        min-width: 110px;
+      }
+      tr:nth-child(odd) td {
+        background: #eaeeea;
+      }
+      code {
+        font-size: 0.88em;
+        background: #dde4e1;
+        padding: 2px 4px;
+        border-radius: 3px;
+      }
+      figure {
+        margin: 24px 0 12px;
+        break-inside: avoid;
+      }
+      figure img {
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+      }
+      .frame figcaption,
+      details {
+        color: #4c6361;
+      }
+      .listen {
+        background: var(--night);
+        border-radius: 10px;
+        color: var(--green);
+        padding: 18px 21px;
+        color-scheme: dark;
+      }
+      .listen figcaption {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+      }
+      audio {
+        width: 100%;
+        height: 40px;
+        margin: 12px 0;
+        display: block;
+      }
+      #meter {
+        margin-top: 20px;
+        cursor: pointer;
+      }
+      .jump,
+      .cities {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      button,
+      .scene,
+      .jump a,
+      .cities a {
+        color: #eaf3f2;
+        background: #2a3639;
+        font:
+          600 13px/1.3 Consolas,
+          monospace;
+        padding: 8px 10px;
+        border: none;
+      }
+      .jump a {
+        margin-left: auto;
+        background: none;
+        text-decoration: underline;
+      }
+      .scene {
+        white-space: nowrap;
+      }
+      button:hover,
+      .scene:hover,
+      button.on {
+        color: var(--ink);
+        background: var(--green);
+      }
+      .cities a {
+        background: #dce4e3;
+        color: var(--ink);
+      }
+      .cities a:hover {
+        background: #c5d8d5;
+      }
+      details {
+        font-size: 0.91em;
+      }
+      summary {
+        cursor: pointer;
+      }
+      footer {
+        padding: 25px 0 80px;
+      }
+      #s5 h3 {
+        padding-top: 25px;
+        border-top: 1px solid #b1bdb8;
+      }
+      @media (max-width: 950px) {
+        .page {
+          display: block;
+          max-width: 810px;
+        }
+        nav {
+          position: static;
+          display: flex;
+          gap: 6px 17px;
+          flex-wrap: wrap;
+          padding-top: 16px;
+        }
+        nav span {
+          display: none;
+        }
+        nav a {
+          padding: 6px 0;
+        }
+        header:before {
+          opacity: 0.48;
+          inset: 0 0 0 24%;
+        }
+      }
+      @media (max-width: 620px) {
+        body {
+          font-size: 16px;
+        }
+        .page,
+        .top {
+          width: 90vw;
+        }
+        .top {
+          padding-block: 26px 34px;
+        }
+        h1 {
+          margin-top: 28px;
+        }
+        .badge {
+          font-size: 11px;
+        }
+        .listen {
+          padding: 14px;
+        }
+        h3 {
+          font-size: 1.32em;
+        }
+        th,
+        td {
+          padding: 10px 4px;
+        }
+        td:first-child {
+          min-width: 0;
+        }
+        table {
+          table-layout: fixed;
+          font-size: 13px;
+        }
+        td code {
+          font-size: 12px;
+          padding: 0;
+        }
+        .jump {
+          gap: 5px;
+        }
+        .jump a {
+          margin-left: 0;
+        }
+        .cities {
+          gap: 5px;
+        }
+        .scene {
+          padding: 7px;
+        }
+        section {
+          padding: 34px 0 16px;
+        }
+        ol,
+        ul {
+          padding-left: 20px;
+        }
+      }
+      @media print {
+        body {
+          background: white;
+          font-size: 11pt;
+          color: black;
+        }
+        header {
+          background: white;
+          color: black;
+        }
+        header p,
+        .badge,
+        .listen figcaption {
+          color: black;
+          text-shadow: none;
+        }
+        nav,
+        .btn,
+        header:before,
+        .jump,
+        audio,
+        .cities,
+        svg,
+        .scene {
+          display: none;
+        }
+        .listen {
+          background: none;
+          padding: 0;
+        }
+        section {
+          padding: 12px 0;
+        }
+        .page {
+          display: block;
+          width: auto;
+        }
+        h2,
+        h3,
+        tr {
+          break-inside: avoid;
+        }
+        h3,
+        h2 {
+          break-after: avoid;
+        }
+        a {
+          color: #08406b;
+        }
+      }
+    </style>
+  </head>
+  <body id="haut">
+    <header>
+      <div class="top">
+        <div class="badge">TRIPUDIUM &nbsp; / &nbsp; CAHIER DE RÉGIE &nbsp; • &nbsp; 13.12.2026</div>
+        <h1>Composer un set<br />et ses images</h1>
+        <p>
+          Un thème traverse trois titres à București. Onze études explorent ce qu’il faut garder, déplacer ou laisser en
+          silence. Pour jouer hors ligne, télécharge le projet complet.
+        </p>
+        <a class="btn" href="#set">Écouter le set ↓</a
+        ><a class="btn" href="../index.html?direction=story">Ouvrir la régie ↗</a
+        ><a class="btn" href="#s7">Brancher la vidéo</a>
+      </div>
+    </header>
+    <div class="page">
+      <nav aria-label="Sommaire">
+        <span>11 ÉTUDES / 108 LIENS</span> <a href="#s1">01 &nbsp; Le set</a><a href="#s2">02 &nbsp; Écoute critique</a
+        ><a href="#s3">03 &nbsp; Composition</a><a href="#s4">04 &nbsp; Agent et artistes</a
+        ><a href="#s5">05 &nbsp; Onze niches</a><a href="#s6">06 &nbsp; Direction VJ</a
+        ><a href="#s7">07 &nbsp; Connexions</a><a href="#s8">08 &nbsp; Tests et suite</a
+        ><a href="#haut">↑ &nbsp; Retour au début</a>
+      </nav>
+      <main>
+        <section id="s1">
+          <h2>01 / Ce que je garderais au club</h2>
+          <p>
+            Un morceau doit pouvoir céder le devant de la scène tout en restant reconnaissable. Pour București, j’ai
+            donné ce rôle à quelques notes de bois. Je laisse les graves conduire le changement de titre. L’image
+            reprend les ondes de la première apparition du motif quand celui-ci revient. On peut entendre cette
+            décision, la comparer et l’interrompre.
+          </p>
+          <p>
+            <strong>Premier essai.</strong> Ouvre <a href="../index.html?direction=story">la régie</a> dans Chrome.
+            Laisse București · Récit · 3 titres · graine 541. La phrase 5 correspond aux mesures 33 à 40 de Lac. Lance
+            Écouter, bascule entre Original et Dirigé sans perdre le temps. Sélectionne ensuite Mal et relance l’écoute
+            sur la même phrase. Reviens sur sa phrase 12 pour écouter le dégagement qui précède le deuxième relais.
+            Lancer le set démarre la conduite complète. Le choix 8 titres utilise les durées club de chaque étude.
+          </p>
+          <p>
+            <strong>Pendant le set.</strong> Clique sur l’état de l’agent dans la régie pour changer l’intention, doser
+            l’énergie ou avancer. Hors de l’éditeur, M reprend le mix, Maj + M le rend à l’agent. Une phrase déjà
+            chargée continue. Un mouvement manuel du crossfader retire le mix à l’agent. Le retour se cale sur le
+            séquenceur. Une intervention VJ sur la scène suspend le suivi artistique de l’image. Pour le réarmer,
+            bascule Image vers VJ d’origine puis Liée au thème.
+          </p>
+          <p>
+            <strong>Pour comparer sans instrument.</strong> Le lecteur ci-dessous donne le set stéréo hors ligne. Les
+            repères suivent les mesures globales, comptées à partir de 1. Le début de chaque recouvrement précède de 16
+            mesures le centre du transfert du grave.
+          </p>
+          <figure class="listen" id="set">
+            <figcaption>01 / Lac — Mal — Sticlă &nbsp; · &nbsp; 124 BPM &nbsp; · &nbsp; 10 min 19</figcaption>
+            <svg
+              id="meter"
+              role="img"
+              aria-label="Niveau RMS par mesure. Les fondus sont en bleu et le retrait en rose."
+              viewBox="0 0 960 98"
+              width="100%"
+            >
+              <rect x="0" width="2" y="34" height="62" fill="#c0f765" />
+              <rect x="3" width="2" y="32" height="64" fill="#c0f765" />
+              <rect x="6" width="2" y="30" height="66" fill="#c0f765" />
+              <rect x="9" width="2" y="32" height="64" fill="#c0f765" />
+              <rect x="12" width="2" y="23" height="73" fill="#c0f765" />
+              <rect x="15" width="2" y="28" height="68" fill="#c0f765" />
+              <rect x="18" width="2" y="24" height="72" fill="#c0f765" />
+              <rect x="21" width="2" y="29" height="67" fill="#c0f765" />
+              <rect x="24" width="2" y="24" height="72" fill="#c0f765" />
+              <rect x="27" width="2" y="28" height="68" fill="#c0f765" />
+              <rect x="30" width="2" y="29" height="67" fill="#c0f765" />
+              <rect x="33" width="2" y="28" height="68" fill="#c0f765" />
+              <rect x="36" width="2" y="27" height="69" fill="#c0f765" />
+              <rect x="39" width="2" y="30" height="66" fill="#c0f765" />
+              <rect x="42" width="2" y="29" height="67" fill="#c0f765" />
+              <rect x="45" width="2" y="31" height="65" fill="#c0f765" />
+              <rect x="48" width="2" y="27" height="69" fill="#c0f765" />
+              <rect x="51" width="2" y="27" height="69" fill="#c0f765" />
+              <rect x="54" width="2" y="24" height="72" fill="#c0f765" />
+              <rect x="57" width="2" y="26" height="70" fill="#c0f765" />
+              <rect x="60" width="2" y="26" height="70" fill="#c0f765" />
+              <rect x="63" width="2" y="29" height="67" fill="#c0f765" />
+              <rect x="66" width="2" y="23" height="73" fill="#c0f765" />
+              <rect x="69" width="2" y="29" height="67" fill="#c0f765" />
+              <rect x="72" width="2" y="25" height="71" fill="#c0f765" />
+              <rect x="75" width="2" y="28" height="68" fill="#c0f765" />
+              <rect x="78" width="2" y="26" height="70" fill="#c0f765" />
+              <rect x="81" width="2" y="28" height="68" fill="#c0f765" />
+              <rect x="84" width="2" y="28" height="68" fill="#c0f765" />
+              <rect x="87" width="2" y="39" height="57" fill="#c0f765" />
+              <rect x="90" width="2" y="22" height="74" fill="#c0f765" />
+              <rect x="93" width="2" y="31" height="65" fill="#c0f765" />
+              <rect x="96" width="2" y="25" height="71" fill="#c0f765" />
+              <rect x="99" width="2" y="28" height="68" fill="#c0f765" />
+              <rect x="102" width="2" y="28" height="68" fill="#c0f765" />
+              <rect x="105" width="2" y="27" height="69" fill="#c0f765" />
+              <rect x="108" width="2" y="22" height="74" fill="#c0f765" />
+              <rect x="111" width="2" y="29" height="67" fill="#c0f765" />
+              <rect x="114" width="2" y="27" height="69" fill="#c0f765" />
+              <rect x="117" width="2" y="29" height="67" fill="#c0f765" />
+              <rect x="120" width="2" y="23" height="73" fill="#c0f765" />
+              <rect x="123" width="2" y="26" height="70" fill="#c0f765" />
+              <rect x="126" width="2" y="28" height="68" fill="#c0f765" />
+              <rect x="129" width="2" y="28" height="68" fill="#c0f765" />
+              <rect x="132" width="2" y="26" height="70" fill="#c0f765" />
+              <rect x="135" width="2" y="30" height="66" fill="#c0f765" />
+              <rect x="138" width="2" y="25" height="71" fill="#c0f765" />
+              <rect x="141" width="2" y="32" height="64" fill="#c0f765" />
+              <rect x="144" width="2" y="25" height="71" fill="#c0f765" />
+              <rect x="147" width="2" y="28" height="68" fill="#c0f765" />
+              <rect x="150" width="2" y="24" height="72" fill="#c0f765" />
+              <rect x="153" width="2" y="27" height="69" fill="#c0f765" />
+              <rect x="156" width="2" y="25" height="71" fill="#c0f765" />
+              <rect x="159" width="2" y="30" height="66" fill="#c0f765" />
+              <rect x="162" width="2" y="22" height="74" fill="#c0f765" />
+              <rect x="165" width="2" y="37" height="59" fill="#c0f765" />
+              <rect x="168" width="2" y="24" height="72" fill="#c0f765" />
+              <rect x="171" width="2" y="26" height="70" fill="#c0f765" />
+              <rect x="174" width="2" y="27" height="69" fill="#c0f765" />
+              <rect x="177" width="2" y="27" height="69" fill="#c0f765" />
+              <rect x="180" width="2" y="26" height="70" fill="#c0f765" />
+              <rect x="183" width="2" y="35" height="61" fill="#c0f765" />
+              <rect x="186" width="2" y="27" height="69" fill="#c0f765" />
+              <rect x="189" width="2" y="46" height="50" fill="#c0f765" />
+              <rect x="192" width="2" y="33" height="63" fill="#c0f765" />
+              <rect x="195" width="2" y="34" height="62" fill="#c0f765" />
+              <rect x="198" width="2" y="29" height="67" fill="#c0f765" />
+              <rect x="201" width="2" y="37" height="59" fill="#c0f765" />
+              <rect x="204" width="2" y="26" height="70" fill="#c0f765" />
+              <rect x="207" width="2" y="28" height="68" fill="#c0f765" />
+              <rect x="210" width="2" y="19" height="77" fill="#c0f765" />
+              <rect x="213" width="2" y="24" height="72" fill="#c0f765" />
+              <rect x="216" width="2" y="27" height="69" fill="#c0f765" />
+              <rect x="219" width="2" y="28" height="68" fill="#c0f765" />
+              <rect x="222" width="2" y="30" height="66" fill="#c0f765" />
+              <rect x="225" width="2" y="28" height="68" fill="#c0f765" />
+              <rect x="228" width="2" y="23" height="73" fill="#c0f765" />
+              <rect x="231" width="2" y="26" height="70" fill="#c0f765" />
+              <rect x="234" width="2" y="23" height="73" fill="#c0f765" />
+              <rect x="237" width="2" y="27" height="69" fill="#c0f765" />
+              <rect x="240" width="2" y="25" height="71" fill="#c0f765" />
+              <rect x="243" width="2" y="29" height="67" fill="#c0f765" />
+              <rect x="246" width="2" y="25" height="71" fill="#c0f765" />
+              <rect x="249" width="2" y="27" height="69" fill="#c0f765" />
+              <rect x="252" width="2" y="26" height="70" fill="#c0f765" />
+              <rect x="255" width="2" y="29" height="67" fill="#c0f765" />
+              <rect x="258" width="2" y="22" height="74" fill="#c0f765" />
+              <rect x="261" width="2" y="37" height="59" fill="#c0f765" />
+              <rect x="264" width="2" y="24" height="72" fill="#c0f765" />
+              <rect x="267" width="2" y="25" height="71" fill="#c0f765" />
+              <rect x="270" width="2" y="25" height="71" fill="#c0f765" />
+              <rect x="273" width="2" y="27" height="69" fill="#c0f765" />
+              <rect x="276" width="2" y="25" height="71" fill="#c0f765" />
+              <rect x="279" width="2" y="36" height="60" fill="#c0f765" />
+              <rect x="282" width="2" y="22" height="74" fill="#c0f765" />
+              <rect x="285" width="2" y="38" height="58" fill="#c0f765" />
+              <rect x="288" width="2" y="25" height="71" fill="#87beff" />
+              <rect x="291" width="2" y="28" height="68" fill="#87beff" />
+              <rect x="294" width="2" y="26" height="70" fill="#87beff" />
+              <rect x="297" width="2" y="27" height="69" fill="#87beff" />
+              <rect x="300" width="2" y="24" height="72" fill="#87beff" />
+              <rect x="303" width="2" y="29" height="67" fill="#87beff" />
+              <rect x="306" width="2" y="23" height="73" fill="#87beff" />
+              <rect x="309" width="2" y="28" height="68" fill="#87beff" />
+              <rect x="312" width="2" y="23" height="73" fill="#87beff" />
+              <rect x="315" width="2" y="25" height="71" fill="#87beff" />
+              <rect x="318" width="2" y="26" height="70" fill="#87beff" />
+              <rect x="321" width="2" y="25" height="71" fill="#87beff" />
+              <rect x="324" width="2" y="25" height="71" fill="#87beff" />
+              <rect x="327" width="2" y="33" height="63" fill="#87beff" />
+              <rect x="330" width="2" y="34" height="62" fill="#87beff" />
+              <rect x="333" width="2" y="41" height="55" fill="#87beff" />
+              <rect x="336" width="2" y="39" height="57" fill="#87beff" />
+              <rect x="339" width="2" y="37" height="59" fill="#87beff" />
+              <rect x="342" width="2" y="29" height="67" fill="#87beff" />
+              <rect x="345" width="2" y="27" height="69" fill="#87beff" />
+              <rect x="348" width="2" y="29" height="67" fill="#87beff" />
+              <rect x="351" width="2" y="20" height="76" fill="#87beff" />
+              <rect x="354" width="2" y="22" height="74" fill="#87beff" />
+              <rect x="357" width="2" y="23" height="73" fill="#87beff" />
+              <rect x="360" width="2" y="26" height="70" fill="#87beff" />
+              <rect x="363" width="2" y="27" height="69" fill="#87beff" />
+              <rect x="366" width="2" y="25" height="71" fill="#87beff" />
+              <rect x="369" width="2" y="27" height="69" fill="#87beff" />
+              <rect x="372" width="2" y="29" height="67" fill="#87beff" />
+              <rect x="375" width="2" y="32" height="64" fill="#87beff" />
+              <rect x="378" width="2" y="24" height="72" fill="#87beff" />
+              <rect x="381" width="2" y="26" height="70" fill="#87beff" />
+              <rect x="384" width="2" y="26" height="70" fill="#c0f765" />
+              <rect x="387" width="2" y="27" height="69" fill="#c0f765" />
+              <rect x="390" width="2" y="28" height="68" fill="#c0f765" />
+              <rect x="393" width="2" y="26" height="70" fill="#c0f765" />
+              <rect x="396" width="2" y="24" height="72" fill="#c0f765" />
+              <rect x="399" width="2" y="19" height="77" fill="#c0f765" />
+              <rect x="402" width="2" y="25" height="71" fill="#c0f765" />
+              <rect x="405" width="2" y="24" height="72" fill="#c0f765" />
+              <rect x="408" width="2" y="24" height="72" fill="#c0f765" />
+              <rect x="411" width="2" y="25" height="71" fill="#c0f765" />
+              <rect x="414" width="2" y="30" height="66" fill="#c0f765" />
+              <rect x="417" width="2" y="27" height="69" fill="#c0f765" />
+              <rect x="420" width="2" y="27" height="69" fill="#c0f765" />
+              <rect x="423" width="2" y="24" height="72" fill="#c0f765" />
+              <rect x="426" width="2" y="28" height="68" fill="#c0f765" />
+              <rect x="429" width="2" y="27" height="69" fill="#c0f765" />
+              <rect x="432" width="2" y="25" height="71" fill="#c0f765" />
+              <rect x="435" width="2" y="28" height="68" fill="#c0f765" />
+              <rect x="438" width="2" y="24" height="72" fill="#c0f765" />
+              <rect x="441" width="2" y="25" height="71" fill="#c0f765" />
+              <rect x="444" width="2" y="27" height="69" fill="#c0f765" />
+              <rect x="447" width="2" y="21" height="75" fill="#c0f765" />
+              <rect x="450" width="2" y="22" height="74" fill="#c0f765" />
+              <rect x="453" width="2" y="31" height="65" fill="#c0f765" />
+              <rect x="456" width="2" y="24" height="72" fill="#c0f765" />
+              <rect x="459" width="2" y="25" height="71" fill="#c0f765" />
+              <rect x="462" width="2" y="25" height="71" fill="#c0f765" />
+              <rect x="465" width="2" y="26" height="70" fill="#c0f765" />
+              <rect x="468" width="2" y="27" height="69" fill="#c0f765" />
+              <rect x="471" width="2" y="31" height="65" fill="#c0f765" />
+              <rect x="474" width="2" y="22" height="74" fill="#c0f765" />
+              <rect x="477" width="2" y="43" height="53" fill="#c0f765" />
+              <rect x="480" width="2" y="32" height="64" fill="#c0f765" />
+              <rect x="483" width="2" y="33" height="63" fill="#c0f765" />
+              <rect x="486" width="2" y="28" height="68" fill="#c0f765" />
+              <rect x="489" width="2" y="37" height="59" fill="#c0f765" />
+              <rect x="492" width="2" y="28" height="68" fill="#c0f765" />
+              <rect x="495" width="2" y="22" height="74" fill="#c0f765" />
+              <rect x="498" width="2" y="20" height="76" fill="#c0f765" />
+              <rect x="501" width="2" y="19" height="77" fill="#c0f765" />
+              <rect x="504" width="2" y="25" height="71" fill="#c0f765" />
+              <rect x="507" width="2" y="26" height="70" fill="#c0f765" />
+              <rect x="510" width="2" y="29" height="67" fill="#c0f765" />
+              <rect x="513" width="2" y="28" height="68" fill="#c0f765" />
+              <rect x="516" width="2" y="23" height="73" fill="#c0f765" />
+              <rect x="519" width="2" y="19" height="77" fill="#c0f765" />
+              <rect x="522" width="2" y="22" height="74" fill="#c0f765" />
+              <rect x="525" width="2" y="20" height="76" fill="#c0f765" />
+              <rect x="528" width="2" y="25" height="71" fill="#c0f765" />
+              <rect x="531" width="2" y="27" height="69" fill="#c0f765" />
+              <rect x="534" width="2" y="25" height="71" fill="#c0f765" />
+              <rect x="537" width="2" y="24" height="72" fill="#c0f765" />
+              <rect x="540" width="2" y="27" height="69" fill="#c0f765" />
+              <rect x="543" width="2" y="22" height="74" fill="#c0f765" />
+              <rect x="546" width="2" y="23" height="73" fill="#c0f765" />
+              <rect x="549" width="2" y="32" height="64" fill="#c0f765" />
+              <rect x="552" width="2" y="24" height="72" fill="#f4aacf" />
+              <rect x="555" width="2" y="23" height="73" fill="#f4aacf" />
+              <rect x="558" width="2" y="24" height="72" fill="#f4aacf" />
+              <rect x="561" width="2" y="26" height="70" fill="#f4aacf" />
+              <rect x="564" width="2" y="28" height="68" fill="#f4aacf" />
+              <rect x="567" width="2" y="35" height="61" fill="#f4aacf" />
+              <rect x="570" width="2" y="26" height="70" fill="#f4aacf" />
+              <rect x="573" width="2" y="32" height="64" fill="#f4aacf" />
+              <rect x="576" width="2" y="25" height="71" fill="#87beff" />
+              <rect x="579" width="2" y="25" height="71" fill="#87beff" />
+              <rect x="582" width="2" y="25" height="71" fill="#87beff" />
+              <rect x="585" width="2" y="26" height="70" fill="#87beff" />
+              <rect x="588" width="2" y="25" height="71" fill="#87beff" />
+              <rect x="591" width="2" y="21" height="75" fill="#87beff" />
+              <rect x="594" width="2" y="24" height="72" fill="#87beff" />
+              <rect x="597" width="2" y="21" height="75" fill="#87beff" />
+              <rect x="600" width="2" y="23" height="73" fill="#87beff" />
+              <rect x="603" width="2" y="24" height="72" fill="#87beff" />
+              <rect x="606" width="2" y="28" height="68" fill="#87beff" />
+              <rect x="609" width="2" y="24" height="72" fill="#87beff" />
+              <rect x="612" width="2" y="27" height="69" fill="#87beff" />
+              <rect x="615" width="2" y="28" height="68" fill="#87beff" />
+              <rect x="618" width="2" y="36" height="60" fill="#87beff" />
+              <rect x="621" width="2" y="39" height="57" fill="#87beff" />
+              <rect x="624" width="2" y="42" height="54" fill="#87beff" />
+              <rect x="627" width="2" y="37" height="59" fill="#87beff" />
+              <rect x="630" width="2" y="31" height="65" fill="#87beff" />
+              <rect x="633" width="2" y="25" height="71" fill="#87beff" />
+              <rect x="636" width="2" y="28" height="68" fill="#87beff" />
+              <rect x="639" width="2" y="25" height="71" fill="#87beff" />
+              <rect x="642" width="2" y="24" height="72" fill="#87beff" />
+              <rect x="645" width="2" y="25" height="71" fill="#87beff" />
+              <rect x="648" width="2" y="26" height="70" fill="#87beff" />
+              <rect x="651" width="2" y="23" height="73" fill="#87beff" />
+              <rect x="654" width="2" y="25" height="71" fill="#87beff" />
+              <rect x="657" width="2" y="19" height="77" fill="#87beff" />
+              <rect x="660" width="2" y="28" height="68" fill="#87beff" />
+              <rect x="663" width="2" y="32" height="64" fill="#87beff" />
+              <rect x="666" width="2" y="23" height="73" fill="#87beff" />
+              <rect x="669" width="2" y="28" height="68" fill="#87beff" />
+              <rect x="672" width="2" y="24" height="72" fill="#c0f765" />
+              <rect x="675" width="2" y="26" height="70" fill="#c0f765" />
+              <rect x="678" width="2" y="28" height="68" fill="#c0f765" />
+              <rect x="681" width="2" y="27" height="69" fill="#c0f765" />
+              <rect x="684" width="2" y="24" height="72" fill="#c0f765" />
+              <rect x="687" width="2" y="24" height="72" fill="#c0f765" />
+              <rect x="690" width="2" y="27" height="69" fill="#c0f765" />
+              <rect x="693" width="2" y="23" height="73" fill="#c0f765" />
+              <rect x="696" width="2" y="23" height="73" fill="#c0f765" />
+              <rect x="699" width="2" y="25" height="71" fill="#c0f765" />
+              <rect x="702" width="2" y="24" height="72" fill="#c0f765" />
+              <rect x="705" width="2" y="24" height="72" fill="#c0f765" />
+              <rect x="708" width="2" y="25" height="71" fill="#c0f765" />
+              <rect x="711" width="2" y="26" height="70" fill="#c0f765" />
+              <rect x="714" width="2" y="25" height="71" fill="#c0f765" />
+              <rect x="717" width="2" y="27" height="69" fill="#c0f765" />
+              <rect x="720" width="2" y="24" height="72" fill="#c0f765" />
+              <rect x="723" width="2" y="27" height="69" fill="#c0f765" />
+              <rect x="726" width="2" y="26" height="70" fill="#c0f765" />
+              <rect x="729" width="2" y="22" height="74" fill="#c0f765" />
+              <rect x="732" width="2" y="22" height="74" fill="#c0f765" />
+              <rect x="735" width="2" y="25" height="71" fill="#c0f765" />
+              <rect x="738" width="2" y="24" height="72" fill="#c0f765" />
+              <rect x="741" width="2" y="32" height="64" fill="#c0f765" />
+              <rect x="744" width="2" y="22" height="74" fill="#c0f765" />
+              <rect x="747" width="2" y="25" height="71" fill="#c0f765" />
+              <rect x="750" width="2" y="24" height="72" fill="#c0f765" />
+              <rect x="753" width="2" y="26" height="70" fill="#c0f765" />
+              <rect x="756" width="2" y="25" height="71" fill="#c0f765" />
+              <rect x="759" width="2" y="30" height="66" fill="#c0f765" />
+              <rect x="762" width="2" y="23" height="73" fill="#c0f765" />
+              <rect x="765" width="2" y="41" height="55" fill="#c0f765" />
+              <rect x="768" width="2" y="32" height="64" fill="#c0f765" />
+              <rect x="771" width="2" y="31" height="65" fill="#c0f765" />
+              <rect x="774" width="2" y="22" height="74" fill="#c0f765" />
+              <rect x="777" width="2" y="36" height="60" fill="#c0f765" />
+              <rect x="780" width="2" y="26" height="70" fill="#c0f765" />
+              <rect x="783" width="2" y="24" height="72" fill="#c0f765" />
+              <rect x="786" width="2" y="20" height="76" fill="#c0f765" />
+              <rect x="789" width="2" y="21" height="75" fill="#c0f765" />
+              <rect x="792" width="2" y="22" height="74" fill="#c0f765" />
+              <rect x="795" width="2" y="22" height="74" fill="#c0f765" />
+              <rect x="798" width="2" y="26" height="70" fill="#c0f765" />
+              <rect x="801" width="2" y="25" height="71" fill="#c0f765" />
+              <rect x="804" width="2" y="21" height="75" fill="#c0f765" />
+              <rect x="807" width="2" y="18" height="78" fill="#c0f765" />
+              <rect x="810" width="2" y="21" height="75" fill="#c0f765" />
+              <rect x="813" width="2" y="20" height="76" fill="#c0f765" />
+              <rect x="816" width="2" y="25" height="71" fill="#c0f765" />
+              <rect x="819" width="2" y="27" height="69" fill="#c0f765" />
+              <rect x="822" width="2" y="25" height="71" fill="#c0f765" />
+              <rect x="825" width="2" y="22" height="74" fill="#c0f765" />
+              <rect x="828" width="2" y="22" height="74" fill="#c0f765" />
+              <rect x="831" width="2" y="25" height="71" fill="#c0f765" />
+              <rect x="834" width="2" y="23" height="73" fill="#c0f765" />
+              <rect x="837" width="2" y="31" height="65" fill="#c0f765" />
+              <rect x="840" width="2" y="23" height="73" fill="#c0f765" />
+              <rect x="843" width="2" y="25" height="71" fill="#c0f765" />
+              <rect x="846" width="2" y="24" height="72" fill="#c0f765" />
+              <rect x="849" width="2" y="22" height="74" fill="#c0f765" />
+              <rect x="852" width="2" y="24" height="72" fill="#c0f765" />
+              <rect x="855" width="2" y="32" height="64" fill="#c0f765" />
+              <rect x="858" width="2" y="23" height="73" fill="#c0f765" />
+              <rect x="861" width="2" y="34" height="62" fill="#c0f765" />
+              <rect x="864" width="2" y="23" height="73" fill="#c0f765" />
+              <rect x="867" width="2" y="24" height="72" fill="#c0f765" />
+              <rect x="870" width="2" y="23" height="73" fill="#c0f765" />
+              <rect x="873" width="2" y="25" height="71" fill="#c0f765" />
+              <rect x="876" width="2" y="23" height="73" fill="#c0f765" />
+              <rect x="879" width="2" y="23" height="73" fill="#c0f765" />
+              <rect x="882" width="2" y="24" height="72" fill="#c0f765" />
+              <rect x="885" width="2" y="24" height="72" fill="#c0f765" />
+              <rect x="888" width="2" y="21" height="75" fill="#c0f765" />
+              <rect x="891" width="2" y="22" height="74" fill="#c0f765" />
+              <rect x="894" width="2" y="22" height="74" fill="#c0f765" />
+              <rect x="897" width="2" y="23" height="73" fill="#c0f765" />
+              <rect x="900" width="2" y="21" height="75" fill="#c0f765" />
+              <rect x="903" width="2" y="23" height="73" fill="#c0f765" />
+              <rect x="906" width="2" y="24" height="72" fill="#c0f765" />
+              <rect x="909" width="2" y="24" height="72" fill="#c0f765" />
+              <rect x="912" width="2" y="23" height="73" fill="#c0f765" />
+              <rect x="915" width="2" y="27" height="69" fill="#c0f765" />
+              <rect x="918" width="2" y="25" height="71" fill="#c0f765" />
+              <rect x="921" width="2" y="25" height="71" fill="#c0f765" />
+              <rect x="924" width="2" y="22" height="74" fill="#c0f765" />
+              <rect x="927" width="2" y="26" height="70" fill="#c0f765" />
+              <rect x="930" width="2" y="23" height="73" fill="#c0f765" />
+              <rect x="933" width="2" y="25" height="71" fill="#c0f765" />
+              <rect x="936" width="2" y="22" height="74" fill="#c0f765" />
+              <rect x="939" width="2" y="25" height="71" fill="#c0f765" />
+              <rect x="942" width="2" y="23" height="73" fill="#c0f765" />
+              <rect x="945" width="2" y="26" height="70" fill="#c0f765" />
+              <rect x="948" width="2" y="34" height="62" fill="#c0f765" />
+              <rect x="951" width="2" y="58" height="38" fill="#c0f765" />
+              <rect x="954" width="2" y="85" height="11" fill="#c0f765" />
+              <rect x="957" width="2" y="95" height="1" fill="#c0f765" />
+              <path id="needle" stroke="#fff" stroke-width="3" d="M1 0v98" /></svg
+            ><audio controls preload="none" src="Ecoutes/Set-Bucuresti.mp3" aria-label="set"></audio>
+            <div class="jump">
+              <button data-t="0.085">Départ</button><button data-t="62.020483870967745">Thème</button
+              ><button data-t="185.89145161290324">Relais I</button><button data-t="247.82693548387098">Rappel</button
+              ><button data-t="356.2140322580645">Retrait</button><button data-t="371.69790322580644">Relais II</button
+              ><button data-t="433.6333870967742">Retour</button><a href="Ecoutes/Set-Bucuresti.mp3" download>MP3 ↓</a>
+            </div>
+          </figure>
+          <figure class="listen" id="passage">
+            <figcaption>02 / Avant le deuxième relais &nbsp; · &nbsp; 2 × 20 secondes</figcaption>
+            <audio controls preload="none" src="Ecoutes/Relais-avant-apres.mp3" aria-label="passage"></audio>
+            <div class="jump">
+              <button data-t="0">A · réponse</button><button data-t="20">B · retrait</button
+              ><a href="Ecoutes/Relais-avant-apres.mp3" download>MP3 ↓</a>
+            </div>
+          </figure>
+          <table>
+            <tr>
+              <th>Repère</th>
+              <th>Moment à écouter</th>
+              <th>Décision à juger</th>
+            </tr>
+            <tr>
+              <td>0 min 00</td>
+              <td>Lac, fa dorien</td>
+              <td>La pulsation a huit mesures pour s’installer sans réécriture.</td>
+            </tr>
+            <tr>
+              <td>1 min 02</td>
+              <td>Mesure 33</td>
+              <td>Le bois entre sur des contretemps. Écoute les absences autant que ses attaques.</td>
+            </tr>
+            <tr>
+              <td>3 min 06 → 4 min 08</td>
+              <td>Lac → Mal, même centre tonal</td>
+              <td>Le grave change de côté vers 3 min 37. Suivre le passage à l’oreille, sans regarder le fader.</td>
+            </tr>
+            <tr>
+              <td>4 min 08</td>
+              <td>Mesure 129</td>
+              <td>Le contour initial revient dans Mal. La basse et le placement ont changé.</td>
+            </tr>
+            <tr>
+              <td>5 min 56 → 6 min 12</td>
+              <td>Huit mesures avant Sticlă</td>
+              <td>
+                L’accord laisse sa queue résonner. Les quatre dernières mesures n’ajoutent plus de bois ni de nouvel
+                accord dub.
+              </td>
+            </tr>
+            <tr>
+              <td>6 min 12 → 7 min 14</td>
+              <td>Mal → Sticlă, do dorien</td>
+              <td>
+                Centre du transfert vers 6 min 43. Le changement de registre devient le signal, sans roulement ajouté.
+              </td>
+            </tr>
+            <tr>
+              <td>7 min 14 → 10 min 19</td>
+              <td>Mesure 225, puis sortie</td>
+              <td>Le rappel est maintenant sur un autre centre tonal. Vérifier si le thème reste reconnaissable.</td>
+            </tr>
+          </table>
+          <p>
+            Le deuxième fondu ressemblait trop au premier. Dans
+            <a href="Ecoutes/Relais-avant-apres.mp3">l’essai de 40 secondes</a>, les vingt premières secondes
+            correspondent au premier montage avec réponse de bois. Les vingt suivantes montrent la révision au même
+            endroit. Les deux viennent de 5 min 56 du set. Cette intervention retire 16 attaques sur 154 par rapport à
+            la phrase source. Elle précède le recouvrement. Aucune courbe du grave n’a été changée.
+          </p>
+        </section>
+        <section id="s2">
+          <h2>02 / Repartir des sources et de l’oreille</h2>
+          <p>
+            J’ai pris comme témoin le
+            <a href="https://github.com/decarvalhoe/tripudium/blob/12c4dba/index.html" target="_blank" rel="noreferrer"
+              >code de Tripudium au commit 12c4dba</a
+            >
+            et rendu les deux partitions du
+            <a
+              href="https://github.com/decarvalhoe/tripudium/blob/12c4dba/docs/composition.md"
+              target="_blank"
+              rel="noreferrer"
+              >guide de composition</a
+            >. Les documents des langages, leurs extensions, les récits de scène, les entretiens de producteurs et les
+            travaux sur l’improvisation avec machine constituent des preuves différentes. Les règles proposées ici sont
+            des choix d’écriture. Aucun enregistrement commercial n’a été repris, séparé en pistes ou utilisé pour
+            entraîner le moteur. Les références d’artistes servent à poser une question d’écoute. Elles ne donnent ni
+            leur chaîne exacte ni une formule de succès.
+          </p>
+          <h3>Deux diagnostics vérifiables</h3>
+          <p>
+            <strong><a href="Ecoutes/Guide-Follow.mp3">Dub à 122 BPM</a>.</strong> Sur <code>Fm9 → D♭maj9</code> du
+            guide, le moteur rend les quatre hauteurs MIDI 56, 60, 63, 67 puis 56, 60, 63, 65. Les trois premières
+            restent fixes. Le sol descend au fa pendant que la fondamentale de basse passe de 29 à 25. J’entends une
+            couleur qui se déplace sans cassure. Je garderais cette économie de moyens. Ce résultat vient de ces deux
+            accords et de leurs positions. <code>follow</code> donne une référence commune, sans optimiser à lui seul
+            une suite arbitraire de renversements.
+          </p>
+          <p>
+            <strong><a href="Ecoutes/Guide-Walk.mp3">Électro à 132 BPM</a>.</strong> En mi phrygien,
+            <code>walk 0..7 loop 2 3</code> fixe deux mesures de neuf notes. Elles reviennent huit fois avant la sortie
+            de la ligne acid à la mesure 17. La FM entre à 9 et le filtre évolue, mais l’oreille retrouve très vite le
+            même dessin. C’est efficace pour accrocher. Je garderais la première paire et modifierais une réponse à la
+            fin d’une section. L’agent essaie cette idée dans les études où la marche a un rôle. Les exemples d’origine
+            restent tels quels.
+          </p>
+          <h3>Ce que la pratique roumaine apporte à la décision</h3>
+          <p>
+            Dans
+            <a
+              href="https://artsandculture.google.com/story/sunrise-in-bucharest/awUhhI-kfZOMZQ"
+              target="_blank"
+              rel="noreferrer"
+              >Sunrise in Bucharest</a
+            >, le récit des boucles et des longues séquences coexiste avec le refus d’une scène uniforme.
+            <a
+              href="https://meoko.net/interviews/nu-zau-growing-up-in-bucharest-music-production-and-2014-exclusive-music"
+              target="_blank"
+              rel="noreferrer"
+              >Nu Zau chez MEOKO</a
+            >
+            décrit des morceaux assez ouverts pour superposer encore un ou deux disques.
+            <a href="https://xlr8r.com/features/cristi-cons-a-man-of-two-worlds/" target="_blank" rel="noreferrer"
+              >Cristi Cons chez XLR8R</a
+            >
+            évoque l’intérêt de sortir d’automatismes acquis par sa formation.
+            <a href="https://meoko.net/interviews/floog-interview" target="_blank" rel="noreferrer">Floog chez MEOKO</a>
+            défend l’improvisation avec son propre matériau. J’en retiens quatre tests précis.
+          </p>
+          <ul>
+            <li>
+              <strong>Épaisseur.</strong> Avant le deuxième mix, supprimer les nouvelles attaques de deux instruments et
+              laisser le retour de dub se vider. Le dernier clap et la basse restent des repères pour jouer un autre
+              disque.
+            </li>
+            <li>
+              <strong>Mémoire.</strong> Cacher la frise et essayer de retrouver la première figure à la mesure 33 de
+              Mal. Si seule sa couleur est reconnaissable, la prochaine révision doit préserver davantage ses
+              intervalles.
+            </li>
+            <li>
+              <strong>Échelle.</strong> Refaire le test sur huit titres. Un rappel audible toutes les quinze secondes à
+              l’essai peut devenir insistant en une heure. Dans ce cas, espacer les rappels d’un titre entier avant de
+              compliquer le motif.
+            </li>
+            <li>
+              <strong>Espace visuel.</strong> Le programme
+              <a href="https://www.liquidroom.net/schedule/rprsoundsystem_20260328" target="_blank" rel="noreferrer"
+                >RPR Soundsystem avec Dreamrec au Liquidroom</a
+              >
+              documente le travail de retour vidéo et de projection.
+              <a
+                href="https://timetohouse.com/en/articles/sunwaves-ibiza-alexa-entrevista"
+                target="_blank"
+                rel="noreferrer"
+                >L’entretien sur Sunwaves</a
+              >
+              décrit l’intégration du mapping au lieu. J’en déduis une surface stable au centre, un mouvement secondaire
+              lent autour et une trame plus calme pendant la sortie. Tripudium traduit cette idée avec ses shaders
+              natifs. Le mapping physique reste en régie.
+            </li>
+          </ul>
+        </section>
+        <section id="s3">
+          <h2>03 / Une grammaire musicale qui sert le set</h2>
+          <h3>Chronologie, structure et silence</h3>
+          <table>
+            <tr>
+              <th>Ce que j’ai vérifié</th>
+              <th>Décision musicale pour Tripudium</th>
+              <th>État</th>
+            </tr>
+            <tr>
+              <td>
+                <a href="https://strudel.cc/technical-manual/patterns/" target="_blank" rel="noreferrer"
+                  >Strudel, patterns</a
+                >
+                et
+                <a href="https://strudel.cc/technical-manual/alignment/" target="_blank" rel="noreferrer">alignement</a>
+                décrivent les événements dans le temps et la manière de combiner leurs structures.
+              </td>
+              <td>
+                À position égale, recalculer la phrase avec la même graine. La longueur, le tempo et la position doivent
+                survivre au changement de contenu.
+              </td>
+              <td>Intégré</td>
+            </tr>
+            <tr>
+              <td>
+                <a href="https://strudel.cc/learn/time-modifiers/" target="_blank" rel="noreferrer"
+                  >Strudel, ribbon et linger</a
+                >
+                et
+                <a href="https://tidalcycles.org/docs/reference/time/" target="_blank" rel="noreferrer"
+                  >Tidal, temps local</a
+                >
+                isolent des fragments ou changent leur vitesse.
+              </td>
+              <td>
+                Geler un fragment utile avec <code>loop</code>. N’accélérer qu’une réponse de guitare ou de percussion.
+                Une montée globale casserait la grille du DJ.
+              </td>
+              <td>Adaptation locale</td>
+            </tr>
+            <tr>
+              <td>
+                <a href="https://strudel.cc/learn/mini-notation/" target="_blank" rel="noreferrer"
+                  >Mini-notation Strudel</a
+                >
+                et
+                <a href="https://tidalcycles.org/docs/reference/mini_notation/" target="_blank" rel="noreferrer"
+                  >mini-notation Tidal</a
+                >
+                superposent subdivisions, alternances et rythmes euclidiens.
+              </td>
+              <td>
+                Un motif de cinq sur seize décalé fonctionne comme troisième accent. Garder les quatre temps du kick
+                roumain. Dans le 2-step, conserver ses absences.
+              </td>
+              <td>Intégré</td>
+            </tr>
+            <tr>
+              <td>
+                <a href="https://strudel.cc/learn/conditional-modifiers/" target="_blank" rel="noreferrer"
+                  >Conditions Strudel</a
+                >
+                et
+                <a href="https://tidalcycles.org/docs/reference/conditions/" target="_blank" rel="noreferrer"
+                  >substruct chez Tidal</a
+                >
+                distinguent suppression et redistribution.
+              </td>
+              <td>
+                <code>mask</code> libère du temps. <code>struct</code> réécrit les attaques.
+                <code>holes</code> recherche à la double croche les trous d’une voix partenaire, en évitant les noires.
+              </td>
+              <td>Intégré, sans port complet de substruct</td>
+            </tr>
+            <tr>
+              <td>
+                <a href="https://tidalcycles.org/docs/reference/alteration/" target="_blank" rel="noreferrer"
+                  >Tidal, altérations</a
+                >
+                et
+                <a href="https://strudel.cc/learn/random-modifiers/" target="_blank" rel="noreferrer">hasard Strudel</a>
+                permettent de limiter la fréquence d’un écart.
+              </td>
+              <td>
+                Peser les gestes selon la densité, mémoriser la graine et limiter les répétitions rapprochées. Le DJ
+                peut retrouver une surprise utile.
+              </td>
+              <td>Intégré</td>
+            </tr>
+            <tr>
+              <td>
+                <a href="https://strudel.cc/learn/accumulation/" target="_blank" rel="noreferrer"
+                  >Strudel, accumulation</a
+                >
+                distingue décalage, duplication et transformation de copies.
+              </td>
+              <td>
+                <code>off</code> crée une réplique transposée. <code>echo</code> crée des attaques. Un délai audio
+                prolonge le timbre. Les compter de la même manière confondrait densité et traîne.
+              </td>
+              <td>Intégré</td>
+            </tr>
+            <tr>
+              <td>
+                <a href="https://tidalcycles.org/docs/reference/transitions/" target="_blank" rel="noreferrer"
+                  >Transitions Tidal</a
+                >
+                sépare échange probabiliste, interpolation de paramètres et anticipation.
+              </td>
+              <td>
+                Interpoler le mix continu, réserver les choix discrets aux phrases précédentes. Écarter le tirage
+                aléatoire sur le grave pendant un passage de platines.
+              </td>
+              <td>Mix existant conservé</td>
+            </tr>
+            <tr>
+              <td>
+                <a href="https://strudel.cc/learn/samples/" target="_blank" rel="noreferrer">Échantillons Strudel</a> et
+                <a href="https://strudel.cc/recipes/recipes/" target="_blank" rel="noreferrer">recettes</a> distinguent
+                découpe, durée ajustée et réordonnancement.
+              </td>
+              <td>
+                Préparer une banque de fragments avec attaque compensée et repère de fin. Comparer une coupe muette et
+                la même coupe avec queue de salle.
+              </td>
+              <td>Recherche, aucune banque téléchargée</td>
+            </tr>
+          </table>
+          <h3>Une ligne reconnaissable à travers différents accords</h3>
+          <p>
+            <a href="https://strudel.cc/understand/voicings/" target="_blank" rel="noreferrer"
+              >Le guide des voicings de Strudel</a
+            >
+            montre l’intérêt d’une zone de registre et du choix des positions d’accord. J’ai retenu un problème plus
+            petit, facile à vérifier sur scène. Pour une voix qui a le droit de suivre l’harmonie, chercher un rang de
+            triade sur chacun de quatre accords. Évaluer les chemins possibles en tenant compte du dernier retour au
+            début. Le coût augmente au-delà de quatre demi-tons, pénalise une tenue intégralement immobile et maintient
+            la voix près du registre de sa niche. La conduite indique les hauteurs retenues quand ce geste est choisi.
+            Cette recherche porte sur <strong>une voix à travers quatre accords</strong>. La conduite polyphonique
+            complète avec prévention des croisements reste à faire.
+          </p>
+          <p>
+            Pour <code>walk</code>, quatre graines produisent quatre lignes dans le véritable interpréteur. Le choix
+            favorise une étendue proche de sept demi-tons, quatre hauteurs distinctes, un retour court et peu de grands
+            sauts. Le résultat contient une cellule de quatre mesures et une inflexion de deux degrés vers le bas à la
+            septième mesure. Le calcul juge le contour. La qualité du son de synthèse n’entre pas dans son score.
+          </p>
+          <p>
+            Le retour d’un motif utilise une autre mémoire. On extrait quatre écarts en degrés du premier titre d’une
+            suite de même style. Le placement, le silence, le registre et la réponse dépendent de la scène. Dans Lac,
+            l’empreinte vaut <code>0 / −2 / −2 / 0</code>. La grille d’attaque peut en utiliser seulement une partie. Un
+            rappel restitue une parenté, jamais une garantie que toutes les notes reviennent à l’identique.
+          </p>
+          <h3>Timbre et énergie</h3>
+          <p>
+            Les <a href="https://strudel.cc/learn/signals/" target="_blank" rel="noreferrer">signaux continus</a>, les
+            <a href="https://strudel.cc/learn/effects/" target="_blank" rel="noreferrer">effets, orbits et ducking</a>
+            et les
+            <a href="https://strudel.cc/learn/synths/" target="_blank" rel="noreferrer">voix de synthèse de Strudel</a>
+            offrent trois leviers indépendants. Mon choix est d’ouvrir un filtre, de déplacer un accent ou de retirer
+            une strate avant de monter le niveau. L’intention Pression ne touche jamais au master. Les
+            <a href="https://www.ableton.com/en/live-manual/12/midi-tools/" target="_blank" rel="noreferrer"
+              >outils MIDI de Live</a
+            >
+            donnent une méthode de comparaison utile en répétition. Appliquer un contour de vélocité à une seule
+            réponse, écouter en mono et vérifier si l’accent survit au mix. Le prochain chantier de timbre est une ronde
+            de variantes d’attaque pour le bois et une vraie diversité d’articulation pour les voyelles. Les sons
+            fournis restent synthétiques.
+          </p>
+        </section>
+        <section id="s4">
+          <h2>04 / Ce que font les praticiens</h2>
+          <h3>Préparer l’instrument et improviser la décision</h3>
+          <p>
+            Les chapitres de co34pt sur
+            <a
+              href="https://theseanco.github.io/howto_co34pt_liveCode/2-3-Setup-Code---Making-Performance-Easier/"
+              target="_blank"
+              rel="noreferrer"
+              >la préparation</a
+            >,
+            <a href="https://theseanco.github.io/howto_co34pt_liveCode/4-3-Riffs/" target="_blank" rel="noreferrer"
+              >les riffs</a
+            >,
+            <a
+              href="https://theseanco.github.io/howto_co34pt_liveCode/3-3-Techniques-For-Modifying-Rhythm/"
+              target="_blank"
+              rel="noreferrer"
+              >les rythmes pondérés</a
+            >
+            et
+            <a href="https://theseanco.github.io/howto_co34pt_liveCode/3-7-Looping/" target="_blank" rel="noreferrer"
+              >les boucles</a
+            >
+            rendent visible une pratique reproductible. Préparer les sources et le routage, faire varier un fragment
+            court, distribuer les durées avec des poids différents. Pour Tripudium, la graine et le profil sont
+            préparés, la décision de retirer ou relancer reste modifiable. En répétition, jouer une minute sans changer
+            les hauteurs et ne toucher qu’aux durées. Si la danse ne tient plus, réécrire la cellule rythmique.
+          </p>
+          <table>
+            <tr>
+              <th>Piste étudiée</th>
+              <th>Ce qu’elle change pour une régie de concert</th>
+            </tr>
+            <tr>
+              <td>
+                <a href="https://github.com/switchangel/strudel-scripts" target="_blank" rel="noreferrer"
+                  >Scripts de Switch Angel</a
+                >,
+                <a href="https://github.com/nobadag/strudel-extensions" target="_blank" rel="noreferrer"
+                  >extensions de nobadag</a
+                >, <a href="https://github.com/joemolomo/synthdreamer" target="_blank" rel="noreferrer">synthdreamer</a>
+              </td>
+              <td>
+                Des outils personnels peuvent structurer un répertoire. Les sections de nobadag posent une bonne
+                question. À la reprise, faut-il revenir au premier événement ou continuer dans le cycle courant ? Ici le
+                motif se replace à l’âge musical de la platine. Un futur rappel de sample devra conserver aussi la phase
+                du fichier.
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <a href="https://doc.sccode.org/Classes/Pdef.html" target="_blank" rel="noreferrer">Pdef</a> et
+                <a href="https://doc.sccode.org/Classes/Pbindef.html" target="_blank" rel="noreferrer">Pbindef</a> de
+                SuperCollider
+              </td>
+              <td>
+                Remplacer une structure à une frontière musicale ou un seul attribut. Dans l’essai, choisir l’intention
+                modifie la phrase libre suivante. La phrase déjà programmée reste audible.
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <a href="https://sonic-pi.net/tutorial-09.html" target="_blank" rel="noreferrer"
+                  >Sonic Pi, live coding</a
+                >, <a href="https://github.com/Bubobubobubobubo/sardine" target="_blank" rel="noreferrer">Sardine</a> et
+                <a
+                  href="https://github.com/Qirky/FoxDot/blob/master/docs/guides/gettingstarted.rst"
+                  target="_blank"
+                  rel="noreferrer"
+                  >FoxDot</a
+                >
+              </td>
+              <td>
+                Les boucles et les acteurs peuvent avoir leur propre écriture tout en partageant une horloge. Si un
+                générateur Python arrive, lui remettre une demande datée. Le son continue même si sa réponse est en
+                retard.
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <a href="https://github.com/Coriou/strasbeat" target="_blank" rel="noreferrer">strasbeat</a>,
+                <a href="https://github.com/alienmind/strdltn" target="_blank" rel="noreferrer">strdltn</a> et
+                <a href="https://github.com/gruvw/strudel.nvim" target="_blank" rel="noreferrer">strudel.nvim</a>
+              </td>
+              <td>
+                Garder l’édition et la compréhension du résultat proches. L’essai propose l’écoute, le motif et la
+                raison sur le même écran. Une prochaine version devrait surligner la ligne réécrite dans l’éditeur et
+                permettre de la conserver.
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <a href="https://github.com/munshkr/flok" target="_blank" rel="noreferrer">Flok</a>,
+                <a href="https://github.com/dktr0/estuary" target="_blank" rel="noreferrer">Estuary</a> et
+                <a href="https://github.com/tidalcycles/awesome-tidalcycles" target="_blank" rel="noreferrer"
+                  >répertoire Tidal</a
+                >
+              </td>
+              <td>
+                Le jeu partagé suggère de distinguer les responsabilités. Le VJ doit pouvoir figer son choix sans
+                suspendre la musique. L’essai ne met aucun éditeur en réseau.
+              </td>
+            </tr>
+          </table>
+          <h3>Du générateur au directeur artistique</h3>
+          <p>
+            Les travaux de
+            <a href="https://ressources.ircam.fr/fr/media/x468e4b" target="_blank" rel="noreferrer"
+              >Jérôme Nika à l’IRCAM</a
+            >
+            et
+            <a
+              href="https://www.ircam.fr/en/research/research-teams/musical-representations"
+              target="_blank"
+              rel="noreferrer"
+              >l’équipe de représentations musicales</a
+            >
+            articulent anticipation d’un scénario et réaction à l’interprète.
+            <a href="https://github.com/DYCI2/Dicy2" target="_blank" rel="noreferrer">Dicy2 pour Max</a> et
+            <a href="https://github.com/DYCI2/Dicy2-python" target="_blank" rel="noreferrer">son noyau Python</a>
+            offrent une voie pour guider des séquences à partir d’un matériau préparé.
+            <a href="https://github.com/DYCI2/Somax2" target="_blank" rel="noreferrer">Somax2</a> explore une mémoire
+            alimentée par l’écoute. L’article
+            <a
+              href="https://www.cambridge.org/core/journals/organised-sound/article/on-the-integration-of-machine-agents-into-live-coding/9AF06E6F0E0C3C4947E19CC2E708F7B6"
+              target="_blank"
+              rel="noreferrer"
+              >On the Integration of Machine Agents into Live Coding</a
+            >
+            insiste aussi sur l’intérêt d’exposer le processus. J’ai retenu trois niveaux de décision.
+          </p>
+          <ol>
+            <li>
+              <strong>À l’échelle du set.</strong> Utiliser la liste, la courbe d’énergie, les tonalités et les relais
+              du moteur existant. Se rappeler l’idée présentée par le premier titre du même style. Changer de famille
+              réinitialise cette référence.
+            </li>
+            <li>
+              <strong>À l’échelle de huit mesures.</strong> Compter les attaques, identifier les frontières de mix,
+              calculer le rôle de la section, tenir compte de l’intention et décourager les retours trop rapprochés.
+              Essayer jusqu’à trois gestes classés. Les motifs d’entrée, le rappel et la sortie prévue ont priorité. Ce
+              sont des choix déterministes. La mémoire récente est reconstruite à partir de la partition, pas
+              enregistrée depuis le micro.
+            </li>
+            <li>
+              <strong>À l’échelle de l’événement.</strong> Recompiler, vérifier le nombre et l’identité des voix,
+              l’horloge, les notes et la densité. Garder kick, grave et caisse claire ou clap. Protéger aussi la réponse
+              de sub à Croydon et le clavier anticipé à New York. Une erreur interne conserve la phrase source. Pendant
+              un fondu, l’agent n’ajoute rien sur aucune platine.
+            </li>
+          </ol>
+          <p>
+            <strong>Arbitrage.</strong> Les huit voix restent huit voix. Une phrase de plus de 204 attaques oriente la
+            décision vers le retrait. Une de moins de 104 laisse davantage de place. Une proposition est rejetée au-delà
+            de 80 attaques par mesure, ou si elle dépasse le plus élevé des seuils suivants, 54 attaques et le compte
+            source augmenté de 7. À l’échelle de la phrase, le plafond d’ajout vaut le plus élevé entre 17 et 18 % du
+            nombre source. Ce sont des limites d’essai. Une note longue peut prendre plus d’espace que six frappes
+            courtes. La densité devra donc être complétée par la durée et le masquage spectral.
+          </p>
+          <p>
+            <strong>Limite actuelle.</strong> L’autonomie porte sur une partition et un mix planifié. Aucun modèle
+            distant n’intervient dans ce calcul et aucune analyse du public n’est faite. La frise explique une conduite
+            prévue. Si le DJ change l’énergie, le plan ou le moment d’un relais, l’export initial reste une prévision.
+            L’aperçu des images du pupitre illustre la scène choisie. Le rendu live reçoit en plus le signal audio et le
+            fondu réel.
+          </p>
+        </section>
+        <section id="s5">
+          <h2>05 / Onze niches, onze décisions d’écoute</h2>
+          <div class="cities">
+            <a href="#n1">București</a><a href="#n2">London</a><a href="#n3">Paris</a><a href="#n4">Berlin</a
+            ><a href="#n5">Bristol</a><a href="#n6">Croydon</a><a href="#n7">Gauteng</a><a href="#n8">San Juan</a
+            ><a href="#n9">Vienne</a><a href="#n10">Detroit</a><a href="#n11">New York</a>
+          </div>
+          <p>
+            Chaque extrait enchaîne trois phrases de même durée. <strong>A</strong> joue le premier titre d’origine,
+            <strong>B</strong> le même titre dirigé et <strong>C</strong> le rappel sur le deuxième titre dirigé. On
+            compare les mesures locales 33 à 40, intention Récit, avec les graines de démonstration. Les coupes sont
+            courtes et sans normalisation comparative. Les lettres servent à se repérer dans les extraits. Sur scène, A
+            et B désignent les deux platines. Les références situent chaque étude. Les réglages qui suivent sont nos
+            expériences de composition.
+          </p>
+          <h3 id="n1">01 · București / Minimal deep &amp; dub</h3>
+          <figure class="listen" id="roDub">
+            <figcaption>
+              124 BPM &nbsp; / &nbsp; A à 0 s · B à 15,48 s · C à 30,97 s<a
+                class="scene"
+                href="../index.html?direction=story&amp;ecoute=roDub"
+                >Régie ↗</a
+              >
+            </figcaption>
+            <audio controls preload="none" src="Ecoutes/01-Bucuresti.mp3" aria-label="roDub"></audio>
+            <div class="jump">
+              <button data-t="0">A · Original</button><button data-t="15.483870967741936">B · Dirigé</button
+              ><button data-t="30.967741935483872">C · Rappel</button
+              ><a href="Ecoutes/01-Bucuresti.mp3" download>MP3 ↓</a>
+            </div>
+          </figure>
+          <details>
+            <summary>Détail de cette étude</summary>
+            <p>
+              Écart RMS A/B de 0,10 dB. 889 changements et 192 phrases en fondu préservées sur 1224 phrases vérifiées.
+            </p>
+            <p>
+              Vocabulaire observé sur les douze configurations de cette étude · add · chunk · cut · echo · form · holes
+              · iter · jux · mask · motif · off · rarely
+            </p>
+          </details>
+          <p>
+            <a
+              href="https://meoko.net/interviews/nu-zau-growing-up-in-bucharest-music-production-and-2014-exclusive-music"
+              target="_blank"
+              rel="noreferrer"
+              >Nu Zau</a
+            >
+            et
+            <a href="https://www.liquidroom.net/schedule/rprsoundsystem_20260328" target="_blank" rel="noreferrer"
+              >RPR avec Dreamrec</a
+            >. Poser le bois sur les positions 2, 5 et 9 d’une grille de seize pas numérotés depuis zéro. Laisser
+            l’accord répondre, déplacer le rim sur huit mesures et soustraire deux voix avant le second relais. Ondes
+            froides, trame, anneau. <strong>Test</strong> · Le bois de Mal doit rappeler Lac sans une deuxième ligne
+            grave. Écouter aussi le dernier retour de dub à faible niveau.
+          </p>
+          <h3 id="n2">02 · London / 2-step soul</h3>
+          <figure class="listen" id="ldnSoul">
+            <figcaption>
+              132 BPM &nbsp; / &nbsp; A à 0 s · B à 14,55 s · C à 29,09 s<a
+                class="scene"
+                href="../index.html?direction=story&amp;ecoute=ldnSoul"
+                >Régie ↗</a
+              >
+            </figcaption>
+            <audio controls preload="none" src="Ecoutes/02-London.mp3" aria-label="ldnSoul"></audio>
+            <div class="jump">
+              <button data-t="0">A · Original</button><button data-t="14.545454545454545">B · Dirigé</button
+              ><button data-t="29.09090909090909">C · Rappel</button><a href="Ecoutes/02-London.mp3" download>MP3 ↓</a>
+            </div>
+          </figure>
+          <details>
+            <summary>Détail de cette étude</summary>
+            <p>
+              Écart RMS A/B de 0,11 dB. 718 changements et 84 phrases en fondu préservées sur 948 phrases vérifiées.
+            </p>
+            <p>
+              Vocabulaire observé sur les douze configurations de cette étude · add · arp · echo · follow · form · holes
+              · iter · mask · motif · off · rarely · strum · thread
+            </p>
+          </details>
+          <p>
+            <a
+              href="https://www.musicradar.com/music-tech/i-didnt-know-garage-very-well-so-i-made-a-slightly-skewed-version-of-this-sound-which-is-what-ended-up-being-my-usp-mj-cole-on-the-making-of-ukg-classic-sincere"
+              target="_blank"
+              rel="noreferrer"
+              >MJ Cole sur Sincere</a
+            >. Le décalage entre le clavier et la pulsation est le point à travailler. Laisser la syllabe synthétique
+            entrer après la caisse, déplacer sa fin de deux degrés, réserver une fin de mesure au piano électrique.
+            Anneaux roses, ondes bleues, flux. <strong>Test</strong> · Couper mentalement le clavier. Le dessin du
+            2-step doit rester lisible. La syllabe manque encore de consonnes et de souffle.
+          </p>
+          <h3 id="n3">03 · Paris / Disco filtrée</h3>
+          <figure class="listen" id="parisCut">
+            <figcaption>
+              126 BPM &nbsp; / &nbsp; A à 0 s · B à 15,24 s · C à 30,48 s<a
+                class="scene"
+                href="../index.html?direction=story&amp;ecoute=parisCut"
+                >Régie ↗</a
+              >
+            </figcaption>
+            <audio controls preload="none" src="Ecoutes/03-Paris.mp3" aria-label="parisCut"></audio>
+            <div class="jump">
+              <button data-t="0">A · Original</button><button data-t="15.238095238095237">B · Dirigé</button
+              ><button data-t="30.476190476190474">C · Rappel</button><a href="Ecoutes/03-Paris.mp3" download>MP3 ↓</a>
+            </div>
+          </figure>
+          <details>
+            <summary>Détail de cette étude</summary>
+            <p>
+              Écart RMS A/B de 0,14 dB. 732 changements et 96 phrases en fondu préservées sur 936 phrases vérifiées.
+            </p>
+            <p>
+              Vocabulaire observé sur les douze configurations de cette étude · add · cut · echo · form · holes · iter ·
+              mask · motif · off · rarely · struct · strum
+            </p>
+          </details>
+          <p>
+            <a
+              href="https://www.skiddle.com/news/all/Alan-Braxe-Interview-The-Best-Things-Happen-By-Accident/29733/"
+              target="_blank"
+              rel="noreferrer"
+              >Entretien avec Alan Braxe</a
+            >. Fermer le spectre et vérifier si l’on reconnaît encore la découpe. La guitare répond aux cordes. Rouvrir
+            progressivement le filtre, accélérer seulement un fragment de guitare. Facettes ambrées, moiré rose, damier.
+            <strong>Test</strong> · Comparer deux passages en mono. Si seul le balayage donne le mouvement, retravailler
+            l’articulation de la guitare.
+          </p>
+          <h3 id="n4">04 · Berlin / Dub techno</h3>
+          <figure class="listen" id="berlinArc">
+            <figcaption>
+              132 BPM &nbsp; / &nbsp; A à 0 s · B à 14,55 s · C à 29,09 s<a
+                class="scene"
+                href="../index.html?direction=story&amp;ecoute=berlinArc"
+                >Régie ↗</a
+              >
+            </figcaption>
+            <audio controls preload="none" src="Ecoutes/04-Berlin.mp3" aria-label="berlinArc"></audio>
+            <div class="jump">
+              <button data-t="0">A · Original</button><button data-t="14.545454545454545">B · Dirigé</button
+              ><button data-t="29.09090909090909">C · Rappel</button><a href="Ecoutes/04-Berlin.mp3" download>MP3 ↓</a>
+            </div>
+          </figure>
+          <details>
+            <summary>Détail de cette étude</summary>
+            <p>
+              Écart RMS A/B de 0,05 dB. 874 changements et 192 phrases en fondu préservées sur 1224 phrases vérifiées.
+            </p>
+            <p>
+              Vocabulaire observé sur les douze configurations de cette étude · add · cut · echo · form · holes · iter ·
+              jux · loop · mask · motif · off · struct · walk
+            </p>
+          </details>
+          <p>
+            <a
+              href="https://www.redbullmusicacademy.com/lectures/moritz-von-oswald-early-morning-freestyles/"
+              target="_blank"
+              rel="noreferrer"
+              >Moritz von Oswald, conférence RBMA</a
+            >. Choisir un seul geste métallique, retirer l’accord suivant, écouter le retour. Une marche courte est
+            possible sur le fil mélodique. Le grave ne porte aucun écho supplémentaire. Tunnel bleu, ondes claires,
+            strates. <strong>Test</strong> · Entre deux coups, distinguer l’impact de sa queue sans avoir à monter le
+            médium. En salle réverbérante, raccourcir d’abord le retour.
+          </p>
+          <h3 id="n5">05 · Bristol / Jazz jungle</h3>
+          <figure class="listen" id="bristolRoll">
+            <figcaption>
+              166 BPM &nbsp; / &nbsp; A à 0 s · B à 11,57 s · C à 23,13 s<a
+                class="scene"
+                href="../index.html?direction=story&amp;ecoute=bristolRoll"
+                >Régie ↗</a
+              >
+            </figcaption>
+            <audio controls preload="none" src="Ecoutes/05-Bristol.mp3" aria-label="bristolRoll"></audio>
+            <div class="jump">
+              <button data-t="0">A · Original</button><button data-t="11.566265060240964">B · Dirigé</button
+              ><button data-t="23.132530120481928">C · Rappel</button
+              ><a href="Ecoutes/05-Bristol.mp3" download>MP3 ↓</a>
+            </div>
+          </figure>
+          <details>
+            <summary>Détail de cette étude</summary>
+            <p>
+              Écart RMS A/B de 0,08 dB. 720 changements et 96 phrases en fondu préservées sur 936 phrases vérifiées.
+            </p>
+            <p>
+              Vocabulaire observé sur les douze configurations de cette étude · add · arp · chunk · echo · follow · form
+              · holes · iter · mask · motif · off · strum · thread
+            </p>
+          </details>
+          <p>
+            <a
+              href="https://www.insomniac.com/music/roni-size-reprazent-brown-paper-bag/"
+              target="_blank"
+              rel="noreferrer"
+              >Roni Size et Reprazent, Brown Paper Bag</a
+            >. La contrebasse identifie le disque au milieu du débit des breaks. Ici le cuivre sourd ralentit la
+            perception, le piano égrène une réponse, les cymbales se déplacent en dehors des attaques de caisse. Flux
+            vert, orbite froide, prisme. <strong>Test</strong> · Suivre la ligne de basse sur deux passages, puis suivre
+            uniquement les déplacements du break.
+          </p>
+          <h3 id="n6">06 · Croydon / Dubstep profond</h3>
+          <figure class="listen" id="croydon">
+            <figcaption>
+              140 BPM &nbsp; / &nbsp; A à 0 s · B à 13,71 s · C à 27,43 s<a
+                class="scene"
+                href="../index.html?direction=story&amp;ecoute=croydon"
+                >Régie ↗</a
+              >
+            </figcaption>
+            <audio controls preload="none" src="Ecoutes/06-Croydon.mp3" aria-label="croydon"></audio>
+            <div class="jump">
+              <button data-t="0">A · Original</button><button data-t="13.714285714285714">B · Dirigé</button
+              ><button data-t="27.428571428571427">C · Rappel</button
+              ><a href="Ecoutes/06-Croydon.mp3" download>MP3 ↓</a>
+            </div>
+          </figure>
+          <details>
+            <summary>Détail de cette étude</summary>
+            <p>
+              Écart RMS A/B de 0,02 dB. 715 changements et 96 phrases en fondu préservées sur 936 phrases vérifiées.
+            </p>
+            <p>
+              Vocabulaire observé sur les douze configurations de cette étude · chunk · echo · form · holes · iter · jux
+              · mask · motif · off · rarely · struct
+            </p>
+          </details>
+          <p>
+            <a
+              href="https://www.theguardian.com/music/2026/jun/09/the-history-of-dmz-the-label-that-gave-dubstep-its-soul"
+              target="_blank"
+              rel="noreferrer"
+              >Histoire orale de DMZ</a
+            >
+            et <a href="https://www.maladmz.com/about" target="_blank" rel="noreferrer">Mala</a>. Garder le registre
+            inférieur et sa voix filtrée intacts. Faire dialoguer un carillon très court et une percussion à
+            contretemps. Anneau rouge, trame sombre, tunnel. <strong>Test</strong> · Baisser le volume et vérifier que
+            le demi-temps reste convaincant quand le sub devient difficile à entendre. Contrôler ensuite physiquement
+            les deux couches graves en mono sur le système.
+          </p>
+          <h3 id="n7">07 · Gauteng / Private school amapiano</h3>
+          <figure class="listen" id="gauteng">
+            <figcaption>
+              112 BPM &nbsp; / &nbsp; A à 0 s · B à 17,14 s · C à 34,29 s<a
+                class="scene"
+                href="../index.html?direction=story&amp;ecoute=gauteng"
+                >Régie ↗</a
+              >
+            </figcaption>
+            <audio controls preload="none" src="Ecoutes/07-Gauteng.mp3" aria-label="gauteng"></audio>
+            <div class="jump">
+              <button data-t="0">A · Original</button><button data-t="17.142857142857142">B · Dirigé</button
+              ><button data-t="34.285714285714285">C · Rappel</button
+              ><a href="Ecoutes/07-Gauteng.mp3" download>MP3 ↓</a>
+            </div>
+          </figure>
+          <details>
+            <summary>Détail de cette étude</summary>
+            <p>
+              Écart RMS A/B de 0,01 dB. 859 changements et 192 phrases en fondu préservées sur 1224 phrases vérifiées.
+            </p>
+            <p>
+              Vocabulaire observé sur les douze configurations de cette étude · add · arp · chunk · echo · follow · form
+              · holes · iter · mask · motif · off · rarely · struct · strum · thread
+            </p>
+          </details>
+          <p>
+            <a
+              href="https://www.citizen.co.za/lifestyle/entertainment/watch-kelvin-momo-on-private-school-amapiano-and-red-bull-symphonic-hype/"
+              target="_blank"
+              rel="noreferrer"
+              >Kelvin Momo sur le private school</a
+            >. La couleur jazz et deep house sert ici à espacer les rôles du piano feutré et de l’anche. La conga
+            cherche les trous de la basse pour ne pas doubler le log drum. Ondes dorées, anneau ambre, éventail.
+            <strong>Test</strong> · À l’entrée du grave percussif, pouvoir chanter encore la réponse du piano. Sinon,
+            retirer une frappe de conga avant d’ouvrir davantage le clavier.
+          </p>
+          <h3 id="n8">08 · San Juan / Perreo 2004</h3>
+          <figure class="listen" id="sanJuan">
+            <figcaption>
+              94 BPM &nbsp; / &nbsp; A à 0 s · B à 20,43 s · C à 40,85 s<a
+                class="scene"
+                href="../index.html?direction=story&amp;ecoute=sanJuan"
+                >Régie ↗</a
+              >
+            </figcaption>
+            <audio controls preload="none" src="Ecoutes/08-San-Juan.mp3" aria-label="sanJuan"></audio>
+            <div class="jump">
+              <button data-t="0">A · Original</button><button data-t="20.425531914893618">B · Dirigé</button
+              ><button data-t="40.851063829787236">C · Rappel</button
+              ><a href="Ecoutes/08-San-Juan.mp3" download>MP3 ↓</a>
+            </div>
+          </figure>
+          <details>
+            <summary>Détail de cette étude</summary>
+            <p>
+              Écart RMS A/B de 0,03 dB. 798 changements et 48 phrases en fondu préservées sur 984 phrases vérifiées.
+            </p>
+            <p>
+              Vocabulaire observé sur les douze configurations de cette étude · echo · follow · form · holes · iter ·
+              mask · motif · off · roll · struct · thread
+            </p>
+          </details>
+          <p>
+            <a
+              href="https://www.thecrimson.com/article/2006/4/6/cooking-with-gasolina-francisco-saldana-developed/"
+              target="_blank"
+              rel="noreferrer"
+              >Luny Tunes et Gasolina</a
+            >
+            et
+            <a href="https://www.wayneandwax.com/pdfs/dembow-paper-proofs.pdf#page=16" target="_blank" rel="noreferrer"
+              >Wayne Marshall sur le dembow</a
+            >. Traiter l’accent du dembow comme point fixe. Le coro laisse aux cuivres des mesures entières. La découpe
+            s’applique au son aigu. Damier rouge, ondes ambrées, flux. <strong>Test</strong> · Marquer la réponse dans
+            le vide du coro. Le contretemps doit rester à sa place à la reprise. La voyelle de synthèse est une esquisse
+            de voix.
+          </p>
+          <h3 id="n9">09 · Vienne / Dub downtempo</h3>
+          <figure class="listen" id="vienna">
+            <figcaption>
+              88 BPM &nbsp; / &nbsp; A à 0 s · B à 21,82 s · C à 43,64 s<a
+                class="scene"
+                href="../index.html?direction=story&amp;ecoute=vienna"
+                >Régie ↗</a
+              >
+            </figcaption>
+            <audio controls preload="none" src="Ecoutes/09-Vienne.mp3" aria-label="vienna"></audio>
+            <div class="jump">
+              <button data-t="0">A · Original</button><button data-t="21.818181818181817">B · Dirigé</button
+              ><button data-t="43.63636363636363">C · Rappel</button><a href="Ecoutes/09-Vienne.mp3" download>MP3 ↓</a>
+            </div>
+          </figure>
+          <details>
+            <summary>Détail de cette étude</summary>
+            <p>
+              Écart RMS A/B de 0,20 dB. 701 changements et 96 phrases en fondu préservées sur 936 phrases vérifiées.
+            </p>
+            <p>
+              Vocabulaire observé sur les douze configurations de cette étude · add · cut · echo · form · holes · iter ·
+              jux · loop · mask · motif · off · rarely · walk
+            </p>
+          </details>
+          <p>
+            <a
+              href="https://www.musicaustria.at/so-gab-es-nur-den-moment-das-war-es-kruder-dorfmeister-im-mica-interview/"
+              target="_blank"
+              rel="noreferrer"
+              >Kruder &amp; Dorfmeister chez mica</a
+            >
+            et
+            <a
+              href="https://www.kexp.org/read/2020/11/20/midnight-perfect-world-kruder-dorfmeister-interview/"
+              target="_blank"
+              rel="noreferrer"
+              >entretien KEXP autour de 1995</a
+            >. Écouter le timbre qui reste après la note. L’orgue retourné sert de lien. La guitare se décale lentement,
+            une réponse peut arriver un temps plus tard. Moiré rose, ondes, orbite chaude. <strong>Test</strong> · À
+            tempo lent, quatre mesures sans nouvel élément doivent rester intéressantes par leur profondeur.
+          </p>
+          <h3 id="n10">10 · Detroit / Techno bass</h3>
+          <figure class="listen" id="detroit">
+            <figcaption>
+              136 BPM &nbsp; / &nbsp; A à 0 s · B à 14,12 s · C à 28,24 s<a
+                class="scene"
+                href="../index.html?direction=story&amp;ecoute=detroit"
+                >Régie ↗</a
+              >
+            </figcaption>
+            <audio controls preload="none" src="Ecoutes/10-Detroit.mp3" aria-label="detroit"></audio>
+            <div class="jump">
+              <button data-t="0">A · Original</button><button data-t="14.117647058823529">B · Dirigé</button
+              ><button data-t="28.235294117647058">C · Rappel</button
+              ><a href="Ecoutes/10-Detroit.mp3" download>MP3 ↓</a>
+            </div>
+          </figure>
+          <details>
+            <summary>Détail de cette étude</summary>
+            <p>
+              Écart RMS A/B de 0,00 dB. 793 changements et 48 phrases en fondu préservées sur 984 phrases vérifiées.
+            </p>
+            <p>
+              Vocabulaire observé sur les douze configurations de cette étude · add · chunk · echo · follow · form ·
+              holes · iter · loop · mask · motif · off · rarely · roll · struct · walk
+            </p>
+          </details>
+          <p>
+            <a
+              href="https://electronictesseract.wordpress.com/2021/01/14/focus-on-blak-tony-alien-fm-aux88-scan-7/"
+              target="_blank"
+              rel="noreferrer"
+              >Blak Tony sur AUX88 et le jeu live</a
+            >. Mettre en regard la tessiture d’une voix et celle du synthé. Un code bref répond à la FM sans doubler ses
+            attaques. Les accents restent droits. Grille verte, tunnel blanc, moiré. <strong>Test</strong> · Le code
+            doit se reconnaître après une inversion du motif FM. Comparer ensuite deux articulations du même code avant
+            de changer les notes.
+          </p>
+          <h3 id="n11">11 · New York / Boogie dub</h3>
+          <figure class="listen" id="nyDub">
+            <figcaption>
+              108 BPM &nbsp; / &nbsp; A à 0 s · B à 17,78 s · C à 35,56 s<a
+                class="scene"
+                href="../index.html?direction=story&amp;ecoute=nyDub"
+                >Régie ↗</a
+              >
+            </figcaption>
+            <audio controls preload="none" src="Ecoutes/11-New-York.mp3" aria-label="nyDub"></audio>
+            <div class="jump">
+              <button data-t="0">A · Original</button><button data-t="17.77777777777778">B · Dirigé</button
+              ><button data-t="35.55555555555556">C · Rappel</button
+              ><a href="Ecoutes/11-New-York.mp3" download>MP3 ↓</a>
+            </div>
+          </figure>
+          <details>
+            <summary>Détail de cette étude</summary>
+            <p>
+              Écart RMS A/B de 0,07 dB. 716 changements et 96 phrases en fondu préservées sur 936 phrases vérifiées.
+            </p>
+            <p>
+              Vocabulaire observé sur les douze configurations de cette étude · echo · follow · form · holes · iter ·
+              jux · mask · motif · off · rarely · roll · struct · thread
+            </p>
+          </details>
+          <p>
+            <a href="https://djmag.com/features/greg-wilsons-discotheque-archives-3" target="_blank" rel="noreferrer"
+              >Greg Wilson sur Prelude et les Mastermixes</a
+            >
+            et
+            <a href="https://electrofunkroots.co.uk/misc/francois_k.html" target="_blank" rel="noreferrer"
+              >François Kevorkian dans Electrofunkroots</a
+            >. L’intérêt d’une autre version tient aux rôles qu’elle dégage. Garder ensemble le clavier anticipé et la
+            basse. Cuivres et clavinet s’alternent par mesures. Facettes roses, orbite dorée, volutes.
+            <strong>Test</strong> · Vérifier le placement du clavier au casque puis écouter les percussions seules sur
+            le fader. Un retour des deux solistes sur le même espace affaiblirait la réponse.
+          </p>
+        </section>
+        <section id="s6">
+          <h2>06 / Écrire les images avec la musique</h2>
+          <h3>Une image peut anticiper, tenir ou répondre</h3>
+          <p>
+            Une analyse de fréquences réagit au son après son apparition. La partition permet de distinguer une
+            exposition, un rappel ou un passage de platines. J’utilise les deux. Le rôle musical choisit la famille et
+            la palette sur la platine dominante. L’analyse des graves, médiums et aigus anime encore la matière avec le
+            moteur existant. Un changement de phrase ne provoque pas de transition si le rendu visuel ne change pas. Le
+            verrou, le noir, la mire et la préparation d’une scène à la main ont priorité.
+          </p>
+          <table>
+            <tr>
+              <th>Rôle</th>
+              <th>Exemple à București</th>
+              <th>Geste à essayer sur une installation</th>
+            </tr>
+            <tr>
+              <td>0 · Jeu courant</td>
+              <td>Ondes bleues</td>
+              <td>Tenir l’architecture de fond. Éviter le changement de plan à chaque kick.</td>
+            </tr>
+            <tr>
+              <td>1 · Motif ou rappel</td>
+              <td>Ondes glacier</td>
+              <td>Retrouver la même texture centrale à la réapparition du bois, même si la tonalité change.</td>
+            </tr>
+            <tr>
+              <td>2 · Retrait</td>
+              <td>Moiré bleu</td>
+              <td>Dégager le centre, maintenir un mouvement faible sur les bords.</td>
+            </tr>
+            <tr>
+              <td>3 · Relance</td>
+              <td>Orbite, couleur selon la section</td>
+              <td>Faire répondre les panneaux latéraux sur quatre ou huit mesures.</td>
+            </tr>
+            <tr>
+              <td>Relais</td>
+              <td>Garder l’image du côté dominant jusqu’au changement d’appui</td>
+              <td>
+                Mettre en sourdine les nouveaux motifs OSC pendant le fondu. Laisser le VJ lancer un plan si nécessaire.
+              </td>
+            </tr>
+          </table>
+          <figure class="frame">
+            <img
+              loading="lazy"
+              width="800"
+              height="450"
+              src="essais/Scene.png"
+              alt="Ondes vertes sur fond noir, sortie propre en 16 sur 9"
+            />
+            <figcaption>Page spectatrice du relais local, capturée dans Chrome au démarrage.</figcaption>
+          </figure>
+          <h3>Trois architectures venues du live coding</h3>
+          <p>
+            <strong>Strudel et Hydra.</strong>
+            <a href="https://strudel.cc/learn/hydra/" target="_blank" rel="noreferrer"
+              >L’intégration documentée de Strudel</a
+            >
+            permet d’initialiser Hydra avec <code>await initHydra()</code>, de transmettre un motif avec <code>H</code>,
+            d’activer l’analyse sonore ou de traiter une visualisation avec <code>feedStrudel</code>.
+            <a href="https://github.com/atfornes/Hydra-strudel-extension" target="_blank" rel="noreferrer"
+              >Hydra-strudel-extension</a
+            >
+            explore l’autre sens.
+            <a
+              href="https://github.com/hydra-synth/hydra-docs/blob/main/additional_topics.md"
+              target="_blank"
+              rel="noreferrer"
+              >Les techniques Hydra</a
+            >,
+            <a href="https://github.com/hydra-synth/hydra-synth" target="_blank" rel="noreferrer"
+              >le moteur hydra-synth</a
+            >
+            et
+            <a href="https://cdm.link/hydra-olivia-jack/" target="_blank" rel="noreferrer"
+              >l’entretien avec Olivia Jack</a
+            >
+            montrent l’intérêt des fonctions, de la modulation et des boucles vidéo. Pour un pupitre partagé, faire du
+            rappel un paramètre lent de rétroaction, borner sa valeur, réserver le fondu au mixeur. Ne pas réouvrir le
+            micro du laptop quand on dispose déjà de l’analyse du master.
+          </p>
+          <p>
+            <strong>Deux artistes et une horloge.</strong> Dans
+            <a href="https://badcirculation.github.io/news/technical-overview/" target="_blank" rel="noreferrer"
+              >le retour technique de badcirculation au festival Alpaca</a
+            >, la difficulté de suivre un tempo mobile avec une vidéo linéaire motive une solution TidalCycles, Link,
+            Pure Data et GEM.
+            <a href="https://adam-stephenson.co.uk/Runtime-Live-Coding" target="_blank" rel="noreferrer"
+              >Runtime de Stephenson</a
+            >
+            associe Tidal et Hydra. Pour Tripudium, une nouvelle scène doit retrouver la phase musicale courante. Les
+            horloges du logiciel visuel et du navigateur peuvent diverger. Le paquet de régie retransmet donc
+            régulièrement la mesure et sa fraction. Un retard d’affichage se mesure ensuite en filmant ensemble un clic
+            de référence et un changement de scène.
+          </p>
+          <p>
+            <strong>Un seul programme audiovisuel.</strong>
+            <a href="https://github.com/dktr0/Punctual" target="_blank" rel="noreferrer">Punctual</a> rassemble Web
+            Audio et WebGL et s’intègre à
+            <a href="https://github.com/dktr0/estuary" target="_blank" rel="noreferrer">Estuary</a>.
+            <a href="https://www.charlie-roberts.com/projects.html" target="_blank" rel="noreferrer"
+              >Les environnements de Charlie Roberts</a
+            >
+            montrent d’autres rapports entre séquence et image.
+            <a href="https://strudel.cc/learn/visual-feedback/" target="_blank" rel="noreferrer"
+              >Le retour visuel de Strudel</a
+            >
+            et <a href="https://github.com/tidalcycles/tidal-vis" target="_blank" rel="noreferrer">tidal-vis</a> sont
+            utiles pour comprendre les événements. Je réserve cette lecture technique au musicien. Le public reçoit un
+            shader sans texte. Un futur mode algorave pourrait choisir explicitement d’exposer une instruction courte au
+            rappel du thème.
+          </p>
+          <p>
+            <strong>Frontière de l’essai.</strong> Les quatre rôles, les profils WebGL, le relais local, les signaux et
+            la commande d’opacité sont livrés. Aucun moteur Hydra, Punctual, Estuary ou Link n’est incorporé. Les idées
+            de mapping multi-écran restent à caler sur le lieu.
+          </p>
+        </section>
+        <section id="s7">
+          <h2>07 / Brancher une régie VJ</h2>
+          <p>
+            Le fichier <a href="../index.html">index.html</a> fonctionne seul. Les deux lanceurs supplémentaires sont
+            facultatifs. Dans ce dossier, le pont Windows historique et le relais Node ouvrent chacun leur propre page.
+            Choisir une voie de lancement par instance musicale pour éviter un deuxième lecteur. Les deux sorties du
+            pont historique peuvent partager une image. Le relais Node peut associer image navigateur et une des deux
+            sorties OSC.
+          </p>
+          <h3>Choisir le trajet de l’image</h3>
+          <table>
+            <tr>
+              <th>Installation</th>
+              <th>Chemin recommandé</th>
+              <th>Ce qui reste à vérifier sur place</th>
+            </tr>
+            <tr>
+              <td>Écran ou projecteur piloté depuis Chrome</td>
+              <td>
+                Utiliser les sorties et la mire de Tripudium. Placer la fenêtre sur le bon écran avant le plein écran.
+              </td>
+              <td>
+                Ratio réel, rotation, découpe, coins, raccord et gamma. Laisser un seul système corriger la géométrie.
+              </td>
+            </tr>
+            <tr>
+              <td>PC Windows, Resolume ou TouchDesigner local</td>
+              <td>
+                Lancer <code>Tripudium.cmd</code>. Dans Sorties → Spout / NDI activer Spout et démarrer. Dans
+                <a href="https://resolume.com/support/en/syphonspout" target="_blank" rel="noreferrer"
+                  >Resolume Sources</a
+                >
+                ou
+                <a href="https://derivative.ca/UserGuide/Syphon_Spout_In_TOP" target="_blank" rel="noreferrer"
+                  >Syphon Spout In TOP</a
+                >, choisir le nom publié.
+              </td>
+              <td>
+                Vérifier le GPU commun, le format et le coût de copie.
+                <a href="https://spout2.com/" target="_blank" rel="noreferrer">Spout</a> transporte l’image. Prévoir le
+                mix audio séparément.
+              </td>
+            </tr>
+            <tr>
+              <td>PC Windows et OBS</td>
+              <td>
+                Même pont. Activer Spout, puis ajouter la capture du
+                <a href="https://github.com/Off-World-Live/obs-spout2-plugin" target="_blank" rel="noreferrer"
+                  >module Spout2 pour OBS</a
+                >.
+              </td>
+              <td>Compatibilité des versions installées et ordre des couches.</td>
+            </tr>
+            <tr>
+              <td>Une autre machine sur le réseau de spectacle</td>
+              <td>
+                Activer NDI sur le pont Windows. Recevoir via
+                <a href="https://resolume.com/support/en/NDI_inputs_and_outputs" target="_blank" rel="noreferrer"
+                  >Resolume</a
+                >,
+                <a href="https://derivative.ca/UserGuide/NDI_In_TOP" target="_blank" rel="noreferrer">NDI In TOP</a> ou
+                <a href="https://github.com/DistroAV/DistroAV" target="_blank" rel="noreferrer">DistroAV dans OBS</a>.
+              </td>
+              <td>
+                Vérifier
+                <a
+                  href="https://docs.ndi.video/all/getting-started/white-paper/bandwidth"
+                  target="_blank"
+                  rel="noreferrer"
+                  >la capacité du réseau</a
+                >,
+                <a
+                  href="https://docs.ndi.video/all/using-ndi/ndi-tools/ndi-tools-for-windows/discovery"
+                  target="_blank"
+                  rel="noreferrer"
+                  >la découverte</a
+                >
+                et le
+                <a href="https://docs.ndi.video/all/using-ndi/ndi-tools/plugins/obs" target="_blank" rel="noreferrer"
+                  >runtime OBS</a
+                >. Tester le nombre réel de sources. Ne pas doubler le master si l’audio NDI est actif.
+              </td>
+            </tr>
+            <tr>
+              <td>OBS sans pont natif</td>
+              <td>
+                Utiliser le relais Node et une
+                <a href="https://obsproject.com/kb/Browser-Source" target="_blank" rel="noreferrer">source navigateur</a
+                >. Les paramètres arrivent dans une page séparée qui recalcule l’image en WebGL2.
+              </td>
+              <td>
+                Vérifier WebGL2 dans le moteur navigateur d’OBS. Cadre 16/9, fond noir, sans interface d’édition, sans
+                audio, sans correction de projecteur.
+              </td>
+            </tr>
+            <tr>
+              <td>Mur LED ou surfaces découpées</td>
+              <td>
+                Fournir une image propre à la régie, puis répartir les zones avec
+                <a href="https://resolume.com/index.php/support/en/advanced-output" target="_blank" rel="noreferrer"
+                  >Advanced Output de Resolume</a
+                >.
+              </td>
+              <td>
+                Accorder le canevas avec le technicien vidéo, conserver une scène de secours et tester le retour au
+                noir.
+              </td>
+            </tr>
+          </table>
+          <p>
+            Le pont historique est inclus tel qu’il existe dans
+            <a href="https://github.com/decarvalhoe/tripudium/tree/12c4dba/bridge" target="_blank" rel="noreferrer"
+              >le projet au commit étudié</a
+            >. Il demande Windows et Python 3.12 x64. Le premier lancement peut installer ses dépendances épinglées dans
+            le profil local. Préparer ce poste avant le spectacle. Spout et NDI n’apparaissent pas par la simple
+            ouverture d’un fichier HTML.
+          </p>
+          <h3>Relais local fourni · Node 20 ou ultérieur</h3>
+          <p>
+            Après avoir
+            <a href="https://github.com/decarvalhoe/tripudium/archive/refs/heads/main.zip">téléchargé le projet</a> et
+            extrait le ZIP, ouvrir un terminal à côté de <code>index.html</code>. Dans ce dossier, exécuter
+            <strong>une</strong> des commandes suivantes. Aucune dépendance npm pour cette partie. Deux adresses locales
+            temporaires s’affichent. Ouvrir la première dans Chrome et y cocher Sortie locale. Dans OBS, créer une
+            source navigateur par URL avec la seconde, par exemple en 1920 × 1080 à 30 i/s. Lancer le set. L’écoute
+            comparative seule laisse cette sortie noire. Pour terminer, décocher la sortie, puis arrêter le serveur par
+            Ctrl+C. Les adresses changent au redémarrage.
+          </p>
+          <table>
+            <tr>
+              <th>Commande</th>
+              <th>Résultat</th>
+            </tr>
+            <tr>
+              <td><code>node src/regie.cjs index.html</code></td>
+              <td>
+                Image seule. Le navigateur de régie envoie des valeurs numériques, jamais le son ou le contenu de
+                l’éditeur.
+              </td>
+            </tr>
+            <tr>
+              <td><code>node src/regie.cjs index.html --osc 9000</code></td>
+              <td>
+                Image et paquet de 16 valeurs vers le port UDP local choisi. Utiliser par exemple
+                <a href="https://derivative.ca/UserGuide/OSC_In_CHOP" target="_blank" rel="noreferrer"
+                  >OSC In CHOP de TouchDesigner</a
+                >.
+              </td>
+            </tr>
+            <tr>
+              <td><code>node src/regie.cjs index.html --resolume 7000 3</code></td>
+              <td>
+                Image et commande d’opacité sur la couche 3. Dans cet exemple, régler l’entrée OSC de Resolume sur le
+                port 7000. Choisir une couche de test dédiée, déjà chargée avec un clip, et adapter le numéro et le
+                port.
+              </td>
+            </tr>
+          </table>
+          <p>
+            <strong>Autorité sur la couche.</strong> Le mode Resolume envoie la valeur flottante de
+            <a href="https://resolume.com/support/en/osc" target="_blank" rel="noreferrer"
+              >l’adresse d’opacité de la couche</a
+            >
+            <code>/composition/layers/3/video/opacity</code>. Il ne lance aucun clip. La valeur monte progressivement
+            vers une cible selon le rôle, au maximum 0,62. Le mode manuel suspend les mises à jour tant que le set joue.
+            L’arrêt, le noir et la perte de liaison détectée par le relais ont priorité et visent zéro sur cette couche.
+            La valeur précédente du VJ n’est pas restaurée. UDP ne confirme pas la livraison. Prévoir en régie un moyen
+            indépendant de retirer la couche si le processus s’arrête brutalement. Ce mécanisme ne commande jamais le
+            noir général de Resolume.
+          </p>
+          <p>
+            <strong>Transport.</strong> Un canal Web local envoie l’état de rendu à la page spectatrice par événements
+            serveur. Le chemin d’écriture diffère du chemin de lecture. Le serveur écoute sur <code>127.0.0.1</code>.
+            Aucune liaison n’est activée par défaut. Conserver Chrome visible. Les navigateurs peuvent ralentir un
+            onglet masqué. La scène calcule le mouvement entre les messages pendant au plus 100 ms, puis se fige et
+            passe au noir au bout d’environ une seconde sans nouvelles. Il ne s’agit pas d’une promesse de cadence 60
+            Hz. Un
+            <a
+              href="https://developer.mozilla.org/en-US/docs/Web/API/Broadcast_Channel_API"
+              target="_blank"
+              rel="noreferrer"
+              >BroadcastChannel</a
+            >
+            est limité par le contexte de stockage. Il ne suffit pas pour traverser deux applications autonomes. Le
+            <a href="https://obsproject.com/kb/remote-control-guide" target="_blank" rel="noreferrer"
+              >contrôle WebSocket d’OBS</a
+            >
+            reste séparé et inutile pour recevoir l’image.
+          </p>
+          <h3>Contrat OSC pour TouchDesigner, Max ou un logiciel de mapping</h3>
+          <p>
+            Messages sous le préfixe <code>/tripudium/</code>, groupés dans un paquet immédiat conforme à la
+            <a href="https://opensoundcontrol.stanford.edu/spec-1_0.html" target="_blank" rel="noreferrer"
+              >spécification OSC 1.0</a
+            >. Chaque valeur a le type flottant 32 bits <code>,f</code>. Les numéros ne sont pas des noms de clips. Le
+            mode Resolume précédent remplace ce paquet par une seule adresse native.
+          </p>
+          <table>
+            <tr>
+              <th>Champs</th>
+              <th>Interprétation et utilisation</th>
+            </tr>
+            <tr>
+              <td><code>bpm</code>, <code>bar</code>, <code>phase</code>, <code>phrase</code></td>
+              <td>
+                Tempo, mesure depuis zéro, fraction de mesure et fraction de huit mesures entre 0 inclus et 1 exclu.
+                Pour une phase de temps en 4/4, prendre la partie fractionnaire de <code>4 × phase</code>.
+              </td>
+            </tr>
+            <tr>
+              <td><code>deck</code>, <code>cross</code>, <code>blend</code></td>
+              <td>
+                Côté dominant 0 ou 1, position du crossfader entre 0 et 1, recouvrement planifié actif. Le crossfader
+                seul ne décrit pas le volume perçu.
+              </td>
+            </tr>
+            <tr>
+              <td><code>style</code>, <code>role</code>, <code>motif</code>, <code>drive</code></td>
+              <td>
+                Scène 1 à 11 dans l’ordre du carnet, 0 si inconnue. Rôle 0 à 3, présence du motif, énergie cible du
+                titre divisée par 5. Le motif est un état de phrase. Pour un déclenchement unique, détecter son passage
+                de 0 à 1.
+              </td>
+            </tr>
+            <tr>
+              <td><code>auto</code>, <code>black</code>, <code>running</code></td>
+              <td>
+                Autorité du suivi visuel, demande de noir sur cette sortie, lecture active. Vérifier le noir puis
+                l’autorité avant de piloter une scène.
+              </td>
+            </tr>
+            <tr>
+              <td><code>mode</code>, <code>palette</code></td>
+              <td>
+                Indices internes commençant à zéro. Modes flux, orbite, tunnel, kaléidoscope, ondes, moiré, damier,
+                noir. Palettes lime, glacier, bleu, rose, rouge, ambre, jaune, blanc.
+              </td>
+            </tr>
+          </table>
+          <p>
+            <strong>Patch de départ pour TouchDesigner.</strong> Écouter 9000 sur un OSC In CHOP. Séparer
+            <code>motif</code>, <code>drive</code>, <code>phrase</code> et <code>black</code> avec des Select CHOP.
+            Passer le premier dans un Logic CHOP sur front montant. Lisser l’énergie par un Lag CHOP, régler d’abord 0,3
+            seconde. Utiliser la fraction de phrase pour décaler une texture d’un tour par huit mesures. Donner au noir
+            son propre chemin sans lissage. Réserver <code>auto</code> au passage entre automatismes et gestes du VJ. Ce
+            schéma reste à assembler dans le logiciel.
+          </p>
+          <p>
+            <strong>Relations entre horloges.</strong>
+            <a href="https://ableton.github.io/link/" target="_blank" rel="noreferrer">Ableton Link</a> et
+            <a href="https://resolume.com/support/link" target="_blank" rel="noreferrer">Link dans Resolume</a> sont des
+            pistes pour partager la phase et le tempo. Le nom d’un titre ou le retour d’un motif demande un signal
+            supplémentaire.
+            <a href="https://resolume.com/support/en/smpte" target="_blank" rel="noreferrer">SMPTE dans Arena</a>
+            convient à la tête de lecture d’une vidéo préparée. Pour un set libre, garder les événements musicaux
+            séparés du timecode fixe. Une future intégration Live pourrait passer par
+            <a href="https://docs.cycling74.com/userguide/m4l/live_timing/" target="_blank" rel="noreferrer"
+              >le transport Max for Live</a
+            >
+            et
+            <a href="https://derivative.ca/UserGuide/TDAbleton_System_Components" target="_blank" rel="noreferrer"
+              >TDAbleton</a
+            >. Tripudium n’émet ni Link ni SMPTE.
+          </p>
+          <p>
+            Les interfaces
+            <a href="https://strudel.cc/learn/input-output/" target="_blank" rel="noreferrer"
+              >MIDI, OSC et MQTT de Strudel</a
+            >,
+            <a
+              href="https://tidalcycles.org/docs/working-with-patterns/Controller_Input/"
+              target="_blank"
+              rel="noreferrer"
+              >entrée contrôleur de Tidal</a
+            >,
+            <a href="https://tidalcycles.org/docs/configuration/MIDIOSC/midi/" target="_blank" rel="noreferrer"
+              >MIDI via SuperDirt</a
+            >
+            et
+            <a href="https://tidalcycles.org/docs/configuration/MIDIOSC/osc/" target="_blank" rel="noreferrer"
+              >cibles OSC de Tidal</a
+            >
+            fournissent des modèles pour l’interopérabilité. Ici l’audio reste programmé par
+            <a
+              href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Advanced_techniques"
+              target="_blank"
+              rel="noreferrer"
+              >l’horloge Web Audio</a
+            >. Pour la calibration suivante, relever
+            <a
+              href="https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/getOutputTimestamp"
+              target="_blank"
+              rel="noreferrer"
+              >getOutputTimestamp</a
+            >
+            et mesurer au point de diffusion le retard image réel. Ne jamais attendre le retour d’un logiciel vidéo pour
+            planifier une note.
+          </p>
+        </section>
+        <section id="s8">
+          <h2>08 / Validation et prochaines décisions</h2>
+          <h3>Ce qui a réellement été vérifié</h3>
+          <ul>
+            <li>
+              <strong>Partition.</strong> Onze études, trois intentions et quatre plans par étude donnent 132
+              configurations. Les plans couvrent huit titres aux durées club, trois titres de 128 mesures, cinq de 64 et
+              quatre de 256. L’audit parcourt 11 268 phrases, soit 90 144 mesures avec répétitions entre configurations.
+              Parmi elles, 8 515 phrases ont changé. Les 1 236 phrases en recouvrement sont restées intactes. Les tests
+              ont comparé les voix protégées et refait 4 919 décisions. Aucun repli sur erreur interne observé. Détails
+              dans <a href="essais/verification.json">le rapport de contrôle</a>.
+            </li>
+            <li>
+              <strong>Techniques.</strong> Les seize opérations recherchées ont été exercées sur l’ensemble des
+              parcours. <code>chunk roll rarely iter struct off echo walk add jux follow arp strum mask cut form</code>.
+              Les colonnes de chaque étude n’incluent que le vocabulaire observé. Le 95e centile le plus élevé mesuré
+              par profil pour le calcul d’une phrase est 0,9 ms sur cette machine. Ce chiffre ne mesure ni le
+              convertisseur audio ni la latence de la salle.
+            </li>
+            <li>
+              <strong>Audio.</strong> 33 rendus stéréo à 48 kHz pour les comparaisons, sans échantillon numérique
+              saturé. L’écart RMS A/B sur ces phrases va de 0 à 0,20 dB après arrondi. Le set complet de București dure
+              619,49 s. Le WAV avant encodage indique −15,6 LUFS intégrés, une plage de sonie de 1,6 LU et une crête
+              vraie de −3,3 dBTP. Le niveau est volontairement stable. Vérifier en club si le retrait reste assez
+              marqué. Le master de rendu diffère de la position prudente du bouton dans la démo.
+            </li>
+            <li>
+              <strong>Lecture.</strong> Chrome isolé, transition avancée sur 32 mesures à 124 BPM. 630 événements sur A,
+              571 sur B, aucun manquant ou en retard selon l’instrumentation du séquenceur. Reprise et relance avec
+              messages FLX4 simulés. Les 18 autres scripts de régression ont réussi sur la construction standard. Le
+              pupitre expérimental a sa propre suite. Largeurs contrôlées de 320 à 1 366 pixels.
+            </li>
+            <li>
+              <strong>Vidéo.</strong> Affichage WebGL2 dans une seconde page, vérification du noir et de la déconnexion.
+              Réception et décodage local des 16 champs OSC. Test distinct de la commande d’opacité, montée, suspension
+              manuelle, noir, perte de liaison. Sept tests hors ligne du pont natif. Aucun envoi réel vers une
+              installation.
+            </li>
+            <li>
+              <strong>Écoute.</strong> Les deux exemples du guide, la comparaison roumaine, des fragments dirigés de
+              chaque étude et les deux changements de basse ont été écoutés. Les 90 144 mesures ne constituent pas une
+              écoute humaine intégrale. La réaction du public, une heure de fonctionnement sur la machine de scène, la
+              FLX4 physique, le routage casque, OBS, Resolume, TouchDesigner et les réceptions matérielles Spout et NDI
+              restent à vérifier.
+            </li>
+          </ul>
+          <p class="proof">
+            <a href="essais/Essais.txt">Journal des tests</a> · <a href="essais/Plan-Bucuresti.json">Plan du set</a> ·
+            <a href="essais/Ecoutes.json">Mesures audio</a> · <a href="essais/Pupitre.png">Pupitre</a> ·
+            <a href="essais/Live.png">En jeu</a> · <a href="essais/Mobile.png">Mobile</a>
+          </p>
+          <h3>Ordre de travail recommandé</h3>
+          <ol>
+            <li>
+              <strong>București sur la durée.</strong> Comparer à l’aveugle Récit et Retenue, à niveau égal. Sur trois
+              graines, noter le premier instant où l’on prévoit le retour du bois, celui où on le souhaite et celui où
+              il gêne le mix. Espacer les rappels si ces deux derniers instants se confondent. L’algorithme change
+              aujourd’hui une grande proportion des phrases. La retenue sur un long set est la première inconnue.
+            </li>
+            <li>
+              <strong>Timbre et espace.</strong> Enregistrer séparément les départs et retours de dub sur une
+              répétition. Comparer les durées effectives et l’énergie médium-grave avant de programmer le prochain
+              accord. Travailler ensuite les voyelles de London et San Juan, puis les articulations de Bristol et
+              Gauteng. Ne pas simplement ajouter des oscillateurs.
+            </li>
+            <li>
+              <strong>Apprendre des gestes du DJ.</strong> Avec accord explicite, mémoriser localement les propositions
+              gardées, raccourcies ou annulées par niche. Séparer le choix de forme, le jeu de la FLX4 et la préférence
+              visuelle. Permettre d’effacer cette mémoire. Un mouvement de fader isolé peut signaler une correction de
+              salle et ne devrait jamais valoir à lui seul un jugement esthétique.
+            </li>
+            <li>
+              <strong>Modèle facultatif hors de l’horloge.</strong> Demander deux scénarios de 32 mesures à l’avance.
+              Accepter seulement des rôles, des bornes d’énergie et des rendez-vous de motifs. Vérifier et préécouter
+              avant insertion. Si le modèle tarde, garder le scénario local. Toute prise manuelle doit invalider ses
+              suggestions en attente. Cette étape n’est pas installée.
+            </li>
+            <li>
+              <strong>Répétition technique.</strong> Vérifier la préécoute au casque à bas niveau et sur des sorties
+              distinctes. Faire passer A vers B à la main puis rendre le set avec Maj + M ou Shift + BEAT SYNC. Faire
+              reprendre séparément le VJ. Simuler la perte du relais sur une couche d’essai. Mesurer le décalage son et
+              image. Valider le routage et les transitions sur le matériel du lieu avant de jouer en public.
+            </li>
+          </ol>
+          <h3>Périmètre et fichiers</h3>
+          <p>
+            Étude du 13 décembre 2026, avec le commit
+            <a href="https://github.com/decarvalhoe/tripudium/commit/12c4dba">12c4dba</a> comme référence pour les
+            comparaisons. Les liens vers la régie dirigée ouvrent une session temporaire. Pour conserver une
+            proposition, utiliser <strong>Plan + conduite</strong>, puis importer le fichier dans
+            <a href="../index.html">la régie habituelle</a> avec <strong>Set live → Ouvrir</strong>. Le plan,
+            l’intention et le suivi visuel sont relus. Le moteur recalcule la musique. Voir le
+            <a href="https://github.com/decarvalhoe/tripudium#direction-artistique">mode d’emploi</a>.
+          </p>
+        </section>
+        <footer><a href="#haut">Revenir en haut ↑</a></footer>
+      </main>
+    </div>
+    <script>
+      const all = (sel) => Array.from(document.querySelectorAll(sel));
+      const audioPlayers = all('audio');
+      async function playFrom(p, t) {
+        p.currentTime = t;
+        try {
+          await p.play();
+        } catch (e) {
+          if (e.name !== 'AbortError')
+            p.closest('figure').querySelector('figcaption').textContent =
+              'Lecture indisponible. Extraire le dossier complet et ouvrir le MP3.';
+        }
+      }
+      for (const p of audioPlayers) {
+        const box = p.closest('figure'),
+          buttons = Array.from(box.querySelectorAll('button'));
+        p.volume = 0.36;
+        p.onplay = () =>
+          audioPlayers.forEach((o) => {
+            if (o !== p) o.pause();
+          });
+        for (const b of buttons) b.onclick = () => playFrom(p, Number(b.dataset.t));
+        p.ontimeupdate = () => {
+          const t = p.currentTime;
+          const active = buttons.filter((b) => Number(b.dataset.t) <= t + 0.01).at(-1);
+          buttons.forEach((b) => b.classList.toggle('on', b === active));
+          if (p.parentElement.id === 'set')
+            document.getElementById('needle').setAttribute('transform', 'translate(' + (960 * t) / 619.49 + ',0)');
+        };
+      }
+      document.getElementById('meter').onclick = (e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        playFrom(audioPlayers[0], (619.49 * (e.clientX - r.left)) / r.width);
+      };
+      const sections = all('section'),
+        items = all('nav a');
+      function here() {
+        const active = sections.filter((x) => x.getBoundingClientRect().top < innerHeight * 0.27).at(-1) || sections[0];
+        items.forEach((a) =>
+          a.hash === '#' + active.id ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')
+        );
+      }
+      window.addEventListener('scroll', here, { passive: true });
+      here();
+    </script>
+  </body>
+</html>

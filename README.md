@@ -6,6 +6,32 @@ Le *tripudium* était une danse rituelle romaine où l’on frappait le sol du p
 
 Tripudium réunit un instrument de live coding et une régie VJ dans un seul fichier `index.html`. Le son est synthétisé avec Web Audio et les images sont calculées avec WebGL2. Le set fonctionne hors ligne, sans compilation. Pour transmettre les visuels directement à une autre application, utilise le [pont Windows](#envoi-direct-vers-resolume-et-obs).
 
+## Direction artistique
+
+[Essayer la direction à București](https://decarvalhoe.github.io/tripudium/?direction=story) · [Carnet, 11 comparaisons et guide de régie](https://decarvalhoe.github.io/tripudium/recherche/) · [Set de 10 min 19](https://decarvalhoe.github.io/tripudium/recherche/Ecoutes/Set-Bucuresti.mp3)
+
+Le lien d’essai ouvre une session temporaire avec le master à 32 %. Dans ta session habituelle, ouvre **Set live → Direction**. La régie reste silencieuse jusqu’à une commande de lecture. Les anciens sets s’ouvrent en mode **Original**.
+
+1. Choisis une scène, une intention et une graine. Sur **București**, laisse **Récit**, trois titres et la graine 541. Chaque barre de la frise représente huit mesures. Sa hauteur indique la densité d’attaques du titre.
+2. Clique sur **Écouter**. Bascule entre **Original** et **Dirigé** sur la même phrase, puis compare la cinquième phrase du premier et du deuxième titre. Les fondus s’écoutent dans le set complet.
+3. **Préparer le set** remplace la liste par la proposition et ouvre les réglages. **Lancer le set** applique la proposition et démarre. Fermer sans appliquer laisse le plan précédent intact. **Plan + conduite** exporte le plan, le suivi visuel et les intentions. Pour les restaurer, importe le fichier avec **Set live → Ouvrir**. Le moteur recalcule les phrases à partir du plan.
+4. En concert, clique sur le statut de l’agent. Choisis **Retenue**, **Récit** ou **Pression** pour les prochaines phrases libres. Le directeur utilise des règles locales et préserve la transition en cours. **M** reprend le mix. **Maj + M** le rend à l’agent. Sur la FLX4, utilise **BEAT SYNC** puis **Shift + BEAT SYNC**.
+5. Une intervention manuelle sur la scène visuelle suspend le suivi du thème. Pour le réactiver, bascule **Image** sur **VJ d’origine** puis **Liée au thème**. Les réglages de noir et de verrouillage restent prioritaires.
+
+### Sortie navigateur et OSC
+
+Pour cette option, [télécharge le projet](https://github.com/decarvalhoe/tripudium/archive/refs/heads/main.zip), extrais le ZIP et exécute l’une de ces commandes avec Node 20 ou plus récent, depuis le dossier de `index.html`. Aucune dépendance npm pour le relais.
+
+| Commande | Sortie |
+| --- | --- |
+| `node src/regie.cjs index.html` | Image pour une source navigateur OBS, 16/9, WebGL2, sans son ni commandes |
+| `node src/regie.cjs index.html --osc 9000` | Même image et 16 paramètres OSC vers le port UDP local 9000 |
+| `node src/regie.cjs index.html --resolume 7000 3` | Même image et opacité de la couche 3 de Resolume sur le port OSC local 7000 |
+
+Ouvre la première URL dans Chrome, coche **Sortie locale** puis lance le set. La seconde URL est la source navigateur. Le relais écoute sur `127.0.0.1` et recrée ses adresses à chaque lancement. **Ctrl+C** le termine. Adapte le port et réserve une couche dédiée à Resolume. La commande d’opacité se suspend en manuel et envoie zéro au noir ou à l’arrêt. Elle ne restaure pas la valeur antérieure.
+
+Voir [les trajets vidéo et les adresses OSC](https://decarvalhoe.github.io/tripudium/recherche/#s7). Pour Spout et NDI, utilise le [pont Windows](#envoi-direct-vers-resolume-et-obs). Chaque lanceur ouvre sa propre régie. Choisis-en un seul par set.
+
 ### Écouter un set
 
 | Étude | BPM | Démo | Version club | JSON |
@@ -384,6 +410,10 @@ Les anciens sets sont acceptés. Un nouvel import restaure les phrases en boucle
 Les permissions audio et MIDI, les fenêtres publiques, les mires, l’enregistrement et la lecture ne se réactivent pas automatiquement au chargement. Rouvre les sorties et vérifie chaque liaison à la balance.
 
 ## Vérification du moteur
+
+Les tests de navigateur utilisent Node, Chrome et `playwright-core`. Lance `node tests/publication.cjs` pour vérifier les comparaisons, l’isolation des liens d’écoute, la restauration de la conduite et le retour en manuel. Lance `node tests/direction.cjs index.html audit.json --plein` pour vérifier les 132 configurations et `node tests/extraits.cjs index.html extraits` pour régénérer les 33 rendus WAV.
+
+Les tests `node tests/regie.cjs` et `node tests/resolume.cjs` utilisent des récepteurs de test locaux. Ils vérifient le relais WebGL, les messages OSC et la perte de liaison. La réception dans les logiciels de scène et la préécoute sur le contrôleur demandent une répétition sur le matériel utilisé.
 
 Avec `node tests/composition.cjs`, vérifie la notation, les transformations, les accords, les sections en lecture, le panneau Techniques et les exemples de la documentation.
 

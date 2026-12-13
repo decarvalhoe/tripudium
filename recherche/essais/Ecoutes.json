@@ -1,0 +1,365 @@
+{
+  "roDub": {
+    "filename": "01-Bucuresti.mp3",
+    "length": 15.483870967741936,
+    "stats": [
+      {
+        "title": "Lac",
+        "bpm": 124,
+        "seed": 860447,
+        "root": "f",
+        "peak": 0.6478410959243774,
+        "rms": -16.33,
+        "trace": "Original"
+      },
+      {
+        "title": "Lac",
+        "bpm": 124,
+        "seed": 860447,
+        "root": "f",
+        "peak": 0.6463710069656372,
+        "rms": -16.43,
+        "trace": "Exposition"
+      },
+      {
+        "title": "Mal",
+        "bpm": 124,
+        "seed": 809854,
+        "root": "f",
+        "peak": 0.6422597169876099,
+        "rms": -16.14,
+        "trace": "Rappel"
+      }
+    ]
+  },
+  "ldnSoul": {
+    "filename": "02-London.mp3",
+    "length": 14.545454545454545,
+    "stats": [
+      {
+        "title": "Glassworks",
+        "bpm": 132,
+        "seed": 989945,
+        "root": "f",
+        "peak": 0.6559539437294006,
+        "rms": -16.96,
+        "trace": "Original"
+      },
+      {
+        "title": "Glassworks",
+        "bpm": 132,
+        "seed": 989945,
+        "root": "f",
+        "peak": 0.6475213766098022,
+        "rms": -17.07,
+        "trace": "Exposition"
+      },
+      {
+        "title": "Night Bus",
+        "bpm": 132,
+        "seed": 908316,
+        "root": "f",
+        "peak": 0.6338626146316528,
+        "rms": -16.97,
+        "trace": "Rappel"
+      }
+    ]
+  },
+  "parisCut": {
+    "filename": "03-Paris.mp3",
+    "length": 15.238095238095237,
+    "stats": [
+      {
+        "title": "Bords de Seine",
+        "bpm": 126,
+        "seed": 468089,
+        "root": "a",
+        "peak": 0.648101806640625,
+        "rms": -16.02,
+        "trace": "Original"
+      },
+      {
+        "title": "Bords de Seine",
+        "bpm": 126,
+        "seed": 468089,
+        "root": "a",
+        "peak": 0.6473877429962158,
+        "rms": -16.16,
+        "trace": "Exposition"
+      },
+      {
+        "title": "Miroir",
+        "bpm": 126,
+        "seed": 504684,
+        "root": "a",
+        "peak": 0.6494720578193665,
+        "rms": -15.96,
+        "trace": "Rappel"
+      }
+    ]
+  },
+  "berlinArc": {
+    "filename": "04-Berlin.mp3",
+    "length": 14.545454545454545,
+    "stats": [
+      {
+        "title": "Draht",
+        "bpm": 132,
+        "seed": 902319,
+        "root": "f",
+        "peak": 0.6420416235923767,
+        "rms": -16.24,
+        "trace": "Original"
+      },
+      {
+        "title": "Draht",
+        "bpm": 132,
+        "seed": 902319,
+        "root": "f",
+        "peak": 0.6271437406539917,
+        "rms": -16.29,
+        "trace": "Exposition"
+      },
+      {
+        "title": "Strom",
+        "bpm": 132,
+        "seed": 514771,
+        "root": "f",
+        "peak": 0.6342340111732483,
+        "rms": -16.28,
+        "trace": "Rappel"
+      }
+    ]
+  },
+  "bristolRoll": {
+    "filename": "05-Bristol.mp3",
+    "length": 11.566265060240964,
+    "stats": [
+      {
+        "title": "Wapping",
+        "bpm": 166,
+        "seed": 946132,
+        "root": "e",
+        "peak": 0.6543646454811096,
+        "rms": -17.11,
+        "trace": "Original"
+      },
+      {
+        "title": "Wapping",
+        "bpm": 166,
+        "seed": 946132,
+        "root": "e",
+        "peak": 0.6389222145080566,
+        "rms": -17.19,
+        "trace": "Exposition"
+      },
+      {
+        "title": "Warehouse",
+        "bpm": 166,
+        "seed": 322136,
+        "root": "e",
+        "peak": 0.6489145159721375,
+        "rms": -17.36,
+        "trace": "Rappel"
+      }
+    ]
+  },
+  "croydon": {
+    "filename": "06-Croydon.mp3",
+    "length": 13.714285714285714,
+    "stats": [
+      {
+        "title": "White Label",
+        "bpm": 140,
+        "seed": 864426,
+        "root": "d#",
+        "peak": 0.6395682692527771,
+        "rms": -15.73,
+        "trace": "Original"
+      },
+      {
+        "title": "White Label",
+        "bpm": 140,
+        "seed": 864426,
+        "root": "d#",
+        "peak": 0.6414427161216736,
+        "rms": -15.75,
+        "trace": "Exposition"
+      },
+      {
+        "title": "Overpass",
+        "bpm": 140,
+        "seed": 291874,
+        "root": "d#",
+        "peak": 0.6432747840881348,
+        "rms": -16.21,
+        "trace": "Rappel"
+      }
+    ]
+  },
+  "gauteng": {
+    "filename": "07-Gauteng.mp3",
+    "length": 17.142857142857142,
+    "stats": [
+      {
+        "title": "Orlando East",
+        "bpm": 112,
+        "seed": 914160,
+        "root": "g",
+        "peak": 0.655508816242218,
+        "rms": -15.86,
+        "trace": "Original"
+      },
+      {
+        "title": "Orlando East",
+        "bpm": 112,
+        "seed": 914160,
+        "root": "g",
+        "peak": 0.6537774801254272,
+        "rms": -15.87,
+        "trace": "Exposition"
+      },
+      {
+        "title": "Long Table",
+        "bpm": 112,
+        "seed": 241441,
+        "root": "g",
+        "peak": 0.6453332304954529,
+        "rms": -16,
+        "trace": "Rappel"
+      }
+    ]
+  },
+  "sanJuan": {
+    "filename": "08-San-Juan.mp3",
+    "length": 20.425531914893618,
+    "stats": [
+      {
+        "title": "Después de Dos",
+        "bpm": 94,
+        "seed": 820613,
+        "root": "d",
+        "peak": 0.636769711971283,
+        "rms": -16.45,
+        "trace": "Original"
+      },
+      {
+        "title": "Después de Dos",
+        "bpm": 94,
+        "seed": 820613,
+        "root": "d",
+        "peak": 0.652118444442749,
+        "rms": -16.48,
+        "trace": "Exposition"
+      },
+      {
+        "title": "Callejón",
+        "bpm": 94,
+        "seed": 484510,
+        "root": "d",
+        "peak": 0.6553780436515808,
+        "rms": -16.71,
+        "trace": "Rappel"
+      }
+    ]
+  },
+  "vienna": {
+    "filename": "09-Vienne.mp3",
+    "length": 21.818181818181817,
+    "stats": [
+      {
+        "title": "Augarten",
+        "bpm": 88,
+        "seed": 424275,
+        "root": "g",
+        "peak": 0.6543111801147461,
+        "rms": -16.71,
+        "trace": "Original"
+      },
+      {
+        "title": "Augarten",
+        "bpm": 88,
+        "seed": 424275,
+        "root": "g",
+        "peak": 0.6542806625366211,
+        "rms": -16.91,
+        "trace": "Exposition"
+      },
+      {
+        "title": "Insel",
+        "bpm": 88,
+        "seed": 918403,
+        "root": "g",
+        "peak": 0.6462029814720154,
+        "rms": -16.82,
+        "trace": "Rappel"
+      }
+    ]
+  },
+  "detroit": {
+    "filename": "10-Detroit.mp3",
+    "length": 14.117647058823529,
+    "stats": [
+      {
+        "title": "Station ID",
+        "bpm": 136,
+        "seed": 989945,
+        "root": "g",
+        "peak": 0.6420378088951111,
+        "rms": -15.37,
+        "trace": "Original"
+      },
+      {
+        "title": "Station ID",
+        "bpm": 136,
+        "seed": 989945,
+        "root": "g",
+        "peak": 0.6447475552558899,
+        "rms": -15.37,
+        "trace": "Exposition"
+      },
+      {
+        "title": "Light Rail",
+        "bpm": 136,
+        "seed": 251358,
+        "root": "g",
+        "peak": 0.6418002247810364,
+        "rms": -15.49,
+        "trace": "Rappel"
+      }
+    ]
+  },
+  "nyDub": {
+    "filename": "11-New-York.mp3",
+    "length": 17.77777777777778,
+    "stats": [
+      {
+        "title": "Night Shift",
+        "bpm": 108,
+        "seed": 896398,
+        "root": "f",
+        "peak": 0.6544978618621826,
+        "rms": -16.68,
+        "trace": "Original"
+      },
+      {
+        "title": "Night Shift",
+        "bpm": 108,
+        "seed": 896398,
+        "root": "f",
+        "peak": 0.654711902141571,
+        "rms": -16.75,
+        "trace": "Exposition"
+      },
+      {
+        "title": "Late Edition",
+        "bpm": 108,
+        "seed": 372570,
+        "root": "f",
+        "peak": 0.6504243612289429,
+        "rms": -16.9,
+        "trace": "Rappel"
+      }
+    ]
+  }
+}

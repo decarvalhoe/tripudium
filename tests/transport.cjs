@@ -18,6 +18,7 @@ const path = require('node:path'),
     const url = new URL(process.argv[3] || pathToFileURL(path.resolve(__dirname, '..', 'index.html')).href);
     url.searchParams.set('ecoute', process.argv[2] || 'vienna');
     await page.goto(url.href);
+    if (await page.locator('#daDlg[open]').count()) await page.click('#daSet');
     const settings = await page.evaluate(() => {
       if (!demoStyle || playing) throw Error('not an idle demo');
       const make = makeBar,
