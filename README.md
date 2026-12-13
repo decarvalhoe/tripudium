@@ -21,7 +21,9 @@ Tripudium réunit un instrument de live coding et une régie VJ dans un seul fic
 | Vienne · dub downtempo | 88 | [7 min 16](https://decarvalhoe.github.io/tripudium/?ecoute=vienna) | [41 min 27](https://decarvalhoe.github.io/tripudium/?ecoute=vienna&long=1) | [Plan](sets/Vienne-88.json) |
 | Detroit · techno bass | 136 | [5 min 11](https://decarvalhoe.github.io/tripudium/?ecoute=detroit) | [28 min 28](https://decarvalhoe.github.io/tripudium/?ecoute=detroit&long=1) | [Plan](sets/Detroit-136.json) |
 
-Clique sur **Lancer le set**. Les liens d’écoute ouvrent une session temporaire, avec le master à 32 %. Exporte tes changements avant de fermer. [Retour à ta session habituelle](https://decarvalhoe.github.io/tripudium/).
+Dans un lien d’écoute, **Jouer le set** en haut de la fenêtre lance le parcours affiché au tempo indiqué. **Lancer le set** fait la même chose sous la liste. Dans la session habituelle, **Jouer A/B** démarre les platines et **Lancer le set** lance le parcours.
+
+Les liens d’écoute ouvrent une session temporaire, avec le master à 32 %. Exporte tes changements avant de fermer. [Retour à ta session habituelle](https://decarvalhoe.github.io/tripudium/).
 
 Le [carnet d’écoute](NICHES.md) relie chaque étude aux disques, aux entretiens, aux choix de composition et aux essais audio.
 

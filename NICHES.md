@@ -15,6 +15,10 @@ Les huit styles d’origine restent disponibles. Chaque étude ajoute un parcour
 | 09 · Vienne · dub downtempo | [7 min 16](https://decarvalhoe.github.io/tripudium/?ecoute=vienna) · [41 min 27](https://decarvalhoe.github.io/tripudium/?ecoute=vienna&long=1) | Deux fondus écoutés, 372 accords à l’envers et 912 mesures de parcours long vérifiés |
 | 10 · Detroit · techno bass | [5 min 11](https://decarvalhoe.github.io/tripudium/?ecoute=detroit) · [28 min 28](https://decarvalhoe.github.io/tripudium/?ecoute=detroit&long=1) | Deux passages écoutés, 26 754 attaques graves et 968 mesures du parcours long vérifiées |
 
+Les nouveaux parcours d’une étude réservent huit noms distincts sur huit titres consécutifs. Si un titre devait réapparaître, le générateur avance la graine de ce morceau. Un parcours long régénéré peut donc différer d’une ancienne version. Les fichiers JSON existants conservent leurs graines et les démos courtes restent identiques. La frise donne le nom dès que la place le permet et les deux platines annoncent les premiers titres avant le départ.
+
+Pour vérifier les liens, `node tests/previews.cjs` ouvre chaque démo dans Chrome, compare le plan au JSON du dépôt, lance la lecture par le bouton supérieur et contrôle la session habituelle après l’arrêt. Le test répartit les démos sur quatre largeurs de 320 à 1 366 px et réimporte aussi un ancien plan avec deux titres homonymes. Il accepte en argument l’URL du site publié.
+
 La première série vise seize études. L’ordre de travail privilégie des pratiques de club distinctes. Les références servent à dégager des contraintes de jeu. Les notes, les timbres et les réglages sont des propositions originales. Aucune piste de référence n’est importée, aucune mesure audio n’est attribuée aux disques cités.
 
 ## 01 · București, minimal deep et dub

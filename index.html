@@ -4323,6 +4323,7 @@ footer {
   height: 52px;
 }
 #setMap > div {
+  container-type: inline-size;
   position: relative;
   overflow: hidden;
   background: #101319;
@@ -4344,7 +4345,20 @@ footer {
 #setMap > div.current span {
   opacity: 0.51;
 }
+#setMap small {
+  display: none;
+  font: inherit;
+}
+@container (min-width: 88px) {
+  #setMap small {
+    display: inline;
+  }
+}
 #setMap b {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  right: 3px;
   position: absolute;
   bottom: 3px;
   left: 5px;
@@ -4541,10 +4555,20 @@ footer {
 }
 @media (max-width: 580px) {
   #setTop {
-    grid-template-columns: 1.3fr 1fr 1fr;
+    grid-template-columns: 1.35fr 1fr 1fr;
   }
+  #setTop label:first-child,
   #setTop #makeSet {
-    grid-column: 2/-1;
+    grid-column: 1/-1;
+  }
+  #studioDlg #deskBar {
+    gap: 5px;
+  }
+  #studioDlg #deskBar button {
+    padding-inline: 7px;
+  }
+  #studioDlg #deskBpm {
+    margin-left: 1px;
   }
   #setTitle {
     font-size: 12px;
@@ -12224,13 +12248,7 @@ function roPlan(count, seed, arc) {
             : 2 + 2.1 * Math.sin(Math.PI * t) + 0.7 * Math.sin(5 * Math.PI * t);
     const energy = clamp(Math.round(contour), Math.max(1, prev - 1), Math.min(5, prev + 1));
     const root = keysList[(home + tonics[n % 8]) % 12];
-    let number = 1 + roll(999980);
-    while (
-      result.some(x => x.seed === number) ||
-      result.slice(-3).some(x => x.seed % 12 === number % 12) ||
-      result.at(-1)?.seed % 3 === number % 3
-    )
-      number++;
+    const number = nextStudySeed(result, studies.roDub.titles.length, 1 + roll(999980));
     result.push({
       style: 'roDub',
       seed: number,
@@ -12526,7 +12544,16 @@ function roPhrase(r, part, cycle, pass) {
   ]);
 }
 // Shared set constraints. The harmonic path, accents, lengths and arrangement belong to each study.
-// A set keeps a short memory of names and rhythmic profiles to avoid back-to-back duplicates.
+// Only generate fresh seeds when composing a plan. Imported seeds remain authoritative.
+// Reserve a full eight-title window, leaving room for the next rhythmic profile.
+function nextStudySeed(tracks, names, number) {
+  const windowSize = Math.max(0, Math.min(7, names - Math.ceil(names / 3) - 1));
+  const recent = tracks.slice(Math.max(0, tracks.length - windowSize)).map(t => t.seed % names);
+  const last = tracks.at(-1)?.seed;
+  while (recent.includes(number % names) || last % 3 === number % 3 || tracks.some(t => t.seed === number))
+    number = (number % 999999) + 1;
+  return number;
+}
 function studyPlan(style, count, seed, arc, form) {
   const spec = studies[style],
     roll = seeded(seed),
@@ -12541,13 +12568,7 @@ function studyPlan(style, count, seed, arc, form) {
     const level =
       arc === 'rise' ? Math.round(2 + 3 * t) : arc === 'peak' ? 4 + Number(n % 3 === 1) : form.contour[index];
     const energy = clamp(level, Math.max(1, prev - 1), Math.min(5, prev + 1));
-    let number = 1 + roll(999900);
-    while (
-      tracks.some(x => x.seed === number) ||
-      tracks.slice(-4).some(x => x.seed % names === number % names) ||
-      tracks.at(-1)?.seed % 3 === number % 3
-    )
-      number++;
+    const number = nextStudySeed(tracks, names, 1 + roll(999900));
     tracks.push({
       style,
       seed: number,
@@ -17574,14 +17595,16 @@ function drawSetList() {
       text = document.createElement('b'),
       needle = document.createElement('i');
     visual.append(height, text, needle);
-    text.textContent = label;
+    const trackName = document.createElement('small');
+    text.append(label, trackName);
     needle.hidden = true;
     const paint = () => {
+      trackName.textContent = ' ' + titleOf(track);
       height.style.height = track.energy * 16 + 10 + '%';
       visual.title =
         label +
         ' · ' +
-        styles[track.style].label +
+        titleOf(track) +
         ' · ' +
         track.root.toUpperCase() +
         ' ' +
@@ -17786,6 +17809,7 @@ function updateSetView(full = false) {
   const linkTitle = active ? tag + ' · ' + title + (blending ? ' · transition' : '') : 'Composer et mixer un set';
   if ($('setLink').title !== linkTitle) $('setLink').title = linkTitle;
   if (!full && (!$('studioDlg').open || pageStudio !== 'set')) return;
+  if (full && live && $('studioDlg').open && pageStudio === 'set') refreshDeskTransport();
   $('setGo').textContent = active
     ? 'Reprendre la main'
     : held
@@ -17822,14 +17846,14 @@ function updateSetView(full = false) {
           ' · ' +
           (blending ? blends[item.blend] : 'Mes. ' + (1 + Math.floor(bar - item.start)) + ' / ' + list.length)
         : 'Conservation du mix'
-      : 'A · ' + styles[list.tracks[0].style].label;
+      : 'A · ' + titleOf(list.tracks[0]);
   $('setAfter').textContent = active
     ? next
       ? names[next.side] + ' · ' + titleOf(next.recipe) + ' dans ' + Math.ceil(next.start - bar) + ' mes.'
       : 'Sortie progressive'
     : held
       ? 'Reprise au titre ' + pad(idx + 1)
-      : 'B · ' + styles[list.tracks[1].style].label;
+      : 'B · ' + titleOf(list.tracks[1]);
   $('setFader').firstElementChild.style.left = cross * 100 + '%';
   $('liveEnergy').hidden = !active || !item;
   if (active && item) $('liveEnergyText').textContent = 'Énergie ' + (item.energyTarget ?? item.recipe.energy);
@@ -18443,12 +18467,24 @@ function openStrip(side, index) {
   if (!$('studioDlg').open) $('studioDlg').showModal();
   selectStudio('track');
 }
+// The isolated listening link opens a prepared set. The general studio
+// keeps its deck transport independent from the prepared plan.
+function readyDemoSet() {
+  return demoStyle && pageStudio === 'set' && !playing && showList;
+}
+function refreshDeskTransport() {
+  const demo = readyDemoSet();
+  putText('deskPlay', playing ? 'Arrêter' : demo ? 'Jouer le set' : pageStudio === 'set' ? 'Jouer A/B' : 'Jouer');
+  putText('deskBpm', (demo ? demo.bpm : live.P.bpm) + ' BPM');
+  $('deskPlay').title = demo
+    ? 'Lancer le set préparé depuis le premier titre'
+    : playing ? 'Arrêter la lecture' : 'Jouer les programmes chargés sur les platines';
+}
 function refreshStudio(rebuild = false) {
   refreshConsole(rebuild);
   if (!$('studioDlg').open || !live) return;
   if (rebuild) for (const i of [0, 1]) if (!onDeck(i).P.v.some(v => v.name === cueTrack[i])) cueTrack[i] = null;
-  $('deskPlay').textContent = playing ? 'Arrêter' : 'Jouer';
-  $('deskBpm').textContent = live.P.bpm + ' BPM';
+  refreshDeskTransport();
   pressed('manual', !isDirecting() && !auto && !scores.some(Boolean) && !pend?.score && !queuedB?.score);
   $('deskMidi').textContent = midiAccess ? 'MIDI · ' + midiAccess.inputs.size : 'MIDI';
   $('deskVol').value = $('vol').value;
@@ -18637,7 +18673,7 @@ function initStudio() {
     manual(0);
     manual(1);
   };
-  $('deskPlay').onclick = toggle;
+  $('deskPlay').onclick = () => readyDemoSet() ? $('setGo').click() : toggle();
   $('deskVol').oninput = e => {
     $('vol').value = e.target.value;
     $('vol').oninput();

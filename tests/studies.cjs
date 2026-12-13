@@ -85,7 +85,7 @@ async function run() {
         check(phrases.size >= song.programs.length * 0.75, 'static arrangement');
         patterns.add(phraseCode(r, 2).split('\n').slice(-8).join('\n'));
       }
-      check(labels.size >= 4 && patterns.size === 8, 'title diversity');
+      check(labels.size === 8 && patterns.size === 8, 'title diversity');
       return {
         style: demoStyle,
         bpm: showList.bpm,

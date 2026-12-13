@@ -59,6 +59,12 @@ async function main() {
       );
       for (const id of Object.keys(studies)) {
         check(setRoutes[id].pool.join() === id && styles[id] === studies[id], 'study route');
+        for (let seed = 1; seed <= 64; seed++) {
+          const { tracks } = buildSet(id, 32, studies[id].bpm, 64, seed, 'wave');
+          const labels = tracks.map(titleOf);
+          for (let n = 7; n < labels.length; n++)
+            check(new Set(labels.slice(n - 7, n + 1)).size === 8, 'duplicate name in ' + id);
+        }
       }
       const transitions = new Set();
       let bars = 0;
