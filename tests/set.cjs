@@ -78,6 +78,17 @@ async function main() {
             check(pair[item.side].P.offset === item.start, 'local phase');
             if (blending) {
               transitions.add(item.blend);
+              if (item.blend === 'corte') {
+                const frames = [3.81, 3.91, 4].map(delta => mixFrame(run, item.start + delta));
+                const front = frames.map(m => item.side ? m.cross : 1 - m.cross);
+                check(item.span === 8 && front[0] < 0.14 && front[2] >= 0.86, 'corte timing');
+                check(Math.abs(front[1] - 0.5) < 0.01, 'corte crossover');
+                for (const m of frames) {
+                  const power = m.low.reduce((sum, db) => sum + 10 ** (db / 10), 0);
+                  check(power >= 0.9999 && power <= 1.0011, 'corte bass relay');
+                }
+                check(frames[2].low[item.side] === 0 && frames[2].filter[item.side] === 0, 'corte downbeat');
+              }
               if (item.blend === 'piano') {
                 const main = b < item.start + 16 ? out.side : item.side;
                 const a = pair[main].mix, other = pair[1 - main].mix;
@@ -155,7 +166,7 @@ async function main() {
             check(loop.entries.length <= list.tracks.length * 2, 'unbounded history');
           }
         }
-      check(['long', 'swap', 'filter', 'dub', 'reply', 'vinyl', 'splice', 'drop', 'piano'].every(type => transitions.has(type)) && original === live.code && !playing, 'plan side effect');
+      check(['long', 'swap', 'filter', 'dub', 'reply', 'vinyl', 'splice', 'drop', 'piano', 'corte'].every(type => transitions.has(type)) && original === live.code && !playing, 'plan side effect');
       return { bars, transitions: [...transitions] };
     });
     console.log(counts);

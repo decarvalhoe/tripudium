@@ -17,6 +17,7 @@ Tripudium réunit un instrument de live coding et une régie VJ dans un seul fic
 | Bristol · jazz jungle | 166 | [3 min 51](https://decarvalhoe.github.io/tripudium/?ecoute=bristolRoll) | [21 min 59](https://decarvalhoe.github.io/tripudium/?ecoute=bristolRoll&long=1) | [Plan](sets/Bristol-166.json) |
 | Croydon · dubstep profond | 140 | [4 min 34](https://decarvalhoe.github.io/tripudium/?ecoute=croydon) | [26 min 03](https://decarvalhoe.github.io/tripudium/?ecoute=croydon&long=1) | [Plan](sets/Croydon-140.json) |
 | Gauteng · private school | 112 | [4 min 34](https://decarvalhoe.github.io/tripudium/?ecoute=gauteng) | [65 min 09](https://decarvalhoe.github.io/tripudium/?ecoute=gauteng&long=1) | [Plan](sets/Gauteng-112.json) |
+| San Juan · perreo 2004 | 94 | [7 min 29](https://decarvalhoe.github.io/tripudium/?ecoute=sanJuan) | [41 min 11](https://decarvalhoe.github.io/tripudium/?ecoute=sanJuan&long=1) | [Plan](sets/San-Juan-94.json) |
 
 Clique sur **Lancer le set**. Les liens d’écoute ouvrent une session temporaire, avec le master à 32 %. Exporte tes changements avant de fermer. [Retour à ta session habituelle](https://decarvalhoe.github.io/tripudium/).
 
@@ -105,6 +106,7 @@ Dans **Composer** ou **Studio → Composer**, choisis **Boucle manuelle**, puis 
 | Bristol · jazz jungle | 760 | 166 | Break découpé, contrebasse et cuivre en sourdine |
 | Croydon · dubstep profond | 404 | 140 | Caisse claire à mi-temps, sous-grave et harmoniques séparés |
 | Gauteng · private school | 217 | 112 | Shakers, accords de neuvième, guitare et log drum à hauteur variable |
+| San Juan · perreo 2004 | 718 | 94 | Dembow, caisse claire changeante, réponses de synthé et coupe sur huit mesures |
 
 1. Choisis le style avant tes autres réglages. Il propose un tempo, une tonalité et un swing, et libère les quatre cadenas. **Suivre A** copie une fois le tempo, la tonique et le mode de A.
 2. **Nouvelle idée** change la graine. Un cadenas conserve l’écriture d’une famille lors de ce tirage. Pour changer seulement la basse, clique sur **Basse** dans **Réécrire**. **Annuler** retrouve la version précédente après un tirage ou une édition de notes. Les degrés de basse et de mélodie suivent les accords même lorsque leurs rythmes sont conservés.
@@ -156,7 +158,7 @@ Ouvre **Set live** dans la barre des surfaces ou dans le Studio. Le moteur local
 1. Choisis un parcours, une courbe d’énergie, un tempo commun et 2 à 32 titres de 64, 128 ou 256 mesures chacun. **Depuis Composer** reprend la partition préparée pour le premier titre et son style pour la suite. **Composer le set** reconstruit le plan avec la graine affichée. La flèche à côté de la graine en tire une autre.
 2. Ajuste les lignes du plan. Chaque entrée indique la façon de passer **au** titre concerné. Le tout premier démarre directement à l’arrêt. Son entrée sert lors d’un relais ou d’une nouvelle boucle. La durée affichée tient compte du chevauchement des titres.
 3. **Lancer le set** remplace les programmes et initialise les tranches des deux platines. Sauvegarde ton travail avant le départ. Pendant une lecture manuelle, **Prendre le relais** conserve le tempo de A et rejoint progressivement la platine dominante avant de charger le premier titre sur l’autre. Évalue ou annule tout brouillon en attente et coupe l’autopilote de code avant le relais.
-4. L’agent écrit une phrase toutes les huit mesures. Il fait varier les instruments, l’intensité, les niveaux de pistes et les envois d’effets. Il prépare l’intro suivante sur la platine silencieuse pour la préécoute. Le visuel du titre entrant prend le relais à mi-transition si la vidéo est déverrouillée.
+4. L’agent écrit une phrase toutes les huit mesures. Il fait varier les instruments, l’intensité, les niveaux de pistes et les envois d’effets. Il prépare l’intro suivante sur la platine silencieuse pour la préécoute. Si la vidéo est déverrouillée, le visuel suit la platine dominante, calculée à partir du fondu, du gain et du niveau de chaque platine.
 5. Utilise **− / +** pour alléger ou intensifier les prochaines phrases du titre courant. Les lignes encore éditables permettent de changer la tonalité, le style, l’énergie, la graine et l’entrée des titres à venir. **Avancer** rapproche la transition de la prochaine limite de huit mesures. Les changements déjà engagés sont protégés.
 6. À la fin du dernier titre, le niveau descend progressivement sur quatre mesures, puis le transport s’arrête. Active **Boucle évolutive** avant le départ pour enchaîner un nouveau cycle avec les mêmes progressions d’accords et de nouveaux motifs.
 
@@ -165,11 +167,13 @@ Ouvre **Set live** dans la barre des surfaces ou dans le Studio. Le moteur local
 | Fondu | 16 mesures | Fondu progressif entre les deux platines |
 | Filtre | 8 mesures | Ouverture du filtre de la platine entrante et retrait des graves de la sortante |
 | Basses | 8 mesures | Bascule plus rapide du fondu au centre |
+| Corte | 8 mesures | Le roulement annonce le passage du grave juste avant le premier temps de la cinquième mesure |
 | Réponse | 16 mesures | Le piano et les syllabes de la première platine appellent la réponse de la seconde au bout de huit mesures |
 | Sillon | 16 mesures | La boucle arrive filtrée, s’ouvre sur huit mesures puis remplace l’ancienne basse et laisse partir les aigus |
 | Break | 16 mesures | Les deux jeux de cymbales se croisent. Le kick et la caisse claire passent ensemble à mi-fondu |
 | Chute | 16 mesures | Huit mesures d’annonce, passage rapide du grave sur le premier temps de la neuvième et retrait de l’ancien motif |
 | Dub | 32 mesures | Les percussions, les accords et les graves passent le relais en quatre phrases de huit mesures |
+| Piano | 32 mesures | Les shakers et les peaux entrent avant le changement de piano, de grosse caisse et de log drum |
 
 Les entrées échangent le grave autour du milieu du fondu. Le master et le casque restent disponibles. **REC** enregistre le résultat du mix. Le WAV de **Composer** exporte seulement la composition de cet onglet.
 
@@ -350,6 +354,8 @@ Avec Chrome et `playwright-core`, lance `node tests/studies.cjs roDub` pour vér
 Avec `node tests/sub.cjs`, vérifie les attaques des deux tranches de basse de Croydon dans les douze tonalités, puis mesure la hauteur et la séparation sur trois notes isolées.
 
 Avec `node tests/logdrum.cjs`, contrôle l’entrée du log drum, la pulsation des shakers, les durées de frappe et la hauteur du grave après le glissé.
+
+Avec `node tests/dembow.cjs`, vérifie les accents, les changements de timbre de caisse claire, le registre de basse et le passage de l’image entre les deux platines, y compris en présence d’un verrouillage vidéo.
 
 Avec `node tests/slices.cjs`, contrôle les extraits de batterie de Bristol à 106, 166 et 190 BPM, avant et après le filtre de tranche. Le test vérifie aussi la dynamique des notes fantômes.
 

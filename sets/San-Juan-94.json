@@ -1,0 +1,39 @@
+{
+  "bpm": 94,
+  "length": 64,
+  "tracks": [
+    {
+      "style": "sanJuan",
+      "seed": 820613,
+      "root": "d",
+      "mode": "minor",
+      "energy": 3,
+      "blend": "corte",
+      "feel": 46,
+      "swing": 14,
+      "variation": 3
+    },
+    {
+      "style": "sanJuan",
+      "seed": 484510,
+      "root": "d",
+      "mode": "minor",
+      "energy": 3,
+      "blend": "corte",
+      "feel": 57,
+      "swing": 13,
+      "variation": 3
+    },
+    {
+      "style": "sanJuan",
+      "seed": 244682,
+      "root": "a",
+      "mode": "minor",
+      "energy": 3,
+      "blend": "corte",
+      "feel": 47,
+      "swing": 11,
+      "variation": 3
+    }
+  ]
+}
