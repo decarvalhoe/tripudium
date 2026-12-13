@@ -14,6 +14,8 @@ Tripudium réunit un instrument de live coding et une régie VJ dans un seul fic
 
 [Écouter Paris · disco filtrée · 5 min 05](https://decarvalhoe.github.io/tripudium/?ecoute=parisCut) · [Version club, 28 min 57](https://decarvalhoe.github.io/tripudium/?ecoute=parisCut&long=1) · [Plan à importer](sets/Paris-126.json)
 
+[Écouter Berlin · dub techno · 3 min 53](https://decarvalhoe.github.io/tripudium/?ecoute=berlinArc) · [Version club, 55 min 16](https://decarvalhoe.github.io/tripudium/?ecoute=berlinArc&long=1) · [Plan à importer](sets/Berlin-132.json)
+
 Clique sur **Lancer le set**. Les liens d’écoute ouvrent une session temporaire, avec le master à 32 %. Exporte tes changements avant de fermer. [Retour à ta session habituelle](https://decarvalhoe.github.io/tripudium/).
 
 Le [carnet d’écoute](NICHES.md) relie chaque étude aux disques, aux entretiens, aux choix de composition et aux essais audio.
@@ -97,6 +99,7 @@ Dans **Composer** ou **Studio → Composer**, choisis **Boucle manuelle**, puis 
 | București · deep dub | 413 | 124 | Rim déphasé, basse courte et réponses dub |
 | London · 2-step soul | 919 | 132 | Kick brisé, basse d’orgue et syllabes synthétiques |
 | Paris · disco filtrée | 707 | 126 | Basse en octaves, guitare au phaser et refrain de cordes |
+| Berlin · dub techno | 909 | 132 | Accord bref, échos croisés et longues basses centrées |
 
 1. Choisis le style avant tes autres réglages. Il propose un tempo, une tonalité et un swing, et libère les quatre cadenas. **Suivre A** copie une fois le tempo, la tonique et le mode de A.
 2. **Nouvelle idée** change la graine. Un cadenas conserve l’écriture d’une famille lors de ce tirage. Pour changer seulement la basse, clique sur **Basse** dans **Réécrire**. **Annuler** retrouve la version précédente après un tirage ou une édition de notes. Les degrés de basse et de mélodie suivent les accords même lorsque leurs rythmes sont conservés.
@@ -336,6 +339,8 @@ Les permissions audio et MIDI, les fenêtres publiques, les mires, l’enregistr
 ## Vérification du moteur
 
 Avec Chrome et `playwright-core`, lance `node tests/studies.cjs roDub` pour vérifier la démo, l’isolation de la session, sept largeurs d’écran et les huit titres du parcours long. Ajoute `- test.wav` pour rendre le set court à 48 kHz ou remplace le tiret par l’URL de la régie en ligne à tester. Le test utilise un master de référence à 0,795 et passe par le planificateur Web Audio. Pour Londres, utilise `node tests/studies.cjs ldnSoul - london.wav london.json`. Le dernier argument facultatif sauvegarde le plan court.
+
+Avec `node tests/echo.cjs`, mesure les deux lignes de délai des pistes *oxide* et *wire* à trois tempos. Le test vérifie la séparation des platines, la position des répétitions, la course complète de la réinjection et la décroissance du signal.
 
 Avec `node tests/ensemble.cjs`, contrôle les huit pistes de chaque étude séparément. Le test rend les attaques sur huit canaux en amont des effets de retour et du master. Une crête suffit à détecter une piste muette. Pour juger la balance des instruments, écoute aussi le rendu du set.
 

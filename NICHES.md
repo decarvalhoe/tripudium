@@ -7,6 +7,7 @@ Les huit styles d’origine restent disponibles. Chaque étude ajoute un parcour
 | 01 · București, minimal deep et dub | [4 min 08](https://decarvalhoe.github.io/tripudium/?ecoute=roDub) · [58 min 50](https://decarvalhoe.github.io/tripudium/?ecoute=roDub&long=1) | Rendu court et deux passages de basse écoutés, parcours long vérifié par programme |
 | 02 · London · 2-step soul | [4 min 51](https://decarvalhoe.github.io/tripudium/?ecoute=ldnSoul) · [28 min 07](https://decarvalhoe.github.io/tripudium/?ecoute=ldnSoul&long=1) | Deux relais écoutés, 928 mesures de parcours long vérifiées |
 | 03 · Paris · disco filtrée | [5 min 05](https://decarvalhoe.github.io/tripudium/?ecoute=parisCut) · [28 min 57](https://decarvalhoe.github.io/tripudium/?ecoute=parisCut&long=1) | Refrain, break et transitions écoutés, 912 mesures de parcours long vérifiées |
+| 04 · Berlin · dub techno | [3 min 53](https://decarvalhoe.github.io/tripudium/?ecoute=berlinArc) · [55 min 16](https://decarvalhoe.github.io/tripudium/?ecoute=berlinArc&long=1) | Deux relais écoutés, décroissance des deux retours mesurée, 1 824 mesures contrôlées |
 
 La première série vise seize études. L’ordre de travail privilégie des pratiques de club distinctes. Les références servent à dégager des contraintes de jeu. Les notes, les timbres et les réglages sont des propositions originales. Aucune piste de référence n’est importée, aucune mesure audio n’est attribuée aux disques cités.
 
@@ -70,3 +71,23 @@ Sur **Sillon · 16**, préécouter la boucle entrante. Ouvrir le filtre pendant 
 - [Plan court](sets/Paris-126.json), graine **1998**, 126 BPM. Les entrées commencent vers 1 min 31 et 3 min 03. Au premier relais, à 1 min 47, la tonique reste en la dorien. Au second, à 3 min 18, le set passe en ré mineur. Le break du deuxième titre dégage les accords vers 2 min 32. Le premier essai différenciait peu le couplet du refrain. Le rendu retenu espace les appels et ajoute des réponses harmonisées plus longues au refrain.
 - `node tests/studies.cjs parisCut - paris.wav` rend 160 mesures. WAV 48 kHz de 304,90 s, −15,3 LUFS intégrés, crête vraie de −3,3 dBTP et plage de dynamique de 2,5 LU. Les 128 graines vérifiées ont fourni 124 motifs, 62 progressions et 24 empreintes rythmiques de basse. Le parcours long vérifié par programme compte huit titres de 128 mesures.
 - Le contrôle sur huit canaux isole les attaques avant le master. Il complète l’écoute des extraits stéréo du set court. Les essais n’incluent pas une exécution intégrale du parcours long sur la FLX4 physique.
+
+## 04 · Berlin, dub techno des années 1990
+
+### Repères
+
+- [Basic Channel, *Quadrant Dub*, Hard Wax](https://hardwax.com/42513/basic-channel/quadrant-dub/). Les deux faces durent 15 min 36 et 20 min 56. Le parti pris consiste à laisser l’oreille s’installer dans une pulsation continue. Un titre long de Tripudium dure ici 256 mesures, soit près de huit minutes. La fréquence centrale de l’accord et la quantité d’écho changent sur des cycles de durées différentes.
+- [Moritz von Oswald à la Red Bull Music Academy](https://www.redbullmusicacademy.com/lectures/moritz-von-oswald-early-morning-freestyles/). Son échange sur le travail de version en dub inspire une section qui retire le kick et laisse les répétitions porter le rythme. [DJ Pete, RA.147](https://ra.co/podcast/147) décrit deux platines, des coupures sur le mixeur et un délai externe. Le parcours propose d’écouter le retour d’une platine pendant que l’autre reprend le grave.
+- [*Basic Channel-Style Dub Techno*, Attack](https://www.attackmagazine.com/technique/beat-dissected/basic-channel-style-dub-techno/) détaille les choix de kick court, contretemps, accord filtré et délai à la croche pointée en prenant *Phylyps Trak* et *Quadrant Dub I* comme repères. Ici, chaque platine dispose de deux répétitions parallèles dont les retours se croisent, avec un filtrage et une saturation douce à chaque passage.
+
+### Geste de jeu
+
+Dans **Composer**, graine **909**, comparer *Accord*, *Version* et *Réinjection*. Le kick laisse de la place à une basse qui remonte après sa frappe. La piste *oxide* porte l’accord en bande étroite. La piste *wire* y répond par des résonances métalliques. *Haze* maintient un fond stéréo. Les deux envois de *oxide* et *wire* alimentent un délai commun à leur platine. Avec le temps du master à 0,75 temps, le premier écho revient à gauche après trois doubles croches, le second à droite après cinq. Le délai des autres instruments garde son fonctionnement habituel.
+
+Sur **Dub · 32**, ouvrir momentanément **Écho** sur *oxide* puis refermer l’envoi pour laisser la boucle de retour s’éteindre. La régie automatise ce geste sur la deuxième phrase et allège le bas de l’accord sortant. **M** conserve les deux phrases en cours. **Maj + M** rend le mix à l’agent depuis la platine dominante.
+
+### Essai reproductible
+
+- [Plan court](sets/Berlin-132.json), graine **1995**, trois titres en fa mineur. À 132 BPM, les relais débutent vers 0 min 58 puis 1 min 56. Les graves basculent vers 1 min 27 et 2 min 25. À l’écoute initiale, les frappes directes couvraient les répétitions. La version retenue atténue le kick et l’accord, et rend les deux retours plus présents. Le test long passe en si bémol mineur pour les quatrième et cinquième titres.
+- `node tests/studies.cjs berlinArc - berlin.wav` rend 128 mesures en stéréo à 48 kHz. Sur 232,86 s, −16,3 LUFS intégrés, crête vraie de −3,3 dBTP, plage de dynamique de 3,5 LU. Le test de composition donne 125 motifs, 68 progressions et 22 empreintes de basse distinctes sur 128 graines.
+- `node tests/echo.cjs` utilise une impulsion de 24 ms sur A. À 132 BPM et avec la réinjection au maximum, le retour mesuré entre 8 et 10 secondes descend à environ −60 dBFS en crête. Aucune fuite détectée sur B. Les deux trajets sont aussi testés à 120 et 144 BPM. Les essais portent sur le signal numérique du navigateur et des extraits du set court. L’écoute intégrale du parcours de 55 minutes sur une sonorisation de club et la prise en main physique de la FLX4 restent à faire.
