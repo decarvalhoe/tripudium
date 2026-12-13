@@ -1,0 +1,100 @@
+# Composer en live coding
+
+Ce guide réunit les procédés relevés dans la documentation, les bibliothèques et les récits de musiciens autour de Strudel et TidalCycles, et leur équivalent dans Tripudium. Recherche du 13 décembre 2026.
+
+## Méthode
+
+1. **Prépare des repères.** Beaucoup de live codeurs n’improvisent pas depuis une page vide. Ils gardent un état abouti par morceau et improvisent autour. Les six scènes servent à cela.
+2. **Pose la pulsation, puis la basse.** Une ligne à la fois, évaluée dès qu’elle tient.
+3. **Donne une harmonie commune avant d’ajouter des mélodies.** `chords` et `follow` évitent de réécrire chaque voix quand la progression change.
+4. **Fais varier peu de choses.** Un motif reconnaissable avec un détail qui bouge tient plus longtemps qu’une suite de motifs nouveaux.
+5. **Contrains le hasard.** Tire des rythmes ou des degrés dans une grille, puis fige le bon tirage.
+6. **Retire avant d’ajouter.** Une voix coupée une mesure avant la reprise crée l’attente.
+7. **Change au début d’un cycle.** Règle la quantification sur 4 ou 8 mesures pour une nouvelle section.
+
+## Techniques
+
+| Intention | Code | À savoir |
+| --- | --- | --- |
+| Varier sans perdre le motif | `chunk 4 ply` | L’effet parcourt la mesure en quatre passages |
+| Annoncer une section | `every 8 roll` | Quatre coups montants au dernier temps |
+| Humaniser un charleston | `"x?.2*16"` avec `rarely ply` | Reste dans la grille |
+| Garder une trouvaille | `loop 2 5` | Répète les mesures 6 et 7, hasard compris |
+| Chercher autre chose | `seed 4` | Tirage différent, reproductible |
+| Faire se répondre une phrase | `off 1/8 2 .5` | Copie décalée, deux degrés plus haut |
+| Remplir un motif troué | `echo 3 3/16 .55` | Notes répétées. `delay` agit sur le son |
+| Boucles de longueurs différentes | `"{0 2 4}%4"` | Trois pas sur une grille de quatre |
+| Imbriquer deux percussions | `"x(5,16)"` et `"x(-5,16)"` | La seconde joue les silences de la première |
+| Rythmer une nappe | `struct "x(5,8)"` | Les notes restent, les attaques changent |
+| Écrire une mélodie | `"x(7,16)" walk 0..9 loop 4` | Avance par petits pas puis se répète |
+| Enchaîner les accords | `"x" follow` | Les notes restent dans la même octave |
+| Faire chanter l’harmonie | `"0 1 2 3" follow` | Notes de l’accord, de la basse vers l’aigu |
+| Arpéger | `arp updown 16` | Ou des rangs, comme `arp "0 2 1 3"` |
+| Monter | `cut 300..4500/8:up` | Repart du bas au bout de huit mesures |
+| Aérer | `mask "<x!7 ~>"` | Une mesure de silence sur huit |
+| Construire un morceau | `form "<A!8 B!8>"` avec `in B` | 26 sections au plus |
+
+Les transformations s’appliquent dans l’ordre écrit. `off 1/8 2 every 4 rev` inverse aussi la copie. `every 4 rev off 1/8 2` copie la version inversée. `chance`, `arp`, `strum`, `mask` et `in` agissent toujours à la fin. `fast`, `slow` et `late` gardent leur comportement d’origine.
+
+### Dub techno, 122 BPM
+
+```text
+bpm 122
+scale f minor
+chords "<Fm9 Dbmaj9>/4"
+kick "x*4" dist .15
+hat "[~ x]*4" gain .35 sometimes mute
+rim "x(3,16,2)" gain .3 echo 3 3/16 .55 pan rand
+bass "~ x? ~ x" follow cut 300
+dub "~ x ~ ~" follow gain .55 delay .5 room .5 cut 500..1600/16:walk
+```
+
+### Électro brisée, 132 BPM
+
+```text
+bpm 132
+scale e phrygian
+form "<A!8 B!8 C!4>"
+kick "x(<3 5>,8)" dist .25 in AB
+snare "~ x ~ x" every 4 roll in AB
+hat "[x*2 | x*3 | x*4]*4" gain .35 chunk 4 ply
+acid "x(9,16)" walk 0..7 loop 2 3 cut 300..2600/8:up reso 12 in AB
+fm "{0 3 7 4 1}%8" gain .4 jux rev delay .3 in BC
+pad "<Em7 F^7>" gain .4 room .6 in C
+```
+
+## Sources
+
+| Source | Ce qu’on en retient |
+| --- | --- |
+| [Documentation de Strudel](https://strudel.cc/learn/getting-started/) | Notation, accumulation, conditions, hasard, voicings, polymètres |
+| [Recettes de Strudel](https://strudel.cc/recipes/recipes/) | Arpèges, phasage, découpe de breaks, couches |
+| [Référence de TidalCycles](https://tidalcycles.org/docs/) | Modèle des cycles, transitions, `chunk`, `off` |
+| [Scripts de Switch Angel](https://github.com/switchangel/strudel-scripts) | Arrangement par blocs, portes rythmiques, boucles de hasard, roulements |
+| [strudel-extensions](https://github.com/nobadag/strudel-extensions) | Sections nommées et reprise de phase entre parties |
+| [synthdreamer](https://github.com/joemolomo/synthdreamer) | Codes d’intro, drop, break et sortie |
+| [Morceaux d’eefano](https://github.com/eefano/strudel-songs-collection) | Usage réel. `pickRestart`, `voicing`, `struct` et `mask` y reviennent sans cesse |
+| [Guide de co34pt](https://theseanco.github.io/howto_co34pt_liveCode/3-1-Rhythmic-Construction-For-Algorave-Sets/) | Hasard contraint, couches, rythmes euclidiens décalés, riffs |
+| [Discussion TOPLAP sur la préparation](https://forum.toplap.org/t/what-aspects-of-your-live-coding-sets-do-you-prepare-in-advance-vs-code-on-the-fly/105) | États repères et improvisation autour |
+| [How Live is Live Coding?](https://zenodo.org/records/6572777) | Pourquoi la plupart des sets partent de code préparé |
+| [awesome-tidalcycles](https://github.com/tidalcycles/awesome-tidalcycles) | Outils, ports et banques de sons |
+
+Strudel est sous licence AGPL et son projet refuse les contributions écrites par des agents. Aucun code de Strudel ni de ces bibliothèques n’est inclus ici. Les idées musicales ont été réécrites pour le langage de Tripudium.
+
+### Outils associés
+
+- [strudel.nvim](https://github.com/gruvw/strudel.nvim) pilote Strudel depuis Neovim.
+- [Flok](https://github.com/munshkr/flok) permet de coder à plusieurs dans un navigateur.
+- [Shabda](https://github.com/ilesinge/shabda) assemble des banques de sons à partir d’un mot.
+- [Clean-Samples](https://github.com/tidalcycles/Clean-Samples) réunit des échantillons dont la provenance et la licence sont indiquées.
+- [strdltn](https://github.com/alienmind/strdltn) et [strasbeat](https://github.com/Coriou/strasbeat) ajoutent à Strudel une interface proche d’un studio.
+
+Ces outils ne se branchent pas sur Tripudium.
+
+## Pas encore repris
+
+- Découpe libre d’un échantillon importé. `slice` ne traite que la batterie fournie.
+- Édition à plusieurs.
+- Modulation audio à haute vitesse et chaînes d’effets libres.
+- Gammes microtonales.
+- Lecture directe d’un programme Strudel ou Tidal. Les deux langages diffèrent.

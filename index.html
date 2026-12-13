@@ -1470,6 +1470,7 @@ a {
   margin-top: 7px;
   min-height: 16px;
 }
+#craftDlg .alert,
 #studioDlg .alert {
   color: var(--err);
 }
@@ -1686,6 +1687,59 @@ select {
 }
 button[aria-pressed="true"] {
   font-weight: 600;
+}
+#craftDlg {
+  width: min(760px, calc(100% - 24px));
+}
+#craftCode {
+  margin: 8px 0 16px;
+  padding: 10px 12px;
+  background: #0f1115;
+  border-radius: 8px;
+  font: 13px/1.6 Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#craftList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr));
+  gap: 8px;
+}
+#craftList h3 {
+  grid-column: 1 / -1;
+  margin: 10px 0 0;
+}
+#craftList button {
+  display: grid;
+  gap: 4px;
+  height: auto;
+  padding: 11px 12px;
+  text-align: left;
+  align-content: start;
+  white-space: normal;
+}
+#craftList small {
+  font-weight: 400;
+  line-height: 1.45;
+}
+#craftList code {
+  font: 12px/1.5 Consolas, monospace;
+  color: var(--a);
+  overflow-wrap: anywhere;
+}
+#craftDlg .actions {
+  position: sticky;
+  bottom: 0;
+  background: #181a1f;
+  margin-bottom: -22px;
+  padding: 12px 0 16px;
+}
+#craftMsg {
+  flex: 1 1 100%;
+  margin: 0;
+}
+#craftMsg:empty {
+  display: none;
 }
 dialog {
   --panel: #1b1e24;
@@ -5046,6 +5100,7 @@ footer {
       <div class="group">
         <button id="undo" class="sq flat" aria-label="Version précédente" title="Rétablir la dernière version"><i data-i="undo"></i></button>
         <button id="mut" class="sq flat" aria-label="Varier" title="Générer une variation dans le brouillon"><i data-i="dice"></i></button>
+        <button id="craft" class="sq flat" aria-label="Techniques" title="Appliquer une technique de composition au brouillon"><i data-i="spark"></i></button>
       </div>
       <button id="run" class="tint" title="Évaluer le code · Ctrl+Entrée">Évaluer<kbd>Ctrl ↵</kbd></button>
     </div>
@@ -5136,10 +5191,12 @@ footer {
   <p>Sorties ouvre jusqu’à quatre fenêtres publiques. Place chacune sur son écran, puis double-clique dessus pour l’agrandir. B commande le noir depuis la régie ou une sortie. Les visuels peuvent être intenses. Réduis la réaction audio, le mouvement ou la luminosité dans Réglages.</p>
   <p>Préparer permet de choisir un visuel et une couleur en privé. Envoyer lance le fondu vers le public. Le menu Aperçu VJ permet de contrôler le rendu d’une sortie corrigée. La mire globale affiche une seule grille commune à toutes les sorties.</p>
   <h3>Langage</h3><p>Une ligne par voix avec un nom unique, un motif entre guillemets et ses réglages. Un motif dure une mesure de quatre temps.</p>
-  <h3>Motifs</h3><dl><dt>x ~ x o</dt><dd>coup, silence, coup, coup doux</dd><dt>0 2 4 / a2 c3</dt><dd>degrés de la gamme, ou notes</dd><dt>[a b]</dt><dd>groupe dans un seul temps</dd><dt>[0,2,4]</dt><dd>accord</dd><dt>&lt;a b&gt;</dt><dd>un élément différent par mesure</dd><dt>x*4 &nbsp; x/2</dt><dd>accélérer, ralentir</dd><dt>x!3 &nbsp; x@3</dt><dd>répéter, allonger</dd><dt>x(3,8) &nbsp; x(3,8,2)</dt><dd>rythme euclidien, avec rotation</dd><dt>x?</dt><dd>une chance sur deux</dd></dl>
+  <h3>Motifs</h3><dl><dt>x ~ x o</dt><dd>coup, silence, coup, coup doux</dd><dt>0 2 4 / a2 c3</dt><dd>degrés de la gamme, ou notes</dd><dt>[a b]</dt><dd>groupe dans un seul temps</dd><dt>[0,2,4]</dt><dd>accord</dd><dt>&lt;a b&gt;</dt><dd>un élément différent par mesure</dd><dt>x*4 &nbsp; x/2</dt><dd>accélérer, ralentir</dd><dt>x!3 &nbsp; x@3</dt><dd>répéter, allonger</dd><dt>x(3,8) &nbsp; x(3,8,2)</dt><dd>rythme euclidien, avec rotation. x(-3,8) joue ses silences, x(&lt;3 5&gt;,8) alterne</dd><dt>x? &nbsp; x?.2</dt><dd>absent une fois sur deux, ou une fois sur cinq</dd><dt>[a | b]</dt><dd>choix au hasard à chaque mesure</dd><dt>0..7</dt><dd>suite de degrés</dd><dt>a _ b</dt><dd>prolonger la note précédente</dd><dt>{a b c}%4</dt><dd>boucle de 3 pas jouée sur une grille de 4</dd><dt>Am7 F^7</dt><dd>accord nommé, en majuscule. La basse joue la fondamentale</dd></dl>
 <h3>Set live</h3><p>Choisis un parcours, le nombre de titres et leur durée. Lancer le set compose puis mixe les deux platines. En lecture, Prendre le relais utilise le tempo de A. La touche M, Manuel, BEAT SYNC sur la FLX4 ou un mouvement de tranche fige les phrases au mix actuel. Maj + M ou Shift + BEAT SYNC rend le mix à l’agent. Il poursuit le titre dominant à la prochaine phrase puis prépare le suivant. Le casque et le master restent libres. Aucun appel réseau sans demande explicite dans Agent.</p><h3>Studio audio</h3><p>Les deux platines de Mix live sont synchronisées. Studio ouvre les réglages audio. B suit le tempo de A. Charge B puis déplace le fondu vers la droite. Choisis Pan, Coupe-bas, Écho ou Réverb. pour les potentiomètres d’une banque. Clique sur un nom pour ouvrir la tranche. Les réglages fins se font en glissant avec Maj. Double-clique pour réinitialiser un réglage. Dans Composer, choisis un exemple puis écoute une section de huit mesures à l’arrêt. Les cadenas gardent des parties lors du prochain tirage. Tu peux modifier les accords et les degrés du motif. L’évolution automatique développe 64, 128 ou 256 mesures. Les exports WAV et MIDI commencent à l’intro. Manuel fige le morceau en cours.</p><h3>Voix</h3><p>kick snare clap hat open rim tom cow riser conga acid bass lead fm stab pad keys pluck tine wood prism dub haze vowel chank satin oxide wire mutehorn throat chime felt reed brass ping reel aerial cipher zap clav. Ajoute un chiffre pour doubler une voix, comme fm2.</p>
-<h3>Réglages</h3><dl><dt>gain pan cut reso dist delay room decay hpf oct tune width attack punch</dt><dd>un nombre, un balayage 300..2000/8 (sur 8 mesures), rand, ou un motif "&lt;400 900&gt;"</dd><dt>fast 2, slow 2, late .25</dt><dd>temps de la ligne</dd><dt>chance .7</dt><dd>probabilité de chaque note</dd><dt>every 4 rev</dt><dd>rev, fast, ply ou mute toutes les quatre mesures</dd></dl>
-<h3>Global</h3><dl><dt>bpm 134</dt><dd>tempo, de 40 à 240</dd><dt>scale a phrygian</dt><dd>minor, major, dorian, phrygian, harmonic, penta</dd><dt>swing .3 &nbsp; duck .7</dt><dd>swing, et creux des synthés sous le kick</dd><dt>visu tunnel rouge</dt><dd>flux, orbite, tunnel, kaleido, ondes, moire, damier ou noir. Palettes disponibles en lime, bleu, rose, rouge, jaune, blanc, ambre et glacier</dd></dl>
+<h3>Réglages</h3><dl><dt>gain pan cut reso dist delay room decay hpf oct tune width attack punch</dt><dd>un nombre, un balayage 300..2000/8 (sur 8 mesures), rand, ou un motif "&lt;400 900&gt;". Ajoute :up, :down, :tri, :sq, :walk ou :rand pour changer la forme du balayage</dd><dt>fast 2, slow 2, late .25</dt><dd>temps de la ligne</dd><dt>chance .7</dt><dd>probabilité de chaque note</dd></dl>
+<h3>Transformations</h3><p>Elles s’appliquent dans l’ordre écrit. Les effets possibles sont rev, fast, ply, mute, roll, stut, half, shift, up, down et thin.</p><dl><dt>every 4 rev</dt><dd>un effet toutes les quatre mesures</dd><dt>chunk 4 ply</dt><dd>un effet sur un quart de la mesure, qui avance à chaque mesure</dd><dt>sometimes ply</dt><dd>au hasard. often et rarely sont plus ou moins fréquents</dd><dt>jux rev</dt><dd>original à gauche, transformé à droite</dd><dt>off 1/8 2 .6</dt><dd>copie décalée d’une croche, deux degrés plus haut, à 60 %</dd><dt>echo 3 1/8 .6</dt><dd>trois répétitions qui s’éteignent</dd><dt>iter 4</dt><dd>décaler le départ d’un quart à chaque mesure</dd><dt>struct "x(5,8)"</dt><dd>donner ce rythme aux notes du motif</dd><dt>walk 0..7 &nbsp; alea 0..7</dt><dd>remplacer les notes par une ligne sinueuse, ou par des degrés au hasard</dd><dt>loop 4 12</dt><dd>répéter quatre mesures à partir de la treizième, hasard compris</dd><dt>seed 3</dt><dd>un autre tirage, toujours reproductible</dd></dl>
+<h3>Harmonie et forme</h3><dl><dt>chords "&lt;0 5 2 6&gt;"</dt><dd>progression commune, en degrés ou en accords nommés. Une ligne à part</dd><dt>follow</dt><dd>suivre la progression. x joue l’accord, 0 1 2 ses notes</dd><dt>arp updown 16</dt><dd>arpéger par doubles croches. up, down, alea, ou des rangs "0 2 1 3"</dd><dt>strum .4</dt><dd>égrener l’accord</dd><dt>add "&lt;0 2&gt;"</dt><dd>transposer le motif en degrés</dd><dt>form "&lt;A!8 B!8&gt;"</dt><dd>sections du morceau. Une ligne à part</dd><dt>in AB</dt><dd>jouer seulement dans ces sections</dd><dt>mask "&lt;x!7 ~&gt;"</dt><dd>couper la voix une mesure sur huit</dd></dl>
+<h3>Global</h3><dl><dt>bpm 134</dt><dd>tempo, de 40 à 240</dd><dt>scale a phrygian</dt><dd>minor, major, dorian, phrygian, harmonic, penta, lydian, mixolydian, locrian, melodic, hijaz, pentamaj, blues, hirajoshi, tons, chroma</dd><dt>seed 12</dt><dd>changer tous les tirages au hasard du morceau</dd><dt>swing .3 &nbsp; duck .7</dt><dd>swing, et creux des synthés sous le kick</dd><dt>visu tunnel rouge</dt><dd>flux, orbite, tunnel, kaleido, ondes, moire, damier ou noir. Palettes disponibles en lime, bleu, rose, rouge, jaune, blanc, ambre et glacier</dd></dl>
 
   <div class="actions"><button class="go" data-close>Retour au live</button></div>
  </div>
@@ -5276,6 +5333,15 @@ footer {
   </details>
   <div class="actions"><button id="resetOut">Réinitialiser la sortie</button><button id="allClose">Fermer les sorties</button><div class="spacer"></div><button class="go" data-close>Terminé</button></div>
   </div>
+ </div>
+</dialog>
+<dialog id="craftDlg" data-title="Techniques de composition">
+ <div class="body">
+  <p>Choisis une voix, puis une technique. Elle s’ajoute au brouillon. Le son change quand tu cliques sur Évaluer.</p>
+  <label>Voix<select id="craftLine"></select></label>
+  <pre id="craftCode" tabindex="0" aria-label="Ligne sélectionnée"></pre>
+  <div id="craftList"></div>
+  <div class="actions"><p id="craftMsg" role="status"></p><button id="craftUndo" disabled>Retirer le dernier ajout</button><button data-close>Fermer</button><button id="craftRun" class="go">Évaluer</button></div>
  </div>
 </dialog>
 <dialog id="codeDesk" data-title="Code live">
@@ -5495,6 +5561,7 @@ const icons = {
   code: 'm7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18',
   undo: 'M4 4v7h7M4 11q3-6 9-6a8 8 0 0 1 0 16',
   reset: 'M3 4v6h6m-6 0a9 9 0 1 1 1 6',
+  spark: 'M11 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2ZM19 15v6m-3-3h6',
   dice: 'M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2Zm2.5 4.5h.1m8.9 0h.1m-4.6 4.5h.1m-4.6 4.5h.1m8.9 0h.1',
   grid: 'M4 4h16v16H4zM12 4v16M4 12h16',
   black: 'M21 12a9 9 0 1 0-18 0 9 9 0 1 0 18 0M5 5l14 14',
@@ -5838,7 +5905,17 @@ const SC = {
   dorian: [0, 2, 3, 5, 7, 9, 10],
   phrygian: [0, 1, 3, 5, 7, 8, 10],
   harmonic: [0, 2, 3, 5, 7, 8, 11],
-  penta: [0, 3, 5, 7, 10]
+  penta: [0, 3, 5, 7, 10],
+  lydian: [0, 2, 4, 6, 7, 9, 11],
+  mixolydian: [0, 2, 4, 5, 7, 9, 10],
+  locrian: [0, 1, 3, 5, 6, 8, 10],
+  melodic: [0, 2, 3, 5, 7, 9, 11],
+  hijaz: [0, 1, 4, 5, 7, 8, 10],
+  pentamaj: [0, 2, 4, 7, 9],
+  blues: [0, 3, 5, 6, 7, 10],
+  hirajoshi: [0, 2, 3, 7, 8],
+  tons: [0, 2, 4, 6, 8, 10],
+  chroma: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
 };
 const NN = { c: 0, d: 2, e: 4, f: 5, g: 7, a: 9, b: 11 };
 const pc = s => {
@@ -5846,7 +5923,8 @@ const pc = s => {
   return m ? (NN[m[1]] + (m[2] == '#' ? 1 : m[2] == 'b' ? -1 : 0) + 12) % 12 : null;
 };
 function parsePat(s, base) {
-  let i = 0;
+  let i = 0,
+    ids = 0;
   const ws = () => {
       while (s[i] == ' ') i++;
     },
@@ -5861,8 +5939,21 @@ function parsePat(s, base) {
     if (n < 1 || n > 64) bad('nombre entre 1 et 64 attendu');
     return n;
   };
+  const rate = () => {
+    const m = /^\d+\.\d+/.exec(s.slice(i));
+    if (!m) return int();
+    i += m[0].length;
+    if (+m[0] < 0.1 || +m[0] > 64) bad('vitesse entre 0.1 et 64 attendue');
+    return +m[0];
+  };
+  const steps = (a, lo) => {
+    const L = a[0] === '<' ? a.slice(1, -1).trim().split(/\s+/) : [a];
+    if (!L.every(v => /^-?\d+$/.test(v) && +v >= lo && +v <= 64)) bad('euclide : 64 pas au plus');
+    return L.length > 1 ? L.map(Number) : +L[0];
+  };
   function list(end) {
-    const st = [[]];
+    const choices = [];
+    let st = [[]];
     for (;;) {
       ws();
       if (i >= s.length) {
@@ -5878,8 +5969,35 @@ function parsePat(s, base) {
         st.push([]);
         continue;
       }
+      if (s[i] == '|') {
+        if (end == '>' || end == '}' || st.length > 1) bad('| sépare des choix entre [ ]');
+        i++;
+        choices.push(st[0]);
+        st = [[]];
+        continue;
+      }
+      if (s[i] == '_') {
+        if (end == '>') bad('dans < >, répète avec !');
+        i++;
+        const held = st.at(-1).at(-1);
+        if (held) held.w++;
+        else st.at(-1).push({ n: { t: 'r' }, w: 1 });
+        continue;
+      }
       const c = s[i],
-        col = base + i;
+        col = base + i,
+        run = /^(-?\d+)\.\.(-?\d+)/.exec(s.slice(i));
+      if (run) {
+        i += run[0].length;
+        const a = +run[1],
+          z = +run[2];
+        if (Math.abs(z - a) > 63) bad('suite de 64 notes au plus');
+        for (let v = a, d = z < a ? -1 : 1; ; v += d) {
+          st.at(-1).push({ n: { t: 'a', v: String(v), col }, w: 1 });
+          if (v === z) break;
+        }
+        continue;
+      }
       let n;
       if (c == '[') {
         i++;
@@ -5888,11 +6006,24 @@ function parsePat(s, base) {
         i++;
         n = { t: 'alt', k: list('>').items.map(x => x.n) };
         if (!n.k.length) bad('< > est vide');
-      } else if (c == '~') {
+      } else if (c == '{') {
+        // Polymeter: each part keeps its own step length over a shared step rate.
+        i++;
+        const r = list('}'),
+          parts = (r.t == 'st' ? r.k : [r]).map(x => ({ x, w: x.items.reduce((a, e) => a + e.w, 0) }));
+        if (parts.some(p => !p.w)) bad('{ } est vide');
+        let n0 = parts[0].w;
+        if (s[i] == '%') {
+          i++;
+          n0 = int();
+        }
+        const k = parts.map(p => (p.w === n0 ? p.x : { t: 'f', n: p.x, k: n0 / p.w }));
+        n = k.length > 1 ? { t: 'st', k } : k[0];
+      } else if (c == '~' || (c == '-' && /^-(?=[\s\]>},|*\/!@?]|$)/.test(s.slice(i)))) {
         i++;
         n = { t: 'r' };
       } else {
-        const m = /^-?[A-Za-z0-9#.]+/.exec(s.slice(i));
+        const m = /^-?[A-Za-z0-9#.^]+/.exec(s.slice(i));
         if (!m) bad('signe inattendu : ' + c);
         i += m[0].length;
         n = { t: 'a', v: m[0], col };
@@ -5903,13 +6034,16 @@ function parsePat(s, base) {
         const o = s[i];
         if (o == '*') {
           i++;
-          n = { t: 'f', n, k: int() };
+          n = { t: 'f', n, k: rate() };
         } else if (o == '/') {
           i++;
-          n = { t: 's', n, k: int() };
+          const k = rate();
+          n = Number.isInteger(k) ? { t: 's', n, k } : { t: 'f', n, k: 1 / k };
         } else if (o == '?') {
           i++;
-          n = { t: 'p', n };
+          const p = /^0?\.\d+/.exec(s.slice(i));
+          if (p) i += p[0].length;
+          n = { t: 'p', n, p: p ? +p[0] : 0.5, id: ++ids };
         } else if (o == '!') {
           i++;
           rep = int();
@@ -5917,21 +6051,40 @@ function parsePat(s, base) {
           i++;
           w = int();
         } else if (o == '(') {
-          const m = /^\(\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*(\d+)\s*)?\)/.exec(s.slice(i));
+          const arg = '\\s*(-?\\d+|<[\\d\\s-]+>)\\s*',
+            m = new RegExp('^\\(' + arg + ',' + arg + '(?:,' + arg + ')?\\)').exec(s.slice(i));
           if (!m) bad('forme attendue : x(3,8)');
           i += m[0].length;
-          if (+m[2] < 1 || +m[2] > 64) bad('euclide : 64 pas au plus');
-          n = { t: 'e', n, k: +m[1], s: +m[2], r: +(m[3] || 0) };
+          n = { t: 'e', n, k: steps(m[1], -64), s: steps(m[2], 1), r: steps(m[3] || '0', 0) };
         } else break;
       }
       while (rep--) st[st.length - 1].push({ n, w });
+    }
+    if (choices.length) {
+      if (st.length > 1) bad('| sépare des choix entre [ ]');
+      return { t: 'or', k: [...choices, st[0]].map(items => ({ t: 'q', items })), id: ++ids };
     }
     const q = st.map(items => ({ t: 'q', items }));
     return q.length > 1 ? { t: 'st', k: q, items: q.map(n => ({ n, w: 1 })) } : q[0];
   }
   return list('');
 }
-let budget = 0;
+let budget = 0,
+  salt = 0;
+// Chance depends on the voice, the place in the pattern and the bar, never on when the
+// question is asked. The roll, the exports and the audio therefore agree on every note.
+const stir = (a, b) => {
+  let h = Math.imul(a ^ (b + 0x9e3779b9), 0x85ebca6b);
+  h ^= h >>> 13;
+  h = Math.imul(h, 0xc2b2ae35);
+  return (h ^ (h >>> 16)) | 0;
+};
+const luck = (...xs) => {
+  let h = 0x1f3d;
+  for (const x of xs) h = stir(h, x | 0);
+  return (h >>> 0) / 4294967296;
+};
+const turn64 = (v, c) => (Array.isArray(v) ? v[c % v.length] : v);
 function q(n, c) {
   if (--budget < 0) throw Error('motif trop dense');
   const sc = (E, b, d) => E.map(e => ({ ...e, b: b + e.b * d, d: e.d * d }));
@@ -5941,22 +6094,43 @@ function q(n, c) {
     case 'a':
       return [{ b: 0, d: 1, v: n.v, col: n.col }];
     case 'q': {
-      const W = n.items.reduce((a, x) => a + x.w, 0);
+      const W = n.items.reduce((a, x) => a + x.w, 0),
+        here = salt;
       let p = 0;
-      return n.items.flatMap(x => {
+      const all = n.items.flatMap((x, j) => {
+        salt = stir(here, j);
         const r = sc(q(x.n, c), p / W, x.w / W);
         p += x.w;
         return r;
       });
+      salt = here;
+      return all;
     }
-    case 'st':
-      return n.k.flatMap(x => q(x, c));
+    case 'st': {
+      const here = salt,
+        all = n.k.flatMap((x, j) => {
+          salt = stir(here, j);
+          return q(x, c);
+        });
+      salt = here;
+      return all;
+    }
+    case 'or':
+      return q(n.k[Math.floor(luck(salt, n.id, c) * n.k.length)], c);
     case 'alt': {
       const L = n.k.length;
       return q(n.k[c % L], Math.floor(c / L));
     }
     case 'f': {
       const r = [];
+      if (!Number.isInteger(n.k)) {
+        for (let i = Math.floor(c * n.k + 1e-9); i < (c + 1) * n.k - 1e-9; i++)
+          for (const e of q(n.n, i)) {
+            const b = (i + e.b) / n.k - c;
+            if (b > -1e-9 && b < 1 - 1e-9) r.push({ ...e, b: Math.max(0, b), d: e.d / n.k });
+          }
+        return r;
+      }
       for (let i = 0; i < n.k; i++) r.push(...sc(q(n.n, c * n.k + i), i / n.k, 1 / n.k));
       return r;
     }
@@ -5967,19 +6141,54 @@ function q(n, c) {
         .filter(e => e.b > -1e-9 && e.b < 1 - 1e-9);
     }
     case 'p':
-      return Math.random() < 0.5 ? [] : q(n.n, c);
+      return luck(salt, n.id, c) < n.p ? [] : q(n.n, c);
     case 'e': {
-      const r = [];
-      for (let i = 0; i < n.s; i++)
-        if ((((i + n.r) % n.s) * n.k) % n.s < n.k) r.push(...sc(q(n.n, c), i / n.s, 1 / n.s));
+      const r = [],
+        here = salt,
+        size = turn64(n.s, c),
+        k = turn64(n.k, c),
+        hits = Math.abs(k),
+        roll = turn64(n.r, c);
+      for (let i = 0; i < size; i++)
+        // A negative count plays the gaps of the same rhythm.
+        if ((((i + roll) % size) * hits) % size < hits !== k < 0) {
+          salt = stir(here, i);
+          r.push(...sc(q(n.n, c), i / size, 1 / size));
+        }
+      salt = here;
       return r;
     }
   }
   return [];
 }
-const ask = (n, c) => {
+const ask = (n, c, seed = 0) => {
   budget = 3000;
+  salt = seed;
   return q(n, c);
+};
+// Value held at one point of a pattern, including an event started in an earlier bar.
+function held(n, c, b) {
+  for (let k = 0; k <= Math.min(c, 16); k++) {
+    if (n.memo?.c !== c - k) n.memo = { c: c - k, E: ask(n, c - k) };
+    const e = n.memo.E.findLast(e => e.b - k <= b + 1e-6 && b < e.b - k + e.d - 1e-6);
+    if (e) return e.v;
+  }
+  return null;
+}
+const ease = x => x * x * (3 - 2 * x);
+const drift = (p, seed) => {
+  const i = Math.floor(p + 1e-9),
+    f = Math.max(0, p - i);
+  return luck(seed, i) * (1 - ease(f)) + luck(seed, i + 1) * ease(f);
+};
+const WAVES = {
+  sin: p => 0.5 - 0.5 * Math.cos(2 * Math.PI * p),
+  up: p => (p + 1e-9) % 1,
+  down: p => 1 - ((p + 1e-9) % 1),
+  tri: p => 1 - Math.abs(2 * (p % 1) - 1),
+  sq: p => ((p + 1e-9) % 1 < 0.5 ? 0 : 1),
+  walk: p => drift(p, 41),
+  rand: p => luck(43, Math.floor(p + 1e-9))
 };
 function parseVal(tok, name) {
   const [lo, hi] = LIM[name],
@@ -6005,13 +6214,15 @@ function parseVal(tok, name) {
       return cl(v);
     };
   }
-  if ((m = new RegExp('^(' + N + ')\\.\\.(' + N + ')(?:/(\\d+))?$').exec(tok))) {
+  if ((m = new RegExp('^(' + N + ')\\.\\.(' + N + ')(?:/(\\d*\\.?\\d+))?(?::([a-z]+))?$').exec(tok))) {
     const a = +m[1],
       b = +m[2],
-      k = +(m[3] || 4);
+      k = +(m[3] || 4),
+      wave = WAVES[m[4] || 'sin'];
+    if (!Object.hasOwn(WAVES, m[4] || 'sin')) throw Error('forme du balayage : ' + Object.keys(WAVES).join(', '));
     if (!Number.isFinite(a) || !Number.isFinite(b) || !Number.isFinite(b - a) || !Number.isFinite(k) || !k)
       throw Error('Balayage incorrect');
-    return p => cl(a + (b - a) * (0.5 - 0.5 * Math.cos((2 * Math.PI * p) / k)));
+    return p => cl(a + (b - a) * wave(p / k));
   }
   if (new RegExp('^' + N + '$').test(tok)) {
     const v = cl(+tok);
@@ -6019,9 +6230,133 @@ function parseVal(tok, name) {
   }
   throw Error('valeur incomprise pour ' + name + ' : ' + tok);
 }
+/* ---------- harmonie et transformations ---------- */
+const CHORDS = {
+  '': [0, 4, 7],
+  m: [0, 3, 7],
+  5: [0, 7],
+  6: [0, 4, 7, 9],
+  m6: [0, 3, 7, 9],
+  7: [0, 4, 7, 10],
+  m7: [0, 3, 7, 10],
+  '^7': [0, 4, 7, 11],
+  maj7: [0, 4, 7, 11],
+  9: [0, 4, 7, 10, 14],
+  m9: [0, 3, 7, 10, 14],
+  '^9': [0, 4, 7, 11, 14],
+  maj9: [0, 4, 7, 11, 14],
+  m11: [0, 3, 7, 10, 17],
+  add9: [0, 4, 7, 14],
+  madd9: [0, 3, 7, 14],
+  sus2: [0, 2, 7],
+  sus4: [0, 5, 7],
+  '7sus4': [0, 5, 7, 10],
+  '7b9': [0, 4, 7, 10, 13],
+  dim: [0, 3, 6],
+  dim7: [0, 3, 6, 9],
+  m7b5: [0, 3, 6, 10],
+  aug: [0, 4, 8]
+};
+function chordOf(v) {
+  const m = /^([A-G])([#b]?)(.*)$/.exec(v);
+  if (!m || !Object.hasOwn(CHORDS, m[3])) return null;
+  return { root: pc(m[1].toLowerCase() + m[2]), iv: CHORDS[m[3]] };
+}
+const LOWKINDS = ['bass', 'acid', 'throat'];
+const FX = ['rev', 'fast', 'ply', 'mute', 'roll', 'stut', 'half', 'shift', 'up', 'down', 'thin'],
+  ODDS = { sometimes: 0.5, often: 0.75, rarely: 0.25 },
+  ARPS = ['up', 'down', 'updown', 'alea'];
+const fraction = (tok, name) => {
+  const m = /^(\d+)\/(\d+)$/.exec(tok ?? ''),
+    v = m ? m[1] / m[2] : +(tok ?? NaN);
+  if (!(v > 0 && v <= 1)) throw Error(name + ' : durée entre 0 et 1 mesure, par exemple 1/8');
+  return v;
+};
+const whole = (tok, name, lo, hi) => {
+  const v = tok == null ? NaN : +tok;
+  if (!Number.isInteger(v) || v < lo || v > hi) throw Error(name + ' : entier de ' + lo + ' à ' + hi);
+  return v;
+};
+const effect = (tok, name) => {
+  if (!FX.includes(tok)) throw Error(name + ' attend ' + FX.join(', '));
+  return tok;
+};
+const growth = fx => ({ ply: 2, fast: 2, stut: 4 })[fx] ?? 1;
+const quoted = (tok, name, valid, msg) => {
+  if (!/^"[^"]*"$/.test(tok ?? '')) throw Error(name + ' attend un motif entre guillemets');
+  const n = parsePat(tok.slice(1, -1), 0);
+  checkPattern(n, valid, msg);
+  return n;
+};
+// One option of a voice. Returns the index of the last token read, or -1 when unknown.
+function option(V, tk, j) {
+  const k = tk[j],
+    pitched = SY.includes(V.kind),
+    isNum = t => /^\d*\.?\d+$/.test(t ?? ''),
+    melodic = () => {
+      if (!pitched) throw Error(k + ' demande une voix mélodique');
+    };
+  if (k === 'every' || k === 'chunk') {
+    const n = whole(tk[++j], k, 1, 64),
+      fx = effect(tk[++j], k + ' ' + n);
+    V.steps.push({ k, n, fx });
+    V.grow *= growth(fx);
+  } else if (Object.hasOwn(ODDS, k) || k === 'jux') {
+    const fx = effect(tk[++j], k);
+    V.steps.push({ k: k === 'jux' ? k : 'odds', p: ODDS[k], fx });
+    V.grow *= k === 'jux' ? 1 + growth(fx) : growth(fx);
+  } else if (k === 'off') {
+    const t = fraction(tk[++j], k),
+      add = whole(tk[++j], 'off ' + tk[j - 1] + ' · intervalle', -24, 24);
+    V.steps.push({ k, t, add, level: isNum(tk[j + 1]) ? clamp(+tk[++j], 0, 1.5) : 0.7 });
+    V.grow *= 2;
+  } else if (k === 'echo') {
+    const n = whole(tk[++j], k, 1, 8),
+      t = fraction(tk[++j], k);
+    if (n * t > 1) throw Error('echo : les répétitions tiennent dans une mesure');
+    V.steps.push({ k, n, t, level: isNum(tk[j + 1]) ? clamp(+tk[++j], 0, 1) : 0.6 });
+    V.grow *= n + 1;
+  } else if (k === 'iter') V.steps.push({ k, n: whole(tk[++j], k, 2, 64) });
+  else if (k === 'struct') {
+    const n = quoted(tk[++j], k, v => /^[xo]$/.test(v), 'struct attend x, o ou ~ ·');
+    V.steps.push({ k, n });
+    V.struct = n.limit;
+  } else if (k === 'walk' || k === 'alea') {
+    melodic();
+    const m = /^(-?\d+)\.\.(-?\d+)(?:\/(\d*\.?\d+))?$/.exec(tk[++j] ?? '');
+    if (!m || Math.abs(+m[1]) > 48 || Math.abs(+m[2]) > 48 || m[3] === '0') throw Error(k + ' attend des degrés, par exemple 0..7');
+    V.steps.push({ k, a: +m[1], z: +m[2], per: Math.max(0.0625, +(m[3] || 0.5)) });
+  } else if (k === 'loop') {
+    V.loop = { n: whole(tk[++j], k, 1, 64), start: 0 };
+    if (isNum(tk[j + 1])) V.loop.start = whole(tk[++j], 'loop · départ', 0, 9999);
+  } else if (k === 'seed') V.seed = stir(V.seed, whole(tk[++j], k, 0, 999999));
+  else if (k === 'in') {
+    if (!/^[A-Z]+$/.test(tk[++j] ?? '')) throw Error('in attend des lettres de section, par exemple in AB');
+    V.in = tk[j];
+  } else if (k === 'mask') V.mask = quoted(tk[++j], k, v => /^[xo01]$/.test(v), 'mask attend x ou ~ ·');
+  else if (k === 'add') {
+    melodic();
+    if (tk[j + 1]?.[0] !== '"') tk[j + 1] = '"' + (tk[j + 1] ?? '') + '"';
+    V.add = quoted(tk[++j], k, v => /^-?\d{1,2}$/.test(v), 'add attend des degrés ·');
+  } else if (k === 'follow') {
+    melodic();
+    V.follow = true;
+  } else if (k === 'arp') {
+    melodic();
+    const a = tk[++j];
+    V.arp = ARPS.includes(a)
+      ? { name: a, steps: isNum(tk[j + 1]) ? whole(tk[++j], 'arp · pas par mesure', 1, 64) : 0 }
+      : { n: quoted(a, 'arp', v => /^\d{1,2}$/.test(v), 'arp attend ' + ARPS.join(', ') + ' ou des rangs ·') };
+  } else if (k === 'strum') {
+    melodic();
+    V.strum = +tk[++j];
+    if (!(V.strum >= 0 && V.strum <= 1)) throw Error('strum : entre 0 et 1');
+  } else return -1;
+  return j;
+}
 function compile(txt) {
   if (txt.length > 32000) throw Error('Code trop long');
-  const P = { bpm: 130, root: 9, scale: SC.minor, swing: 0, duck: 0.6, visu: 'flux', pal: 'lime', v: [] };
+  const P = { bpm: 130, root: 9, scale: SC.minor, swing: 0, duck: 0.6, visu: 'flux', pal: 'lime', v: [], seed: 0 };
   txt.split('\n').forEach((raw, i) => {
     try {
       const l = raw.split('//')[0];
@@ -6030,7 +6365,7 @@ function compile(txt) {
       const tk = l.match(/"[^"]*"|\S+/g),
         h = tk[0];
       if (
-        (['bpm', 'swing', 'duck'].includes(h) && tk.length !== 2) ||
+        (['bpm', 'swing', 'duck', 'seed', 'chords', 'form'].includes(h) && tk.length !== 2) ||
         (h === 'scale' && tk.length !== 3) ||
         (h === 'visu' && tk.length > 3)
       )
@@ -6043,6 +6378,12 @@ function compile(txt) {
         const n = +tk[1];
         if (!(n >= 0 && n <= 1)) throw Error(h + ' : entre 0 et 1');
         P[h] = n;
+      } else if (h == 'seed') P.seed = whole(tk[1], h, 0, 999999);
+      else if (h == 'chords')
+        P.chords = quoted(tk[1], h, v => /^-?\d$/.test(v) || !!chordOf(v), 'chords attend des degrés ou des accords comme Am7 ·');
+      else if (h == 'form') {
+        P.form = quoted(tk[1], h, v => /^[A-Z]$/.test(v), 'form attend des sections nommées de A à Z ·');
+        P.formText = tk[1];
       } else if (h == 'scale') {
         const r = pc(tk[1] || '');
         if (r == null || !Object.hasOwn(SC, tk[2])) throw Error('gamme : note puis ' + Object.keys(SC).join(', '));
@@ -6063,7 +6404,8 @@ function compile(txt) {
         if (P.v.some(v => v.name == name)) throw Error('Voix déjà présente, utilise ' + name + '2');
         if (P.v.length >= 24) throw Error('24 voix maximum');
         let n = parsePat(tk[1].slice(1, -1), l.indexOf('"') + 1);
-        const V = { line: i, name, kind, raw, mute: h[0] == '_', p: {}, late: 0, chance: 1, every: 0 };
+        const V = { line: i, name, kind, raw, mute: h[0] == '_', p: {}, late: 0, chance: 1, steps: [], grow: 1 };
+        V.seed = [...name].reduce((a, ch) => stir(a, ch.charCodeAt(0)), 7);
         for (let j = 2; j < tk.length; j++) {
           const k = tk[j];
           if (NUM.includes(k)) V.p[k] = parseVal(tk[++j], k);
@@ -6075,21 +6417,26 @@ function compile(txt) {
             const x = +tk[++j];
             if (!(x >= 0 && x <= 1)) throw Error(k + ' : entre 0 et 1');
             V[k] = x;
-          } else if (k == 'every') {
-            V.every = +tk[++j];
-            V.fx = tk[++j];
-            if (!Number.isInteger(V.every) || V.every < 1 || !['rev', 'fast', 'ply', 'mute'].includes(V.fx))
-              throw Error('forme attendue : every 4 rev (ou fast, ply, mute)');
-          } else throw Error('réglage inconnu : ' + k);
+          } else {
+            const last = option(V, tk, j);
+            if (last < 0) throw Error('réglage inconnu : ' + k);
+            j = last;
+          }
         }
+        // Each delayed copy reads two bars of everything written before it.
+        if (V.steps.filter(x => ['off', 'echo', 'struct', 'fast'].includes(x.k) || x.fx === 'fast').length > 5)
+          throw Error('Cinq copies, échos ou accélérations au plus par voix');
         V.n = n;
         checkPattern(
           n,
-          v => /^(x|o|-?\d{1,3})$/.test(v) || (SY.includes(kind) && /^[a-g][#b]?\d$/.test(v)),
+          v => /^(x|o|-?\d{1,3})$/.test(v) || (SY.includes(kind) && (/^[a-g][#b]?\d$/.test(v) || !!chordOf(v))),
           'Note incomprise'
         );
+        const roll = V.steps.filter(x => x.fx === 'roll').length * 4,
+          tones = !LOWKINDS.includes(kind) && (V.follow || /[A-G]/.test(tk[1])) ? 4 : 1;
+        V.limit = ((V.struct ?? n.limit) * V.grow + roll) * tones + (V.arp?.steps ?? 0) * 2 + (V.arp?.n?.limit ?? 0) * 8;
         P.v.push(V);
-        if (P.v.reduce((s, v) => s + v.n.limit * (v.fx == 'fast' || v.fx == 'ply' ? 2 : 1), 0) > 512)
+        if (P.v.reduce((s, v) => s + v.limit, 0) > 512)
           throw Error('Plus de 512 notes par mesure');
       }
     } catch (e) {
@@ -6097,25 +6444,219 @@ function compile(txt) {
       throw e;
     }
   });
+  for (const V of P.v) {
+    const stop = m => {
+      throw Object.assign(Error(V.name + ' · ' + m), { line: V.line });
+    };
+    if (V.follow && !P.chords) stop('follow suit une ligne chords, par exemple chords "<0 5 3 4>"');
+    if (V.in && !P.form) stop('in demande une ligne form, par exemple form "<A!8 B!8>"');
+    const missing = V.in && [...V.in].find(k => !P.formText.includes(k));
+    if (missing) stop('section ' + missing + ' absente de form');
+    if (P.seed) V.seed = stir(V.seed, P.seed);
+  }
   return P;
+}
+const quieter = (e, k) => ({ ...e, velocity: (e.velocity ?? 1) * k });
+const copies = (E, t, add, level) =>
+  E.map(e => ({ ...quieter(e, level), b: e.b + t, add: (e.add || 0) + add })).filter(
+    e => e.b > -1e-9 && e.b < 1 - 1e-9
+  );
+// Transformations read a whole bar. `get` returns the voice as it was before this step.
+function transform(fx, E, get, x, seed) {
+  const pairs = (e, n) => Array.from({ length: n }, (_, i) => ({ ...e, b: e.b + (i * e.d) / n, d: e.d / n }));
+  switch (fx) {
+    case 'mute':
+      return [];
+    case 'rev':
+      return E.map(e => ({ ...e, b: Math.max(0, 1 - e.b - Math.min(e.d, 1)) }));
+    case 'ply':
+      return E.flatMap(e => pairs(e, 2)).filter(e => e.b < 1);
+    case 'fast':
+      return [0, 1].flatMap(i => get(x * 2 + i).map(e => ({ ...e, b: (e.b + i) / 2, d: e.d / 2 })));
+    case 'half':
+      return E.filter(e => e.b < 0.5 - 1e-6).map(e => ({ ...e, d: Math.min(e.d, 0.5 - e.b) }));
+    case 'shift':
+      return E.map(e => ({ ...e, b: (e.b + 0.25) % 1 }));
+    case 'stut': {
+      const head = E.filter(e => e.b < 0.25 - 1e-6);
+      return [0, 1, 2, 3].flatMap(i => head.map(e => ({ ...e, b: e.b + i / 4, d: Math.min(e.d, 0.25 - e.b) })));
+    }
+    case 'roll': {
+      // The last beat repeats its own first note four times, rising into the next bar.
+      const last = E.filter(e => e.b > 0.75 - 1e-6).sort((a, b) => a.b - b.b)[0] ?? E.toSorted((a, b) => b.b - a.b)[0];
+      if (!last) return E;
+      return [
+        ...E.filter(e => e.b < 0.75 - 1e-6),
+        ...[0, 1, 2, 3].map(i => ({ ...quieter(last, 0.5 + i * 0.16), b: 0.75 + i / 16, d: 1 / 16 }))
+      ];
+    }
+    case 'up':
+    case 'down':
+      return E.map(e => ({ ...e, tr: (e.tr || 0) + (fx === 'up' ? 12 : -12) }));
+    case 'thin':
+      return E.filter(e => luck(seed, x, Math.round(e.b * 960), 5) < 0.5);
+  }
+  return E;
+}
+const STEPFX = {
+  every: (s, E, get, x, seed) => (x % s.n === s.n - 1 ? transform(s.fx, E, get, x, seed) : E),
+  odds(s, E, get, x, seed) {
+    // Notes are drawn one by one when the effect allows it. A chord moves as a unit.
+    if (['ply', 'mute', 'up', 'down'].includes(s.fx))
+      return E.flatMap(e => (luck(seed, x, Math.round(e.b * 960)) < s.p ? transform(s.fx, [e]) : [e]));
+    return luck(seed, x) < s.p ? transform(s.fx, E, get, x, seed) : E;
+  },
+  chunk(s, E, get, x, seed) {
+    const lo = (x % s.n) / s.n - 1e-6,
+      hi = lo + 1 / s.n,
+      here = e => e.b >= lo && e.b < hi;
+    return [...E.filter(e => !here(e)), ...transform(s.fx, E, get, x, seed).filter(here)];
+  },
+  jux: (s, E, get, x, seed) => [
+    ...E.map(e => ({ ...quieter(e, 0.8), pan: -0.7 })),
+    ...transform(s.fx, E, get, x, seed).map(e => ({ ...quieter(e, 0.8), pan: 0.7 }))
+  ],
+  off: (s, E, get, x, seed, before) => [
+    ...E,
+    ...copies(E, s.t, s.add, s.level),
+    ...copies(before(), s.t - 1, s.add, s.level)
+  ],
+  echo(s, E, get, x, seed, before) {
+    const past = before(),
+      out = [...E];
+    for (let i = 1; i <= s.n; i++)
+      out.push(...copies(E, i * s.t, 0, s.level ** i), ...copies(past, i * s.t - 1, 0, s.level ** i));
+    return out;
+  },
+  iter: (s, E, get, x) => E.map(e => ({ ...e, b: (e.b - (x % s.n) / s.n + 1 + 1e-9) % 1 })),
+  struct(s, E, get, x, seed, before) {
+    const source = [...E, ...before().map(e => ({ ...e, b: e.b - 1 }))];
+    return ask(s.n, x, seed).flatMap(g => {
+      const under = source.filter(e => e.b <= g.b + 1e-6 && g.b < e.b + e.d - 1e-6);
+      return under.map(e => ({ ...quieter(e, g.v === 'o' ? 0.35 : 1), b: g.b, d: g.d }));
+    });
+  },
+  walk: (s, E, get, x, seed) =>
+    E.map(e => ({
+      ...quieter(e, e.v === 'o' ? 0.35 : 1),
+      v: String(Math.round(s.a + (s.z - s.a) * drift((x + e.b) / s.per, seed)))
+    })),
+  alea: (s, E, get, x, seed) =>
+    E.map(e => ({
+      ...quieter(e, e.v === 'o' ? 0.35 : 1),
+      v: String(Math.min(s.a, s.z) + Math.floor(luck(seed, x, Math.round(e.b * 960)) * (Math.abs(s.z - s.a) + 1)))
+    }))
+};
+function chordAt(P, c, b) {
+  const v = P.chords && held(P.chords, c, b);
+  if (v == null) return null;
+  if (!/^-?\d$/.test(v)) return chordOf(v);
+  const L = P.scale.length,
+    tone = d => P.scale[((d % L) + L) % L] + 12 * Math.floor(d / L),
+    d = +v;
+  return { root: (((P.root + tone(d)) % 12) + 12) % 12, iv: [0, 2, 4].map(i => tone(d + i) - tone(d)) };
+}
+// Every tone sits in one fixed octave, so consecutive chords share or barely move their notes.
+// Five-note chords leave the root to the bass.
+function voicing(chord, top) {
+  const iv = chord.iv.length > 4 ? chord.iv.slice(1) : chord.iv;
+  return iv.map(n => top - ((((top - chord.root - n) % 12) + 12) % 12)).sort((a, b) => a - b);
+}
+const ladder = (L, i) => L[((i % L.length) + L.length) % L.length] + 12 * Math.floor(i / L.length);
+function resolve(e, V, P, c) {
+  if (!SY.includes(V.kind)) return [e];
+  const add = (e.add || 0) + (V.add ? +(held(V.add, c, e.b) ?? 0) : 0),
+    tr = e.tr || 0,
+    named = /^[A-G]/.test(e.v),
+    out = (n, soft) => ({ ...(soft ? quieter(e, 0.35) : e), v: 'm' + (n + tr) });
+  if (named || V.follow) {
+    const chord = named ? chordOf(e.v) : chordAt(P, c, e.b);
+    if (!chord) return [];
+    const home = register0(V) + P.root,
+      root = home + ((((chord.root - home + 6) % 12) + 12) % 12) - 6,
+      tones = chord.iv.map(n => root + n),
+      block = named || e.v === 'x' || e.v === 'o';
+    if (!block) return /^-?\d+$/.test(e.v) ? [out(ladder(tones, +e.v + add))] : [out(midi(e.v, P, V, 0))];
+    if (LOWKINDS.includes(V.kind)) return [out(ladder(tones, add), e.v === 'o')];
+    const L = voicing(chord, register0(V) + 19);
+    return L.map((_, i) => out(ladder(L, i + add), e.v === 'o'));
+  }
+  if (!add && !tr) return [e];
+  const soft = e.v === 'o';
+  if (!/^[a-g]/.test(e.v)) return [out(midi(String((+e.v || 0) + add), P, V, 0), soft)];
+  // A named note moves along the scale and keeps its accidental.
+  const rel = midi(e.v, P, V, 0) - P.root,
+    octave = Math.floor(rel / 12),
+    step = P.scale.findLastIndex(n => n <= rel - octave * 12);
+  return [out(P.root + ladder(P.scale, step + add) + octave * 12 + (rel - octave * 12 - P.scale[step]))];
+}
+const chordsOf = E => {
+  const groups = new Map();
+  for (const e of E) {
+    const k = Math.round(e.b * 960);
+    groups.has(k) ? groups.get(k).push(e) : groups.set(k, [e]);
+  }
+  return [...groups.values()];
+};
+function arpeggio(E, V, P, c) {
+  return chordsOf(E).flatMap(G => {
+    const pitches = [...new Set(G.map(e => midi(e.v, P, V, 0)))].sort((a, b) => a - b),
+      e = G[0],
+      n = pitches.length,
+      span = Math.min(e.d, 1 - e.b),
+      note = (i, b, d) => ({ ...e, v: 'm' + ladder(pitches, i), b: e.b + b * span, d: d * span });
+    if (V.arp.n) return ask(V.arp.n, c, V.seed).map(g => ({ ...note(+g.v, g.b, g.d), velocity: e.velocity }));
+    const rise = pitches.map((_, i) => i),
+      order = {
+        up: rise,
+        down: rise.toReversed(),
+        updown: [...rise, ...rise.slice(1, -1).reverse()],
+        alea: rise
+      }[V.arp.name],
+      total = V.arp.steps ? Math.max(1, Math.round(span * V.arp.steps)) : order.length;
+    return Array.from({ length: total }, (_, i) =>
+      note(
+        V.arp.name === 'alea' ? Math.floor(luck(V.seed, c, Math.round(e.b * 960), i) * n) : order[i % order.length],
+        i / total,
+        1 / total
+      )
+    );
+  });
+}
+function notesOf(V, P, c) {
+  const loop = V.loop,
+    start = loop ? loop.start + (c % loop.n) : c;
+  const at = (i, x) => {
+    if (i < 0) return ask(V.n, x, V.seed);
+    const s = V.steps[i],
+      get = y => at(i - 1, y);
+    // The first bar has no past. A loop hears its own ending before its beginning.
+    const before = () => {
+      const y = loop && x === loop.start ? x + loop.n - 1 : x - 1;
+      return c === 0 || y < 0 ? [] : get(y);
+    };
+    return STEPFX[s.k](s, get(x), get, x, stir(V.seed, i + 1), before);
+  };
+  let E = at(V.steps.length - 1, start);
+  if (V.follow || V.add || V.steps.length || /[A-G]/.test(V.raw)) E = E.flatMap(e => resolve(e, V, P, c));
+  if (V.arp) E = arpeggio(E, V, P, c);
+  if (V.strum)
+    E = chordsOf(E).flatMap(G =>
+      G.sort((a, b) => midi(a.v, P, V, 0) - midi(b.v, P, V, 0)).map((e, i) => ({ ...e, b: e.b + (i * V.strum) / 32 }))
+    );
+  if (V.chance < 1) E = E.filter((e, i) => luck(V.seed, 3, start, i) < V.chance);
+  if (V.mask) E = E.filter(e => !['0', null].includes(held(V.mask, c, e.b)));
+  return E;
 }
 function cyc(V, P, c) {
   if (V.mute) return [];
-  const on = V.every && c % V.every == V.every - 1;
-  if (on && V.fx == 'mute') return [];
   let E;
   try {
-    E = ask(on && V.fx == 'fast' ? { t: 'f', n: V.n, k: 2 } : V.n, c);
+    if (V.in && !V.in.includes(held(P.form, c, 0))) return [];
+    E = notesOf(V, P, c);
   } catch {
     return [];
   }
-  if (on && V.fx == 'rev') E = E.map(e => ({ ...e, b: Math.max(0, 1 - e.b - Math.min(e.d, 1)) }));
-  if (on && V.fx == 'ply')
-    E = E.flatMap(e => [
-      { ...e, d: e.d / 2 },
-      { ...e, b: e.b + e.d / 2, d: e.d / 2 }
-    ]).filter(e => e.b < 1);
-  if (V.chance < 1) E = E.filter(() => Math.random() < V.chance);
   return E.map(e => {
     let b = (e.b + V.late) % 1;
     const s = Math.round(b * 16);
@@ -6134,47 +6675,21 @@ function cyc(V, P, c) {
     return { ...e, b: Math.min(b, 0.9999) };
   }).sort((a, b) => a.b - b.b);
 }
+// prettier-ignore
+const REGISTER = {
+  acid: 36, bass: 24, lead: 60, fm: 60, keys: 48, pluck: 60, stab: 48, pad: 48, tom: 36, tine: 48, wood: 60,
+  prism: 60, dub: 48, haze: 48, vowel: 60, chank: 48, satin: 60, oxide: 48, wire: 60, mutehorn: 60, throat: 24,
+  chime: 60, felt: 48, reed: 60, brass: 48, ping: 60, reel: 48, aerial: 60, cipher: 48, zap: 60, clav: 48,
+  conga: 48
+};
+const register0 = V => REGISTER[V.kind] || 48;
 function midi(v, P, V, oct) {
+  if (v[0] === 'm') return +v.slice(1) + 12 * oct;
   const m = /^([a-g][#b]?)(\d)$/.exec(v);
   if (m) return pc(m[1]) + 12 * (+m[2] + 1) + 12 * oct;
   const d = +v || 0,
-    L = P.scale.length,
-    b =
-      {
-        acid: 36,
-        bass: 24,
-        lead: 60,
-        fm: 60,
-        keys: 48,
-        pluck: 60,
-        stab: 48,
-        pad: 48,
-        tom: 36,
-        tine: 48,
-        wood: 60,
-        prism: 60,
-        dub: 48,
-        haze: 48,
-        vowel: 60,
-        chank: 48,
-        satin: 60,
-        oxide: 48,
-        wire: 60,
-        mutehorn: 60,
-        throat: 24,
-        chime: 60,
-        felt: 48,
-        reed: 60,
-        brass: 48,
-        ping: 60,
-        reel: 48,
-        aerial: 60,
-        cipher: 48,
-        zap: 60,
-        clav: 48,
-        conga: 48
-      }[V.kind] || 48;
-  return b + P.root + P.scale[((d % L) + L) % L] + 12 * Math.floor(d / L) + 12 * oct;
+    L = P.scale.length;
+  return register0(V) + P.root + P.scale[((d % L) + L) % L] + 12 * Math.floor(d / L) + 12 * oct;
 }
 
 function checkPattern(n, valid, msg) {
@@ -6185,19 +6700,29 @@ function checkPattern(n, valid, msg) {
     const child = k => walk(k, depth + 1);
     let limit = 0,
       cost = 1;
+    if (x.t === 'r') return { limit, cost };
     if (x.t === 'a') {
       if (!valid(x.v)) throw Error(msg + ' « ' + x.v + ' »');
       limit = 1;
-    } else if (x.t === 'q' || x.t === 'st' || x.t === 'alt') {
+    } else if (x.t === 'q' || x.t === 'st' || x.t === 'alt' || x.t === 'or') {
       for (const k of x.t === 'q' ? x.items.map(e => e.n) : x.k) {
         const r = child(k);
-        limit = x.t === 'alt' ? Math.max(limit, r.limit) : limit + r.limit;
+        limit = x.t === 'alt' || x.t === 'or' ? Math.max(limit, r.limit) : limit + r.limit;
         cost += r.cost;
       }
     } else if (x.n) {
-      if (x.t === 'e' && (x.k > x.s || !Number.isSafeInteger(x.r))) throw Error('Rythme euclidien invalide');
+      const hits = x.t === 'e' ? [x.k].flat().map(Math.abs) : [],
+        sizes = x.t === 'e' ? [x.s].flat() : [];
+      if (x.t === 'e' && Math.max(...hits) > Math.min(...sizes)) throw Error('Rythme euclidien invalide');
       const r = child(x.n),
-        f = x.t === 'f' || x.t === 'e' ? x.k : 1;
+        f =
+          x.t === 'f'
+            ? Math.ceil(x.k) + (Number.isInteger(x.k) ? 0 : 1)
+            : x.t === 'e'
+              ? [x.k].flat().some(k => k < 0)
+                ? Math.max(...sizes)
+                : Math.max(...hits)
+              : 1;
       limit = r.limit * f;
       cost += r.cost * f;
     }
@@ -8249,7 +8774,7 @@ function hit(R, P, V, e, t, bar, pos, track) {
   const g = x.createGain();
   g.gain.value = g0 * (1 - (o.dist || 0) * 0.35);
   const pn = x.createStereoPanner();
-  pn.pan.value = o.pan ?? ({ hat: -0.15, open: 0.21, clap: 0.08, rim: 0.22, cow: -0.18 }[K] || 0);
+  pn.pan.value = e.pan ?? o.pan ?? ({ hat: -0.15, open: 0.21, clap: 0.08, rim: 0.22, cow: -0.18 }[K] || 0);
   out.connect(g).connect(pn).connect(track.input);
   const tap = [];
   for (const [k, b] of [
@@ -8408,7 +8933,7 @@ function paint() {
         else if (s[0] == '"') {
           h += '<span class="p">';
           let k = 0;
-          for (const m of s.matchAll(/-?[\w#.]+/g)) {
+          for (const m of s.matchAll(/-?[\w#.^]+/g)) {
             put(s.slice(k, m.index));
             h += `<span data-k="${li}|${i}">`;
             put(m[0]);
@@ -8498,7 +9023,7 @@ function mutate(txt) {
     if (!m) continue;
     let [, a, p, z] = m;
     const sy = SY.includes(a.trim().split(/[\d\s]/)[0]);
-    switch (rnd(5)) {
+    switch (rnd(7)) {
       case 0:
         if (/\(\d+,\d+/.test(p)) p = p.replace(/\((\d+),(\d+)/, (_, x, s) => `(${1 + rnd(Math.min(+s, 11))},${s}`);
         else if (sy)
@@ -8526,6 +9051,14 @@ function mutate(txt) {
       case 4:
         if (/delay/.test(z)) z = z.replace(/delay \S+/, `delay ${['.2', '.35', '.5', '.65'][rnd(4)]}`);
         else if (sy) z += ' delay .4';
+        break;
+      case 5:
+        if (/ (chunk|sometimes|rarely|iter) /.test(z)) z = z.replace(/ (?:chunk \d+|sometimes|rarely|iter) \w+/, '');
+        else z += [' chunk 4 ply', ' rarely ply', ' iter 4', ' sometimes mute'][rnd(4)];
+        break;
+      case 6:
+        if (/ off /.test(z)) z = z.replace(/ off \S+ -?\d+(?: [\d.]+)?/, '');
+        else if (sy) z += ` off ${['1/8', '3/16', '1/4'][rnd(3)]} ${[0, 2, 4, 7][rnd(4)]} .5`;
     }
     const n = a + p + z;
     if (n != L[i] && n.length < 110) {
@@ -9055,6 +9588,9 @@ function commit(data, c = 0) {
   if (data.target != null)
     say((selected >= 0 ? scenes[selected].name : 'Code appliqué') + ' · mesure ' + pad(c + 1, 3));
 }
+// A new arrangement starts on its own first section. Editing a voice keeps the place.
+const formStart = (P, before, target) =>
+  !P.form ? undefined : P.formText === before?.formText ? before.offset || 0 : target;
 function evaluate(text = ta.value, opts = {}) {
   takeControl();
   let P;
@@ -9074,7 +9610,7 @@ function evaluate(text = ta.value, opts = {}) {
   if (playing) {
     const n = opts.cycle || +$('quant').value;
     data.target = Math.ceil(nextBar / n) * n;
-    if (opts.phrase) P.offset = data.target;
+    P.offset = opts.phrase ? data.target : formStart(P, live?.P, data.target);
     pend = data;
     refreshConsole();
     updateState();
@@ -9172,6 +9708,165 @@ $('mut').onclick = () => {
     draft(t);
     say('Variation préparée · Évaluer pour appliquer');
   } else say('Aucune variation disponible.');
+};
+/* ---------- Techniques de composition ---------- */
+const addTo = text => line => {
+  const key = text.split(' ')[0],
+    cut = line.indexOf('//'),
+    body = (cut < 0 ? line : line.slice(0, cut)).trimEnd();
+  if (new RegExp('\\s' + key + '\\s').test(body.replace(/"[^"]*"/g, '""') + ' '))
+    throw Error(key + ' est déjà sur cette ligne. Change sa valeur dans le code.');
+  return body + ' ' + text + (cut < 0 ? '' : '  ' + line.slice(cut));
+};
+const topLine = text => lines => {
+  if (lines.some(l => keyOf(l) === keyOf(text))) return lines;
+  const at = lines.findIndex(l => l.trim() && !/^\s*(\/\/|(bpm|scale|swing|duck|visu|seed|chords|form)\b)/.test(l));
+  return at < 0 ? [...lines, text] : [...lines.slice(0, at), text, ...lines.slice(at)];
+};
+const PROGRESSION = 'chords "<0 5 2 6>"';
+// kind: any voice, melodic voices only, drums only, or the whole text.
+const CRAFT = [
+  ['Rythme'],
+  ['any', 'Accent tournant', 'Double les coups d’un temps différent à chaque mesure. Le motif reste reconnaissable.', 'chunk 4 ply'],
+  ['drum', 'Relance de phrase', 'Roulement montant au dernier temps de la huitième mesure.', 'every 8 roll'],
+  ['any', 'Petits accidents', 'Double un coup sur quatre environ. Le tirage reste le même à chaque lecture.', 'rarely ply'],
+  ['any', 'Motif qui glisse', 'Commence un temps plus loin à chaque mesure et revient au bout de quatre.', 'iter 4'],
+  ['any', 'Rythme emprunté', 'Garde les notes et leur donne cinq attaques sur huit.', 'struct "x(5,8)"'],
+  ['Mélodie'],
+  ['syn', 'Canon', 'Une croche plus tard, la même phrase répond une tierce plus haut.', 'off 1/8 2 .55'],
+  ['syn', 'Écho pointé', 'Trois répétitions en croches pointées. Laisse des silences dans le motif.', 'echo 3 3/16 .55'],
+  ['syn', 'Ligne inventée', 'Dessine une courbe de quatre mesures puis la répète. Change seed pour en chercher une autre.', 'walk 0..7 loop 4 seed 1'],
+  ['syn', 'Réponse transposée', 'La quatrième mesure monte de deux degrés.', 'add "<0!3 2>"'],
+  ['any', 'Miroir stéréo', 'L’original à gauche, sa lecture inversée à droite. À éviter sur la basse.', 'jux rev'],
+  ['Harmonie'],
+  ['syn', 'Suivre les accords', 'La voix suit la progression commune, créée si elle manque.', 'follow'],
+  ['syn', 'Arpège', 'Joue les accords note par note en doubles croches.', 'arp updown 16'],
+  ['syn', 'Accord égrené', 'Décale légèrement les notes, de la plus grave à la plus aiguë.', 'strum .4'],
+  ['Forme'],
+  ['any', 'Respiration', 'Coupe la voix une mesure sur huit, juste avant la reprise.', 'mask "<x!7 ~>"'],
+  ['syn', 'Montée de filtre', 'Ouvre le filtre pendant huit mesures puis repart du bas.', 'cut 300..4500/8:up'],
+  ['text', 'Morceau en sections', 'Répartit les voix entre groove, thème, break et retour sur 32 mesures.', 'form "<A!8 B!8 C!8 B!8>"']
+];
+let craftPast = [];
+const craftArea = () => (editB() ? tb : ta);
+function craftDraft(text) {
+  if (editB()) {
+    takeControl();
+    freezeScore(1);
+    rememberB();
+    updateDraftB(text);
+  } else {
+    hand();
+    draft(text);
+  }
+}
+function arrange(lines) {
+  const roles = [
+    [/^(kick|bass|acid|throat)$/, 'AB'],
+    [/^(pad|haze|satin|keys|felt|dub|vowel)$/, 'BC'],
+    [/^(hat|rim|conga|cow|tom|open)$/, 'ABC'],
+    [/^(snare|clap)$/, 'B']
+  ];
+  return lines.map(l => {
+    if (!/^\s*_?[a-z]+\d*\s+"/.test(l)) return l;
+    const kind = keyOf(l).replace(/\d+$/, '');
+    return addTo('in ' + (roles.find(([r]) => r.test(kind))?.[1] ?? 'B'))(l);
+  });
+}
+function applyCraft([kind, , , text], index) {
+  const lines = craftArea().value.split('\n');
+  let next = lines.slice();
+  if (kind === 'text') next = topLine(text)(arrange(next));
+  else {
+    const line = next[index];
+    if (line == null) throw Error('Choisis une voix.');
+    if (text.startsWith('cut ') && /\scut\s+\S+/.test(line)) next[index] = line.replace(/\scut\s+("[^"]*"|\S+)/, ' ' + text);
+    else next[index] = addTo(text)(line);
+    if (text === 'follow') {
+      // Scale-degree blocks become one whole chord. Other figures keep their rhythm.
+      if (!/^\s*_?(bass|acid|throat)/.test(line))
+        next[index] = next[index].replace(/"<?\s*(\[-?\d+(,-?\d+)+\]\s*)+>?"/, '"x"');
+      next = topLine(PROGRESSION)(next);
+    }
+  }
+  const code = next.join('\n');
+  compile(code);
+  return code;
+}
+function craftLines() {
+  return craftArea()
+    .value.split('\n')
+    .map((l, i) => [l, i])
+    .filter(([l]) => /^\s*_?[a-z]+\d*\s+"/.test(l));
+}
+function refreshCraft(keep) {
+  const area = craftArea(),
+    all = craftLines(),
+    here = area.value.slice(0, area.selectionStart).split('\n').length - 1,
+    sel = $('craftLine');
+  sel.replaceChildren(...all.map(([l, i]) => new Option(i + 1 + ' · ' + keyOf(l), keyOf(l))));
+  const name = keep ?? all.find(([, i]) => i === here)?.[0];
+  if (name) sel.value = keep ?? keyOf(name);
+  if (sel.selectedIndex < 0 && all.length) sel.selectedIndex = 0;
+  showCraftLine();
+}
+function showCraftLine() {
+  const line = craftLines().find(([l]) => keyOf(l) === $('craftLine').value)?.[0] ?? '',
+    kind = keyOf(line).replace(/\d+$/, '');
+  $('craftCode').textContent = line.trim() || 'Ajoute d’abord une voix dans le code.';
+  for (const b of $('craftList').querySelectorAll('button'))
+    b.disabled = !line || (b.dataset.kind === 'syn' && !SY.includes(kind)) || (b.dataset.kind === 'drum' && !DR.includes(kind));
+  $('craftUndo').disabled = craftPast.at(-1)?.after !== craftArea().value;
+}
+function craftSay(text, bad = false) {
+  $('craftMsg').textContent = text;
+  $('craftMsg').classList.toggle('alert', bad);
+}
+$('craftList').append(
+  ...CRAFT.map(t => {
+    const el = document.createElement(t.length > 1 ? 'button' : 'h3');
+    if (t.length === 1) {
+      el.textContent = t[0];
+      return el;
+    }
+    el.dataset.kind = t[0];
+    for (const [tag, text] of [['strong', t[1]], ['small', t[2]], ['code', t[3]]]) {
+      const part = document.createElement(tag);
+      part.textContent = text;
+      el.append(part);
+    }
+    el.onclick = () => {
+      try {
+        const name = $('craftLine').value,
+          before = craftArea().value,
+          after = applyCraft(t, craftLines().find(([l]) => keyOf(l) === name)?.[1]);
+        craftDraft(after);
+        craftPast.push({ before, after });
+        refreshCraft(name);
+        craftSay(t[1] + (t[0] === 'text' ? ' ajouté au morceau.' : ' ajouté à ' + name + '.'));
+      } catch (e) {
+        craftSay(e.message, true);
+      }
+    };
+    return el;
+  })
+);
+$('craft').onclick = () => {
+  craftPast = [];
+  craftSay('');
+  refreshCraft();
+  $('craftDlg').showModal();
+};
+$('craftLine').onchange = showCraftLine;
+$('craftUndo').onclick = () => {
+  const name = $('craftLine').value;
+  craftDraft(craftPast.pop().before);
+  refreshCraft(name);
+  craftSay('Ajout retiré.');
+};
+$('craftRun').onclick = () => {
+  $('craftDlg').close();
+  $('run').click();
 };
 $('undo').onclick = () => {
   if (editB()) {
@@ -11713,7 +12408,9 @@ const styles = {
 };
 const keysList = 'c c# d d# e f f# g g# a a# b'.split(' ');
 const parts = ['Intro', 'Groove', 'Thème', 'Montée', 'Break', 'Relance', 'Sommet', 'Sortie'];
-const noteOptions = Object.keys(SC);
+// The generator keeps the six modes its hooks and voicings were written for.
+const noteOptions = ['minor', 'major', 'dorian', 'phrygian', 'harmonic', 'penta'];
+const scaleName = P => Object.keys(SC).find(k => SC[k] === P.scale);
 function seeded(seed) {
   let v = seed;
   return n => ((v = (Math.imul(v, 1664525) + 1013904223) >>> 0) >>> 8) % n;
@@ -16901,7 +17598,7 @@ function initComposer() {
   $('matchKey').onclick = () => {
     keepRecipe();
     $('keyGen').value = keysList[live.P.root];
-    $('scaleGen').value = noteOptions.find(k => SC[k] === live.P.scale);
+    $('scaleGen').value = noteOptions.find(k => SC[k] === live.P.scale) ?? 'minor';
     $('tempoGen').value = clamp(Math.round(live.P.bpm), 70, 190);
     refreshRecipe();
   };
@@ -18602,7 +19299,7 @@ function setB(code, name, m = {}, score = null, phrase = false) {
   data.arm = !consoleMix[1].on;
   if (playing) {
     data.target = Math.ceil(nextBar / +$('quant').value) * +$('quant').value;
-    if (phrase) data.P.offset = data.target;
+    data.P.offset = phrase ? data.target : formStart(data.P, deckB?.P, data.target);
     queuedB = data;
     if (editB()) syncEditor(true);
     refreshStudio();
@@ -18946,7 +19643,7 @@ function refreshLanes(i, rebuild) {
   }
   $('hold' + i).hidden = !isDirecting() && !sc && (!auto || i) && !queued?.score;
   $('key' + i).textContent =
-    keysList[p.P.root].toUpperCase() + ' ' + noteOptions.find(k => SC[k] === p.P.scale) + (i ? ' · SYNC' : '');
+    keysList[p.P.root].toUpperCase() + ' ' + scaleName(p.P) + (i ? ' · SYNC' : '');
   if (flxStrip[i] && !p.P.v.some(v => v.name === flxStrip[i])) flxStrip[i] = null;
   $('flxBack' + i).hidden = !flxStrip[i];
   $('flxBack' + i).textContent = 'FLX4 · ' + flxStrip[i] + ' ×';
@@ -20467,7 +21164,7 @@ function updateDeck(i, force) {
   if (d.source.options[0].text !== label) d.source.options[0].text = label;
   d.source.title = name + ' · charger une scène';
   d.source.classList.toggle('waiting', !!pending);
-  d.tone.textContent = keysList[p.P.root].toUpperCase() + ' ' + noteOptions.find(k => SC[k] === p.P.scale);
+  d.tone.textContent = keysList[p.P.root].toUpperCase() + ' ' + scaleName(p.P);
   if (!i) d.sync.textContent = p.P.bpm + ' BPM';
   d.on.setAttribute('aria-pressed', a.on);
   d.cue.setAttribute('aria-pressed', a.cue);

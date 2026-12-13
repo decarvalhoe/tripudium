@@ -276,6 +276,31 @@ acid  "0 0 7 0 <3 5> 0 1 8" cut 320..1800/8 reso 12
 pad   "<[0,2,4] [1,3,5]>" room .55 gain .42
 ```
 
+### Développer un motif
+
+Le bouton **Techniques** de l’éditeur ajoute un procédé de composition à la voix choisie, sans toucher au son en cours. Les mêmes outils s’écrivent directement dans le code.
+
+```text
+bpm 124
+scale d dorian
+chords "<0 5 2 6>"
+form   "<A!8 B!8 C!8 B!8>"
+
+kick   "x*4" in AB
+snare  "~ x ~ x" every 8 roll in B
+hat    "x?.2*16" chunk 4 ply gain .4 in ABC
+bass   "[~ x]*4" follow cut 400..1400/8:up in AB
+pad    "x" follow strum .4 room .5 gain .45 in BC
+pluck  "x" follow arp updown 16 gain .4 in B
+lead   "x(7,16)" walk 0..9 loop 4 off 3/16 2 .5 gain .45 in B
+```
+
+`chords` partage une progression entre les voix qui portent `follow`. La basse joue la fondamentale et les accords gardent des notes voisines. `form` découpe le morceau en sections et `in` choisit celles où la voix joue. Une nouvelle forme commence à sa section A au moment de l’envoi. Corriger une voix conserve la position.
+
+Les tirages au hasard dépendent du texte et de la mesure. Un motif avec `?`, `chance` ou `sometimes` se rejoue à l’identique, dans l’aperçu comme dans l’audio. `seed` en propose un autre et `loop` garde les mesures réussies. Seul le réglage `rand`, par exemple `pan rand`, change à chaque lecture.
+
+Le guide [Composer en live coding](docs/composition.md) détaille les techniques, les sources et leurs limites.
+
 Le bouton **?** décrit les voix, les motifs, les rythmes euclidiens, les notes et les effets. Le moteur vérifie les branches alternatives et limite chaque platine à 24 voix, 256 événements par motif et 512 notes par mesure, avant probabilités. Pour les changements lourds, teste le passage le plus dense sur la machine du concert.
 
 ## Régie VJ
@@ -359,6 +384,8 @@ Les anciens sets sont acceptés. Un nouvel import restaure les phrases en boucle
 Les permissions audio et MIDI, les fenêtres publiques, les mires, l’enregistrement et la lecture ne se réactivent pas automatiquement au chargement. Rouvre les sorties et vérifie chaque liaison à la balance.
 
 ## Vérification du moteur
+
+Avec `node tests/composition.cjs`, vérifie la notation, les transformations, les accords, les sections en lecture, le panneau Techniques et les exemples de la documentation.
 
 Avec Chrome et `playwright-core`, lance `node tests/studies.cjs roDub` pour vérifier la démo, l’isolation de la session, sept largeurs d’écran et les huit titres du parcours long. Ajoute `- test.wav` pour rendre le set court à 48 kHz ou remplace le tiret par l’URL de la régie en ligne à tester. Le test utilise un master de référence à 0,795 et passe par le planificateur Web Audio. Pour Londres, utilise `node tests/studies.cjs ldnSoul - london.wav london.json`. Le dernier argument facultatif sauvegarde le plan court.
 
