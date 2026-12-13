@@ -341,15 +341,7 @@ header {
   width: 6px;
   height: 6px;
 }
-main {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr) var(--mix);
-  gap: var(--gap);
-  padding: var(--gap) var(--pad) 0;
-  flex: 1;
-  min-height: 0;
-}
+
 .panel {
   background: var(--panel);
   border: 1px solid var(--line);
@@ -720,183 +712,7 @@ input[type="range"] {
   accent-color: var(--a);
   margin: 0;
 }
-#master {
-  gap: 10px;
-}
-#master label {
-  gap: 6px;
-  color: #c8cbd2;
-  font-size: 12px;
-}
-#meter {
-  width: clamp(65px, 8.8vw, 188px);
-  height: 14px;
-}
-#vol {
-  width: clamp(62px, 7vw, 136px);
-  height: 4px;
-}
-#voldb {
-  font-size: 12px;
-  color: #d1d5dc;
-  width: 7.3ch;
-  text-align: right;
-}
-#strips {
-  display: flex;
-  flex: 1;
-  overflow-x: auto;
-  scrollbar-width: thin;
-  scrollbar-color: #3d4049 transparent;
-  padding: 12px 0 13px;
-  min-height: 0;
-}
-.strip {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  align-items: center;
-  min-width: 84px;
-  gap: 7px;
-  padding: 0 8px;
-}
-.strip + .strip {
-  border-left: 1px solid #292b31;
-}
-.strip h3 {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 13px;
-  margin: 0;
-  font-weight: 600;
-  line-height: 18px;
-}
-.strip h3 .dot {
-  background: var(--ch);
-  width: 8px;
-  height: 8px;
-}
-.strip .name {
-  max-width: 90px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.strip output {
-  color: #b3b7c1;
-  font: 12px var(--mono);
-}
-.fader {
-  flex: 1;
-  position: relative;
-  width: 50px;
-  min-height: 45px;
-  margin: 2px 0 0;
-}
-.fader .rail {
-  width: 5px;
-  position: absolute;
-  left: calc(50% - 2.5px);
-  bottom: 5px;
-  top: 5px;
-  border-radius: 10px;
-  background: #303239;
-}
-.fader .rail:before,
-.fader .rail:after {
-  content: "";
-  position: absolute;
-  width: 6px;
-  top: 0;
-  bottom: -1px;
-  background: repeating-linear-gradient(to bottom, #4d515c 0 1px, transparent 1px 12.4%);
-  opacity: 0.8;
-}
-.fader .rail:before {
-  left: -16px;
-}
-.fader .rail:after {
-  right: -16px;
-}
-.fader .fill {
-  position: absolute;
-  bottom: 0;
-  height: var(--level);
-  left: 0;
-  right: 0;
-  background: var(--ch);
-  border-radius: 4px;
-}
-.fader .thumb {
-  position: absolute;
-  left: 50%;
-  bottom: var(--level);
-  transform: translate(-50%, 50%);
-  border-radius: 3px;
-  height: 12px;
-  width: 29px;
-  background: linear-gradient(#e7e9ee, #b9bdc5);
-  box-shadow:
-    0 1px 4px #0008,
-    0 0 0 1px #111;
-}
-.fader .thumb:before {
-  content: "";
-  height: 2px;
-  background: #686b72;
-  position: absolute;
-  left: 3px;
-  right: 3px;
-  top: 5px;
-  border-radius: 1px;
-}
-.fader input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  writing-mode: vertical-lr;
-  direction: rtl;
-  opacity: 0;
-  touch-action: none;
-}
-.fader:focus-within {
-  outline: 1px solid var(--ch);
-  border-radius: 6px;
-}
-.strip .group {
-  gap: 5px;
-}
-.strip button {
-  height: 25px;
-  width: 30px;
-  padding: 0;
-  font-size: 11px;
-  border-radius: 5px;
-  color: #b2b6c1;
-  background: #22242a;
-}
-.strip button:hover {
-  background: #32353d;
-  color: white;
-}
-.strip .mute[aria-pressed="true"] {
-  background: #ff787e;
-  color: #151618;
-  border-color: transparent;
-}
-.strip .solo[aria-pressed="true"] {
-  background: #ffd589;
-  color: #151618;
-  border-color: transparent;
-}
-.strip.silent .fader,
-.strip.silent h3 {
-  opacity: 0.42;
-}
-.strip .pulse {
-  box-shadow: 0 0 10px var(--ch);
-}
+
 /* Scènes */
 #scenes {
   display: grid;
@@ -1226,457 +1042,7 @@ a {
   font-size: 12px;
   line-height: 1.5;
 }
-@media (min-width: 1650px) {
-  h2 {
-    font-size: 17px;
-  }
-  .slot .label {
-    font-size: 16px;
-  }
-  #thumbs button {
-    height: 7vh;
-  }
-  .strip {
-    gap: 11px;
-  }
-  .slot .launch {
-    gap: 10px;
-  }
-  .strip button {
-    width: 35px;
-    height: 29px;
-  }
-  .strip h3 {
-    font-size: 15px;
-  }
-}
-@media (max-height: 790px) {
-  :root {
-    --gap: 12px;
-    --head: 48px;
-    --foot: 34px;
-    --mix: clamp(205px, 30vh, 233px);
-  }
-  #strips {
-    padding: 9px 0 10px;
-  }
-  .strip {
-    gap: 4px;
-  }
-  #scenes {
-    padding: 11px;
-    gap: 8px;
-  }
-  #thumbs {
-    padding-top: 10px;
-  }
-  #vbar {
-    height: 46px;
-  }
-  .bottomLine {
-    height: 35px;
-  }
-  .editor {
-    --top: 0.7em;
-    --lh: 1.56;
-  }
-}
-@media (max-width: 1180px) {
-  :root {
-    --pad: 14px;
-    --gap: 12px;
-  }
-  .clock {
-    gap: 10px;
-  }
-  header {
-    gap: 10px;
-  }
-  .toolbar {
-    gap: 5px;
-  }
-  #elapsed,
-  .toolbar .sep,
-  #master label span,
-  #run kbd,
-  .abbrev {
-    display: none;
-  }
-  #scenes {
-    padding: 10px;
-    gap: 7px;
-  }
-  .slot .label {
-    font-size: 13px;
-    gap: 6px;
-  }
-  .slot .launch {
-    padding: 8px;
-  }
-  .slot .nums {
-    font-size: 10px;
-  }
-  #swatches {
-    gap: 8px;
-  }
-  #swatches button {
-    width: 15px;
-    height: 15px;
-  }
-  #vbar .tinyLabel {
-    display: none;
-  }
-  #master {
-    gap: 6px;
-  }
-  .head {
-    gap: 6px;
-    padding: 0 12px;
-  }
-  .strip {
-    min-width: 75px;
-  }
-}
-@media (min-width: 801px) and (max-width: 1035px) {
-  #vbar .fxName {
-    display: none;
-  }
-  #vbar {
-    padding-inline: 9px;
-  }
-  #vbar #fx {
-    width: 30px;
-    padding: 0;
-  }
-  #swatches {
-    gap: 7px;
-  }
-  #vbar {
-    gap: 5px;
-  }
-  #cue {
-    padding: 0 6px;
-  }
-}
-@media (max-width: 970px) {
-  #tempo button:not(#tap),
-  .clock .sep,
-  #full,
-  .head .sep,
-  .slot .edit .icon + span,
-  .tinyLabel,
-  #voldb {
-    display: none;
-  }
-  #auto {
-    font-size: 0;
-    gap: 0;
-    padding: 0 6px;
-  }
-  #auto:after {
-    width: 25px;
-  }
-  .clock {
-    gap: 14px;
-  }
-  #play {
-    min-width: 84px;
-  }
-  .head h2 {
-    font-size: 14px;
-  }
-  #scenes {
-    grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: repeat(3, 1fr);
-  }
-  .slot .launch {
-    gap: 1px;
-    padding: 4px 10px;
-  }
-  .slot .edit {
-    top: 1px;
-  }
-  #vbar {
-    gap: 6px;
-  }
-  #thumbs {
-    gap: 6px;
-    padding-inline: 10px;
-  }
-  .strip {
-    min-width: 66px;
-    padding: 0 3px;
-  }
-  .strip button {
-    width: 26px;
-  }
-  #screens {
-    gap: 14px;
-  }
-  #screens .row {
-    gap: 4px;
-  }
-  footer {
-    gap: 8px;
-  }
-}
-@media (max-width: 800px) {
-  body {
-    height: auto;
-    min-height: 100dvh;
-  }
-  header {
-    height: auto;
-    position: sticky;
-    top: 0;
-    z-index: 3;
-    padding: 10px 12px;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-  .brand {
-    gap: 6px;
-  }
-  h1 {
-    font-size: 21px;
-  }
-  .logo {
-    width: 29px;
-  }
-  .clock {
-    width: 100%;
-    order: 3;
-    justify-content: space-between;
-    gap: 8px;
-  }
-  #tempo button:not(#tap),
-  #elapsed {
-    display: inline-flex;
-  }
-  #play {
-    height: 35px;
-  }
-  #full {
-    display: inline-flex;
-  }
-  main {
-    display: flex;
-    flex-direction: column;
-    overflow: visible;
-    flex: unset;
-    padding: 10px;
-    gap: 11px;
-  }
-  #visual {
-    order: 0;
-    height: clamp(310px, 75vw, 495px);
-  }
-  #editor {
-    order: 2;
-    height: 404px;
-  }
-  .editor {
-    --indent: 3em;
-    --top: 1em;
-    --fs: 14px;
-    --lh: 1.65;
-  }
-  #mixer {
-    order: 3;
-    height: 248px;
-  }
-  #pads {
-    order: 1;
-    height: 240px;
-  }
-  #scenes {
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(2, 1fr);
-  }
-  #auto {
-    font-size: 12px;
-    gap: 5px;
-  }
-  .head {
-    height: 48px;
-  }
-  #vbar {
-    height: 48px;
-  }
-  #screens {
-    grid-template-columns: 1fr;
-  }
-  .toolbar button {
-    padding: 0 8px;
-  }
-  footer {
-    flex-wrap: wrap;
-    height: auto;
-    padding-bottom: 10px;
-    position: sticky;
-    bottom: 0;
-    background: #101114;
-    z-index: 2;
-    border-top: 1px solid var(--line);
-    padding: 7px 12px;
-    gap: 5px 10px;
-  }
-  #msg {
-    flex-basis: 100%;
-    order: 2;
-  }
-  footer .sep {
-    display: none;
-  }
-  #panic {
-    margin-left: auto;
-  }
-}
-@media (max-width: 540px) {
-  :root {
-    --radius: 10px;
-  }
-  #full,
-  #elapsed,
-  #vbar .fxName,
-  #vbar .tinyLabel,
-  .head h2 .icon,
-  #store span,
-  .hideSmall {
-    display: none;
-  }
-  .head h2 {
-    font-size: 14px;
-    gap: 3px;
-  }
-  #auto {
-    font-size: 0;
-    gap: 0;
-  }
-  #run {
-    padding: 0 8px;
-  }
-  .toolbar {
-    gap: 3px;
-  }
-  .toolbar button {
-    padding: 0 6px;
-  }
-  .toolbar .sq {
-    width: 29px;
-  }
-  .toolbar #outs span {
-    display: none;
-  }
-  #scenes {
-    grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: repeat(3, 1fr);
-  }
-  #pads {
-    height: 251px;
-  }
-  .slot .launch {
-    gap: 3px;
-  }
-  #thumbs button {
-    height: 34px;
-  }
-  #vbar {
-    padding: 0 11px;
-  }
-  #swatches {
-    gap: 10px;
-  }
-  #vbar {
-    gap: 5px;
-  }
-  #vbar #fx {
-    width: 29px;
-    padding: 0;
-  }
-  #swatches {
-    gap: 7px;
-  }
-  #cue {
-    padding: 0 6px;
-  }
-  #monitor {
-    max-width: 132px;
-  }
-  .strip {
-    min-width: 73px;
-  }
-  #meter {
-    width: 56px;
-  }
-  .head {
-    padding: 0 10px;
-    gap: 4px;
-  }
-  dl {
-    grid-template-columns: 1fr;
-  }
-  dd {
-    margin: 0 0 6px;
-  }
-  .body {
-    padding: 12px;
-  }
-  #outsTabs button {
-    padding: 0 6px;
-    font-size: 12px;
-  }
-  #vol {
-    width: 68px;
-  }
-}
-@media (max-width: 385px) {
-  #rec {
-    font-size: 0;
-    gap: 0;
-    width: 30px;
-  }
-  #help {
-    display: none;
-  }
-  #auto {
-    padding: 0 3px;
-  }
-  #run {
-    font-size: 12px;
-  }
-  #bar {
-    font-size: 16px;
-  }
-  #swatches {
-    gap: 6px;
-  }
-  #swatches button {
-    width: 13px;
-    height: 13px;
-  }
-  #vbar {
-    padding: 0 7px;
-  }
-  #vbar #cue {
-    font-size: 11px;
-  }
-}
-@media (max-width: 350px) {
-  #vbar {
-    gap: 3px;
-  }
-  #vbar #hold {
-    width: 24px;
-  }
-  .vTop {
-    padding: 9px;
-    gap: 5px;
-  }
-  #master #meter {
-    display: none;
-  }
-}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
@@ -2281,13 +1647,2267 @@ a {
   margin-right: auto;
 }
 
+/* ─── Console ─── */
+:root {
+  --base: #0d0f12;
+  --panel: #191c21;
+  --line: #31343a;
+  --muted: #abb1bc;
+  --low: #8f96a1;
+  --fg: #eef1f5;
+  --a: #bcf65d;
+  --b: #6ed8ff;
+  --head: 43px;
+  --pad: clamp(12px, 1.4vw, 26px);
+  --foot: 33px;
+  --bar: 62px;
+  --radius: 10px;
+  --gap: 12px;
+  --edge: 1px solid var(--line);
+}
+[hidden] {
+  display: none !important;
+}
+:focus-visible {
+  outline: 2px solid var(--a);
+  outline-offset: -1px;
+}
+body {
+  min-height: 0;
+  overflow: hidden;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+button,
+select {
+  border-radius: 6px;
+}
+button[aria-pressed="true"] {
+  font-weight: 600;
+}
+dialog {
+  --panel: #1b1e24;
+}
+dialog .head {
+  border-bottom: 1px solid #343840;
+}
+.logo {
+  width: 32px;
+  height: 29px;
+}
+header {
+  background: #121418;
+  gap: 12px;
+  border-color: #25292f;
+}
+.brand h1 {
+  font-size: 23px;
+  letter-spacing: -0.052em;
+}
+#play {
+  height: 35px;
+  min-width: 92px;
+  font-size: 13px;
+  border-radius: 7px;
+}
+.clock {
+  gap: 17px;
+}
+.clock .sep {
+  height: 17px;
+}
+#bpm {
+  font-size: 19px;
+}
+#bar {
+  font-size: 16px;
+}
+#elapsed {
+  letter-spacing: 0.02em;
+}
+#outs,
+#rec {
+  height: 31px;
+  background-color: #1c1f24;
+}
+#rec[aria-pressed="true"] {
+  background: #411920;
+}
+.toolbar {
+  gap: 6px;
+}
+.toolbar button {
+  height: 32px;
+}
+#surfaceBar,
+#surfaceTabs,
+#surfaceActions,
+#customize {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+#surfaceBar {
+  padding: 0 var(--pad);
+  background: #121418;
+  flex: none;
+  height: 45px;
+  border-bottom: 1px solid #2a2d33;
+}
+#surfaceTabs {
+  gap: 6px;
+  height: 100%;
+  overflow: auto;
+  scrollbar-width: none;
+  position: relative;
+}
+#surfaceTabs button {
+  position: relative;
+  flex: none;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 560;
+  height: 100%;
+  gap: 8px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  padding: 0 12px;
+  border-radius: 0;
+}
+#surfaceTabs button:first-child {
+  padding-left: 3px;
+}
+#surfaceTabs button[aria-pressed="true"] {
+  color: var(--a);
+}
+#surfaceTabs button[aria-pressed="true"]:after {
+  content: "";
+  height: 2px;
+  background: var(--a);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  border-radius: 3px 3px 0 0;
+}
+#surfaceTabs button:hover {
+  color: #f6f9ff;
+}
+#surfaceTabs button span {
+  max-width: 170px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#surfaceTabs svg {
+  width: 16px;
+  height: 16px;
+}
+#newBoard {
+  width: 28px;
+  height: 28px;
+  flex: none;
+}
+#newBoard svg {
+  width: 18px;
+  height: 18px;
+}
+#surfaceActions {
+  margin-left: auto;
+  flex: none;
+}
+#surfaceActions button,
+#customize button {
+  height: 28px;
+  font-size: 12px;
+  gap: 7px;
+  font-weight: 540;
+  letter-spacing: 0;
+  padding: 0 9px;
+}
+#surfaceActions .flat {
+  color: #c6cad1;
+}
+#surfaceActions #studio {
+  border: none;
+}
+#surfaceActions svg,
+#customize svg {
+  width: 15px;
+  height: 15px;
+}
+#surfaceActions .sep {
+  height: 16px;
+}
+#surfaceActions #arrange {
+  background: #23262c;
+  color: #e3e5ea;
+  border-color: #393c43;
+}
+#surfaceActions #arrange:hover {
+  border-color: #666d7e;
+}
+#surfaceActions #arrange[aria-pressed="true"] {
+  border-color: #597345;
+  background: #263324;
+  color: var(--a);
+}
+#surface {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--gap) var(--pad) 1px;
+  scrollbar-width: thin;
+  scrollbar-color: #4b4f57 transparent;
+}
+#surface,
+.surfaceLine {
+  display: grid;
+  gap: var(--gap);
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+}
+.surfaceLine,
+.dockCell {
+  min-width: 0;
+  min-height: 0;
+}
+.dockCell {
+  position: relative;
+  container-type: size;
+  container-name: module;
+}
+.dockCell > .panel {
+  height: 100%;
+  width: 100%;
+  border-color: #32353d;
+  background-color: var(--panel);
+  box-shadow: 0 2px 4px #0002;
+}
+.panel .head,
+.vTop {
+  gap: 7px;
+  padding: 0 12px;
+}
+.panel .head h2 {
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 620;
+  letter-spacing: -0.02em;
+  color: #edeff4;
+}
+.panel .head h2 svg {
+  color: #a4aab4;
+  width: 16px;
+  height: 16px;
+}
+.panel .head button,
+.panel .head select,
+.panel .maximize {
+  height: 27px;
+  font-size: 12px;
+  gap: 6px;
+  line-height: 1.2;
+  border-radius: 5px;
+}
+.panel .head button svg,
+.panel .maximize svg {
+  width: 15px;
+  height: 15px;
+}
+.panel .head button:not(.sq),
+.panel .head select {
+  padding: 0 8px;
+}
+.panel .head button.sq,
+.panel .maximize {
+  width: 26px;
+}
+.panel .head select {
+  background-color: #24272d;
+  border-color: #373b43;
+}
+.panel .maximize.flat {
+  color: #929aa6;
+}
+.panel .maximize.flat:hover {
+  color: white;
+}
+footer {
+  gap: 12px;
+  font-size: 11px;
+  letter-spacing: 0.01em;
+  background: var(--base);
+}
+#panic kbd {
+  font-size: 10px;
+}
+#panic {
+  color: #c2c6ce;
+}
+#panic:hover {
+  color: var(--err);
+}
+/* ─── Platines ─── */
+#deckA,
+#padGroup0 {
+  --accent: var(--a);
+  --tinted: #273325;
+  --rail: #85b549;
+}
+#deckB,
+#padGroup1 {
+  --accent: var(--b);
+  --tinted: #1d323e;
+  --rail: #479abb;
+}
+.dockCell > .deckPanel {
+  background: #191c21;
+  --knob-d: 35px;
+}
+.deckPanel .head {
+  height: clamp(42px, 9.5cqh, 58px);
+  border: 0;
+  background: #1c1f24;
+  padding: 0 13px;
+  gap: 8px;
+  flex: none;
+}
+.letter {
+  font:
+    750 16px/1 "Segoe UI",
+    sans-serif;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: #141819;
+  flex: none;
+}
+.panel .head select.sourceName {
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  font-weight: 670;
+  letter-spacing: -0.022em;
+  field-sizing: content;
+  padding: 0 2px;
+  max-width: 31%;
+  text-overflow: ellipsis;
+  height: 32px;
+  cursor: pointer;
+}
+.sourceName option {
+  background: #24272d;
+  color: #f4f6f8;
+  font-size: 14px;
+}
+.panel .head select.sourceName:hover {
+  background: #33353b;
+}
+.sourceName.waiting {
+  color: var(--amber);
+}
+.tonality,
+.syncTag {
+  font: 11px var(--mono);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.tonality {
+  padding-left: 8px;
+  border-left: var(--edge);
+}
+.syncTag {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--accent);
+  background: var(--tinted);
+  padding: 4px 6px;
+  border-radius: 4px;
+}
+.syncTag svg {
+  width: 12px;
+  height: 12px;
+}
+.panel .head .freeze {
+  max-width: 106px;
+  text-overflow: ellipsis;
+  color: var(--amber);
+}
+.panel .head .prelisten,
+.panel .head .switch {
+  background: #25292f;
+  border: 1px solid #3a3e45;
+  font: 600 11px var(--mono);
+  color: #cdd2dc;
+}
+.panel .head .switch[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--tinted);
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.panel .head .switch[aria-pressed="false"] {
+  color: #abb2bf;
+}
+.panel .head .switch[aria-pressed="false"]:hover {
+  color: var(--accent);
+}
+.panel .head .prelisten[aria-pressed="true"],
+.stripKeys .pfl[aria-pressed="true"] {
+  background: #ffcc6c;
+  color: #1c1511;
+  border-color: #ffcd71;
+}
+.timeline {
+  height: clamp(56px, 16.5cqh, 145px);
+  margin: 0;
+  position: relative;
+  flex: none;
+  padding: 6px 10px;
+  background: #101317;
+  border-block: 1px solid #2b2e35;
+  overflow: hidden;
+}
+.timeline canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.timeline .playline {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid #f6faff;
+  box-shadow: 0 0 4px #fff3;
+  pointer-events: none;
+}
+.timeline .playline:before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 0;
+  width: 0;
+  height: 0;
+  border: 5px solid transparent;
+  border-top: 6px solid white;
+}
+.deckOff .timeline canvas {
+  opacity: 0.66;
+}
+.unitParams,
+.eqBank {
+  display: flex;
+  align-items: center;
+}
+.unitParams {
+  flex: none;
+  gap: 7px;
+  height: clamp(51px, 12.6cqh, 82px);
+  padding: 0 12px;
+  border-bottom: var(--edge);
+  background: #1c1f24;
+}
+.eqBank {
+  justify-content: space-between;
+  gap: clamp(9px, 2cqw, 34px);
+  flex: 1 1 auto;
+}
+.unitParams > .spacer {
+  flex: 0 1 24px;
+}
+.unitParams .flat,
+.unitParams select {
+  height: 26px;
+  font-size: 11px;
+  padding: 0 6px;
+}
+.unitParams select {
+  border-color: #3a3e47;
+  color: #cdd2dc;
+  width: 74px;
+  max-width: 19%;
+}
+.unitParams .flat.sq {
+  width: 23px;
+  padding: 0;
+}
+.unitParams .flat.sq svg {
+  width: 14px;
+  height: 14px;
+}
+.knob,
+.knobFace {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.knob {
+  position: relative;
+  flex-shrink: 0;
+  gap: 6px;
+  user-select: none;
+}
+.knobFace {
+  width: var(--knob-d, 36px);
+  height: var(--knob-d, 36px);
+  flex: none;
+  position: relative;
+  cursor: ns-resize;
+  touch-action: none;
+  border-radius: 50%;
+}
+.knobFace svg {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  fill: none;
+  stroke: #474e58;
+  stroke-width: 2.65;
+  stroke-linecap: round;
+}
+.knobFace .ring {
+  stroke: var(--accent, var(--a));
+}
+.knobFace i {
+  display: block;
+  width: 74%;
+  height: 74%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #444953, #30343c 60%, #282a32);
+  box-shadow:
+    inset 0 1px 1px #ffffff32,
+    0 1px 3px #000b;
+  position: relative;
+}
+.knobFace i:after {
+  display: block;
+  content: "";
+  width: 2px;
+  height: 41%;
+  border-radius: 10px;
+  left: calc(50% - 1px);
+  top: 3%;
+  transform-origin: 50% 115%;
+  background: #f3f5fa;
+  position: absolute;
+  transform: rotate(var(--angle));
+}
+.knobFace:hover i,
+.turning .knobFace i {
+  filter: brightness(1.32);
+}
+.knobLegend {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #a5adb9;
+  line-height: 1.14;
+  white-space: nowrap;
+}
+.knobLegend output {
+  font: 11px/1.14 var(--mono);
+  color: #e0e5ed;
+  width: 5.3ch;
+}
+.knob:hover output,
+.turning output {
+  color: var(--accent, var(--a));
+}
+.eqBank .knob:last-child output {
+  width: 6.3ch;
+}
+.laneSection {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+}
+.lanes {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #4d5766 transparent;
+}
+.emptyLanes {
+  margin: auto;
+  color: var(--muted);
+  font-size: 13px;
+}
+.lanes .strip,
+.deckLevel {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  flex: 1;
+  min-width: 63px;
+  align-items: center;
+  gap: clamp(4px, 1.05cqh, 10px);
+  padding: clamp(7px, 1.9cqh, 14px) 5px clamp(8px, 1.95cqh, 18px);
+}
+.strip + .strip,
+.deckLevel {
+  border-left: var(--edge);
+}
+.lanes .strip:hover {
+  background: #ffffff03;
+}
+.lanes .strip.hasStrip {
+  box-shadow: inset 0 2px 0 var(--accent);
+  background: var(--tinted);
+}
+.strip .stripTitle {
+  background: transparent;
+  padding: 0;
+  gap: 5px;
+  height: 18px;
+  max-width: 100%;
+  border: 0;
+  flex: none;
+  font-size: 12px;
+  font-weight: 620;
+}
+.stripTitle small,
+.deckLevel small {
+  font: 10px/1 var(--mono);
+  color: var(--accent);
+}
+.stripTitle .name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.stripTitle:hover .name {
+  color: var(--accent);
+}
+.strip.silent .railArea,
+.strip.silent .dialSocket,
+.strip.silent .stripTitle {
+  opacity: 0.44;
+}
+.dialSocket {
+  --knob-d: clamp(23px, 5.7cqh, 36px);
+}
+.dialSocket .knobLegend {
+  position: absolute;
+  display: none;
+  top: 99%;
+  background: #0d1015;
+  border: 1px solid #3d454c;
+  padding: 3px 6px;
+  z-index: 4;
+  border-radius: 4px;
+  color: var(--accent);
+}
+.dialSocket .knobLegend span {
+  display: none;
+}
+.dialSocket .knobLegend output {
+  width: auto;
+}
+.dialSocket .knob:is(:hover, :focus-within, .turning) .knobLegend {
+  display: block;
+}
+.railArea,
+.railBox,
+.slidePath,
+.thinRail,
+.vMeter {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+.railArea {
+  flex: 1;
+  width: 100%;
+  flex-direction: column;
+  min-height: 0;
+  gap: clamp(5px, 1.15cqh, 10px);
+}
+.railBox {
+  flex: 1;
+  justify-content: center;
+  min-height: 0;
+  width: 100%;
+  gap: 8px;
+  cursor: ns-resize;
+  touch-action: none;
+}
+.railBox input {
+  position: absolute;
+  appearance: none;
+  writing-mode: vertical-lr;
+  direction: rtl;
+  cursor: ns-resize;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  touch-action: none;
+  padding: 0;
+}
+.railBox:has(:focus-visible) {
+  outline: 1px solid var(--accent);
+  border-radius: 4px;
+}
+.vMeter {
+  width: 8px;
+  height: calc(100% - 12px);
+  gap: 2px;
+  background: #33383e;
+  mask: repeating-linear-gradient(to top, #000 0px 3px, transparent 3px 4.5px);
+}
+.vMeter i {
+  height: 100%;
+  flex: 1;
+  background: linear-gradient(to top, #72e9b0 4%, #b2f565 69%, #ffcb69 84%, #fa6c66);
+  clip-path: inset(100% 0 0);
+}
+.slidePath {
+  height: calc(100% - 13px);
+  justify-content: center;
+  width: 29px;
+}
+.ruler {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to bottom, #51565d 0 1px, transparent 1px 10%);
+}
+.ruler:after {
+  content: "";
+  position: absolute;
+  inset: 0 4px;
+  background: var(--panel);
+}
+.thinRail {
+  background: #0c0e11;
+  width: 6px;
+  border-radius: 5px;
+  height: 100%;
+  box-shadow:
+    0 0 0 1px #0004,
+    inset 0 -1px #fff2;
+  overflow: hidden;
+}
+.thinRail b {
+  position: absolute;
+  bottom: 0;
+  left: 1px;
+  width: 4px;
+  height: var(--level);
+  background: var(--rail);
+  border-radius: 4px;
+}
+.cap {
+  background: linear-gradient(
+    #a0a6ae 0%,
+    #f0f2f4 15%,
+    #c8cbd2 42%,
+    #232831 43%,
+    #232831 56%,
+    #c3c8cf 57%,
+    #858c98 100%
+  );
+  box-shadow:
+    0 2px 3px #000c,
+    0 0 0 1px #0b0d10;
+  border-radius: 3px;
+}
+.cap {
+  width: 30px;
+  height: 15px;
+  position: absolute;
+  bottom: var(--level);
+  transform: translateY(50%);
+}
+.railBox:hover .cap {
+  filter: brightness(1.2);
+}
+.railArea output,
+.deckLevel output {
+  font: 12px/1.1 var(--mono);
+  color: #d0d5dc;
+  white-space: nowrap;
+}
+.stripKeys {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(16px, 1fr));
+  gap: 3px;
+  width: 100%;
+  max-width: 102px;
+}
+.stripKeys button {
+  width: 100%;
+  max-width: none;
+  height: clamp(22px, 4.8cqh, 32px);
+  padding: 0;
+  font: 600 11px/1.1 var(--mono);
+  background: #272b32;
+  color: #bac0cb;
+  border: 1px solid #363b44;
+  border-radius: 4px;
+  touch-action: manipulation;
+}
+.stripKeys svg.icon {
+  width: 13px;
+  height: 13px;
+}
+.stripKeys button:hover {
+  background: #353b45;
+  color: white;
+}
+.stripKeys .mute[aria-pressed="true"] {
+  background: #ff8a81;
+  border-color: #ff8a81;
+  color: #231c1d;
+}
+.stripKeys .solo[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #161b20;
+}
+.laneSection .deckLevel {
+  flex: 0 0 clamp(52px, 9%, 85px);
+  background: #14171c;
+  min-width: 50px;
+  padding-left: 3px;
+  padding-right: 3px;
+  gap: 10px;
+  --panel: #14171c;
+}
+.deckLevel .vMeter {
+  width: 10px;
+}
+.deckLevel small {
+  letter-spacing: 0.1em;
+  height: 16px;
+  margin-top: 3px;
+  font-weight: 600;
+}
+.deckLevel .cap {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--accent) 60%, #0a0c0e),
+    var(--accent) 30%,
+    var(--accent) 42%,
+    #273033 44%,
+    #273033 54%,
+    var(--accent) 56%,
+    color-mix(in srgb, var(--accent) 65%, #171b1d)
+  );
+}
+.deckLevel output {
+  color: var(--accent);
+}
+.deckLevel .railBox {
+  gap: 6px;
+}
+/* ─── Master, scènes et modules auxiliaires ─── */
+#mixer .head h2 {
+  display: flex;
+  font-size: 14px;
+  gap: 7px;
+}
+#master,
+#levelRow,
+.outRow,
+.outRow label,
+#crossRow {
+  display: flex;
+  align-items: center;
+}
+#master {
+  flex-direction: column;
+  align-items: stretch;
+  flex: 1;
+  justify-content: space-evenly;
+  padding: 3px 16px 7px;
+  min-height: 0;
+  gap: 3px;
+}
+#levelRow,
+.outRow,
+#crossRow {
+  gap: 10px;
+}
+#levelRow {
+  color: #b2b9c4;
+}
+#meter {
+  height: 17px;
+  flex: 1;
+  width: 90%;
+}
+#peakDB,
+#voldb {
+  font: 11px var(--mono);
+  color: #ccd1da;
+  min-width: 7.5ch;
+  text-align: right;
+}
+#peakDB {
+  color: var(--a);
+}
+#levelRow .dbMark {
+  font: 9px/1.05 var(--mono);
+}
+.outRow label {
+  gap: 10px;
+  flex: 1;
+}
+.outRow label:first-child {
+  flex: 1.55;
+}
+.outRow label input {
+  width: 100%;
+  height: 4px;
+  margin: 0;
+}
+.outRow .sep {
+  height: 16px;
+  margin: 0;
+}
+.outRow label svg {
+  width: 17px;
+  color: #ced2da;
+}
+#cueVol {
+  accent-color: var(--amber);
+}
+#listenOut.routed {
+  color: var(--amber);
+}
+#cutA,
+#cutB {
+  background: #2a3623;
+  color: var(--a);
+  border: 1px solid #465b30;
+  padding: 0;
+  width: 26px;
+  height: 26px;
+  font-size: 13px;
+  font-weight: 700;
+}
+#cutB {
+  background: #20333c;
+  border-color: #2e5361;
+  color: var(--b);
+}
+.crossBox {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 32px;
+}
+.crossBox:before {
+  content: "";
+  position: absolute;
+  inset: 1px 9px;
+  background:
+    linear-gradient(
+      to right,
+      transparent calc(50% - 0.5px),
+      #9199a5 calc(50% - 0.5px),
+      #9199a5 calc(50% + 0.5px),
+      transparent calc(50% + 0.5px)
+    ),
+    repeating-linear-gradient(90deg, #4d535e 0 1px, transparent 1px 5%);
+  mask: linear-gradient(#000 0 5px, transparent 5px calc(100% - 5px), #000 calc(100% - 5px));
+}
+.crossBox span {
+  position: absolute;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(90deg, #9fce53, #545b61 50%, #61c2e9);
+  border-radius: 6px;
+  box-shadow: 0 0 0 2px #101317;
+}
+.crossBox input {
+  position: relative;
+  appearance: none;
+  background: none;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  cursor: ew-resize;
+}
+.crossBox input::-webkit-slider-thumb {
+  background: linear-gradient(
+    #a0a6ae 0%,
+    #f0f2f4 15%,
+    #c8cbd2 42%,
+    #232831 43%,
+    #232831 56%,
+    #c3c8cf 57%,
+    #858c98 100%
+  );
+  box-shadow:
+    0 2px 3px #000c,
+    0 0 0 1px #0b0d10;
+  border-radius: 3px;
+  appearance: none;
+  width: 31px;
+  height: 16px;
+  transform: rotate(90deg);
+}
+.crossBox input::-moz-range-thumb {
+  width: 15px;
+  height: 29px;
+  background: #d2d8df;
+  border-color: #333;
+}
+#scenes {
+  padding: 10px;
+  gap: 7px;
+}
+.slot {
+  border-radius: 6px;
+  border-color: #343841;
+  background: #23262c;
+}
+.slot .launch {
+  padding: 4px 10px;
+  gap: clamp(3px, 2.9cqh, 10px);
+}
+.slot .launch .row {
+  justify-content: space-between;
+  gap: 3px;
+}
+.slot .label {
+  font-size: 13px;
+  gap: 6px;
+}
+.slot .id {
+  font-size: 10px;
+}
+.slot svg.rhythm {
+  height: 13px;
+  width: 44%;
+  color: var(--ch);
+}
+.slot .edit {
+  height: 23px;
+  width: 23px;
+  right: 3px;
+  top: 3px;
+}
+.slot .nums {
+  font-size: 10px;
+  white-space: nowrap;
+}
+.slot.selected {
+  border-color: var(--ch);
+  background: color-mix(in srgb, var(--ch) 9%, #191c21);
+}
+.slot.selected .label,
+.slot.selected .id,
+.slot.selected svg.rhythm {
+  color: var(--ch);
+}
+#pads #store {
+  width: 28px;
+  padding: 0;
+}
+#pads #store span {
+  display: none;
+}
+.vTop,
+.vBottom {
+  padding: 11px;
+  gap: 6px;
+}
+#visual .vTop .maximize {
+  pointer-events: auto;
+  width: 26px;
+  background: #1013177a;
+  border-color: #ffffff27;
+}
+#thumbs {
+  flex: none;
+}
+#vbar {
+  height: 48px;
+  padding-inline: 14px;
+}
+#visual .vBottom #vName {
+  font-size: 19px;
+}
+#visual .vTop button,
+#visual .vBottom button {
+  height: 28px;
+  font-size: 12px;
+}
+#visual .vBottom button.sq,
+#visual #big {
+  width: 28px;
+}
+#padsLive {
+  min-height: 0;
+  overflow: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  flex: 1;
+  padding: 14px;
+}
+#padGroup0,
+#padGroup1 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(2, 1fr);
+  gap: 7px;
+}
+#padsLive .padHit {
+  width: 100%;
+  height: 100%;
+  min-height: 52px;
+  color: #e4e9ef;
+  background: linear-gradient(160deg, var(--tinted), #1d2026);
+  border-color: color-mix(in srgb, var(--accent) 31%, #292c31);
+  align-items: flex-start;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 9px;
+  gap: 3px;
+}
+#padsLive .padHit.cut {
+  opacity: 0.54;
+}
+#padsLive .padHit span {
+  color: var(--accent);
+  font: 12px var(--mono);
+}
+#padsLive .padHit b {
+  font-size: clamp(12px, 1.6cqw, 19px);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+  text-align: left;
+}
+#padsLive .padHit:hover {
+  border-color: var(--accent);
+}
+#padsLive .padHit[aria-pressed="true"],
+#padsLive .padHit:active {
+  background: var(--accent);
+  color: #0e131b;
+}
+#padsLive .padHit[aria-pressed="true"] span,
+#padsLive .padHit:active span {
+  color: #12191a;
+}
+.rotarySet {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 2px;
+  --knob-d: clamp(32px, min(15cqw, 28cqh), 84px);
+}
+.rotarySet .knob {
+  flex-direction: column;
+  gap: 9px;
+}
+.rotarySet .knobLegend {
+  text-align: center;
+  gap: 4px;
+}
+.rotarySet .knobLegend output {
+  width: auto;
+  color: var(--accent, var(--a));
+  font-size: 13px;
+}
+#channelFX {
+  --accent: var(--amber);
+}
+#videoFX {
+  --accent: #b8a4ff;
+}
+#inspectVoice {
+  max-width: 35%;
+}
+#liveBlack[aria-pressed="true"] {
+  color: var(--err);
+}
+/* ─── Édition des surfaces ─── */
+#customize {
+  padding: 6px var(--pad);
+  gap: 7px;
+  background: #191d21;
+  border-bottom: 1px solid #33373e;
+  flex: none;
+}
+#editGuide {
+  font-size: 12px;
+  color: #b3b8c3;
+  margin-left: 8px;
+}
+#layoutUndo {
+  width: 30px;
+}
+#customize .sq {
+  padding: 0;
+}
+#boardDlg input,
+#boardDlg select,
+#moveTo,
+#insertAt {
+  width: 60%;
+  min-width: 0;
+}
+#libraryList {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-bottom: 17px;
+}
+#libraryList button {
+  height: 41px;
+  font-size: 12px;
+}
+#libraryList button[disabled] svg:last-child {
+  color: var(--a);
+}
+#removeBoard {
+  color: var(--err);
+}
+.editingSurface {
+  --gap: 16px;
+}
+.editingSurface .dockCell > .panel {
+  opacity: 0.54;
+  border-color: #4d525d;
+}
+.dragPanel {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  background: #30343b;
+  height: 42px;
+  border: 1px solid #5a606a;
+  border-radius: 9px 9px 0 0;
+  box-shadow: 0 2px 7px #03040580;
+  padding-right: 5px;
+}
+.dragPanel .dragName {
+  justify-content: flex-start;
+  touch-action: none;
+  border: 0;
+  padding: 0 10px;
+  cursor: grab;
+  user-select: none;
+  background: transparent;
+  flex: 1;
+  height: 100%;
+}
+.dragPanel .spacer {
+  flex: 0;
+}
+.dragPanel .dragName svg {
+  stroke-width: 3;
+  color: var(--a);
+}
+.dragPanel:hover {
+  border-color: #9cb77b;
+}
+.dragging .dragName {
+  cursor: grabbing;
+}
+.dragging .panel {
+  filter: brightness(0.6);
+}
+.dragPanel .hideModule:hover {
+  color: var(--err);
+}
+#dropHint {
+  pointer-events: none;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  font-weight: 650;
+  background: #354625d1;
+  position: fixed;
+  border-radius: 10px;
+  border: 2px dashed var(--a);
+  color: var(--a);
+}
+.separator {
+  z-index: 5;
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  touch-action: none;
+}
+.separator:before {
+  content: "";
+  display: block;
+  min-height: 4px;
+  min-width: 4px;
+  background: #646b73;
+  border-radius: 2px;
+}
+.separator:hover:before,
+.separator:focus-visible:before,
+.separator:active:before {
+  background: var(--a);
+}
+.rowSize {
+  width: 100%;
+  bottom: calc(-1 * var(--gap));
+  height: var(--gap);
+  cursor: row-resize;
+  left: 0;
+}
+.rowSize:before {
+  width: 68px;
+}
+.colSize {
+  top: 0;
+  right: calc(-1 * var(--gap));
+  width: var(--gap);
+  height: 100%;
+  cursor: col-resize;
+}
+.colSize:before {
+  height: 68px;
+}
+
+/* Taille des modules dans les différentes surfaces */
+.panel .head .flat:not(.sq) {
+  width: auto;
+}
+
+#surface .panel .head h2 {
+  min-width: max-content;
+}
+#surface .head button,
+#surface .head select:not(.sourceName),
+#surface .sep {
+  flex-shrink: 0;
+}
+#surface .head select:not(.sourceName) {
+  max-width: 35%;
+}
+#visual .vTop .maximize {
+  margin-left: 0;
+}
+#visual .vTop,
+#visual .vBottom {
+  gap: 6px;
+}
+#visual #thumbs button {
+  height: clamp(34px, 11cqh, 82px);
+}
+#visual #vbar {
+  gap: 9px;
+  flex: none;
+}
+#visual #swatches button {
+  flex: none;
+}
+#visual .vBottom #vCount {
+  font-size: 11px;
+}
+#editor .head button:not(.sq) {
+  flex-shrink: 1;
+}
+#editor .bottomLine {
+  min-height: 33px;
+  flex: none;
+}
+#surface .railArea .railBox:active .cap {
+  filter: brightness(1.3);
+}
+#surface .dialSocket .knobFace:after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+}
+@container module (max-height:255px) {
+  #thumbs {
+    display: none;
+  }
+  #visual .vTop,
+  #visual .vBottom {
+    padding: 8px 10px;
+  }
+  #visual .vBottom #vName {
+    font-size: 16px;
+  }
+  #visual .vTop button,
+  #visual .vBottom button {
+    height: 25px;
+  }
+  #visual #vbar {
+    height: 38px;
+    gap: 8px;
+    padding: 0 10px;
+    border-top: var(--edge);
+  }
+  #visual #vbar button:not(.sw) {
+    height: 25px;
+  }
+  #visual #vbar .tinyLabel {
+    display: none;
+  }
+  .panel .head {
+    height: 39px;
+  }
+}
+@container module (max-height:193px) {
+  .slot .launch {
+    padding: 3px 9px;
+    gap: 2px;
+  }
+  #scenes {
+    padding: 8px;
+    gap: 6px;
+  }
+  #master {
+    padding-block: 2px;
+  }
+  #pads .slot .edit {
+    top: 1px;
+    right: 1px;
+  }
+  #visual #vbar {
+    height: 34px;
+  }
+  #visual #monitor {
+    font-size: 10px;
+  }
+  #visual .vBottom #vName {
+    font-size: 15px;
+  }
+  #visual .vTop,
+  #visual .vBottom {
+    padding: 6px 9px;
+  }
+}
+@container module (max-width:530px) {
+  #visual #vbar .tinyLabel,
+  #visual #vbar .fxName,
+  .hideSmall {
+    display: none;
+  }
+  #visual #vbar {
+    padding-inline: 10px;
+    gap: 6px;
+  }
+  #visual #vbar #fx {
+    width: 28px;
+    padding: 0;
+  }
+  #visual #swatches {
+    gap: 8px;
+  }
+  #visual #swatches button {
+    width: 14px;
+    height: 14px;
+  }
+  #visual #vbar button:not(.sw) {
+    font-size: 11px;
+    padding: 0 8px;
+  }
+  #editor kbd,
+  #editor .head .sep,
+  #editor .head h2 svg {
+    display: none;
+  }
+  #editor .head {
+    gap: 5px;
+    padding-inline: 8px;
+  }
+  #editor .head button:not(.sq) {
+    font-size: 11px;
+    padding-inline: 6px;
+  }
+  #editor .bottomLine {
+    padding-inline: 9px;
+    gap: 5px;
+    font-size: 11px;
+  }
+}
+@container module (max-width:435px) {
+  .panel .head {
+    padding-inline: 8px;
+    gap: 5px;
+  }
+  #visual #vbar #hold {
+    width: 24px;
+    padding: 0;
+  }
+  #mixer .head #listenOut span {
+    display: none;
+  }
+  #mixer .head #listenOut {
+    padding: 0 4px;
+  }
+  .slot .label {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .slot .launch {
+    padding-inline: 6px;
+  }
+  #scenes {
+    padding: 8px;
+    gap: 6px;
+  }
+  .slot .edit {
+    right: 0;
+    top: 0;
+  }
+  .slot .nums {
+    font-size: 9px;
+  }
+  .slot .row {
+    gap: 4px;
+  }
+  #master {
+    padding-inline: 10px;
+  }
+  #padsLive {
+    padding: 7px;
+    gap: 6px;
+  }
+  #surface #editor .head .group #mut,
+  #editor .bottomLine > svg {
+    display: none;
+  }
+  #visual #vCount {
+    display: none;
+  }
+  #visual #monitor {
+    max-width: 116px;
+  }
+  #surface #channelFX .head select {
+    font-size: 11px;
+    padding-left: 5px;
+  }
+  #editor .head #auto:after {
+    display: none;
+  }
+}
+@container module (max-width:365px) {
+  #visual #vbar #hold,
+  #visual #swatches .sw:nth-child(n + 7),
+  #visual .vTop .dot,
+  #visual .vTop #black svg,
+  #pads h2 svg,
+  #surface #channelFX .head h2 svg {
+    display: none;
+  }
+  #visual .vTop,
+  #visual .vBottom {
+    padding: 7px;
+    gap: 4px;
+  }
+  #visual #vbar {
+    padding-inline: 7px;
+  }
+  #visual .vTop #black {
+    padding: 0 7px;
+  }
+  #surface .slot .label {
+    font-size: 11px;
+    padding-right: 7px;
+  }
+  #surface .slot .id {
+    display: none;
+  }
+  #surface .slot .rhythm {
+    width: 38%;
+  }
+  #surface .slot .edit {
+    width: 16px;
+    height: 17px;
+  }
+  .rotarySet .knobLegend {
+    font-size: 10px;
+  }
+  #surface .rotarySet .knob {
+    min-width: 0;
+    flex-shrink: 1;
+    width: 24%;
+  }
+  #surface .rotarySet .knobLegend {
+    max-width: 100%;
+  }
+  #surface .rotarySet span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #surface #videoFX .head button {
+    padding-inline: 3px;
+  }
+  #surface #soundFX h2 svg {
+    display: none;
+  }
+  #surface #soundFX select {
+    padding-inline: 3px;
+  }
+}
+@container module (min-width:1580px) {
+  .lanes .stripTitle {
+    font-size: 16px;
+  }
+  .stripTitle small,
+  .stripKeys button,
+  .railArea output,
+  .deckLevel output,
+  .knobLegend,
+  .knobLegend output {
+    font-size: 14px;
+  }
+}
+@container module (max-width:710px) {
+  .deckPanel .head {
+    gap: 6px;
+  }
+  .eqBank {
+    gap: 4px;
+  }
+  .unitParams {
+    gap: 5px;
+  }
+  .unitParams > .spacer {
+    flex-basis: 9px;
+  }
+  .unitParams .knobLegend,
+  .unitParams .knobLegend output {
+    font-size: 10px;
+  }
+  .unitParams .knob {
+    gap: 4px;
+  }
+  .unitParams .knobFace {
+    --knob-d: 32px;
+  }
+}
+@container module (max-width:580px) {
+  .unitParams,
+  .deckPanel .head {
+    padding-inline: 8px;
+  }
+  .unitParams .knobLegend output {
+    display: none;
+  }
+  .unitParams .knob:hover .knobLegend output,
+  .unitParams .knob.turning .knobLegend output {
+    display: block;
+  }
+  .unitParams .knob:hover .knobLegend span,
+  .unitParams .knob.turning .knobLegend span {
+    display: none;
+  }
+  .unitParams .knob {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .unitParams .knobFace {
+    --knob-d: 28px;
+  }
+  .unitParams .knobLegend output {
+    width: auto;
+  }
+  .eqBank .knob {
+    width: 19%;
+  }
+  .unitParams .spacer {
+    display: none;
+  }
+  .deckPanel .head .tonality {
+    display: none;
+  }
+  .deckPanel:has(.freeze:not([hidden])) .syncTag {
+    display: none;
+  }
+  .stripKeys {
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+  }
+  .stripKeys .pfl {
+    grid-column: 1/-1;
+  }
+  .lanes .strip {
+    min-width: 52px;
+    padding-inline: 3px;
+  }
+  .lanes .stripTitle {
+    font-size: 11px;
+  }
+  .lanes .stripTitle small {
+    display: none;
+  }
+  .deckLevel .railBox,
+  .lanes .railBox {
+    gap: 4px;
+  }
+  .laneSection .deckLevel {
+    min-width: 46px;
+  }
+}
+@container module (max-width:475px) {
+  .deckPanel .head .syncTag {
+    display: none;
+  }
+  .deckPanel .head button[data-dj="code"] {
+    width: 22px;
+  }
+  .deckPanel .head select.sourceName {
+    font-size: 14px;
+    max-width: 35%;
+  }
+  .deckPanel .head .freeze {
+    font-size: 10px;
+    padding: 0 2px;
+    overflow: hidden;
+    max-width: 55px;
+  }
+  .deckPanel .head .letter {
+    width: 24px;
+    height: 24px;
+    font-size: 14px;
+  }
+  .unitParams .stripLayer {
+    max-width: 65px;
+  }
+  .panel .head .prelisten {
+    font-size: 0;
+    gap: 0;
+  }
+  .deckPanel .railBox .cap {
+    width: 25px;
+  }
+  .deckPanel .railBox .slidePath {
+    width: 23px;
+  }
+  .lanes .strip {
+    min-width: 50px;
+  }
+}
+@container module (max-width:360px) {
+  .deckPanel .head .maximize,
+  .unitParams .bank:not([hidden]) + .sq {
+    display: none;
+  }
+  .unitParams .eqBank {
+    gap: 2px;
+  }
+  .unitParams .knobLegend {
+    font-size: 9px;
+  }
+  .unitParams .stripLayer {
+    max-width: 52px;
+    font-size: 10px;
+    padding-inline: 2px;
+  }
+  .panel .head .prelisten {
+    padding-inline: 4px;
+  }
+  #editor .head .group {
+    display: none;
+  }
+}
+@container module (max-width:550px) {
+  #padsLive {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 7px;
+  }
+  #padsLive .padHit {
+    font-size: 11px;
+    min-height: 37px;
+    flex-direction: row;
+    gap: 3px;
+    align-items: center;
+    padding: 4px;
+  }
+  #padsLive .padHit span {
+    font-size: 9px;
+  }
+  #padGroup0,
+  #padGroup1 {
+    gap: 4px;
+  }
+}
+@media (min-width: 1600px) {
+  :root {
+    --gap: 16px;
+    --head: 49px;
+    --bar: 68px;
+  }
+  #surfaceBar {
+    height: 49px;
+  }
+  #surfaceTabs button {
+    font-size: 14px;
+  }
+  .deckPanel .knobLegend,
+  .deckPanel .knobLegend output {
+    font-size: 12px;
+  }
+  .lanes .strip .stripTitle {
+    font-size: 14px;
+  }
+  .stripKeys button,
+  .railArea output,
+  .deckLevel output {
+    font-size: 13px;
+  }
+}
+@media (max-height: 750px) and (min-width: 781px) {
+  :root {
+    --bar: 53px;
+    --foot: 30px;
+    --gap: 10px;
+  }
+  #surfaceBar {
+    height: 39px;
+  }
+}
+@media (max-width: 1100px) {
+  header .toolbar {
+    gap: 3px;
+  }
+  .toolbar .sep,
+  .clock .sep,
+  #surfaceActions #createMusic span,
+  #surfaceActions .sep,
+  #editGuide {
+    display: none;
+  }
+  .clock {
+    gap: 11px;
+  }
+  .brand h1 {
+    font-size: 21px;
+  }
+  #surfaceTabs button {
+    padding-inline: 9px;
+    gap: 5px;
+  }
+  #surfaceActions button {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 960px) {
+  :root {
+    --pad: 10px;
+    --gap: 9px;
+  }
+  #elapsed,
+  #surfaceActions #arrange span,
+  #surfaceActions #createMusic span,
+  #outs span {
+    display: none;
+  }
+  #outs {
+    width: 32px;
+    padding: 0;
+  }
+  .clock {
+    gap: 12px;
+  }
+  #surfaceTabs {
+    gap: 3px;
+  }
+  #surfaceTabs button {
+    font-size: 12px;
+  }
+  #surfaceActions #arrange {
+    width: 34px;
+  }
+  #surfaceActions #arrange[aria-pressed="true"] span {
+    display: none;
+  }
+}
+@media (max-width: 780px) {
+  :root {
+    --pad: 10px;
+    --gap: 10px;
+    --bar: 55px;
+    --foot: 32px;
+  }
+  #surface {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: var(--gap);
+    overflow-x: hidden;
+  }
+  .surfaceLine {
+    display: flex;
+    flex-direction: column;
+    flex: none;
+  }
+  .dockCell {
+    flex: none;
+    height: clamp(214px, 40vw, 310px);
+  }
+  .dockCell:is([data-panel="deckA"], [data-panel="deckB"]) {
+    height: clamp(430px, 65dvh, 600px);
+  }
+  .dockCell[data-panel="editor"] {
+    height: clamp(350px, 58dvh, 590px);
+  }
+  .dockCell[data-panel="visual"] {
+    height: clamp(280px, 66vw, 420px);
+  }
+  .dockCell[data-panel="padGrid"] {
+    height: 295px;
+  }
+  .dockCell:is([data-panel="soundFX"], [data-panel="channelFX"], [data-panel="videoFX"]) {
+    height: 180px;
+  }
+  .dockCell[data-panel="mixer"] {
+    height: 196px;
+  }
+  body.editingSurface .dockCell {
+    height: 123px;
+  }
+  body.editingSurface .separator {
+    display: none;
+  }
+  body.focusModule .dockCell {
+    height: calc(100dvh - var(--bar) - var(--foot) - 45px - 2 * var(--gap));
+  }
+  .brand {
+    gap: 5px;
+  }
+  .brand h1 {
+    font-size: 18px;
+  }
+  .logo {
+    width: 27px;
+  }
+  #surfaceBar {
+    gap: 3px;
+    height: 42px;
+  }
+  #surfaceActions #studio svg {
+    display: inline-flex;
+  }
+  .clock {
+    gap: 8px;
+  }
+  #tempo {
+    gap: 0;
+  }
+  header {
+    gap: 5px;
+  }
+  #play {
+    min-width: 70px;
+    font-size: 12px;
+    padding: 0 8px;
+  }
+  #bpm {
+    font-size: 17px;
+  }
+  #bar {
+    font-size: 14px;
+  }
+  #rec {
+    padding-inline: 6px;
+    font-size: 11px;
+  }
+  #surfaceTabs button {
+    height: 100%;
+    padding-inline: 9px;
+  }
+  #surfaceTabs button span {
+    max-width: 115px;
+  }
+  footer {
+    gap: 7px;
+  }
+  #newBoard {
+    flex-shrink: 0;
+  }
+  #fps,
+  footer .sep,
+  #panic kbd {
+    display: none;
+  }
+  .toolbar .sq,
+  #outs {
+    width: 28px;
+  }
+  #editGuide,
+  #customize button span {
+    display: none;
+  }
+  #surfaceActions button {
+    padding-inline: 6px;
+  }
+  #customize {
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  #customize button {
+    padding: 0 7px;
+  }
+  dialog .body {
+    padding: 13px;
+  }
+  .head h2 {
+    font-size: 14px;
+  }
+}
+@media (max-width: 620px) {
+  .brand h1,
+  #surfaceActions #createMusic,
+  #elapsed,
+  #help,
+  #full {
+    display: none;
+  }
+  .brand .logo {
+    width: 24px;
+  }
+  #tempo #tap {
+    font-size: 10px;
+  }
+  #surfaceTabs button:not([aria-pressed="true"]) span {
+    display: none;
+  }
+  #surfaceTabs button {
+    padding-inline: 7px;
+  }
+  #surfaceTabs button[aria-pressed="true"] span {
+    max-width: 87px;
+  }
+  #surfaceActions #studio {
+    font-size: 11px;
+    gap: 4px;
+  }
+  #surfaceActions {
+    gap: 3px;
+  }
+  #surfaceActions #focusExit {
+    font-size: 0;
+    gap: 0;
+  }
+  #libraryList {
+    grid-template-columns: 1fr;
+  }
+  #libraryList button {
+    height: 33px;
+  }
+  #signal #audioState,
+  #midi svg {
+    display: none;
+  }
+  footer {
+    font-size: 10px;
+  }
+  #panic {
+    font-size: 10px;
+  }
+  .clock {
+    gap: 6px;
+  }
+  #play {
+    min-width: 0;
+    gap: 5px;
+  }
+  .toolbar {
+    gap: 2px;
+  }
+  #rec {
+    border: none;
+    padding-inline: 5px;
+  }
+  #surfaceTabs {
+    gap: 0;
+  }
+  #surfaceTabs button svg {
+    width: 15px;
+    height: 15px;
+  }
+  #customize button {
+    font-size: 11px;
+  }
+  dialog .body .pair {
+    grid-template-columns: 1fr;
+  }
+  #boardDlg .actions {
+    gap: 5px;
+  }
+  #boardDlg button {
+    padding-inline: 7px;
+  }
+}
+@media (max-width: 435px) {
+  #play {
+    width: 34px;
+    font-size: 0;
+    gap: 0;
+    flex: none;
+  }
+  #rec {
+    font-size: 0;
+    gap: 0;
+    width: 24px;
+  }
+  #surfaceActions #studio {
+    font-size: 0;
+    gap: 0;
+    padding: 5px;
+  }
+  #surfaceActions #studio svg {
+    width: 17px;
+    height: 17px;
+  }
+  #tempo button {
+    width: 21px;
+  }
+  #bpm {
+    font-size: 16px;
+  }
+  #surfaceTabs button {
+    padding-inline: 7px;
+  }
+  #surfaceTabs button[aria-pressed="true"] span {
+    max-width: 72px;
+  }
+  #arrange {
+    min-width: 29px;
+  }
+  #customize button svg {
+    width: 13px;
+    height: 13px;
+  }
+}
+@media (max-width: 360px) {
+  .brand .logo {
+    display: none;
+  }
+  #customize .spacer {
+    display: none;
+  }
+  #customize button {
+    padding-inline: 5px;
+  }
+  #surfaceTabs button {
+    padding-inline: 5px;
+  }
+}
+
+@container module (max-height:375px) {
+  .deckPanel .head {
+    height: 38px;
+  }
+  .deckPanel .timeline {
+    height: 39px;
+    padding-block: 1px;
+  }
+  .deckPanel .unitParams {
+    height: 43px;
+  }
+  .deckPanel .unitParams .knobFace {
+    --knob-d: 25px;
+  }
+  .deckPanel .dialSocket {
+    --knob-d: 21px;
+  }
+  .lanes .strip,
+  .laneSection .deckLevel {
+    padding-block: 5px;
+    gap: 3px;
+  }
+  .stripKeys button {
+    height: 20px;
+  }
+}
+@container module (max-width:322px) {
+  #surface .panel .head {
+    gap: 3px;
+    padding-inline: 6px;
+  }
+  #surface #channelFX .head h2 {
+    font-size: 12px;
+  }
+  #surface #channelFX .head select {
+    padding: 0 2px;
+  }
+  #surface #pads .head select {
+    padding: 0 4px;
+  }
+  #surface .panel .head h2 svg {
+    display: none;
+  }
+  #surface .panel .head .flat.sq {
+    width: 23px;
+  }
+  #surface .panel .head #listenOut {
+    width: 24px;
+  }
+  #surface .knobLegend span {
+    font-size: 9px;
+  }
+  #surface #visual #swatches button {
+    width: 12px;
+    height: 12px;
+  }
+  #surface #visual #swatches {
+    gap: 6px;
+  }
+  #surface #visual .vTop .maximize {
+    display: none;
+  }
+}
+@container module (max-height:155px) {
+  #surface .panel .head {
+    height: 32px;
+  }
+  #surface #scenes {
+    gap: 4px;
+    padding: 6px;
+  }
+  #surface #master {
+    padding-block: 1px;
+  }
+  #visual .vTop,
+  #visual .vBottom {
+    padding: 4px;
+  }
+}
+@media (max-width: 880px) and (min-width: 781px) {
+  #surfaceTabs button span {
+    max-width: 90px;
+  }
+  #surfaceTabs button {
+    font-size: 11px;
+    padding-inline: 6px;
+  }
+}
+
 </style>
 </head>
 <body>
 <header>
   <div class="brand"><svg class="logo" viewBox="0 0 40 32" aria-hidden="true"><path d="M0 26 8 6h8L8 26zm11 4L22 2h8L19 30zm13-4 8-20h8l-8 20z"/></svg><h1>Tripudium</h1></div>
   <div class="clock">
-    <button id="play" class="go" title="Démarrer ou arrêter · Ctrl+."><i data-i="play"></i>Jouer</button>
+    <button id="play" aria-label="Jouer" class="go" title="Démarrer ou arrêter · Ctrl+."><i data-i="play"></i>Jouer</button>
     <div class="sep"></div>
     <div class="row" id="tempo">
       <button id="slower" aria-label="Ralentir" class="flat">−</button>
@@ -2300,7 +3920,7 @@ a {
     <span class="nums" id="elapsed" title="Durée du live">00:00:00</span>
   </div>
   <div class="toolbar">
-    <button id="rec" title="Enregistrer le master stéréo" aria-pressed="false"><span class="dot"></span>REC</button>
+    <button id="rec" aria-label="Enregistrer le master" title="Enregistrer le master stéréo" aria-pressed="false"><span class="dot"></span>REC</button>
     <button id="outs" aria-label="Sorties vidéo" title="Configurer les sorties vidéo"><i data-i="display"></i><span>Sorties</span><b class="dot" hidden></b></button>
     <div class="sep"></div>
     <button id="full" class="flat sq" aria-label="Plein écran" title="Plein écran"><i data-i="full"></i></button>
@@ -2308,7 +3928,65 @@ a {
     <button id="menu" class="flat sq" title="Session, import et export" aria-label="Menu de session"><i data-i="menu"></i></button>
   </div>
 </header>
-<main>
+<nav id="surfaceBar" aria-label="Surfaces">
+  <div id="surfaceTabs"></div>
+  <button class="flat sq" id="newBoard" title="Créer une surface de contrôle" aria-label="Créer une surface"><i data-i="add"></i></button>
+  <div id="surfaceActions">
+    <button id="createMusic" aria-label="Composer" class="flat" title="Composition et agent"><i data-i="notes"></i><span>Composer</span></button>
+    <button id="studio" aria-label="Studio" class="flat" title="Ouvrir le studio audio"><i data-i="sliders"></i>Studio</button>
+    <button id="focusExit" class="flat" hidden><i data-i="expand"></i>Retour</button>
+    <span class="sep"></span>
+    <button id="arrange" aria-label="Modifier la surface" aria-pressed="false" title="Déplacer, redimensionner et ajouter des modules"><i data-i="layout"></i><span>Modifier la surface</span></button>
+  </div>
+</nav>
+<div id="customize" hidden>
+ <button id="addPanel" class="tint"><i data-i="add"></i>Module</button>
+ <button id="layoutUndo" title="Annuler le dernier changement de disposition" class="sq"><i data-i="undo"></i></button>
+ <button id="layoutReset" title="Rétablir la disposition initiale"><i data-i="reset"></i><span>Rétablir</span></button>
+ <button id="manageBoard" title="Renommer, dupliquer ou supprimer"><i data-i="more"></i><span>Surface</span></button>
+ <span id="editGuide">Déplace un module par son titre. Fais glisser les séparations pour régler sa taille.</span>
+ <div class="spacer"></div>
+ <button id="finishBoard" class="go"><i data-i="check"></i>Terminer</button>
+</div>
+<main id="surface" aria-label="Console de mixage"></main>
+<div id="standby" hidden>
+  <section class="panel deckPanel" id="deckA"></section>
+  <section class="panel deckPanel" id="deckB"></section>
+  <section class="panel" id="mixer">
+    <div class="head"><h2><i data-i="levels"></i>Master</h2>
+      <div class="spacer"></div>
+      <button id="listenOut" title="Carte son et routage du casque" class="flat"><i data-i="phones"></i><span>Sortie audio</span></button>
+      <button id="masterFx" title="Égaliseur et effets du master" class="flat sq" aria-label="Égaliseur et effets"><i data-i="sliders"></i></button>
+    </div>
+    <div id="master">
+      <div id="levelRow"><span class="dbMark">L<br>R</span><canvas id="meter" width="340" height="28" aria-label="Crêtes stéréo après volume"></canvas><output id="peakDB" class="nums">−∞</output></div>
+      <div class="outRow"><label title="Niveau du master"><i data-i="volume"></i><input id="vol" type="range" min="0" max="1" step=".005" value=".71" aria-label="Volume général"></label><span id="voldb" class="nums"></span>
+      <span class="sep"></span><label title="Niveau de la préécoute"><i data-i="phones"></i><input type="range" id="cueVol" min="0" max="1" step=".005" aria-label="Niveau de la préécoute"></label></div>
+      <div id="crossRow"><button id="cutA" title="Entendre A uniquement">A</button>
+       <div class="crossBox"><span></span><input id="liveCross" type="range" min="0" max="1" step=".001" aria-label="Fondu des platines A et B"></div>
+       <button id="cutB" title="Entendre B uniquement">B</button></div>
+    </div>
+  </section>
+  <section class="panel" id="padGrid">
+    <div class="head"><h2><i data-i="pads"></i>Pads live</h2><div class="spacer"></div>
+      <select id="padAction" aria-label="Action des pads"><option value="play">Jouer</option><option value="mute">Mute</option><option value="solo">Solo</option><option value="cue">CUE</option></select>
+    </div>
+    <div id="padsLive"></div>
+  </section>
+  <section class="panel" id="channelFX">
+    <div class="head"><h2><i data-i="mix"></i>Tranche</h2><div class="spacer"></div><select id="inspectSide" aria-label="Platine de la tranche"><option>A</option><option>B</option></select>
+    <select id="inspectVoice" aria-label="Piste à régler"></select><button id="inspectPlus" title="Ouvrir la tranche et ses samples" class="sq flat"><i data-i="more"></i></button></div>
+    <div id="inspectParams" class="rotarySet"></div>
+  </section>
+  <section class="panel" id="soundFX">
+    <div class="head"><h2><i data-i="waves"></i>Effets audio</h2><div class="spacer"></div><select id="division" aria-label="Division de l’écho"></select><button id="moreFx" title="Ouvrir les effets" class="sq flat"><i data-i="sliders"></i></button></div>
+    <div id="soundParams" class="rotarySet"></div>
+  </section>
+  <section class="panel" id="videoFX">
+    <div class="head"><h2><i data-i="visuals"></i>Effets VJ</h2><div class="spacer"></div><button id="liveBlack" class="flat" aria-pressed="false"><i data-i="black"></i>Noir</button>
+    <button id="moreVj" title="Ouvrir les réglages VJ" class="sq flat"><i data-i="sliders"></i></button></div>
+    <div id="videoParams" class="rotarySet"></div>
+  </section>
   <section class="panel" id="editor">
     <div class="head">
       <h2><i data-i="code"></i>Code live</h2>
@@ -2351,28 +4029,15 @@ a {
       <button id="fx" aria-label="Réglages VJ" title="Réglages VJ"><i data-i="sliders"></i><span class="fxName">Réglages</span></button>
     </div>
   </section>
-  <section class="panel" id="mixer">
-    <div class="head">
-      <h2><i data-i="mix"></i>Mixeur</h2>
-      <button id="studio" title="Console audio · platines A/B, composition et sorties"><i data-i="sliders"></i>Studio</button>
-      <button id="resetmix" class="sq flat" title="Remettre les pistes à 0 dB et enlever les mutes et solos" aria-label="Réinitialiser les pistes"><i data-i="reset"></i></button>
-      <div class="spacer"></div>
-      <div class="row" id="master">
-        <canvas id="meter" width="340" height="28" aria-label="Crêtes stéréo après volume"></canvas>
-        <label><i data-i="volume"></i><span>Master</span><input id="vol" type="range" min="0" max="1" step=".005" value=".71" aria-label="Volume général"></label>
-        <span id="voldb" class="nums"></span>
-      </div>
-    </div>
-    <div id="strips"></div>
-  </section>
+
   <section class="panel" id="pads">
     <div class="head">
-      <h2><i data-i="pads"></i>Scènes</h2><div class="spacer"></div>
+      <h2><i data-i="pads"></i>Scènes</h2><select id="sceneDest" title="Platine de destination des scènes" aria-label="Platine de destination des scènes"><option value="0">A</option><option value="1">B</option></select><div class="spacer"></div><select id="liveQuant" aria-label="Quantification des scènes"></select>
       <button id="store" aria-label="Sauvegarder une scène" title="Sauvegarder le brouillon avec le mix et le visuel"><i data-i="save"></i><span>Sauvegarder</span></button>
     </div>
     <div id="scenes"></div>
   </section>
-</main>
+</div>
 <footer>
   <span id="signal" class="idle"><i class="dot"></i><span id="audioState">Audio prêt</span></span>
   <span class="sep"></span><button id="inputFlag" class="flat" title="Désactiver l’entrée externe" hidden>Entrée VJ ×</button><span id="fps" class="nums">— fps</span>
@@ -2381,10 +4046,33 @@ a {
   <button class="flat" id="linkFlag" hidden title="Gérer l’envoi vidéo"><span class="dot"></span><span id="linkFlagText"></span></button>
   <button id="panic" class="flat" title="Couper le son et tous les effets immédiatement"><kbd>Échap</kbd> Arrêt d’urgence</button>
 </footer>
+<dialog id="boardDlg" data-title="Surface de contrôle">
+ <form class="body" id="boardForm">
+  <label>Nom<input id="surfaceTitle" type="text" maxlength="28" autocomplete="off" required></label>
+  <label id="templateLine">Disposition de départ<select id="boardFrom"></select></label>
+  <p id="boardInfo" role="status"></p>
+  <div class="row"><button type="button" id="importBoard"><i data-i="upload"></i>Importer une surface</button>
+   <input type="file" hidden id="importBoardFile" accept=".json,application/json">
+   <button type="button" id="exportBoard"><i data-i="download"></i>Exporter la surface</button>
+  </div>
+  <div class="actions"><button type="button" id="removeBoard">Supprimer</button><button type="button" id="copyBoard">Dupliquer</button><div class="spacer"></div><button type="button" data-close>Annuler</button><button type="submit" id="saveBoard" class="go">Créer</button></div>
+ </form>
+</dialog>
+<dialog id="library" data-title="Ajouter un module">
+ <div class="body">
+  <div id="libraryList"></div>
+  <label>Position<select id="insertAt"></select></label>
+  <p>Les modules actifs peuvent être déplacés dans le mode de modification. Masquer un module laisse le son et la vidéo actifs.</p>
+ </div>
+</dialog>
+<dialog id="panelMenu" data-title="Déplacer un module">
+ <div class="body"><label>Position<select id="moveTo"></select></label><div class="actions"><button data-close>Annuler</button><button id="movePanel" class="go">Déplacer</button></div></div>
+</dialog>
+<div id="dropHint" hidden></div>
 <dialog id="dlg" data-title="Jouer en direct">
  <div class="body">
   <p>Jouer lance la scène préparée. Le mixeur agit tout de suite. Le code et les scènes changent au prochain début de cycle. Un clic dans le code reprend la main sur l’autopilote.</p>
-  <h3>Raccourcis</h3><dl>
+  <h3>Surfaces</h3><p>Mix live réunit les deux platines. Composition ajoute le code et la tranche sélectionnée. Performance regroupe les pads et effets. Régie VJ agrandit le moniteur. Le bouton + crée une disposition ou importe une surface sans remplacer le set.</p><p>Dans Modifier la surface, déplace un titre sur un module pour les échanger. Vise un bord pour insérer le module, ou clique sur le titre pour choisir la position. Tire les séparateurs pour redimensionner. Surface permet de renommer, dupliquer ou exporter. Termine avant le live pour verrouiller la disposition.</p><h3>Raccourcis</h3><dl><dt>Ctrl ou ⌘ + Alt + 1 … 9</dt><dd>Changer de surface</dd>
   <dt>Ctrl + Entrée</dt><dd>Évaluer le code. Un second envoi remplace celui en attente.</dd>
   <dt>Ctrl + .</dt><dd>Lancer ou arrêter</dd>
   <dt>Ctrl + M</dt><dd>Désactiver une voix dans le code avec le préfixe _</dd>
@@ -2398,7 +4086,7 @@ a {
   <p>Préparer permet de choisir un visuel et une couleur en privé. Envoyer lance le fondu vers le public. Le menu Aperçu VJ permet de contrôler le rendu d’une sortie corrigée. La mire globale affiche une seule grille commune à toutes les sorties.</p>
   <h3>Langage</h3><p>Une ligne par voix avec un nom unique, un motif entre guillemets et ses réglages. Un motif dure une mesure de quatre temps.</p>
   <h3>Motifs</h3><dl><dt>x ~ x o</dt><dd>coup, silence, coup, coup doux</dd><dt>0 2 4 / a2 c3</dt><dd>degrés de la gamme, ou notes</dd><dt>[a b]</dt><dd>groupe dans un seul temps</dd><dt>[0,2,4]</dt><dd>accord</dd><dt>&lt;a b&gt;</dt><dd>un élément différent par mesure</dd><dt>x*4 &nbsp; x/2</dt><dd>accélérer, ralentir</dd><dt>x!3 &nbsp; x@3</dt><dd>répéter, allonger</dd><dt>x(3,8) &nbsp; x(3,8,2)</dt><dd>rythme euclidien, avec rotation</dd><dt>x?</dt><dd>une chance sur deux</dd></dl>
-<h3>Studio audio</h3><p>Dans le mixeur, Studio ouvre deux platines synchronisées. B suit le tempo de A. Charge B puis déplace le fondu vers la droite. Clique sur le nom d’une piste pour régler son panoramique, ses effets ou jouer un sample. Composer crée huit pistes en boucle ou en évolution automatique. Manuel fige le morceau en cours.</p><h3>Voix</h3><p>kick snare clap hat open rim tom cow riser acid bass lead fm stab pad keys pluck. Ajoute un chiffre pour doubler une voix, comme fm2.</p>
+<h3>Studio audio</h3><p>Les deux platines de Mix live sont synchronisées. Studio ouvre les réglages audio. B suit le tempo de A. Charge B puis déplace le fondu vers la droite. Choisis Pan, Coupe-bas, Écho ou Réverb. pour les potentiomètres d’une banque. Clique sur un nom pour ouvrir la tranche. Les réglages fins se font en glissant avec Maj. Double-clique pour réinitialiser un réglage. Composer crée huit pistes en boucle ou en évolution automatique. Manuel fige le morceau en cours.</p><h3>Voix</h3><p>kick snare clap hat open rim tom cow riser acid bass lead fm stab pad keys pluck. Ajoute un chiffre pour doubler une voix, comme fm2.</p>
 <h3>Réglages</h3><dl><dt>gain pan cut reso dist delay room decay hpf oct tune width attack punch</dt><dd>un nombre, un balayage 300..2000/8 (sur 8 mesures), rand, ou un motif "&lt;400 900&gt;"</dd><dt>fast 2, slow 2, late .25</dt><dd>temps de la ligne</dd><dt>chance .7</dt><dd>probabilité de chaque note</dd><dt>every 4 rev</dt><dd>rev, fast, ply ou mute toutes les quatre mesures</dd></dl>
 <h3>Global</h3><dl><dt>bpm 134</dt><dd>tempo, de 40 à 240</dd><dt>scale a phrygian</dt><dd>minor, major, dorian, phrygian, harmonic, penta</dd><dt>swing .3 &nbsp; duck .7</dt><dd>swing, et creux des synthés sous le kick</dd><dt>visu tunnel rouge</dt><dd>flux, orbite, tunnel, kaleido, ondes, moire, damier ou noir. Palettes disponibles en lime, bleu, rose, rouge, jaune, blanc, ambre et glacier</dd></dl>
 
@@ -2407,7 +4095,7 @@ a {
 </dialog>
 <dialog id="session" data-title="Session">
  <div class="body">
-  <p>La session de cette machine conserve le brouillon, les scènes, les affectations MIDI et la configuration vidéo. Exporte un fichier avant de changer de poste.</p>
+  <p>La session conserve les surfaces, les deux platines, le brouillon, les scènes, les affectations MIDI et les réglages vidéo. Exporte un fichier avant de changer de poste.</p>
   <div class="actions">
    <button id="import"><i data-i="upload"></i>Importer</button><input type="file" id="file" accept=".json,application/json" hidden>
    <button id="export" class="go"><i data-i="download"></i>Exporter le set</button>
@@ -2423,7 +4111,7 @@ a {
  <div class="body">
   <label>Emplacement<select id="slot"></select></label>
   <label>Nom<input type="text" id="sceneName" maxlength="22" autocomplete="off"></label>
-  <p>Remplace cet emplacement par le code de l’éditeur, le mix des pistes et les réglages VJ. Le niveau du master et la géométrie des sorties restent indépendants.</p>
+  <p id="storeSource"></p>
   <p id="storeMsg" class="err" role="alert"></p>
   <div class="actions"><button id="factory">Rétablir l’original</button><div class="spacer"></div><button data-close>Annuler</button><button class="go" id="saveSlot">Sauvegarder</button></div>
  </div>
@@ -2664,6 +4352,17 @@ const $ = id => document.getElementById(id),
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)),
   pad = (n, k = 2) => String(n).padStart(k, '0');
 const icons = {
+  levels:
+    'M3 11h2m-2 4h2m-2 4h2M9 7h2M9 3h2m-2 8h2m-2 4h2m-2 4h2m4-12h2m-2 4h2m-2 4h2m-2 4h2m4-8h.4M21 15h.4M21 19h.4',
+  visuals: 'M2 12Q12-3 22 12Q12 27 2 12ZM15.3 12a3.3 3.3 0 1 1-6.6 0a3.3 3.3 0 0 1 6.6 0Z',
+  notes: 'M9 17V5l11-2v12M9 17a3.5 3.5 0 1 1-7 0a3.5 3.5 0 1 1 7 0m11-2a3.5 3.5 0 1 1-7 0a3.5 3.5 0 1 1 7 0',
+  grip: 'M8 5h.25M15 5h.25M8 12h.25M15 12h.25M8 19h.25M15 19h.25',
+  layout: 'M3 4h18v16H3zM3 10h18M15 10v10',
+  expand: 'M4 10V4h6M20 14v6h-6M4 4l6 6m4 4l6 6',
+  power: 'M12 2v10M6 5a9 9 0 1 0 12 0',
+  phones: 'M3 16v-5a9 9 0 0 1 18 0v5M3 14h4v7H5a2 2 0 0 1-2-2Zm18 0h-4v7h2a2 2 0 0 0 2-2Z',
+  add: 'M5 12h14M12 5v14',
+  waves: 'M2 12h3l3-8 4 16 4-12 2 4h4',
   link: 'M2 12a10 10 0 0 1 3-7m14 0a10 10 0 0 1 0 14M5 19a10 10 0 0 1-3-7m6-4a6 6 0 0 0 0 8m8-8a6 6 0 0 1 0 8m-2-4a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
   play: 'M6 4v16l14-8Z',
   stop: 'M5 5h14v14H5z',
@@ -3502,6 +5201,7 @@ function mk(x) {
     unit.preview = x.createAnalyser();
     unit.preview.fftSize = 1024;
     unit.lpf.connect(unit.preview);
+    unit.levels = meterPair(x, unit.fader);
   }
   applySound(r, true);
   return r;
@@ -4080,6 +5780,8 @@ function bus(V, unit = R) {
       b[key].connect(dest);
     }
     b.pan.connect(b.main);
+    b.meters = meterPair(x, b.main);
+    for (const m of b.meters) m.fftSize = 1024;
     b.pan.connect(b.cue);
     b.echo = gainNode(x, 0);
     b.space = gainNode(x, 0);
@@ -4146,6 +5848,7 @@ function commitB(data) {
   }
   deckB = { code: data.code, P: data.P, mix: data.mix ? structuredClone(data.mix) : deckB.mix, name: data.name };
   scores[1] = data.score || null;
+  if (sceneDeck) renderScenes();
   refreshStudio(true);
   saveSoon();
 }
@@ -4196,8 +5899,7 @@ function advance(now) {
     }
     if (now - t > 0.18 || !consoleMix[0].on || cross >= 1 || !audible(V.name, live.P, mix)) continue;
     if (V.kind === 'kick') energy.kick = 1;
-    const dot = $('strips').children[live.P.v.indexOf(V)]?.querySelector('.dot');
-    if (dot && !calm) dot.animate([{ boxShadow: '0 0 12px 2px var(--ch)' }, { boxShadow: 'none' }], 240);
+
     if (!calm && V.raw === ta.value.split('\n')[V.line])
       spans.get(V.line + '|' + e.col)?.animate(
         [
@@ -4256,6 +5958,7 @@ function clockOn() {
 }
 function transport() {
   refreshStudio();
+  $('play').setAttribute('aria-label', playing ? 'Arrêter' : 'Jouer');
   $('play').innerHTML = playing ? icon('stop') + 'Arrêter' : icon('play') + 'Jouer';
   $('signal').classList.toggle('idle', !playing);
   $('audioState').textContent = playing ? R.x.sampleRate / 1000 + ' kHz' : 'Audio prêt';
@@ -4526,6 +6229,7 @@ function evaluate(text = ta.value, opts = {}) {
     const n = opts.cycle || +$('quant').value;
     data.target = Math.ceil(nextBar / n) * n;
     pend = data;
+    refreshConsole();
     updateState();
     renderScenes();
     say((data.slot != null ? scenes[data.slot].name : 'Code') + ' en attente · mesure ' + pad(data.target + 1, 3));
@@ -4543,6 +6247,7 @@ function cancel() {
   if (previous.code === ta.value && previous.slot != null) draft(live.code);
   renderScenes();
   updateState();
+  refreshConsole();
   say('Envoi annulé');
 }
 function hand() {
@@ -4561,6 +6266,7 @@ function setAuto(on) {
   caret = -1;
   if (on) freezeScore(0);
   pressed('auto', on);
+  refreshConsole();
   paint();
   if (on) {
     ta.blur();
@@ -4678,6 +6384,10 @@ $('menu').onclick = () => {
   $('importMsg').textContent = '';
   $('session').showModal();
 };
+function showDraft() {
+  if (panelEdit) toggleEditing(false);
+  if (!$('surface').contains($('editor'))) maximize('editor');
+}
 $('copy').onclick = async () => {
   $('session').close();
   try {
@@ -4685,6 +6395,7 @@ $('copy').onclick = async () => {
     say('Code copié.');
   } catch {
     hand();
+    showDraft();
     ta.focus();
     ta.select();
     say('Code sélectionné · Ctrl+C pour copier.');
@@ -4694,6 +6405,7 @@ $('restore').onclick = () => {
   hand();
   draft(live.code);
   $('session').close();
+  showDraft();
 };
 const PRE = SET.map(t => [t.n, t.s.reduce(applyOps, '')]);
 PRE.push(['Page blanche', 'bpm 130\nscale a minor\nvisu flux blanc\nkick "x*4"']);
@@ -4711,6 +6423,7 @@ $('pre').onchange = e => {
   draft(PRE[val][1]);
   e.target.value = '';
   $('session').close();
+  showDraft();
   say('Brouillon chargé · Évaluer pour appliquer');
 };
 function hotkey(e) {
@@ -4720,12 +6433,17 @@ function hotkey(e) {
     return;
   }
   if (document.querySelector('dialog[open]')) return;
+  if ((e.ctrlKey || e.metaKey) && e.altKey && /^Digit[1-9]$/.test(e.code)) {
+    e.preventDefault();
+    switchBoard(+e.code.slice(-1) - 1);
+    return;
+  }
   if (e.ctrlKey || e.metaKey) {
     if (e.key === 'Enter') $('run').click();
     else if (e.key === '.') toggle();
     else if (e.key.toLowerCase() === 'm' && document.activeElement === ta) muteLine();
     else return;
-  } else if (e.altKey && /^Digit[1-6]$/.test(e.code)) launch(+e.code.slice(-1) - 1);
+  } else if (e.altKey && /^Digit[1-6]$/.test(e.code)) launchToTarget(+e.code.slice(-1) - 1);
   else if (e.target.matches?.('input,textarea,select')) return;
   else if (e.key.toLowerCase() === 'b') setBlack(!blackout);
   else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') browse(e.key === 'ArrowLeft' ? -1 : 1);
@@ -4736,20 +6454,7 @@ addEventListener('keydown', hotkey);
 /* ---------- Mixeur ---------- */
 const colors = ['#b9f75b', '#ff9f64', '#63d6e8', '#afa0ff', '#ff7cac', '#f8d36f', '#7ae7b9'];
 const db = v => (v <= -60 ? '−∞' : (v > 0 ? '+' : '') + v.toFixed(1));
-function strip(i) {
-  const V = live.P.v[i],
-    key = V.name,
-    s = (mix[key] ??= freshMix()),
-    el = $('strips').children[i];
-  el.style.setProperty('--level', 100 * clamp(1 - Math.sqrt((6 - s.db) / 66), 0, 1) + '%');
-  const slider = el.querySelector('input');
-  slider.value = 1000 * (1 - Math.sqrt((6 - s.db) / 66));
-  slider.setAttribute('aria-valuetext', db(s.db) + ' dB');
-  el.querySelector('output').textContent = db(s.db) + ' dB';
-  el.querySelector('.mute').setAttribute('aria-pressed', s.mute || V.mute);
-  el.querySelector('.solo').setAttribute('aria-pressed', s.solo);
-  el.classList.toggle('silent', V.mute || !audible(key, live.P, mix));
-}
+
 function channel(i, field, value) {
   const V = live.P.v[i];
   if (!V) return;
@@ -4757,63 +6462,9 @@ function channel(i, field, value) {
     s = (mix[key] ??= freshMix());
   if (V.mute && field !== 'db') return say('Réactive ' + key + ' dans le code avec Ctrl+M.');
   s[field] = field === 'mute' || field === 'solo' ? !s[field] : Math.round(value * 100) / 100;
-  if (field === 'solo') live.P.v.forEach((_, j) => strip(j));
-  else strip(i);
   applyMix();
   refreshStudio();
 }
-function renderMix() {
-  const root = $('strips');
-  root.replaceChildren();
-  const current = {};
-  live.P.v.forEach((V, i) => {
-    const key = V.name;
-    current[key] = mix[key] || freshMix();
-    const el = document.createElement('div');
-    el.className = 'strip';
-    el.style.setProperty('--ch', colors[i % colors.length]);
-    el.innerHTML =
-      '<h3><span class="dot"></span><span class="name">' +
-      esc(key) +
-      '</span></h3>' +
-      '<div class="fader"><div class="rail"><span class="fill"></span><span class="thumb"></span></div><input type="range" min="0" max="1000" aria-label="Gain ' +
-      key +
-      '"></div>' +
-      '<output></output><div class="group"><button class="mute" title="Couper ' +
-      key +
-      '" aria-label="Couper ' +
-      key +
-      '">M</button><button class="solo" title="Isoler ' +
-      key +
-      '" aria-label="Isoler ' +
-      key +
-      '">S</button></div>';
-    el.querySelector('input').oninput = e => channel(i, 'db', 6 - 66 * (1 - e.target.value / 1000) ** 2);
-    el.querySelector('.fader').ondblclick = () => channel(i, 'db', 0);
-    for (const k of ['mute', 'solo']) el.querySelector('.' + k).onclick = () => channel(i, k);
-    const h = el.querySelector('h3');
-    h.title = 'Régler ' + key;
-    h.role = 'button';
-    h.tabIndex = 0;
-    h.onclick = () => openStrip(0, i);
-    h.onkeydown = e => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        h.click();
-      }
-    };
-    root.append(el);
-    strip(i);
-  });
-  mix = current;
-  refreshStudio(true);
-  if (!live.P.v.length) root.innerHTML = '<p style="margin:auto" class="muted">Aucune voix active</p>';
-}
-$('resetmix').onclick = () => {
-  mix = {};
-  renderMix();
-  applyMix();
-};
 $('vol').oninput = () => {
   const v = +$('vol').value;
   $('voldb').textContent = db(20 * Math.log10(v)) + ' dB';
@@ -4837,13 +6488,23 @@ function launch(i) {
   evaluate(s.code, { slot: i, mix: structuredClone(s.mix), fx: { ...s.fx } });
 }
 const rhythms = new Map();
+function launchToTarget(i) {
+  if (!sceneDeck) return launch(i);
+  if (queuedB?.code === scenes[i].code) {
+    queuedB = null;
+    refreshConsole();
+    say('Envoi B annulé');
+  } else loadScene(1, i);
+  renderScenes();
+}
 function renderScenes() {
+  const chosen = sceneDeck ? scenes.findIndex(s => s.code === deckB.code) : selected;
   const root = $('scenes');
   root.replaceChildren();
   scenes.forEach((s, i) => {
     const el = document.createElement('div'),
       P = compile(s.code),
-      queued = pend?.slot === i;
+      queued = sceneDeck ? queuedB?.code === s.code : pend?.slot === i;
     let bars = rhythms.get(s.code);
     if (!bars) {
       const bins = Array(32).fill(0);
@@ -4861,11 +6522,11 @@ function renderScenes() {
       if (rhythms.size > 24) rhythms.clear();
       rhythms.set(s.code, bars);
     }
-    el.className = 'slot' + (selected === i ? ' selected' : '') + (queued ? ' pending' : '');
+    el.className = 'slot' + (chosen === i ? ' selected' : '') + (queued ? ' pending' : '');
     el.style.setProperty('--ch', PAL[P.pal][0]);
     el.innerHTML =
       '<button class="launch" aria-pressed="' +
-      (selected === i) +
+      (chosen === i) +
       '" title="Alt+' +
       (i + 1) +
       ' · ' +
@@ -4887,12 +6548,16 @@ function renderScenes() {
       '">' +
       icon('more') +
       '</button>';
-    el.querySelector('.launch').onclick = () => launch(i);
+    el.querySelector('.launch').onclick = () => launchToTarget(i);
     el.querySelector('.edit').onclick = () => storeDialog(i);
     root.append(el);
   });
 }
 function storeDialog(i) {
+  $('storeDlg').querySelector('h2').textContent = 'Sauvegarder · Platine ' + names[sceneDeck];
+  $('storeSource').textContent = sceneDeck
+    ? 'Remplace cette scène par le programme actif et les niveaux de B. Le tempo écrit dans B sera conservé.'
+    : 'Remplace cette scène par le code de l’éditeur A, le mix des pistes et les réglages VJ.';
   $('slot').replaceChildren(...scenes.map((s, j) => new Option(pad(j + 1) + ' · ' + s.name, j)));
   $('slot').value = i;
   $('slot').onchange();
@@ -4902,23 +6567,26 @@ $('slot').onchange = () => {
   $('sceneName').value = scenes[+$('slot').value].name;
   $('storeMsg').textContent = '';
 };
-$('store').onclick = () => storeDialog(Math.max(0, selected));
+$('store').onclick = () => storeDialog(Math.max(0, sceneDeck ? scenes.findIndex(s => s.code === deckB.code) : selected));
 $('saveSlot').onclick = () => {
   const i = +$('slot').value;
   try {
     const name = $('sceneName').value.trim();
     if (!name) throw Error('Donne un nom à la scène.');
-    const code = ta.value === live.code ? withVisual(ta.value) : ta.value,
+    const code = sceneDeck ? deckB.code : ta.value === live.code ? withVisual(ta.value) : ta.value,
+      source = sceneDeck ? deckB.mix : mix,
       P = compile(code);
     scenes[i] = {
       name,
       code,
       fx: { ...fx },
-      mix: Object.fromEntries(P.v.map(v => [v.name, { ...(mix[v.name] || freshMix()) }]))
+      mix: Object.fromEntries(P.v.map(v => [v.name, { ...(source[v.name] || freshMix()) }]))
     };
-    if (code === live.code) selected = i;
+    if (sceneDeck) deckB.name = name;
+    if (!sceneDeck && code === live.code) selected = i;
     else if (selected === i) selected = -1;
     renderScenes();
+    refreshStudio(true);
     saveSoon();
     $('storeDlg').close();
     say('Scène ' + pad(i + 1) + ' sauvegardée');
@@ -4931,6 +6599,7 @@ $('factory').onclick = () => {
   scenes[i] = structuredClone(DEFAULTS[i]);
   selected = scenes.findIndex(s => s.code === live.code);
   renderScenes();
+  refreshStudio(true);
   saveSoon();
   $('storeDlg').close();
 };
@@ -4996,6 +6665,7 @@ function syncVis() {
   [...$('thumbs').children].forEach((el, n) => el.setAttribute('aria-pressed', i === n));
   [...$('swatches').children].forEach(el => el.setAttribute('aria-pressed', visible.pal === el.title));
   pressed('black', blackout);
+  pressed('liveBlack', blackout);
   pressed('outBlack', blackout);
   pressed('linkBlack', blackout);
   pressed('hold', locked);
@@ -5045,6 +6715,7 @@ function syncFx() {
   $('fade').value = fade;
   $('rate').value = rate;
   $('overlay').checked = overlay;
+  if (deskReady) for (const fn of knobList) fn();
 }
 for (const k of Object.keys(factoryFx()))
   $(k).oninput = () => {
@@ -5580,6 +7251,7 @@ function paintPreview(now) {
   const d = Math.min(1.5, devicePixelRatio),
     w = Math.round(canvas.clientWidth * d),
     h = Math.round(canvas.clientHeight * d);
+  if (!w || !h) return;
   if (preview) {
     const sel = $('monitor').value;
     if (sel !== '') preview(now, w, h, outputs[+sel], grids[+sel], null, null, ports[+sel]);
@@ -5608,6 +7280,7 @@ function frame(now) {
   if (now - lastClock > 32) {
     drawMeter();
     studioFrame();
+    consoleFrame();
     renderClock();
     lastClock = now;
   }
@@ -6737,7 +8410,8 @@ function snapshot() {
     aspect,
     outputs,
     bindings,
-    studio: saveStudio()
+    studio: saveStudio(),
+    surfaces: boards
   };
 }
 function saveNow() {
@@ -6829,6 +8503,7 @@ function validate(s) {
   }
   assert(s.bindings && typeof s.bindings === 'object' && !Array.isArray(s.bindings), 'MIDI');
   for (const [k, v] of Object.entries(s.bindings)) assert(/^\d+\/(Note|CC)\/\d+$/.test(k) && actions.has(v), 'MIDI');
+  if (s.surfaces !== undefined) assert(checkBoards(s.surfaces), 'surfaces');
   if (s.studio) validateStudio(s.studio, assert, checkMix, num);
   return s;
 }
@@ -6850,10 +8525,16 @@ function restore(s) {
   outputs = s.outputs;
   bindings = s.bindings;
   restoreStudio(s.studio);
+  if (s.surfaces) boards = structuredClone(s.surfaces);
+  boardHistory = [];
+  enlarged = '';
+  panelEdit = false;
+  sceneDeck = 0;
+  $('sceneDest').value = 0;
   live = { code: s.program, P: compile(s.program) };
   prior = vis = s.vis;
   fadeStart = -1e6;
-  $('quant').value = s.quant;
+  $('liveQuant').value = $('quant').value = s.quant;
   $('vol').value = s.master;
   $('vol').oninput();
   ta.value = s.draft;
@@ -6865,6 +8546,7 @@ function restore(s) {
   renderScenes();
   updateState();
   syncFx();
+  if (deskReady) displayBoard();
   saveSoon();
 }
 $('quant').onchange = saveSoon;
@@ -7171,7 +8853,7 @@ function freezeScore(i) {
     const change = i ? m.changeB : m.change;
     if (change?.score) change.score = null;
   }
-  if ($('studioDlg').open) refreshStudio();
+  refreshStudio();
 }
 function setB(code, name, m = {}, score = null) {
   const data = { code, P: compile(code), name, mix: m, score };
@@ -7295,6 +8977,7 @@ let pageStudio = 'mix',
   stripIndex = 0;
 const dialReaders = new Map();
 function studioNote(text, error = false) {
+  if (!$('studioDlg').open && deskReady) say(text, error);
   $('studioMsg').textContent = text;
   $('studioMsg').classList.toggle('alert', error);
 }
@@ -7529,6 +9212,7 @@ function openStrip(side, index) {
   selectStudio('track');
 }
 function refreshStudio(rebuild = false) {
+  refreshConsole(rebuild);
   if (!$('studioDlg').open || !live) return;
   if (rebuild) for (const i of [0, 1]) if (!onDeck(i).P.v.some(v => v.name === cueTrack[i])) cueTrack[i] = null;
   $('deskPlay').textContent = playing ? 'Arrêter' : 'Jouer';
@@ -7710,6 +9394,7 @@ function initStudio() {
     refreshStudio();
   };
   $('studioDlg').addEventListener('close', () => {
+    refreshConsole(true);
     $('apiKey').value = '';
   });
   for (const b of document.querySelectorAll('[data-page]')) b.onclick = () => selectStudio(b.dataset.page);
@@ -7774,6 +9459,7 @@ function initStudio() {
       newMaster()[k]
     );
   $('syncDelay').onchange = () => {
+    $('division').value = $('syncDelay').value;
     sound.time = +$('syncDelay').value;
     if (playing) syncEcho(R, live.P.bpm, R.x.currentTime);
     saveSoon();
@@ -8122,6 +9808,1194 @@ registerProcessor('stereo-master',SendStereo);`;
     r.preparing = false;
   }
 }
+/* Surfaces. The layout stores geometry only. Instruments, canvases and input nodes stay alive. */
+const modules = {
+  deckA: ['Platine A', 'mix', 358, 297],
+  deckB: ['Platine B', 'mix', 358, 297],
+  pads: ['Scènes', 'pads', 263, 145],
+  mixer: ['Master', 'levels', 239, 136],
+  visual: ['Moniteur VJ', 'visuals', 242, 142],
+  editor: ['Code live', 'code', 325, 210],
+  padGrid: ['Pads live', 'grid', 320, 200],
+  channelFX: ['Tranche', 'mix', 260, 140],
+  soundFX: ['Effets audio', 'waves', 259, 140],
+  videoFX: ['Effets VJ', 'visuals', 251, 140]
+};
+function line(h, ...ids) {
+  return { h, cells: ids.map(t => (typeof t === 'string' ? { id: t, w: 1 } : { id: t[0], w: t[1] })) };
+}
+const surfaceDefaults = [
+  {
+    name: 'Mix live',
+    icon: 'mix',
+    rows: [line(70, 'deckA', 'deckB'), line(30, ['pads', 36], ['mixer', 31], ['visual', 33])]
+  },
+  {
+    name: 'Composition',
+    icon: 'code',
+    rows: [line(68, ['editor', 49], ['deckA', 51]), line(32, ['pads', 35], ['channelFX', 34], ['mixer', 31])]
+  },
+  {
+    name: 'Performance',
+    icon: 'pads',
+    rows: [
+      line(52, ['padGrid', 60], ['visual', 40]),
+      line(24, 'channelFX', 'soundFX', 'videoFX'),
+      line(24, 'pads', 'mixer')
+    ]
+  },
+  { name: 'Régie VJ', icon: 'visuals', rows: [line(72, 'visual'), line(28, 'pads', 'videoFX', 'mixer')] }
+];
+const defaultBoards = () => ({ active: 0, items: structuredClone(surfaceDefaults) });
+let boards = defaultBoards(),
+  panelEdit = false,
+  boardHistory = [],
+  enlarged = '',
+  panelDrag = null,
+  sceneDeck = 0;
+const currentBoard = () => boards.items[boards.active];
+const panelsOf = b => b.rows.flatMap(r => r.cells.map(c => c.id));
+function checkBoards(b) {
+  const weight = n => Number.isFinite(n) && n > 0 && n <= 10000;
+  return (
+    b &&
+    Array.isArray(b.items) &&
+    b.items.length > 0 &&
+    b.items.length <= 20 &&
+    Number.isInteger(b.active) &&
+    !!b.items[b.active] &&
+    b.items.every(
+      v =>
+        v &&
+        typeof v.name === 'string' &&
+        v.name.trim() &&
+        v.name.length <= 28 &&
+        ['mix', 'code', 'pads', 'visuals', 'layout'].includes(v.icon) &&
+        (v.layers === undefined ||
+          (Array.isArray(v.layers) && v.layers.length === 2 && v.layers.every(k => layerSet.includes(k)))) &&
+        (v.target === undefined || [0, 1].includes(v.target)) &&
+        Array.isArray(v.rows) &&
+        v.rows.length &&
+        v.rows.length <= 10 &&
+        v.rows.every(
+          r =>
+            r &&
+            weight(r.h) &&
+            Array.isArray(r.cells) &&
+            r.cells.length &&
+            r.cells.length <= 10 &&
+            r.cells.every(c => c && Object.hasOwn(modules, c.id) && typeof c.id === 'string' && weight(c.w))
+        ) &&
+        new Set(panelsOf(v)).size === panelsOf(v).length
+    )
+  );
+}
+function addHistory() {
+  boardHistory.push(structuredClone(currentBoard()));
+  if (boardHistory.length > 24) boardHistory.shift();
+  $('layoutUndo').disabled = false;
+}
+function switchBoard(i) {
+  if (!boards.items[i]) return;
+  boards.active = i;
+  boardHistory = [];
+  panelEdit = false;
+  enlarged = '';
+  displayBoard();
+  say('Surface · ' + currentBoard().name);
+}
+function toggleEditing(flag) {
+  panelEdit = flag;
+  enlarged = '';
+  displayBoard();
+  if (!flag) say('Disposition enregistrée · ' + currentBoard().name);
+}
+function maximize(id) {
+  enlarged = enlarged === id ? '' : id;
+  displayBoard();
+}
+function boardMin(row) {
+  return Math.max(...row.cells.map(c => modules[c.id][3]));
+}
+function positionModules() {
+  const rows = Array.from($('surface').querySelectorAll('.surfaceLine'));
+  const fit = innerWidth > 780;
+  const spec = enlarged ? [line(1, enlarged)] : currentBoard().rows;
+  if (fit)
+    $('surface').style.gridTemplateRows = spec.map(r => 'minmax(' + boardMin(r) + 'px,' + r.h + 'fr)').join(' ');
+  else $('surface').style.gridTemplateRows = '';
+  spec.forEach((r, k) => {
+    const el = rows[k];
+    el.style.gridTemplateColumns = fit
+      ? r.cells.map(c => 'minmax(' + modules[c.id][2] + 'px,' + c.w + 'fr)').join(' ')
+      : '';
+  });
+}
+function displayBoard() {
+  const area = $('surface'),
+    tabs = $('surfaceTabs'),
+    board = currentBoard();
+  const list = enlarged ? [line(1, enlarged)] : board.rows;
+  document.body.classList.toggle('editingSurface', panelEdit);
+  document.body.classList.toggle('focusModule', !!enlarged);
+  for (const i of [0, 1]) controls[i].layer.value = board.layers?.[i] || 'pan';
+  sceneDeck = board.target || 0;
+  $('sceneDest').value = sceneDeck;
+  if (live) {
+    renderScenes();
+    $('liveQuant').value = $('quant').value;
+  }
+  $('arrange').setAttribute('aria-pressed', panelEdit);
+  $('customize').hidden = !panelEdit;
+  $('layoutUndo').disabled = !boardHistory.length;
+  $('focusExit').hidden = !enlarged;
+  $('newBoard').disabled = boards.items.length >= 20;
+  tabs.replaceChildren();
+  boards.items.forEach((b, i) => {
+    const el = document.createElement('button');
+    el.innerHTML = icon(b.icon) + '<span>' + esc(b.name) + '</span>';
+    el.title = b.name + (i < 9 ? ' · Ctrl+Alt+' + (i + 1) : '');
+    el.setAttribute('aria-label', b.name);
+    el.setAttribute('aria-pressed', i === boards.active);
+    el.onclick = () => switchBoard(i);
+    tabs.append(el);
+  });
+  const tab = tabs.children[boards.active];
+  if (tab.offsetLeft + tab.offsetWidth > tabs.scrollLeft + tabs.clientWidth || tab.offsetLeft < tabs.scrollLeft)
+    tabs.scrollLeft = tab.offsetLeft - 10;
+  for (const id of Object.keys(modules)) $('standby').append($(id));
+  area.replaceChildren();
+  list.forEach((r, i) => {
+    const row = document.createElement('div');
+    row.className = 'surfaceLine';
+    r.cells.forEach((c, j) => {
+      const box = document.createElement('div');
+      box.className = 'dockCell';
+      box.dataset.panel = c.id;
+      const [name, ic] = modules[c.id],
+        node = $(c.id);
+      node.setAttribute('aria-label', name);
+      box.append(node);
+      if (panelEdit) {
+        const handle = document.createElement('div');
+        handle.className = 'dragPanel';
+        handle.innerHTML =
+          '<button class="dragName" title="Glisser pour réorganiser ou cliquer pour choisir une position">' +
+          icon('grip') +
+          name +
+          '</button><div class="spacer"></div><button class="sq flat hideModule" aria-label="Masquer ' +
+          name +
+          '" title="Masquer le module">' +
+          icon('close') +
+          '</button>';
+        const title = handle.querySelector('.dragName');
+        title.onpointerdown = e => startPanelDrag(e, c.id, box);
+        title.onclick = e => {
+          if (e.detail === 0) moveDialog(c.id);
+        };
+        const remove = handle.querySelector('.hideModule');
+        remove.disabled = panelsOf(board).length < 2;
+        remove.onclick = () => {
+          addHistory();
+          removePanel(c.id);
+          displayBoard();
+        };
+        node.inert = true;
+        box.append(handle);
+        if (j < r.cells.length - 1) box.append(separator(false, i, j));
+      } else node.inert = false;
+      row.append(box);
+    });
+    if (panelEdit && i < list.length - 1) row.append(separator(true, i, 0));
+    area.append(row);
+  });
+  positionModules();
+  area.scrollTo(0, 0);
+  if (live) {
+    refreshConsole(true);
+    syncScroll();
+  }
+  saveSoon();
+}
+function removePanel(id) {
+  const board = currentBoard();
+  for (const r of board.rows) r.cells = r.cells.filter(c => c.id !== id);
+  board.rows = board.rows.filter(r => r.cells.length);
+}
+function placePanel(id, target, edge) {
+  if (id === target) return;
+  const board = currentBoard(),
+    rows = board.rows;
+  const old = rows.flatMap(r => r.cells).find(c => c.id === id);
+  const dest = rows.find(r => r.cells.some(c => c.id === target));
+  addHistory();
+  if (edge === 'exchange' && dest && old) {
+    dest.cells.find(c => c.id === target).id = id;
+    old.id = target;
+  } else {
+    if (old) removePanel(id);
+    if (!dest || !board.rows.includes(dest) || ['above', 'below'].includes(edge)) {
+      const at = dest ? board.rows.indexOf(dest) + (edge === 'below' ? 1 : 0) : board.rows.length;
+      const weight = dest
+        ? dest.h / 2
+        : Math.max(1, board.rows.reduce((n, r) => n + r.h, 0) / Math.max(1, board.rows.length));
+      if (dest) dest.h = weight;
+      board.rows.splice(at, 0, line(weight, id));
+    } else {
+      const at = dest.cells.findIndex(c => c.id === target);
+      const other = dest.cells[at],
+        w = other.w / 2;
+      other.w = w;
+      dest.cells.splice(at + (edge === 'after' ? 1 : 0), 0, { id, w });
+    }
+  }
+  displayBoard();
+}
+function startPanelDrag(e, id, box) {
+  if (e.button !== 0 || panelDrag) return;
+  e.preventDefault();
+  const title = e.currentTarget,
+    hint = $('dropHint');
+  let target,
+    edge,
+    moved = false;
+  const move = ev => {
+    if (!moved && Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY) < 5) return;
+    moved = true;
+    box.classList.add('dragging');
+    const hover = document.elementFromPoint(ev.clientX, ev.clientY)?.closest('.dockCell');
+    target = hover?.dataset.panel;
+    hint.hidden = !target || target === id;
+    if (hint.hidden) return;
+    const q = hover.getBoundingClientRect(),
+      x = (ev.clientX - q.left) / q.width,
+      y = (ev.clientY - q.top) / q.height;
+    edge = y < 0.2 ? 'above' : y > 0.8 ? 'below' : x < 0.22 ? 'before' : x > 0.78 ? 'after' : 'exchange';
+    let { left, top, width, height } = q;
+    if (edge === 'above' || edge === 'below') {
+      height *= 0.5;
+      if (edge === 'below') top += height;
+    }
+    if (edge === 'before' || edge === 'after') {
+      width *= 0.5;
+      if (edge === 'after') left += width;
+    }
+    Object.assign(hint.style, { left: left + 'px', top: top + 'px', width: width + 'px', height: height + 'px' });
+    hint.textContent =
+      edge === 'exchange' ? 'Échanger' : edge === 'above' || edge === 'below' ? 'Nouvelle rangée' : 'Insérer';
+  };
+  trackPointer(e, title, move, cancel => {
+    box.classList.remove('dragging');
+    hint.hidden = true;
+    if (cancel) return;
+    if (!moved) moveDialog(id);
+    else if (target && target !== id) placePanel(id, target, edge);
+  });
+}
+function trackPointer(e, el, move, end) {
+  el.setPointerCapture(e.pointerId);
+  panelDrag = e.pointerId;
+  const finish = ev => {
+    if (ev.pointerId !== e.pointerId) return;
+    el.onpointermove = el.onpointerup = el.onpointercancel = el.onlostpointercapture = null;
+    panelDrag = null;
+    end(ev.type !== 'pointerup');
+  };
+  el.onpointermove = ev => {
+    if (ev.pointerId === e.pointerId) move(ev);
+  };
+  el.onpointerup = el.onpointercancel = el.onlostpointercapture = finish;
+}
+function separator(horizontal, i, j) {
+  const el = document.createElement('div');
+  el.className = 'separator ' + (horizontal ? 'rowSize' : 'colSize');
+  el.tabIndex = 0;
+  el.setAttribute('role', 'separator');
+  el.setAttribute('aria-orientation', horizontal ? 'horizontal' : 'vertical');
+  el.setAttribute('aria-label', horizontal ? 'Hauteur des rangées' : 'Largeur des modules');
+  el.title = 'Faire glisser ou utiliser les flèches. Double-clic pour équilibrer.';
+  function start() {
+    const row = $('surface').children[i],
+      list = horizontal ? Array.from($('surface').children) : Array.from(row.querySelectorAll('.dockCell'));
+    const key = horizontal ? 'h' : 'w',
+      items = horizontal ? currentBoard().rows : currentBoard().rows[i].cells,
+      k = horizontal ? i : j;
+    const dims = list.map(c => (horizontal ? c.offsetHeight : c.offsetWidth)),
+      total = dims[k] + dims[k + 1],
+      sum = dims.reduce((a, b) => a + b);
+    const min = n => (horizontal ? boardMin(items[n]) : modules[items[n].id][2]);
+    return delta => {
+      const first = clamp(delta === null ? total / 2 : dims[k] + delta, min(k), total - min(k + 1));
+      items.forEach((c, a) => (c[key] = ((a === k ? first : a === k + 1 ? total - first : dims[a]) * 100) / sum));
+      positionModules();
+      el.setAttribute('aria-valuenow', Math.round((first * 100) / total));
+      saveSoon();
+    };
+  }
+  el.onpointerdown = e => {
+    if (e.button !== 0 || panelDrag) return;
+    e.preventDefault();
+    const change = start();
+    addHistory();
+    trackPointer(
+      e,
+      el,
+      ev => change(horizontal ? ev.clientY - e.clientY : ev.clientX - e.clientX),
+      cancel => {
+        if (cancel) $('layoutUndo').click();
+      }
+    );
+  };
+  el.ondblclick = () => {
+    addHistory();
+    start()(null);
+  };
+  el.onkeydown = e => {
+    const d = horizontal ? ['ArrowUp', 'ArrowDown'] : ['ArrowLeft', 'ArrowRight'];
+    if (!d.includes(e.key)) return;
+    e.preventDefault();
+    addHistory();
+    start()(d[0] === e.key ? -20 : 20);
+  };
+  return el;
+}
+function fillPosition(sel, id) {
+  sel.replaceChildren();
+  currentBoard().rows.forEach((r, j) => {
+    for (const c of r.cells) {
+      if (c.id === id) continue;
+      const name = modules[c.id][0];
+      if (id) sel.add(new Option('Échanger avec ' + name, 'exchange/' + c.id));
+      sel.add(new Option('À gauche de ' + name, 'before/' + c.id));
+      sel.add(new Option('À droite de ' + name, 'after/' + c.id));
+    }
+    const first = r.cells.find(c => c.id !== id);
+    if (first) sel.add(new Option('Au-dessus de la rangée ' + (j + 1), 'above/' + first.id));
+  });
+  sel.add(new Option('Nouvelle rangée en bas', 'below/'));
+  if (!id) sel.value = 'below/';
+}
+function moveDialog(id) {
+  const dlg = $('panelMenu');
+  dlg.querySelector('h2').textContent = 'Déplacer · ' + modules[id][0];
+  fillPosition($('moveTo'), id);
+  $('movePanel').onclick = () => {
+    const [where, to] = $('moveTo').value.split('/');
+    dlg.close();
+    placePanel(id, to, where);
+  };
+  dlg.showModal();
+}
+function panelLibrary() {
+  const box = $('libraryList'),
+    active = panelsOf(currentBoard());
+  box.replaceChildren();
+  fillPosition($('insertAt'));
+  for (const [id, [title, ic]] of Object.entries(modules)) {
+    const b = document.createElement('button');
+    b.disabled = active.includes(id);
+    b.innerHTML = icon(ic) + title + '<span class="spacer"></span>' + icon(b.disabled ? 'check' : 'add');
+    b.onclick = () => {
+      const [where, to] = $('insertAt').value.split('/');
+      $('library').close();
+      placePanel(id, to, where);
+    };
+    box.append(b);
+  }
+  $('library').showModal();
+}
+function boardDialog(create) {
+  const b = currentBoard(),
+    dlg = $('boardDlg'),
+    field = $('surfaceTitle');
+  $('exportBoard').hidden = create;
+  $('importBoard').disabled = boards.items.length >= 20;
+  $('templateLine').hidden = !create;
+  $('removeBoard').hidden = $('copyBoard').hidden = create;
+  $('removeBoard').disabled = boards.items.length < 2;
+  $('copyBoard').disabled = boards.items.length >= 20;
+  $('boardFrom').replaceChildren(
+    ...boards.items.map((o, i) => new Option(o.name, i)),
+    new Option('Master seul', 'new')
+  );
+  $('boardFrom').value = boards.active;
+  field.value = create ? 'Surface ' + (boards.items.length + 1) : b.name;
+  const about = $('boardInfo');
+  about.textContent = create
+    ? 'La nouvelle disposition utilisera les instruments du set en cours.'
+    : 'Les réglages de disposition sont conservés avec ton set.';
+  $('saveBoard').textContent = create ? 'Créer' : 'Enregistrer';
+  dlg.querySelector('h2').textContent = create ? 'Nouvelle surface' : 'Gérer la surface';
+  $('boardForm').onsubmit = e => {
+    e.preventDefault();
+    const name = field.value.trim();
+    if (!name || boards.items.some(o => (create || o !== b) && o.name.toLowerCase() === name.toLowerCase())) {
+      about.textContent = 'Choisis un nom distinct.';
+      field.focus();
+      return;
+    }
+    if (create) {
+      const tpl = boards.items[$('boardFrom').value];
+      boards.items.push({
+        name,
+        icon: 'layout',
+        layers: tpl?.layers?.slice(),
+        target: tpl?.target,
+        rows: tpl ? structuredClone(tpl.rows) : [line(1, 'mixer')]
+      });
+      boards.active = boards.items.length - 1;
+      boardHistory = [];
+    } else b.name = name;
+    dlg.close();
+    toggleEditing(true);
+  };
+  $('copyBoard').onclick = () => {
+    dlg.close();
+    boardDialog(true);
+    field.value = b.name.slice(0, 20) + ' · copie';
+  };
+  $('removeBoard').onclick = () => {
+    if (boards.items.length < 2 || !confirm('Supprimer la disposition « ' + b.name + ' » ? Le mix sera conservé.'))
+      return;
+    boards.items.splice(boards.active, 1);
+    dlg.close();
+    switchBoard(Math.max(0, boards.active - 1));
+  };
+  dlg.showModal();
+  field.select();
+}
+for (let i = 0; i < 9; i++) midiAction('surface' + i, 'Surface · ' + (i + 1), false, () => switchBoard(i));
+midiAction('surfaceNext', 'Surface suivante', false, () => switchBoard((boards.active + 1) % boards.items.length));
+function initBoards() {
+  $('exportBoard').onclick = saveSurface;
+  $('importBoard').onclick = () => $('importBoardFile').click();
+  $('importBoardFile').onchange = importSurface;
+  $('newBoard').onclick = () => boardDialog(true);
+  $('manageBoard').onclick = () => boardDialog(false);
+  $('focusExit').onclick = () => maximize('');
+  $('arrange').onclick = () => toggleEditing(!panelEdit);
+  $('finishBoard').onclick = () => toggleEditing(false);
+  $('addPanel').onclick = panelLibrary;
+  $('layoutUndo').onclick = () => {
+    if (!boardHistory.length) return;
+    boards.items[boards.active] = boardHistory.pop();
+    displayBoard();
+  };
+  $('layoutReset').onclick = () => {
+    addHistory();
+    const b = currentBoard();
+    b.layers = ['pan', 'pan'];
+    b.target = 0;
+    b.rows = structuredClone((surfaceDefaults.find(p => p.icon === b.icon) || surfaceDefaults[0]).rows);
+    displayBoard();
+  };
+  matchMedia('(max-width:780px)').addEventListener('change', positionModules);
+  for (const id of Object.keys(modules)) {
+    const node = $(id),
+      head = node.querySelector('.head') || node.querySelector('.vTop');
+    const b = document.createElement('button');
+    b.className = 'maximize flat sq';
+    b.title = 'Agrandir ou rétablir · ' + modules[id][0];
+    b.setAttribute('aria-label', b.title);
+    b.innerHTML = icon('expand');
+    b.onclick = () => maximize(id);
+    head.append(b);
+    head.addEventListener('dblclick', e => {
+      if (!e.target.closest('button,select,input')) maximize(id);
+    });
+  }
+  displayBoard();
+}
+
+// Standalone layouts only carry the module positions and mappings. No sound, endpoints or MIDI bindings.
+function portableBoard(board) {
+  return {
+    name: board.name.trim(),
+    icon: board.icon,
+    layers: board.layers?.slice() || ['pan', 'pan'],
+    target: board.target ?? 0,
+    rows: board.rows.map(r => ({ h: r.h, cells: r.cells.map(c => ({ id: c.id, w: c.w })) }))
+  };
+}
+function saveSurface() {
+  const payload = { format: 'tripudium-surface', version: 1, surface: portableBoard(currentBoard()) };
+  download(
+    new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }),
+    'Tripudium-surface-' + stamp() + '.json'
+  );
+  $('boardInfo').textContent = 'Surface exportée sans la musique ni les affectations MIDI.';
+}
+async function importSurface() {
+  const input = $('importBoardFile'),
+    file = input.files[0];
+  if (!file) return;
+  input.value = '';
+  try {
+    if (file.size > 80000) throw Error('Fichier trop volumineux.');
+    const payload = JSON.parse(await file.text());
+    if (
+      payload.format !== 'tripudium-surface' ||
+      payload.version !== 1 ||
+      !checkBoards({ active: 0, items: [payload.surface] })
+    )
+      throw Error('Utilise un fichier de surface Tripudium. Les sets complets s’importent dans Session.');
+    if (boards.items.length >= 20) throw Error('Limite de vingt surfaces atteinte.');
+    const profile = portableBoard(payload.surface),
+      name = profile.name;
+    let n = 1;
+    while (boards.items.some(b => b.name.toLowerCase() === profile.name.toLowerCase()))
+      profile.name = name.slice(0, 23) + ' · ' + ++n;
+    boards.items.push(profile);
+    $('boardDlg').close();
+    switchBoard(boards.items.length - 1);
+    say('Surface ajoutée · ' + profile.name);
+  } catch (err) {
+    $('boardInfo').textContent = 'Import refusé · ' + err.message;
+  }
+}
+
+/* Multichannel console. Every view writes to the same mixer and transport. */
+const stripRoot = i => $(i ? 'stripsB' : 'strips'),
+  mixOf = i => (i ? deckB.mix : mix);
+const controls = [{}, {}],
+  stripView = [[], []],
+  scopeCache = [{}, {}];
+let deskReady = false,
+  inspectDeck = 0,
+  inspectIndex = 0;
+const layerSet = ['pan', 'hp', 'echo', 'space'];
+const knobList = new Set();
+function knob(node, title, lo, hi, zero, get, set, format, step = 0.01) {
+  const el = document.createElement('div');
+  el.className = 'knob';
+  el.innerHTML =
+    '<div class="knobFace" role="slider" tabindex="0"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7.27 32.73 A18 18 0 1 1 32.73 32.73" pathLength="100"/><path class="ring" d="M7.27 32.73 A18 18 0 1 1 32.73 32.73" pathLength="100"/></svg><i></i></div><div class="knobLegend"><span></span><output></output></div>';
+  const face = el.firstChild,
+    arc = face.querySelector('.ring'),
+    out = el.querySelector('output');
+  const bipolar = lo < 0 && hi > 0;
+  const log = lo === 20 && hi === 4000;
+  const normalize = a =>
+    bipolar
+      ? 0.5 + (0.5 * a) / (a > 0 ? hi : -lo)
+      : log
+        ? Math.log(a / lo) / Math.log(hi / lo)
+        : (a - lo) / (hi - lo);
+  const convert = t =>
+    bipolar ? (t - 0.5) * 2 * (t > 0.5 ? hi : -lo) : log ? lo * (hi / lo) ** t : lo + t * (hi - lo);
+  const write = v => {
+    const result = clamp(Math.round(v / step) * step, lo, hi);
+    set(+result.toFixed(4));
+    sync();
+  };
+  let last = NaN;
+  function sync() {
+    const value = get();
+    if (value === last) return;
+    last = value;
+    const p = normalize(value),
+      ref = normalize(zero);
+    face.setAttribute('aria-valuenow', value);
+    face.setAttribute('aria-valuetext', format(value));
+    face.style.setProperty('--angle', p * 270 - 135 + 'deg');
+    const from = Math.min(p, ref) * 100,
+      to = Math.max(p, ref) * 100;
+    arc.setAttribute('stroke-dasharray', '0 ' + from + ' ' + (to - from) + ' 101');
+    out.textContent = format(value);
+    face.title = title + ' · ' + out.textContent + ' · double-clic pour réinitialiser';
+  }
+  el.querySelector('span').textContent = title;
+  face.setAttribute('aria-label', title);
+  face.setAttribute('aria-valuemin', lo);
+  face.setAttribute('aria-valuemax', hi);
+  face.onpointerdown = e => {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    face.focus({ preventScroll: true });
+    const start = normalize(get()),
+      dy = 1 / (e.shiftKey ? 750 : 142);
+    face.setPointerCapture(e.pointerId);
+    el.classList.add('turning');
+    face.onpointermove = ev => {
+      if (e.pointerId === ev.pointerId)
+        write(convert(clamp(start + (e.clientY - ev.clientY + ev.clientX - e.clientX) * dy, 0, 1)));
+    };
+    face.onlostpointercapture = () => {
+      el.classList.remove('turning');
+      face.onpointermove = null;
+    };
+  };
+  face.ondblclick = () => write(zero);
+  face.onkeydown = e => {
+    const by = e.shiftKey ? step : Math.max(step, (hi - lo) / 100);
+    const next = {
+      Home: lo,
+      End: hi,
+      ArrowUp: get() + by,
+      ArrowDown: get() - by,
+      ArrowRight: get() + by,
+      ArrowLeft: get() - by,
+      Enter: zero
+    }[e.key];
+    if (typeof next === 'number') {
+      e.preventDefault();
+      write(next);
+    }
+  };
+  node.append(el);
+  sync();
+  return sync;
+}
+function studioPage(name) {
+  if (!$('studioDlg').open) $('studioDlg').showModal();
+  selectStudio(name);
+}
+function chooseChannel(side, index) {
+  inspectDeck = side;
+  inspectIndex = index;
+  if (!$('surface').contains($('channelFX'))) openStrip(side, index);
+  else {
+    refreshConsole(true);
+    $('channelFX').scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
+}
+function laneName(v) {
+  return v.name.slice(0, 1).toUpperCase() + v.name.slice(1);
+}
+function makeConsoleDeck(side) {
+  const letter = names[side],
+    d = controls[side],
+    panel = (d.panel = $('deck' + letter));
+  const button = (key, ic, title, text = '', cls = 'flat sq') =>
+    '<button class="' +
+    cls +
+    '" data-dj="' +
+    key +
+    '" title="' +
+    title +
+    '" aria-label="' +
+    title +
+    '">' +
+    (ic ? icon(ic) : '') +
+    text +
+    '</button>';
+  panel.innerHTML =
+    '<div class="head consoleTitle"><b class="letter">' +
+    letter +
+    '</b><select class="sourceName" aria-label="Scène de la platine ' +
+    letter +
+    '"></select><span class="tonality"></span><span class="syncTag">' +
+    (side ? icon('link') + 'SYNC' : '') +
+    '</span><div class="spacer"></div>' +
+    button('freeze', 'stop', 'Figer la phrase de ' + letter, '', 'flat freeze') +
+    button('code', 'code', 'Modifier le code de ' + letter) +
+    button('cue', 'phones', 'Préécouter ' + letter, 'CUE', 'prelisten') +
+    button('on', 'power', 'Ouvrir ou couper la platine ' + letter, '', 'switch sq') +
+    '</div>' +
+    '<div class="timeline"><canvas aria-label="Motifs et accents des quatre mesures de ' +
+    letter +
+    '"></canvas><div class="playline"></div></div>' +
+    '<div class="unitParams"><div class="eqBank"></div><div class="spacer"></div><select class="stripLayer" aria-label="Affectation des potentiomètres de ' +
+    letter +
+    '"><option value="pan">Pan</option><option value="hp">Coupe-bas</option><option value="echo">Écho</option><option value="space">Réverb.</option></select>' +
+    button('bank', '', 'Changer de banque sur ' + letter, '', 'flat bank') +
+    button('reset', 'reset', 'Remettre les pistes de ' + letter + ' à zéro') +
+    '</div>' +
+    '<div class="laneSection"><div class="lanes" id="' +
+    (side ? 'stripsB' : 'strips') +
+    '"></div><div class="deckLevel"></div></div>';
+  const find = s => panel.querySelector(s),
+    act = k => find('[data-dj="' + k + '"]');
+  d.source = find('.sourceName');
+  d.tone = find('.tonality');
+  d.sync = find('.syncTag');
+  d.on = act('on');
+  d.cue = act('cue');
+  d.bank = act('bank');
+  d.freeze = act('freeze');
+  d.layer = find('.stripLayer');
+  d.canvas = find('canvas');
+  d.playline = find('.playline');
+  d.on.onclick = () => setDeck(side, 'on');
+  d.cue.onclick = () => audition(side);
+  d.bank.onclick = () => stepBank(side);
+  d.freeze.onclick = () => {
+    if (side ? queuedB : pend) {
+      if (side) {
+        queuedB = null;
+        renderScenes();
+        say('Envoi B annulé');
+      } else cancel();
+      refreshConsole();
+    } else manual(side);
+  };
+  d.layer.onchange = () => {
+    currentBoard().layers = controls.map(c => c.layer.value);
+    refreshConsole(true);
+    saveSoon();
+  };
+  d.source.onchange = e => {
+    if (e.target.value !== '') loadScene(side, +e.target.value);
+    e.target.value = '';
+  };
+  act('code').onclick = () => editProgram(side);
+  if (!side) act('reset').id = 'resetmix';
+  act('reset').onclick = () => {
+    if (!side) {
+      mix = {};
+      renderMix();
+    } else deckB.mix = {};
+    applyMix();
+    refreshStudio(true);
+  };
+  const eq = find('.eqBank');
+  for (const k of ['trim', 'low', 'mid', 'high', 'filter']) {
+    const [l, h] = deckLimits[k];
+    const reset = newDeck(true)[k];
+    const read = knob(
+      eq,
+      deckFields[k],
+      l,
+      h,
+      reset,
+      () => consoleMix[side][k],
+      v => setDeck(side, k, v),
+      v => (k === 'filter' ? unitValue(k, v) : db(v)),
+      k === 'filter' ? 0.01 : 0.1
+    );
+    knobList.add(read);
+  }
+  d.level = makeFader(
+    find('.deckLevel'),
+    'Niveau de la platine ' + letter,
+    v => setDeck(side, 'level', v),
+    () => setDeck(side, 'level', 1),
+    true
+  );
+}
+function makeFader(host, label, write, reset, deck = false) {
+  const wrap = document.createElement('div');
+  wrap.className = 'railBox';
+  wrap.innerHTML =
+    '<div class="vMeter"><i></i><i></i></div><div class="slidePath"><div class="ruler"></div><div class="thinRail"><b></b></div><i class="cap"></i></div><input class="vert" type="range" min="0" max="1000" step="1" aria-orientation="vertical">';
+  const input = wrap.querySelector('input');
+  input.setAttribute('aria-label', label);
+  input.oninput = () => write(+input.value / 1000);
+  wrap.ondblclick = reset;
+  const output = document.createElement('output');
+  if (deck) host.innerHTML = '<small>VOL</small>';
+  host.append(wrap, output);
+  const bars = Array.from(wrap.querySelectorAll('.vMeter i')),
+    levels = [0, 0];
+  let recent = '';
+  return {
+    set(v, value) {
+      const label = value + ' dB';
+      if (label === recent && Math.round(v * 1000) === +input.value) return;
+      recent = label;
+      input.value = v * 1000;
+      input.setAttribute('aria-valuetext', label);
+      wrap.style.setProperty('--level', clamp(v, 0, 1) * 100 + '%');
+      output.textContent = value;
+    },
+    meter(analyzers) {
+      for (let i = 0; i < 2; i++) {
+        const a = analyzers?.[i];
+        let f = 0;
+        if (a && playing) {
+          a.getFloatTimeDomainData(meterData);
+          for (let n = 0; n < a.fftSize; n++) f = Math.max(f, Math.abs(meterData[n]));
+        }
+        const now = playing ? Math.max(f, levels[i] * 0.88) : 0;
+        if (now === 0 && !levels[i]) continue;
+        levels[i] = now < 0.001 ? 0 : now;
+        bars[i].style.clipPath = 'inset(' + (100 - clamp(100 + 40 * Math.log10(now), 0, 100)) + '% 0 0)';
+      }
+    }
+  };
+}
+function makeStrip(i, j, v) {
+  const el = document.createElement('div'),
+    field = controls[i].layer.value;
+  el.className = 'strip';
+  el.dataset.track = j;
+  el.innerHTML =
+    '<button class="stripTitle" title="Régler ' +
+    esc(v.name) +
+    '"><small>' +
+    pad(j + 1) +
+    '</small><span class="name">' +
+    esc(laneName(v)) +
+    '</span></button><div class="dialSocket"></div><div class="railArea"></div>' +
+    '<div class="stripKeys"><button class="mute" title="Couper la piste">M</button><button class="solo" title="Isoler la piste">S</button><button class="pfl" title="Préécouter la piste">' +
+    icon('phones') +
+    '</button></div>';
+  const find = s => el.querySelector(s),
+    channelName = names[i] + ' ' + v.name;
+  find('.stripTitle').onclick = () => chooseChannel(i, j);
+  const mixer = () => mixOf(i)[v.name] || freshMix();
+  const fader = makeFader(
+    find('.railArea'),
+    'Gain ' + channelName,
+    a => deckStrip(i, j, 'db', 6 - 66 * (1 - a) ** 2),
+    () => deckStrip(i, j, 'db', 0)
+  );
+  const keys = ['mute', 'solo', 'pfl'].map(k => find('.' + k));
+  keys.forEach((b, n) => {
+    b.setAttribute('aria-label', ['Couper ', 'Isoler ', 'Préécouter '][n] + channelName);
+    b.onclick = () => (n === 2 ? soloCue(i, j) : deckStrip(i, j, n ? 'solo' : 'mute'));
+  });
+  const ref = freshMix()[field];
+  const turn = knob(
+    find('.dialSocket'),
+    trackFields[field] + ' · ' + channelName,
+    ...trackLimits[field],
+    ref,
+    () => mixer()[field] ?? ref,
+    a => deckStrip(i, j, field, a),
+    v => unitValue(field, v),
+    field === 'hp' ? 1 : 0.01
+  );
+  stripRoot(i).append(el);
+  return {
+    j,
+    el,
+    key: v.name,
+    meter: fader.meter,
+    sync() {
+      const a = mixer();
+      turn();
+      fader.set(1 - Math.sqrt((6 - a.db) / 66), db(a.db));
+      keys.forEach((b, n) =>
+        b.setAttribute('aria-pressed', n === 2 ? cueTrack[i] === v.name : n === 1 ? a.solo : a.mute || v.mute)
+      );
+      el.classList.toggle('silent', v.mute || !audible(v.name, onDeck(i).P, mixOf(i)));
+      el.classList.toggle(
+        'hasStrip',
+        flxStrip[i] === v.name || ($('surface').contains($('channelFX')) && inspectDeck === i && inspectIndex === j)
+      );
+    }
+  };
+}
+function updateDeck(i, force) {
+  const d = controls[i],
+    p = onDeck(i),
+    voices = p.P.v,
+    n = voices.length,
+    score = scores[i],
+    a = consoleMix[i],
+    pending = i ? queuedB : pend;
+  if (bank[i] * 8 >= n) bank[i] = 0;
+  const start = bank[i] * 8;
+  if (d.scenes !== scenes || d.list !== scenes.map(s => s.name).join('|')) {
+    d.list = scenes.map(s => s.name).join('|');
+    d.scenes = scenes;
+    d.source.replaceChildren(new Option('', ''), ...scenes.map((s, j) => new Option(pad(j + 1) + ' · ' + s.name, j)));
+  }
+  const name = score
+    ? styles[score.recipe.style].label
+    : i
+      ? p.name
+      : scenes[selected]?.name || p.code.match(/^\/\/ ([^·\n]+) · /)?.[1] || 'Code live';
+  const label = pending
+    ? (pending.name || scenes[pending.slot]?.name || 'Code') + ' → ' + (pending.target + 1)
+    : name;
+  if (d.source.options[0].text !== label) d.source.options[0].text = label;
+  d.source.title = name + ' · charger une scène';
+  d.source.classList.toggle('waiting', !!pending);
+  d.tone.textContent = keysList[p.P.root].toUpperCase() + ' ' + noteOptions.find(k => SC[k] === p.P.scale);
+  if (!i) d.sync.textContent = p.P.bpm + ' BPM';
+  d.on.setAttribute('aria-pressed', a.on);
+  d.cue.setAttribute('aria-pressed', a.cue);
+  d.panel.classList.toggle('deckOff', !a.on);
+  d.bank.hidden = n <= 8;
+  d.bank.textContent = bank[i] + 1 + '/' + Math.ceil(n / 8);
+  d.freeze.hidden = !pending && !score && (i || !auto);
+  d.freeze.title = pending ? 'Annuler le changement de ' + names[i] : 'Reprise manuelle de ' + names[i];
+  if (!d.freeze.hidden)
+    d.freeze.textContent = pending
+      ? 'Annuler'
+      : score
+        ? parts[(score.part + Math.max(0, Math.floor((curBar - score.start) / 8))) % 8] + ' · Figer'
+        : 'Manuel';
+  d.level.set(a.level, db(40 * Math.log10(a.level)));
+  if (d.program !== p.P || d.from !== start || d.field !== d.layer.value) {
+    d.program = p.P;
+    d.from = start;
+    d.field = d.layer.value;
+    stripRoot(i).replaceChildren();
+    stripView[i] = voices.slice(start, start + 8).map((v, j) => makeStrip(i, start + j, v));
+    if (!n) stripRoot(i).innerHTML = '<div class="emptyLanes">Aucune piste · ouvre le code de ' + names[i] + '</div>';
+    makePads(i);
+    force = true;
+  }
+  for (const strip of stripView[i]) strip.sync();
+  if (force) scopeCache[i] = {};
+}
+function refreshConsole(force = false) {
+  if (!deskReady || !live) return;
+  for (const i of [0, 1]) updateDeck(i, force);
+  for (const fn of knobList) fn();
+  const xf = $('liveCross');
+  xf.value = cross;
+  xf.setAttribute('aria-valuetext', Math.round((1 - cross) * 100) + ' % A · ' + Math.round(cross * 100) + ' % B');
+  $('cueVol').value = phones;
+  $('division').value = $('syncDelay').value = String(sound.time).replace(/^0\./, '.');
+  $('listenOut').classList.toggle('routed', routeMode !== 'main');
+  updatePads();
+  syncInspection(force);
+}
+function renderMix() {
+  mix = Object.fromEntries(live.P.v.map(v => [v.name, mix[v.name] || freshMix()]));
+  refreshStudio(true);
+}
+function makePads(i) {
+  const grid = $('padGroup' + i);
+  grid.replaceChildren();
+  for (const { j, key } of stripView[i]) {
+    const b = document.createElement('button');
+    b.className = 'padHit';
+    b.innerHTML = '<span>' + names[i] + pad(j + 1) + '</span><b>' + esc(laneName(onDeck(i).P.v[j])) + '</b>';
+    b.onclick = () => {
+      const action = $('padAction').value;
+      if (action === 'play') {
+        if (!playing) return say('Lance la lecture pour jouer les pads.');
+        triggerVoice(i, j);
+      } else if (action === 'cue') soloCue(i, j);
+      else deckStrip(i, j, action);
+      if (!calm) b.animate([{ filter: 'brightness(2.3)' }, { filter: 'none' }], 190);
+    };
+    grid.append(b);
+  }
+}
+function updatePads() {
+  const action = $('padAction').value;
+  for (const i of [0, 1])
+    stripView[i].forEach(({ j, key }, index) => {
+      const a = mixOf(i)[key] || freshMix(),
+        button = $('padGroup' + i).children[index];
+      button.setAttribute(
+        'aria-pressed',
+        action === 'cue' ? cueTrack[i] === key : action === 'play' ? false : a[action]
+      );
+      button.classList.toggle('cut', action === 'play' && !audible(key, onDeck(i).P, mixOf(i)));
+    });
+}
+function syncInspection(force) {
+  const p = onDeck(inspectDeck).P,
+    voiceList = $('inspectVoice');
+  if (!p.v[inspectIndex]) inspectIndex = 0;
+  $('inspectSide').selectedIndex = inspectDeck;
+  if (force || voiceList._p !== p) {
+    voiceList._p = p;
+    voiceList.replaceChildren(...p.v.map((v, j) => new Option(pad(j + 1) + ' · ' + laneName(v), j)));
+  }
+  voiceList.value = String(inspectIndex);
+  $('inspectParams').hidden = $('inspectPlus').disabled = !p.v.length;
+  for (const sync of inspectKnobs) sync();
+}
+const inspectKnobs = [];
+function makeBusTools() {
+  for (const k of layerSet) {
+    const def = freshMix()[k];
+    inspectKnobs.push(
+      knob(
+        $('inspectParams'),
+        trackFields[k],
+        ...trackLimits[k],
+        def,
+        () => {
+          const v = onDeck(inspectDeck)?.P.v[inspectIndex];
+          return mixOf(inspectDeck)[v?.name]?.[k] ?? def;
+        },
+        v => deckStrip(inspectDeck, inspectIndex, k, v),
+        v => unitValue(k, v),
+        k === 'hp' ? 1 : 0.01
+      )
+    );
+  }
+  for (const k of ['width', 'room', 'feedback', 'duck']) {
+    knobList.add(
+      knob(
+        $('soundParams'),
+        masterFields[k],
+        ...masterLimits[k],
+        newMaster()[k],
+        () => sound[k],
+        v => {
+          sound[k] = v;
+          soundEdit();
+        },
+        v => unitValue(k, v)
+      )
+    );
+  }
+  for (const k of ['speed', 'react', 'light', 'detail']) {
+    const control = $(k);
+    knobList.add(
+      knob(
+        $('videoParams'),
+        { speed: 'Vitesse', react: 'Réaction', light: 'Lumière', detail: 'Détail' }[k],
+        +control.min,
+        +control.max,
+        factoryFx()[k],
+        () => fx[k],
+        v => {
+          control.value = v;
+          control.oninput();
+          refreshConsole();
+        },
+        v => Math.round(v * 100) + ' %',
+        +control.step || 0.01
+      )
+    );
+  }
+  $('inspectSide').onchange = e => chooseChannel(e.target.selectedIndex, 0);
+  $('inspectVoice').onchange = e => chooseChannel(inspectDeck, +e.target.value);
+  $('inspectPlus').onclick = () => openStrip(inspectDeck, inspectIndex);
+  $('moreFx').onclick = () => studioPage('master');
+  $('moreVj').onclick = () => $('fx').click();
+  $('liveBlack').onclick = () => setBlack(!blackout);
+  $('division').innerHTML = $('syncDelay').innerHTML;
+  $('division').onchange = e => {
+    $('syncDelay').value = e.target.value;
+    $('syncDelay').onchange();
+  };
+  $('padAction').onchange = updatePads;
+}
+function initConsole() {
+  for (const i of [0, 1]) {
+    const group = document.createElement('div');
+    group.id = 'padGroup' + i;
+    $('padsLive').append(group);
+    makeConsoleDeck(i);
+  }
+  makeBusTools();
+  $('liveCross').oninput = e => crossTo(+e.target.value);
+  $('liveCross').ondblclick = () => crossTo(0.5);
+  $('cutA').onclick = () => crossTo(0);
+  $('cutB').onclick = () => crossTo(1);
+  $('cueVol').oninput = e => setHead('phones', +e.target.value);
+  $('cueVol').ondblclick = () => setHead('phones', 0.35);
+  $('vol').ondblclick = () => {
+    $('vol').value = 0.71;
+    $('vol').oninput();
+  };
+  $('listenOut').onclick = () => studioPage('route');
+  $('masterFx').onclick = () => studioPage('master');
+  $('createMusic').onclick = () => studioPage('compose');
+  $('sceneDest').onchange = e => {
+    sceneDeck = +e.target.value;
+    currentBoard().target = sceneDeck;
+    renderScenes();
+    saveSoon();
+  };
+  $('liveQuant').innerHTML = $('quant').innerHTML;
+  $('liveQuant').onchange = e => {
+    $('quant').value = e.target.value;
+    saveSoon();
+  };
+  $('quant').addEventListener('change', () => ($('liveQuant').value = $('quant').value));
+  deskReady = true;
+}
+
+/* Four bars of the programmed pattern. This is a rhythmic overview, separate from the signal meters. */
+function drawPhrase(side) {
+  const d = controls[side],
+    p = onDeck(side).P,
+    m = mixOf(side),
+    canvas = d.canvas;
+  const width = canvas.clientWidth,
+    height = canvas.clientHeight;
+  if (!width || !height) return;
+  const base = 4 * Math.floor(Math.max(0, curBar - (p.offset || 0)) / 4),
+    first = base + (p.offset || 0);
+  d.playline.style.left = 10 + Math.round(width * clamp((atBeat - first * 4) / 16, 0, 1)) + 'px';
+  const key = [
+    width,
+    height,
+    base,
+    devicePixelRatio,
+    ...p.v.map(v => (!v.mute && audible(v.name, p, m) ? Math.round(m[v.name]?.db || 0) : -60))
+  ].join(':');
+  if (scopeCache[side].key === key && scopeCache[side].p === p) return;
+  scopeCache[side] = { key, p };
+  const dpi = clamp(devicePixelRatio, 1, 2),
+    ctx = canvas.getContext('2d');
+  canvas.width = Math.round(width * dpi);
+  canvas.height = Math.round(height * dpi);
+  ctx.scale(dpi, dpi);
+  const mid = height * 0.57,
+    range = height * 0.385,
+    span = width / 16;
+  const env = new Float32Array(Math.floor(width) + 1),
+    lows = new Float32Array(env.length);
+  for (const v of p.v) {
+    if (v.mute || !audible(v.name, p, m) || (m[v.name]?.db ?? 0) <= -60) continue;
+    const gain = dbAmp(m[v.name]?.db || 0) * Math.min(1.2, Number(v.raw.match(/\bgain\s+(\d*\.?\d+)/i)?.[1] ?? 1));
+    const drum = DR.includes(v.kind),
+      low = ['bass', 'kick', 'tom'].includes(v.kind);
+    for (let c = 0; c < 4; c++)
+      for (const ev of cyc(v, p, base + c)) {
+        const x = (c + ev.b) * 4 * span;
+        const energy =
+          (ev.v === 'o' ? 0.36 : 1) *
+          gain *
+          ({ kick: 1.32, bass: 0.78, snare: 1, clap: 1, pad: 0.12, open: 0.5, hat: 0.35 }[v.kind] ?? 0.46);
+        const tail = span * (v.kind === 'kick' ? 0.32 : drum ? 0.125 : Math.min(0.48, ev.d * 1.18));
+        for (let j = Math.floor(x); j < Math.min(width, x + tail * 4 + 2); j++) {
+          const t = Math.max(0, j - x),
+            value = energy * Math.exp(-t / Math.max(1, tail));
+          env[j] += value * (0.76 + 0.23 * Math.cos(1.9 * t + ev.col) + 0.14 * Math.sin(t * 0.77 + j));
+          if (low) lows[j] += value;
+        }
+      }
+  }
+  const accent = side ? '#61d8ff' : '#bafa56';
+  ctx.font = '10px Consolas,monospace';
+  ctx.textBaseline = 'top';
+  for (let i = 0; i < 16; i++) {
+    const x = Math.floor(span * i);
+    ctx.fillStyle = i % 4 === 0 ? '#41474c' : '#23282e';
+    ctx.fillRect(x, 10, 1, height - 12);
+    if (i % 4 === 0) {
+      ctx.fillStyle = '#a6afb7';
+      ctx.fillText(pad(first + 1 + i / 4, 2), x + 5, 1);
+    } else ctx.fillRect(x, 3, 1, 4);
+  }
+  ctx.fillStyle = side ? '#285c78' : '#49602d';
+  ctx.fillRect(0, mid, width, 1);
+  const tint = ctx.createLinearGradient(0, mid - range, 0, mid + range);
+  tint.addColorStop(0, side ? '#c1f6ff' : '#e2ff8c');
+  tint.addColorStop(0.44, accent);
+  tint.addColorStop(0.52, side ? '#399fe1' : '#78d161');
+  tint.addColorStop(1, side ? '#6e7cfa' : '#42a46e');
+  ctx.fillStyle = tint;
+  for (let n = 0; n < width; n++) {
+    const magnitude = Math.tanh(env[n] * 0.9);
+    if (!magnitude) continue;
+    const upper = range * magnitude * (0.88 + 0.12 * Math.cos(n * 7)),
+      lower = range * magnitude * (0.78 + 0.22 * Math.cos(4.1 * n));
+    ctx.fillRect(n, mid - upper, 0.91, upper + lower);
+  }
+  ctx.fillStyle = side ? '#beeeff9c' : '#e3ffa88a';
+  for (let n = 0; n < width; n += 2) {
+    const h = range * 0.46 * Math.tanh(lows[n]) * (0.7 + 0.3 * Math.sin(n * 2.34));
+    if (h > 0) ctx.fillRect(n, mid - h, 1, 1.9 * h);
+  }
+}
+function consoleFrame() {
+  if (!deskReady) return;
+  for (const i of [0, 1]) {
+    const d = controls[i];
+    if (!$('surface').contains(d.panel)) continue;
+    const unit = playing ? (i ? R.other : R) : null;
+    for (const strip of stripView[i]) strip.meter(unit?.tracks.get(strip.key)?.meters);
+    d.level.meter(unit?.levels);
+    drawPhrase(i);
+  }
+  if ($('surface').contains($('mixer'))) $('peakDB').textContent = db(20 * Math.log10(Math.max(...peaks))) + ' dB';
+}
 /* ---------- Départ muet, sans ouvrir d’écran ni de périphérique ---------- */
 function boot() {
   initStudio();
@@ -8141,6 +11015,8 @@ function boot() {
     $('vol').oninput();
     syncFx();
   }
+  initConsole();
+  initBoards();
   canSave = true;
   if (glFailed) say('WebGL2 indisponible · aperçu simplifié, projection désactivée.', true);
   else if (warning) say(warning, true);

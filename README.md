@@ -10,8 +10,8 @@ Tripudium réunit un instrument de live coding et une régie VJ dans un seul fic
 
 1. Ouvre `index.html` dans un navigateur récent avec l’accélération graphique active. La régie démarre sans son et sans ouvrir de sortie.
 2. Baisse le **Master**, clique sur **Jouer**, puis monte progressivement le niveau en surveillant le vu-mètre stéréo. La première scène, **Impulsion**, joue en 4/4 à 134 BPM.
-3. Choisis **1 mesure** sous le code, puis clique sur **Orbite**. Le numéro de la mesure de départ apparaît dans l’éditeur. **Annuler** reste disponible jusqu’à la programmation audio du changement.
-4. Clique sur **Préparer**, choisis une miniature et une couleur. Le public garde l’image en cours. **Envoyer** lance la transition. **Annuler** abandonne la préparation.
+3. Dans **Scènes**, choisis **A** et **1 mesure**, puis clique sur **Orbite**. Le numéro de la mesure de départ apparaît dans la platine. **Annuler** reste disponible jusqu’à la programmation audio du changement.
+4. Passe à **Régie VJ**. Clique sur **Préparer**, choisis une miniature et une couleur. Le public garde l’image en cours. **Envoyer** lance la transition. **Annuler** abandonne la préparation.
 5. Vérifie **Noir** pour couper l’image, puis rétablis-la. **Échap** dans la régie coupe le son, les effets et l’éventuelle entrée d’analyse. Dans un dialogue ou en plein écran, Échap quitte d’abord ce mode.
 
 Pour travailler sur une adresse stable avec Python 3, ouvre un terminal dans le dossier qui contient `index.html` et lance le serveur local.
@@ -22,9 +22,43 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Ouvre [la régie locale](http://127.0.0.1:8000/). Utilise de préférence cette adresse pour les autorisations du navigateur et les périphériques. Sauvegarde ton set avant de changer de navigateur, de port ou de passer du fichier local au serveur.
 
+## Surfaces de contrôle
+
+Les onglets changent la disposition de la régie pendant la lecture. Les deux platines, l’enregistrement et les projections continuent à tourner. Masquer un module ne coupe pas son signal.
+
+| Surface | Usage |
+| --- | --- |
+| Mix live | Mixer deux banques de huit pistes, surveiller le master et préparer les scènes |
+| Composition | Écrire le code de A, régler une tranche et tester une scène |
+| Performance | Déclencher les instruments, couper et isoler les pistes, agir sur les effets audio et vidéo |
+| Régie VJ | Agrandir le moniteur, préparer le prochain visuel et gérer les transitions |
+
+### Construire une surface
+
+1. Clique sur **+**, choisis une disposition de départ ou **Master seul**, puis donne un nom à la surface. Pour adapter une surface existante, choisis **Modifier la surface**.
+2. **+ Module** ajoute une platine, le master, les scènes, l’éditeur, la vidéo, les pads, une tranche ou les effets. Choisis sa position dans le menu avant de l’ajouter. La croix d’un module le masque.
+3. Déplace un titre vers le centre d’un autre module pour les échanger, vers un côté pour les juxtaposer ou vers le haut ou le bas pour créer une rangée. Un clic sur le titre ouvre aussi une liste de positions.
+4. Tire une séparation pour ajuster les proportions. Tu peux aussi sélectionner la séparation au clavier et utiliser les flèches. Un double-clic équilibre les deux côtés. La flèche de retour annule le dernier changement de disposition.
+5. **Terminer** verrouille la disposition et rend les commandes de mix accessibles. La double flèche d’un module l’agrandit temporairement. **Retour** restaure la vue complète. Sur téléphone, les modules s’empilent et les pistes défilent horizontalement.
+
+Chaque surface retient l’affectation de ses potentiomètres et la platine ciblée par les scènes. Les niveaux audio restent communs. Utilise **Ctrl / ⌘ + Alt + 1 à 9** pour rappeler les premières surfaces. Dans **MIDI**, cherche « Surface » pour les associer à un contrôleur.
+
+### Emporter uniquement sa disposition
+
+**Modifier la surface → Surface** permet de renommer, dupliquer, supprimer ou exporter la disposition active. Utilise **+ → Importer une surface** pour l’ajouter à un autre set, sans modifier la musique ni les affectations MIDI. Les dispositions sont également incluses dans l’export du set complet.
+
+Essaie [Régie 16](surfaces/Regie-16.json) avec le duo. Les deux platines occupent la rangée supérieure. Les potentiomètres règlent la réverbération de A et l’écho de B. La tranche sélectionnée, le master et les effets sont alignés en dessous. Pour obtenir les seize instruments, charge le duo séparément.
+
+### Lire et ajuster le mix
+
+- Le tracé de chaque platine représente les accents prévus sur quatre mesures à partir des motifs. Les tirages aléatoires peuvent varier. Les vu-mètres stéréo des pistes mesurent le signal sec après fader, avant le traitement de la platine. Les barres de **VOL** suivent la contribution de chaque platine après le fondu.
+- Choisis **Pan**, **Coupe-bas**, **Écho** ou **Réverb.** pour les potentiomètres de chaque banque. Fais glisser un bouton rotatif vers le haut ou la droite pour augmenter sa valeur. Maintiens **Maj** dès le début du geste pour un réglage fin. Les flèches fonctionnent aussi. Un double-clic revient à la valeur de départ.
+- Un clic sur le nom d’une piste affiche ses paramètres dans le module **Tranche** ou ouvre ses réglages complets. Les boutons **M**, **S** et **casque** permettent respectivement de couper, isoler et préécouter la piste.
+- Le sélecteur **A/B** de **Scènes** cible la platine pour le lancement, les raccourcis et la sauvegarde. Le programme en cours de B est sauvegardé avec son mix et son tempo écrit. A conserve son propre brouillon et pilote le tempo général.
+
 ## Studio audio
 
-**Essai rapide** — Dans le mixeur, clique sur **Studio → Composer → Charger A + B · Duo 8 + 8**. Les deux programmes en cours sont remplacés, les six emplacements de scène sont conservés. Choisis **Boucle manuelle** avant le chargement pour garder la main. Le duo joue en la dorien à 128 BPM.
+**Essai rapide** — Dans **Composer** ou **Studio → Composer**, choisis **Boucle manuelle**, puis **Charger A + B · Duo 8 + 8**. Les deux programmes en cours sont remplacés, les six emplacements de scène sont conservés. Le duo joue en la dorien à 128 BPM. Ferme le Studio pour retrouver la surface de mix.
 
 1. Place le fondu à gauche et clique sur **Jouer**. A joue un thème deep house. La platine B, calée sur la même horloge, prépare une relance techno.
 2. Baisse les graves de B puis amène progressivement le fondu au centre sur huit mesures. Au premier temps de la phrase suivante, remonte les graves de B en baissant ceux de A. Termine le fondu vers B. Les faders, le filtre et l’égaliseur restent indépendants.
@@ -112,7 +146,8 @@ Les six emplacements contiennent des arrangements modifiables. Le numéro de sc�
 | Ctrl ou ⌘ + Entrée | Évaluer le brouillon |
 | Ctrl ou ⌘ + . | Démarrer ou arrêter |
 | Ctrl ou ⌘ + M | Couper ou rétablir la voix à la ligne du curseur |
-| Alt + 1 à 6 | Préparer ou déclencher une scène selon le transport |
+| Alt + 1 à 6 | Lancer une scène sur la platine sélectionnée dans Scènes |
+| Ctrl ou ⌘ + Alt + 1 à 9 | Rappeler une surface |
 | ← et → hors saisie | Parcourir les visuels |
 | B hors saisie | Basculer le noir général, y compris depuis une sortie |
 | Double-clic ou F dans une sortie | Basculer le plein écran de cette fenêtre |
@@ -218,5 +253,7 @@ Les anciens sets sont acceptés. Un nouvel import restaure les phrases en boucle
 Les permissions audio et MIDI, les fenêtres publiques, les mires, l’enregistrement et la lecture ne se réactivent pas automatiquement au chargement. Rouvre les sorties et vérifie chaque liaison à la balance.
 
 ## Vérification du moteur
+
+Lance `node tests/surfaces.cjs` pour vérifier les seize tranches, le déplacement et le redimensionnement des modules en cours de lecture, l’import et l’export des dispositions, la sauvegarde de B et l’affichage sur sept largeurs d’écran.
 
 La commande `node tests/audio.cjs` demande Chrome et `playwright-core` pour le développement. Elle vérifie les arrangements, les contrôles MIDI simulés, la compatibilité des sessions et rend le master et le casque hors ligne pour vérifier leur séparation. Sous Windows, `Tripudium.cmd --test` vérifie aussi le protocole du pont, dont le format des blocs audio.

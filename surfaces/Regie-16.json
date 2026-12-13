@@ -1,0 +1,45 @@
+{
+  "format": "tripudium-surface",
+  "version": 1,
+  "surface": {
+    "name": "Régie 16",
+    "icon": "layout",
+    "layers": [
+      "space",
+      "echo"
+    ],
+    "target": 1,
+    "rows": [
+      {
+        "h": 72,
+        "cells": [
+          {
+            "id": "deckA",
+            "w": 50
+          },
+          {
+            "id": "deckB",
+            "w": 50
+          }
+        ]
+      },
+      {
+        "h": 28,
+        "cells": [
+          {
+            "id": "channelFX",
+            "w": 32
+          },
+          {
+            "id": "mixer",
+            "w": 36
+          },
+          {
+            "id": "soundFX",
+            "w": 32
+          }
+        ]
+      }
+    ]
+  }
+}
