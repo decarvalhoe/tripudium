@@ -78,6 +78,14 @@ async function main() {
             check(pair[item.side].P.offset === item.start, 'local phase');
             if (blending) {
               transitions.add(item.blend);
+              if (item.blend === 'vinyl') {
+                const front = b - item.start < 8 ? out.side : item.side;
+                check(pair[front].mix.bass.db - pair[1 - front].mix.bass.db >= 7, 'vinyl bass doubling');
+                check(pair[1 - front].mix.chank.hp >= 300, 'vinyl chord separation');
+                const opening = mixFrame(run, item.start), middle = mixFrame(run, item.start + 8);
+                check(opening.filter[item.side] < -0.45 && middle.filter[item.side] > -0.02, 'filter sweep');
+                check(Math.max(...middle.low) >= -3.02, 'vinyl low end');
+              }
               if (item.blend === 'reply') {
                 const front = b - item.start < 8 ? out.side : item.side;
                 const back = 1 - front;
@@ -121,7 +129,7 @@ async function main() {
             check(loop.entries.length <= list.tracks.length * 2, 'unbounded history');
           }
         }
-      check(['long', 'swap', 'filter', 'dub', 'reply'].every(type => transitions.has(type)) && original === live.code && !playing, 'plan side effect');
+      check(['long', 'swap', 'filter', 'dub', 'reply', 'vinyl'].every(type => transitions.has(type)) && original === live.code && !playing, 'plan side effect');
       return { bars, transitions: [...transitions] };
     });
     console.log(counts);

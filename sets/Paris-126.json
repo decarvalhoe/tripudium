@@ -1,0 +1,39 @@
+{
+  "bpm": 126,
+  "length": 64,
+  "tracks": [
+    {
+      "style": "parisCut",
+      "seed": 468089,
+      "root": "a",
+      "mode": "dorian",
+      "energy": 2,
+      "blend": "vinyl",
+      "feel": 63,
+      "swing": 22,
+      "variation": 3
+    },
+    {
+      "style": "parisCut",
+      "seed": 504684,
+      "root": "a",
+      "mode": "dorian",
+      "energy": 3,
+      "blend": "vinyl",
+      "feel": 64,
+      "swing": 20,
+      "variation": 3
+    },
+    {
+      "style": "parisCut",
+      "seed": 906886,
+      "root": "d",
+      "mode": "minor",
+      "energy": 2,
+      "blend": "vinyl",
+      "feel": 64,
+      "swing": 22,
+      "variation": 3
+    }
+  ]
+}

@@ -6,6 +6,7 @@ Les huit styles d’origine restent disponibles. Chaque étude ajoute un parcour
 | --- | --- | --- |
 | 01 · București, minimal deep et dub | [4 min 08](https://decarvalhoe.github.io/tripudium/?ecoute=roDub) · [58 min 50](https://decarvalhoe.github.io/tripudium/?ecoute=roDub&long=1) | Rendu court et deux passages de basse écoutés, parcours long vérifié par programme |
 | 02 · London · 2-step soul | [4 min 51](https://decarvalhoe.github.io/tripudium/?ecoute=ldnSoul) · [28 min 07](https://decarvalhoe.github.io/tripudium/?ecoute=ldnSoul&long=1) | Deux relais écoutés, 928 mesures de parcours long vérifiées |
+| 03 · Paris · disco filtrée | [5 min 05](https://decarvalhoe.github.io/tripudium/?ecoute=parisCut) · [28 min 57](https://decarvalhoe.github.io/tripudium/?ecoute=parisCut&long=1) | Refrain, break et transitions écoutés, 912 mesures de parcours long vérifiées |
 
 La première série vise seize études. L’ordre de travail privilégie des pratiques de club distinctes. Les références servent à dégager des contraintes de jeu. Les notes, les timbres et les réglages sont des propositions originales. Aucune piste de référence n’est importée, aucune mesure audio n’est attribuée aux disques cités.
 
@@ -49,3 +50,23 @@ Choisir **London · 2-step soul**, graine **919** dans **Composer**. Comparer *C
 
 - [Plan court](sets/London-132.json), graine **1999** à 132 BPM. Les relais commencent vers 1 min 27 et 2 min 55. Le changement d’appui arrive vers 1 min 42 puis 3 min 09. Le premier reste en fa mineur. Le suivant passe en si bémol mineur. Après écoute du premier rendu, le piano a gagné en présence, les formants aigus ont été atténués et l’attaque des deux graves a été revue. Les syllabes restent nettement électroniques.
 - `node tests/studies.cjs ldnSoul - london.wav` rend 160 mesures. Sur le WAV stéréo de 291,04 s à 48 kHz, la mesure EBU R128 donne −16,2 LUFS intégrés, une crête vraie de −3,2 dBTP et une plage de dynamique de 2,8 LU. Sur les 128 graines du test de composition, 116 motifs, 49 progressions et 44 empreintes de basse distinctes ont été relevés. Le parcours long déroule huit titres de 128 mesures avec sept chevauchements. Le test le parcourt par programme. Les extraits écoutés proviennent du rendu court sur Chrome, sans FLX4 physique ni écoute de salle.
+
+## 03 · Paris, disco filtrée de 1997 à 2000
+
+### Repères
+
+- [Stardust, *Music Sounds Better With You*, MusicRadar](https://www.musicradar.com/news/how-stardust-made-music-sounds-better-with-you-and-why-it-was-their-only-release). La répartition entre boucle, boîte à rythmes, basse et piano électrique discret permet de garder un motif audible longtemps. Ici la guitare reprend un dessin rythmique de deux mesures. Les accords changent au-dessous et la brillance évolue sur huit à trente-deux mesures.
+- [Alan Braxe et Fred Falke, *Intro*, MusicRadar](https://www.musicradar.com/music-tech/alan-braxe-fred-falke-intro). Retenir une basse que l’on peut fredonner et une boucle qui change de couleur avec le phaser. [Braxe explique à Speakhertz](https://speakhertz.com/9675/alan-braxe-artist) que le compresseur travaillait habituellement sur le bus du mix. Tripudium combine la compression du master et une baisse brève du niveau des instruments au passage du kick. Ce réglage est propre au moteur.
+- [Cassius, *Essential Mix* du 31 janvier 1999, The End, Londres](https://www.mixesdb.com/w/199X_-_Cassius_%40_The_End%2C_London_%28Essential_Mix%2C_1999-01-31%29). Dans le relevé du set, l’acapella de *Friend of Mine* de Kelly Price se poursuit à l’entrée de *Venus* de Cheek vers 12 min 36. Ici la guitare joue le rôle du fil conducteur entre les deux platines.
+
+### Geste de jeu
+
+Dans **Composer**, choisir **Paris · disco filtrée**, graine **707**, et comparer *Reflet*, *Sous le filtre*, *Plein jour* et *Découpe*. Le signal de corde pincée est calculé dans le navigateur et réutilisé à différentes hauteurs. Sur la piste *chank*, `phase` dose le phaser et `cut` déplace le filtre passe-bas. Sur *bass*, `pick` ajoute une attaque de corde au grave. Pour simplifier la boucle, couper les cordes de *satin*, puis les rétablir au refrain. La piste *tine* conserve une assise harmonique pendant le break.
+
+Sur **Sillon · 16**, préécouter la boucle entrante. Ouvrir le filtre pendant huit mesures puis faire passer le grave sur le premier temps de la phrase suivante. La guitare sortante laisse une répétition filtrée. En prenant la main avec **M**, on peut prolonger la superposition puis relancer par **Maj + M**.
+
+### Essai reproductible
+
+- [Plan court](sets/Paris-126.json), graine **1998**, 126 BPM. Les entrées commencent vers 1 min 31 et 3 min 03. Au premier relais, à 1 min 47, la tonique reste en la dorien. Au second, à 3 min 18, le set passe en ré mineur. Le break du deuxième titre dégage les accords vers 2 min 32. Le premier essai différenciait peu le couplet du refrain. Le rendu retenu espace les appels et ajoute des réponses harmonisées plus longues au refrain.
+- `node tests/studies.cjs parisCut - paris.wav` rend 160 mesures. WAV 48 kHz de 304,90 s, −15,3 LUFS intégrés, crête vraie de −3,3 dBTP et plage de dynamique de 2,5 LU. Les 128 graines vérifiées ont fourni 124 motifs, 62 progressions et 24 empreintes rythmiques de basse. Le parcours long vérifié par programme compte huit titres de 128 mesures.
+- Le contrôle sur huit canaux isole les attaques avant le master. Il complète l’écoute des extraits stéréo du set court. Les essais n’incluent pas une exécution intégrale du parcours long sur la FLX4 physique.
