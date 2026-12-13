@@ -91,6 +91,35 @@ const path = require('node:path'),
       };
     });
     console.log(stats);
+    // Simulate the hardware messages at the real route tempo after the measured transition.
+    const held = await page.evaluate(() => {
+      const control = (...data) => midiMessage({ data, target: { name: 'DDJ-FLX4' } });
+      const seed = deckB.origin.recipe.seed;
+      control(145, 88, 127);
+      const before = cross;
+      control(182, 31, 0);
+      if (isDirecting() || cross !== before || !playing) throw Error('pickup jump');
+      control(182, 31, Math.round(before * 127));
+      control(182, 31, 92);
+      if (showRun.resumeIndex !== 1 || Math.abs(cross - 92 / 127) > 0.0001) throw Error('manual fader');
+      const info = resumeSource(showRun);
+      control(145, 96, 127);
+      if (!showRun.join?.continuing || showRun.entries[0].side !== 1 || !isDirecting())
+        throw Error('manual takeover');
+      return { until: showRun.join.until, age: info.offset, seed };
+    });
+    await page.waitForFunction(until => curBar >= until && cross > 0.99, held.until, {
+      timeout: Math.ceil(2400000 / settings.bpm) + 4500
+    });
+    const resumed = await page.evaluate(() => [
+      deckB.origin.recipe.seed,
+      deckB.age,
+      live.origin?.index,
+      masterSide(),
+      playing
+    ]);
+    assert.deepEqual(resumed, [held.seed, held.age, 2, 1, true]);
+    console.log('OK · simulated FLX4, next phrase on B, title 3 ready on A', held);
     await page.click('#play');
     assert.deepEqual(errors, []);
     assert.deepEqual(

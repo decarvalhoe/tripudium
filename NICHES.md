@@ -13,6 +13,7 @@ Les huit styles d’origine restent disponibles. Chaque étude ajoute un parcour
 | 07 · Gauteng · private school | [4 min 34](https://decarvalhoe.github.io/tripudium/?ecoute=gauteng) · [65 min 09](https://decarvalhoe.github.io/tripudium/?ecoute=gauteng&long=1) | Entrée du log drum et deux relais écoutés, 8 346 frappes et 1 824 mesures du set long contrôlées |
 | 08 · San Juan · perreo 2004 | [7 min 29](https://decarvalhoe.github.io/tripudium/?ecoute=sanJuan) · [41 min 11](https://decarvalhoe.github.io/tripudium/?ecoute=sanJuan&long=1) | Deux coupes écoutées, 3 360 accents et deux bascules VJ contrôlés, 968 mesures vérifiées |
 | 09 · Vienne · dub downtempo | [7 min 16](https://decarvalhoe.github.io/tripudium/?ecoute=vienna) · [41 min 27](https://decarvalhoe.github.io/tripudium/?ecoute=vienna&long=1) | Deux fondus écoutés, 372 accords à l’envers et 912 mesures de parcours long vérifiés |
+| 10 · Detroit · techno bass | [5 min 11](https://decarvalhoe.github.io/tripudium/?ecoute=detroit) · [28 min 28](https://decarvalhoe.github.io/tripudium/?ecoute=detroit&long=1) | Deux passages écoutés, 26 754 attaques graves et 968 mesures du parcours long vérifiées |
 
 La première série vise seize études. L’ordre de travail privilégie des pratiques de club distinctes. Les références servent à dégager des contraintes de jeu. Les notes, les timbres et les réglages sont des propositions originales. Aucune piste de référence n’est importée, aucune mesure audio n’est attribuée aux disques cités.
 
@@ -203,3 +204,25 @@ L’entrée **Chute · 16** amène les aigus pendant huit mesures, inverse les r
 - Sur 128 graines, 128 motifs, 53 progressions et 25 placements de basse dans la mesure témoin. Sur douze tonalités, `node tests/reel.cjs` vérifie 372 accords inversés, 768 positions de caisse claire en double temps et 336 à la pulsation lente. Quatre notes isolées sont rendues dans les deux sens. Le rapport de lecture du kick reste stable sur cinq tempos de 70 à 190 BPM.
 - `node tests/studies.cjs vienna` contrôle les huit titres du parcours de 912 mesures, soit 41 min 27. Écoute d’extraits du court et contrôle programmatique du long. Reprise FLX4 simulée par messages MIDI.
 - Sur le fondu complet lancé par **Avancer**, `node tests/transport.cjs vienna` a compté 382 attaques sur A et 323 sur B. Aucune attaque omise, doublée ou tardive sur cet essai en temps réel dans Chrome. Marge minimale de programmation de 170,5 ms sur cette machine. La mesure s’arrête à la programmation Web Audio et exclut la latence physique.
+
+## 10 · Detroit, techno bass de Direct Beat
+
+### Repères
+
+- [Entretien de Tommy Hamilton, AUX 88, chez Elektron](https://www.elektron.se/kulture/aux-88). Le séquençage, le travail à la MPC et la création de timbres propres sont au cœur de sa méthode. [Keith Tucker chez Ralph Lawson](https://www.ralphlawson.co.uk/interviews/2020/9/8/keith-tucker) raconte les premiers concerts joués à la main avec les synthés et une boîte à rythmes, puis la circulation du terme *techno bass* au milieu des années 1990. Les deux façons de jouer coexistent dans cette étude.
+- [AUX 88, *Electro Boogie*, liste du mix](https://musicbrainz.org/release/7f6daf41-59f9-4ca2-b953-f0f44ac9f721). *Electro/Techno* dans la version Microknox ouvre sur *Direct Drive*. [La critique d’Exclaim!](https://exclaim.ca/music/article/aux_88-electro_boogie) rapproche la noirceur d’*Erase the Time* de DJ K-1 et de *Bubblemetropolis* de Drexciya, et relève les percussions d’Underground Resistance. Ici, le retrait des aigus pendant la section **Circuit ouvert** donne de la place aux synthés avant le retour de la batterie.
+- [Programmation électro classique, MusicRadar](https://www.musicradar.com/how-to/how-to-program-a-classic-electro-drum-track) décrit la grille droite, le placement de la grosse caisse autour de la caisse claire et l’accentuation limitée. La régie choisit 136 BPM, deux intensités de charleston et des fins de phrase plus libres. La hauteur de la grosse caisse est choisie en fonction de l’accord.
+
+### Jouer et mixer
+
+- **Composer**, graine **313**, fa mineur, swing et toucher à zéro pour démarrer. Sur les seize pas numérotés de 0 à 15, la caisse claire occupe 4 et 12. Les coups de grosse caisse et la basse se partagent les autres positions. Les durées sont recalculées à chaque nouvelle phrase pour laisser respirer le grave.
+- Sur `kick`, `boom` dose la résonance et `punch` la frappe. Sur `bass`, `motor` règle la présence de la dent de scie et de l’onde carrée au-dessus du sinus. Coupe la piste `prism` pour isoler les réponses entre `fm` et `cipher`. Les six bandes de la voix robotique changent d’enveloppe selon `color`. Ce sont des sons articulés, sans paroles. `zap` ponctue les fins de phrase dans la largeur stéréo.
+- **Duel · 8** imprime trois mouvements brefs de fondu de chaque côté du passage central. Le croisement ne se fait qu’une fois pour conserver le suivi vidéo. Prends la main avec **M** ou le fader en rattrapant sa position. **Maj + M** revient au pilotage automatique.
+
+### Essai reproductible
+
+- [Plan court](sets/Detroit-136.json), graine **1999**, sol, sol puis ré mineur. Les reprises vers 1 min 46 et 3 min 25 laissent entendre le trait de synthé puis la batterie de l’autre platine. Après la première écoute, j’ai remonté le registre de la voix de synthèse, décalé sa réponse et ajouté une harmonique brève au kick pour faciliter son écoute sur de petites enceintes.
+- WAV stéréo 48 kHz de 5 min 11, −14,5 LUFS intégrés, crête vraie −3,2 dBTP, plage de sonie 2,8 LU. Sur 128 graines, 126 motifs, 79 progressions et 27 positions rythmiques distinctes de la basse sur la mesure témoin.
+- Sur douze tonalités, `node tests/motor.cjs` vérifie 26 754 attaques graves. La plus petite marge entre la fin programmée d’un son grave et l’attaque suivante est de 4,2 ms à l’intérieur d’une platine. Les essais couvrent 136 BPM en grille droite et 70 et 190 BPM avec 65 % de swing. Sur trois kicks rendus isolément, le corps est mono et revient à 41,2, 55 et 73,4 Hz.
+- `node tests/studies.cjs detroit` contrôle les huit titres sur 968 mesures, soit 28 min 28. Écoute d’extraits du court et vérification structurelle du long. Reprise FLX4 simulée, sans essai physique.
+- Dans Chrome à 136 BPM, `node tests/transport.cjs detroit` compte 189 attaques sur A et 130 sur B sans oubli, doublon ni retard pendant le fondu. Après les messages de contrôle, B a poursuivi le deuxième titre à sa mesure 17 et A a préparé le troisième. Une seule bascule du côté dominant sur la courbe testée dans les deux sens.

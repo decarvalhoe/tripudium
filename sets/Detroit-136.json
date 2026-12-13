@@ -1,0 +1,39 @@
+{
+  "bpm": 136,
+  "length": 64,
+  "tracks": [
+    {
+      "style": "detroit",
+      "seed": 989945,
+      "root": "g",
+      "mode": "minor",
+      "energy": 2,
+      "blend": "duel",
+      "feel": 0,
+      "swing": 0,
+      "variation": 3
+    },
+    {
+      "style": "detroit",
+      "seed": 251358,
+      "root": "g",
+      "mode": "minor",
+      "energy": 3,
+      "blend": "duel",
+      "feel": 0,
+      "swing": 0,
+      "variation": 3
+    },
+    {
+      "style": "detroit",
+      "seed": 134167,
+      "root": "d",
+      "mode": "minor",
+      "energy": 3,
+      "blend": "duel",
+      "feel": 0,
+      "swing": 0,
+      "variation": 3
+    }
+  ]
+}

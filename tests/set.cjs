@@ -78,6 +78,18 @@ async function main() {
             check(pair[item.side].P.offset === item.start, 'local phase');
             if (blending) {
               transitions.add(item.blend);
+              if (item.blend === 'duel') {
+                const deck = item.side;
+                let switches = 0, prior = false;
+                for (let k = 0; k <= 512; k++) {
+                  const m = mixFrame(run, item.start + k / 64);
+                  const f = deck ? m.cross : 1 - m.cross;
+                  if (prior !== (f >= 0.5)) switches++;
+                  prior = f >= 0.5;
+                  check(Math.max(...m.low) >= -3.02, 'duel bass');
+                }
+                check(switches === 1 && item.span === 8, 'duel focus');
+              }
               if (item.blend === 'tape') {
                 const active = b - item.start < 8 ? out.side : item.side;
                 const a = pair[active].mix, other = pair[1 - active].mix;
@@ -174,7 +186,7 @@ async function main() {
             check(loop.entries.length <= list.tracks.length * 2, 'unbounded history');
           }
         }
-      check(['long', 'swap', 'filter', 'dub', 'reply', 'vinyl', 'splice', 'drop', 'piano', 'corte', 'tape'].every(type => transitions.has(type)) && original === live.code && !playing, 'plan side effect');
+      check(['long', 'swap', 'filter', 'dub', 'reply', 'vinyl', 'splice', 'drop', 'piano', 'corte', 'tape', 'duel'].every(type => transitions.has(type)) && original === live.code && !playing, 'plan side effect');
       return { bars, transitions: [...transitions] };
     });
     console.log(counts);
