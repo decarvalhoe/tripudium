@@ -1,0 +1,39 @@
+{
+  "bpm": 108,
+  "length": 64,
+  "tracks": [
+    {
+      "style": "nyDub",
+      "seed": 896398,
+      "root": "f",
+      "mode": "dorian",
+      "energy": 2,
+      "blend": "dubplate",
+      "feel": 70,
+      "swing": 14,
+      "variation": 3
+    },
+    {
+      "style": "nyDub",
+      "seed": 372570,
+      "root": "f",
+      "mode": "dorian",
+      "energy": 3,
+      "blend": "dubplate",
+      "feel": 70,
+      "swing": 13,
+      "variation": 3
+    },
+    {
+      "style": "nyDub",
+      "seed": 637789,
+      "root": "a#",
+      "mode": "dorian",
+      "energy": 2,
+      "blend": "dubplate",
+      "feel": 60,
+      "swing": 18,
+      "variation": 3
+    }
+  ]
+}

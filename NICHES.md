@@ -14,6 +14,7 @@ Les huit styles d’origine restent disponibles. Chaque étude ajoute un parcour
 | 08 · San Juan · perreo 2004 | [7 min 29](https://decarvalhoe.github.io/tripudium/?ecoute=sanJuan) · [41 min 11](https://decarvalhoe.github.io/tripudium/?ecoute=sanJuan&long=1) | Deux coupes écoutées, 3 360 accents et deux bascules VJ contrôlés, 968 mesures vérifiées |
 | 09 · Vienne · dub downtempo | [7 min 16](https://decarvalhoe.github.io/tripudium/?ecoute=vienna) · [41 min 27](https://decarvalhoe.github.io/tripudium/?ecoute=vienna&long=1) | Deux fondus écoutés, 372 accords à l’envers et 912 mesures de parcours long vérifiés |
 | 10 · Detroit · techno bass | [5 min 11](https://decarvalhoe.github.io/tripudium/?ecoute=detroit) · [28 min 28](https://decarvalhoe.github.io/tripudium/?ecoute=detroit&long=1) | Deux passages écoutés, 26 754 attaques graves et 968 mesures du parcours long vérifiées |
+| 11 · New York · boogie dub | [5 min 56](https://decarvalhoe.github.io/tripudium/?ecoute=nyDub) · [33 min 47](https://decarvalhoe.github.io/tripudium/?ecoute=nyDub&long=1) | Deux relais écoutés, 144 anticipations piano et basse et 912 mesures du parcours long contrôlées |
 
 Les nouveaux parcours d’une étude réservent huit noms distincts sur huit titres consécutifs. Si un titre devait réapparaître, le générateur avance la graine de ce morceau. Un parcours long régénéré peut donc différer d’une ancienne version. Les fichiers JSON existants conservent leurs graines et les démos courtes restent identiques. La frise donne le nom dès que la place le permet et les deux platines annoncent les premiers titres avant le départ.
 
@@ -230,3 +231,24 @@ L’entrée **Chute · 16** amène les aigus pendant huit mesures, inverse les r
 - Sur douze tonalités, `node tests/motor.cjs` vérifie 26 754 attaques graves. La plus petite marge entre la fin programmée d’un son grave et l’attaque suivante est de 4,2 ms à l’intérieur d’une platine. Les essais couvrent 136 BPM en grille droite et 70 et 190 BPM avec 65 % de swing. Sur trois kicks rendus isolément, le corps est mono et revient à 41,2, 55 et 73,4 Hz.
 - `node tests/studies.cjs detroit` contrôle les huit titres sur 968 mesures, soit 28 min 28. Écoute d’extraits du court et vérification structurelle du long. Reprise FLX4 simulée, sans essai physique.
 - Dans Chrome à 136 BPM, `node tests/transport.cjs detroit` compte 189 attaques sur A et 130 sur B sans oubli, doublon ni retard pendant le fondu. Après les messages de contrôle, B a poursuivi le deuxième titre à sa mesure 17 et A a préparé le troisième. Une seule bascule du côté dominant sur la courbe testée dans les deux sens.
+
+## 11 · New York, boogie dub à 108 BPM
+
+### La face B sur le disque qui tourne
+
+- [Leroy Burgess chez Bandcamp](https://daily.bandcamp.com/lists/leroy-burgess-disco-story) situe son boogie de Harlem entre 95 et 110 BPM et raconte la fabrication de *Let’s Do It* de Convertion. Sur le LP de Logg de 1981, comparer *I Know You Will* et *You’ve Got That Something*, mixés par Larry Levan. Chercher ce que les claviers peuvent laisser à la basse. [Son entretien à la RBMA](https://www.redbullmusicacademy.com/lectures/leroy-burgess-boogie-on-burgess/) rapproche ce mouvement de la pulsation à quatre temps et de ses apports jazz et blues.
+- [François Kevorkian, conférence et écoute comparée](https://www.redbullmusicacademy.com/lectures/francois-k/) présente *Keep On* de D-Train et son dub. Il distingue le travail du maxi avec Hubert Eaves de la reconstruction qui permet de superposer des fragments à un autre disque. Dans Tripudium, ce sont deux parties instrumentales, clavinet et congas, qui jouent ce rôle.
+- Sur la [bande attribuée à Larry Levan au Paradise Garage en 1982, face B DHP 25](https://www.mixesdb.com/w/1982_-_Larry_Levan_%40_Paradise_Garage_%28DHP_7%2C_25%29), l’index place l’a cappella de Raw Silk au début, puis Fatback quinze secondes après. La liste donne l’ordre des morceaux. Elle ne décrit ni les faders ni les durées de chevauchement.
+
+### Écrire et jouer
+
+`nyDub` · graine de set **1982**, courbe en vague · dans Composer **212**, ré dorien. Les huit tranches sont grosse caisse, caisse claire, charleston, basse, piano, clavinet, cuivres et congas. Chaque changement d’accord est préparé dans le couplet par la basse et le piano sur le « et » du quatrième temps. En dorien, le piano prend la tierce, la quinte, la septième et la neuvième. Les voix se rapprochent d’un accord à l’autre. La basse donne la fondamentale. Des marches conjointes en fin de groupe remplacent certaines octaves. Le clavinet et les cuivres alternent les mesures.
+
+Dans l’éditeur, essayer `thumb .35` sur `bass`, puis `thumb .93` sur les octaves pour entendre la corde et le contact de frette. Avec `clav`, `color` déplace la différence de phase des deux prises simulées, `cut` ouvre le filtre et `width` ajoute une réponse brève dans l’aigu du côté opposé. Laisser les graves au centre. En manuel, ouvrir la piste 6 et les congas de B au-dessus de A, puis faire passer 1, 2 et 4 ensemble. Le mode **Face B** (`dubplate`) tient le fondu au tiers avant de changer de section rythmique à la neuvième mesure. Les deux retours d’écho laissent sortir le motif.
+
+### Écoute et essais
+
+- La première basse couvrait le piano. Sur le refrain de la graine 212, après baisse de la basse et du kick, renfort du piano et des cuivres et élargissement des aigus, la bande 30–110 Hz passe de 71,3 % à 62,5 % de l’énergie mesurée. Le clavinet demeure lisible dans la reprise. Le passage dub coupe la grosse caisse et fait entendre le retour du clavinet.
+- [Plan court](sets/New-York-108.json) · **5 min 56**, WAV stéréo 48 kHz au master de référence 0,795. **−15,7 LUFS** intégrés, **−3,0 dBTP**, LRA **2,8 LU**. Extraits écoutés autour de **2 min 04** et **3 min 51**. La basse réentre après la respiration de la batterie, avec un changement de fa à si bémol dorien au second relais. Le parcours long de **33 min 47** a été contrôlé par programme, sans écoute continue.
+- `node tests/boogie.cjs` vérifie 22 224 notes de basse à 70, 108 et 190 BPM dans douze tonalités, 144 accords et 144 anticipations. La plus petite marge entre relâchement et attaque est de 37,7 ms. Sur 128 graines, 128 motifs, 61 progressions et 26 rythmes de réponse dans la mesure témoin.
+- `node tests/transport.cjs nyDub` dans Chrome a compté 1 136 attaques sans retard ni omission pendant le relais avancé. Reprise par messages FLX4 simulés, maintien de la graine 372570 sur B et préparation du troisième titre sur A. Ni contrôleur physique ni diffusion de club mesurés.

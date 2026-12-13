@@ -84,6 +84,18 @@ async function main() {
             check(pair[item.side].P.offset === item.start, 'local phase');
             if (blending) {
               transitions.add(item.blend);
+              if (item.blend === 'dubplate') {
+                const entered = b >= item.start + 8;
+                const [a, bed] = (entered ? [item, out] : [out, item]).map(d => pair[d.side].mix);
+                check(item.span === 16 && a.bass.db - bed.bass.db > 21, 'Face B rhythm change');
+                check(bed.clav.hp >= 330 && bed.clav.db > bed.tine.db + 15, 'clavinet over the other record');
+                const pos = [5, 7, 8, 11].map(q => {
+                  const m = mixFrame(run, item.start + q);
+                  check(Math.max(...m.low) >= -3.02, 'Face B low shelf');
+                  return item.side ? m.cross : 1 - m.cross;
+                });
+                check(Math.abs(pos[0] - pos[1]) < 1e-6 && Math.abs(pos[2] - 0.5) < 1e-6 && pos[3] > 0.66, 'Face B hold');
+              }
               if (item.blend === 'duel') {
                 const deck = item.side;
                 let switches = 0, prior = false;
@@ -192,7 +204,7 @@ async function main() {
             check(loop.entries.length <= list.tracks.length * 2, 'unbounded history');
           }
         }
-      check(['long', 'swap', 'filter', 'dub', 'reply', 'vinyl', 'splice', 'drop', 'piano', 'corte', 'tape', 'duel'].every(type => transitions.has(type)) && original === live.code && !playing, 'plan side effect');
+      check(['long', 'swap', 'filter', 'dub', 'reply', 'vinyl', 'splice', 'drop', 'piano', 'corte', 'tape', 'duel', 'dubplate'].every(type => transitions.has(type)) && original === live.code && !playing, 'plan side effect');
       return { bars, transitions: [...transitions] };
     });
     console.log(counts);
