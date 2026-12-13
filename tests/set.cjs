@@ -53,6 +53,13 @@ async function main() {
         }
         check(rejected, 'invalid plan');
       }
+      check(
+        buildSet('twoStep', 4, 134, 64, 42, 'wave').tracks.every(t => ['garage', 'house', 'breaks'].includes(t.style)),
+        'legacy Deux temps route'
+      );
+      for (const id of Object.keys(studies)) {
+        check(setRoutes[id].pool.join() === id && styles[id] === studies[id], 'study route');
+      }
       const transitions = new Set();
       let bars = 0;
       for (const route of Object.keys(setRoutes))
@@ -71,6 +78,16 @@ async function main() {
             check(pair[item.side].P.offset === item.start, 'local phase');
             if (blending) {
               transitions.add(item.blend);
+              if (item.blend === 'reply') {
+                const front = b - item.start < 8 ? out.side : item.side;
+                const back = 1 - front;
+                check(pair[front].mix.bass.db > pair[back].mix.bass.db + 6, 'bass phrase relay');
+                check(pair[front].mix.vowel.db > pair[back].mix.vowel.db + 10, 'syllable relay');
+                for (let tick = 0; tick < 96; tick++) {
+                  const {low} = mixFrame(run, b + tick / 12);
+                  check(Math.max(...low) >= -3.02, 'relay bass dip');
+                }
+              }
               check(pair[out.side]?.P.v.length === 8 && out.side !== item.side, 'independent decks');
             }
             for (let t = b; t < b + 8; t += 0.25) {
@@ -104,7 +121,7 @@ async function main() {
             check(loop.entries.length <= list.tracks.length * 2, 'unbounded history');
           }
         }
-      check(['long', 'swap', 'filter', 'dub'].every(type => transitions.has(type)) && original === live.code && !playing, 'plan side effect');
+      check(['long', 'swap', 'filter', 'dub', 'reply'].every(type => transitions.has(type)) && original === live.code && !playing, 'plan side effect');
       return { bars, transitions: [...transitions] };
     });
     console.log(counts);

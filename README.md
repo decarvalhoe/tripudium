@@ -10,6 +10,8 @@ Tripudium réunit un instrument de live coding et une régie VJ dans un seul fic
 
 [București · deep dub, 4 min 08](https://decarvalhoe.github.io/tripudium/?ecoute=roDub) · [Version club, 58 min 50](https://decarvalhoe.github.io/tripudium/?ecoute=roDub&long=1) · [Plan à importer](sets/Bucuresti-124.json)
 
+[Écouter London · 2-step soul · 4 min 51](https://decarvalhoe.github.io/tripudium/?ecoute=ldnSoul) · [Version club, 28 min 07](https://decarvalhoe.github.io/tripudium/?ecoute=ldnSoul&long=1) · [Plan à importer](sets/London-132.json)
+
 Clique sur **Lancer le set**. Les liens d’écoute ouvrent une session temporaire, avec le master à 32 %. Exporte tes changements avant de fermer. [Retour à ta session habituelle](https://decarvalhoe.github.io/tripudium/).
 
 Le [carnet d’écoute](NICHES.md) relie chaque étude aux disques, aux entretiens, aux choix de composition et aux essais audio.
@@ -91,6 +93,7 @@ Dans **Composer** ou **Studio → Composer**, choisis **Boucle manuelle**, puis 
 | Breaks | 221 | 142 | Frappes syncopées et motif FM |
 | Downtempo | 335 | 94 | Piano électrique, notes longues et silences |
 | București · deep dub | 413 | 124 | Rim déphasé, basse courte et réponses dub |
+| London · 2-step soul | 919 | 132 | Kick brisé, basse d’orgue et syllabes synthétiques |
 
 1. Choisis le style avant tes autres réglages. Il propose un tempo, une tonalité et un swing, et libère les quatre cadenas. **Suivre A** copie une fois le tempo, la tonique et le mode de A.
 2. **Nouvelle idée** change la graine. Un cadenas conserve l’écriture d’une famille lors de ce tirage. Pour changer seulement la basse, clique sur **Basse** dans **Réécrire**. **Annuler** retrouve la version précédente après un tirage ou une édition de notes. Les degrés de basse et de mélodie suivent les accords même lorsque leurs rythmes sont conservés.
@@ -151,9 +154,10 @@ Ouvre **Set live** dans la barre des surfaces ou dans le Studio. Le moteur local
 | Fondu | 16 mesures | Fondu progressif entre les deux platines |
 | Filtre | 8 mesures | Ouverture du filtre de la platine entrante et retrait des graves de la sortante |
 | Basses | 8 mesures | Bascule plus rapide du fondu au centre |
+| Réponse | 16 mesures | Le piano et les syllabes de la première platine appellent la réponse de la seconde au bout de huit mesures |
 | Dub | 32 mesures | Les percussions, les accords et les graves passent le relais en quatre phrases de huit mesures |
 
-Les quatre entrées échangent le grave autour du milieu du fondu. Le master et le casque restent disponibles. **REC** enregistre le résultat du mix. Le WAV de **Composer** exporte seulement la composition de cet onglet.
+Les cinq entrées échangent le grave autour du milieu du fondu. Le master et le casque restent disponibles. **REC** enregistre le résultat du mix. Le WAV de **Composer** exporte seulement la composition de cet onglet.
 
 **Reprise immédiate.** Utilise **Manuel**, **M** hors des champs de saisie ou **BEAT SYNC** sur la FLX4. Bouger le crossfader, un fader de platine, le trim, l’EQ ou le filtre suspend aussi l’agent. Les deux phrases bouclent, le fondu reste en place et les commandes physiques rattrapent les positions logicielles. Les déclenchements appris dans MIDI restent prioritaires. La préécoute, le volume du casque et le master laissent l’agent actif.
 
@@ -327,7 +331,7 @@ Les permissions audio et MIDI, les fenêtres publiques, les mires, l’enregistr
 
 ## Vérification du moteur
 
-Avec Chrome et `playwright-core`, lance `node tests/studies.cjs roDub` pour vérifier la démo, l’isolation de la session, sept largeurs d’écran et les huit titres du parcours long. Ajoute `- test.wav` pour rendre le set court à 48 kHz ou remplace le tiret par l’URL de la régie en ligne à tester. Le test utilise un master de référence à 0,795 et passe par le planificateur Web Audio.
+Avec Chrome et `playwright-core`, lance `node tests/studies.cjs roDub` pour vérifier la démo, l’isolation de la session, sept largeurs d’écran et les huit titres du parcours long. Ajoute `- test.wav` pour rendre le set court à 48 kHz ou remplace le tiret par l’URL de la régie en ligne à tester. Le test utilise un master de référence à 0,795 et passe par le planificateur Web Audio. Pour Londres, utilise `node tests/studies.cjs ldnSoul - london.wav london.json`. Le dernier argument facultatif sauvegarde le plan court.
 
 Lance `node tests/booth.cjs` pour vérifier le fondu de 32 mesures, la reprise avec une FLX4 simulée et les brouillons de A et B.
 

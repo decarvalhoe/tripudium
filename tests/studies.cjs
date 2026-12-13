@@ -1,4 +1,4 @@
-// node tests/studies.cjs [style] [URL or -] [optional output.wav]
+// node tests/studies.cjs [style] [URL or -] [optional output.wav] [optional plan.json]
 // Isolated Chrome. The render uses the same scheduler, instrument buses and fader
 // automation as the live set. No audio device, real controller or API is accessed.
 const { chromium } = require('playwright-core');
@@ -37,6 +37,7 @@ async function run() {
     assert.equal(plan.tracks.length, 3);
     assert.equal(plan.length, 64);
     assert.ok(plan.tracks.every(t => t.style === id));
+    if (process.argv[5]) require('node:fs').writeFileSync(process.argv[5], JSON.stringify(plan, null, 2) + '\n');
     await page.click('#setGo');
     await page.waitForFunction('playing&&isDirecting()&&Math.max(...peaks)>.005');
     assert.ok(await page.evaluate(() => !$('studioDlg').open && !$('livePlan').hidden));
@@ -99,6 +100,9 @@ async function run() {
     await page.goto(base);
     const dest = page.waitForEvent('download', { timeout: 420000 });
     const report = await page.evaluate(async list => {
+      // Seed only the noise and room impulse here. Keep the full two-deck mixer active.
+      const dice = seeded(list.tracks[0].seed);
+      Math.random = () => dice(16777216) / 16777216;
       loadSetList(list);
       const run = (showRun = {
         active: true,

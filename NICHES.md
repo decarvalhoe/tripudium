@@ -5,6 +5,7 @@ Les huit styles d’origine restent disponibles. Chaque étude ajoute un parcour
 | Étude | Écoute | État |
 | --- | --- | --- |
 | 01 · București, minimal deep et dub | [4 min 08](https://decarvalhoe.github.io/tripudium/?ecoute=roDub) · [58 min 50](https://decarvalhoe.github.io/tripudium/?ecoute=roDub&long=1) | Rendu court et deux passages de basse écoutés, parcours long vérifié par programme |
+| 02 · London · 2-step soul | [4 min 51](https://decarvalhoe.github.io/tripudium/?ecoute=ldnSoul) · [28 min 07](https://decarvalhoe.github.io/tripudium/?ecoute=ldnSoul&long=1) | Deux relais écoutés, 928 mesures de parcours long vérifiées |
 
 La première série vise seize études. L’ordre de travail privilégie des pratiques de club distinctes. Les références servent à dégager des contraintes de jeu. Les notes, les timbres et les réglages sont des propositions originales. Aucune piste de référence n’est importée, aucune mesure audio n’est attribuée aux disques cités.
 
@@ -29,3 +30,22 @@ Dans **Composer**, pars de la graine **413**. Verrouille la batterie, change seu
 - `node tests/studies.cjs roDub - bucaresti.wav` rend les 128 mesures utiles en stéréo à 48 kHz dans Chrome. Mesure avec `ffmpeg -i bucaresti.wav -af ebur128=peak=true -f null -` sur le WAV de travail de 247,88 s. Niveau intégré de −15,7 LUFS, crête vraie de −3,3 dBTP, plage de dynamique de 2,2 LU. Le master du banc de test est à 0,795. Les liens d’écoute démarrent à 32 %. Les bruits synthétiques peuvent légèrement varier entre deux rendus.
 - Les huit titres longs ont été générés et contrôlés sur 1 824 mesures de set, chevauchements déduits. Les 128 graines testées dans le compositeur ont donné 126 motifs mélodiques, 80 progressions et 45 empreintes rythmiques de basse sur la section testée. Cette diversité ne préjuge pas de la qualité de chaque tirage.
 - Le test de régie prend la main vers 20 % du fondu et la rend après avoir dépassé le centre. B poursuit son titre puis A accueille le suivant. Les messages FLX4 sont simulés. L’écoute porte sur des extraits du rendu court. Il reste à éprouver la durée complète en conditions de club avec le contrôleur physique et le système de diffusion.
+
+## 02 · London, 2-step soul
+
+### Repères
+
+- Dans [l’entretien de MJ Cole sur *Sincere* pour DJ Mag](https://djmag.com/features/how-mj-coles-sincere-set-stage-uk-garages-next-generation), les fragments de voix, les motifs de piano et les harmonies jazz donnent une piste pour l’écriture. Ici, un piano électrique répond à des syllabes synthétiques. Il joue moins de notes quand elles occupent le premier plan.
+- [DJ EZ et MC PSG au Summer Ball d’Exposure, Club Colosseum, Londres, 31 juillet 1999](https://www.mixesdb.com/w/1999_-_DJ_EZ_%26_MC_PSG_%26_MC_DT_%26_MC_CKP_%40_Exposure%2C_Club_Colosseum%2C_London). La liste partielle comprend *Gabriel* de Roy Davis Jr et Peven Everett, le *Rockers Dub* de *Cheque One-Two* de Sunship puis *Rewind* d’Artful Dodger avec Craig David. Retenir l’alternance entre présence de la voix et espace instrumental. Le parcours utilise ce contraste sans reproduire la sélection.
+- Le [guide de MusicRadar sur la programmation UK garage](https://www.musicradar.com/how-to/uk-garage-tutorial) propose de varier la deuxième mesure, de décaler les doubles croches et de partir d’une basse d’orgue. Sur cette grille, la grosse caisse évite de marquer les quatre temps. Les contretemps de charleston et les coups de cercle ne sont pas retardés de la même quantité.
+
+### Geste de jeu
+
+Choisir **London · 2-step soul**, graine **919** dans **Composer**. Comparer *Couplet*, *Pont* et *Refrain*. La caisse claire ancre les temps deux et quatre, la basse allonge certaines notes dans les trous du kick. Mettre *vowel* en sourdine pour un dub instrumental. Sur *bass*, le paramètre `organ` entre 0 et 1 dose les harmoniques. Sur *vowel*, `color` déplace trois résonances et `gate` raccourcit les syllabes. Aucun enregistrement de chanteur n’est utilisé.
+
+**Réponse · 16** garde l’appel sur la platine sortante pendant huit mesures. La relève de la voix et des accords a lieu au même changement de phrase que la basse. Les deux égaliseurs échangent leurs graves sur un temps. En manuel, essayer la même réponse avec **M**, le fondu au centre, puis **Maj + M** une fois la deuxième platine dominante. Le parcours historique **Deux temps** reste accessible.
+
+### Essai reproductible
+
+- [Plan court](sets/London-132.json), graine **1999** à 132 BPM. Les relais commencent vers 1 min 27 et 2 min 55. Le changement d’appui arrive vers 1 min 42 puis 3 min 09. Le premier reste en fa mineur. Le suivant passe en si bémol mineur. Après écoute du premier rendu, le piano a gagné en présence, les formants aigus ont été atténués et l’attaque des deux graves a été revue. Les syllabes restent nettement électroniques.
+- `node tests/studies.cjs ldnSoul - london.wav` rend 160 mesures. Sur le WAV stéréo de 291,04 s à 48 kHz, la mesure EBU R128 donne −16,2 LUFS intégrés, une crête vraie de −3,2 dBTP et une plage de dynamique de 2,8 LU. Sur les 128 graines du test de composition, 116 motifs, 49 progressions et 44 empreintes de basse distinctes ont été relevés. Le parcours long déroule huit titres de 128 mesures avec sept chevauchements. Le test le parcourt par programme. Les extraits écoutés proviennent du rendu court sur Chrome, sans FLX4 physique ni écoute de salle.
