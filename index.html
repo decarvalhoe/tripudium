@@ -1,329 +1,5260 @@
-<!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8">
-<title>Live algorave</title>
-<meta name="claude:search" content="A live coding music stage in French, for algorave sets. An autopilot types pattern code on screen and plays techno, electro and breakbeat in the browser while op-art visuals react. The visitor can take over, edit the code, mute voices, mutate lines and switch visuals. Similar to TidalCycles or Strudel mini-notation.">
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112,400..800&display=swap">
+<meta name="theme-color" content="#101113">
+<title>Tripudium — Régie live</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23bcfa55' d='M0 25l7-18h6L6 25zm9 0l7-18h6l-7 18zm9 0l7-18h6l-7 18z'/%3E%3C/svg%3E">
 <style>
-:root{color-scheme:dark;--a:#ff3b1f;--b:#12080a;--c:#fff}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--b);color:#fff;font:400 14px/1.5 "Martian Mono",ui-monospace,Consolas,monospace;font-stretch:87%;overflow:hidden;display:flex;flex-direction:column}
-#cv{position:fixed;inset:0;width:100%;height:100%}
-header,main,footer{position:relative}
-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:14px 16px 0}
-h1,#pos{background:#0a0a0a;margin:0;padding:8px 12px}
-h1{font-size:clamp(20px,3.4vw,36px);line-height:1.1;font-weight:800;font-stretch:112%}
-#pos{font-variant-numeric:tabular-nums;text-align:right}
-#beats{display:flex;gap:4px;margin-top:6px}#beats i{flex:1;height:8px;background:#444}#beats i.on{background:var(--a)}
-main{flex:1;overflow-y:auto;margin:14px 0;padding:0 16px}
-#ed{display:grid;max-width:1240px;min-height:100%}
-#ed>*{grid-area:1/1;margin:0;border:0;padding:4px 0 40px;font:500 clamp(16px,1.75vw,23px)/1.75 "Martian Mono",ui-monospace,Consolas,monospace;font-stretch:87%;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;letter-spacing:0;tab-size:2;font-variant-ligatures:none}
-#hl{pointer-events:none}
-#hl .l{background:#0a0a0a;box-shadow:6px 0 #0a0a0a,-6px 0 #0a0a0a;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:3px 0}
-#hl .bad{text-decoration:underline wavy #ff6a5a}
-#hl b{font-weight:800;color:#fff}#hl .p{color:#ffe27a}#hl .k{color:#9fd0ff}#hl .n{color:#fff}#hl .m{color:#a9a9a9}
-#hl .p span{border-radius:2px}
-#hl u{text-decoration:none;display:inline-block;width:.6em;height:1.15em;margin-right:-.6em;vertical-align:text-bottom;background:var(--a);mix-blend-mode:normal;opacity:.85}
-textarea{background:none;color:transparent;caret-color:#fff;resize:none;outline:0;overflow:hidden;width:100%;height:100%}
-textarea::selection{background:#ffffff55}
-footer{background:#0a0a0a;padding:10px 16px max(12px,env(safe-area-inset-bottom,0px))}
-#msg{min-height:21px;margin:0 0 8px}#msg.err{color:#ff8d7d}
-#chips,#ctl{display:flex;flex-wrap:wrap;gap:8px}
-#chips{margin-bottom:10px}
-button,select{font:600 14px/1.2 inherit;font-family:inherit;font-stretch:87%;min-height:44px;padding:8px 13px;border:0;border-radius:3px;background:#2b2b2b;color:#fff;cursor:pointer}
-select{font-size:16px;max-width:100%}
-button:hover{background:#444}
-:is(button,select,input):focus-visible,#ed:focus-within{outline:3px solid #fff;outline-offset:2px}#ed:focus-within{outline:0}
-button.go{background:var(--a);color:var(--go,#111);font-weight:800}
-button[aria-pressed=true]{background:#fff;color:#0a0a0a}
-#chips button{position:relative;overflow:hidden;min-width:64px}
-#chips button.off{color:#9a9a9a;text-decoration:line-through;background:#191919}
-#chips i{position:absolute;left:0;bottom:0;height:5px;width:100%;background:var(--a);transform:scaleX(0);transform-origin:left}
-label{display:flex;align-items:center;gap:8px}input[type=range]{accent-color:var(--a);width:110px;height:44px}
-#gate{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;padding:16px;text-align:center}
-#gate button{font-size:clamp(20px,4vw,34px);padding:.8em 1.2em;box-shadow:0 0 0 8px #0a0a0a}
-#gate p{margin:0;background:#0a0a0a;padding:8px 12px;max-width:52ch}
-[hidden]{display:none!important}
-dialog{background:#fff;color:#111;border:0;width:min(820px,calc(100% - 24px));max-height:88vh;overflow:auto;padding:22px;line-height:1.6}
-dialog::backdrop{background:#000a}
-dialog h2{margin:0 0 10px;font-size:22px}dialog h3{margin:20px 0 6px;font-size:16px}dialog p{margin:6px 0}
-dl{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:5px 14px;margin:0}dt{font-weight:700;overflow-wrap:anywhere}dd{margin:0}
-dialog button{color:#fff;background:#111;margin-top:18px}
-@media(max-width:600px){dl{grid-template-columns:minmax(0,1fr)}dd{margin-bottom:6px}#ctl button{padding:8px 10px}#vl{display:none}#chips,#ctl{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:3px 16px}#chips>*,#ctl>*{flex:none}#chips{margin-bottom:4px}}
-</style></head><body>
-<canvas id="cv" aria-hidden="true"></canvas>
-<header><h1>Live algorave</h1><div id="pos"><span id="bar">mesure 1</span><div id="beats"><i></i><i></i><i></i><i></i></div></div></header>
-<main><div id="ed"><pre id="hl" aria-hidden="true"></pre><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code du live"></textarea></div></main>
-<footer><p id="msg" role="status">Clique dans le code pour prendre la main.</p><div id="chips" aria-label="Voix, cliquer pour couper"></div>
-<div id="ctl"><button id="play" class="go">Lancer</button><button id="run" title="Ctrl+Entrée">Évaluer</button><button id="auto" aria-pressed="true">Autopilote</button><button id="mut" title="Modifier une ligne au hasard">Varier</button><button id="undo">Revenir</button><select id="pre" aria-label="Charger un morceau"></select><button id="copy">Copier</button><button id="full">Plein écran</button><button id="help">Aide</button><label><span id="vl">Volume</span><input id="vol" type="range" min="0" max="1" step=".01" value=".8" aria-label="Volume"></label></div></footer>
-<div id="gate"><button id="start" class="go">Lancer le live</button><p>Monte le son. Les visuels sont très contrastés et bougent vite.</p></div>
-<dialog id="dlg"><h2>Jouer en direct</h2>
-<p>Une ligne par voix : un nom, un motif entre guillemets, puis des réglages. Le motif remplit une mesure. Les changements tombent au début de la mesure suivante.</p>
-<h3>Raccourcis</h3><dl><dt>Ctrl+Entrée</dt><dd>évaluer le code</dd><dt>Ctrl+.</dt><dd>lancer ou arrêter</dd><dt>Ctrl+M</dt><dd>couper la ligne du curseur (préfixe _)</dd></dl>
-<h3>Motifs</h3><dl><dt>x ~ x o</dt><dd>coup, silence, coup, coup doux</dd><dt>0 2 4 / a2 c3</dt><dd>degrés de la gamme, ou notes</dd><dt>[a b]</dt><dd>groupe dans un seul temps</dd><dt>[0,2,4]</dt><dd>accord</dd><dt>&lt;a b&gt;</dt><dd>un élément différent par mesure</dd><dt>x*4 &nbsp; x/2</dt><dd>accélérer, ralentir</dd><dt>x!3 &nbsp; x@3</dt><dd>répéter, allonger</dd><dt>x(3,8) &nbsp; x(3,8,2)</dt><dd>rythme euclidien, avec rotation</dd><dt>x?</dt><dd>une chance sur deux</dd></dl>
-<h3>Voix</h3><p>kick snare clap hat open rim tom cow riser acid bass lead fm stab pad. Ajoute un chiffre pour doubler une voix : fm2.</p>
-<h3>Réglages</h3><dl><dt>gain pan cut reso dist delay room decay hpf oct</dt><dd>un nombre, un balayage 300..2000/8 (sur 8 mesures), rand, ou un motif "&lt;400 900&gt;"</dd><dt>fast 2, slow 2, late .25</dt><dd>temps de la ligne</dd><dt>chance .7</dt><dd>probabilité de chaque note</dd><dt>every 4 rev</dt><dd>toutes les 4 mesures : rev, fast, ply ou mute</dd></dl>
-<h3>Global</h3><dl><dt>bpm 134</dt><dd>tempo, de 40 à 240</dd><dt>scale a phrygian</dt><dd>minor, major, dorian, phrygian, harmonic, penta</dd><dt>swing .3 &nbsp; duck .7</dt><dd>swing, et creux des synthés sous le kick</dd><dt>visu tunnel rouge</dt><dd>tunnel, moire, damier, ondes, kaleido, noir ; rouge, bleu, jaune, rose, blanc</dd></dl>
-<button id="close">Retour au live</button></dialog>
+:root {
+  color-scheme: dark;
+  --base: #0c0d0f;
+  --panel: #16171b;
+  --well: #101114;
+  --line: #2c2e34;
+  --muted: #a0a4af;
+  --low: #828794;
+  --fg: #f2f3f5;
+  --a: #bcfa55;
+  --err: #ff7f80;
+  --amber: #ffd17e;
+  --mono: "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --gap: clamp(12px, 1.15vw, 22px);
+  --pad: clamp(16px, 1.7vw, 36px);
+  --bar: clamp(64px, 8.6vh, 86px);
+  --foot: 40px;
+  --head: clamp(48px, 6.6vh, 62px);
+  --mix: clamp(225px, 31vh, 400px);
+  --radius: 13px;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html,
+body {
+  margin: 0;
+  background: var(--base);
+  color: var(--fg);
+  font:
+    14px/1.4 "Segoe UI",
+    system-ui,
+    sans-serif;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 676px;
+}
+h1,
+h2,
+h3,
+p,
+pre {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(22px, 1.82vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+h2 {
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+h3 {
+  font-size: 14px;
+  margin: 16px 0 9px;
+}
+p {
+  margin: 6px 0;
+}
+.row,
+header,
+footer,
+.head,
+.group,
+.toolbar,
+.brand,
+.clock,
+.read,
+.bottomLine {
+  display: flex;
+  align-items: center;
+}
+.row {
+  gap: 8px;
+}
+.spacer {
+  flex: 1;
+}
+.muted,
+small {
+  color: var(--muted);
+}
+button,
+select,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button,
+select,
+input[type="number"],
+input[type="text"] {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #212328;
+  padding: 0 12px;
+  height: 34px;
+}
+button,
+select,
+label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  white-space: nowrap;
+  font-weight: 550;
+}
+button,
+select {
+  transition:
+    background 0.13s,
+    color 0.13s,
+    border-color 0.13s;
+}
+button:hover,
+select:hover {
+  background: #30333a;
+  border-color: #494c53;
+}
+button:active {
+  filter: brightness(0.87);
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+button svg,
+svg.icon {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  display: block;
+}
+button.flat {
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+}
+button.flat:hover {
+  background: #292c31;
+  color: white;
+}
+button.sq {
+  width: 34px;
+  padding: 0;
+  flex-shrink: 0;
+}
+button.active,
+button[aria-pressed="true"],
+.tint {
+  color: var(--a);
+  background: #27341c;
+  border-color: #42582a;
+}
+button.go {
+  background: var(--a);
+  border-color: transparent;
+  color: #101607;
+  font-weight: 700;
+}
+button.go:hover {
+  background: #ceff7e;
+}
+button.danger {
+  color: var(--err);
+}
+[hidden] {
+  display: none !important;
+}
+:focus-visible {
+  outline: 2px solid var(--a);
+  outline-offset: 2px;
+}
+.sep {
+  width: 1px;
+  height: 23px;
+  background: var(--line);
+  margin: 0 6px;
+}
+.dot {
+  display: inline-block;
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--a);
+}
+.nums,
+kbd {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+kbd {
+  font-size: 11px;
+  border: 1px solid #ffffff24;
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: 1px 4px;
+  white-space: nowrap;
+  color: #c9cdd2;
+}
+header {
+  padding: 0 var(--pad);
+  height: var(--bar);
+  gap: 20px;
+  flex: none;
+  border-bottom: 1px solid #232429;
+  background: #101114;
+  justify-content: space-between;
+}
+.brand {
+  gap: 10px;
+  flex: none;
+}
+.logo {
+  width: 37px;
+  height: 32px;
+  display: block;
+  fill: var(--a);
+}
+.toolbar {
+  gap: 8px;
+}
+.clock {
+  gap: clamp(10px, 1.24vw, 24px);
+}
+#play {
+  height: 39px;
+  min-width: 105px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.clock .sep {
+  margin: 0;
+}
+#play svg {
+  width: 16px;
+}
+#tempo {
+  gap: 4px;
+}
+#tempo button {
+  width: 25px;
+  height: 30px;
+  font-size: 19px;
+  color: #b5b8c0;
+  padding: 0;
+}
+#tempo #tap {
+  padding: 0 3px;
+  font-size: 11px;
+  color: var(--muted);
+  width: auto;
+}
+#bpm {
+  padding: 0;
+  background: none;
+  border: 0;
+  text-align: right;
+  font: 600 20px var(--mono);
+  width: 3.3ch;
+  appearance: textfield;
+}
+#bpm::-webkit-inner-spin-button,
+#bpm::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+#bar {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+  display: flex;
+  gap: 5px;
+  align-items: baseline;
+}
+#beat {
+  color: var(--a);
+}
+#beats {
+  display: flex;
+  gap: 4px;
+  margin-top: 4px;
+}
+#beats i {
+  height: 3px;
+  flex: 1;
+  background: #3a3c44;
+  border-radius: 2px;
+}
+#beats i.on {
+  background: var(--a);
+}
+#elapsed {
+  color: #b5b8c1;
+  font-size: 14px;
+}
+#rec {
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+}
+#rec .dot {
+  background: #ff616a;
+  width: 9px;
+  height: 9px;
+}
+#rec[aria-pressed="true"] {
+  background: #441f26;
+  color: #ff9b9d;
+  border-color: #913d46;
+}
+#rec[aria-pressed="true"] .dot {
+  border-radius: 1px;
+}
+#outs .dot {
+  width: 6px;
+  height: 6px;
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) var(--mix);
+  gap: var(--gap);
+  padding: var(--gap) var(--pad) 0;
+  flex: 1;
+  min-height: 0;
+}
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+.head {
+  padding: 0 clamp(12px, 1.24vw, 22px);
+  height: var(--head);
+  flex: none;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.head h2 svg {
+  color: #c1c5ce;
+  width: 18px;
+  height: 18px;
+}
+.head .group {
+  gap: 3px;
+}
+.head .flat {
+  height: 30px;
+  width: 30px;
+}
+#auto {
+  gap: 7px;
+  height: 30px;
+  font-size: 12px;
+  letter-spacing: 0;
+}
+#auto:after {
+  content: "";
+  border-radius: 20px;
+  width: 22px;
+  height: 13px;
+  background: radial-gradient(circle at 6.5px 50%, #c0c3cc 4px, transparent 4.5px) #464951;
+}
+#auto[aria-pressed="true"]:after {
+  background: radial-gradient(circle at 15.5px 50%, #15171b 4px, transparent 4.5px) var(--a);
+}
+#run {
+  color: var(--a);
+  font-weight: 600;
+}
+#run kbd {
+  border: none;
+  color: inherit;
+  padding: 0;
+  opacity: 0.75;
+  font-weight: 400;
+  font-size: 12px;
+}
+#run:hover {
+  background: #354825;
+}
+.editor {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  background: #131418;
+  --fs: clamp(14px, min(1.18vw, 1.92vh), 23px);
+  --lh: 1.66;
+  --indent: 3.7em;
+  --top: 1.1em;
+}
+#hl,
+#code,
+#gutter {
+  display: block;
+  position: absolute;
+  inset: 0;
+  resize: none;
+  margin: 0;
+  border: 0;
+  outline: 0;
+  width: 100%;
+  height: 100%;
+  padding: var(--top) 20px var(--top) var(--indent);
+  font: 400 var(--fs)/var(--lh) var(--mono);
+  white-space: pre;
+  overflow: auto;
+  tab-size: 2;
+  letter-spacing: 0;
+  font-variant-ligatures: none;
+}
+#code {
+  background: transparent;
+  color: transparent;
+  caret-color: #fff;
+  scrollbar-color: #393c46 transparent;
+  scrollbar-width: thin;
+}
+#code::selection {
+  background: #7782b75c;
+}
+#hl,
+#gutter {
+  pointer-events: none;
+  scrollbar-width: none;
+}
+#gutter {
+  padding: var(--top) 0;
+  width: 2.52em;
+  text-align: right;
+  color: #636775;
+  user-select: none;
+}
+#hl {
+  color: #d7d9e1;
+}
+#hl b {
+  font-weight: inherit;
+  color: #c4f787;
+}
+#hl .n {
+  color: #ffb680;
+}
+#hl .p {
+  color: #b4c2ff;
+}
+#hl .m {
+  color: #838995;
+}
+#hl .k {
+  color: #82d7d4;
+}
+#hl .bad {
+  background: #52262a;
+  text-decoration: underline wavy var(--err);
+}
+#hl u {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  vertical-align: text-bottom;
+  background: var(--a);
+  margin-right: -0.55em;
+}
+#hl .p span {
+  border-radius: 3px;
+}
+.bottomLine {
+  height: 39px;
+  padding: 0 16px;
+  gap: 8px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+  flex: none;
+}
+#state {
+  gap: 6px;
+  display: flex;
+  align-items: center;
+  color: #b5bac5;
+}
+#state svg {
+  width: 14px;
+  height: 14px;
+  color: var(--a);
+}
+#state.dirty,
+#state.dirty svg,
+.warn {
+  color: var(--amber);
+}
+#state.error,
+#state.error svg,
+.err {
+  color: var(--err) !important;
+}
+#cancel {
+  height: 25px;
+  color: var(--amber);
+  font-size: 12px;
+}
+#quant {
+  height: 27px;
+  background-color: transparent;
+  color: #d3d7df;
+  border: 0;
+  padding: 0 3px;
+  font-size: 12px;
+}
+option {
+  background: var(--panel);
+  color: var(--fg);
+}
+/* Régie visuelle */
+#view {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: #06080a;
+  isolation: isolate;
+}
+#view:fullscreen {
+  width: 100vw;
+  height: 100vh;
+}
+#cv {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  display: block;
+  inset: 0;
+}
+.vTop,
+.vBottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  padding: 14px 17px;
+  gap: 8px;
+  pointer-events: none;
+}
+.vTop {
+  top: 0;
+  background: linear-gradient(#0008, transparent);
+}
+.vBottom {
+  bottom: 0;
+  background: linear-gradient(transparent, #0009);
+}
+#view:fullscreen .vTop,
+#view:fullscreen .vBottom {
+  display: none;
+}
+.vTop button,
+.vBottom button {
+  background: #101115b0;
+  border-color: #ffffff35;
+  color: #f7f7f8;
+  font-weight: 500;
+  backdrop-filter: blur(12px);
+  height: 31px;
+  pointer-events: auto;
+}
+.vTop button:hover,
+.vBottom button:hover {
+  background: #383b42;
+}
+.vTop button[aria-pressed="true"] {
+  background: #eee;
+  color: #161719;
+}
+.vTop h2,
+.vBottom b {
+  text-shadow: 0 1px 6px black;
+}
+.vTop h2 {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.vTop h2 .dot {
+  box-shadow: 0 0 9px #bcfa5566;
+}
+.vBottom b {
+  font-size: 20px;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+.vBottom .nums {
+  color: #c6c8d1;
+  text-shadow: 0 1px 3px #000;
+  font-size: 12px;
+}
+.vBottom .sq {
+  width: 31px;
+}
+#thumbs {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  padding: 13px 15px 0;
+}
+#thumbs button {
+  position: relative;
+  height: clamp(35px, 5.6vh, 70px);
+  border: 0;
+  background: #08090b;
+  padding: 0;
+  border-radius: 6px;
+}
+#thumbs canvas {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+#thumbs button:hover {
+  outline: 1px solid #aaa;
+}
+#thumbs button[aria-pressed="true"] {
+  outline: 2px solid var(--a);
+  outline-offset: 2px;
+}
+#monitor {
+  max-width: 180px;
+  font-size: 12px;
+  background: #0a0b0f80;
+  border: 0;
+  color: white;
+  text-shadow: 0 1px 4px black;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.075em;
+  pointer-events: auto;
+  padding: 0 3px;
+  height: 25px;
+}
+#take {
+  background: var(--a);
+  border: 0;
+  color: #111;
+}
+#view.cue {
+  box-shadow: inset 0 0 0 2px var(--amber);
+}
+#view.cue .vTop .dot {
+  background: var(--amber);
+}
+#cue {
+  padding: 0 9px;
+}
+#vbar {
+  height: clamp(48px, 6.6vh, 62px);
+  padding: 0 15px;
+  gap: 11px;
+  font-size: 12px;
+  color: #b4b7c1;
+}
+#swatches {
+  gap: 9px;
+}
+#swatches button {
+  width: 17px;
+  height: 17px;
+  border: none;
+  border-radius: 50%;
+  padding: 0;
+  outline-offset: 3px;
+}
+#swatches button:hover {
+  outline: 1px solid #aaa;
+}
+#swatches button[aria-pressed="true"] {
+  outline: 1px solid #eee;
+}
+#vbar button:not(.sw) {
+  font-size: 12px;
+  height: 29px;
+}
+.tinyLabel {
+  font-size: 12px;
+  color: var(--muted);
+}
+/* Mixage */
+input[type="range"] {
+  cursor: pointer;
+  accent-color: var(--a);
+  margin: 0;
+}
+#master {
+  gap: 10px;
+}
+#master label {
+  gap: 6px;
+  color: #c8cbd2;
+  font-size: 12px;
+}
+#meter {
+  width: clamp(65px, 8.8vw, 188px);
+  height: 14px;
+}
+#vol {
+  width: clamp(62px, 7vw, 136px);
+  height: 4px;
+}
+#voldb {
+  font-size: 12px;
+  color: #d1d5dc;
+  width: 7.3ch;
+  text-align: right;
+}
+#strips {
+  display: flex;
+  flex: 1;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #3d4049 transparent;
+  padding: 12px 0 13px;
+  min-height: 0;
+}
+.strip {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  align-items: center;
+  min-width: 84px;
+  gap: 7px;
+  padding: 0 8px;
+}
+.strip + .strip {
+  border-left: 1px solid #292b31;
+}
+.strip h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  margin: 0;
+  font-weight: 600;
+  line-height: 18px;
+}
+.strip h3 .dot {
+  background: var(--ch);
+  width: 8px;
+  height: 8px;
+}
+.strip .name {
+  max-width: 90px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.strip output {
+  color: #b3b7c1;
+  font: 12px var(--mono);
+}
+.fader {
+  flex: 1;
+  position: relative;
+  width: 50px;
+  min-height: 45px;
+  margin: 2px 0 0;
+}
+.fader .rail {
+  width: 5px;
+  position: absolute;
+  left: calc(50% - 2.5px);
+  bottom: 5px;
+  top: 5px;
+  border-radius: 10px;
+  background: #303239;
+}
+.fader .rail:before,
+.fader .rail:after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  top: 0;
+  bottom: -1px;
+  background: repeating-linear-gradient(to bottom, #4d515c 0 1px, transparent 1px 12.4%);
+  opacity: 0.8;
+}
+.fader .rail:before {
+  left: -16px;
+}
+.fader .rail:after {
+  right: -16px;
+}
+.fader .fill {
+  position: absolute;
+  bottom: 0;
+  height: var(--level);
+  left: 0;
+  right: 0;
+  background: var(--ch);
+  border-radius: 4px;
+}
+.fader .thumb {
+  position: absolute;
+  left: 50%;
+  bottom: var(--level);
+  transform: translate(-50%, 50%);
+  border-radius: 3px;
+  height: 12px;
+  width: 29px;
+  background: linear-gradient(#e7e9ee, #b9bdc5);
+  box-shadow:
+    0 1px 4px #0008,
+    0 0 0 1px #111;
+}
+.fader .thumb:before {
+  content: "";
+  height: 2px;
+  background: #686b72;
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  top: 5px;
+  border-radius: 1px;
+}
+.fader input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  writing-mode: vertical-lr;
+  direction: rtl;
+  opacity: 0;
+  touch-action: none;
+}
+.fader:focus-within {
+  outline: 1px solid var(--ch);
+  border-radius: 6px;
+}
+.strip .group {
+  gap: 5px;
+}
+.strip button {
+  height: 25px;
+  width: 30px;
+  padding: 0;
+  font-size: 11px;
+  border-radius: 5px;
+  color: #b2b6c1;
+  background: #22242a;
+}
+.strip button:hover {
+  background: #32353d;
+  color: white;
+}
+.strip .mute[aria-pressed="true"] {
+  background: #ff787e;
+  color: #151618;
+  border-color: transparent;
+}
+.strip .solo[aria-pressed="true"] {
+  background: #ffd589;
+  color: #151618;
+  border-color: transparent;
+}
+.strip.silent .fader,
+.strip.silent h3 {
+  opacity: 0.42;
+}
+.strip .pulse {
+  box-shadow: 0 0 10px var(--ch);
+}
+/* Scènes */
+#scenes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  flex: 1;
+  gap: 10px;
+  padding: 14px;
+  min-height: 0;
+}
+.slot {
+  position: relative;
+  border-radius: 8px;
+  border: 1px solid #34363e;
+  background: #202228;
+  overflow: hidden;
+}
+.slot:hover {
+  border-color: var(--ch);
+  background: #272930;
+}
+.slot .launch {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px clamp(9px, 1vw, 20px);
+  align-items: stretch;
+}
+.slot .label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #eee;
+  font-size: 14px;
+  font-weight: 600;
+  padding-right: 12px;
+  line-height: 1.4;
+}
+.slot .label .name {
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.slot .id {
+  font: 600 12px var(--mono);
+  color: var(--ch);
+}
+.slot .row {
+  gap: 10px;
+}
+.slot .nums {
+  font-size: 11px;
+  color: #b1b6c2;
+  font-weight: 400;
+}
+.slot svg.rhythm {
+  width: 42%;
+  max-width: 110px;
+  height: 16px;
+  color: var(--ch);
+  opacity: 0.87;
+}
+.slot .edit {
+  position: absolute;
+  right: 3px;
+  top: 4px;
+  height: 24px;
+  width: 24px;
+  color: #8e929e;
+}
+.slot .edit svg {
+  width: 15px;
+}
+.slot.selected {
+  border-color: var(--a);
+  background: #25301e;
+}
+.slot.selected .label,
+.slot.selected .id,
+.slot.selected svg.rhythm {
+  color: var(--a);
+}
+.slot.pending {
+  border-color: var(--amber);
+  background: #382e1a;
+}
+.slot.pending .id {
+  color: var(--amber);
+}
+.slot .launch:focus-visible {
+  outline-offset: -3px;
+}
+#store {
+  height: 30px;
+  font-size: 12px;
+}
+footer {
+  height: var(--foot);
+  padding: 0 var(--pad);
+  gap: 15px;
+  font-size: 12px;
+  color: var(--muted);
+  flex: none;
+}
+footer button.flat {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 0 5px;
+  height: 27px;
+}
+footer .sep {
+  height: 15px;
+  margin: 0;
+}
+#panic:hover {
+  color: #ff8c8c;
+}
+footer svg.icon {
+  width: 15px;
+  height: 15px;
+}
+#msg {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#msg.err {
+  cursor: help;
+}
+#signal {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+#signal.idle .dot {
+  background: #858995;
+}
+#fps {
+  min-width: 47px;
+}
+dialog {
+  background: #181a1f;
+  color: var(--fg);
+  border: 1px solid #3a3d46;
+  padding: 0;
+  border-radius: 15px;
+  box-shadow: 0 22px 90px #0009;
+  width: min(550px, calc(100% - 24px));
+  max-height: 91dvh;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+dialog::backdrop {
+  background: #050608bb;
+  backdrop-filter: blur(4px);
+}
+dialog .head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #1b1d22;
+  height: 56px;
+  padding: 0 18px;
+}
+dialog h2 {
+  font-size: 17px;
+}
+.body {
+  padding: 18px 20px 22px;
+}
+dialog p,
+dd,
+dialog small {
+  font-size: 13px;
+  color: #bfc3ce;
+  line-height: 1.6;
+}
+dialog label,
+dialog .field {
+  display: flex;
+  gap: 10px;
+  margin: 10px 0;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: normal;
+}
+dialog .row {
+  flex-wrap: wrap;
+}
+dialog .row label {
+  margin: 0;
+}
+dialog select,
+dialog input[type="text"] {
+  max-width: 100%;
+}
+dialog input[type="number"] {
+  width: 72px;
+  padding: 0 6px;
+}
+dialog input[type="checkbox"] {
+  accent-color: var(--a);
+  width: 17px;
+  height: 17px;
+  cursor: pointer;
+}
+dialog input[type="range"] {
+  width: 44%;
+  flex: none;
+}
+dialog output {
+  font: 13px var(--mono);
+  width: 52px;
+  text-align: right;
+}
+dialog .group {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 19px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+dl {
+  display: grid;
+  grid-template-columns: minmax(0, 14em) 1fr;
+  gap: 6px 15px;
+  font-size: 13px;
+}
+dt {
+  color: #cdf5a7;
+  overflow-wrap: anywhere;
+  font-family: var(--mono);
+}
+dd {
+  margin: 0;
+}
+#dlg {
+  width: min(745px, calc(100% - 24px));
+}
+#outputs {
+  width: min(970px, calc(100% - 24px));
+}
+#outputs .body {
+  padding-top: 14px;
+}
+#screens {
+  margin: 14px 0 9px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+#screens .row h3 {
+  margin: 0;
+}
+#screens h3 {
+  margin: 14px 0 6px;
+}
+#outsTabs {
+  margin: 13px 0 18px;
+}
+#screens label {
+  margin: 7px 0;
+}
+#screens .row {
+  gap: 6px;
+}
+#screens .pair {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 14px;
+}
+#screens .pair label {
+  font-size: 12px;
+  font-weight: 400;
+  color: #c0c5cf;
+  gap: 5px;
+  margin: 3px 0;
+}
+#screens .pair input[type="number"] {
+  width: 62px;
+  height: 31px;
+}
+#map {
+  margin-top: 8px;
+  width: 100%;
+  display: block;
+  border-radius: 8px;
+  touch-action: none;
+  cursor: crosshair;
+}
+#outsTabs button {
+  flex: 1;
+}
+#outsTabs button.live:after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--a);
+  border-radius: 6px;
+}
+details {
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 12px;
+}
+summary {
+  cursor: pointer;
+}
+a {
+  color: var(--a);
+}
+#outputSummary {
+  font-size: 12px;
+  line-height: 1.5;
+}
+@media (min-width: 1650px) {
+  h2 {
+    font-size: 17px;
+  }
+  .slot .label {
+    font-size: 16px;
+  }
+  #thumbs button {
+    height: 7vh;
+  }
+  .strip {
+    gap: 11px;
+  }
+  .slot .launch {
+    gap: 10px;
+  }
+  .strip button {
+    width: 35px;
+    height: 29px;
+  }
+  .strip h3 {
+    font-size: 15px;
+  }
+}
+@media (max-height: 790px) {
+  :root {
+    --gap: 12px;
+    --head: 48px;
+    --foot: 34px;
+    --mix: clamp(205px, 30vh, 233px);
+  }
+  #strips {
+    padding: 9px 0 10px;
+  }
+  .strip {
+    gap: 4px;
+  }
+  #scenes {
+    padding: 11px;
+    gap: 8px;
+  }
+  #thumbs {
+    padding-top: 10px;
+  }
+  #vbar {
+    height: 46px;
+  }
+  .bottomLine {
+    height: 35px;
+  }
+  .editor {
+    --top: 0.7em;
+    --lh: 1.56;
+  }
+}
+@media (max-width: 1180px) {
+  :root {
+    --pad: 14px;
+    --gap: 12px;
+  }
+  .clock {
+    gap: 10px;
+  }
+  header {
+    gap: 10px;
+  }
+  .toolbar {
+    gap: 5px;
+  }
+  #elapsed,
+  .toolbar .sep,
+  #master label span,
+  #run kbd,
+  .abbrev {
+    display: none;
+  }
+  #scenes {
+    padding: 10px;
+    gap: 7px;
+  }
+  .slot .label {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .slot .launch {
+    padding: 8px;
+  }
+  .slot .nums {
+    font-size: 10px;
+  }
+  #swatches {
+    gap: 8px;
+  }
+  #swatches button {
+    width: 15px;
+    height: 15px;
+  }
+  #vbar .tinyLabel {
+    display: none;
+  }
+  #master {
+    gap: 6px;
+  }
+  .head {
+    gap: 6px;
+    padding: 0 12px;
+  }
+  .strip {
+    min-width: 75px;
+  }
+}
+@media (min-width: 801px) and (max-width: 1035px) {
+  #vbar .fxName {
+    display: none;
+  }
+  #vbar {
+    padding-inline: 9px;
+  }
+  #vbar #fx {
+    width: 30px;
+    padding: 0;
+  }
+  #swatches {
+    gap: 7px;
+  }
+  #vbar {
+    gap: 5px;
+  }
+  #cue {
+    padding: 0 6px;
+  }
+}
+@media (max-width: 970px) {
+  #tempo button:not(#tap),
+  .clock .sep,
+  #full,
+  .head .sep,
+  .slot .edit .icon + span,
+  .tinyLabel,
+  #voldb {
+    display: none;
+  }
+  #auto {
+    font-size: 0;
+    gap: 0;
+    padding: 0 6px;
+  }
+  #auto:after {
+    width: 25px;
+  }
+  .clock {
+    gap: 14px;
+  }
+  #play {
+    min-width: 84px;
+  }
+  .head h2 {
+    font-size: 14px;
+  }
+  #scenes {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+  }
+  .slot .launch {
+    gap: 1px;
+    padding: 4px 10px;
+  }
+  .slot .edit {
+    top: 1px;
+  }
+  #vbar {
+    gap: 6px;
+  }
+  #thumbs {
+    gap: 6px;
+    padding-inline: 10px;
+  }
+  .strip {
+    min-width: 66px;
+    padding: 0 3px;
+  }
+  .strip button {
+    width: 26px;
+  }
+  #screens {
+    gap: 14px;
+  }
+  #screens .row {
+    gap: 4px;
+  }
+  footer {
+    gap: 8px;
+  }
+}
+@media (max-width: 800px) {
+  body {
+    height: auto;
+    min-height: 100dvh;
+  }
+  header {
+    height: auto;
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    padding: 10px 12px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .brand {
+    gap: 6px;
+  }
+  h1 {
+    font-size: 21px;
+  }
+  .logo {
+    width: 29px;
+  }
+  .clock {
+    width: 100%;
+    order: 3;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  #tempo button:not(#tap),
+  #elapsed {
+    display: inline-flex;
+  }
+  #play {
+    height: 35px;
+  }
+  #full {
+    display: inline-flex;
+  }
+  main {
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+    flex: unset;
+    padding: 10px;
+    gap: 11px;
+  }
+  #visual {
+    order: 0;
+    height: clamp(310px, 75vw, 495px);
+  }
+  #editor {
+    order: 2;
+    height: 404px;
+  }
+  .editor {
+    --indent: 3em;
+    --top: 1em;
+    --fs: 14px;
+    --lh: 1.65;
+  }
+  #mixer {
+    order: 3;
+    height: 248px;
+  }
+  #pads {
+    order: 1;
+    height: 240px;
+  }
+  #scenes {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+  }
+  #auto {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .head {
+    height: 48px;
+  }
+  #vbar {
+    height: 48px;
+  }
+  #screens {
+    grid-template-columns: 1fr;
+  }
+  .toolbar button {
+    padding: 0 8px;
+  }
+  footer {
+    flex-wrap: wrap;
+    height: auto;
+    padding-bottom: 10px;
+    position: sticky;
+    bottom: 0;
+    background: #101114;
+    z-index: 2;
+    border-top: 1px solid var(--line);
+    padding: 7px 12px;
+    gap: 5px 10px;
+  }
+  #msg {
+    flex-basis: 100%;
+    order: 2;
+  }
+  footer .sep {
+    display: none;
+  }
+  #panic {
+    margin-left: auto;
+  }
+}
+@media (max-width: 540px) {
+  :root {
+    --radius: 10px;
+  }
+  #full,
+  #elapsed,
+  #vbar .fxName,
+  #vbar .tinyLabel,
+  .head h2 .icon,
+  #store span,
+  .hideSmall {
+    display: none;
+  }
+  .head h2 {
+    font-size: 14px;
+    gap: 3px;
+  }
+  #auto {
+    font-size: 0;
+    gap: 0;
+  }
+  #run {
+    padding: 0 8px;
+  }
+  .toolbar {
+    gap: 3px;
+  }
+  .toolbar button {
+    padding: 0 6px;
+  }
+  .toolbar .sq {
+    width: 29px;
+  }
+  .toolbar #outs span {
+    display: none;
+  }
+  #scenes {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+  }
+  #pads {
+    height: 251px;
+  }
+  .slot .launch {
+    gap: 3px;
+  }
+  #thumbs button {
+    height: 34px;
+  }
+  #vbar {
+    padding: 0 11px;
+  }
+  #swatches {
+    gap: 10px;
+  }
+  #vbar {
+    gap: 5px;
+  }
+  #vbar #fx {
+    width: 29px;
+    padding: 0;
+  }
+  #swatches {
+    gap: 7px;
+  }
+  #cue {
+    padding: 0 6px;
+  }
+  #monitor {
+    max-width: 132px;
+  }
+  .strip {
+    min-width: 73px;
+  }
+  #meter {
+    width: 56px;
+  }
+  .head {
+    padding: 0 10px;
+    gap: 4px;
+  }
+  dl {
+    grid-template-columns: 1fr;
+  }
+  dd {
+    margin: 0 0 6px;
+  }
+  .body {
+    padding: 12px;
+  }
+  #outsTabs button {
+    padding: 0 6px;
+    font-size: 12px;
+  }
+  #vol {
+    width: 68px;
+  }
+}
+@media (max-width: 385px) {
+  #rec {
+    font-size: 0;
+    gap: 0;
+    width: 30px;
+  }
+  #help {
+    display: none;
+  }
+  #auto {
+    padding: 0 3px;
+  }
+  #run {
+    font-size: 12px;
+  }
+  #bar {
+    font-size: 16px;
+  }
+  #swatches {
+    gap: 6px;
+  }
+  #swatches button {
+    width: 13px;
+    height: 13px;
+  }
+  #vbar {
+    padding: 0 7px;
+  }
+  #vbar #cue {
+    font-size: 11px;
+  }
+}
+@media (max-width: 350px) {
+  #vbar {
+    gap: 3px;
+  }
+  #vbar #hold {
+    width: 24px;
+  }
+  .vTop {
+    padding: 9px;
+    gap: 5px;
+  }
+  #master #meter {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg class="logo" viewBox="0 0 40 32" aria-hidden="true"><path d="M0 26 8 6h8L8 26zm11 4L22 2h8L19 30zm13-4 8-20h8l-8 20z"/></svg><h1>Tripudium</h1></div>
+  <div class="clock">
+    <button id="play" class="go" title="Démarrer ou arrêter · Ctrl+."><i data-i="play"></i>Jouer</button>
+    <div class="sep"></div>
+    <div class="row" id="tempo">
+      <button id="slower" aria-label="Ralentir" class="flat">−</button>
+      <input id="bpm" type="number" min="40" max="240" step="1" aria-label="Tempo en BPM" value="134">
+      <button id="tap" class="flat" title="Tape le tempo ici au moins trois fois">BPM</button>
+      <button id="faster" aria-label="Accélérer" class="flat">+</button>
+    </div>
+    <div class="sep"></div>
+    <div title="Mesure et temps · 4/4"><div class="nums" id="bar"><span id="measure">001</span><span class="muted">.</span><span id="beat">1</span></div><div id="beats"><i class="on"></i><i></i><i></i><i></i></div></div>
+    <span class="nums" id="elapsed" title="Durée du live">00:00:00</span>
+  </div>
+  <div class="toolbar">
+    <button id="rec" title="Enregistrer le master stéréo" aria-pressed="false"><span class="dot"></span>REC</button>
+    <button id="outs" aria-label="Sorties vidéo" title="Configurer les sorties vidéo"><i data-i="display"></i><span>Sorties</span><b class="dot" hidden></b></button>
+    <div class="sep"></div>
+    <button id="full" class="flat sq" aria-label="Plein écran" title="Plein écran"><i data-i="full"></i></button>
+    <button id="help" class="flat sq" title="Aide et raccourcis" aria-label="Aide"><i data-i="help"></i></button>
+    <button id="menu" class="flat sq" title="Session, import et export" aria-label="Menu de session"><i data-i="menu"></i></button>
+  </div>
+</header>
+<main>
+  <section class="panel" id="editor">
+    <div class="head">
+      <h2><i data-i="code"></i>Code live</h2>
+      <div class="spacer"></div>
+      <button id="auto" title="L’autopilote joue et écrit le code" aria-pressed="false" aria-label="Autopilote">Autopilote</button>
+      <div class="sep"></div>
+      <div class="group">
+        <button id="undo" class="sq flat" aria-label="Version précédente" title="Rétablir la dernière version"><i data-i="undo"></i></button>
+        <button id="mut" class="sq flat" aria-label="Varier" title="Générer une variation dans le brouillon"><i data-i="dice"></i></button>
+      </div>
+      <button id="run" class="tint" title="Évaluer le code · Ctrl+Entrée">Évaluer<kbd>Ctrl ↵</kbd></button>
+    </div>
+    <div class="editor">
+      <pre id="gutter" aria-hidden="true"></pre><pre id="hl" aria-hidden="true"></pre>
+      <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" maxlength="32000" aria-label="Code du live"></textarea>
+    </div>
+    <div class="bottomLine">
+      <span id="state"></span><button id="cancel" hidden>Annuler</button>
+      <div class="spacer"></div><i data-i="grid"></i>
+      <label for="quant" class="hideSmall">Quantification</label>
+      <select id="quant" title="Appliquer le code et les scènes au prochain cycle" aria-label="Quantification"><option value="1">1 mesure</option><option value="2">2 mesures</option><option value="4">4 mesures</option><option value="8">8 mesures</option></select>
+    </div>
+  </section>
+  <section class="panel" id="visual" aria-label="Régie visuelle">
+    <div id="view">
+      <canvas id="cv" aria-label="Aperçu du visuel"></canvas>
+      <div class="vTop"><h2><span class="dot"></span><select id="monitor" aria-label="Source de l’aperçu"><option value="">Aperçu VJ</option><option value="0">Sortie A</option><option value="1">Sortie B</option><option value="2">Sortie C</option><option value="3">Sortie D</option></select></h2><div class="spacer"></div>
+        <button id="black" title="Noir sur toutes les sorties · B" aria-pressed="false"><i data-i="black"></i>Noir</button>
+        <button class="sq" id="big" aria-label="Agrandir le visuel" title="Visuel en plein écran"><i data-i="full"></i></button>
+      </div>
+      <div class="vBottom"><b id="vName">Flux</b><div class="spacer"></div><button id="take" title="Envoyer le visuel au public avec le fondu choisi" hidden>Envoyer</button><span class="nums" id="vCount">01 / 07</span>
+        <button id="prev" class="sq" title="Visuel précédent" aria-label="Visuel précédent"><i data-i="left"></i></button>
+        <button id="next" class="sq" title="Visuel suivant" aria-label="Visuel suivant"><i data-i="right"></i></button>
+      </div>
+    </div>
+    <div id="thumbs" role="group" aria-label="Visuels"></div>
+    <div class="row" id="vbar"><span class="tinyLabel">Palette</span><div class="row" role="group" id="swatches" aria-label="Couleurs"></div><div class="spacer"></div>
+      <button id="cue" title="Essayer un visuel et une palette sans les diffuser" aria-pressed="false">Préparer</button>
+      <button id="hold" class="flat sq" title="Verrouiller le visuel pendant les changements de scène" aria-label="Verrouillage visuel" aria-pressed="false"><i data-i="unlock"></i></button>
+      <button id="fx" aria-label="Réglages VJ" title="Réglages VJ"><i data-i="sliders"></i><span class="fxName">Réglages</span></button>
+    </div>
+  </section>
+  <section class="panel" id="mixer">
+    <div class="head">
+      <h2><i data-i="mix"></i>Mixeur</h2>
+      <button id="resetmix" class="sq flat" title="Remettre les pistes à 0 dB et enlever les mutes et solos" aria-label="Réinitialiser les pistes"><i data-i="reset"></i></button>
+      <div class="spacer"></div>
+      <div class="row" id="master">
+        <canvas id="meter" width="340" height="28" aria-label="Crêtes stéréo après volume"></canvas>
+        <label><i data-i="volume"></i><span>Master</span><input id="vol" type="range" min="0" max="1" step=".005" value=".71" aria-label="Volume général"></label>
+        <span id="voldb" class="nums"></span>
+      </div>
+    </div>
+    <div id="strips"></div>
+  </section>
+  <section class="panel" id="pads">
+    <div class="head">
+      <h2><i data-i="pads"></i>Scènes</h2><div class="spacer"></div>
+      <button id="store" aria-label="Sauvegarder une scène" title="Sauvegarder le brouillon avec le mix et le visuel"><i data-i="save"></i><span>Sauvegarder</span></button>
+    </div>
+    <div id="scenes"></div>
+  </section>
+</main>
+<footer>
+  <span id="signal" class="idle"><i class="dot"></i><span id="audioState">Audio prêt</span></span>
+  <span class="sep"></span><button id="inputFlag" class="flat" title="Désactiver l’entrée externe" hidden>Entrée VJ ×</button><span id="fps" class="nums">— fps</span>
+  <button id="midi" class="flat" title="Affectations MIDI"><i data-i="midi"></i>MIDI</button>
+  <span class="sep"></span><span id="msg" role="status"></span>
+  <button id="panic" class="flat" title="Couper le son et tous les effets immédiatement"><kbd>Échap</kbd> Arrêt d’urgence</button>
+</footer>
+<dialog id="dlg" data-title="Jouer en direct">
+ <div class="body">
+  <p>Jouer lance la scène préparée. Le mixeur agit tout de suite. Le code et les scènes changent au prochain début de cycle. Un clic dans le code reprend la main sur l’autopilote.</p>
+  <h3>Raccourcis</h3><dl>
+  <dt>Ctrl + Entrée</dt><dd>Évaluer le code. Un second envoi remplace celui en attente.</dd>
+  <dt>Ctrl + .</dt><dd>Lancer ou arrêter</dd>
+  <dt>Ctrl + M</dt><dd>Désactiver une voix dans le code avec le préfixe _</dd>
+  <dt>Alt + 1 … 6</dt><dd>Déclencher une scène</dd>
+  <dt>← / → · B</dt><dd>Visuel précédent ou suivant, noir général. Hors saisie.</dd>
+  <dt>Échap</dt><dd>Fermer un dialogue ou sortir du plein écran. Dans la régie, arrêter le son en urgence.</dd>
+  </dl>
+  <h3>Régie</h3>
+  <p>Pour taper le tempo, clique au rythme sur BPM. M coupe une piste, S l’isole. Le cadenas fige le choix du visuel pendant les changements de scène. REC enregistre le master audio. À l’arrêt, le navigateur propose le fichier.</p>
+  <p>Sorties ouvre jusqu’à quatre fenêtres publiques. Place chacune sur son écran, puis double-clique dessus pour l’agrandir. B commande le noir depuis la régie ou une sortie. Les visuels peuvent être intenses. Réduis la réaction audio, le mouvement ou la luminosité dans Réglages.</p>
+  <p>Préparer permet de choisir un visuel et une couleur en privé. Envoyer lance le fondu vers le public. Le menu Aperçu VJ permet de contrôler le rendu d’une sortie corrigée. La mire globale affiche une seule grille commune à toutes les sorties.</p>
+  <h3>Langage</h3><p>Une ligne par voix avec un nom unique, un motif entre guillemets et ses réglages. Un motif dure une mesure de quatre temps.</p>
+  <h3>Motifs</h3><dl><dt>x ~ x o</dt><dd>coup, silence, coup, coup doux</dd><dt>0 2 4 / a2 c3</dt><dd>degrés de la gamme, ou notes</dd><dt>[a b]</dt><dd>groupe dans un seul temps</dd><dt>[0,2,4]</dt><dd>accord</dd><dt>&lt;a b&gt;</dt><dd>un élément différent par mesure</dd><dt>x*4 &nbsp; x/2</dt><dd>accélérer, ralentir</dd><dt>x!3 &nbsp; x@3</dt><dd>répéter, allonger</dd><dt>x(3,8) &nbsp; x(3,8,2)</dt><dd>rythme euclidien, avec rotation</dd><dt>x?</dt><dd>une chance sur deux</dd></dl>
+<h3>Voix</h3><p>kick snare clap hat open rim tom cow riser acid bass lead fm stab pad. Ajoute un chiffre pour doubler une voix, comme fm2.</p>
+<h3>Réglages</h3><dl><dt>gain pan cut reso dist delay room decay hpf oct</dt><dd>un nombre, un balayage 300..2000/8 (sur 8 mesures), rand, ou un motif "&lt;400 900&gt;"</dd><dt>fast 2, slow 2, late .25</dt><dd>temps de la ligne</dd><dt>chance .7</dt><dd>probabilité de chaque note</dd><dt>every 4 rev</dt><dd>rev, fast, ply ou mute toutes les quatre mesures</dd></dl>
+<h3>Global</h3><dl><dt>bpm 134</dt><dd>tempo, de 40 à 240</dd><dt>scale a phrygian</dt><dd>minor, major, dorian, phrygian, harmonic, penta</dd><dt>swing .3 &nbsp; duck .7</dt><dd>swing, et creux des synthés sous le kick</dd><dt>visu tunnel rouge</dt><dd>flux, orbite, tunnel, kaleido, ondes, moire, damier ou noir. Palettes disponibles en lime, bleu, rose, rouge, jaune, blanc, ambre et glacier</dd></dl>
+
+  <div class="actions"><button class="go" data-close>Retour au live</button></div>
+ </div>
+</dialog>
+<dialog id="session" data-title="Session">
+ <div class="body">
+  <p>La session de cette machine conserve le brouillon, les scènes, les affectations MIDI et la configuration vidéo. Exporte un fichier avant de changer de poste.</p>
+  <div class="actions">
+   <button id="import"><i data-i="upload"></i>Importer</button><input type="file" id="file" accept=".json,application/json" hidden>
+   <button id="export" class="go"><i data-i="download"></i>Exporter le set</button>
+  </div>
+  <p id="importMsg" role="status"></p>
+  <h3>Éditeur</h3>
+  <label>Charger un brouillon<select id="pre" aria-label="Charger un morceau"></select></label>
+  <div class="row"><button id="copy">Copier le code</button><button id="restore">Reprendre le code en cours</button></div>
+  <div class="actions"><button id="guide">Aide et raccourcis</button><button data-close>Fermer</button></div>
+ </div>
+</dialog>
+<dialog id="storeDlg" data-title="Sauvegarder une scène">
+ <div class="body">
+  <label>Emplacement<select id="slot"></select></label>
+  <label>Nom<input type="text" id="sceneName" maxlength="22" autocomplete="off"></label>
+  <p>Remplace cet emplacement par le code de l’éditeur, le mix des pistes et les réglages VJ. Le niveau du master et la géométrie des sorties restent indépendants.</p>
+  <p id="storeMsg" class="err" role="alert"></p>
+  <div class="actions"><button id="factory">Rétablir l’original</button><div class="spacer"></div><button data-close>Annuler</button><button class="go" id="saveSlot">Sauvegarder</button></div>
+ </div>
+</dialog>
+<dialog id="fxDlg" data-title="Réglages VJ">
+ <div class="body">
+  <label>Fondu entre visuels<select id="fade"><option value="0">Coupe franche</option><option value="1">1 temps</option><option value="2">2 temps</option><option value="4">1 mesure</option><option value="8">2 mesures</option></select></label>
+  <label>Vitesse <span class="spacer"></span><input id="speed" type="range" min="0" max="2" step=".05"><output></output></label>
+  <label>Réaction audio <span class="spacer"></span><input id="react" type="range" min="0" max="1.5" step=".05"><output></output></label>
+  <label>Luminosité <span class="spacer"></span><input id="light" type="range" min="0" max="1" step=".01"><output></output></label>
+  <label>Détail <span class="spacer"></span><input id="detail" type="range" min=".4" max="1.8" step=".05"><output></output></label>
+  <label>Cadence maximale<select id="rate"><option>24</option><option>30</option><option>60</option></select></label>
+  <label>Afficher le code validé sur les sorties<input type="checkbox" id="overlay"></label>
+  <p>Les basses modulent le relief, les médiums les lignes et les aigus les accents. Règle la vitesse et la réaction sur zéro pour une image fixe.</p>
+  <details><summary>Réagir à une source audio externe</summary>
+   <p>Relie une entrée de ta carte son pour piloter les images avec un mix externe. L’analyse reste locale, sans retour vers les enceintes ni vers REC.</p>
+   <label>Entrée<select id="inputDevice"><option value="">Entrée par défaut</option></select></label>
+   <div class="row"><button id="inputStart">Activer l’entrée</button><meter id="inputLevel" min="0" max="1" value="0" aria-label="Niveau de l’entrée"></meter></div>
+   <p id="inputState" role="status">Source actuelle · synthétiseur interne</p>
+  </details>
+  <div class="actions"><button id="soft">Mouvement réduit</button><button id="normal">Par défaut</button><button class="go" data-close>Terminé</button></div>
+ </div>
+</dialog>
+<dialog id="outputs" data-title="Sorties vidéo">
+ <div class="body">
+  <div class="row"><label>Format de la toile<select id="aspect">
+    <option value="1.7777777777777777">16:9</option><option value="1.6">16:10</option><option value="1.3333333333333333">4:3</option><option value="1">1:1</option><option value=".5625">9:16</option><option value="2.3333333333333335">21:9</option><option value="3.5555555555555554">32:9</option><option value="custom">Sur mesure</option>
+   </select></label><input id="ratio" type="number" min=".1" max="12" step=".01" aria-label="Rapport largeur sur hauteur" hidden>
+   <div class="spacer"></div><button id="testAll" aria-pressed="false" title="Grille commune pour aligner les recouvrements">Mire globale</button><button id="outBlack"><i data-i="black"></i>Noir général</button></div>
+  <div class="row" id="outsTabs"></div>
+  <div id="screens">
+   <div>
+    <div class="row"><h3>Correction des quatre coins</h3><div class="spacer"></div><button class="flat sq" id="resetMap" title="Redresser" aria-label="Redresser"><i data-i="reset"></i></button></div>
+    <canvas id="map" width="800" height="450" aria-label="Déplacer les quatre coins"></canvas>
+    <div class="row" style="margin:10px 0">
+     <select id="corner" aria-label="Coin"><option value="0">Haut gauche</option><option value="1">Haut droit</option><option value="2">Bas droit</option><option value="3">Bas gauche</option></select>
+     <label>X % <input id="cornerX" type="number" step=".1"></label><label>Y % <input id="cornerY" type="number" step=".1"></label>
+    </div>
+    <div class="row"><button id="openOut" class="go"><i data-i="display"></i>Ouvrir A</button><button id="closeOut">Fermer A</button><button id="gridOut" aria-pressed="false">Mire</button></div>
+    <p id="outputSummary" role="status"></p><p id="outError" role="alert" class="err"></p>
+    <p>Déplace la fenêtre sur l’écran cible. Double-clique dans l’image pour le plein écran. Pour une capture, sélectionne la fenêtre « Tripudium · Sortie » dans ta régie.</p>
+   </div>
+   <div>
+    <label>Résolution de rendu<select id="res"><option value="0">Native</option><option value="720">720p</option><option value="1080">1080p</option><option value="1440">1440p</option><option value="2160">2160p</option></select></label>
+    <label>Cadrage<select id="fit"><option value="contain">Image entière</option><option value="cover">Remplir</option><option value="stretch">Étirer</option></select></label>
+    <div class="row"><label>Rotation<select id="rot"><option value="0">0°</option><option value="1">90°</option><option value="2">180°</option><option value="3">270°</option></select></label><div class="spacer"></div><label>Miroir X<input type="checkbox" id="flipX"></label><label>Y<input id="flipY" type="checkbox"></label></div>
+    <h3>Zone de la toile (%)</h3>
+    <div class="pair" id="cropFields"></div>
+    <h3>Fondu des bords (%)</h3>
+    <div class="pair" id="edgeFields"></div>
+    <label>Gamma du fondu<input type="number" min="1" max="3" step=".1" id="gamma"></label>
+   </div>
+  </div>
+  <details id="wall"><summary>Répartir la toile sur plusieurs projecteurs</summary>
+   <p>Recalcule les zones et les fondus des sorties choisies. Le recouvrement est exprimé en pourcentage de chaque image. Les quatre coins restent en place.</p>
+   <div class="row"><select id="layout" aria-label="Disposition"><option value="2,1">A + B côte à côte</option><option value="1,2">A + B superposées</option><option value="3,1">A à C côte à côte</option><option value="4,1">A à D côte à côte</option><option value="2,2">Mur 2 × 2</option></select>
+   <label>Recouvrement %<input id="overlap" type="number" value="10" min="0" max="40"></label><button id="distribute">Répartir</button></div>
+  </details>
+  <div class="actions"><button id="resetOut">Réinitialiser la sortie</button><button id="allClose">Fermer les sorties</button><div class="spacer"></div><button class="go" data-close>Terminé</button></div>
+ </div>
+</dialog>
+<dialog id="midiDlg" data-title="Contrôleur MIDI">
+ <div class="body">
+  <p id="midiStatus">Branche un contrôleur, puis active l’entrée MIDI. Utilise un navigateur compatible sur localhost si nécessaire.</p>
+  <button id="connect">Activer le MIDI</button>
+  <label>Action<select id="mapping"></select></label>
+  <p id="midiInfo"></p>
+  <div class="actions"><button id="forget">Effacer le lien</button><button id="learn" class="go" disabled>Apprendre</button><button data-close>Terminé</button></div>
+ </div>
+</dialog>
+
+
 <script>
-const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+'use strict';
+const $ = id => document.getElementById(id),
+  calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)),
+  pad = (n, k = 2) => String(n).padStart(k, '0');
+const icons = {
+  play: 'M6 4v16l14-8Z',
+  stop: 'M5 5h14v14H5z',
+  display: 'M3 4h18v13H3ZM12 17v4m-4 0h8',
+  full: 'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5',
+  help: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM9 9a3 3 0 1 1 5 2.3Q12 12.5 12 14m0 3h.01',
+  menu: 'M4 6h16M4 12h16M4 18h16',
+  code: 'm7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18',
+  undo: 'M4 4v7h7M4 11q3-6 9-6a8 8 0 0 1 0 16',
+  reset: 'M3 4v6h6m-6 0a9 9 0 1 1 1 6',
+  dice: 'M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2Zm2.5 4.5h.1m8.9 0h.1m-4.6 4.5h.1m-4.6 4.5h.1m8.9 0h.1',
+  grid: 'M4 4h16v16H4zM12 4v16M4 12h16',
+  black: 'M21 12a9 9 0 1 0-18 0 9 9 0 1 0 18 0M5 5l14 14',
+  left: 'm15 6-6 6 6 6',
+  right: 'm9 6 6 6-6 6',
+  unlock: 'M5 10h14v11H5Zm3 0V7a4 4 0 0 1 8 0',
+  lock: 'M5 10h14v11H5Zm3 0V7a4 4 0 0 1 8 0v3',
+  sliders:
+    'M3 7h3m5 0h10M3 17h10m5 0h3M11 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0m7 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0',
+  mix: 'M5 3v9m0 4v5m7-18v3m0 4v11m7-18v12m0 4v2M3 12h4v4H3zm7-6h4v4h-4zm7 9h4v4h-4z',
+  volume: 'M3 9h4l5-5v16l-5-5H3Zm13-1q3 4 0 8m3-11q6 7 0 14',
+  pads: 'M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z',
+  save: 'M4 3h13l4 4v14H3V3h1zm3 0v6h9V3M7 21v-8h10v8',
+  midi: 'M2 5h20v14H2zM6 5v9m4-9v9m4-9v9m4-9v9',
+  more: 'M5 12h.1m6.9 0h.1m6.9 0h.1',
+  check: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM7.5 12l3 3 6-6',
+  clock: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 6v6l4 2',
+  close: 'm6 6 12 12M6 18 18 6',
+  upload: 'M4 15v5h16v-5m-8 0V3m-5 5 5-5 5 5',
+  download: 'M4 15v5h16v-5m-8-12v12m-5-5 5 5 5-5'
+};
+function icon(k) {
+  return (
+    '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="' +
+    (['play', 'stop'].includes(k) ? 'currentColor' : 'none') +
+    '" stroke="currentColor" stroke-width="' +
+    (k === 'more' ? 3 : 1.8) +
+    '" stroke-linecap="round" stroke-linejoin="round"><path d="' +
+    icons[k] +
+    '"/></svg>'
+  );
+}
+document.querySelectorAll('[data-i]').forEach(el => (el.outerHTML = icon(el.dataset.i)));
+document.querySelectorAll('dialog').forEach(d => {
+  d.setAttribute('aria-label', d.dataset.title);
+  d.insertAdjacentHTML(
+    'afterbegin',
+    '<div class="head"><h2>' +
+      d.dataset.title +
+      '</h2><div class="spacer"></div><button aria-label="Fermer" class="flat sq" data-close>' +
+      icon('close') +
+      '</button></div>'
+  );
+  d.querySelectorAll('[data-close]').forEach(b => (b.onclick = () => d.close()));
+});
+function say(m = '', error = false) {
+  $('msg').textContent = m;
+  $('msg').title = m;
+  $('msg').classList.toggle('err', error);
+}
+function pressed(id, on) {
+  $(id).setAttribute('aria-pressed', !!on);
+}
+function download(blob, name) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
+const stamp = () => new Date().toISOString().slice(0, 19).replace(/[T:]/g, '-');
+const VIS = ['flux', 'orbite', 'tunnel', 'kaleido', 'ondes', 'moire', 'damier', 'noir'];
+const TITLES = ['Flux', 'Orbite', 'Tunnel', 'Prisme', 'Ondes', 'Moiré', 'Damier', 'Noir'];
+const PAL = {
+  lime: ['#cbff4b', '#2ae6aa'],
+  glacier: ['#71ebff', '#3b80ff'],
+  bleu: ['#9095ff', '#5b49fb'],
+  rose: ['#ff81d3', '#ad4afe'],
+  rouge: ['#ff6049', '#f62668'],
+  ambre: ['#ffac48', '#ff4b2e'],
+  jaune: ['#ffe749', '#ff8c24'],
+  blanc: ['#f5f7ff', '#9bb4d3']
+};
+const factoryFx = () => ({ speed: calm ? 0 : 1, react: calm ? 0 : 0.85, light: 0.93, detail: 1 });
+let fx = factoryFx(),
+  fade = 2,
+  rate = 60,
+  overlay = false,
+  locked = false,
+  blackout = false;
+const DEFAULTS = [
+  {
+    name: 'Impulsion',
+    code: [
+      'bpm 134',
+      'scale a phrygian',
+      'visu flux lime',
+      '',
+      'kick  "x*4" dist .24',
+      'clap  "~ x ~ x" room .22',
+      'hat   "x(11,16)" gain "[.52 .18]*8"',
+      'bass  "[~ 0]*4" cut 460 dist .3',
+      'acid  "0 0 7 0 <3 5> 0 1 8" cut 320..1800/8 reso 12',
+      'pad   "<[0,2,4] [1,3,5]>" room .55 gain .42'
+    ]
+  },
+  {
+    name: 'Orbite',
+    code: [
+      'bpm 134',
+      'scale a phrygian',
+      'visu orbite glacier',
+      '',
+      'kick  "x*4" dist .2',
+      'snare "~ x ~ [x o]" room .2',
+      'hat   "[~ x]*4" gain .5',
+      'bass  "0(5,8)" cut 380',
+      'fm    "<7 3 1 0>(7,16)" gain .6 delay .48',
+      'stab  "[0,2,4](3,8,1)" cut 1200 room .45 gain .55'
+    ]
+  },
+  {
+    name: 'Prisme',
+    code: [
+      'bpm 136',
+      'scale d dorian',
+      'visu kaleido rose',
+      '',
+      'kick  "x*4" dist .35',
+      'clap  "~ x ~ x" delay .18',
+      'hat   "x*16" gain "[.18 .2 .6 .2]*4"',
+      'bass  "[~ 0 0 ~]*4" cut 250..920/4',
+      'lead  "4 7 ~ 2 <3 5> ~ 0 2" delay .46 gain .6',
+      'rim   "x(3,8,1)" gain .32 pan rand'
+    ]
+  },
+  {
+    name: 'Transit',
+    code: [
+      'bpm 138',
+      'scale e minor',
+      'visu tunnel ambre',
+      '',
+      'kick  "x*4" dist .3',
+      'snare "~ x ~ x" room .23',
+      'open  "[~ x]*4" gain .4',
+      'hat   "x(13,16)" gain .26',
+      'acid  "0 0 7 0 3 1 0 0" fast 2 cut 300..2400/8',
+      'tom   "0(5,16)" gain .55 delay .2'
+    ]
+  },
+  {
+    name: 'Éther',
+    code: [
+      'bpm 128',
+      'scale d minor',
+      'visu ondes bleu',
+      '',
+      'kick  "x ~ ~ o" cut 400',
+      'rim   "x(5,16)" pan rand delay .4 gain .45',
+      'hat   "o(3,8)" room .35',
+      'bass  "<0 3 5 1>" decay 1.2',
+      'fm    "[0 4 2 <7 9>]*2" delay .4 decay .42 gain .4',
+      'pad   "<[0,2,4] [3,5,7]>" room .7 cut 800..2300/8'
+    ]
+  },
+  {
+    name: 'Rupture',
+    code: [
+      'bpm 148',
+      'scale e minor',
+      'visu moire rouge',
+      '',
+      'kick  "x ~ x ~ ~ ~ ~ ~ ~ ~ x x? ~ ~ ~ ~" dist .28',
+      'snare "~ ~ ~ ~ x ~ ~ o ~ o ~ ~ x ~ ~ o" every 4 ply',
+      'hat   "x*8" gain "[.6 .3]*4"',
+      'bass  "<0 0 5 3>@3 <0 7>" cut 200..1400/2 dist .5',
+      'lead  "0 4 7 <9 11> 7 4 <2 3> 4" cut 1800 delay .3 gain .5',
+      'cow   "x(3,16,2)" gain .3 pan .4'
+    ]
+  }
+].map(s => ({ ...s, code: s.code.join('\n'), mix: {}, fx: factoryFx() }));
+let scenes = structuredClone(DEFAULTS),
+  selected = 0,
+  mix = {},
+  live = null,
+  pend = null;
+
 /* ---------- set ---------- */
-const SET=[{n:'Acide',s:[
-['// acide, la mineur phrygien','bpm 134','scale a phrygian','visu tunnel rouge','kick "x*4"','hat "[~ x]*4" gain .6'],
-['acid "0 0 7 0 1 0 0 3 0 0 7 8 0 1 0 5" cut 260..900/8 reso 12'],
-['clap "~ x ~ x" room .25','open "[~ x]*4" gain .35 decay .12'],
-['acid "0 0 7 0 1 0 0 3 0 0 7 8 0 1 0 5" cut 400..2600/8 reso 16 dist .5 delay .2','visu moire rouge'],
-['rim "x(5,16)" gain .5 pan rand delay .3','hat "x*16" gain "[.3 .15 .7 .2]*4"'],
-['-kick','-clap','-open','pad "<[0,2,4] [1,3,5]>" cut 500..1800/8 room .6','visu ondes rouge'],
-['riser "x/2" gain .6','snare "<x*4 x*8 x*8 x*16>" gain .3..0.7/4 room .2'],
-['-riser','-snare','kick "x*4" dist .3','clap "~ x ~ [x ~ ~ x?]" room .25','bass "~ 0 ~ 0 ~ 0 ~ 0" cut 500','visu tunnel rouge'],
-['stab "[~ ~ [0,2,4,6] ~]*2" delay .45 room .3 cut 1400 every 4 fast']]},
-{n:'Cobalt',s:[
-['*','// electro, euclide partout','bpm 128','scale d minor','visu damier bleu','kick "x(3,8) x(2,8,4)"','snare "~ x ~ x" room .15'],
-['hat "x(11,16)" gain "[.6 .25]*8" pan -.5..0.5/2','bass "0(5,8) <3 5>(3,8)" cut 300..1200/4 dist .3'],
-['fm "<0 2 4 6>(7,16)" oct 1 decay .18 delay .4 gain .6','swing .2'],
-['lead "<[0 ~ 4 7] [2 4 ~ 9]>*2" cut 1800 delay .5 room .3 gain .6','visu kaleido bleu'],
-['cow "x(3,16,2)" gain .35 pan .4','fm "<0 2 4 6>(7,16)" oct 1 decay .18 delay .4 gain .6 every 3 rev'],
-['-kick','-snare','-bass','pad "<[0,2,4,6] [5,7,9] [3,5,7] [4,6,8]>" room .7 cut 900','visu ondes bleu'],
-['kick "x(3,8) x(2,8,4)" dist .2','snare "~ x ~ x" room .15','bass "0(5,8) <3 5>(3,8)" cut 900..2400/4 dist .5','visu damier bleu'],
-['stab "[0,2,4](3,8,2)" delay .4 cut 2200 gain .7 chance .8','-lead']]},
-{n:'Final',s:[
-['*','// breakbeat, on accélère','bpm 160','scale e minor','swing 0','visu kaleido jaune','kick "x ~ ~ ~ ~ ~ ~ ~ ~ ~ x ~ ~ ~ ~ ~"','snare "~ x ~ x" room .1','hat "x*8" gain "[.6 .3]*4"'],
-['kick "x ~ x ~ ~ ~ ~ ~ ~ ~ x x? ~ ~ ~ ~"','snare "~ ~ ~ ~ x ~ ~ o ~ o ~ ~ x ~ ~ o" room .1 every 4 ply'],
-['bass "<0 0 5 3>@3 <0 7>" cut 200..1400/2 dist .6 decay 1'],
-['pad "<[0,2,4] [5,7,9] [2,4,6] [6,8,10]>" room .6 cut 1500 gain .8','visu moire jaune'],
-['lead "0 4 7 <9 11> 7 4 <2 3> 4" fast 2 oct 1 cut 900..4000/8 delay .35 gain .5'],
-['-kick','-snare','-hat','-bass','riser "x/4" gain .6','visu ondes jaune'],
-['-riser','kick "x ~ x ~ ~ ~ ~ ~ ~ ~ x x? ~ ~ ~ ~" dist .4','snare "~ ~ ~ ~ x ~ ~ o ~ o ~ ~ x ~ ~ o" room .1 every 4 fast','hat "x*16" gain "[.6 .2 .4 .2]*4"','bass "<0 0 5 3>@3 <0 7>" cut 300..2400/2 dist .7 decay 1','visu tunnel rose'],
-['acid "0 7 3 0 10 0 7 4" fast 2 cut 500..3200/4 reso 14 dist .4 gain .6 every 4 rev','visu kaleido rose']]}];
-const keyOf=l=>l.trim().startsWith('//')?'//':l.trim().replace(/^_/,'').split(/\s/)[0];
-function applyOps(txt,ops){let L=txt.split('\n').filter(l=>l.trim());
- if(ops.includes('*')){const k=ops.map(keyOf);L=L.filter(l=>k.includes(keyOf(l)))}
- for(const o of ops){if(o=='*')continue;if(o[0]=='-'){L=L.filter(l=>keyOf(l)!=o.slice(1));continue}
-  const i=L.findIndex(l=>keyOf(l)==keyOf(o));i<0?L.push(o):L[i]=o}return L.join('\n')}
-const STEPS=SET.flatMap(t=>t.s);
+const SET = [
+  {
+    n: 'Acide',
+    s: [
+      [
+        '// acide, la mineur phrygien',
+        'bpm 134',
+        'scale a phrygian',
+        'visu tunnel rouge',
+        'kick "x*4"',
+        'hat "[~ x]*4" gain .6'
+      ],
+      ['acid "0 0 7 0 1 0 0 3 0 0 7 8 0 1 0 5" cut 260..900/8 reso 12'],
+      ['clap "~ x ~ x" room .25', 'open "[~ x]*4" gain .35 decay .12'],
+      ['acid "0 0 7 0 1 0 0 3 0 0 7 8 0 1 0 5" cut 400..2600/8 reso 16 dist .5 delay .2', 'visu moire rouge'],
+      ['rim "x(5,16)" gain .5 pan rand delay .3', 'hat "x*16" gain "[.3 .15 .7 .2]*4"'],
+      ['-kick', '-clap', '-open', 'pad "<[0,2,4] [1,3,5]>" cut 500..1800/8 room .6', 'visu ondes rouge'],
+      ['riser "x/2" gain .6', 'snare "<x*4 x*8 x*8 x*16>" gain .3..0.7/4 room .2'],
+      [
+        '-riser',
+        '-snare',
+        'kick "x*4" dist .3',
+        'clap "~ x ~ [x ~ ~ x?]" room .25',
+        'bass "~ 0 ~ 0 ~ 0 ~ 0" cut 500',
+        'visu tunnel rouge'
+      ],
+      ['stab "[~ ~ [0,2,4,6] ~]*2" delay .45 room .3 cut 1400 every 4 fast']
+    ]
+  },
+  {
+    n: 'Cobalt',
+    s: [
+      [
+        '*',
+        '// electro, euclide partout',
+        'bpm 128',
+        'scale d minor',
+        'visu damier bleu',
+        'kick "x(3,8) x(2,8,4)"',
+        'snare "~ x ~ x" room .15'
+      ],
+      ['hat "x(11,16)" gain "[.6 .25]*8" pan -.5..0.5/2', 'bass "0(5,8) <3 5>(3,8)" cut 300..1200/4 dist .3'],
+      ['fm "<0 2 4 6>(7,16)" oct 1 decay .18 delay .4 gain .6', 'swing .2'],
+      ['lead "<[0 ~ 4 7] [2 4 ~ 9]>*2" cut 1800 delay .5 room .3 gain .6', 'visu kaleido bleu'],
+      ['cow "x(3,16,2)" gain .35 pan .4', 'fm "<0 2 4 6>(7,16)" oct 1 decay .18 delay .4 gain .6 every 3 rev'],
+      ['-kick', '-snare', '-bass', 'pad "<[0,2,4,6] [5,7,9] [3,5,7] [4,6,8]>" room .7 cut 900', 'visu ondes bleu'],
+      [
+        'kick "x(3,8) x(2,8,4)" dist .2',
+        'snare "~ x ~ x" room .15',
+        'bass "0(5,8) <3 5>(3,8)" cut 900..2400/4 dist .5',
+        'visu damier bleu'
+      ],
+      ['stab "[0,2,4](3,8,2)" delay .4 cut 2200 gain .7 chance .8', '-lead']
+    ]
+  },
+  {
+    n: 'Final',
+    s: [
+      [
+        '*',
+        '// breakbeat, on accélère',
+        'bpm 160',
+        'scale e minor',
+        'swing 0',
+        'visu kaleido jaune',
+        'kick "x ~ ~ ~ ~ ~ ~ ~ ~ ~ x ~ ~ ~ ~ ~"',
+        'snare "~ x ~ x" room .1',
+        'hat "x*8" gain "[.6 .3]*4"'
+      ],
+      ['kick "x ~ x ~ ~ ~ ~ ~ ~ ~ x x? ~ ~ ~ ~"', 'snare "~ ~ ~ ~ x ~ ~ o ~ o ~ ~ x ~ ~ o" room .1 every 4 ply'],
+      ['bass "<0 0 5 3>@3 <0 7>" cut 200..1400/2 dist .6 decay 1'],
+      ['pad "<[0,2,4] [5,7,9] [2,4,6] [6,8,10]>" room .6 cut 1500 gain .8', 'visu moire jaune'],
+      ['lead "0 4 7 <9 11> 7 4 <2 3> 4" fast 2 oct 1 cut 900..4000/8 delay .35 gain .5'],
+      ['-kick', '-snare', '-hat', '-bass', 'riser "x/4" gain .6', 'visu ondes jaune'],
+      [
+        '-riser',
+        'kick "x ~ x ~ ~ ~ ~ ~ ~ ~ x x? ~ ~ ~ ~" dist .4',
+        'snare "~ ~ ~ ~ x ~ ~ o ~ o ~ ~ x ~ ~ o" room .1 every 4 fast',
+        'hat "x*16" gain "[.6 .2 .4 .2]*4"',
+        'bass "<0 0 5 3>@3 <0 7>" cut 300..2400/2 dist .7 decay 1',
+        'visu tunnel rose'
+      ],
+      ['acid "0 7 3 0 10 0 7 4" fast 2 cut 500..3200/4 reso 14 dist .4 gain .6 every 4 rev', 'visu kaleido rose']
+    ]
+  }
+];
+const keyOf = l => (l.trim().startsWith('//') ? '//' : l.trim().replace(/^_/, '').split(/\s/)[0]);
+function applyOps(txt, ops) {
+  let L = txt.split('\n').filter(l => l.trim());
+  if (ops.includes('*')) {
+    const k = ops.map(keyOf);
+    L = L.filter(l => k.includes(keyOf(l)));
+  }
+  for (const o of ops) {
+    if (o == '*') continue;
+    if (o[0] == '-') {
+      L = L.filter(l => keyOf(l) != o.slice(1));
+      continue;
+    }
+    const i = L.findIndex(l => keyOf(l) == keyOf(o));
+    i < 0 ? L.push(o) : (L[i] = o);
+  }
+  return L.join('\n');
+}
+const STEPS = SET.flatMap(t => t.s);
+
 /* ---------- langage ---------- */
-const DR='kick snare clap hat open rim tom cow riser'.split(' '),SY='acid bass lead fm stab pad'.split(' ');
-const NUM='gain pan cut reso dist delay room decay hpf oct'.split(' '),
- LIM={gain:[0,1.5],pan:[-1,1],cut:[40,16000],reso:[0,26],dist:[0,1],delay:[0,1],room:[0,1],decay:[.01,4],hpf:[20,12000],oct:[-3,3]};
-const SC={minor:[0,2,3,5,7,8,10],major:[0,2,4,5,7,9,11],dorian:[0,2,3,5,7,9,10],phrygian:[0,1,3,5,7,8,10],harmonic:[0,2,3,5,7,8,11],penta:[0,3,5,7,10]};
-const NN={c:0,d:2,e:4,f:5,g:7,a:9,b:11},VIS=['tunnel','moire','damier','ondes','kaleido','noir'];
-const PAL={rouge:['#ff3b1f','#12080a','#ffffff'],bleu:['#1c3cff','#f1efe6','#ff4b2b'],jaune:['#ffd21a','#141414','#ff3b1f'],rose:['#ff6fae','#37102b','#ffffff'],blanc:['#f4f4f0','#0a0a0a','#ff3b1f']};
-const pc=s=>{const m=/^([a-g])([#b]?)$/.exec(s);return m?(NN[m[1]]+(m[2]=='#'?1:m[2]=='b'?-1:0)+12)%12:null};
-function parsePat(s,base){let i=0;const ws=()=>{while(s[i]==' ')i++},bad=m=>{throw Error(m)};
- const int=()=>{const m=/^\d+/.exec(s.slice(i));if(!m)bad('il manque un nombre entier dans le motif');i+=m[0].length;const n=+m[0];if(n<1||n>64)bad('nombre entre 1 et 64 attendu');return n};
- function list(end){const st=[[]];for(;;){ws();if(i>=s.length){if(end)bad('il manque '+end);break}
-   if(s[i]==end){i++;break}if(s[i]==','){i++;st.push([]);continue}
-   const c=s[i],col=base+i;let n;
-   if(c=='['){i++;n=list(']')}else if(c=='<'){i++;n={t:'alt',k:list('>').items.map(x=>x.n)};if(!n.k.length)bad('< > est vide')}
-   else if(c=='~'){i++;n={t:'r'}}
-   else{const m=/^-?[A-Za-z0-9#.]+/.exec(s.slice(i));if(!m)bad('signe inattendu : '+c);i+=m[0].length;n={t:'a',v:m[0],col}}
-   let w=1,rep=1;for(;;){const o=s[i];if(o=='*'){i++;n={t:'f',n,k:int()}}else if(o=='/'){i++;n={t:'s',n,k:int()}}
-    else if(o=='?'){i++;n={t:'p',n}}else if(o=='!'){i++;rep=int()}else if(o=='@'){i++;w=int()}
-    else if(o=='('){const m=/^\(\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*(\d+)\s*)?\)/.exec(s.slice(i));if(!m)bad('forme attendue : x(3,8)');i+=m[0].length;
-      if(+m[2]<1||+m[2]>64)bad('euclide : 64 pas au plus');n={t:'e',n,k:+m[1],s:+m[2],r:+(m[3]||0)}}else break}
-   while(rep--)st[st.length-1].push({n,w})}
-  const q=st.map(items=>({t:'q',items}));return q.length>1?{t:'st',k:q,items:q.map(n=>({n,w:1}))}:q[0]}
- return list('')}
-let budget=0;
-function q(n,c){if(--budget<0)throw Error('motif trop dense');const sc=(E,b,d)=>E.map(e=>({...e,b:b+e.b*d,d:e.d*d}));
- switch(n.t){case'r':return[];case'a':return[{b:0,d:1,v:n.v,col:n.col}];
- case'q':{const W=n.items.reduce((a,x)=>a+x.w,0);let p=0;return n.items.flatMap(x=>{const r=sc(q(x.n,c),p/W,x.w/W);p+=x.w;return r})}
- case'st':return n.k.flatMap(x=>q(x,c));
- case'alt':{const L=n.k.length;return q(n.k[c%L],Math.floor(c/L))}
- case'f':{const r=[];for(let i=0;i<n.k;i++)r.push(...sc(q(n.n,c*n.k+i),i/n.k,1/n.k));return r}
- case's':{const m=c%n.k;return q(n.n,Math.floor(c/n.k)).map(e=>({...e,b:e.b*n.k-m,d:e.d*n.k})).filter(e=>e.b>-1e-9&&e.b<1-1e-9)}
- case'p':return Math.random()<.5?[]:q(n.n,c);
- case'e':{const r=[];for(let i=0;i<n.s;i++)if((((i+n.r)%n.s)*n.k)%n.s<n.k)r.push(...sc(q(n.n,c),i/n.s,1/n.s));return r}}return[]}
-const ask=(n,c)=>{budget=3000;return q(n,c)};
-function parseVal(tok,name){const [lo,hi]=LIM[name],cl=v=>Math.min(hi,Math.max(lo,v)),N='-?(?:\\d+\\.?\\d*|\\.\\d+)';let m;
- if(tok==null)throw Error(name+' attend une valeur');
- if(tok=='rand')return()=>name=='cut'?200+Math.random()*3000:lo+Math.random()*(hi-lo);
- if(tok[0]=='"'){const n=parsePat(tok.slice(1,-1),0);for(const e of ask({t:'f',n,k:4},0))if(isNaN(+e.v))throw Error(name+' attend des nombres');let cc=-1,E=[];
-  return p=>{const c=Math.floor(p+1e-6);if(c!=cc){cc=c;E=ask(n,c)}let v=E[0]?+E[0].v:LIM[name][0];for(const e of E)if(e.b<=p-c+1e-6)v=+e.v;return cl(v)}}
- if(m=new RegExp('^('+N+')\\.\\.('+N+')(?:/(\\d+))?$').exec(tok)){const a=+m[1],b=+m[2],k=+(m[3]||4)||4;return p=>cl(a+(b-a)*(.5-.5*Math.cos(2*Math.PI*p/k)))}
- if(new RegExp('^'+N+'$').test(tok)){const v=cl(+tok);return()=>v}
- throw Error('valeur incomprise pour '+name+' : '+tok)}
-function compile(txt){const P={bpm:130,root:9,scale:SC.minor,swing:0,duck:.6,visu:'tunnel',pal:'rouge',v:[]};
- txt.split('\n').forEach((raw,i)=>{try{const l=raw.split('//')[0];if(!l.trim())return;
-  const tk=l.match(/"[^"]*"|\S+/g),h=tk[0];
-  if(h=='bpm'){const n=+tk[1];if(!(n>=40&&n<=240))throw Error('bpm : entre 40 et 240');P.bpm=n}
-  else if(h=='swing'||h=='duck'){const n=+tk[1];if(!(n>=0&&n<=1))throw Error(h+' : entre 0 et 1');P[h]=n}
-  else if(h=='scale'){const r=pc(tk[1]||'');if(r==null||!SC[tk[2]])throw Error('gamme : note puis '+Object.keys(SC).join(', '));P.root=r;P.scale=SC[tk[2]]}
-  else if(h=='visu'){if(!VIS.includes(tk[1]))throw Error('visu : '+VIS.join(', '));P.visu=tk[1];if(tk[2]){if(!PAL[tk[2]])throw Error('couleurs : '+Object.keys(PAL).join(', '));P.pal=tk[2]}}
-  else{const name=h.replace(/^_/,''),kind=name.replace(/\d+$/,'');if(!DR.includes(kind)&&!SY.includes(kind))throw Error('voix inconnue : '+name);
-   if(!tk[1]||!/^"[^"]*"$/.test(tk[1]))throw Error(name+' attend un motif entre guillemets');
-   let n=parsePat(tk[1].slice(1,-1),l.indexOf('"')+1);
-   const V={name,kind,raw,mute:h[0]=='_',p:{},late:0,chance:1,every:0};
-   for(let j=2;j<tk.length;j++){const k=tk[j];
-    if(NUM.includes(k))V.p[k]=parseVal(tk[++j],k);
-    else if(k=='fast'||k=='slow'){const x=+tk[++j];if(!Number.isInteger(x)||x<1||x>16)throw Error(k+' : entier de 1 à 16');n={t:k[0],n,k:x}}
-    else if(k=='late'||k=='chance'){const x=+tk[++j];if(!(x>=0&&x<=1))throw Error(k+' : entre 0 et 1');V[k]=x}
-    else if(k=='every'){V.every=+tk[++j];V.fx=tk[++j];if(!Number.isInteger(V.every)||V.every<1||!['rev','fast','ply','mute'].includes(V.fx))throw Error('forme attendue : every 4 rev (ou fast, ply, mute)')}
-    else throw Error('réglage inconnu : '+k)}
-   V.n=n;for(let c=0;c<4;c++)for(const e of ask(n,c))if(DR.includes(kind)?!/^(x|o|-?\d+)$/.test(e.v):!/^(x|o|-?\d+|[a-g][#b]?\d)$/.test(e.v))throw Error('note incomprise : '+e.v);
-   P.v.push(V)}}catch(e){e.line=i;throw e}});return P}
-function cyc(V,P,c){if(V.mute)return[];const on=V.every&&c%V.every==V.every-1;if(on&&V.fx=='mute')return[];
- let E;try{E=ask(on&&V.fx=='fast'?{t:'f',n:V.n,k:2}:V.n,c)}catch{return[]}
- if(on&&V.fx=='rev')E=E.map(e=>({...e,b:Math.max(0,1-e.b-Math.min(e.d,1))}));
- if(on&&V.fx=='ply')E=E.flatMap(e=>[{...e,d:e.d/2},{...e,b:e.b+e.d/2,d:e.d/2}]).filter(e=>e.b<1);
- if(V.chance<1)E=E.filter(()=>Math.random()<V.chance);
- return E.map(e=>{let b=(e.b+V.late)%1;const s=Math.round(b*16);if(P.swing&&s%2&&Math.abs(b*16-s)<.01)b+=P.swing/32;return{...e,b:Math.min(b,.9999)}}).sort((a,b)=>a.b-b.b)}
-function midi(v,P,V,oct){const m=/^([a-g][#b]?)(\d)$/.exec(v);if(m)return pc(m[1])+12*(+m[2]+1)+12*oct;
- const d=+v||0,L=P.scale.length,b={acid:36,bass:24,lead:60,fm:60,stab:48,pad:48,tom:36}[V.kind]||48;return b+P.root+P.scale[((d%L)+L)%L]+12*Math.floor(d/L)+12*oct}
+const DR = 'kick snare clap hat open rim tom cow riser'.split(' '),
+  SY = 'acid bass lead fm stab pad'.split(' ');
+const NUM = 'gain pan cut reso dist delay room decay hpf oct'.split(' '),
+  LIM = {
+    gain: [0, 1.5],
+    pan: [-1, 1],
+    cut: [40, 16000],
+    reso: [0, 26],
+    dist: [0, 1],
+    delay: [0, 1],
+    room: [0, 1],
+    decay: [0.01, 4],
+    hpf: [20, 12000],
+    oct: [-3, 3]
+  };
+const SC = {
+  minor: [0, 2, 3, 5, 7, 8, 10],
+  major: [0, 2, 4, 5, 7, 9, 11],
+  dorian: [0, 2, 3, 5, 7, 9, 10],
+  phrygian: [0, 1, 3, 5, 7, 8, 10],
+  harmonic: [0, 2, 3, 5, 7, 8, 11],
+  penta: [0, 3, 5, 7, 10]
+};
+const NN = { c: 0, d: 2, e: 4, f: 5, g: 7, a: 9, b: 11 };
+const pc = s => {
+  const m = /^([a-g])([#b]?)$/.exec(s);
+  return m ? (NN[m[1]] + (m[2] == '#' ? 1 : m[2] == 'b' ? -1 : 0) + 12) % 12 : null;
+};
+function parsePat(s, base) {
+  let i = 0;
+  const ws = () => {
+      while (s[i] == ' ') i++;
+    },
+    bad = m => {
+      throw Error(m);
+    };
+  const int = () => {
+    const m = /^\d+/.exec(s.slice(i));
+    if (!m) bad('il manque un nombre entier dans le motif');
+    i += m[0].length;
+    const n = +m[0];
+    if (n < 1 || n > 64) bad('nombre entre 1 et 64 attendu');
+    return n;
+  };
+  function list(end) {
+    const st = [[]];
+    for (;;) {
+      ws();
+      if (i >= s.length) {
+        if (end) bad('il manque ' + end);
+        break;
+      }
+      if (s[i] == end) {
+        i++;
+        break;
+      }
+      if (s[i] == ',') {
+        i++;
+        st.push([]);
+        continue;
+      }
+      const c = s[i],
+        col = base + i;
+      let n;
+      if (c == '[') {
+        i++;
+        n = list(']');
+      } else if (c == '<') {
+        i++;
+        n = { t: 'alt', k: list('>').items.map(x => x.n) };
+        if (!n.k.length) bad('< > est vide');
+      } else if (c == '~') {
+        i++;
+        n = { t: 'r' };
+      } else {
+        const m = /^-?[A-Za-z0-9#.]+/.exec(s.slice(i));
+        if (!m) bad('signe inattendu : ' + c);
+        i += m[0].length;
+        n = { t: 'a', v: m[0], col };
+      }
+      let w = 1,
+        rep = 1;
+      for (;;) {
+        const o = s[i];
+        if (o == '*') {
+          i++;
+          n = { t: 'f', n, k: int() };
+        } else if (o == '/') {
+          i++;
+          n = { t: 's', n, k: int() };
+        } else if (o == '?') {
+          i++;
+          n = { t: 'p', n };
+        } else if (o == '!') {
+          i++;
+          rep = int();
+        } else if (o == '@') {
+          i++;
+          w = int();
+        } else if (o == '(') {
+          const m = /^\(\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*(\d+)\s*)?\)/.exec(s.slice(i));
+          if (!m) bad('forme attendue : x(3,8)');
+          i += m[0].length;
+          if (+m[2] < 1 || +m[2] > 64) bad('euclide : 64 pas au plus');
+          n = { t: 'e', n, k: +m[1], s: +m[2], r: +(m[3] || 0) };
+        } else break;
+      }
+      while (rep--) st[st.length - 1].push({ n, w });
+    }
+    const q = st.map(items => ({ t: 'q', items }));
+    return q.length > 1 ? { t: 'st', k: q, items: q.map(n => ({ n, w: 1 })) } : q[0];
+  }
+  return list('');
+}
+let budget = 0;
+function q(n, c) {
+  if (--budget < 0) throw Error('motif trop dense');
+  const sc = (E, b, d) => E.map(e => ({ ...e, b: b + e.b * d, d: e.d * d }));
+  switch (n.t) {
+    case 'r':
+      return [];
+    case 'a':
+      return [{ b: 0, d: 1, v: n.v, col: n.col }];
+    case 'q': {
+      const W = n.items.reduce((a, x) => a + x.w, 0);
+      let p = 0;
+      return n.items.flatMap(x => {
+        const r = sc(q(x.n, c), p / W, x.w / W);
+        p += x.w;
+        return r;
+      });
+    }
+    case 'st':
+      return n.k.flatMap(x => q(x, c));
+    case 'alt': {
+      const L = n.k.length;
+      return q(n.k[c % L], Math.floor(c / L));
+    }
+    case 'f': {
+      const r = [];
+      for (let i = 0; i < n.k; i++) r.push(...sc(q(n.n, c * n.k + i), i / n.k, 1 / n.k));
+      return r;
+    }
+    case 's': {
+      const m = c % n.k;
+      return q(n.n, Math.floor(c / n.k))
+        .map(e => ({ ...e, b: e.b * n.k - m, d: e.d * n.k }))
+        .filter(e => e.b > -1e-9 && e.b < 1 - 1e-9);
+    }
+    case 'p':
+      return Math.random() < 0.5 ? [] : q(n.n, c);
+    case 'e': {
+      const r = [];
+      for (let i = 0; i < n.s; i++)
+        if ((((i + n.r) % n.s) * n.k) % n.s < n.k) r.push(...sc(q(n.n, c), i / n.s, 1 / n.s));
+      return r;
+    }
+  }
+  return [];
+}
+const ask = (n, c) => {
+  budget = 3000;
+  return q(n, c);
+};
+function parseVal(tok, name) {
+  const [lo, hi] = LIM[name],
+    cl = v => Math.min(hi, Math.max(lo, v)),
+    N = '-?(?:\\d+\\.?\\d*|\\.\\d+)';
+  let m;
+  if (tok == null) throw Error(name + ' attend une valeur');
+  if (tok == 'rand') return () => (name == 'cut' ? 200 + Math.random() * 3000 : lo + Math.random() * (hi - lo));
+  if (tok[0] == '"') {
+    if (tok.length < 2 || !tok.endsWith('"')) throw Error('Guillemet manquant');
+    const n = parsePat(tok.slice(1, -1), 0);
+    checkPattern(n, v => Number.isFinite(+v), name + ' attend des nombres');
+    let cc = -1,
+      E = [];
+    return p => {
+      const c = Math.floor(p + 1e-6);
+      if (c != cc) {
+        cc = c;
+        E = ask(n, c);
+      }
+      let v = E[0] ? +E[0].v : LIM[name][0];
+      for (const e of E) if (e.b <= p - c + 1e-6) v = +e.v;
+      return cl(v);
+    };
+  }
+  if ((m = new RegExp('^(' + N + ')\\.\\.(' + N + ')(?:/(\\d+))?$').exec(tok))) {
+    const a = +m[1],
+      b = +m[2],
+      k = +(m[3] || 4);
+    if (!Number.isFinite(a) || !Number.isFinite(b) || !Number.isFinite(b - a) || !Number.isFinite(k) || !k)
+      throw Error('Balayage incorrect');
+    return p => cl(a + (b - a) * (0.5 - 0.5 * Math.cos((2 * Math.PI * p) / k)));
+  }
+  if (new RegExp('^' + N + '$').test(tok)) {
+    const v = cl(+tok);
+    return () => v;
+  }
+  throw Error('valeur incomprise pour ' + name + ' : ' + tok);
+}
+function compile(txt) {
+  if (txt.length > 32000) throw Error('Code trop long');
+  const P = { bpm: 130, root: 9, scale: SC.minor, swing: 0, duck: 0.6, visu: 'flux', pal: 'lime', v: [] };
+  txt.split('\n').forEach((raw, i) => {
+    try {
+      const l = raw.split('//')[0];
+      if (!l.trim()) return;
+      if (l.length > 1500) throw Error('Ligne trop longue');
+      const tk = l.match(/"[^"]*"|\S+/g),
+        h = tk[0];
+      if (
+        (['bpm', 'swing', 'duck'].includes(h) && tk.length !== 2) ||
+        (h === 'scale' && tk.length !== 3) ||
+        (h === 'visu' && tk.length > 3)
+      )
+        throw Error('Nombre de paramètres incorrect pour ' + h);
+      if (h == 'bpm') {
+        const n = +tk[1];
+        if (!(n >= 40 && n <= 240)) throw Error('bpm : entre 40 et 240');
+        P.bpm = n;
+      } else if (h == 'swing' || h == 'duck') {
+        const n = +tk[1];
+        if (!(n >= 0 && n <= 1)) throw Error(h + ' : entre 0 et 1');
+        P[h] = n;
+      } else if (h == 'scale') {
+        const r = pc(tk[1] || '');
+        if (r == null || !Object.hasOwn(SC, tk[2])) throw Error('gamme : note puis ' + Object.keys(SC).join(', '));
+        P.root = r;
+        P.scale = SC[tk[2]];
+      } else if (h == 'visu') {
+        if (!VIS.includes(tk[1])) throw Error('visu : ' + VIS.join(', '));
+        P.visu = tk[1];
+        if (tk[2]) {
+          if (!Object.hasOwn(PAL, tk[2])) throw Error('couleurs : ' + Object.keys(PAL).join(', '));
+          P.pal = tk[2];
+        }
+      } else {
+        const name = h.replace(/^_/, ''),
+          kind = name.replace(/\d+$/, '');
+        if (!DR.includes(kind) && !SY.includes(kind)) throw Error('voix inconnue : ' + name);
+        if (!tk[1] || !/^"[^"]*"$/.test(tk[1])) throw Error(name + ' attend un motif entre guillemets');
+        if (P.v.some(v => v.name == name)) throw Error('Voix déjà présente, utilise ' + name + '2');
+        if (P.v.length >= 24) throw Error('24 voix maximum');
+        let n = parsePat(tk[1].slice(1, -1), l.indexOf('"') + 1);
+        const V = { line: i, name, kind, raw, mute: h[0] == '_', p: {}, late: 0, chance: 1, every: 0 };
+        for (let j = 2; j < tk.length; j++) {
+          const k = tk[j];
+          if (NUM.includes(k)) V.p[k] = parseVal(tk[++j], k);
+          else if (k == 'fast' || k == 'slow') {
+            const x = +tk[++j];
+            if (!Number.isInteger(x) || x < 1 || x > 16) throw Error(k + ' : entier de 1 à 16');
+            n = { t: k[0], n, k: x };
+          } else if (k == 'late' || k == 'chance') {
+            const x = +tk[++j];
+            if (!(x >= 0 && x <= 1)) throw Error(k + ' : entre 0 et 1');
+            V[k] = x;
+          } else if (k == 'every') {
+            V.every = +tk[++j];
+            V.fx = tk[++j];
+            if (!Number.isInteger(V.every) || V.every < 1 || !['rev', 'fast', 'ply', 'mute'].includes(V.fx))
+              throw Error('forme attendue : every 4 rev (ou fast, ply, mute)');
+          } else throw Error('réglage inconnu : ' + k);
+        }
+        V.n = n;
+        checkPattern(
+          n,
+          v => /^(x|o|-?\d{1,3})$/.test(v) || (SY.includes(kind) && /^[a-g][#b]?\d$/.test(v)),
+          'Note incomprise'
+        );
+        P.v.push(V);
+        if (P.v.reduce((s, v) => s + v.n.limit * (v.fx == 'fast' || v.fx == 'ply' ? 2 : 1), 0) > 512)
+          throw Error('Plus de 512 notes par mesure');
+      }
+    } catch (e) {
+      e.line = i;
+      throw e;
+    }
+  });
+  return P;
+}
+function cyc(V, P, c) {
+  if (V.mute) return [];
+  const on = V.every && c % V.every == V.every - 1;
+  if (on && V.fx == 'mute') return [];
+  let E;
+  try {
+    E = ask(on && V.fx == 'fast' ? { t: 'f', n: V.n, k: 2 } : V.n, c);
+  } catch {
+    return [];
+  }
+  if (on && V.fx == 'rev') E = E.map(e => ({ ...e, b: Math.max(0, 1 - e.b - Math.min(e.d, 1)) }));
+  if (on && V.fx == 'ply')
+    E = E.flatMap(e => [
+      { ...e, d: e.d / 2 },
+      { ...e, b: e.b + e.d / 2, d: e.d / 2 }
+    ]).filter(e => e.b < 1);
+  if (V.chance < 1) E = E.filter(() => Math.random() < V.chance);
+  return E.map(e => {
+    let b = (e.b + V.late) % 1;
+    const s = Math.round(b * 16);
+    if (P.swing && s % 2 && Math.abs(b * 16 - s) < 0.01) b += P.swing / 32;
+    return { ...e, b: Math.min(b, 0.9999) };
+  }).sort((a, b) => a.b - b.b);
+}
+function midi(v, P, V, oct) {
+  const m = /^([a-g][#b]?)(\d)$/.exec(v);
+  if (m) return pc(m[1]) + 12 * (+m[2] + 1) + 12 * oct;
+  const d = +v || 0,
+    L = P.scale.length,
+    b = { acid: 36, bass: 24, lead: 60, fm: 60, stab: 48, pad: 48, tom: 36 }[V.kind] || 48;
+  return b + P.root + P.scale[((d % L) + L) % L] + 12 * Math.floor(d / L) + 12 * oct;
+}
+
+function checkPattern(n, valid, msg) {
+  // Every branch gets checked even if it will only sound many bars later.
+  let nodes = 0;
+  function walk(x, depth = 0) {
+    if (++nodes > 3000 || depth > 48) throw Error('Motif trop complexe');
+    const child = k => walk(k, depth + 1);
+    let limit = 0,
+      cost = 1;
+    if (x.t === 'a') {
+      if (!valid(x.v)) throw Error(msg + ' « ' + x.v + ' »');
+      limit = 1;
+    } else if (x.t === 'q' || x.t === 'st' || x.t === 'alt') {
+      for (const k of x.t === 'q' ? x.items.map(e => e.n) : x.k) {
+        const r = child(k);
+        limit = x.t === 'alt' ? Math.max(limit, r.limit) : limit + r.limit;
+        cost += r.cost;
+      }
+    } else if (x.n) {
+      if (x.t === 'e' && (x.k > x.s || !Number.isSafeInteger(x.r))) throw Error('Rythme euclidien invalide');
+      const r = child(x.n),
+        f = x.t === 'f' || x.t === 'e' ? x.k : 1;
+      limit = r.limit * f;
+      cost += r.cost * f;
+    }
+    if (limit > 256 || cost > 1400) throw Error('Motif trop dense');
+    return { limit, cost };
+  }
+  n.limit = walk(n).limit;
+}
+
 /* ---------- son ---------- */
-const CUR={};function curve(a){const k=Math.round(a*20);if(CUR[k])return CUR[k];const c=new Float32Array(1025),g=1+k*1.1;for(let i=0;i<1025;i++){const x=i/512-1;c[i]=Math.tanh(x*g)/Math.tanh(g)}return CUR[k]=c}
-function mk(x){const G=v=>{const g=x.createGain();g.gain.value=v;return g},R={x};
- R.vol=G(.8);R.an=x.createAnalyser();R.an.fftSize=2048;R.an.smoothingTimeConstant=.75;
- const cp=x.createDynamicsCompressor();cp.threshold.value=-12;cp.ratio.value=4;cp.attack.value=.004;cp.release.value=.14;
- const cl=x.createWaveShaper();cl.curve=curve(.1);R.in=G(.75);R.in.connect(cp).connect(cl).connect(R.an);cl.connect(R.vol).connect(x.destination);
- R.drum=G(1);R.drum.connect(R.in);R.syn=G(.8);R.syn.connect(R.in);
- const len=x.sampleRate*2.2|0,ir=x.createBuffer(2,len,x.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
- R.room=G(.7);const cv=x.createConvolver(),hp=x.createBiquadFilter();hp.type='highpass';hp.frequency.value=220;cv.buffer=ir;R.room.connect(hp).connect(cv).connect(R.syn);
- R.dl=G(1);R.del=x.createDelay(2);const fb=G(.45),lp=x.createBiquadFilter();lp.type='bandpass';lp.frequency.value=1500;lp.Q.value=.4;R.dl.connect(R.del).connect(lp).connect(fb).connect(R.del);lp.connect(R.syn);
- const nb=R.noise=x.createBuffer(1,x.sampleRate*2,x.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return R}
-function hit(R,P,V,e,t,bar,pos){const x=R.x,o={};for(const k in V.p)o[k]=V.p[k](pos);const K=V.kind,g0=(o.gain??1)*(e.v=='o'?.35:1);if(g0<=0)return;
- const out=x.createGain();out.gain.value=0;const amp=out.gain,osc=(type,f,det=0)=>{const s=x.createOscillator();s.type=type;s.frequency.value=f;s.detune.value=det;src.push(s);return s},
-  noi=()=>{const s=x.createBufferSource();s.buffer=R.noise;s.loop=true;s.off=Math.random()*1.5;src.push(s);return s},fil=(type,f,Q=1)=>{const b=x.createBiquadFilter();b.type=type;b.frequency.value=f;b.Q.value=Q;return b},src=[],
-  env=(a,pk,d)=>{amp.setValueAtTime(0,t);amp.linearRampToValueAtTime(pk,t+a);amp.exponentialRampToValueAtTime(.0008,t+a+d);return a+d};
- let end,dur=Math.max(.03,e.d*bar);const oct=Math.round(o.oct??0),hz=440*2**((midi(e.v,P,V,oct)-69)/12);let mix=x.createGain();
- switch(K){
- case'kick':{const s=osc('sine',50);s.frequency.setValueAtTime(190,t);s.frequency.exponentialRampToValueAtTime(48,t+.07);s.connect(mix);end=env(.002,1,o.decay??.34);
-  const r=R.syn.gain;r.cancelScheduledValues(t);r.setValueAtTime(.8*(1-P.duck),t);r.linearRampToValueAtTime(.8,t+Math.min(.26,bar/5));break}
- case'tom':{const s=osc('sine',hz*2);s.frequency.setValueAtTime(hz*4,t);s.frequency.exponentialRampToValueAtTime(hz*2,t+.08);s.connect(mix);end=env(.002,.7,o.decay??.25);break}
- case'snare':{const n=noi();n.connect(fil('highpass',1400)).connect(mix);const s=osc('triangle',185),g=x.createGain();g.gain.setValueAtTime(1,t);g.gain.exponentialRampToValueAtTime(.01,t+.1);s.connect(g).connect(mix);end=env(.001,.55,o.decay??.17);break}
- case'clap':{noi().connect(fil('bandpass',1500,1.1)).connect(mix);for(const k of[0,.011,.023]){amp.setValueAtTime(1.1,t+k);amp.exponentialRampToValueAtTime(.15,t+k+.01)}amp.setValueAtTime(1,t+.034);amp.exponentialRampToValueAtTime(.001,t+.034+(end=o.decay??.17));end+=.034;break}
- case'hat':case'open':noi().connect(fil('highpass',7500)).connect(mix);end=env(.001,.42,o.decay??(K=='hat'?.045:.2));break;
- case'rim':osc('square',1720).connect(fil('bandpass',1800,4)).connect(mix);end=env(.001,.8,o.decay??.035);break;
- case'cow':{const b=fil('bandpass',900,2);osc('square',562).connect(b);osc('square',845).connect(b);b.connect(mix);end=env(.001,.5,o.decay??.16);break}
- case'riser':{const f=fil('bandpass',300,1.5);dur=Math.min(dur,16);f.frequency.setValueAtTime(250,t);f.frequency.exponentialRampToValueAtTime(8000,t+dur);noi().connect(f).connect(mix);amp.setValueAtTime(.001,t);amp.exponentialRampToValueAtTime(.6,t+dur*.97);amp.linearRampToValueAtTime(0,t+dur);end=dur;break}
- case'fm':{const c=osc('sine',hz),m=osc('sine',hz*2.01),g=x.createGain(),d=o.decay??.3;g.gain.setValueAtTime(hz*4,t);g.gain.exponentialRampToValueAtTime(hz*.1,t+d);m.connect(g).connect(c.frequency);c.connect(mix);end=env(.002,.34,d);break}
- default:{const f=fil('lowpass',1000,o.reso??(K=='acid'?12:2)),C=o.cut??{acid:600,bass:700,lead:2200,stab:1800,pad:1100}[K],cut=v=>Math.min(17000,v);
-  const set={acid:[['sawtooth',0]],bass:[['sawtooth',-9],['sawtooth',9]],lead:[['square',-5],['sawtooth',6]],stab:[['sawtooth',-16],['sawtooth',0],['sawtooth',15]],pad:[['sawtooth',-12],['sawtooth',11]]}[K];
-  for(const[a,d]of set)osc(a,hz,d).connect(f);if(K=='bass')osc('sine',hz*(hz<45?2:1)).connect(mix);
-  if(K=='pad'){dur=Math.min(dur,12);const a=Math.min(.35,dur*.3);f.frequency.value=cut(C);amp.setValueAtTime(0,t);amp.linearRampToValueAtTime(.13,t+a);amp.setValueAtTime(.13,t+dur*.85);amp.linearRampToValueAtTime(0,t+dur+.35);end=dur+.35;f.connect(mix)}
-  else{const d=o.decay??{acid:Math.min(.28,dur*1.6),bass:Math.min(.7,dur*1.2),lead:.22,stab:.2}[K];f.frequency.setValueAtTime(cut(C*(K=='acid'?4.5:3)),t);f.frequency.exponentialRampToValueAtTime(cut(C),t+d*.7);
-   if(K=='acid')f.connect(fil('lowpass',cut(C*6),.5)).connect(mix);else f.connect(mix);end=env(.004,{acid:.34,bass:.36,lead:.17,stab:.13}[K],d)}}}
- let n=mix;if(o.hpf){n=n.connect(fil('highpass',o.hpf))}if(DR.includes(K)&&o.cut)n=n.connect(fil('lowpass',o.cut,o.reso??1));
- if(o.dist){const w=x.createWaveShaper();w.curve=curve(o.dist);n=n.connect(w)}
- n.connect(out);const g=x.createGain();g.gain.value=g0*(1-(o.dist||0)*.35);const pn=x.createStereoPanner();pn.pan.value=o.pan??0;out.connect(g).connect(pn).connect(DR.includes(K)?R.drum:R.syn);
- const tap=[];for(const[k,b]of[['room',R.room],['delay',R.dl]])if(o[k]){const s=x.createGain();s.gain.value=o[k];pn.connect(s).connect(b);tap.push(s)}
- for(const s of src){s.off!=null?s.start(t,s.off):s.start(t);s.stop(t+end+.03)}
- src[0].onended=()=>{pn.disconnect();tap.forEach(s=>s.disconnect())}}
-/* ---------- horloge ---------- */
-let R=null,prog=null,pend=null,playing=false,cPos=0,tPos=0,evs=[],vq=[],marks=[],tick=null,curBar=0;
-function load(c){evs=[];for(const V of prog.v)for(const e of cyc(V,prog,c))evs.push({V,e,at:c+e.b});evs.sort((a,b)=>a.at-b.at)}
-function sched(){if(!playing)return;const now=R.x.currentTime;if(tPos<now-.3)tPos=now+.05;
- while(tPos<now+(document.hidden?1.3:.16)){const c=Math.floor(cPos+1e-7);
-  if(Math.abs(cPos-c)<1e-6){cPos=c;if(pend&&c%pend.al==0){const p=pend;pend=null;prog=p.P;p.ok&&p.ok(c)}load(c);marks.push({t:tPos,c,bar:240/prog.bpm,P:prog});R.del.delayTime.setTargetAtTime(45/prog.bpm,tPos,.05)}
-  const bar=240/prog.bpm,nx=Math.min(c+1,cPos+.0625);
-  while(evs.length&&evs[0].at<nx-1e-7){const{V,e,at}=evs.shift(),t=Math.max(now+.003,tPos+(at-cPos)*bar);try{hit(R,prog,V,e,t,bar,at)}catch(er){console.warn(er)}vq.push({t,V,e})}
-  tPos+=(nx-cPos)*bar;cPos=nx}}
-try{const w=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),30)'],{type:'text/javascript'})));w.onmessage=sched;w.onerror=()=>tick??=setInterval(sched,30)}catch{tick=setInterval(sched,30)}
-/* ---------- éditeur ---------- */
-const ta=$('code'),hl=$('hl'),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
-let spans=new Map,caret=-1,badLine=-1,hist=[],auto=true,step=1,job=0,chipSig='';
-const CUR_='<u></u>';
-function paint(){let off=0;const L=ta.value.split('\n');hl.innerHTML=L.map((l,li)=>{const at=caret>=off&&caret<=off+l.length?caret-off:-1;off+=l.length+1;let h='',i=0;
-  const put=(s,cls)=>{if(!s)return;let a=at>=i&&at<i+s.length?at-i:-1;h+=(cls?`<span class="${cls}">`:'')+(a<0?esc(s):esc(s.slice(0,a))+CUR_+esc(s.slice(a)))+(cls?'</span>':'');i+=s.length};
-  const cm=l.indexOf('//'),body=cm<0?l:l.slice(0,cm),mu=/^\s*_/.test(l);
-  (body.match(/"[^"]*"?|\s+|[^\s"]+/g)||[]).forEach((s,j)=>{if(mu)put(s,'m');else if(s[0]=='"'){h+='<span class="p">';let k=0;for(const m of s.matchAll(/-?[\w#.]+/g)){put(s.slice(k,m.index));h+=`<span data-k="${li}|${i}">`;put(m[0]);h+='</span>';k=m.index+m[0].length}put(s.slice(k));h+='</span>'}
-   else if(/^\s/.test(s))put(s);else if(!j){h+='<b>';put(s);h+='</b>'}else put(s,/^[a-z]/.test(s)?'k':'n')});
-  if(cm>=0)put(l.slice(cm),'m');if(at==i)h+=CUR_;return `<span class="l${li==badLine?' bad':''}">${h||'&#8203;'}</span>`}).join('\n')+'\n';
- spans=new Map;hl.querySelectorAll('[data-k]').forEach(s=>{const[i,c]=s.dataset.k.split('|');const k=L[i]+'|'+c;spans.has(k)||spans.set(k,s)});chips(L)}
-function chips(L){const V=L.map(l=>[keyOf(l),/^\s*_/.test(l)]).filter(([k])=>{const z=k.replace(/\d+$/,'');return DR.includes(z)||SY.includes(z)}),s=V.join();if(s==chipSig)return;chipSig=s;
- $('chips').innerHTML=V.map(([k,m])=>`<button data-v="${k}" class="${m?'off':''}" aria-pressed="${m}" aria-label="${m?'Rétablir':'Couper'} ${k}" style="${m?'':'background:#2b2b2b;color:#fff'}">${k}<i></i></button>`).join('')}
-const say=(m,e)=>{$('msg').textContent=m;$('msg').className=e?'err':''};
-function evalNow(al=1,ok,quiet){let P;try{P=compile(ta.value)}catch(e){badLine=e.line??-1;paint();say(`Ligne ${badLine+1} : ${e.message}. Le son précédent continue.`,1);return false}
- badLine=-1;paint();if(hist.at(-1)!=ta.value){hist.push(ta.value);if(hist.length>60)hist.shift()}
- if(!auto)try{localStorage.setItem('algorave',ta.value)}catch{}
- hl.querySelectorAll('.l').forEach(l=>calm||l.animate([{background:'#fff'},{background:'#0a0a0a'}],260));
- if(playing){pend={P,al,ok};quiet||say('Évalué, ça tombe à la prochaine mesure.')}else{prog=P;quiet||say('Évalué. Lance le son pour entendre.')}return true}
-const lineMute=i=>{const L=ta.value.split('\n');if(!L[i]?.trim())return;L[i]=/^\s*_/.test(L[i])?L[i].replace('_',''):'_'+L[i];const s=ta.selectionStart;ta.value=L.join('\n');ta.selectionEnd=ta.selectionStart=s;evalNow()};
-/* ---------- autopilote ---------- */
-const nap=ms=>new Promise(r=>setTimeout(r,ms));
-async function morph(to,id){const L=ta.value.split('\n'),T=to.split('\n');
- const type=async(txt,c,ms)=>{if(id!=job)return false;ta.value=txt;caret=c;paint();hl.querySelector('u')?.scrollIntoView({block:'nearest'});await nap(ms);return id==job};
- const join=A=>A.join('\n'),offs=(A,i)=>A.slice(0,i).reduce((a,l)=>a+l.length+1,0),keys=T.map(keyOf);
- for(let i=L.length-1;i>=0;i--)if(!keys.includes(keyOf(L[i]))){while(L[i].length){L[i]=L[i].slice(0,-4);if(!await type(join(L),offs(L,i)+L[i].length,14))return false}L.splice(i,1)}
- for(const t of T){let i=L.findIndex(l=>keyOf(l)==keyOf(t));if(i<0){if(L.length==1&&!L[0])i=0;else i=L.push('')-1}
-  const o=L[i];if(o==t)continue;let a=0,b=0;while(a<o.length&&a<t.length&&o[a]==t[a])a++;while(b<o.length-a&&b<t.length-a&&o[o.length-1-b]==t[t.length-1-b])b++;
-  const tail=o.slice(o.length-b);for(let k=o.length-b;k>a;k--){L[i]=o.slice(0,k-1)+tail;if(!await type(join(L),offs(L,i)+k-1,16))return false}
-  for(let k=a+1;k<=t.length-b;k++){L[i]=t.slice(0,k)+tail;if(!await type(join(L),offs(L,i)+k,14+Math.random()*34+(t[k-1]==' '?30:0)))return false}
-  await nap(120)}return id==job}
-function mutate(txt){const L=txt.split('\n'),c=L.map((l,i)=>i).filter(i=>/^[a-z]+\d* "/.test(L[i]));if(!c.length)return txt;const rnd=n=>Math.floor(Math.random()*n);
- for(let k=0;k<30;k++){const i=c[rnd(c.length)],m=/^(\S+ ")([^"]*)(".*)$/.exec(L[i]);if(!m)continue;let[,a,p,z]=m;const sy=SY.includes(a.split(/[\d ]/)[0]);
-  switch(rnd(5)){case 0:if(/\(\d+,\d+/.test(p))p=p.replace(/\((\d+),(\d+)/,(_,x,s)=>`(${1+rnd(Math.min(+s,11))},${s}`);else if(sy)p=p.replace(/(^|[ [,<])\d+(?=$|[ \],>@(])/g,s=>Math.random()<.35?s.replace(/\d+/,rnd(9)):s);break;
-  case 1:if(/every/.test(z))z=z.replace(/ every \d+ \w+/,'');else z+=` every ${[2,3,4][rnd(3)]} ${['rev','fast','ply'][rnd(3)]}`;break;
-  case 2:if(/cut [\d.]+/.test(z))z=z.replace(/cut \S+/,`cut ${200+rnd(6)*100}..${1200+rnd(12)*200}/${[2,4,8][rnd(3)]}`);break;
-  case 3:if(!sy&&!/\(/.test(p)){const A=p.split(' ');if(A.length>3){const u=rnd(A.length),v=rnd(A.length);if(/^[x~o]$/.test(A[u])&&/^[x~o]$/.test(A[v]))[A[u],A[v]]=[A[v],A[u]];p=A.join(' ')}}break;
-  case 4:if(/delay/.test(z))z=z.replace(/delay \S+/,`delay ${['.2','.35','.5','.65'][rnd(4)]}`);else if(sy)z+=' delay .4'}
-  const n=a+p+z;if(n!=L[i]&&n.length<110){const M=[...L];M[i]=n;const t=M.join('\n');try{compile(t);return t}catch{}}}return txt}
-async function pilot(){const id=++job;let from=playing?Math.floor(cPos):0;
- while(id==job&&auto&&playing){while(id==job&&playing&&curBar<from+4)await nap(80);if(id!=job||!playing)return;
-  const fin=step>=STEPS.length+8;if(fin)step=0;const ops=STEPS[step],to=ops?applyOps(ta.value,ops):mutate(ta.value);
-  say(ops?ops.find(o=>o.startsWith('//'))?'Nouveau morceau.':'L’autopilote code. Clique dans le code pour prendre la main.':'L’autopilote improvise à partir du morceau.');
-  if(!await morph(to,id))return;caret=-1;step++;
-  const ok=await new Promise(r=>{if(!evalNow(4,c=>r(c),1))r(null);const w=setInterval(()=>{if(id!=job||!playing){clearInterval(w);r(null)}},200)});
-  if(id!=job||!playing)return;from=ok??Math.floor(cPos)}}
-function setAuto(v){auto=v;$('auto').setAttribute('aria-pressed',v);if(v){ta.blur();playing&&pilot()}else{job++;caret=-1;paint()}}
-/* ---------- commandes ---------- */
-async function play(){$('gate').hidden=true;try{if(!R){R=mk(new(window.AudioContext||webkitAudioContext)({latencyHint:'interactive'}));R.vol.gain.value=$('vol').value**2}await R.x.resume()}catch{say('Le navigateur refuse le son.',1);return}
- if(playing)return;if(!evalNow(1,null,1)&&!prog)return;pend=null;cPos=0;curBar=0;tPos=R.x.currentTime+.08;vq=[];marks=[];R.vol.gain.setTargetAtTime($('vol').value**2,R.x.currentTime,.01);playing=true;$('play').textContent='Arrêter';if(auto){say('L’autopilote joue. Clique dans le code pour prendre la main.');pilot()}else say('À toi de jouer. Ctrl+Entrée pour évaluer.')}
-function stop(){playing=false;job++;caret=-1;paint();R.vol.gain.setTargetAtTime(0,R.x.currentTime,.03);const x=R.x;setTimeout(()=>{if(!playing)x.suspend()},250);$('play').textContent='Lancer';say('Arrêté.')}
-const toggle=()=>playing?stop():play(),hand=()=>{if(auto){setAuto(false);say('Tu as la main. Ctrl+Entrée pour évaluer.')}};
-$('start').onclick=play;$('play').onclick=toggle;$('run').onclick=()=>evalNow();
-$('auto').onclick=()=>{setAuto(!auto);say(auto?'L’autopilote reprend.':'Tu as la main. Ctrl+Entrée pour évaluer.')};
-$('mut').onclick=()=>{hand();ta.value=mutate(ta.value);evalNow()};
-$('undo').onclick=()=>{hand();if(hist.at(-1)==ta.value)hist.pop();if(hist.length){ta.value=hist.pop();evalNow();say('Version précédente rétablie.')}else{evalNow();say('Rien de plus ancien.')}};
-$('copy').onclick=()=>navigator.clipboard.writeText(ta.value).then(()=>say('Code copié.'),()=>{hand();ta.focus();ta.select();say('Copie refusée : le code est sélectionné, fais Ctrl+C.')});
-$('full').onclick=()=>{const d=document;(d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen?.()??Promise.reject()).catch(()=>say('Plein écran indisponible ici.'))};
-$('help').onclick=()=>$('dlg').showModal();$('close').onclick=()=>$('dlg').close();
-$('vol').oninput=()=>R&&playing&&R.vol.gain.setTargetAtTime($('vol').value**2,R.x.currentTime,.02);
-$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;hand();lineMute(ta.value.split('\n').findIndex(l=>keyOf(l)==b.dataset.v))};
-ta.onfocus=hand;ta.oninput=()=>{badLine=-1;paint()};
-addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey))return;if(e.key=='Enter'){e.preventDefault();evalNow()}else if(e.key=='.'){e.preventDefault();toggle()}else if(e.key=='m'&&document.activeElement==ta){e.preventDefault();lineMute(ta.value.slice(0,ta.selectionStart).split('\n').length-1)}});
-const PRE=SET.map(t=>[t.n,t.s.reduce(applyOps,'')]);PRE.push(['Page blanche','bpm 130\nscale a minor\nvisu tunnel blanc\nkick "x*4"']);
-try{const s=localStorage.getItem('algorave');if(s)PRE.push(['Ma dernière version',s])}catch{}
-$('pre').innerHTML='<option value="">Morceaux</option>'+PRE.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');
-$('pre').onchange=e=>{const i=e.target.value;if(i==='')return;setAuto(false);ta.value=PRE[i][1];step=SET.slice(0,+i+1).flatMap(t=>t.s).length;evalNow();e.target.value=''};
-/* ---------- visuels ---------- */
-const cv=$('cv'),gl=cv.getContext('webgl2',{antialias:false,alpha:false});let U={},env={k:0,s:0,h:0},ph=0,last=0,vis={m:0,pal:'rouge'},lv={};const fft=new Uint8Array(1024),F=new Float32Array(32);
-const FS=`#version 300 es
-precision highp float;uniform vec2 R;uniform float P,K,S,H;uniform int M;uniform vec3 A,B,C;uniform float F[32];out vec4 o;
-float aa(float v){float f=max(fwidth(v),1e-4);return smoothstep(-f,f,v);}
-mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
-void main(){vec2 p=(gl_FragCoord.xy*2.-R)/min(R.x,R.y);float r=length(p),a=atan(p.y,p.x),v=0.;
-if(M==0){vec2 q=p+.18*vec2(sin(P*.7),cos(P*.5));float l=length(q),b=atan(q.y,q.x);v=aa(sin(5./l+P*4.)*sin(b*8.+sin(5./l*.35+P)*1.6+P*.5));v=mix(0.,v,smoothstep(.08,.3+.12*K,l));}
-else if(M==1){vec2 d=vec2(sin(P*.4),cos(P*.31))*(.55+.1*K);v=aa(sin(length(p-d)*26.-P*3.)*sin(length(p+d)*26.+P*2.));}
-else if(M==2){vec2 q=rot(P*.15)*p*(2.6+.5*sin(P*.3)-.25*K);q+=.45*sin(q.yx*1.4+P*.8);v=aa(sin(q.x*3.1416)*sin(q.y*3.1416));}
-else if(M==3){v=0.;for(int i=0;i<26;i++){float fi=float(i),y=-1.05+fi*.075,w=exp(-p.x*p.x*1.6);int b=int(clamp(abs(p.x)*9.+mod(fi*3.,7.),0.,31.));
- float n=.5+.5*sin(p.x*9.+fi*1.7+P*2.)*sin(p.x*17.-fi*2.3-P*1.3);float h=y+w*n*(.07+F[b]*.55);float px=2.5/min(R.x,R.y);if(p.y<h+.012){v=smoothstep(h-.012-px,h-.012,p.y);break;}}}
-else if(M==4){float s=3.14159/4.;float b=abs(mod(a+P*.12,2.*s)-s);vec2 q=r*vec2(cos(b),sin(b));q=rot(P*.2)*(q-vec2(.5+.12*K,.1));v=aa(sin(q.x*13.+P*2.)*sin(q.y*13.+sin(q.x*6.+P)*1.5));}
-vec3 c=mix(B,A,v);if(M!=5){float e=1.-S;float g=smoothstep(.05+.04*S,.04*S,abs(r-e*2.4));c=mix(c,C,g*step(.02,S));c=mix(c,A,.12*H*(1.-v));}
-o=vec4(c,1);}`;
-if(gl){const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(x));gl.attachShader(pr,x)},pr=gl.createProgram();
- sh(gl.VERTEX_SHADER,'#version 300 es\nvoid main(){vec2 p=vec2(gl_VertexID<<1&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}');sh(gl.FRAGMENT_SHADER,FS);gl.linkProgram(pr);gl.useProgram(pr);for(const n of['R','P','K','S','H','M','A','B','C','F'])U[n]=gl.getUniformLocation(pr,n)}
-const rgb=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255);
-function look(P){vis={m:VIS.indexOf(P.visu),pal:P.pal};const[a,b,c]=PAL[P.pal],s=document.documentElement.style;s.setProperty('--a',a);s.setProperty('--b',b);
- const l=rgb(a);s.setProperty('--go',l[0]*.3+l[1]*.6+l[2]*.1>.6?'#111':'#fff')}
-let mark=null;
-function frame(ms){requestAnimationFrame(frame);const dt=Math.min(.05,(ms-last)/1e3);last=ms;
- if(playing){const lag=R.x.outputLatency||0,now=R.x.currentTime-lag;while(marks.length&&marks[0].t<=now){mark=marks.shift();curBar=mark.c;look(mark.P);$('bar').textContent=`mesure ${mark.c+1}, ${mark.P.bpm} bpm`}
-  while(vq.length&&vq[0].t<=now){const{V,e}=vq.shift(),K=V.kind;if(K=='kick')env.k=1;else if(K=='snare'||K=='clap')env.s=1;else if(K=='hat'||K=='open')env.h=1;lv[V.name]=1;
-   spans.get(V.raw+'|'+e.col)?.animate([{background:'#fff',color:'#000'},{background:'#fff0',color:'#ffe27a'}],{duration:260})}
-  vq.length>1&&vq.sort((a,b)=>a.t-b.t);
-  if(mark){const b=Math.floor((now-mark.t)/mark.bar*4)&3;[...$('beats').children].forEach((x,i)=>x.className=i==b?'on':'')}
-  R.an.getByteFrequencyData(fft);for(let i=0;i<32;i++){const j=Math.floor(2*1.19**i);F[i]+=((fft[j]/255)-F[i])*.35}}
- else F.forEach((v,i)=>F[i]=v*.95+.012);
- env.k*=Math.exp(-dt*7);env.s*=Math.exp(-dt*3.2);env.h*=Math.exp(-dt*14);
- for(const b of $('chips').children){const k=b.dataset.v;lv[k]=(lv[k]||0)*Math.exp(-dt*8);b.lastElementChild.style.transform=`scaleX(${lv[k].toFixed(3)})`}
- ph+=dt*(calm?.06:playing?.45+env.k*1.1:.25);
- if(!gl)return;const d=Math.min(devicePixelRatio||1,1.5),w=innerWidth*d|0,h=innerHeight*d|0;if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h)}
- gl.uniform2f(U.R,w,h);gl.uniform1f(U.P,ph);gl.uniform1f(U.K,calm?0:env.k);gl.uniform1f(U.S,calm?0:env.s);gl.uniform1f(U.H,calm?0:env.h);gl.uniform1i(U.M,vis.m);const[a,b,c]=PAL[vis.pal].map(rgb);gl.uniform3fv(U.A,a);gl.uniform3fv(U.B,b);gl.uniform3fv(U.C,c);gl.uniform1fv(U.F,F);gl.drawArrays(gl.TRIANGLES,0,3)}
-/* ---------- départ ---------- */
-function boot(d){if(d?.code){ta.value=d.code;step=d.step||1;if(d.auto===false){auto=false;$('auto').setAttribute('aria-pressed',false)}}else ta.value=applyOps('',STEPS[0]);
- try{prog=compile(ta.value);look(prog)}catch{}paint();requestAnimationFrame(frame)}
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({code:ta.value,step,auto}));hot?.ready?hot.ready(boot):boot(hot?.data);
+const CUR = {};
+function curve(a) {
+  const k = Math.round(a * 20);
+  if (CUR[k]) return CUR[k];
+  const c = new Float32Array(1025),
+    g = 1 + k * 1.1;
+  for (let i = 0; i < 1025; i++) {
+    const x = i / 512 - 1;
+    c[i] = Math.tanh(x * g) / Math.tanh(g);
+  }
+  return (CUR[k] = c);
+}
+function mk(x) {
+  const G = v => {
+      const g = x.createGain();
+      g.gain.value = v;
+      return g;
+    },
+    R = { x };
+  R.vol = G(0);
+  R.tracks = new Map();
+  R.an = x.createAnalyser();
+  R.an.fftSize = 2048;
+  R.an.smoothingTimeConstant = 0.75;
+  const cp = x.createDynamicsCompressor();
+  cp.threshold.value = -12;
+  cp.ratio.value = 4;
+  cp.attack.value = 0.004;
+  cp.release.value = 0.14;
+  const cl = x.createWaveShaper();
+  cl.curve = curve(0.1);
+  R.in = G(0.75);
+  R.in.connect(cp).connect(cl).connect(R.an);
+  cl.connect(R.vol).connect(x.destination);
+  const split = x.createChannelSplitter(2);
+  R.vol.connect(split);
+  R.meters = [0, 1].map(i => {
+    const a = x.createAnalyser();
+    a.fftSize = 2048;
+    split.connect(a, i);
+    return a;
+  });
+  R.send = x.createMediaStreamDestination();
+  R.vol.connect(R.send);
+
+  R.drum = G(1);
+  R.drum.connect(R.in);
+  R.syn = G(0.8);
+  R.syn.connect(R.in);
+  const len = (x.sampleRate * 2.2) | 0,
+    ir = x.createBuffer(2, len, x.sampleRate);
+  for (let c = 0; c < 2; c++) {
+    const d = ir.getChannelData(c);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+  }
+  R.room = G(0.7);
+  const cv = x.createConvolver(),
+    hp = x.createBiquadFilter();
+  hp.type = 'highpass';
+  hp.frequency.value = 220;
+  cv.buffer = ir;
+  R.room.connect(hp).connect(cv).connect(R.syn);
+  R.dl = G(1);
+  R.del = x.createDelay(2);
+  const fb = G(0.45),
+    lp = x.createBiquadFilter();
+  lp.type = 'bandpass';
+  lp.frequency.value = 1500;
+  lp.Q.value = 0.4;
+  R.dl.connect(R.del).connect(lp).connect(fb).connect(R.del);
+  lp.connect(R.syn);
+  const nb = (R.noise = x.createBuffer(1, x.sampleRate * 2, x.sampleRate)),
+    d = nb.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  return R;
+}
+function hit(R, P, V, e, t, bar, pos, track) {
+  const x = R.x,
+    o = {};
+  for (const k in V.p) o[k] = V.p[k](pos);
+  const K = V.kind,
+    g0 = (o.gain ?? 1) * (e.v == 'o' ? 0.35 : 1);
+  if (g0 <= 0) return;
+  const out = x.createGain();
+  out.gain.value = 0;
+  const amp = out.gain,
+    osc = (type, f, det = 0) => {
+      const s = x.createOscillator();
+      s.type = type;
+      s.frequency.value = f;
+      s.detune.value = det;
+      src.push(s);
+      return s;
+    },
+    noi = () => {
+      const s = x.createBufferSource();
+      s.buffer = R.noise;
+      s.loop = true;
+      s.off = Math.random() * 1.5;
+      src.push(s);
+      return s;
+    },
+    fil = (type, f, Q = 1) => {
+      const b = x.createBiquadFilter();
+      b.type = type;
+      b.frequency.value = f;
+      b.Q.value = Q;
+      return b;
+    },
+    src = [],
+    env = (a, pk, d) => {
+      amp.setValueAtTime(0, t);
+      amp.linearRampToValueAtTime(pk, t + a);
+      amp.exponentialRampToValueAtTime(0.0008, t + a + d);
+      return a + d;
+    };
+  let end,
+    dur = Math.max(0.03, e.d * bar);
+  const oct = Math.round(o.oct ?? 0),
+    hz = Math.max(12, Math.min(16000, 440 * 2 ** ((midi(e.v, P, V, oct) - 69) / 12)));
+  let mix = x.createGain();
+  switch (K) {
+    case 'kick': {
+      const s = osc('sine', 50);
+      s.frequency.setValueAtTime(190, t);
+      s.frequency.exponentialRampToValueAtTime(48, t + 0.07);
+      s.connect(mix);
+      end = env(0.002, 1, o.decay ?? 0.34);
+      if (track.audible) {
+        const r = R.syn.gain;
+        r.cancelScheduledValues(t);
+        r.setValueAtTime(0.8 * (1 - P.duck), t);
+        r.linearRampToValueAtTime(0.8, t + Math.min(0.26, bar / 5));
+      }
+      break;
+    }
+    case 'tom': {
+      const s = osc('sine', hz * 2);
+      s.frequency.setValueAtTime(hz * 4, t);
+      s.frequency.exponentialRampToValueAtTime(hz * 2, t + 0.08);
+      s.connect(mix);
+      end = env(0.002, 0.7, o.decay ?? 0.25);
+      break;
+    }
+    case 'snare': {
+      const n = noi();
+      n.connect(fil('highpass', 1400)).connect(mix);
+      const s = osc('triangle', 185),
+        g = x.createGain();
+      g.gain.setValueAtTime(1, t);
+      g.gain.exponentialRampToValueAtTime(0.01, t + 0.1);
+      s.connect(g).connect(mix);
+      end = env(0.001, 0.55, o.decay ?? 0.17);
+      break;
+    }
+    case 'clap': {
+      noi()
+        .connect(fil('bandpass', 1500, 1.1))
+        .connect(mix);
+      for (const k of [0, 0.011, 0.023]) {
+        amp.setValueAtTime(1.1, t + k);
+        amp.exponentialRampToValueAtTime(0.15, t + k + 0.01);
+      }
+      amp.setValueAtTime(1, t + 0.034);
+      amp.exponentialRampToValueAtTime(0.001, t + 0.034 + (end = o.decay ?? 0.17));
+      end += 0.034;
+      break;
+    }
+    case 'hat':
+    case 'open':
+      noi().connect(fil('highpass', 7500)).connect(mix);
+      end = env(0.001, 0.42, o.decay ?? (K == 'hat' ? 0.045 : 0.2));
+      break;
+    case 'rim':
+      osc('square', 1720)
+        .connect(fil('bandpass', 1800, 4))
+        .connect(mix);
+      end = env(0.001, 0.8, o.decay ?? 0.035);
+      break;
+    case 'cow': {
+      const b = fil('bandpass', 900, 2);
+      osc('square', 562).connect(b);
+      osc('square', 845).connect(b);
+      b.connect(mix);
+      end = env(0.001, 0.5, o.decay ?? 0.16);
+      break;
+    }
+    case 'riser': {
+      const f = fil('bandpass', 300, 1.5);
+      dur = Math.min(dur, 16);
+      f.frequency.setValueAtTime(250, t);
+      f.frequency.exponentialRampToValueAtTime(8000, t + dur);
+      noi().connect(f).connect(mix);
+      amp.setValueAtTime(0.001, t);
+      amp.exponentialRampToValueAtTime(0.6, t + dur * 0.97);
+      amp.linearRampToValueAtTime(0, t + dur);
+      end = dur;
+      break;
+    }
+    case 'fm': {
+      const c = osc('sine', hz),
+        m = osc('sine', hz * 2.01),
+        g = x.createGain(),
+        d = o.decay ?? 0.3;
+      g.gain.setValueAtTime(hz * 4, t);
+      g.gain.exponentialRampToValueAtTime(hz * 0.1, t + d);
+      m.connect(g).connect(c.frequency);
+      c.connect(mix);
+      end = env(0.002, 0.34, d);
+      break;
+    }
+    default: {
+      const f = fil('lowpass', 1000, o.reso ?? (K == 'acid' ? 12 : 2)),
+        C = o.cut ?? { acid: 600, bass: 700, lead: 2200, stab: 1800, pad: 1100 }[K],
+        cut = v => Math.min(17000, v);
+      const set = {
+        acid: [['sawtooth', 0]],
+        bass: [
+          ['sawtooth', -9],
+          ['sawtooth', 9]
+        ],
+        lead: [
+          ['square', -5],
+          ['sawtooth', 6]
+        ],
+        stab: [
+          ['sawtooth', -16],
+          ['sawtooth', 0],
+          ['sawtooth', 15]
+        ],
+        pad: [
+          ['sawtooth', -12],
+          ['sawtooth', 11]
+        ]
+      }[K];
+      for (const [a, d] of set) osc(a, hz, d).connect(f);
+      if (K == 'bass') osc('sine', hz * (hz < 45 ? 2 : 1)).connect(mix);
+      if (K == 'pad') {
+        dur = Math.min(dur, 12);
+        const a = Math.min(0.35, dur * 0.3);
+        f.frequency.value = cut(C);
+        amp.setValueAtTime(0, t);
+        amp.linearRampToValueAtTime(0.13, t + a);
+        amp.setValueAtTime(0.13, t + dur * 0.85);
+        amp.linearRampToValueAtTime(0, t + dur + 0.35);
+        end = dur + 0.35;
+        f.connect(mix);
+      } else {
+        const d =
+          o.decay ?? { acid: Math.min(0.28, dur * 1.6), bass: Math.min(0.7, dur * 1.2), lead: 0.22, stab: 0.2 }[K];
+        f.frequency.setValueAtTime(cut(C * (K == 'acid' ? 4.5 : 3)), t);
+        f.frequency.exponentialRampToValueAtTime(cut(C), t + d * 0.7);
+        if (K == 'acid') f.connect(fil('lowpass', cut(C * 6), 0.5)).connect(mix);
+        else f.connect(mix);
+        end = env(0.004, { acid: 0.34, bass: 0.36, lead: 0.17, stab: 0.13 }[K], d);
+      }
+    }
+  }
+  let n = mix;
+  if (o.hpf) {
+    n = n.connect(fil('highpass', o.hpf));
+  }
+  if (DR.includes(K) && o.cut) n = n.connect(fil('lowpass', o.cut, o.reso ?? 1));
+  if (o.dist) {
+    const w = x.createWaveShaper();
+    w.curve = curve(o.dist);
+    n = n.connect(w);
+  }
+  n.connect(out);
+  const g = x.createGain();
+  g.gain.value = g0 * (1 - (o.dist || 0) * 0.35);
+  const pn = x.createStereoPanner();
+  pn.pan.value = o.pan ?? 0;
+  out.connect(g).connect(pn).connect(track.main);
+  const tap = [];
+  for (const [k, b] of [
+    ['room', track.room],
+    ['delay', track.delay]
+  ])
+    if (o[k]) {
+      const s = x.createGain();
+      s.gain.value = o[k];
+      pn.connect(s).connect(b);
+      tap.push(s);
+    }
+  for (const s of src) {
+    s.off != null ? s.start(t, s.off) : s.start(t);
+    s.stop(t + end + 0.03);
+  }
+  src[0].onended = () => {
+    pn.disconnect();
+    tap.forEach(s => s.disconnect());
+  };
+}
+
+const ta = $('code'),
+  hl = $('hl'),
+  esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+let spans = new Map(),
+  caret = -1,
+  badLine = -1,
+  hist = [],
+  auto = false,
+  step = 1,
+  job = 0;
+const CUR_ = '<u></u>';
+function paint() {
+  let off = 0;
+  const L = ta.value.split('\n');
+  hl.innerHTML =
+    L.map((l, li) => {
+      const at = caret >= off && caret <= off + l.length ? caret - off : -1;
+      off += l.length + 1;
+      let h = '',
+        i = 0;
+      const put = (s, cls) => {
+        if (!s) return;
+        let a = at >= i && at < i + s.length ? at - i : -1;
+        h +=
+          (cls ? `<span class="${cls}">` : '') +
+          (a < 0 ? esc(s) : esc(s.slice(0, a)) + CUR_ + esc(s.slice(a))) +
+          (cls ? '</span>' : '');
+        i += s.length;
+      };
+      const cm = l.indexOf('//'),
+        body = cm < 0 ? l : l.slice(0, cm),
+        mu = /^\s*_/.test(l);
+      (body.match(/"[^"]*"?|\s+|[^\s"]+/g) || []).forEach((s, j) => {
+        if (mu) put(s, 'm');
+        else if (s[0] == '"') {
+          h += '<span class="p">';
+          let k = 0;
+          for (const m of s.matchAll(/-?[\w#.]+/g)) {
+            put(s.slice(k, m.index));
+            h += `<span data-k="${li}|${i}">`;
+            put(m[0]);
+            h += '</span>';
+            k = m.index + m[0].length;
+          }
+          put(s.slice(k));
+          h += '</span>';
+        } else if (/^\s/.test(s)) put(s);
+        else if (!j) {
+          h += '<b>';
+          put(s);
+          h += '</b>';
+        } else put(s, /^[a-z]/.test(s) ? 'k' : 'n');
+      });
+      if (cm >= 0) put(l.slice(cm), 'm');
+      if (at == i) h += CUR_;
+      return `<span class="l${li == badLine ? ' bad' : ''}">${h || '&#8203;'}</span>`;
+    }).join('\n') + '\n';
+  spans = new Map();
+  hl.querySelectorAll('[data-k]').forEach(s => {
+    const [i, c] = s.dataset.k.split('|');
+    const k = i + '|' + c;
+    spans.has(k) || spans.set(k, s);
+  });
+  $('gutter').textContent = L.map((_, i) => i + 1).join('\n');
+  syncScroll();
+}
+
+const nap = ms => new Promise(r => setTimeout(r, ms));
+async function morph(to, id) {
+  const L = ta.value.split('\n'),
+    T = to.split('\n');
+  const type = async (txt, c, ms) => {
+    if (id != job) return false;
+    ta.value = txt;
+    caret = c;
+    paint();
+    scrollCaret();
+    await nap(ms);
+    return id == job;
+  };
+  const join = A => A.join('\n'),
+    offs = (A, i) => A.slice(0, i).reduce((a, l) => a + l.length + 1, 0),
+    keys = T.map(keyOf);
+  for (let i = L.length - 1; i >= 0; i--)
+    if (!keys.includes(keyOf(L[i]))) {
+      while (L[i].length) {
+        L[i] = L[i].slice(0, -4);
+        if (!(await type(join(L), offs(L, i) + L[i].length, 14))) return false;
+      }
+      L.splice(i, 1);
+    }
+  for (const t of T) {
+    let i = L.findIndex(l => keyOf(l) == keyOf(t));
+    if (i < 0) {
+      if (L.length == 1 && !L[0]) i = 0;
+      else i = L.push('') - 1;
+    }
+    const o = L[i];
+    if (o == t) continue;
+    let a = 0,
+      b = 0;
+    while (a < o.length && a < t.length && o[a] == t[a]) a++;
+    while (b < o.length - a && b < t.length - a && o[o.length - 1 - b] == t[t.length - 1 - b]) b++;
+    const tail = o.slice(o.length - b);
+    for (let k = o.length - b; k > a; k--) {
+      L[i] = o.slice(0, k - 1) + tail;
+      if (!(await type(join(L), offs(L, i) + k - 1, 16))) return false;
+    }
+    for (let k = a + 1; k <= t.length - b; k++) {
+      L[i] = t.slice(0, k) + tail;
+      if (!(await type(join(L), offs(L, i) + k, 14 + Math.random() * 34 + (t[k - 1] == ' ' ? 30 : 0)))) return false;
+    }
+    await nap(120);
+  }
+  return id == job;
+}
+function mutate(txt) {
+  const L = txt.split('\n'),
+    c = L.map((l, i) => i).filter(i => /^\s*[a-z]+\d*\s+"/.test(L[i]));
+  if (!c.length) return txt;
+  const rnd = n => Math.floor(Math.random() * n);
+  for (let k = 0; k < 30; k++) {
+    const i = c[rnd(c.length)],
+      m = /^(\s*\S+\s+")([^"]*)(".*)$/.exec(L[i]);
+    if (!m) continue;
+    let [, a, p, z] = m;
+    const sy = SY.includes(a.trim().split(/[\d\s]/)[0]);
+    switch (rnd(5)) {
+      case 0:
+        if (/\(\d+,\d+/.test(p)) p = p.replace(/\((\d+),(\d+)/, (_, x, s) => `(${1 + rnd(Math.min(+s, 11))},${s}`);
+        else if (sy)
+          p = p.replace(/(^|[ [,<])\d+(?=$|[ \],>@(])/g, s => (Math.random() < 0.35 ? s.replace(/\d+/, rnd(9)) : s));
+        break;
+      case 1:
+        if (/every/.test(z)) z = z.replace(/ every \d+ \w+/, '');
+        else z += ` every ${[2, 3, 4][rnd(3)]} ${['rev', 'fast', 'ply'][rnd(3)]}`;
+        break;
+      case 2:
+        if (/cut [\d.]+/.test(z))
+          z = z.replace(/cut \S+/, `cut ${200 + rnd(6) * 100}..${1200 + rnd(12) * 200}/${[2, 4, 8][rnd(3)]}`);
+        break;
+      case 3:
+        if (!sy && !/\(/.test(p)) {
+          const A = p.split(' ');
+          if (A.length > 3) {
+            const u = rnd(A.length),
+              v = rnd(A.length);
+            if (/^[x~o]$/.test(A[u]) && /^[x~o]$/.test(A[v])) [A[u], A[v]] = [A[v], A[u]];
+            p = A.join(' ');
+          }
+        }
+        break;
+      case 4:
+        if (/delay/.test(z)) z = z.replace(/delay \S+/, `delay ${['.2', '.35', '.5', '.65'][rnd(4)]}`);
+        else if (sy) z += ' delay .4';
+    }
+    const n = a + p + z;
+    if (n != L[i] && n.length < 110) {
+      const M = [...L];
+      M[i] = n;
+      const t = M.join('\n');
+      try {
+        compile(t);
+        return t;
+      } catch {}
+    }
+  }
+  return txt;
+}
+
+/* ---------- Transport, bus de pistes et enregistrement ---------- */
+let R = null,
+  playing = false,
+  starting = false,
+  startToken = 0,
+  recorder = null,
+  startTime = 0;
+let nextBar = 0,
+  nextTime = 0,
+  plan = null,
+  curBar = 0,
+  marks = [],
+  events = [],
+  mark = null,
+  atBeat = 0;
+const freshMix = () => ({ db: 0, mute: false, solo: false });
+function audible(key, P, M) {
+  const item = M[key];
+  return !item?.mute && (item?.solo || !P.v.some(v => !v.mute && M[v.name]?.solo));
+}
+function bus(V) {
+  if (!R.tracks.has(V.name)) {
+    const b = {};
+    for (const [key, dest] of [
+      ['main', DR.includes(V.kind) ? R.drum : R.syn],
+      ['room', R.room],
+      ['delay', R.dl]
+    ]) {
+      b[key] = R.x.createGain();
+      b[key].gain.value = 0;
+      b[key].connect(dest);
+    }
+    R.tracks.set(V.name, b);
+  }
+  return R.tracks.get(V.name);
+}
+function setGains(P, M, t, scheduled = false) {
+  if (!R) return;
+  const keys = new Set();
+  for (const V of P.v) {
+    keys.add(V.name);
+    const b = bus(V),
+      a = M[V.name] || freshMix();
+    b.audible = audible(V.name, P, M) && !V.mute;
+    const value = b.audible && a.db > -60 ? 10 ** (a.db / 20) : 0;
+    for (const ch of [b.main, b.room, b.delay]) {
+      if (!scheduled) ch.gain.cancelScheduledValues(t);
+      ch.gain.setTargetAtTime(value, t, 0.004);
+    }
+  }
+  for (const [k, b] of R.tracks)
+    if (!keys.has(k)) {
+      for (const ch of [b.main, b.room, b.delay]) ch.gain.setTargetAtTime(0, t, 0.009);
+      if (!scheduled && R.tracks.size > 48) {
+        R.tracks.delete(k);
+        setTimeout(() => {
+          for (const ch of [b.main, b.room, b.delay]) ch.disconnect();
+        }, 80);
+      }
+    }
+}
+function applyMix() {
+  if (playing) {
+    setGains(live.P, mix, R.x.currentTime);
+    for (const m of marks) if (m.change && m.t > R.x.currentTime) setGains(m.data.P, m.data.mix || mix, m.t, true);
+  }
+  saveSoon();
+}
+function makeBar(c, t) {
+  const change = pend && c >= pend.target ? pend : null;
+  if (change) pend = null;
+  const data = change || plan?.data || live,
+    P = data.P,
+    dur = 240 / P.bpm;
+  if (change || !plan) {
+    setGains(P, change?.mix || mix, t, true);
+    R.del.delayTime.setTargetAtTime(45 / P.bpm, t, 0.04);
+  }
+  // The scheduler can run ahead. Commit the visible scene only on its audible downbeat.
+  marks.push({ t, c, dur, change, data });
+  const notes = [];
+  for (const V of P.v) for (const e of cyc(V, P, c)) notes.push({ V, e, t: t + e.b * dur });
+  notes.sort((a, b) => a.t - b.t);
+  plan = { c, t, dur, data, notes, i: 0 };
+  nextBar = c + 1;
+  nextTime = t + dur;
+}
+function advance(now) {
+  while (marks.length && marks[0].t <= now) {
+    mark = marks.shift();
+    curBar = mark.c;
+    if (mark.change) commit(mark.data, mark.c);
+  }
+  if (mark) atBeat = mark.c * 4 + clamp(((now - mark.t) * 4) / mark.dur, 0, 4);
+  while (events.length && events[0].t <= now) {
+    const { V, e, t } = events.shift();
+    if (now - t > 0.18 || !audible(V.name, live.P, mix)) continue;
+    if (V.kind === 'kick') energy.kick = 1;
+    const dot = $('strips').children[live.P.v.indexOf(V)]?.querySelector('.dot');
+    if (dot && !calm) dot.animate([{ boxShadow: '0 0 12px 2px var(--ch)' }, { boxShadow: 'none' }], 240);
+    if (!calm && V.raw === ta.value.split('\n')[V.line])
+      spans.get(V.line + '|' + e.col)?.animate(
+        [
+          { background: '#bcfa55', color: '#111' },
+          { background: 'transparent', color: '#b4c2ff' }
+        ],
+        { duration: 210 }
+      );
+  }
+}
+function schedule() {
+  if (!playing) return;
+  const now = R.x.currentTime;
+  if (!plan && nextTime < now) nextTime = now + 0.02;
+  advance(now - (R.x.outputLatency || 0));
+  const horizon = now + (document.hidden ? 1.25 : 0.135);
+  // Skip missed hits after a long stall instead of playing a burst.
+  if (nextTime < now - 2) {
+    const bars = Math.floor((now - nextTime) / plan.dur) + 1;
+    nextBar += bars;
+    nextTime += bars * plan.dur;
+  }
+  for (;;) {
+    if (plan) {
+      while (plan.i < plan.notes.length && plan.notes[plan.i].t < horizon) {
+        const { V, e, t } = plan.notes[plan.i++];
+        if (t < now - 0.022) continue;
+        try {
+          hit(R, plan.data.P, V, e, Math.max(now + 0.002, t), plan.dur, plan.c + e.b, bus(V));
+          events.push({ t, V, e });
+        } catch (err) {
+          say('Note ignorée · ' + err.message, true);
+        }
+      }
+    }
+    if (nextTime >= horizon) break;
+    makeBar(nextBar, nextTime);
+  }
+}
+let timer = null,
+  worker = null;
+function clockOn() {
+  try {
+    const url = URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),25)'], { type: 'text/javascript' }));
+    worker = new Worker(url);
+    URL.revokeObjectURL(url);
+    worker.onmessage = schedule;
+    worker.onerror = () => {
+      if (playing) timer ??= setInterval(schedule, 25);
+    };
+  } catch {
+    timer = setInterval(schedule, 25);
+  }
+}
+function transport() {
+  $('play').innerHTML = playing ? icon('stop') + 'Arrêter' : icon('play') + 'Jouer';
+  $('signal').classList.toggle('idle', !playing);
+  $('audioState').textContent = playing ? R.x.sampleRate / 1000 + ' kHz' : 'Audio prêt';
+}
+async function play() {
+  if (playing || starting) return;
+  starting = true;
+  const token = ++startToken;
+  const text = ta.value;
+  if (text !== live.code && !evaluate(text)) {
+    starting = false;
+    return;
+  }
+  let x;
+  try {
+    x = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
+    const ready = x.resume();
+    R = mk(x);
+    await ready;
+    if (startToken !== token) return;
+    playing = true;
+    starting = false;
+    lastMusicBeat = 0;
+    plan = mark = null;
+    marks = [];
+    events = [];
+    curBar = atBeat = nextBar = 0;
+    nextTime = startTime = x.currentTime + 0.085;
+    R.vol.gain.setTargetAtTime(+$('vol').value, x.currentTime, 0.006);
+    transport();
+    schedule();
+    clockOn();
+    say(auto ? 'L’autopilote joue. Clique dans le code pour reprendre la main.' : 'Lecture en cours');
+    if (auto) pilot();
+  } catch (e) {
+    x?.close().catch(() => {});
+    if (token === startToken) {
+      playing = starting = false;
+      R = null;
+      transport();
+      say('Audio indisponible · ' + e.message, true);
+    }
+  }
+}
+function stop(panic = false) {
+  startToken++;
+  starting = false;
+  playing = false;
+  job++;
+  caret = -1;
+  pend = null;
+  worker?.terminate();
+  worker = null;
+  clearInterval(timer);
+  timer = null;
+  plan = mark = null;
+  marks = [];
+  events = [];
+  atBeat = curBar = 0;
+  lastMusicBeat = null;
+  if (recorder) stopRecord();
+  if (R) {
+    const old = R,
+      x = old.x;
+    R = null;
+    old.vol.gain.cancelScheduledValues(x.currentTime);
+    old.vol.gain.setTargetAtTime(0, x.currentTime, panic ? 0.001 : 0.012);
+    setTimeout(
+      () => {
+        old.send.stream.getTracks().forEach(t => t.stop());
+        x.close().catch(() => {});
+      },
+      panic ? 18 : 120
+    );
+  }
+  if (auto) {
+    setAuto(false);
+    ta.value = live.code;
+    badLine = -1;
+  }
+  if (panic) releaseInput();
+  paint();
+  transport();
+  updateState();
+  renderScenes();
+  renderClock();
+  say(panic ? 'Arrêt d’urgence · son coupé' : 'Lecture arrêtée');
+}
+function toggle() {
+  if (playing || starting) stop();
+  else play();
+}
+function stopRecord() {
+  if (!recorder) return;
+  if (recorder.state !== 'inactive') recorder.stop();
+  recorder = null;
+  pressed('rec', false);
+}
+$('rec').onclick = async () => {
+  if (recorder) {
+    stopRecord();
+    return;
+  }
+  if (!window.MediaRecorder) return say('Enregistrement non disponible sur ce navigateur.', true);
+  if (!playing) await play();
+  if (!playing || recorder) return;
+  try {
+    const type = ['audio/webm;codecs=opus', 'audio/ogg;codecs=opus', 'audio/mp4'].find(t =>
+      MediaRecorder.isTypeSupported(t)
+    );
+    const rec = new MediaRecorder(R.send.stream, { ...(type ? { mimeType: type } : {}), audioBitsPerSecond: 256000 });
+    const chunks = [],
+      name = 'Tripudium-' + stamp();
+    rec.ondataavailable = e => {
+      if (e.data.size) chunks.push(e.data);
+    };
+    rec.onstop = () => {
+      if (recorder === rec) {
+        recorder = null;
+        pressed('rec', false);
+      }
+      if (!chunks.length) return say('Aucune donnée audio enregistrée.', true);
+      const mime = rec.mimeType || chunks[0].type || type;
+      download(
+        new Blob(chunks, { type: mime }),
+        name + (mime.includes('mp4') ? '.m4a' : mime.includes('ogg') ? '.ogg' : '.webm')
+      );
+      say('Enregistrement audio prêt à télécharger.');
+    };
+    rec.onerror = () => {
+      stopRecord();
+      say('Enregistrement interrompu.', true);
+    };
+    rec.start(1000);
+    recorder = rec;
+    pressed('rec', true);
+    say('Enregistrement du master stéréo');
+  } catch (e) {
+    say('Enregistrement impossible · ' + e.message, true);
+  }
+};
+function renderClock() {
+  const i = playing ? Math.floor(atBeat) % 4 : 0;
+  $('measure').textContent = pad(curBar + 1, 3);
+  $('beat').textContent = i + 1;
+  Array.from($('beats').children).forEach((el, n) => el.classList.toggle('on', n === i));
+  if (playing) {
+    const s = Math.max(0, Math.floor(R.x.currentTime - startTime));
+    $('elapsed').textContent = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(n => pad(n)).join(':');
+  }
+}
+const meterData = new Float32Array(2048),
+  peaks = [0, 0];
+function drawMeter() {
+  const ctx = $('meter').getContext('2d');
+  for (let c = 0; c < 2; c++) {
+    let v = 0;
+    if (playing) {
+      R.meters[c].getFloatTimeDomainData(meterData);
+      for (let i = 0; i < meterData.length; i++) v = Math.max(v, Math.abs(meterData[i]));
+    }
+    peaks[c] = Math.max(v, peaks[c] * 0.92);
+    const db = 20 * Math.log10(peaks[c]);
+    for (let i = 0; i < 34; i++) {
+      ctx.fillStyle =
+        db >= -50 + (50 * (i + 1)) / 34 ? (i > 31 ? '#ff796b' : i > 27 ? '#ffce67' : '#b9ef63') : '#393c43';
+      ctx.fillRect(i * 10, c * 16, 8, 12);
+    }
+  }
+}
+
+/* ---------- Brouillon, envoi à la mesure et transport ---------- */
+const syncScroll = () => {
+  hl.scrollTop = $('gutter').scrollTop = ta.scrollTop;
+  hl.scrollLeft = ta.scrollLeft;
+};
+function scrollCaret() {
+  ta.scrollTop = ta.scrollHeight;
+  syncScroll();
+}
+ta.onscroll = syncScroll;
+function remember(text) {
+  if (hist.at(-1) !== text) hist.push(text);
+  if (hist.length > 60) hist.shift();
+}
+function draft(text, keep = true) {
+  if (keep) remember(ta.value);
+  ta.value = text;
+  badLine = -1;
+  paint();
+  updateState();
+  saveSoon();
+}
+function updateState() {
+  const waiting = pend || marks.find(m => m.change)?.data;
+  const el = $('state'),
+    dirty = ta.value !== live?.code;
+  el.className = badLine >= 0 ? 'error' : waiting || dirty ? 'dirty' : '';
+  el.innerHTML =
+    badLine >= 0
+      ? icon('close') + 'Erreur ligne ' + (badLine + 1)
+      : waiting
+        ? icon('clock') + 'Mesure ' + pad(waiting.target + 1, 3) + (waiting.code !== ta.value ? ' · modifié' : '')
+        : dirty
+          ? icon('code') + 'Brouillon'
+          : icon('check') + 'Synchronisé';
+  $('cancel').hidden = !pend;
+  if (document.activeElement !== $('bpm')) $('bpm').value = waiting?.P.bpm ?? live?.P.bpm ?? 134;
+}
+function commit(data, c = 0) {
+  live = { code: data.code, P: data.P };
+  if (data.mix) mix = structuredClone(data.mix);
+  selected = data.slot ?? scenes.findIndex(s => s.code === data.code);
+  if (!locked) {
+    if (data.fx) {
+      fx = { ...data.fx };
+      syncFx();
+    }
+    setVisual(data.P.visu, data.P.pal, false);
+  }
+  renderMix();
+  renderScenes();
+  updateState();
+  saveSoon();
+  if (data.target != null)
+    say((selected >= 0 ? scenes[selected].name : 'Code appliqué') + ' · mesure ' + pad(c + 1, 3));
+}
+function evaluate(text = ta.value, opts = {}) {
+  let P;
+  try {
+    P = compile(text);
+  } catch (e) {
+    badLine = e.line ?? 0;
+    paint();
+    updateState();
+    say('Ligne ' + (badLine + 1) + ' · ' + e.message + (playing ? ' · lecture préservée' : ''), true);
+    return false;
+  }
+  badLine = -1;
+  paint();
+  const data = { code: text, P, ...opts };
+  remember(text);
+  if (playing) {
+    const n = opts.cycle || +$('quant').value;
+    data.target = Math.ceil(nextBar / n) * n;
+    pend = data;
+    updateState();
+    renderScenes();
+    say((data.slot != null ? scenes[data.slot].name : 'Code') + ' en attente · mesure ' + pad(data.target + 1, 3));
+  } else {
+    commit(data);
+    say('Prêt à jouer');
+  }
+  saveSoon();
+  return true;
+}
+function cancel() {
+  if (!pend) return;
+  const previous = pend;
+  pend = null;
+  if (previous.code === ta.value && previous.slot != null) draft(live.code);
+  renderScenes();
+  updateState();
+  say('Envoi annulé');
+}
+function hand() {
+  if (auto) {
+    if (caret >= 0) ta.value = live.code;
+    setAuto(false);
+    if (pend?.automatic) cancel();
+    updateState();
+    say('Mode manuel · Ctrl+Entrée pour évaluer');
+  }
+}
+function setAuto(on) {
+  auto = on;
+  job++;
+  caret = -1;
+  pressed('auto', on);
+  paint();
+  if (on) {
+    ta.blur();
+    if (playing) pilot();
+  }
+}
+async function pilot() {
+  const id = ++job;
+  let from = curBar;
+  while (playing && auto && id === job) {
+    while (playing && id === job && (curBar < from + 4 || pend)) await nap(100);
+    if (id !== job || !playing) return;
+    const ops = STEPS[step],
+      to = ops ? applyOps(live.code, ops) : mutate(live.code);
+    say('L’autopilote écrit une variation');
+    if (!(await morph(to, id))) return;
+    caret = -1;
+    ta.value = to;
+    step = (step + 1) % (STEPS.length + 8);
+    if (evaluate(to, { cycle: 4, automatic: true })) from = pend.target;
+    else from = curBar;
+  }
+}
+$('play').onclick = toggle;
+$('panic').onclick = () => stop(true);
+$('cancel').onclick = () => {
+  hand();
+  cancel();
+};
+$('auto').onclick = () => {
+  if (auto) hand();
+  else {
+    setAuto(true);
+    say('Autopilote activé');
+  }
+};
+$('run').onclick = () => {
+  hand();
+  evaluate();
+};
+$('mut').onclick = () => {
+  hand();
+  const t = mutate(ta.value);
+  if (t !== ta.value) {
+    draft(t);
+    say('Variation préparée · Évaluer pour appliquer');
+  } else say('Aucune variation disponible.');
+};
+$('undo').onclick = () => {
+  hand();
+  if (pend) cancel();
+  while (hist.length && hist.at(-1) === ta.value) hist.pop();
+  draft(hist.pop() ?? live.code, false);
+  say('Brouillon rétabli');
+};
+ta.onfocus = hand;
+ta.oninput = () => {
+  hand();
+  badLine = -1;
+  paint();
+  updateState();
+  saveSoon();
+};
+function muteLine() {
+  const lines = ta.value.split('\n'),
+    i = ta.value.slice(0, ta.selectionStart).split('\n').length - 1;
+  if (!/^\s*_?[a-z]+\d*\s+"/.test(lines[i])) return;
+  const old = ta.selectionStart,
+    unset = /^\s*_/.test(lines[i]);
+  lines[i] = lines[i].replace(/^(\s*)_?/, '$1' + (unset ? '' : '_'));
+  draft(lines.join('\n'));
+  ta.setSelectionRange(old + (unset ? -1 : 1), old + (unset ? -1 : 1));
+  evaluate();
+}
+function tempo(n) {
+  if (!Number.isFinite(n)) return;
+  hand();
+  const bpm = clamp(Math.round(n), 40, 240);
+  const text = ta.value,
+    pat = /^(\s*)bpm\s+[\d.]+/m;
+  const next = pat.test(text) ? text.replace(pat, '$1bpm ' + bpm) : 'bpm ' + bpm + '\n' + text;
+  const opt = pend?.mix ? { mix: pend.mix, fx: pend.fx } : {};
+  draft(next);
+  evaluate(next, opt);
+}
+$('bpm').onchange = e => tempo(+e.target.value);
+$('bpm').onblur = updateState;
+$('bpm').onkeydown = e => {
+  if (e.key === 'Enter') e.target.blur();
+};
+$('faster').onclick = () => tempo(+$('bpm').value + 1);
+$('slower').onclick = () => tempo(+$('bpm').value - 1);
+let taps = [];
+$('tap').onclick = () => {
+  const t = performance.now();
+  if (t - taps.at(-1) > 1800) taps = [];
+  taps.push(t);
+  if (taps.length > 8) taps.shift();
+  if (taps.length >= 3) tempo((60000 * (taps.length - 1)) / (t - taps[0]));
+  else say('Tape le tempo · ' + taps.length + '/3');
+};
+function full(el, doc = document) {
+  const p = doc.fullscreenElement ? doc.exitFullscreen() : el.requestFullscreen?.();
+  p?.catch(() => say('Plein écran indisponible ici.', true));
+}
+$('full').onclick = () => full(document.documentElement);
+$('big').onclick = () => full($('view'));
+$('cv').ondblclick = $('big').onclick;
+$('help').onclick = () => $('dlg').showModal();
+$('guide').onclick = () => {
+  $('session').close();
+  $('dlg').showModal();
+};
+$('menu').onclick = () => {
+  $('importMsg').textContent = '';
+  $('session').showModal();
+};
+$('copy').onclick = async () => {
+  $('session').close();
+  try {
+    await navigator.clipboard.writeText(ta.value);
+    say('Code copié.');
+  } catch {
+    hand();
+    ta.focus();
+    ta.select();
+    say('Code sélectionné · Ctrl+C pour copier.');
+  }
+};
+$('restore').onclick = () => {
+  hand();
+  draft(live.code);
+  $('session').close();
+};
+const PRE = SET.map(t => [t.n, t.s.reduce(applyOps, '')]);
+PRE.push(['Page blanche', 'bpm 130\nscale a minor\nvisu flux blanc\nkick "x*4"']);
+try {
+  const s = localStorage.getItem('algorave');
+  if (s && s.length <= 32000) PRE.push(['Ancien brouillon', s]);
+} catch {}
+$('pre').add(new Option('Morceaux…', ''));
+PRE.forEach(([name], i) => $('pre').add(new Option(name, i)));
+$('pre').onchange = e => {
+  const val = e.target.value;
+  if (!val) return;
+  hand();
+  step = SET.slice(0, +val + 1).flatMap(t => t.s).length;
+  draft(PRE[val][1]);
+  e.target.value = '';
+  $('session').close();
+  say('Brouillon chargé · Évaluer pour appliquer');
+};
+function hotkey(e) {
+  if (e.defaultPrevented || e.repeat || e.isComposing) return;
+  if (e.key === 'Escape') {
+    if (!document.querySelector('dialog[open]') && !document.fullscreenElement) stop(true);
+    return;
+  }
+  if (document.querySelector('dialog[open]')) return;
+  if (e.ctrlKey || e.metaKey) {
+    if (e.key === 'Enter') $('run').click();
+    else if (e.key === '.') toggle();
+    else if (e.key.toLowerCase() === 'm' && document.activeElement === ta) muteLine();
+    else return;
+  } else if (e.altKey && /^Digit[1-6]$/.test(e.code)) launch(+e.code.slice(-1) - 1);
+  else if (e.target.matches?.('input,textarea,select')) return;
+  else if (e.key.toLowerCase() === 'b') setBlack(!blackout);
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') browse(e.key === 'ArrowLeft' ? -1 : 1);
+  else return;
+  e.preventDefault();
+}
+addEventListener('keydown', hotkey);
+/* ---------- Mixeur ---------- */
+const colors = ['#b9f75b', '#ff9f64', '#63d6e8', '#afa0ff', '#ff7cac', '#f8d36f', '#7ae7b9'];
+const db = v => (v <= -60 ? '−∞' : (v > 0 ? '+' : '') + v.toFixed(1));
+function strip(i) {
+  const V = live.P.v[i],
+    key = V.name,
+    s = (mix[key] ??= freshMix()),
+    el = $('strips').children[i];
+  el.style.setProperty('--level', 100 * clamp(1 - Math.sqrt((6 - s.db) / 66), 0, 1) + '%');
+  const slider = el.querySelector('input');
+  slider.value = 1000 * (1 - Math.sqrt((6 - s.db) / 66));
+  slider.setAttribute('aria-valuetext', db(s.db) + ' dB');
+  el.querySelector('output').textContent = db(s.db) + ' dB';
+  el.querySelector('.mute').setAttribute('aria-pressed', s.mute || V.mute);
+  el.querySelector('.solo').setAttribute('aria-pressed', s.solo);
+  el.classList.toggle('silent', V.mute || !audible(key, live.P, mix));
+}
+function channel(i, field, value) {
+  const V = live.P.v[i];
+  if (!V) return;
+  const key = V.name,
+    s = (mix[key] ??= freshMix());
+  if (V.mute && field !== 'db') return say('Réactive ' + key + ' dans le code avec Ctrl+M.');
+  s[field] = field === 'db' ? Math.round(value * 10) / 10 : !s[field];
+  if (field === 'solo') live.P.v.forEach((_, j) => strip(j));
+  else strip(i);
+  applyMix();
+}
+function renderMix() {
+  const root = $('strips');
+  root.replaceChildren();
+  const current = {};
+  live.P.v.forEach((V, i) => {
+    const key = V.name;
+    current[key] = mix[key] || freshMix();
+    const el = document.createElement('div');
+    el.className = 'strip';
+    el.style.setProperty('--ch', colors[i % colors.length]);
+    el.innerHTML =
+      '<h3><span class="dot"></span><span class="name">' +
+      esc(key) +
+      '</span></h3>' +
+      '<div class="fader"><div class="rail"><span class="fill"></span><span class="thumb"></span></div><input type="range" min="0" max="1000" aria-label="Gain ' +
+      key +
+      '"></div>' +
+      '<output></output><div class="group"><button class="mute" title="Couper ' +
+      key +
+      '" aria-label="Couper ' +
+      key +
+      '">M</button><button class="solo" title="Isoler ' +
+      key +
+      '" aria-label="Isoler ' +
+      key +
+      '">S</button></div>';
+    el.querySelector('input').oninput = e => channel(i, 'db', 6 - 66 * (1 - e.target.value / 1000) ** 2);
+    el.querySelector('.fader').ondblclick = () => channel(i, 'db', 0);
+    for (const k of ['mute', 'solo']) el.querySelector('.' + k).onclick = () => channel(i, k);
+    root.append(el);
+    strip(i);
+  });
+  mix = current;
+  if (!live.P.v.length) root.innerHTML = '<p style="margin:auto" class="muted">Aucune voix active</p>';
+}
+$('resetmix').onclick = () => {
+  mix = {};
+  renderMix();
+  applyMix();
+};
+$('vol').oninput = () => {
+  const v = +$('vol').value;
+  $('voldb').textContent = db(20 * Math.log10(v)) + ' dB';
+  if (playing) R.vol.gain.setTargetAtTime(v, R.x.currentTime, 0.015);
+  saveSoon();
+};
+/* ---------- Scènes ---------- */
+function launch(i) {
+  if (!scenes[i]) return;
+  hand();
+  if (pend?.slot === i) {
+    cancel();
+    return;
+  }
+  const s = scenes[i];
+  draft(s.code);
+  evaluate(s.code, { slot: i, mix: structuredClone(s.mix), fx: { ...s.fx } });
+}
+const rhythms = new Map();
+function renderScenes() {
+  const root = $('scenes');
+  root.replaceChildren();
+  scenes.forEach((s, i) => {
+    const el = document.createElement('div'),
+      P = compile(s.code),
+      queued = pend?.slot === i;
+    let bars = rhythms.get(s.code);
+    if (!bars) {
+      const bins = Array(32).fill(0);
+      for (const v of P.v)
+        for (const e of ask(v.n, 0)) {
+          const k = clamp(Math.floor(e.b * 32), 0, 31);
+          bins[k] += v.kind === 'kick' ? 5 : v.kind === 'bass' || v.kind === 'snare' ? 3 : 1;
+        }
+      bars = bins
+        .map((v, n) => {
+          const h = Math.min(16, 2 + v * 2 + Math.min(3, (bins[n - 1] || 0) * 0.7));
+          return '<rect x="' + n * 3 + '" y="' + (8 - h / 2) + '" width="2" height="' + h + '" rx=".6"/>';
+        })
+        .join('');
+      if (rhythms.size > 24) rhythms.clear();
+      rhythms.set(s.code, bars);
+    }
+    el.className = 'slot' + (selected === i ? ' selected' : '') + (queued ? ' pending' : '');
+    el.style.setProperty('--ch', PAL[P.pal][0]);
+    el.innerHTML =
+      '<button class="launch" aria-pressed="' +
+      (selected === i) +
+      '" title="Alt+' +
+      (i + 1) +
+      ' · ' +
+      esc(s.name) +
+      '"><span class="label"><span class="id">' +
+      (queued ? '…' : pad(i + 1)) +
+      '</span><span class="name">' +
+      esc(s.name) +
+      '</span></span>' +
+      '<span class="row"><svg class="rhythm" aria-hidden="true" viewBox="0 0 96 16" fill="currentColor" preserveAspectRatio="none">' +
+      bars +
+      '</svg><span class="nums">' +
+      P.bpm +
+      ' BPM</span></span></button>' +
+      '<button class="edit flat sq" title="Sauvegarder dans ' +
+      esc(s.name) +
+      '" aria-label="Modifier scène ' +
+      (i + 1) +
+      '">' +
+      icon('more') +
+      '</button>';
+    el.querySelector('.launch').onclick = () => launch(i);
+    el.querySelector('.edit').onclick = () => storeDialog(i);
+    root.append(el);
+  });
+}
+function storeDialog(i) {
+  $('slot').replaceChildren(...scenes.map((s, j) => new Option(pad(j + 1) + ' · ' + s.name, j)));
+  $('slot').value = i;
+  $('slot').onchange();
+  $('storeDlg').showModal();
+}
+$('slot').onchange = () => {
+  $('sceneName').value = scenes[+$('slot').value].name;
+  $('storeMsg').textContent = '';
+};
+$('store').onclick = () => storeDialog(Math.max(0, selected));
+$('saveSlot').onclick = () => {
+  const i = +$('slot').value;
+  try {
+    const name = $('sceneName').value.trim();
+    if (!name) throw Error('Donne un nom à la scène.');
+    const code = ta.value === live.code ? withVisual(ta.value) : ta.value,
+      P = compile(code);
+    scenes[i] = {
+      name,
+      code,
+      fx: { ...fx },
+      mix: Object.fromEntries(P.v.map(v => [v.name, { ...(mix[v.name] || freshMix()) }]))
+    };
+    if (code === live.code) selected = i;
+    else if (selected === i) selected = -1;
+    renderScenes();
+    saveSoon();
+    $('storeDlg').close();
+    say('Scène ' + pad(i + 1) + ' sauvegardée');
+  } catch (e) {
+    $('storeMsg').textContent = e.message;
+  }
+};
+$('factory').onclick = () => {
+  const i = +$('slot').value;
+  scenes[i] = structuredClone(DEFAULTS[i]);
+  selected = scenes.findIndex(s => s.code === live.code);
+  renderScenes();
+  saveSoon();
+  $('storeDlg').close();
+};
+
+/* ---------- Toile commune et habillage VJ ---------- */
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+const energy = { kick: 0, bass: 0, mid: 0, high: 0 },
+  fft = new Uint8Array(1024);
+let cue = null,
+  lastMusicBeat = null;
+let phase = 0.23,
+  vis = { mode: 'flux', pal: 'lime' },
+  prior = vis,
+  fadeStart = -1e6,
+  fadeMs = 1,
+  aspect = 16 / 9;
+let lastSample = 0,
+  preview = null,
+  glFailed = false;
+const canvas = $('cv');
+function withVisual(text) {
+  const line = 'visu ' + vis.mode + ' ' + vis.pal;
+  return /^[ \t]*visu\b/m.test(text) ? text.replace(/^[ \t]*visu\b[^\n]*/gm, line) : line + '\n' + text;
+}
+function setVisual(mode, pal, manual = true) {
+  if (manual && cue) {
+    cue = { mode, pal };
+    syncVis();
+    return;
+  }
+  if (mode !== vis.mode || pal !== vis.pal) {
+    prior = vis;
+    vis = { mode, pal };
+    fadeStart = performance.now();
+    fadeMs = (fade * 60000) / (live?.P.bpm || 134);
+  }
+  if (manual) {
+    const same = ta.value === live.code;
+    if (!auto && !pend) ta.value = withVisual(ta.value);
+    if (same && !auto && !pend) {
+      live = { ...live, code: ta.value, P: { ...live.P, visu: mode, pal } };
+      selected = scenes.findIndex(s => s.code === live.code);
+      renderScenes();
+    }
+    paint();
+    updateState();
+    saveSoon();
+  }
+  syncVis();
+}
+function syncVis() {
+  const visible = cue || vis,
+    i = VIS.indexOf(visible.mode);
+  const monitor = $('monitor').value;
+  const grid = wallGrid || (monitor !== '' && grids[+monitor]);
+  $('vName').textContent = blackout && !cue ? 'Noir général' : grid && !cue ? 'Mire' : TITLES[i];
+  $('view').classList.toggle('cue', !!cue);
+  pressed('cue', !!cue);
+  $('cue').textContent = cue ? 'Annuler' : 'Préparer';
+  $('take').hidden = !cue;
+  $('monitor').disabled = !!cue;
+  $('vCount').textContent = i === 7 ? '' : pad(i + 1) + ' / 07';
+  [...$('thumbs').children].forEach((el, n) => el.setAttribute('aria-pressed', i === n));
+  [...$('swatches').children].forEach(el => el.setAttribute('aria-pressed', visible.pal === el.title));
+  pressed('black', blackout);
+  pressed('outBlack', blackout);
+  pressed('hold', locked);
+  $('hold').innerHTML = icon(locked ? 'lock' : 'unlock');
+}
+function setBlack(v) {
+  blackout = v;
+  syncVis();
+  say(v ? 'Noir général · le son continue' : 'Sortie vidéo rétablie');
+  if (v) renderNow();
+}
+function browse(delta) {
+  const s = cue || vis,
+    i = VIS.indexOf(s.mode);
+  setVisual(VIS[((i === 7 ? 0 : i) + delta + 7) % 7], s.pal);
+}
+$('cue').onclick = () => {
+  cue = cue ? null : { ...vis };
+  $('monitor').value = '';
+  syncVis();
+  say(cue ? 'Préparation privée · le public voit toujours ' + TITLES[VIS.indexOf(vis.mode)] : 'Préparation annulée');
+};
+$('take').onclick = () => {
+  if (!cue) return;
+  const s = cue;
+  cue = null;
+  setVisual(s.mode, s.pal);
+  say('Visuel envoyé · ' + TITLES[VIS.indexOf(s.mode)]);
+};
+$('monitor').onchange = syncVis;
+$('next').onclick = () => browse(1);
+$('prev').onclick = () => browse(-1);
+$('black').onclick = $('outBlack').onclick = () => setBlack(!blackout);
+$('hold').onclick = () => {
+  locked = !locked;
+  syncVis();
+  saveSoon();
+  say(locked ? 'Visuel verrouillé · les scènes changent uniquement le son' : 'Visuel lié aux scènes');
+};
+function syncFx() {
+  for (const k of Object.keys(factoryFx())) {
+    $(k).value = fx[k];
+    $(k).nextElementSibling.value = k === 'speed' ? fx[k].toFixed(2) + '×' : Math.round(fx[k] * 100) + ' %';
+  }
+  $('fade').value = fade;
+  $('rate').value = rate;
+  $('overlay').checked = overlay;
+}
+for (const k of Object.keys(factoryFx()))
+  $(k).oninput = () => {
+    fx[k] = +$(k).value;
+    syncFx();
+    saveSoon();
+  };
+$('fade').onchange = () => {
+  fade = +$('fade').value;
+  saveSoon();
+};
+$('rate').onchange = () => {
+  rate = +$('rate').value;
+  saveSoon();
+};
+$('overlay').onchange = () => {
+  overlay = $('overlay').checked;
+  saveSoon();
+};
+$('soft').onclick = () => {
+  fx = { ...fx, speed: 0, react: 0, light: 0.55 };
+  syncFx();
+  saveSoon();
+};
+$('normal').onclick = () => {
+  fx = factoryFx();
+  rate = 60;
+  fade = 2;
+  syncFx();
+  saveSoon();
+};
+$('fx').onclick = () => {
+  syncFx();
+  $('fxDlg').showModal();
+};
+function sample(now) {
+  if (now - lastSample < 6) return;
+  const dt = clamp((now - lastSample) / 1000, 0, 0.1);
+  lastSample = now;
+  let lo = 0,
+    mid = 0,
+    hi = 0;
+  if (inputAudio || playing) {
+    (inputAudio?.an || R.an).getByteFrequencyData(fft);
+    const band = (a, b) => {
+      let v = 0;
+      for (let i = a; i <= b; i++) v += fft[i];
+      return v / (255 * (b - a + 1));
+    };
+    lo = band(1, 7);
+    mid = band(10, 92);
+    hi = band(130, 420);
+  }
+  energy.kick *= Math.exp(-dt * 8);
+  for (const [k, v] of [
+    ['bass', lo],
+    ['mid', mid],
+    ['high', hi]
+  ])
+    energy[k] += (v - energy[k]) * (1 - Math.exp(-dt * 11));
+  if (inputAudio) $('inputLevel').value = Math.max(lo, mid, hi);
+  if (playing) {
+    const b = mark
+      ? mark.c * 4 + clamp(((R.x.currentTime - (R.x.outputLatency || 0) - mark.t) * 4) / mark.dur, 0, 4)
+      : 0;
+    phase += ((Math.max(0, b - (lastMusicBeat ?? b)) * Math.PI) / 8) * fx.speed;
+    lastMusicBeat = b;
+  } else phase += dt * fx.speed * (inputAudio ? ((live.P.bpm / 60) * Math.PI) / 8 : 0.16);
+}
+// Screen coordinates are top-left normalized. Map the output pixel back into the canvas
+// with the inverse projective transform, then apply crop, rotation and edge weights.
+const FRAG = `#version 300 es
+precision highp float;
+in vec2 uv;
+out vec4 frag;
+uniform float T,ratio,light,detail,fadeT,gammaV;
+uniform int mode,prevMode,turn;
+uniform bool grid,sharedGrid,caption,black;
+uniform vec3 colA,colB,oldA,oldB,amp;
+uniform mat3 H;
+uniform vec4 crop,edges;
+uniform vec2 stretch,flip;
+uniform sampler2D labels;
+#define TAU 6.2831853
+mat2 rot(float t){float s=sin(t),c=cos(t);return mat2(c,-s,s,c);}
+float hash(vec2 p){
+ vec3 v=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));v+=dot(v,v.yzx+33.33);return fract((v.x+v.y)*v.z);
+}
+float lines(float d,float w){
+ float k=max(fwidth(d),.0001);
+ return (1.-smoothstep(w*.35,w+k*.6,abs(fract(d+.5)-.5)))*min(1.,(.45+2.*w)/k);
+}
+float dust(vec2 p){
+ vec2 g=p*vec2(68.,74.);float f=hash(floor(g));
+ vec2 q=fract(g)-.5+.32*vec2(sin(f*23.+T*.5),cos(f*66.+T*.6));
+ return step(.92,f)*(1.-smoothstep(.0,.21,length(q)))*pow(f,28.)*.72;
+}
+vec3 design(vec2 p,int m,vec3 A,vec3 B){
+ if(m==7)return vec3(0.);
+ float bass=amp.x,mid=amp.y,hi=amp.z,t=T,r=length(p),ang=atan(p.y,p.x);
+ vec3 c=vec3(.004,.009,.014);
+ if(m==0){
+  // Interlaced filaments on two twisted, travelling surfaces.
+  vec2 q=p*rot(-.22+.09*sin(t*.52));
+  q*=rot(.83*exp(-1.65*dot(q,q))+.12*sin(q.x*1.4+t*.7));
+  q.y+=.115*sin(3.6*q.x+t*.82+q.y*2.7);
+  float x=q.x,y=q.y;
+  for(int i=0;i<2;i++){
+   float k=float(i),u=x*.91+t*.19+k*1.83;
+   float center=.34*sin(2.8*u-.9)+.145*cos(u*4.2+.3*t)+.055*sin(3.*y+u*5.+t*.6);
+   float width=.095+(.52+.09*bass)*pow(abs(cos(u*1.7-.8+.23*sin(t*.5))),1.4);
+   float z=(y-center)/width;
+   float fil=abs(z);
+   float w=1.-smoothstep(.86,1.02,fil);
+   float coord=asin(clamp(z,-1.,1.))*.63662;
+   float ridge=pow(max(0.,1.-abs(z-.46*sin(3.*u+t))),4.);
+   float h=(coord*.5+.5)*(36.+8.*mid)*detail+.19*sin(5.*u+coord*6.-t);
+   float fleck=.5+.5*cos(2.3*h+3.*x-t);
+   float wire=lines(h,.035+.026*fleck);
+   float crosswire=lines((x+.10*sin(t+4.*z)+.38*coord)*(55.*detail)-t*2.,.022);
+   vec3 dye=mix(B,A,clamp(.58+.43*sin(u*2.5+coord*1.3+k)+.2*ridge,0.,1.));
+   float gleam=pow(max(0.,1.-abs(fil-.84)),9.);
+   float hot=.29+ridge*.8+.45*gleam+.34*fleck+.24*bass;
+   float fog=.095*exp(-fil*fil*1.2)+.11*exp(-abs(fil-.91)*6.);
+   c+=dye*(fog+w*(wire*hot+crosswire*(.04+.13*ridge)+.06*gleam))*(1.-k*.34);
+   c+=vec3(.93,1.,.68)*w*wire*(ridge*.36+gleam*.19)*pow(fleck,3.);
+  }
+  c+=mix(A,B,.65)*dust(p)*(.28+.45*hi);
+ }else if(m==1){
+  vec2 q=p*rot(.4*t);float a=atan(q.y,q.x);
+  float d=r-.58-.086*sin(3.*a+t)-.07*sin(5.*a-2.*t)-.06*bass;
+  float h=d*(28.+9.*sin(3.*a+t))*detail+1.6*sin(4.*a+t);
+  float ridges=lines(h,.064);
+  float fl=exp(-abs(d)*5.8);
+  c+=mix(A,B,.5+.5*sin(a*2.+t))*((ridges*.86+lines(a*64./TAU,.065)*.3+.26)*fl+exp(-abs(d)*90.));
+  c+=A*dust(p)*(.51+hi);
+ }else if(m==2){
+  vec2 q=p-.17*vec2(sin(.6*t),cos(.43*t));
+  float a=atan(q.y,q.x),l=max(.014,length(q));
+  float d=(log(l)+.14*sin(5.*a+t))*(5.+bass)*detail+t*2.;
+  float ray=(a+sin(log(l)*2.+t)*.6)*10./TAU;
+  float k=lines(d,.04),f=lines(ray,.035);
+  vec3 dye=mix(A,B,.5+.5*cos(a*4.+t));
+  c+=dye*(k*.85+f*.85+.22*exp(-abs(sin(3.14159*d))*5.))*(.62+.38*sin(ray*1.57+d*.3))*smoothstep(.04,.53,l);
+ }else if(m==3){
+  vec2 q=p*(1.15+detail*.4);
+  for(int i=0;i<4;i++){
+   q=abs(q*rot(.46+.07*sin(t*.65)))-vec2(.6+.08*bass,.28);
+   float d=abs(length(q)-.40-.06*sin(t+float(i)*2.));
+   c+=mix(B,A,float(i)/3.)*(.004+.002*hi)/(.003+d);
+  }
+  c+=A*dust(p)*.35;
+ }else if(m==4){
+  float n=0.;
+  for(int i=0;i<18;i++){
+   float k=float(i)/17.;
+   float h=(k-.5)*1.18+(.22+.22*mid)*sin(p.x*4.+k*3.+t)*cos(p.x*1.7-t*.68+k)*exp(-p.x*p.x*.28);
+   h+=.08*sin(p.x*12.*detail+t+k*6.)*(.4+bass);
+   float d=abs(p.y-h);
+   c+=mix(A,B,k)*(.003/(.003+d)+.44*(1.-smoothstep(.002,.009,d)));
+   n+=exp(-d*50.);
+  }
+  c*=.75+.21*n;
+ }else if(m==5){
+  vec2 o=vec2(cos(t*.45),sin(t*.62))*(.46+.15*bass);
+  float l=length(p-o),j=length(p+o);
+  float w=sin((l+j)*12.*detail-t*2.)*sin((l-j)*15.*detail+t);
+  c+=mix(A,B,.5+.5*sin(j*4.+t))*(.14+.85*smoothstep(.04,.64,w))*(.7+.3*cos(r*1.4));
+ }else{
+  vec2 q=p*rot(.16*t)*(2.2+.24*bass)*detail;
+  q+=.65*sin(q.yx*1.52+t*.71);
+  float v=sin(q.x*3.14159)*sin(q.y*3.14159);
+  c+=mix(B,A,.5+.5*cos(.9*q.y+t))*smoothstep(-.05,.15,v)*(.64+.26*sin(2.*r+t));
+  c+=B*exp(-abs(v)*18.)*.28;
+ }
+ c*=1.-.31*smoothstep(.63,2.05,r);
+ return c;
+}
+void main(){
+ frag=vec4(0.,0.,0.,1.);
+ if(black)return;
+ vec3 src=H*vec3(uv,1.);
+ vec2 xy=src.xy/src.z;
+ if(any(lessThan(xy,vec2(0.)))||any(greaterThan(xy,vec2(1.))))return;
+ vec2 loc=(xy-.5)*stretch*flip;
+ if(turn==1)loc=vec2(loc.y,-loc.x);
+ if(turn==2)loc=-loc;
+ if(turn==3)loc=vec2(-loc.y,loc.x);
+ loc+=.5;
+ if(any(lessThan(loc,vec2(0.)))||any(greaterThan(loc,vec2(1.))))return;
+ vec2 st=crop.xy+loc*crop.zw;
+ vec2 p=(st-.5)*vec2(ratio,-1.)*2.;
+ vec3 c=vec3(0.);
+ if(!grid){
+  c=design(p,mode,colA,colB);
+  if(fadeT<1.)c=mix(design(p,prevMode,oldA,oldB),c,smoothstep(0.,1.,fadeT));
+  c*=light;
+ }
+ if(grid||caption){vec4 l=texture(labels,grid&&!sharedGrid?loc:st);c=mix(c,l.rgb,l.a);}
+ vec4 pos=vec4(loc,1.-loc);
+ vec4 m=mix(vec4(1.),smoothstep(vec4(0.),max(edges,vec4(.00001)),pos),step(vec4(.0001),edges));
+ c=clamp(c,0.,1.)*pow(m.x*m.y*m.z*m.w,1./gammaV);
+ frag=vec4(c,1.);
+}`;
+const VERT = `#version 300 es
+out vec2 uv;
+void main(){
+ vec2 v=vec2(gl_VertexID<<1&2,gl_VertexID&2);
+ gl_Position=vec4(v*2.-1.,0,1);uv=vec2(v.x,1.-v.y);
+}`;
+function labelTexture(id, grid, ratio) {
+  const el = document.createElement('canvas');
+  el.width = 1920;
+  el.height = clamp(Math.round(1920 / ratio), 160, 3840);
+  const w = el.width,
+    h = el.height,
+    g = el.getContext('2d');
+  if (grid) {
+    g.fillStyle = '#101319';
+    g.fillRect(0, 0, w, h);
+    const step = w / 16;
+    g.strokeStyle = '#757e87';
+    g.lineWidth = 2;
+    for (let x = 0; x <= w; x += step) g.strokeRect(x, 0, step, h);
+    for (let y = (h / 2) % step; y < h; y += step) g.strokeRect(0, y, w, step);
+    g.lineWidth = 5;
+    g.strokeStyle = '#d6ff63';
+    g.strokeRect(3, 3, w - 6, h - 6);
+    g.strokeStyle = 'white';
+    g.beginPath();
+    g.arc(w / 2, h / 2, 0.35 * Math.min(w, h), 0, Math.PI * 2);
+    g.stroke();
+    g.fillStyle = '#fff';
+    g.fillRect(0, h / 2 - 2, w, 4);
+    g.fillRect(w / 2 - 2, 0, 4, h);
+    const cols = ['#eee', '#ffed26', '#53efed', '#73e971', '#f15dff', '#ff4545', '#3d69ff', '#000'];
+    cols.forEach((color, i) => {
+      g.fillStyle = color;
+      g.fillRect(w * 0.3 + w * 0.05 * i, h * 0.78, w * 0.05, h * 0.07);
+    });
+    g.fillStyle = '#080a10';
+    g.fillRect(0.37 * w, 0.4 * h, 0.26 * w, 0.2 * h);
+    g.fillStyle = '#fff';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.font = 'bold ' + Math.min(0.125 * h, 134) + 'px monospace';
+    g.fillText(id, w / 2, h / 2);
+    g.font = 'bold 32px monospace';
+    g.fillText('TRIPUDIUM   /   ' + id, w / 2, h * 0.13);
+  } else {
+    const lines = live.code.split('\n').slice(0, 24);
+    const size = Math.max(
+      12,
+      Math.min(
+        43,
+        Math.floor(1720 / (Math.max(1, ...lines.map(s => s.length)) * 0.61)),
+        Math.floor((h * 0.78) / (lines.length * 1.4))
+      )
+    );
+    g.font = size + 'px monospace';
+    g.textBaseline = 'top';
+    lines.forEach((s, i) => {
+      if (!s) return;
+      const y = 0.1 * h + i * size * 1.4;
+      g.fillStyle = 'rgba(3,4,6,.82)';
+      g.fillRect(0.06 * w - 10, y - 5, g.measureText(s).width + 20, size * 1.23);
+      g.fillStyle = '#fafff4';
+      g.fillText(s, 0.06 * w, y);
+    });
+  }
+  return el;
+}
+const square = () => [
+  [0, 0],
+  [1, 0],
+  [1, 1],
+  [0, 1]
+];
+function projectionMatrix(corners) {
+  // Solve u=(ax+by+c)/(gx+hy+1), v=(dx+ey+f)/(gx+hy+1) at the four corners.
+  const rows = [];
+  const unit = square();
+  corners.forEach(([x, y], i) => {
+    const [u, v] = unit[i];
+    rows.push([x, y, 1, 0, 0, 0, -u * x, -u * y, u], [0, 0, 0, x, y, 1, -v * x, -v * y, v]);
+  });
+  for (let k = 0; k < 8; k++) {
+    let p = k;
+    for (let i = k + 1; i < 8; i++) if (Math.abs(rows[i][k]) > Math.abs(rows[p][k])) p = i;
+    [rows[k], rows[p]] = [rows[p], rows[k]];
+    const pivot = rows[k][k];
+    if (Math.abs(pivot) < 1e-9) throw Error('Coins confondus');
+    rows[k] = rows[k].map(v => v / pivot);
+    for (let i = 0; i < 8; i++)
+      if (i !== k) {
+        const q = rows[i][k];
+        for (let j = 0; j < 9; j++) rows[i][j] -= q * rows[k][j];
+      }
+  }
+  const [a, b, c, d, e, f, g, h] = rows.map(r => r[8]);
+  return [a, d, g, b, e, h, c, f, 1];
+}
+function newOutput() {
+  return {
+    corners: square(),
+    crop: [0, 0, 1, 1],
+    edges: [0, 0, 0, 0],
+    fit: 'contain',
+    res: 1080,
+    rot: 0,
+    flipX: false,
+    flipY: false,
+    gamma: 2.2
+  };
+}
+const plain = { ...newOutput(), fit: 'stretch' };
+function createRenderer(cv, id = '') {
+  const gl = cv.getContext('webgl2', {
+    alpha: false,
+    antialias: false,
+    depth: false,
+    powerPreference: 'high-performance'
+  });
+  if (!gl) return null;
+  let pr,
+    loc = {},
+    cacheKey = '',
+    textureKey = '',
+    tex;
+  const uniform = k => (loc[k] ??= gl.getUniformLocation(pr, k));
+  function setup() {
+    loc = {};
+    cacheKey = textureKey = '';
+    pr = gl.createProgram();
+    for (const [type, src] of [
+      [gl.VERTEX_SHADER, VERT],
+      [gl.FRAGMENT_SHADER, FRAG]
+    ]) {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, src);
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(shader));
+      gl.attachShader(pr, shader);
+      gl.deleteShader(shader);
+    }
+    gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(pr));
+    gl.useProgram(pr);
+    tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+  }
+  setup();
+  cv.addEventListener('webglcontextlost', e => {
+    e.preventDefault();
+    say('Sortie ' + (id || 'aperçu') + ' · contexte vidéo perdu', true);
+  });
+  cv.addEventListener('webglcontextrestored', () => {
+    setup();
+    say('Rendu vidéo rétabli');
+  });
+  return (now, w, h, out = plain, grid = false, thumb = null, override = null, monitorId = id) => {
+    if (gl.isContextLost() || !w || !h) return;
+    if (cv.width !== w || cv.height !== h) {
+      cv.width = w;
+      cv.height = h;
+    }
+    if (monitorId && !id) {
+      const idx = ports.indexOf(monitorId),
+        o = windows[idx];
+      const ratio = active(idx) && o.h ? o.w / o.h : 16 / 9;
+      const cw = w,
+        ch = h;
+      w = Math.floor(Math.min(cw, ch * ratio));
+      h = Math.floor(Math.min(ch, cw / ratio));
+      gl.clearColor(0, 0, 0, 1);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.viewport((cw - w) / 2, (ch - h) / 2, w, h);
+    } else gl.viewport(0, 0, w, h);
+    const S = thumb || override || vis,
+      ratio = thumb ? w / h : aspect;
+    const shared = !thumb && !override && wallGrid;
+    grid = grid || shared;
+    const cache = [w, h, ratio, JSON.stringify(out)].join(':');
+    const zone = (ratio * out.crop[2]) / out.crop[3];
+    if (cache !== cacheKey) {
+      cacheKey = cache;
+      const scale = w / h / (out.rot % 2 ? 1 / zone : zone);
+      const fn = out.fit === 'contain' ? Math.max : out.fit === 'cover' ? Math.min : () => 1;
+      gl.uniform2f(uniform('stretch'), fn(1, scale), fn(1, 1 / scale));
+      gl.uniform2f(uniform('flip'), out.flipX ? -1 : 1, out.flipY ? -1 : 1);
+      gl.uniform1i(uniform('turn'), out.rot);
+      gl.uniformMatrix3fv(uniform('H'), false, projectionMatrix(out.corners));
+      gl.uniform4fv(uniform('crop'), out.crop);
+      gl.uniform4fv(uniform('edges'), out.edges);
+      gl.uniform1f(uniform('gammaV'), out.gamma);
+      gl.uniform1f(uniform('ratio'), ratio);
+    }
+    const caption = !thumb && overlay && !!monitorId;
+    if (grid || caption) {
+      const key = grid ? (shared ? 'shared' + ratio : 'grid' + monitorId + zone) : live.code + ':' + ratio;
+      if (key !== textureKey) {
+        gl.texImage2D(
+          gl.TEXTURE_2D,
+          0,
+          gl.RGBA,
+          gl.RGBA,
+          gl.UNSIGNED_BYTE,
+          labelTexture(shared ? '＋' : monitorId, grid, grid && !shared ? zone : ratio)
+        );
+        textureKey = key;
+      }
+    }
+    gl.uniform1i(uniform('grid'), grid);
+    gl.uniform1i(uniform('sharedGrid'), shared);
+    gl.uniform1i(uniform('caption'), caption);
+    gl.uniform1i(uniform('black'), !thumb && !override && blackout);
+    gl.uniform1f(uniform('T'), thumb?.t ?? phase);
+    gl.uniform1f(uniform('light'), thumb ? 1 : fx.light);
+    gl.uniform1f(uniform('detail'), thumb ? 0.74 : fx.detail);
+    gl.uniform1f(uniform('fadeT'), thumb || override || !fadeMs ? 1 : clamp((now - fadeStart) / fadeMs, 0, 1));
+    const v = thumb ? 0 : fx.react;
+    gl.uniform3f(
+      uniform('amp'),
+      v * (inputAudio ? energy.bass : 0.6 * energy.kick + 0.62 * energy.bass),
+      v * energy.mid,
+      v * energy.high
+    );
+    gl.uniform1i(uniform('mode'), VIS.indexOf(S.mode));
+    gl.uniform1i(uniform('prevMode'), VIS.indexOf(prior.mode));
+    gl.uniform3fv(uniform('colA'), rgb(PAL[S.pal][0]));
+    gl.uniform3fv(uniform('colB'), rgb(PAL[S.pal][1]));
+    gl.uniform3fv(uniform('oldA'), rgb(PAL[prior.pal][0]));
+    gl.uniform3fv(uniform('oldB'), rgb(PAL[prior.pal][1]));
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+}
+// Lightweight monitor for machines without WebGL2. Never send uncalibrated video to an output.
+function monitorFallback(cv, S, t) {
+  const ctx = cv.getContext('2d');
+  if (!ctx) return;
+  const w = cv.width,
+    h = cv.height;
+  ctx.fillStyle = '#060708';
+  ctx.fillRect(0, 0, w, h);
+  if (blackout || S.mode === 'noir') return;
+  const [a, b] = PAL[S.pal],
+    i = VIS.indexOf(S.mode);
+  const grad = ctx.createLinearGradient(0, 0, w, h);
+  grad.addColorStop(0, b);
+  grad.addColorStop(0.55, a);
+  grad.addColorStop(1, b);
+  ctx.strokeStyle = grad;
+  ctx.globalAlpha = fx.light * 0.6;
+  for (let j = 0; j < 70; j++) {
+    ctx.beginPath();
+    for (let k = 0; k <= 140; k++) {
+      const x = k / 140,
+        y =
+          0.5 +
+          0.21 * Math.sin(x * 5 + i + t) +
+          (j - 35) * 0.007 * Math.cos(x * (4 + i) + t) +
+          0.1 * Math.cos(j * 0.04 + 8 * x + t);
+      ctx.lineTo(w * x, h * y);
+    }
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+}
+function initVisual() {
+  try {
+    preview = createRenderer(canvas);
+  } catch (e) {
+    console.error(e);
+  }
+  if (!preview) {
+    glFailed = true;
+    say('WebGL2 indisponible · aperçu simplifié, projection désactivée.', true);
+  }
+  const colors = ['lime', 'glacier', 'ambre', 'rose', 'bleu', 'jaune', 'rouge'];
+  VIS.slice(0, 7).forEach((mode, i) => {
+    const b = document.createElement('button'),
+      thumb = document.createElement('canvas');
+    b.title = TITLES[i];
+    b.setAttribute('aria-label', b.title);
+    b.append(thumb);
+    thumb.width = 196;
+    thumb.height = 100;
+    const S = { mode, pal: colors[i], t: 0.55 };
+    if (preview) {
+      preview(performance.now(), 196, 100, plain, false, S);
+      thumb.getContext('2d').drawImage(canvas, 0, 0);
+    } else monitorFallback(thumb, S, 0.55);
+    b.onclick = () => setVisual(mode, (cue || vis).pal);
+    $('thumbs').append(b);
+  });
+  Object.entries(PAL).forEach(([pal, [color]]) => {
+    const b = document.createElement('button');
+    b.title = pal;
+    b.setAttribute('aria-label', pal);
+    b.style.background = color;
+    b.className = 'sw';
+    b.onclick = () => setVisual((cue || vis).mode, pal);
+    $('swatches').append(b);
+  });
+  syncVis();
+}
+let lastFrame = -1e4,
+  lastClock = -1e4,
+  fpsStart = 0,
+  frames = 0;
+function paintPreview(now) {
+  const d = Math.min(1.5, devicePixelRatio),
+    w = Math.round(canvas.clientWidth * d),
+    h = Math.round(canvas.clientHeight * d);
+  if (preview) {
+    const sel = $('monitor').value;
+    if (sel !== '') preview(now, w, h, outputs[+sel], grids[+sel], null, null, ports[+sel]);
+    else
+      preview(
+        now,
+        w,
+        h,
+        document.fullscreenElement === $('view') || aspect !== 16 / 9 || wallGrid ? fullPreview : plain,
+        false,
+        null,
+        cue
+      );
+  } else {
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+    monitorFallback(canvas, cue || vis, phase);
+  }
+}
+const fullPreview = newOutput();
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (playing) advance(R.x.currentTime - (R.x.outputLatency || 0));
+  if (now - lastClock > 32) {
+    drawMeter();
+    renderClock();
+    lastClock = now;
+  }
+  if (now - lastFrame < 1000 / rate - 1) return;
+  lastFrame = now;
+  sample(now);
+  paintPreview(now);
+  frames++;
+  if (now - fpsStart >= 1000) {
+    $('fps').textContent = Math.round((frames * 1000) / (now - fpsStart)) + ' fps';
+    fpsStart = now;
+    frames = 0;
+    updateOutputStats();
+  }
+}
+
+/* ---------- Diffusion et calibration des projecteurs ---------- */
+const ports = ['A', 'B', 'C', 'D'];
+let outputs = ports.map(newOutput),
+  port = 0,
+  wallGrid = false;
+const windows = ports.map(() => null),
+  grids = ports.map(() => false);
+const active = i => !!windows[i] && !windows[i].win.closed;
+const curr = () => outputs[port];
+const pct = n => Math.round(10000 * n) / 100;
+const idFor = i => 'Tripudium · Sortie ' + ports[i];
+function convex(c) {
+  if (
+    !Array.isArray(c) ||
+    c.length !== 4 ||
+    !c.every(p => Array.isArray(p) && p.length === 2 && p.every(v => Number.isFinite(v) && v >= 0 && v <= 1))
+  )
+    return false;
+  return c.every(([x, y], i) => {
+    const a = c[(i + 1) % 4],
+      b = c[(i + 2) % 4];
+    return (a[0] - x) * (b[1] - y) - (a[1] - y) * (b[0] - x) > 0.002;
+  });
+}
+function paintOutput(i, now) {
+  if (!active(i)) return;
+  const o = windows[i],
+    w = o.win,
+    p = outputs[i];
+  const r = w.innerWidth / Math.max(1, w.innerHeight);
+  const height = p.res || w.innerHeight * w.devicePixelRatio;
+  // Bound ultra-wide render buffers, preserving the desktop aspect.
+  const scale = Math.min(1, 8192 / (height * r), 4320 / height);
+  const h = Math.max(2, Math.round(scale * height));
+  const width = Math.max(2, Math.round(h * r));
+  sample(now);
+  o.draw(now, width, h, p, grids[i]);
+  o.w = width;
+  o.h = h;
+  o.frames++;
+  if (now - o.begin > 1000) {
+    o.fps = Math.round((1000 * o.frames) / (now - o.begin));
+    o.begin = now;
+    o.frames = 0;
+  }
+}
+function renderNow() {
+  const now = performance.now();
+  paintPreview(now);
+  windows.forEach((_, i) => paintOutput(i, now));
+}
+function outputError(m) {
+  $('outError').textContent = m;
+}
+function openOutput() {
+  outputError('');
+  const i = port;
+  if (active(i)) {
+    windows[i].win.focus();
+    return;
+  }
+  if (glFailed) {
+    outputError('WebGL2 est requis pour la projection calibrée.');
+    return;
+  }
+  const w = window.open('', '_blank', 'popup=yes,width=960,height=540');
+  if (!w) {
+    outputError('Autorise les fenêtres pour cet onglet puis réessaie.');
+    return;
+  }
+  try {
+    const doc = w.document;
+    doc.title = idFor(i);
+    doc.documentElement.lang = 'fr';
+    doc.body.style.cssText = 'margin:0;background:black;overflow:hidden;cursor:none';
+    const cv = doc.createElement('canvas');
+    cv.style.cssText = 'display:block;width:100vw;height:100vh';
+    doc.body.replaceChildren(cv);
+    const draw = createRenderer(cv, ports[i]);
+    if (!draw) throw Error('WebGL2 indisponible');
+    const o = (windows[i] = { win: w, draw, frames: 0, begin: performance.now(), fps: 0 });
+    let last = -1e5;
+    // Each screen owns its animation callback, even when the console is hidden.
+    function tick() {
+      if (o !== windows[i] || w.closed) return;
+      w.requestAnimationFrame(tick);
+      const now = performance.now();
+      if (now - last < 1000 / rate - 1) return;
+      paintOutput(i, now);
+      last = now;
+    }
+    cv.ondblclick = () => full(doc.documentElement, doc);
+    w.addEventListener('keydown', e => {
+      if (e.repeat) return;
+      if (e.key.toLowerCase() === 'b') setBlack(!blackout);
+      if (e.key.toLowerCase() === 'f') full(doc.documentElement, doc);
+    });
+    w.addEventListener('pagehide', () => {
+      if (o === windows[i]) {
+        windows[i] = null;
+        updateOutputStats();
+      }
+    });
+    tick();
+    updateOutputStats();
+  } catch (e) {
+    w.close();
+    windows[i] = null;
+    outputError('Ouverture impossible · ' + e.message);
+  }
+}
+function closePort(i) {
+  if (active(i)) windows[i].win.close();
+  windows[i] = null;
+  grids[i] = false;
+  syncVis();
+  updateOutputStats();
+}
+function updateOutputStats() {
+  const count = ports.filter((_, i) => active(i)).length;
+  const calibration = wallGrid || grids.some((v, i) => v && active(i));
+  $('outs').querySelector('b').hidden = !count && !calibration;
+  $('outs').querySelector('b').style.background = calibration ? 'var(--amber)' : 'var(--a)';
+  $('outs').title = count ? count + ' sortie(s) vidéo active(s)' : 'Configurer les sorties vidéo';
+  if (!$('outputs').open) return;
+  [...$('outsTabs').children].forEach((b, i) => {
+    b.classList.toggle('live', active(i));
+    b.setAttribute('aria-pressed', port === i);
+  });
+  const label = ports[port],
+    on = active(port),
+    w = windows[port];
+  if ($('openOut').textContent !== (on ? 'Afficher ' : 'Ouvrir ') + label)
+    $('openOut').innerHTML = icon('display') + (on ? 'Afficher ' : 'Ouvrir ') + label;
+  $('closeOut').textContent = 'Fermer ' + label;
+  $('closeOut').disabled = !on;
+  $('allClose').disabled = !count;
+  pressed('gridOut', grids[port]);
+  $('outputSummary').textContent = on
+    ? label + '  ·  ' + w.w + ' × ' + w.h + ' px  ·  ' + w.fps + ' fps' + (grids[port] ? '  ·  Mire active' : '')
+    : 'Sortie ' + label + ' fermée';
+}
+function syncMap() {
+  const c = curr().corners,
+    n = +$('corner').value;
+  $('cornerX').value = pct(c[n][0]);
+  $('cornerY').value = pct(c[n][1]);
+  const cv = $('map'),
+    g = cv.getContext('2d');
+  const W = 746,
+    H = 396,
+    u = x => 27 + x * W,
+    v = y => 27 + y * H;
+  g.fillStyle = '#0c0e12';
+  g.fillRect(0, 0, 800, 450);
+  const verts = c.map(([x, y]) => [u(x), v(y)]);
+  g.strokeStyle = '#444851';
+  g.lineWidth = 2;
+  g.strokeRect(27, 27, W, H);
+  g.beginPath();
+  verts.forEach(([x, y]) => g.lineTo(x, y));
+  g.closePath();
+  g.fillStyle = '#1c2b22';
+  g.fill();
+  g.strokeStyle = '#c2fb57';
+  g.lineWidth = 3;
+  g.stroke();
+  const mixP = (a, b, k) => [a[0] + k * (b[0] - a[0]), a[1] + k * (b[1] - a[1])];
+  g.lineWidth = 1;
+  g.strokeStyle = '#719268';
+  for (let i = 1; i < 12; i++) {
+    const k = i / 12;
+    g.beginPath();
+    g.moveTo(...mixP(verts[0], verts[1], k));
+    g.lineTo(...mixP(verts[3], verts[2], k));
+    g.moveTo(...mixP(verts[0], verts[3], k));
+    g.lineTo(...mixP(verts[1], verts[2], k));
+    g.stroke();
+  }
+  verts.forEach(([x, y], i) => {
+    g.beginPath();
+    g.arc(x, y, 13, 0, Math.PI * 2);
+    g.fillStyle = i === n ? '#fff' : '#b9fb4b';
+    g.fill();
+    if (i === n) {
+      g.strokeStyle = '#fff';
+      g.lineWidth = 2;
+      g.beginPath();
+      g.arc(x, y, 20, 0, Math.PI * 2);
+      g.stroke();
+    }
+  });
+  g.fillStyle = '#d7ffc8';
+  g.textAlign = 'center';
+  g.font = '600 56px Segoe UI';
+  g.fillText(ports[port], 400, 244);
+}
+function moveCorner(x, y) {
+  const c = structuredClone(curr().corners);
+  c[+$('corner').value] = [clamp(x, 0, 1), clamp(y, 0, 1)];
+  if (convex(c)) {
+    curr().corners = c;
+    saveSoon();
+  }
+  syncMap();
+}
+function mapCoords(e) {
+  const r = $('map').getBoundingClientRect();
+  return [(((e.clientX - r.left) * 800) / r.width - 27) / 746, (((e.clientY - r.top) * 450) / r.height - 27) / 396];
+}
+$('map').onpointerdown = e => {
+  const [x, y] = mapCoords(e),
+    d = curr().corners.map(([u, v]) => Math.hypot(746 * (x - u), 396 * (y - v)));
+  if (Math.min(...d) > 57) return;
+  $('corner').value = d.indexOf(Math.min(...d));
+  $('map').setPointerCapture(e.pointerId);
+  syncMap();
+};
+$('map').onpointermove = e => {
+  if ($('map').hasPointerCapture(e.pointerId)) moveCorner(...mapCoords(e));
+};
+$('corner').onchange = syncMap;
+$('cornerX').onchange = $('cornerY').onchange = () =>
+  moveCorner(+$('cornerX').value / 100, +$('cornerY').value / 100);
+$('resetMap').onclick = () => {
+  curr().corners = square();
+  syncMap();
+  saveSoon();
+};
+function syncOutput() {
+  outputError('');
+  syncVis();
+  const choice = Array.from($('aspect').options).find(o => Math.abs(+o.value - aspect) < 1e-7);
+  $('aspect').value = choice?.value || 'custom';
+  $('ratio').hidden = !!choice;
+  $('ratio').value = +aspect.toFixed(5);
+  for (const key of ['fit', 'rot', 'res', 'gamma']) $(key).value = curr()[key];
+  for (const key of ['flipX', 'flipY']) $(key).checked = curr()[key];
+  for (const k of ['crop', 'edges']) curr()[k].forEach((x, i) => ($(k + i).value = pct(x)));
+  syncMap();
+  updateOutputStats();
+}
+$('aspect').onchange = e => {
+  if (e.target.value === 'custom') {
+    $('ratio').hidden = false;
+    $('ratio').focus();
+    return;
+  }
+  aspect = +e.target.value;
+  syncOutput();
+  saveSoon();
+};
+$('ratio').onchange = e => {
+  aspect = clamp(+e.target.value, 0.1, 12);
+  syncOutput();
+  saveSoon();
+};
+for (const k of ['fit', 'rot', 'res', 'gamma', 'flipX', 'flipY'])
+  $(k).onchange = e => {
+    const v = e.target;
+    curr()[k] =
+      k === 'fit' ? v.value : k === 'gamma' ? clamp(+v.value, 1, 3) : k.startsWith('flip') ? v.checked : +v.value;
+    syncOutput();
+    saveSoon();
+  };
+for (const [key, fields, parent] of [
+  ['crop', ['X', 'Y', 'Largeur', 'Hauteur'], 'cropFields'],
+  ['edges', ['Gauche', 'Haut', 'Droite', 'Bas'], 'edgeFields']
+]) {
+  fields.forEach((name, i) => {
+    const label = document.createElement('label');
+    const input = document.createElement('input');
+    input.type = 'number';
+    input.id = key + i;
+    input.step = '.1';
+    input.min = key === 'crop' && i >= 2 ? 1 : 0;
+    input.max = key === 'edges' ? 50 : 100;
+    label.append(name, input);
+    $(parent).append(label);
+    input.onchange = () => {
+      const a = curr()[key];
+      a[i] = clamp(+input.value / 100, +input.min / 100, +input.max / 100);
+      if (key === 'crop')
+        for (let j = 0; j < 2; j++) {
+          a[j] = Math.min(a[j], 0.99);
+          a[j + 2] = Math.min(a[j + 2], 1 - a[j]);
+        }
+      syncOutput();
+      saveSoon();
+    };
+  });
+}
+ports.forEach((id, i) => {
+  const b = document.createElement('button');
+  b.textContent = 'Sortie ' + id;
+  b.onclick = () => {
+    port = i;
+    syncOutput();
+  };
+  $('outsTabs').append(b);
+});
+$('outs').onclick = () => {
+  $('outputs').showModal();
+  syncOutput();
+};
+$('openOut').onclick = openOutput;
+$('closeOut').onclick = () => closePort(port);
+$('allClose').onclick = () => ports.forEach((_, i) => closePort(i));
+$('gridOut').onclick = () => {
+  grids[port] = !grids[port];
+  syncVis();
+  updateOutputStats();
+};
+$('testAll').onclick = () => {
+  wallGrid = !wallGrid;
+  pressed('testAll', wallGrid);
+  syncVis();
+  renderNow();
+};
+$('resetOut').onclick = () => {
+  outputs[port] = newOutput();
+  grids[port] = false;
+  syncOutput();
+  saveSoon();
+};
+$('distribute').onclick = () => {
+  const [nx, ny] = $('layout').value.split(',').map(Number),
+    s = clamp(+$('overlap').value, 0, 40) / 100;
+  const dx = nx - (nx - 1) * s,
+    dy = ny - (ny - 1) * s;
+  for (let j = 0; j < ny; j++)
+    for (let i = 0; i < nx; i++) {
+      const p = outputs[j * nx + i];
+      p.crop = [(i * (1 - s)) / dx, (j * (1 - s)) / dy, 1 / dx, 1 / dy];
+      p.edges = [i ? s : 0, j ? s : 0, i < nx - 1 ? s : 0, j < ny - 1 ? s : 0];
+    }
+  // Match the composite to one 16:9 projector per tile. Other aspect ratios remain editable.
+  aspect = ((16 / 9) * dx) / dy;
+  port = 0;
+  syncOutput();
+  saveSoon();
+  $('outputSummary').textContent = 'Répartition appliquée · ' + nx + ' × ' + ny;
+};
+addEventListener('pagehide', () => ports.forEach((_, i) => closePort(i)));
+
+/* ---------- Entrée facultative pour un set externe, sans écoute ni enregistrement ---------- */
+let inputAudio = null,
+  inputAttempt = 0;
+function releaseInput() {
+  inputAttempt++;
+  if (inputAudio) {
+    const { stream, x } = inputAudio;
+    inputAudio = null;
+    stream.getTracks().forEach(t => t.stop());
+    x.close().catch(() => {});
+  }
+  $('inputStart').disabled = false;
+  $('inputStart').textContent = 'Activer l’entrée';
+  $('inputDevice').disabled = false;
+  $('inputFlag').hidden = true;
+  $('inputLevel').value = 0;
+  $('inputState').textContent = 'Source actuelle · synthétiseur interne';
+}
+async function devices() {
+  try {
+    const list = (await navigator.mediaDevices.enumerateDevices()).filter(
+      d => d.kind === 'audioinput' && d.deviceId && d.deviceId !== 'default'
+    );
+    const el = $('inputDevice'),
+      prev = el.value;
+    el.replaceChildren(
+      new Option('Entrée par défaut', ''),
+      ...list.map((d, i) => new Option(d.label || 'Entrée ' + (i + 1), d.deviceId))
+    );
+    el.value = list.some(d => d.deviceId === prev) ? prev : '';
+  } catch {}
+}
+$('inputDevice').closest('details').ontoggle = e => {
+  if (e.target.open) devices();
+};
+$('inputStart').onclick = async () => {
+  if (inputAudio) {
+    releaseInput();
+    return;
+  }
+  const token = ++inputAttempt;
+  let stream, x;
+  $('inputStart').disabled = true;
+  $('inputState').textContent = 'Autorisation de l’entrée en attente…';
+  try {
+    const id = $('inputDevice').value;
+    if (!navigator.mediaDevices?.getUserMedia) throw Error('Source indisponible. Utilise localhost.');
+    stream = await navigator.mediaDevices.getUserMedia({
+      audio: {
+        echoCancellation: false,
+        noiseSuppression: false,
+        autoGainControl: false,
+        ...(id ? { deviceId: { exact: id } } : {})
+      },
+      video: false
+    });
+    if (token !== inputAttempt) {
+      stream.getTracks().forEach(t => t.stop());
+      return;
+    }
+    x = new AudioContext();
+    await x.resume();
+    if (token !== inputAttempt) {
+      stream.getTracks().forEach(t => t.stop());
+      x.close();
+      return;
+    }
+    const src = x.createMediaStreamSource(stream),
+      an = x.createAnalyser();
+    an.fftSize = 2048;
+    an.smoothingTimeConstant = 0.62;
+    src.connect(an); // No connection to the speakers or recorder.
+    inputAudio = { x, src, stream, an };
+    stream.getAudioTracks()[0].onended = releaseInput;
+    $('inputState').textContent = 'Analyse VJ · ' + stream.getAudioTracks()[0].label;
+    $('inputFlag').hidden = false;
+    $('inputDevice').disabled = true;
+    $('inputStart').textContent = 'Déconnecter';
+    $('inputStart').disabled = false;
+    devices();
+  } catch (e) {
+    stream?.getTracks().forEach(t => t.stop());
+    if (x) x.close();
+    if (token === inputAttempt) {
+      releaseInput();
+      $('inputState').textContent = 'Entrée indisponible · ' + e.message;
+    }
+  }
+};
+$('inputFlag').onclick = releaseInput;
+$('fxDlg').addEventListener('close', () => {
+  if (!inputAudio) releaseInput();
+});
+addEventListener('pagehide', releaseInput);
+
+/* ---------- MIDI Learn, uniquement sur demande ---------- */
+const actions = new Map();
+let bindings = {},
+  midiAccess = null,
+  learning = false;
+function midiAction(key, label, continuous, run) {
+  actions.set(key, { continuous, run });
+  $('mapping').add(new Option(label, key));
+}
+midiAction('transport', 'Lecture / arrêt', false, toggle);
+midiAction('black', 'Noir général', false, () => setBlack(!blackout));
+midiAction('cue', 'Préparation VJ', false, () => $('cue').click());
+midiAction('take', 'Envoyer le visuel', false, () => $('take').click());
+midiAction('tap', 'Tap tempo', false, () => $('tap').click());
+midiAction('next', 'Visuel suivant', false, () => browse(1));
+midiAction('prev', 'Visuel précédent', false, () => browse(-1));
+midiAction('level', 'Volume master', true, v => {
+  $('vol').value = v;
+  $('vol').oninput();
+});
+for (const [k, n, max] of [
+  ['speed', 'Vitesse VJ', 2],
+  ['react', 'Réaction audio', 1.5],
+  ['light', 'Luminosité', 1]
+]) {
+  midiAction(k, n, true, v => {
+    fx[k] = v * max;
+    syncFx();
+    saveSoon();
+  });
+}
+for (let i = 0; i < 6; i++) midiAction('scene' + i, 'Scène ' + pad(i + 1), false, () => launch(i));
+for (let i = 0; i < 7; i++)
+  midiAction('visu' + i, 'Visuel · ' + TITLES[i], false, () => setVisual(VIS[i], (cue || vis).pal));
+for (let i = 0; i < 12; i++) {
+  midiAction('db' + i, 'Gain piste ' + (i + 1), true, v => channel(i, 'db', 6 - 66 * (1 - v) ** 2));
+  midiAction('mute' + i, 'Mute piste ' + (i + 1), false, () => channel(i, 'mute'));
+  midiAction('solo' + i, 'Solo piste ' + (i + 1), false, () => channel(i, 'solo'));
+}
+function midiInfo() {
+  const key = $('mapping').value;
+  const binding = Object.keys(bindings).find(b => bindings[b] === key);
+  $('midiInfo').textContent = learning
+    ? actions.get(key).continuous
+      ? 'Tourne un potentiomètre (CC)…'
+      : 'Appuie sur une note ou un bouton CC…'
+    : binding
+      ? 'Canal · ' + binding.replaceAll('/', ' · ')
+      : 'Aucune affectation';
+  $('learn').textContent = learning ? 'Annuler' : 'Apprendre';
+  $('forget').disabled = !binding;
+}
+const ccDown = new Set();
+function midiMessage({ data }) {
+  const [status, key, n] = data,
+    op = status & 240;
+  if (![144, 176].includes(op) || (op === 144 && !n)) return;
+  const tag = (status & 15) + 1 + '/' + (op === 176 ? 'CC' : 'Note') + '/' + key;
+  if (learning) {
+    const action = $('mapping').value;
+    if ((actions.get(action).continuous && op !== 176) || !n) return;
+    for (const [k, v] of Object.entries(bindings)) if (v === action) delete bindings[k];
+    bindings[tag] = action;
+    learning = false;
+    midiInfo();
+    saveSoon();
+    return;
+  }
+  const action = actions.get(bindings[tag]);
+  if (!action) return;
+  if (action.continuous) {
+    action.run(n / 127);
+    return;
+  }
+  if (op === 176) {
+    if (n < 64) {
+      ccDown.delete(tag);
+      return;
+    }
+    if (ccDown.has(tag)) return;
+    ccDown.add(tag);
+  }
+  action.run();
+}
+function listenMidi() {
+  if (!midiAccess) return;
+  for (const p of midiAccess.inputs.values()) p.onmidimessage = midiMessage;
+  const count = midiAccess.inputs.size;
+  $('midiStatus').textContent = count
+    ? count + ' entrée(s) · ' + [...midiAccess.inputs.values()].map(p => p.name).join(', ')
+    : 'Aucune entrée. Branche un contrôleur MIDI.';
+  $('learn').disabled = !count;
+  $('connect').textContent = 'Désactiver le MIDI';
+  pressed('midi', count > 0);
+}
+$('connect').onclick = async () => {
+  if (midiAccess) {
+    for (const p of midiAccess.inputs.values()) {
+      p.onmidimessage = null;
+      p.close();
+    }
+    midiAccess.onstatechange = null;
+    midiAccess = null;
+    learning = false;
+    ccDown.clear();
+    $('connect').textContent = 'Activer le MIDI';
+    $('midiStatus').textContent = 'Entrées MIDI désactivées.';
+    $('learn').disabled = true;
+    pressed('midi', false);
+    midiInfo();
+    return;
+  }
+  try {
+    if (!navigator.requestMIDIAccess) throw Error();
+    midiAccess = await navigator.requestMIDIAccess({ sysex: false });
+    midiAccess.onstatechange = listenMidi;
+    listenMidi();
+  } catch {
+    $('midiStatus').textContent =
+      'Accès MIDI indisponible. Vérifie les permissions et ouvre la régie sur localhost dans un navigateur compatible.';
+  }
+};
+$('midi').onclick = () => {
+  $('midiDlg').showModal();
+  midiInfo();
+};
+$('learn').onclick = () => {
+  learning = !learning;
+  midiInfo();
+};
+$('forget').onclick = () => {
+  for (const k of Object.keys(bindings)) if (bindings[k] === $('mapping').value) delete bindings[k];
+  learning = false;
+  midiInfo();
+  saveSoon();
+};
+$('mapping').onchange = () => {
+  learning = false;
+  midiInfo();
+};
+$('midiDlg').onclose = () => {
+  learning = false;
+};
+/* ---------- Sessions locales et échanges JSON ---------- */
+const SESSION_KEY = 'tripudium.stage.1';
+let saveTimer = 0,
+  canSave = false;
+function snapshot() {
+  return {
+    version: 1,
+    scenes,
+    draft: auto ? live.code : ta.value,
+    program: live.code,
+    mix,
+    fx,
+    vis,
+    selected,
+    master: +$('vol').value,
+    quant: +$('quant').value,
+    locked,
+    fade,
+    rate,
+    overlay,
+    aspect,
+    outputs,
+    bindings
+  };
+}
+function saveNow() {
+  if (!canSave) return;
+  clearTimeout(saveTimer);
+  try {
+    localStorage.setItem(SESSION_KEY, JSON.stringify(snapshot()));
+  } catch {
+    say('Stockage local indisponible · exporte le set via le menu.', true);
+  }
+}
+function saveSoon() {
+  if (canSave) {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveNow, 250);
+  }
+}
+addEventListener('pagehide', saveNow);
+function validate(s) {
+  const assert = (v, label = 'fichier') => {
+    if (!v) throw Error('Donnée invalide · ' + label);
+  };
+  const num = (x, a, b) => Number.isFinite(x) && x >= a && x <= b;
+  const arr = (xs, n, a, b) => Array.isArray(xs) && xs.length === n && xs.every(x => num(x, a, b));
+  const bool = x => typeof x === 'boolean';
+  const checkFx = f => {
+    assert(
+      f &&
+        num(f.speed, 0, 2) &&
+        num(f.react, 0, 1.5) &&
+        num(f.light, 0, 1) &&
+        num(f.detail, 0.4, 1.8) &&
+        Object.keys(f).length === 4,
+      'réglages visuels'
+    );
+  };
+  const checkMix = m => {
+    assert(m && typeof m === 'object' && !Array.isArray(m) && Object.keys(m).length <= 24, 'mixeur');
+    for (const [k, v] of Object.entries(m))
+      assert(
+        /^[a-z]+\d*$/.test(k) &&
+          [...DR, ...SY].includes(k.replace(/\d+$/, '')) &&
+          num(v.db, -60, 6) &&
+          bool(v.mute) &&
+          bool(v.solo),
+        'piste'
+      );
+  };
+  assert(s?.version === 1 && Array.isArray(s.scenes) && s.scenes.length === 6, 'version du set');
+  for (const p of s.scenes) {
+    assert(
+      typeof p.name === 'string' && p.name.trim().length && p.name.length <= 22 && typeof p.code === 'string',
+      'scène'
+    );
+    compile(p.code);
+    checkMix(p.mix);
+    checkFx(p.fx);
+  }
+  assert(typeof s.draft === 'string' && s.draft.length <= 32000 && typeof s.program === 'string', 'éditeur');
+  compile(s.program);
+  checkMix(s.mix);
+  checkFx(s.fx);
+  assert(
+    [-1, 0, 1, 2, 3, 4, 5].includes(s.selected) && num(s.master, 0, 1) && [1, 2, 4, 8].includes(s.quant),
+    'transport'
+  );
+  assert(
+    bool(s.locked) &&
+      bool(s.overlay) &&
+      VIS.includes(s.vis.mode) &&
+      Object.hasOwn(PAL, s.vis.pal) &&
+      [0, 1, 2, 4, 8].includes(s.fade) &&
+      [24, 30, 60].includes(s.rate),
+    'visuels'
+  );
+  assert(num(s.aspect, 0.1, 12) && Array.isArray(s.outputs) && s.outputs.length === 4, 'format des écrans');
+  for (const p of s.outputs) {
+    assert(convex(p.corners) && arr(p.crop, 4, 0, 1) && arr(p.edges, 4, 0, 0.5) && num(p.gamma, 1, 3), 'géométrie');
+    for (let j = 0; j < 2; j++) assert(p.crop[j] + p.crop[j + 2] <= 1.000001 && p.crop[j + 2] >= 0.009999, 'cadrage');
+    assert(
+      ['contain', 'cover', 'stretch'].includes(p.fit) &&
+        [0, 720, 1080, 1440, 2160].includes(p.res) &&
+        [0, 1, 2, 3].includes(p.rot) &&
+        bool(p.flipX) &&
+        bool(p.flipY),
+      'sortie vidéo'
+    );
+  }
+  assert(s.bindings && typeof s.bindings === 'object' && !Array.isArray(s.bindings), 'MIDI');
+  for (const [k, v] of Object.entries(s.bindings)) assert(/^\d+\/(Note|CC)\/\d+$/.test(k) && actions.has(v), 'MIDI');
+  return s;
+}
+function restore(s) {
+  cue = null;
+  wallGrid = false;
+  grids.fill(false);
+  pressed('testAll', false);
+  $('monitor').value = '';
+  scenes = s.scenes;
+  mix = s.mix;
+  fx = s.fx;
+  selected = s.selected;
+  locked = s.locked;
+  fade = s.fade;
+  rate = s.rate;
+  overlay = s.overlay;
+  aspect = s.aspect;
+  outputs = s.outputs;
+  bindings = s.bindings;
+  live = { code: s.program, P: compile(s.program) };
+  prior = vis = s.vis;
+  fadeStart = -1e6;
+  $('quant').value = s.quant;
+  $('vol').value = s.master;
+  $('vol').oninput();
+  ta.value = s.draft;
+  hist = [live.code];
+  badLine = -1;
+  paint();
+  syncVis();
+  renderMix();
+  renderScenes();
+  updateState();
+  syncFx();
+  saveSoon();
+}
+$('quant').onchange = saveSoon;
+$('export').onclick = () => {
+  download(
+    new Blob([JSON.stringify(snapshot(), null, 2)], { type: 'application/json' }),
+    'Tripudium-' + stamp() + '.json'
+  );
+  $('importMsg').textContent = 'Set exporté.';
+};
+$('import').onclick = () => {
+  if (playing || starting) {
+    $('importMsg').textContent = 'Arrête la lecture pour remplacer la session.';
+    return;
+  }
+  $('file').value = '';
+  $('file').click();
+};
+$('file').onchange = async () => {
+  const file = $('file').files[0];
+  if (!file) return;
+  try {
+    if (file.size > 2000000) throw Error('Fichier trop volumineux');
+    const s = validate(JSON.parse(await file.text()));
+    if (playing || starting) throw Error('Lecture en cours');
+    if (!confirm('Remplacer la session, les scènes et les réglages des sorties par ceux de ce fichier ?')) return;
+    hand();
+    restore(s);
+    $('session').close();
+    say('Session importée');
+  } catch (e) {
+    $('importMsg').textContent = 'Import refusé · ' + e.message;
+  }
+};
+/* ---------- Départ muet, sans ouvrir d’écran ni de périphérique ---------- */
+function boot() {
+  initVisual();
+  let saved = null,
+    warning = '';
+  try {
+    const raw = localStorage.getItem(SESSION_KEY);
+    if (raw) saved = validate(JSON.parse(raw));
+  } catch {
+    warning = 'Session locale illisible · set initial chargé.';
+  }
+  if (saved) restore(saved);
+  else {
+    ta.value = scenes[0].code;
+    evaluate();
+    $('vol').oninput();
+    syncFx();
+  }
+  canSave = true;
+  if (glFailed) say('WebGL2 indisponible · aperçu simplifié, projection désactivée.', true);
+  else if (warning) say(warning, true);
+  else say(saved ? 'Session restaurée' : 'Prêt à jouer');
+  drawMeter();
+  fpsStart = performance.now();
+  requestAnimationFrame(frame);
+}
+boot();
 </script></body></html>
