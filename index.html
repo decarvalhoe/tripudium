@@ -6812,13 +6812,32 @@ html[data-da] #liveState strong::after {
 #lcCues { flex: none; }
 #lcCues button { flex: 1; }
 #lcNotice { font-size: 10px; text-align: center; padding-top: 7px; }
-#lcDesk { width: min(530px,96vw); }
+#lcDesk { width: min(560px,96vw); }
+#lcDesk .body { overflow-wrap: anywhere; }
+#lcDesk select { min-width: min(160px,100%); max-width: 100%; }
+#lcDesk #pilotState { padding: 10px 12px; border: 1px solid #355256; background:#102124; border-radius: 9px; }
+#pilotName { color: #91eae2; letter-spacing: .02em; }
+#lcDesk .pilotRow, #pilotTabs { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+#lcDesk .pilotRow>*:first-child { flex: 1 1 150px; }
+#pilotStatus,#pilotFeedback,#pilotPreview,#pilotHead,#lcDesk summary,#lcDesk #localMsg { font-size:12px; line-height:1.55; }
+#pilotStatus { padding:4px 0; color:#d6e3e6; }
+#pilotFeedback { color:#a9c3ce; }
+#lcDesk .pilotRow + .pilotRow { margin-top:5px; }
+#pilotTabs { margin:13px 0 9px; }
+#pilotTabs button { flex:1; min-height:34px; }
+#pilotTabs [aria-pressed=true] { background:#91eae2; color:#0a1a1c; border-color:transparent; }
+#lcDesk summary { cursor:pointer; color:#a3dfe1; margin-top:9px; }
+#lcDesk #pilotHelp { border-top:1px solid #35404c; margin:12px 0; }
+#lcDesk a, #lcDesk #localMsg { color:#98dce3; }
+#lcDesk #lcDisable, #lcDesk #pilotReject, #lcDesk #pilotNoTheme { color:#ffcf9c; }
+#lcDesk #lcManualActions { margin-bottom:12px; }
+#lcAgent[data-pilot] { color:#91eae2; border-color:#548881; }
+#lcDesk .lcForm select { flex:1 1 180px; }
+#lcDesk .lcForm select:only-child { flex-basis:100%; }
 #lcDesk .body { padding: 18px; }
 #lcDesk h3 { font-size: 16px; margin: 0; color: #f4f8fb; }
 #lcDesk p { line-height: 1.5; color: #bac5d2; margin: 8px 0 13px; }
-#lcDesk .lcCloud { margin-top: 20px; border-top: 1px solid #35404c; padding-top: 15px; }
 #lcDesk .lcForm,#lcManualActions { flex-wrap: wrap; margin-top: 9px; }
-#lcDesk select { flex: 1; min-width: 130px; }
 #lcDesk #lcCloudMsg { font-size: 12px; color: #98dce3; }
 @container module (max-height: 580px) {
   #lcPanel { padding: 9px 12px; }
@@ -7036,6 +7055,9 @@ html[data-da] #liveState strong::after {
 #deskRelay input {color:#e3f4fd;background:#131d27;min-width:0;max-width:100%;width:100%;padding:6px;border:1px solid #3c5364;border-radius:4px}
 #deskRelay [hidden] {display:none!important}
 #memoryMsg {font-size:12px}
+#duoMemory .memTools { margin: 12px 0; }
+#memScope { min-width:0; max-width:100%; flex: 1 1 175px; }
+#memReset { color:#ffcf9c; }
 #memoryMsg:empty {display:none}
 
 /* Public links */
@@ -7312,7 +7334,7 @@ body:has(#firstMix:not([hidden])) .tourTarget {
      <select id="lcDirection" aria-label="Direction musicale" title="Direction des prochaines phrases"><option value="story">Récit</option><option value="deep">Espace</option><option value="peak">Pression</option></select>
      <select id="lcLength" title="Longueur d’un titre en mesures" aria-label="Longueur d’un titre"><option value="64">64 mes.</option><option value="128" selected>128 mes.</option><option value="256">256 mes.</option></select>
      <button id="lcFocus" title="Agrandir le code et la partition" aria-label="Vue scène du code"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M12 3v14M5 8l2 2-2 2M8 12h2"/></svg><span>Scène</span></button>
-     <button id="lcAgent" title="Options de l’agent et thèmes par Claude" aria-label="Options de l’agent"><i data-i="spark"></i><span>Agent</span></button>
+     <button id="lcAgent" title="Autonome, IA locale ou Claude" aria-label="Options de l’agent"><i data-i="spark"></i><span>Agent</span></button>
     </div>
     <div id="lcWork">
      <div id="lcSource">
@@ -7369,7 +7391,7 @@ body:has(#firstMix:not([hidden])) .tourTarget {
       </div>
      </div>
     <aside id="lcPanel" aria-label="Partition du code live">
-      <div class="lcHead"><div><div class="lcKicker" id="lcMode">AGENT LOCAL</div><h3 id="lcName"></h3></div><div id="lcSpeed"></div></div>
+      <div class="lcHead"><div><div class="lcKicker" id="lcMode">AUTONOME</div><h3 id="lcName"></h3></div><div id="lcSpeed"></div></div>
       <div id="lcTones"></div>
       <div id="lcSound"><canvas id="lcOrbit" aria-label="Ondes des voix sur la mesure"></canvas><div id="lcScale"></div><button id="lcRipple" title="Projeter uniquement les voix et les notes jouées sur A et B" aria-pressed="false">Ripple</button></div>
       <div class="lcScoreHead"><span id="lcPhrase">Voix</span><button id="lcSounds" title="Écouter et changer les instruments">Sons</button><button id="lcFollow" aria-pressed="true" title="Suivre la ligne réécrite">Suivre</button></div>
@@ -7737,18 +7759,46 @@ body:has(#firstMix:not([hidden])) .tourTarget {
     <div class="actions"><button data-close>Annuler</button><button class="go" id="toneApply" disabled>Appliquer au titre</button></div>
   </div>
 </dialog>
-<dialog id="lcDesk" data-title="Agent de code live">
+<dialog id="lcDesk" data-title="Direction artistique">
  <div class="body">
    <h3 id="lcDeskName">Set continu</h3><p id="lcThesis"></p>
-   <p>L’agent joue et mixe des phrases de huit mesures. Choisis A ou B et utilise Ctrl + Entrée pour garder tes lignes sur ce titre. Le bouton − retire une voix. Explique ton choix dans Mémoire, maintenant ou plus tard. Hors du code, M reprend la main et Maj + M relance le set.</p>
-   <div id="lcManualActions"><button id="lcSoundsAlt">Sons</button><button id="lcSnapshot">Exporter la phrase</button><button id="lcDeskStop" hidden>Quitter le set continu</button></div>
-   <div class="lcCloud">
-     <h3>Claude · optionnel</h3><p>Demande un thème pour un prochain titre. Chaque proposition utilise un appel API facturable. Seuls les réglages musicaux et le motif généré sont transmis. La lecture continue en local si la réponse tarde.</p>
-     <div class="lcForm"><button id="lcConnect">Voir les modèles</button><select id="lcModel" aria-label="Modèle Claude"><option>Non connecté</option></select></div>
-     <div class="lcForm"><select id="lcLimit" aria-label="Limite des appels Claude"><option value="1">1 appel</option><option value="4">4 appels max.</option><option value="8">8 appels max.</option></select>
-     <button id="lcEnable" class="go" disabled>Demander à Claude</button><button id="lcDisable" hidden>Rester en local</button></div>
+   <div id="pilotState">
+     <div class="pilotRow"><b id="pilotName">Autonome</b><button id="lcDisable" hidden>Revenir en autonome</button></div>
+     <div id="pilotStatus" role="status"></div>
+     <div class="pilotRow" id="pilotNext" hidden><span id="pilotPreview"></span><button id="pilotReject">Refuser le geste</button></div>
+     <div class="pilotRow" id="pilotTheme" hidden><span id="pilotHead"></span><button id="pilotNoTheme">Refuser le thème</button></div>
+     <div class="pilotRow"><span id="pilotFeedback"></span><button id="pilotMemory">Mémoire des refus</button></div>
+   </div>
+   <div id="pilotTabs" role="group" aria-label="Configurer la direction artistique">
+     <button id="pilotAuto" aria-pressed="true">Autonome</button>
+     <button id="pilotLocal" aria-pressed="false">IA locale</button>
+     <button id="pilotCloud" aria-pressed="false">Claude</button>
+   </div>
+   <div id="autoPane">
+    <p>Tripudium compose, varie et mixe dans le navigateur, sans modèle externe. Lance l’autopilote dans la niche de ton choix.</p>
+   </div>
+   <div id="localPane" hidden>
+     <p>Ollama dirige les prochaines phrases de huit mesures. Le son continue si le modèle prend du retard.</p>
+     <div class="lcForm"><button id="localList">Voir les modèles</button><select id="localModel" aria-label="Modèle Ollama" disabled><option>Non connecté</option></select></div>
+     <div class="lcForm"><button class="go" id="localStart" disabled>Activer en continu</button></div>
+     <p id="localMsg" role="status">Lance Ollama et le relais sur cet ordinateur. Autorise le réseau local si Chrome le demande.</p>
+     <details><summary>Installer le relais local</summary>
+     <p>Avec Ollama, un modèle de conversation et Node.js 22 ou plus récent, <a href="./src/ollama.cjs" download="ollama.cjs">télécharge le relais</a> puis exécute <code>node ollama.cjs</code> dans son dossier. Garde la fenêtre ouverte pendant le set.</p></details>
+   </div>
+   <div id="cloudPane" hidden>
+     <p>Claude peut écrire les thèmes des prochains titres et, en continu, diriger les variations du set. Chaque demande peut être facturée par Anthropic.</p>
+     <div class="lcForm"><select id="lcBridge" aria-label="Pont Claude"><option value="default">Pont Tripudium · par défaut</option><option value="duo">Pont Tripudium Duo · 17852</option></select><button id="lcConnect">Voir les modèles</button></div>
+     <div class="lcForm"><select id="lcModel" aria-label="Modèle Claude" disabled><option>Non connecté</option></select>
+       <select id="lcLimit" aria-label="Nombre d’appels Claude"><option value="1">1 appel</option><option value="4">4 appels max.</option><option value="8">8 appels max.</option><option value="live">Continu · sans plafond</option></select>
+     </div>
+     <div class="lcForm"><button id="lcEnable" class="go" disabled>Demander à Claude</button></div>
      <p role="status" id="lcCloudMsg"></p>
    </div>
+   <details id="pilotHelp"><summary>Jeu à deux et confidentialité</summary>
+     <p>Ctrl + Entrée garde tes lignes. Le bouton − retire une voix. Donne ta raison dans Mémoire, maintenant ou plus tard. Tes mouvements de mix restent prioritaires. Hors du code, M reprend la main et arrête les demandes. Maj + M relance en autonome.</p>
+     <p>L’IA reçoit les paramètres musicaux, les catégories de refus et, pour les thèmes, un motif généré. L’audio, les fichiers, le code édité et les notes personnelles restent sur le poste. La clé Claude reste dans le pont.</p>
+   </details>
+   <div id="lcManualActions"><button id="lcSoundsAlt">Sons</button><button id="lcSnapshot">Exporter la phrase</button><button id="lcDeskStop" hidden>Quitter le set continu</button></div>
    <div class="actions"><button data-close>Retour au code</button></div>
  </div>
 </dialog>
@@ -8054,6 +8104,16 @@ body:has(#firstMix:not([hidden])) .tourTarget {
 <dialog id="duoMemory" data-title="Mémoire du DJ">
   <p id="memStatus"></p>
 <div class="row"><button id="memoryOut">Exporter les choix</button><button id="memoryIn">Importer des choix</button><input hidden type="file" id="memoryFile" accept=".json,application/json"></div><p id="memoryMsg" role="status"></p>
+  <div class="row memTools">
+    <select id="memScope" aria-label="Filtrer la mémoire du DJ">
+      <option value="all">Tous les choix</option>
+      <option value="here">Refus de cette niche</option>
+      <option value="refused">Tous les refus</option>
+      <option value="kept">Préférences</option>
+    </select>
+    <button id="memReset" type="button" hidden>Effacer ces refus</button>
+    <button id="memCancel" type="button" hidden>Annuler</button>
+  </div>
   <div id="memList"></div>
   <form id="memForm" hidden>
     <div id="memLabel"></div>
@@ -13573,6 +13633,67 @@ const duo = (() => {
     level: ['Trop fort', 'Réduire cette voix de 3 dB dans les prochaines phrases.'],
     repeat: ['Répétition', 'Pénaliser les phrases dont les accents reviennent aux mêmes endroits.']
   };
+  // The only memory sent to a director is a bounded set of categories.
+  // Never serialize a record, a comment, a patch or an imported string.
+  const moves = ['drums', 'bass', 'hook', 'chords', 'rest', 'memory', 'keep'];
+  const validDecision = d =>
+    d &&
+    (d.move === 'theme'
+      ? typeof d.key === 'string' && /^[0-9a-f]{8}$/.test(d.key)
+      : moves.includes(d.move) && Number.isInteger(d.part) && d.part >= 0 && d.part <= 12);
+  function refusals(style) {
+    const pairs = new Map(),
+      vetoes = [],
+      themes = new Set();
+    let count = 0;
+    for (const h of history) {
+      if (h.style !== style || h.good) continue;
+      count++;
+      const d = validDecision(h.decision) ? h.decision : null;
+      if (d?.move === 'theme') themes.add(d.key);
+      else if (d) vetoes.push(d);
+      const voice = h.voice.replace(/\d+$/, '');
+      const key = d?.move || ([...DR, ...SY].includes(voice) ? voice : 'voice');
+      pairs.set(key + '/' + h.reason, [key, h.reason]);
+    }
+    return {
+      count,
+      tags: [...pairs.values()].slice(0, 16),
+      themes,
+      blocked: part => [...new Set(vetoes.filter(v => v.part === part).map(v => v.move))]
+    };
+  }
+  function decline(e, bar, decision, raw) {
+    const id = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 9);
+    history.unshift({
+      id,
+      time: Date.now(),
+      style: e.recipe.style,
+      title: titleOf(e.recipe),
+      side: e.side,
+      bar,
+      voice: 'direction',
+      raw,
+      sound: 'agent',
+      grid: [],
+      count: 0,
+      reason: 'exact',
+      note: '',
+      good: false,
+      decision
+    });
+    save();
+    return id;
+  }
+  function tip(h, reason) {
+    if (!h?.decision) return rules[reason][1];
+    return (
+      (h.decision.move === 'theme'
+        ? 'Ce thème sera écarté dans cette niche.'
+        : 'Ce geste sera écarté dans cette section de la niche.') +
+      ' La catégorie guide les prochaines propositions. La note reste privée.'
+    );
+  }
   function loadMemory() {
     if (temporaryStudio) return;
     try {
@@ -14138,10 +14259,33 @@ const duo = (() => {
     updateState();
     say(names[i] + ' · retrait annulé');
   }
-  function book(id) {
+  function book(id, scope = 'all') {
     const dialog = $('duoMemory'),
       list = $('memList');
-    const selected = history.find(x => x.id === id) || history[0];
+    const style = showRun?.flow?.style || $('lcStyle').value || 'classic';
+    const rows = history.filter(h => scope === 'here' ? !h.good && h.style === style :
+      scope === 'kept' ? h.good : scope === 'refused' ? !h.good : true);
+    $('memScope').value = scope;
+    $('memScope').options[1].textContent = 'Refus · ' + (studies[style]?.label || 'Libre');
+    $('memScope').onchange = () => book(null, $('memScope').value);
+    const reset = $('memReset'), cancel = $('memCancel');
+    reset.hidden = scope !== 'here' || !rows.length;
+    reset.textContent = 'Effacer ces refus';
+    cancel.hidden = true;
+    cancel.onclick = () => book(id, scope);
+    reset.onclick = () => {
+      if (reset.hidden) return;
+      if (cancel.hidden) {
+        cancel.hidden = false;
+        reset.textContent = 'Confirmer la suppression (' + rows.length + ')';
+        return;
+      }
+      history = history.filter(h => !rows.includes(h));
+      if (rows.includes(toast?.h)) $('duoFeedback').hidden = true;
+      save();
+      book(null, scope);
+    };
+    const selected = rows.find(x => x.id === id) || rows[0];
     selectedId = selected?.id;
     $('memStatus').textContent =
       (temporaryStudio ? 'Session temporaire' : saved ? 'Sur ce navigateur' : 'Stockage indisponible · temporaire') +
@@ -14149,12 +14293,11 @@ const duo = (() => {
       history.length +
       ' / ' +
       maxRecords +
-      ' · Les motifs guident l’agent local par niche.';
+      ' · Choix et refus par niche · notes privées.';
     list.replaceChildren();
-    if (!history.length)
-      list.textContent =
+    if (!rows.length) list.textContent = scope !== 'all' ? 'Aucun choix dans ce filtre.' :
         'Pendant le set, retire une voix avec le bouton −. Les choix gardés huit mesures apparaîtront aussi ici.';
-    for (const h of history) {
+    for (const h of rows) {
       const b = document.createElement('button');
       b.type = 'button';
       b.textContent =
@@ -14165,7 +14308,7 @@ const duo = (() => {
         '  ·  ' +
         (h.good ? 'Retenue' : h.reason === 'exact' && !h.note ? 'À préciser' : rules[h.reason][0]);
       b.setAttribute('aria-pressed', String(h === selected));
-      b.onclick = () => book(h.id);
+      b.onclick = () => book(h.id, scope);
       list.append(b);
     }
     $('memForm').hidden = !selected;
@@ -14184,7 +14327,7 @@ const duo = (() => {
       $('memWhy').hidden = dialog.querySelector('label[for="memWhy"]').hidden = h.good;
       $('memTip').textContent = h.good
         ? 'L’agent favorise ce timbre et ce rythme pour cette voix, sans imposer la ligne au titre suivant.'
-        : rules[h.reason][1];
+        : tip(h, h.reason);
       $('memNote').value = h.note || '';
     }
     if (!dialog.open) dialog.showModal();
@@ -14407,7 +14550,7 @@ const duo = (() => {
     $('duoReason').onclick = () => book(toast?.h.id);
     // Choices have a separate transfer path. Never include private notes, device handles or model settings.
     $('memoryOut').onclick = () => {
-      const choices = history.map(({ style, voice, side, time, bar, raw, sound, grid, count, good, reason, bias }) => ({
+      const choices = history.map(({ style, voice, side, time, bar, raw, sound, grid, count, good, reason, bias, decision }) => ({
         style,
         voice,
         side,
@@ -14419,7 +14562,8 @@ const duo = (() => {
         count,
         good,
         reason,
-        bias
+        bias,
+        ...(validDecision(decision) ? { decision } : {})
       }));
       download(
         new Blob([JSON.stringify({ version: 1, choices })], { type: 'application/json' }),
@@ -14467,6 +14611,7 @@ const duo = (() => {
             typeof good !== 'boolean' ||
             typeof reason !== 'string' ||
             !Object.hasOwn(rules, reason)
+            || (r.decision != null && (good || voice !== 'direction' || !validDecision(r.decision)))
           )
             throw Error();
           const bias = {};
@@ -14485,6 +14630,7 @@ const duo = (() => {
             good,
             reason,
             bias,
+            ...(r.decision ? { decision: r.decision.move === 'theme' ? {move:'theme',key:r.decision.key} : {move:r.decision.move,part:r.decision.part} } : {}),
             note: '',
             title: 'Import',
             id: 'transfer-' + Date.now().toString(36) + '-' + j
@@ -14509,7 +14655,7 @@ const duo = (() => {
     };
     $('duoMemory').querySelector('[data-close]').id = 'memClose';
     for (const [key, [label]] of Object.entries(rules)) $('memWhy').add(new Option(label, key));
-    $('memWhy').onchange = () => ($('memTip').textContent = rules[$('memWhy').value][1]);
+    $('memWhy').onchange = () => ($('memTip').textContent = tip(history.find(h => h.id === selectedId), $('memWhy').value));
     $('memForm').onsubmit = ev => {
       ev.preventDefault();
       const h = history.find(x => x.id === selectedId);
@@ -14528,7 +14674,7 @@ const duo = (() => {
       history = history.filter(x => x !== h);
       if (toast?.h.id === h.id) $('duoFeedback').hidden = true;
       save();
-      book();
+      book(null, $('memScope').value);
     };
     badge();
   }
@@ -14554,6 +14700,7 @@ const duo = (() => {
     init,
     active,
     kept,
+    refusals, decline, book,
     protected: e => !!(states.get(e)?.pins.size || states.get(e)?.strips.size || states.get(e)?.cuts.size || drafts[e.side]?.entry === e || pending[e.side]?.entry === e),
     strip,
     write,
@@ -34605,10 +34752,11 @@ const modelDesk = (() => {
     $('clStatus').textContent = s;
     $('clStatus').classList.toggle('clBad', bad);
   };
-  async function call(route, payload, token, signal) {
+  async function call(route, payload, token, signal, bridge) {
+    const address = bridge === 'duo' && !local && !nativeDesk ? 'http://127.0.0.1:17852' : base;
     let res;
     try {
-      res = await fetch(base + '/' + route, {
+      res = await fetch(address + '/' + route, {
         method: 'POST',
         credentials: 'omit',
         referrerPolicy: 'no-referrer',
@@ -34635,7 +34783,7 @@ const modelDesk = (() => {
         503: 'Pont sans clé. Relance-le avec --key et ton propre fichier privé.',
         429: 'Limite atteinte. Patiente avant de réessayer.'
       };
-      throw Error(reasons[res.status] || 'Pont ou API indisponible · ' + res.status);
+      throw Object.assign(Error(reasons[res.status] || 'Pont ou API indisponible · ' + res.status), { status: res.status });
     }
     return res;
   }
@@ -37753,8 +37901,10 @@ const liveLab = (() => {
     const references = f.fingerprints.filter(t => t.serial !== e.serial && t.part === part);
     const mean = f.history.slice(-5).reduce((v, p) => v + p.sum, 0) / Math.max(1, Math.min(f.history.length, 5));
     const pressure = mean > 0 && raw.sum > mean * 1.33;
-    const cue = f.directive && bar >= f.directive.at ? f.directive.kind : null;
-    const brief = cue === 'rest' ? 'deep' : cue === 'drums' ? 'peak' : cue === 'memory' ? 'story' : f.intent;
+    const manual = f.directive && bar >= f.directive.at ? f.directive.kind : null;
+    const order = blending || manual ? null : planFor(run, e, bar, part);
+    const cue = manual || order?.move;
+    const brief = order?.brief ?? (cue === 'rest' ? 'deep' : cue === 'drums' ? 'peak' : cue === 'memory' ? 'story' : f.intent);
     const pool = blending
       ? ['keep']
       : cue
@@ -37775,8 +37925,10 @@ const liveLab = (() => {
                       ? ['drums', 'hook', 'memory']
                       : ['rest', 'keep'];
     const accents = seeded(salt(e.recipe.seed, age / 8, part));
+    const blocked = blending || manual ? [] : duo.refusals(f.style).blocked(part);
     let best;
     for (const type of pool) {
+      if (blocked.includes(type)) continue;
       try {
         const draft = type === 'keep' ? e : structural(cue ? e : canvas, bar, type);
         const next = type === 'keep' ? base : writeSetPhrase(draft, bar);
@@ -37861,7 +38013,8 @@ const liveLab = (() => {
       label,
       why,
       brief,
-      used: cue && !blending ? cue : null
+      director: order?.move,
+      used: manual && !blending ? manual : null
     };
     return v;
   }
@@ -37930,7 +38083,8 @@ const liveLab = (() => {
     f.revision++;
     if (showRun === run) {
       prepare(run, bar + 8);
-      if (!t.age && f.requests) queueMicrotask(() => requestTheme(run));
+      if (f.pilot) played(run, bar, t);
+      else if (!t.age && f.requests) queueMicrotask(() => requestTheme(run));
     }
   }
   function steer(kind) {
@@ -37941,6 +38095,7 @@ const liveLab = (() => {
     if (run.join) at = Math.max(at, run.join.until);
     for (let n = 0; n < 10 && locateSet(run, at).blending; n++) at += 8;
     f.directive = { kind, at };
+    f.pilot?.plan.delete(at);
     clear(run);
     prepare(run, Math.max(Math.ceil(nextBar / 8) * 8, run.join?.until || 0));
     f.revision++;
@@ -37951,7 +38106,9 @@ const liveLab = (() => {
     if (!run?.flow) return;
     duo.pause(run);
     clear(run);
-    cancelCloud(run);
+    detach(run);
+    armed = null;
+    $('lcLimit').value = '1';
     run.flow.directive = null;
     run.flow.revision++;
   }
@@ -38222,6 +38379,10 @@ const liveLab = (() => {
     tb.blur();
     showRun = run;
     for (const e of run.entries) listen(run, e);
+    if (armed) {
+      pilot(run, armed);
+      armed = null;
+    }
     if (!playing) {
       cross = 0;
       consoleMix[0] = { ...newDeck(true), cue: consoleMix[0].cue };
@@ -38255,8 +38416,462 @@ const liveLab = (() => {
       putText('lcStatus', e.message);
     }
   }
-  // Claude proposes a future theme only. The audio clock never awaits a network
-  // operation. No source text, filenames, controls or library data leave here.
+  // A director can only suggest changes to future scores. The audio scheduler
+  // consumes them synchronously, with the DJ and the A/B handoff taking precedence.
+  const relay = 'http://127.0.0.1:17854/';
+  const modelKey = 'tripudium.ollama.model.1';
+  let localSession = null,
+    armed = null,
+    pane = 'auto',
+    discovering = false,
+    connecting = false,
+    lastRefusal;
+  const nameOf = p => (p?.kind === 'local' ? 'Ollama' : p?.kind === 'cloud' ? 'Claude' : 'Autonome');
+  const nowPilot = run => run?.flow.pilot;
+  function pilotLabel(f) {
+    const p = f?.pilot;
+    if (p) return (p.error && !p.plan.size ? 'AUTONOME · ' : '') + nameOf(p).toUpperCase();
+    return f?.requests || f?.remote ? 'CLAUDE' : 'AUTONOME';
+  }
+  const keyForTheme = r => {
+    let h = 2166136261;
+    for (const c of JSON.stringify([r.chords, r.hook])) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+    return (h >>> 0).toString(16).padStart(8, '0');
+  };
+  function changeTheme(run, item, recipe, subject, blend) {
+    const f = run.flow;
+    item.recipe = recipe;
+    item.blend = blend;
+    item.subject = subject.slice();
+    for (const e of run.entries) {
+      if (e.serial <= item.serial) continue;
+      if (e.role === 0 || e.external) break;
+      e.subject = subject.slice();
+    }
+    if (Math.floor((f.nextSerial - 1) / 4) === Math.floor(item.serial / 4)) f.subject = subject.slice();
+    Object.assign(run.list.tracks[item.index], { hook: recipe.hook.slice(), chords: recipe.chords.slice(), blend });
+    replan(run);
+  }
+  const nextClean = run =>
+    Math.max(Math.ceil(nextBar / 8) * 8, run.join?.until || 0, (run.flow.history.at(-1)?.bar ?? -8) + 8);
+  function replan(run) {
+    clear(run);
+    if (run.active) prepare(run, nextClean(run));
+    run.flow.revision++;
+  }
+  function contextFor(run, p) {
+    const f = run.flow,
+      t = f.history.at(-1);
+    const memory = duo.refusals(f.style);
+    const slots = [];
+    const first = nextClean(run);
+    for (let bar = first; bar < endMeasure(run) && slots.length < 3; bar += 8) {
+      const { item, blending } = locateSet(run, bar);
+      if (!item || blending || bar === f.directive?.at || p.plan.has(bar)) continue;
+      const part = phraseAt(item.recipe, (bar - item.start) / 8).part;
+      slots.push({
+        bar,
+        serial: item.serial,
+        part,
+        energy: item.energyTarget ?? item.recipe.energy,
+        blocked: memory.blocked(part)
+      });
+    }
+    if (slots.length !== 3) return null;
+    const e = locateSet(run, Math.max(0, nextBar - 1)).item || run.entries[0];
+    const music = {
+      style: f.style,
+      niche: studies[f.style].label,
+      bpm: run.list.bpm,
+      energy: e.recipe.energy,
+      intent: f.intent,
+      section: t?.part ?? 0,
+      recent: f.history.slice(-6).map(h => h.type),
+      density: clamp(Math.round(t?.sum || 0), 0, 9999),
+      refusals: memory.tags,
+      pinned: (t?.voices || [])
+        .filter(v => duo.kept(e.side, v.name))
+        .map(v => v.name.replace(/\d+$/, ''))
+        .filter(n => [...DR, ...SY].includes(n)),
+      cues: slots.map(s => [s.part, s.energy, s.blocked])
+    };
+    return { slots, music };
+  }
+  async function localPost(path, session, data, signal) {
+    const res = await fetch(relay + path, {
+      method: 'POST',
+      credentials: 'omit',
+      cache: 'no-store',
+      redirect: 'error',
+      referrerPolicy: 'no-referrer',
+      headers: { 'Content-Type': 'application/json', 'X-Tripudium': session },
+      body: JSON.stringify(data),
+      signal
+    });
+    if (!res.ok) throw Object.assign(Error('Relais · ' + res.status), { status: res.status });
+    return res.json();
+  }
+  async function listLocal() {
+    if (discovering) return;
+    discovering = true;
+    localSession = null;
+    put('localMsg', 'Recherche des modèles de conversation…');
+    const menu = $('localModel'),
+      previous = menu.value;
+    menu.replaceChildren(new Option('Recherche…', ''));
+    cloudButtons();
+    try {
+      const { session, models } = await localPost('local-models', 'models', {}, AbortSignal.timeout(23000));
+      const list = models.filter(m => typeof m.id === 'string' && /^[-\w.][-\w.:/]{0,159}$/.test(m.id));
+      if (!session || !list.length) throw Error('empty');
+      let saved;
+      if (!temporaryStudio)
+        try {
+          saved = localStorage.getItem(modelKey);
+        } catch {}
+      menu.replaceChildren(...list.map(m => new Option(m.id, m.id)));
+      menu.value = [previous, saved, 'lfm2.5:8b', list[0].id].find(id => list.some(m => m.id === id));
+      localSession = { session };
+      put(
+        'localMsg',
+        list.length +
+          (list.length > 1 ? ' modèles' : ' modèle') +
+          ' sur ce poste. Le premier chargement peut prendre une minute.'
+      );
+    } catch (e) {
+      menu.replaceChildren(new Option('Non connecté', ''));
+      put(
+        'localMsg',
+        e.message === 'empty'
+          ? 'Aucun modèle de conversation local installé.'
+          : e.status
+            ? 'Vérifie qu’Ollama est lancé sur ce poste.'
+            : 'Relais inaccessible. Lance le relais et autorise le réseau local dans Chrome.'
+      );
+    } finally {
+      discovering = false;
+      cloudButtons();
+    }
+  }
+  function detach(run) {
+    if (!run) return;
+    const f = run.flow,
+      p = f.pilot;
+    f.pilot = null;
+    p?.job?.abort();
+    p?.plan.clear();
+    cancelCloud(run);
+    f.remoteFrom = 0;
+    f.model = f.session = f.bridge = '';
+  }
+  function autonomous() {
+    armed = null;
+    const run = active();
+    if (run) {
+      detach(run);
+      replan(run);
+    }
+    put('lcCloudMsg', '');
+    $('lcLimit').value = '1';
+    showPane('auto');
+    render(true);
+  }
+  function pilot(run, config) {
+    const p = (run.flow.pilot = {
+      ...config,
+      plan: new Map(),
+      job: null,
+      retry: 0,
+      misses: 0,
+      error: '',
+      heard: '',
+      needTheme: config.kind === 'cloud'
+    });
+    queueMicrotask(() => conduct(run, p));
+    return p;
+  }
+  const current = (run, p) => run === active() && run.active && run.flow.pilot === p;
+  function retry(p, e) {
+    p.misses++;
+    p.error =
+      e.status === 403 || e.status === 409
+        ? 'Reconnecte le modèle.'
+        : e.status === 422
+          ? 'Proposition hors cadre.'
+          : e.status === 429
+            ? 'Service occupé.'
+            : 'Modèle indisponible.';
+    p.retry = Date.now() + Math.min(90000, 5000 * 2 ** Math.min(5, p.misses - 1));
+  }
+  function planFor(run, e, bar, part) {
+    const q = run.flow.pilot?.plan.get(bar);
+    if (!q || q.serial !== e.serial || q.part !== part || duo.refusals(run.flow.style).blocked(part).includes(q.move))
+      return null;
+    return q;
+  }
+  async function claudePlan(f, music, signal) {
+    const prompt =
+      'Compose une partition originale pour Tripudium. Dirige les trois prochaines phrases de 8 mesures. ' +
+      'Chaque entrée de cues indique la section, l’énergie et les gestes interdits. Respecte les refus du DJ, la niche et les voix verrouillées. ' +
+      'Varie les gestes récents. Une réponse et une respiration au service de la progression. ' +
+      'Renvoie uniquement {"moves":[{"move":"bass","brief":"story"},{"move":"drums","brief":"peak"},{"move":"rest","brief":"deep"}]}. ' +
+      'Adapte cet exemple. move parmi drums, bass, chords, hook, memory, rest, keep. brief parmi deep (espace), story (récit), peak (pression). ' +
+      JSON.stringify(music);
+    f.billed = (f.billed || 0) + 1;
+    const response = await (
+      await modelDesk.call('score', { model: f.model, prompt, kind: 'track', live: true }, f.session, signal, f.bridge)
+    ).json();
+    if (typeof response.text !== 'string' || response.text.length > 1500) throw Error();
+    return JSON.parse(
+      response.text
+        .trim()
+        .replace(/^```(?:json)?\s*/i, '')
+        .replace(/```$/, '')
+    );
+  }
+  async function conduct(run, p) {
+    if (!p || !current(run, p) || !playing || p.job || run.flow.remote || Date.now() < p.retry) return;
+    const f = run.flow,
+      local = p.kind === 'local';
+    if (!local && Date.now() - f.connected > 7 * 3600000) {
+      // A long set may outlive the bridge session. Refresh only the chosen model.
+      const controller = (p.job = new AbortController());
+      try {
+        const { session, models } = await (
+          await modelDesk.call(
+            'models',
+            {},
+            'models',
+            AbortSignal.any([controller.signal, AbortSignal.timeout(20000)]),
+            f.bridge
+          )
+        ).json();
+        if (!current(run, p) || p.job !== controller) return;
+        if (!session || !models.some(m => m.id === f.model)) throw Error();
+        f.session = session;
+        f.connected = Date.now();
+      } catch (e) {
+        if (current(run, p) && p.job === controller) retry(p, e);
+        return;
+      } finally {
+        if (p.job === controller) p.job = null;
+      }
+    }
+    const ctx = p.plan.size <= 1 ? contextFor(run, p) : null;
+    if (ctx) {
+      const ctrl = (p.job = new AbortController()),
+        signal = AbortSignal.any([ctrl.signal, AbortSignal.timeout(local ? 98000 : 65000)]);
+      f.revision++;
+      if ($('lcDesk').open) cloudButtons();
+      try {
+        const result = local
+          ? await localPost('direct', p.session, { model: p.model, ...ctx.music }, signal)
+          : await claudePlan(f, ctx.music, signal);
+        if (!current(run, p) || signal.aborted || ctrl !== p.job) return;
+        const steps = result.moves;
+        if (
+          !Array.isArray(steps) ||
+          steps.length !== 3 ||
+          !steps.every(
+            x =>
+              typeof x?.move === 'string' &&
+              Object.hasOwn(verbs, x.move) &&
+              typeof x.brief === 'string' &&
+              Object.hasOwn(motions, x.brief)
+          )
+        )
+          throw Object.assign(Error(), { status: 422 });
+        const memory = duo.refusals(f.style);
+        let skipped = 0;
+        for (const [i, s] of ctx.slots.entries()) {
+          const { move, brief } = steps[i];
+          if (
+            s.bar < nextClean(run) ||
+            f.directive?.at === s.bar ||
+            locateSet(run, s.bar).item?.serial !== s.serial ||
+            memory.blocked(s.part).includes(move)
+          ) {
+            skipped++;
+            continue;
+          }
+          p.plan.set(s.bar, { bar: s.bar, serial: s.serial, part: s.part, move, brief });
+        }
+        p.error = '';
+        p.misses = 0;
+        p.last = skipped ? 'Propositions tardives ou écartées · ' + skipped : '';
+        replan(run);
+      } catch (e) {
+        if (current(run, p) && p.job === ctrl && !ctrl.signal.aborted) retry(p, e);
+      } finally {
+        if (p.job === ctrl) p.job = null;
+        if (current(run, p)) {
+          f.revision++;
+          render(true);
+        }
+      }
+    }
+    if (current(run, p) && !local && !p.job && !f.remote && p.needTheme && !p.error) {
+      p.needTheme = false;
+      await requestTheme(run);
+    }
+  }
+  function played(run, bar, t) {
+    const p = run.flow.pilot;
+    if (!p) return;
+    for (const c of p.plan.keys()) if (c <= bar) p.plan.delete(c);
+    if (t.director) p.heard = (t.director === t.type ? verbs[t.type] : 'Adaptation autonome') + ' · mes. ' + (bar + 1);
+    if (!t.age && p.kind === 'cloud') p.needTheme = true;
+    queueMicrotask(() => conduct(run, p));
+  }
+  function nextOrder(run) {
+    const p = nowPilot(run);
+    return p && [...p.plan.values()].find(q => q.bar >= nextClean(run) && run.flow.directive?.at !== q.bar);
+  }
+  function nextTheme(run) {
+    return (
+      run?.active &&
+      run.entries.find(e => e.beforeTheme && e.external && e.start - nextBar >= 16 && !duo.protected(e) && !e.instruments)
+    );
+  }
+  function reject(theme) {
+    const run = active();
+    if (!run?.active) return;
+    const p = run.flow.pilot,
+      q = nextOrder(run),
+      item = theme ? nextTheme(run) : q && locateSet(run, q.bar).item;
+    if (!item) return;
+    if (theme) {
+      const { recipe, subject, blend } = item.beforeTheme;
+      lastRefusal = duo.decline(
+        item,
+        item.start,
+        { move: 'theme', key: keyForTheme(item.recipe) },
+        'Thème Claude · accords ' + item.recipe.chords.join(' ') + ' · motif ' + item.recipe.hook.map(n => n ?? '–').join(' ')
+      );
+      item.external = false;
+      delete item.beforeTheme;
+      changeTheme(run, item, recipe, subject, blend);
+      run.flow.message = 'Thème écarté · partition initiale rétablie';
+    } else {
+      lastRefusal = duo.decline(
+        item,
+        q.bar,
+        { move: q.move, part: q.part },
+        nameOf(p) + ' · ' + verbs[q.move] + ' · ' + motions[q.brief] + ' · section ' + (q.part + 1)
+      );
+      for (const [at, v] of p.plan) if (q.part === v.part && q.move === v.move) p.plan.delete(at);
+      p.last = 'Geste écarté · précise le motif dans Mémoire.';
+      replan(run);
+    }
+    render(true);
+    cloudButtons();
+  }
+  function showPane(key) {
+    pane = key;
+    for (const [name, id] of [
+      ['auto', 'pilotAuto'],
+      ['local', 'pilotLocal'],
+      ['cloud', 'pilotCloud']
+    ]) {
+      $(name + 'Pane').hidden = key !== name;
+      pressed(id, key === name);
+    }
+    cloudButtons();
+  }
+  function paintPilot(run) {
+    const f = run?.flow,
+      p = f?.pilot,
+      finite = !!(f?.remote || f?.requests) && !p;
+    const state = p || armed,
+      q = nextOrder(run),
+      theme = nextTheme(run);
+    const mem = duo.refusals(f?.style || $('lcStyle').value);
+    put('pilotFeedback', (temporaryStudio ? 'Session temporaire' : 'Cette niche') + ' · ' + mem.count + ' refus');
+    put(
+      'pilotName',
+      state ? nameOf(state) + ' · ' + state.model : finite ? 'Claude · ' + f.model : run && !run.active ? 'Manuel' : 'Autonome'
+    );
+    const detail = armed
+      ? 'Prêt · lance l’autopilote pour démarrer.'
+      : p
+        ? [
+            p.error
+              ? p.error + ' Relais autonome.'
+              : p.job
+                ? 'Préparation des phrases…'
+                : p.plan.size
+                  ? 'Direction continue'
+                  : 'Relais autonome',
+            p.heard,
+            p.last,
+            f.message
+          ]
+            .filter(Boolean)
+            .join(' · ')
+        : f?.message ||
+          (finite ? 'Thèmes à la demande' : run?.active ? 'Composition et mix dans le navigateur' : 'Aucune requête en cours');
+    put(
+      'pilotStatus',
+      detail + (f?.billed ? ' · ' + f.billed + (f.billed === 1 ? ' demande' : ' demandes') + ' Claude sur ce set' : '')
+    );
+    $('pilotNext').hidden = !q;
+    if (q) put('pilotPreview', 'Mes. ' + (q.bar + 1) + ' · ' + verbs[q.move] + ' / ' + motions[q.brief]);
+    $('pilotTheme').hidden = !theme;
+    if (theme) put('pilotHead', 'Titre ' + pad(theme.serial + 1) + ' · thème Claude · ' + blends[theme.blend]);
+    $('lcDisable').hidden = !state && !finite;
+    $('localList').disabled = discovering;
+    $('localModel').disabled = !localSession;
+    $('localStart').disabled =
+      !localSession ||
+      (!run && !studies[$('lcStyle').value]) ||
+      (state?.kind === 'local' && state.model === $('localModel').value && state.session === localSession?.session);
+    put('localStart', run?.active ? 'Activer en continu' : 'Préparer l’autopilote');
+  }
+  function initPilot() {
+    $('pilotAuto').onclick = autonomous;
+    $('pilotLocal').onclick = () => showPane('local');
+    $('pilotCloud').onclick = () => showPane('cloud');
+    $('pilotReject').onclick = () => reject(false);
+    $('pilotNoTheme').onclick = () => reject(true);
+    $('pilotMemory').onclick = () => duo.book(lastRefusal, 'here');
+    $('duoMemory').addEventListener('close', () => {
+      if ($('lcDesk').open) cloudButtons();
+    });
+    $('localList').onclick = listLocal;
+    $('localModel').onchange = cloudButtons;
+    $('localStart').onclick = () => {
+      if (!localSession || $('localStart').disabled) return;
+      const run = active(),
+        model = $('localModel').value;
+      if (!temporaryStudio)
+        try {
+          localStorage.setItem(modelKey, model);
+        } catch {}
+      const next = { kind: 'local', model, session: localSession.session };
+      armed = null;
+      if (run?.active) {
+        detach(run);
+        replan(run);
+        pilot(run, next);
+      } else armed = next;
+      put('lcCloudMsg', '');
+      $('lcLimit').value = '1';
+      render(true);
+      cloudButtons();
+    };
+    if (nativeDesk || modelDesk.local) $('lcBridge').hidden = true;
+    $('lcBridge').onchange = () => {
+      cloud = null;
+      $('lcModel').replaceChildren(new Option('Non connecté', ''));
+      put('lcCloudMsg', '');
+      cloudButtons();
+    };
+    $('lcLimit').onchange = cloudButtons;
+    $('lcDisable').onclick = autonomous;
+  }
+
+  // A separate commission writes a theme and chooses a compatible transition
+  // for a later title. Original recipes remain available for DJ rejection.
   let cloud = null;
   function cancelCloud(run) {
     const f = run.flow;
@@ -38268,11 +38883,14 @@ const liveLab = (() => {
   async function connect() {
     const menu = $('lcModel');
     $('lcConnect').disabled = true;
+    connecting = true;
+    const bridge = $('lcBridge').value;
+    $('lcBridge').disabled = true;
     $('lcEnable').disabled = true;
     cloud = null;
     putText('lcCloudMsg', 'Recherche des modèles…');
     try {
-      const { models, session } = await (await modelDesk.call('models', {}, 'models')).json();
+      const { models, session, live: unmetered } = await (await modelDesk.call('models', {}, 'models', undefined, bridge)).json();
       const options = models.filter(m => /^claude-[\w.-]+$/.test(m.id));
       if (!session || !options.length) throw Error('Aucun modèle disponible.');
       menu.replaceChildren(...options.map(m => new Option(m.label, m.id)));
@@ -38280,7 +38898,7 @@ const liveLab = (() => {
         options.find(m => m.id === $('clModel').value)?.id ||
         options.find(m => m.id.includes('haiku'))?.id ||
         options[0].id;
-      cloud = { session };
+      cloud = { session, bridge, unmetered: unmetered === true, connected: Date.now() };
       $('lcEnable').disabled = !active()?.active;
       putText(
         'lcCloudMsg',
@@ -38291,13 +38909,15 @@ const liveLab = (() => {
     } catch (e) {
       putText('lcCloudMsg', e.message);
     } finally {
-      $('lcConnect').disabled = false;
+      connecting = false;
+      cloudButtons();
     }
   }
   async function requestTheme(run) {
     const f = run.flow;
-    if (!f.requests || f.remote || !run.active || run !== showRun || !f.model) return;
-    const item = run.entries.find(e => e.start - nextBar >= 16 && !e.external && e.serial >= (f.remoteFrom || 0));
+    const continuous = f.pilot?.kind === 'cloud';
+    if ((!f.requests && !continuous) || f.remote || !run.active || run !== showRun || !f.model) return;
+    const item = run.entries.find(e => e.start - nextBar >= 16 && !e.external && !duo.protected(e) && !e.instruments && e.serial >= (f.remoteFrom || 0));
     if (!item) return;
     const abort = (f.remote = new AbortController()),
       timeout = setTimeout(() => abort.abort(), 65000);
@@ -38315,25 +38935,35 @@ const liveLab = (() => {
       hook: r.hook,
       length: r.length
     };
+    const transitions = [...new Set([item.blend, 'filter', 'swap', 'long'].filter(blend => overlap({ blend }) === item.span))];
+    const constraints = ' Refus du DJ pour cette niche [voix ou geste, raison] à respecter : ' + JSON.stringify(duo.refusals(f.style).tags) +
+      (continuous ? '. Choisis aussi la transition « blend » parmi ' + transitions.join(', ') + '.' : '');
     const prompt =
       'Compose une partition originale pour Tripudium. ' +
       spec.label +
       '. ' +
       spec.prompt +
       ' Direction ' +
-      motions[f.intent] +
+      motions[f.intent] + constraints +
       '. Développe le thème en conservant son identité rythmique. Propose des accords et une mélodie distincts. Renvoie uniquement un objet JSON conforme à cet exemple, même style, gamme, tempo et longueur. chords = 4 degrés entiers de 0 à 6, hook = 8 degrés entiers de -4 à 12 ou null, au moins deux notes. ' +
-      JSON.stringify(outline);
-    f.requests--;
+      JSON.stringify(continuous ? { ...outline, blend: item.blend } : outline);
+    if (!continuous) f.requests--;
+    f.billed = (f.billed || 0) + 1;
     f.message = 'Claude · proposition en cours';
     if ($('lcDesk').open) cloudButtons();
     try {
       const response = await (
-        await modelDesk.call('score', { model: f.model, prompt, kind: 'track' }, f.session, abort.signal)
+        await modelDesk.call('score', { model: f.model, prompt, kind: 'track', live: continuous }, f.session, abort.signal, f.bridge)
       ).json();
       if (!run.active || showRun !== run || abort.signal.aborted || f.remote !== abort) return;
-      const proposal = parseScore(response.text);
-      if (item.start - nextBar < 16 || !run.entries.includes(item)) throw Error('Réponse tardive');
+      if (typeof response.text !== 'string' || response.text.length > 4096) throw Error('Partition invalide');
+      const raw = JSON.parse(response.text.trim().replace(/^```(?:json)?\s*/i, '').replace(/```$/, ''));
+      const blend = continuous && transitions.includes(raw.blend) ? raw.blend : item.blend;
+      delete raw.blend;
+      const proposal = parseScore(JSON.stringify(raw));
+      if (item.start - nextBar < 16 || !run.entries.includes(item) || item.recipe !== r || duo.protected(item) || item.instruments)
+        throw Error('Réponse tardive');
+      if (duo.refusals(f.style).themes.has(keyForTheme(proposal))) throw Error('Thème refusé');
       if (
         ['style', 'bpm', 'root', 'mode', 'length'].some(k => proposal[k] !== outline[k]) ||
         !proposal.chords.every(n => n >= 0 && n <= 6) ||
@@ -38346,22 +38976,15 @@ const liveLab = (() => {
         const P = compile(phraseCode(recipe, q));
         if (P.v.length !== 8 || P.bpm !== run.list.bpm) throw Error('Partition invalide');
       }
-      item.recipe = recipe;
+      item.beforeTheme = { recipe: r, subject: item.subject.slice(), blend: item.blend };
       item.external = true;
-      item.subject = recipe.hook.slice();
-      // Let the next phrases answer the commissioned motif until a new cycle begins.
-      for (const e of run.entries) {
-        if (e.serial <= item.serial) continue;
-        if (e.role === 0 || e.external) break;
-        e.subject = recipe.hook.slice();
-      }
-      if (Math.floor((f.nextSerial - 1) / 4) === Math.floor(item.serial / 4)) f.subject = recipe.hook.slice();
-      Object.assign(run.list.tracks[item.index], { hook: recipe.hook.slice(), chords: recipe.chords.slice() });
+      changeTheme(run, item, recipe, recipe.hook, blend);
       f.message = 'Claude · thème du titre ' + pad(item.serial + 1) + ' confirmé';
       f.revision++;
-    } catch {
+    } catch (error) {
       if (f.remote === abort) {
-        f.message = 'Claude indisponible ou hors cadre · agent local';
+        f.message = error.message === 'Thème refusé' ? 'Thème déjà refusé · partition conservée' : 'Claude indisponible ou hors cadre · partition conservée';
+        if (continuous && error.status && f.pilot) retry(f.pilot, error);
         f.requests = 0;
       }
     } finally {
@@ -38498,6 +39121,9 @@ const liveLab = (() => {
     lastUI = key;
     const changed = D.P !== lastDeck;
     lastDeck = D.P;
+    if ($('lcDesk').open) cloudButtons();
+    $('lcAgent').toggleAttribute('data-pilot', !!(f?.pilot || f?.remote || f?.requests || armed));
+    $('lcAgent').title = f?.pilot ? nameOf(f.pilot) + ' · ' + f.pilot.model : 'Autonome, IA locale ou Claude';
     $('editor').toggleAttribute('data-lc', !!run);
     $('editor').toggleAttribute('data-writing', state);
     $('auto').hidden = !!editorSide && !auto && !spec && !run;
@@ -38523,7 +39149,7 @@ const liveLab = (() => {
     put(
       'lcMode',
       state
-        ? (D.origin?.external ? 'THÈME CLAUDE' : 'AGENT LOCAL') +
+        ? pilotLabel(f) +
             '   /   ' +
             names[editorSide] +
             '   ·   ' +
@@ -38609,7 +39235,9 @@ const liveLab = (() => {
             ? 'Réécrit · ' + changes.join('  ')
             : ''
     );
-    put('lcNotice', f?.message || (state ? 'Ctrl ↵ · garder   /   − · retirer   /   M · manuel' : ''));
+    const order = nextOrder(run);
+    const direction = order && (verbs[order.move] + ' · mes. ' + (order.bar + 1));
+    put('lcNotice', direction || f?.pilot?.error || f?.message || (state ? 'Ctrl ↵ · garder   /   − · retirer   /   M · manuel' : ''));
     $('lcCues').hidden = !state;
     for (const b of $('lcCues').children)
       b.setAttribute('aria-pressed', String(f?.directive?.kind === b.dataset.lc));
@@ -38810,15 +39438,32 @@ const liveLab = (() => {
   function cloudButtons() {
     const run = active(),
       f = run?.flow,
-      pending = !!(f?.remote || f?.requests);
-    $('lcDisable').hidden = !pending;
-    $('lcEnable').disabled = !cloud || !run?.active || pending;
-    $('lcConnect').disabled = pending;
+      pending = !!(f?.remote || f?.requests || f?.pilot?.kind === 'cloud'),
+      continuous = $('lcLimit').value === 'live';
+    paintPilot(run);
+    $('lcEnable').disabled = !cloud || !run?.active || pending || connecting;
+    $('lcConnect').disabled = $('lcBridge').disabled = pending || connecting;
     $('lcModel').disabled = !cloud || pending;
     $('lcLimit').disabled = pending;
-    if (f?.message) put('lcCloudMsg', f.message + (f.requests ? ' · ' + f.requests + ' appel(s) restant(s)' : ''));
-    else if (!run?.active) put('lcCloudMsg', 'Démarre le set pour inviter Claude.');
-    else if (cloud) put('lcCloudMsg', 'Prêt · choisis le nombre maximal de propositions.');
+    put('lcEnable', continuous ? 'Activer Claude sans plafond · facturable' : 'Demander à Claude');
+    if (connecting) return;
+    if (pending)
+      put(
+        'lcCloudMsg',
+        f.pilot
+          ? 'Appels facturables jusqu’au retour en autonome, à la reprise manuelle ou à l’arrêt du set.'
+          : f.message + (f.requests ? ' · ' + f.requests + ' appel(s) restant(s)' : '')
+      );
+    else if (!run?.active && cloud) put('lcCloudMsg', 'Démarre le set pour inviter Claude.');
+    else if (cloud)
+      put(
+        'lcCloudMsg',
+        continuous
+          ? (cloud.unmetered
+              ? 'Pont en mode live · aucun plafond de dépenses par set.'
+              : 'Aucun plafond par set · cadence du pont limitée.') + ' Les quotas Anthropic restent applicables.'
+          : 'Prêt · choisis le nombre de propositions.'
+      );
   }
   function setupSharing() {
     const dlg = $('shareDlg'),
@@ -39005,6 +39650,13 @@ const liveLab = (() => {
       if (!run) previewOpening();
       if (run) {
         run.flow.intent = intention();
+        if (run.flow.pilot) {
+          const p = run.flow.pilot;
+          p.plan.clear();
+          p.job?.abort();
+          p.job = null;
+          queueMicrotask(() => conduct(run, p));
+        }
         clear(run);
         if (run.active) prepare(run, Math.max(Math.ceil(nextBar / 8) * 8, run.join?.until || 0));
       }
@@ -39037,7 +39689,8 @@ const liveLab = (() => {
       put('lcDeskName', spec?.label || 'Variation libre');
       put('lcThesis', artDirection.portraits[style.value]?.thesis || spec?.note || 'Variation du programme de A.');
       $('lcDeskStop').hidden = !active();
-      cloudButtons();
+      const f = active()?.flow;
+      showPane(f?.pilot?.kind || armed?.kind || (f?.requests || f?.remote ? 'cloud' : pane));
       $('lcDesk').showModal();
     };
     $('lcDeskStop').onclick = () => {
@@ -39056,23 +39709,21 @@ const liveLab = (() => {
           'Tripudium-' + names[editorSide] + '-' + stamp() + '.txt'
         );
     };
-    $('lcConnect').onclick = async () => {
-      await connect();
-      if (cloud) cloudButtons();
-    };
+    initPilot();
+    $('lcConnect').onclick = connect;
     $('lcEnable').onclick = () => {
-      const run = active(),
-        f = run?.flow;
-      if (!cloud || !run?.active || f.remote || f.requests) return;
+      const run = active(), f = run?.flow;
+      if (!cloud || !run?.active || f.remote || f.requests || f.pilot?.kind === 'cloud') return;
+      armed = null;
+      detach(run);
+      replan(run);
       f.model = $('lcModel').value;
-      f.session = cloud.session;
-      f.requests = +option('lcLimit', ['1', '4', '8'], '1');
-      requestTheme(run);
-      cloudButtons();
-    };
-    $('lcDisable').onclick = () => {
-      if (active()) cancelCloud(active());
-      put('lcCloudMsg', 'Agent local');
+      Object.assign(f, cloud);
+      if ($('lcLimit').value === 'live') pilot(run, { kind: 'cloud', model: f.model });
+      else {
+        f.requests = +option('lcLimit', ['1', '4', '8'], '1');
+        requestTheme(run);
+      }
       cloudButtons();
       render(true);
     };

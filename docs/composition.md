@@ -31,13 +31,48 @@ Les fenêtres A et B ont chacune leur curseur, leur défilement, leurs erreurs e
 
 Après huit mesures, une ligne conservée sur le titre audible devient une préférence pour le rythme et le timbre. Les variations simples de gain, filtre, durée, délai et réverbération peuvent aussi influencer les prochains titres de façon limitée. Le gain ne monte jamais de plus de 10 % par cette voie. Les paramètres déjà modulés gardent leurs courbes. Les préférences restent indicatives, les lignes protégées sont prioritaires.
 
-La mémoire conserve au plus 64 entrées sur ce navigateur et cette adresse, dont 24 préférences positives. Une nouvelle préférence remplace la précédente pour la même voix et la même niche. Elle fonctionne localement, même avec un thème proposé par Claude. Les avis et les lignes enregistrés dans cette mémoire ne partent pas dans les demandes de thème. Si le navigateur bloque le stockage, les règles restent temporaires.
+La mémoire conserve au plus 64 entrées sur ce navigateur et cette adresse, dont 24 préférences positives. Une nouvelle préférence remplace la précédente pour la même voix et la même niche. Elle fonctionne localement, même avec un thème proposé par Claude. Les catégories de refus peuvent guider les modèles. Les commentaires et les lignes mémorisées restent sur le poste. Si le navigateur bloque le stockage, les règles restent temporaires.
 
-### Thèmes proposés par Claude
+### Direction artistique du set
 
-L’agent local maintient l’horloge et décide du mix. Une fois le pont local lancé et le set en cours, ouvre **Agent → Voir les modèles**, choisis le modèle et le nombre maximal d’appels, puis **Demander à Claude**. Le pont envoie la consigne de niche et la partition générée d’un futur titre. La banque audio, les manuscrits de l’éditeur et les réglages matériels restent sur la machine.
+Dans [Composition](https://decarvalhoe.github.io/tripudium/?live=roDub), choisis la niche et ouvre **Agent**. En haut, le nom indique qui dirige effectivement le set. Les boutons **IA locale** et **Claude** ouvrent leurs réglages. L’activation est distincte. **Autonome** reprend immédiatement la direction interne.
 
-Chaque proposition peut être facturée. Le plafond s’applique à chaque demande du DJ. Le moteur accepte seulement les accords et le motif d’une réponse compatible avec le style, la tonalité, le mode, la durée et le tempo. Il compile toutes les phrases du titre avant de l’intégrer. Une réponse à moins de seize mesures de l’entrée, une partition incorrecte ou une erreur du pont laissent le moteur local poursuivre le set. **Rester en local** ou une reprise manuelle annule les demandes restantes. Une requête déjà envoyée peut être facturée.
+| Mode | Qui décide ? | Comment démarrer ? |
+|---|---|---|
+| Autonome | Le moteur du navigateur compose, orchestre et mixe. | Clique sur **Autopilote**. Ce mode est actif à l’ouverture. |
+| IA locale | Un modèle installé dans Ollama prépare par trois les gestes et les intentions des prochaines phrases. | Lance le relais, puis **IA locale → Voir les modèles**. Sélectionne un modèle et clique sur **Activer en continu**. À l’arrêt, **Préparer l’autopilote** arme la sélection jusqu’au départ. |
+| Claude | Le modèle choisi écrit les accords et le motif des titres à venir. En continu, il dirige aussi les variations et choisit entre les transitions compatibles avec la durée prévue. | Lance le pont, démarre l’autopilote, puis **Claude → Voir les modèles**. Choisis le modèle et la quantité d’appels. |
+
+Pour chaque phrase de huit mesures, l’IA peut demander une réponse rythmique, une basse, des accords, une variation du motif, un rappel, une respiration ou le maintien de la phrase. Elle choisit **Récit**, **Espace** ou **Pression**. Le contexte décrit la niche, le tempo, les sections à venir, l’énergie, la densité, les gestes récents, les voix protégées et les catégories de refus. Le moteur évalue les propositions sur la grille musicale. Les ordres du DJ et les transitions A/B restent prioritaires.
+
+La lecture suit toujours l’horloge du navigateur. Les opérations réseau n’entrent jamais dans le calcul des notes à l’instant de leur lecture. Une consigne trop tardive est ignorée. Une réponse invalide ou une coupure laisse le moteur autonome prendre le relais. Le modèle choisi est sollicité à nouveau sur des phrases ultérieures, avec un délai en cas d’échec. Aucune bascule automatique vers un service payant.
+
+**Revenir en autonome** arrête les nouvelles demandes en conservant le set. **M**, le bouton **Reprendre** ou la commande de reprise de la FLX4 rendent les platines au DJ. **Maj + M** repart en autonome. Un rechargement n’active jamais à lui seul une direction externe.
+
+#### Connecter Ollama depuis GitHub Pages
+
+1. Sur le poste de lecture, lance Ollama et installe un modèle de conversation. Le relais requiert Node.js 22 ou plus récent. Télécharge [ollama.cjs](https://decarvalhoe.github.io/tripudium/src/ollama.cjs) et exécute `node ollama.cjs` dans le dossier du téléchargement. Depuis un clone, utilise `node src/ollama.cjs`.
+2. Dans le studio, ouvre **Agent → IA locale → Voir les modèles**. Si le navigateur le demande, [autorise l’accès au réseau local](https://developer.chrome.com/blog/local-network-access) pour ce site. Le premier chargement du modèle peut prendre une minute.
+3. Le modèle peut être changé pendant le set. Sélectionne son remplaçant et clique sur **Activer en continu**. Après un redémarrage du relais, redemande la liste et réactive le modèle. **Ctrl + C** dans le terminal coupe le relais.
+
+Le relais écoute uniquement sur `127.0.0.1:17854` et joint Ollama sur `127.0.0.1:11434`. Il filtre les modèles distants et les modèles réservés aux embeddings. Il expose deux opérations, la liste et une [décision au format JSON contraint](https://docs.ollama.com/capabilities/structured-outputs). Les sessions sont liées à l’origine du navigateur. Aucun changement de configuration réseau d’Ollama n’est nécessaire. Le nom du dernier modèle local est mémorisé sur ce navigateur, hors session temporaire.
+
+#### Donner la direction à Claude
+
+Suis la [procédure du pont Claude](../README.md#claude-dans-le-studio). Le pont par défaut utilise le port 17848 depuis GitHub Pages. Si un ancien lanceur Duo fonctionne sur le même PC, l’option **Pont Tripudium Duo · 17852** permet de le sélectionner.
+
+- **1, 4 ou 8 appels** réservent un nombre maximal de propositions de thème. Un appel au départ, puis au plus un à chaque entrée de titre tant qu’il reste des demandes.
+- **Continu · sans plafond** demande des plans de phrases et des thèmes pendant le set. **Activer Claude sans plafond · facturable** autorise les appels pour cette lecture. Le compteur inclut les tentatives, y compris celles dont la réponse a été écartée. Ce compteur ne mesure pas les dépenses. Chaque requête déjà envoyée peut être facturée, même si tu reprends la main.
+- Le pont standard limite sa cadence à six générations par minute. Pour retirer ce plafond uniquement aux appels de direction continue, lance-le explicitement avec `node src/claude.cjs --live "/chemin/prive/cle-anthropic.txt"`. Le pont garde une seule requête en cours, la vérification d’origine et les [quotas de ton compte Anthropic](https://platform.claude.com/docs/en/api/rate-limits). Laisse ce pont ouvert uniquement pour la durée de ton utilisation.
+
+Le navigateur transmet la consigne de niche et, pour les thèmes, une partition synthétique du futur titre. Il valide la tonalité, le mode, le tempo et la durée, puis compile chaque phrase avant de l’intégrer. Un thème arrivé à moins de seize mesures du départ est écarté. Les modèles n’exécutent aucun code dans le studio et n’ont pas accès aux fichiers, à l’audio ou à la clé.
+
+#### Gérer les refus en cours de jeu
+
+- **−** dans l’éditeur retire une voix. **Refuser le geste** dans Agent écarte une orientation prévue pour cette section de la niche. Le filtre reste actif si tu changes de modèle. Tes ordres manuels gardent la priorité.
+- **Refuser le thème** rétablit la version précédente du titre et sa transition tant que l’entrée est à au moins seize mesures et qu’aucune intervention du DJ ne serait écrasée. Le couple accords et mélodie rejeté est bloqué sur les prochaines propositions de Claude pour cette niche.
+- **Mémoire des refus** permet de préciser plus tard la raison d’un choix, de l’oublier, ou d’effacer les refus d’une seule niche après confirmation. Les préférences positives restent séparées. Seules les catégories musicales sont communiquées aux modèles. Le texte libre et les lignes rejetées restent privés. Une panne, un délai dépassé ou une sortie invalide ne créent aucun refus.
+- **Exporter les choix** conserve les règles sans les commentaires privés. La mémoire est propre à ce navigateur et à cette adresse. Les sessions de tutoriel `?tuto=1` et les sets ouverts en mode partage isolé ne modifient pas la mémoire du studio habituel.
 
 ### Ripple et la projection
 

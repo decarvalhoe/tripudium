@@ -194,6 +194,7 @@ async function main() {
     assert.notEqual(sig, queued);
     assert.deepEqual(requests, []);
     await p.click('#lcAgent');
+    await p.click('#pilotCloud');
     await p.click('#lcConnect');
     await p.click('#lcEnable');
     await p.waitForFunction(

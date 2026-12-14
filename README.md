@@ -43,7 +43,10 @@ Le partage ne joint ni code personnel, ni fichiers audio, ni mémoire DJ, ni cl�
 - **Ctrl + Entrée** valide les lignes modifiées au prochain cycle. L’agent les garde sur ce titre et continue sur les autres voix. Un diamant repère tes lignes. **Maj + clic** sur leur nom en rend une à l’agent. **Libérer** lui rend tous les réglages protégés de la platine.
 - **−** dans la marge retire la voix en douceur. **Annuler** la rappelle. **Préciser le motif** ou **Mémoire** permet d’expliquer le retrait, immédiatement ou après le set. Les préférences musicales et les retraits se conservent par niche sur ce navigateur.
 - **M** hors du code, **Reprendre** ou **BEAT SYNC** sur la FLX4 suspend l’agent en gardant le son. **Maj + M** reprend le relais. **Agent → Quitter le set continu** libère les réglages.
-- L’option **Agent → Voir les modèles** utilise le pont Claude. Le DJ demande explicitement 1, 4 ou 8 propositions au maximum. Aucun appel payant au démarrage.
+- **Agent → Autonome** confie la musique au moteur du navigateur. Le studio démarre dans ce mode.
+- **Agent → IA locale** utilise le modèle de conversation de ton choix dans Ollama sur ce poste. Lance `node src/ollama.cjs`, puis **Voir les modèles** et **Activer en continu**. Depuis le site publié, tu peux aussi [télécharger le relais seul](https://decarvalhoe.github.io/tripudium/src/ollama.cjs).
+- **Agent → Claude** propose 1, 4 ou 8 appels pour les thèmes, ou une direction continue sans plafond de demandes par set. Chaque génération peut être facturée. Le [guide de direction artistique](docs/composition.md#direction-artistique-du-set) explique la connexion, le mode `--live` du pont et la reprise manuelle.
+- **Agent → Mémoire des refus** regroupe les retraits de lignes, les gestes et les thèmes rejetés. Tu peux préciser la raison, oublier un choix ou effacer les refus de cette niche.
 
 [Guide du set continu et des commandes de scène](docs/composition.md#jouer-un-set-continu) · [Instruments et commande `sound`](docs/timbres.md) · [București : une intention par titre](docs/rominimal.md)
 
@@ -97,7 +100,7 @@ Ouvre [le studio sur ce PC](http://127.0.0.1:17848/?agent=claude) ou le panneau 
 - **Composer avec Claude** transmet la consigne musicale, les paramètres et un exemple de structure. Vérifie la réponse avant de choisir **Écouter et modifier** ou **Préparer le set**. **Annuler la proposition** restaure le brouillon précédent.
 - **Faire tester par Claude** demande deux titres fictifs, teste leur plan, la compilation des phrases, l’alternance, le fondu, la sortie et la largeur de l’interface. Si le plan reçu est invalide, le moteur effectue les cinq autres contrôles avec un plan témoin local et le signale. Le second appel transmet les six indicateurs de réussite pour obtenir un bilan. Ce diagnostic se déroule hors lecture, sans évaluer le rendu audio ni le contrôleur physique.
 
-Chaque demande de génération peut consommer des crédits API. Le diagnostic en utilise deux. Le pont écoute uniquement sur `127.0.0.1:17848` et accepte les requêtes du studio local et de l’origine `https://decarvalhoe.github.io`. La clé reste dans le processus Node et sert à l’authentification auprès d’Anthropic. Il n’y a aucun appel de composition automatique pendant le set. Ferme le pont avec **Ctrl + C**. Il s’arrête après huit heures d’inactivité.
+Chaque demande de génération peut consommer des crédits API. Le diagnostic en utilise deux. Le pont écoute uniquement sur `127.0.0.1:17848` et accepte les requêtes du studio local et de l’origine `https://decarvalhoe.github.io`. La clé reste dans le processus Node et sert à l’authentification auprès d’Anthropic. Les commandes de direction continue effectuent des appels automatiques uniquement après activation explicite pour le set. Ferme le pont avec **Ctrl + C**. Il s’arrête après huit heures d’inactivité.
 
 Pour rattacher un dossier déjà analysé au studio local, ajoute les chemins du dossier et de l’index exporté.
 
@@ -570,6 +573,8 @@ Les anciens sets sont acceptés. Un nouvel import restaure les phrases en boucle
 Les permissions audio et MIDI, les fenêtres publiques, les mires, l’enregistrement et la lecture ne se réactivent pas automatiquement au chargement. Rouvre les sorties et vérifie chaque liaison à la balance.
 
 ## Vérification du moteur
+
+`node tests/ollama.cjs` teste le relais avec un serveur Ollama simulé. `node tests/pilotage.cjs` vérifie les modes, les veto et la continuité avec des modèles simulés.
 
 `node tests/continu.cjs` vérifie toutes les niches, la fenêtre glissante du set, le code et ses notes, les passages A/B, l’aperçu avant le premier changement, les commandes MIDI simulées, la reprise du brouillon et les réponses Claude simulées.
 
