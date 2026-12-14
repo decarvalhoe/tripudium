@@ -1,0 +1,39 @@
+{
+  "bpm": 150,
+  "length": 64,
+  "tracks": [
+    {
+      "style": "forestPsy",
+      "seed": 989945,
+      "root": "d#",
+      "mode": "phrygian",
+      "energy": 3,
+      "blend": "dub",
+      "feel": 0,
+      "swing": 0,
+      "variation": 3
+    },
+    {
+      "style": "forestPsy",
+      "seed": 251358,
+      "root": "d#",
+      "mode": "phrygian",
+      "energy": 3,
+      "blend": "dub",
+      "feel": 0,
+      "swing": 0,
+      "variation": 3
+    },
+    {
+      "style": "forestPsy",
+      "seed": 134167,
+      "root": "a#",
+      "mode": "phrygian",
+      "energy": 3,
+      "blend": "dub",
+      "feel": 0,
+      "swing": 0,
+      "variation": 3
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "bpm": 122,
+  "length": 64,
+  "tracks": [
+    {
+      "style": "bleepTek",
+      "seed": 989945,
+      "root": "g#",
+      "mode": "minor",
+      "energy": 3,
+      "blend": "dubplate",
+      "feel": 13,
+      "swing": 24,
+      "variation": 3
+    },
+    {
+      "style": "bleepTek",
+      "seed": 908316,
+      "root": "g#",
+      "mode": "minor",
+      "energy": 3,
+      "blend": "dubplate",
+      "feel": 18,
+      "swing": 22,
+      "variation": 3
+    },
+    {
+      "style": "bleepTek",
+      "seed": 500066,
+      "root": "d#",
+      "mode": "minor",
+      "energy": 3,
+      "blend": "dubplate",
+      "feel": 15,
+      "swing": 21,
+      "variation": 3
+    }
+  ]
+}

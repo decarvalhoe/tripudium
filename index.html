@@ -5050,6 +5050,21 @@ footer {
   display: grid;
   gap: 3px;
 }
+#daFamilies {
+  display: flex;
+  gap: 4px;
+  margin: 8px 0;
+}
+#daFamilies button {
+  flex: 1;
+  min-height: 32px;
+  padding: 0 4px;
+  font-size: 13px;
+}
+#daFamilies button[aria-pressed='true'] {
+  border-color: var(--signal, #bafa56);
+  color: #fff;
+}
 #daChoices button {
   display: grid;
   height: 43px;
@@ -5407,6 +5422,7 @@ html[data-da] #liveState strong::after {
   }
   #daAside .daBook,
   #daAside .daCap,
+  #daFamilies,
   #daChoices {
     display: none;
   }
@@ -6509,7 +6525,7 @@ html[data-da] #liveState strong::after {
   <h3>Langage</h3><p>Une ligne par voix avec un nom unique, un motif entre guillemets et ses réglages. Un motif dure une mesure de quatre temps.</p>
   <h3>Motifs</h3><dl><dt>x ~ x o</dt><dd>coup, silence, coup, coup doux</dd><dt>0 2 4 / a2 c3</dt><dd>degrés de la gamme, ou notes</dd><dt>[a b]</dt><dd>groupe dans un seul temps</dd><dt>[0,2,4]</dt><dd>accord</dd><dt>&lt;a b&gt;</dt><dd>un élément différent par mesure</dd><dt>x*4 &nbsp; x/2</dt><dd>accélérer, ralentir</dd><dt>x!3 &nbsp; x@3</dt><dd>répéter, allonger</dd><dt>x(3,8) &nbsp; x(3,8,2)</dt><dd>rythme euclidien, avec rotation. x(-3,8) joue ses silences, x(&lt;3 5&gt;,8) alterne</dd><dt>x? &nbsp; x?.2</dt><dd>absent une fois sur deux, ou une fois sur cinq</dd><dt>[a | b]</dt><dd>choix au hasard à chaque mesure</dd><dt>0..7</dt><dd>suite de degrés</dd><dt>a _ b</dt><dd>prolonger la note précédente</dd><dt>{a b c}%4</dt><dd>boucle de 3 pas jouée sur une grille de 4</dd><dt>Am7 F^7</dt><dd>accord nommé, en majuscule. La basse joue la fondamentale</dd></dl>
 <h3>Set live</h3><p>Choisis un parcours, le nombre de titres et leur durée. Lancer le set compose puis mixe les deux platines. En lecture, Prendre le relais utilise le tempo de A. La touche M, Manuel, BEAT SYNC sur la FLX4 ou un mouvement de tranche fige les phrases au mix actuel. Maj + M ou Shift + BEAT SYNC rend le mix à l’agent. Il poursuit le titre dominant à la prochaine phrase puis prépare le suivant. Le casque et le master restent libres. Aucun appel réseau sans demande explicite dans Agent.</p><h3>Studio audio</h3><p>Les deux platines de Mix live sont synchronisées. Studio ouvre les réglages audio. B suit le tempo de A. Charge B puis déplace le fondu vers la droite. Choisis Pan, Coupe-bas, Écho ou Réverb. pour les potentiomètres d’une banque. Clique sur un nom pour ouvrir la tranche. Les réglages fins se font en glissant avec Maj. Double-clique pour réinitialiser un réglage. Dans Composer, choisis un exemple puis écoute une section de huit mesures à l’arrêt. Les cadenas gardent des parties lors du prochain tirage. Tu peux modifier les accords et les degrés du motif. L’évolution automatique développe 64, 128 ou 256 mesures. Les exports WAV et MIDI commencent à l’intro. Manuel fige le morceau en cours.</p><h3>Voix</h3><p>kick snare clap hat open rim tom cow riser conga acid bass lead fm stab pad keys pluck tine wood prism dub haze vowel chank satin oxide wire mutehorn throat chime felt reed brass ping reel aerial cipher zap clav. Ajoute un chiffre pour doubler une voix, comme fm2.</p>
-<h3>Réglages</h3><dl><dt>gain pan cut reso dist delay room decay hpf oct tune width attack punch</dt><dd>un nombre, un balayage 300..2000/8 (sur 8 mesures), rand, ou un motif "&lt;400 900&gt;". Ajoute :up, :down, :tri, :sq, :walk ou :rand pour changer la forme du balayage</dd><dt>fast 2, slow 2, late .25</dt><dd>temps de la ligne</dd><dt>chance .7</dt><dd>probabilité de chaque note</dd></dl>
+<h3>Réglages</h3><dl><dt>gain pan cut reso dist delay room decay hpf oct tune width attack punch</dt><dd>un nombre, un balayage 300..2000/8 (sur 8 mesures), rand, ou un motif "&lt;400 900&gt;". Ajoute :up, :down, :tri, :sq, :walk ou :rand pour changer la forme du balayage</dd><dt>bass psy .9 &nbsp; bass rumble .7</dt><dd>basse psytrance en notes courtes, ou traîne grave entre les kicks</dd><dt>lead hoover .8 &nbsp; fm squelch .8</dt><dd>hoover à chute de hauteur, ou balayage résonant alterné</dd><dt>acid bend 5</dt><dd>glisser depuis cinq demi-tons au-dessus. Accepte un motif pas à pas</dd><dt>fast 2, slow 2, late .25</dt><dd>temps de la ligne</dd><dt>chance .7</dt><dd>probabilité de chaque note</dd></dl>
 <h3>Transformations</h3><p>Elles s’appliquent dans l’ordre écrit. Les effets possibles sont rev, fast, ply, mute, roll, stut, half, shift, up, down et thin.</p><dl><dt>every 4 rev</dt><dd>un effet toutes les quatre mesures</dd><dt>chunk 4 ply</dt><dd>un effet sur un quart de la mesure, qui avance à chaque mesure</dd><dt>sometimes ply</dt><dd>au hasard. often et rarely sont plus ou moins fréquents</dd><dt>jux rev</dt><dd>original à gauche, transformé à droite</dd><dt>off 1/8 2 .6</dt><dd>copie décalée d’une croche, deux degrés plus haut, à 60 %</dd><dt>echo 3 1/8 .6</dt><dd>trois répétitions qui s’éteignent</dd><dt>iter 4</dt><dd>décaler le départ d’un quart à chaque mesure</dd><dt>struct "x(5,8)"</dt><dd>donner ce rythme aux notes du motif</dd><dt>walk 0..7 &nbsp; alea 0..7</dt><dd>remplacer les notes par une ligne sinueuse, ou par des degrés au hasard</dd><dt>loop 4 12</dt><dd>répéter quatre mesures à partir de la treizième, hasard compris</dd><dt>seed 3</dt><dd>un autre tirage, toujours reproductible</dd></dl>
 <h3>Harmonie et forme</h3><dl><dt>chords "&lt;0 5 2 6&gt;"</dt><dd>progression commune, en degrés ou en accords nommés. Une ligne à part</dd><dt>follow</dt><dd>suivre la progression. x joue l’accord, 0 1 2 ses notes</dd><dt>arp updown 16</dt><dd>arpéger par doubles croches. up, down, alea, ou des rangs "0 2 1 3"</dd><dt>strum .4</dt><dd>égrener l’accord</dd><dt>add "&lt;0 2&gt;"</dt><dd>transposer le motif en degrés</dd><dt>form "&lt;A!8 B!8&gt;"</dt><dd>sections du morceau. Une ligne à part</dd><dt>in AB</dt><dd>jouer seulement dans ces sections</dd><dt>mask "&lt;x!7 ~&gt;"</dt><dd>couper la voix une mesure sur huit</dd></dl>
 <h3>Global</h3><dl><dt>bpm 134</dt><dd>tempo, de 40 à 240</dd><dt>scale a phrygian</dt><dd>minor, major, dorian, phrygian, harmonic, penta, lydian, mixolydian, locrian, melodic, hijaz, pentamaj, blues, hirajoshi, tons, chroma</dd><dt>seed 12</dt><dd>changer tous les tirages au hasard du morceau</dd><dt>swing .3 &nbsp; duck .7</dt><dd>swing, et creux des synthés sous le kick</dd><dt>visu tunnel rouge</dt><dd>flux, orbite, tunnel, kaleido, ondes, moire, damier ou noir. Palettes disponibles en lime, bleu, rose, rouge, jaune, blanc, ambre et glacier</dd></dl>
@@ -6653,7 +6669,7 @@ html[data-da] #liveState strong::after {
 </dialog>
 <dialog id="daDlg" data-title="Tripudium  /  Direction artistique">
  <div class="daGrid">
-  <aside id="daAside"><div class="daCap">Scènes de club</div><div id="daChoices"></div><a class="daBook" href="recherche/index.html" target="_blank" rel="noopener noreferrer">Carnet d’écoute ↗</a><label id="daShort">Scène<select id="daStyle"></select></label></aside>
+  <aside id="daAside"><div class="daCap">Scènes de club</div><div id="daFamilies" role="group" aria-label="Famille"></div><div id="daChoices"></div><a class="daBook" href="recherche/index.html" target="_blank" rel="noopener noreferrer">Carnet d’écoute ↗</a><label id="daShort">Scène<select id="daStyle"></select></label></aside>
   <div id="daMain">
    <div id="daHeadline">
     <div><div class="daCap" id="daKicker"></div><h3 id="daCity"></h3><p id="daManifesto"></p></div>
@@ -6745,7 +6761,7 @@ html[data-da] #liveState strong::after {
 <section data-pane="compose" id="writer" hidden>
    <div class="scoreHeader">
     <label>Style<select id="genre"></select></label>
-    <label>BPM<input id="tempoGen" type="number" min="70" max="190" value="124"></label>
+    <label>BPM<input id="tempoGen" type="number" min="70" max="220" value="124"></label>
     <label>Tonique<select id="keyGen"></select></label>
     <label>Gamme<select id="scaleGen"></select></label>
     <button id="matchKey" title="Copier le tempo, la tonique et le mode de la platine A">Suivre A</button>
@@ -6798,7 +6814,7 @@ html[data-da] #liveState strong::after {
     <label>Parcours<select id="setRoute"></select></label>
     <label>Énergie<select id="setArc"><option value="wave">Vagues</option><option value="rise">Montée</option><option value="peak">Soutenue</option></select></label>
     <label>Titres<input id="setCount" type="number" min="2" max="32" value="8"></label>
-    <label>BPM<input id="setTempo" type="number" min="70" max="190" value="126"></label>
+    <label>BPM<input id="setTempo" type="number" min="70" max="220" value="126"></label>
     <label>Par titre<select id="setLength"><option value="64">64 mesures</option><option value="128">128 mesures</option><option value="256">256 mesures</option></select></label>
     <label>Graine<input type="number" id="setSeed" min="1" max="999999" value="513"></label>
     <button id="rollSet" aria-label="Nouvelle graine" title="Nouvelle graine et nouveau plan">↻</button>
@@ -7258,7 +7274,7 @@ const DR = 'kick snare clap hat open rim tom cow riser conga'.split(' '),
       ' '
     );
 const NUM =
-    'gain pan cut reso dist delay room decay hpf oct tune width attack punch feel color swell gate pocket organ pick phase slice upright sub bend rate shell beads logdrum caja rasp bajo coro rewind brush boom motor snap thumb'.split(
+    'gain pan cut reso dist delay room decay hpf oct tune width attack punch feel color swell gate pocket organ pick phase slice upright sub bend rate shell beads logdrum caja rasp bajo coro rewind brush boom motor snap thumb psy rumble hoover squelch'.split(
       ' '
     ),
   LIM = {
@@ -7301,7 +7317,11 @@ const NUM =
     boom: [0, 1],
     motor: [0, 1],
     snap: [0, 1],
-    thumb: [0, 1]
+    thumb: [0, 1],
+    psy: [0, 1],
+    rumble: [0, 1],
+    hoover: [0, 1],
+    squelch: [0, 1]
   };
 const SC = {
   minor: [0, 2, 3, 5, 7, 8, 10],
@@ -9020,6 +9040,37 @@ function hit(R, P, V, e, t, bar, pos, track) {
         break;
       }
       case 'fm': {
+        if (o.squelch) {
+          // A resonant vowel-like sweep. Alternate steps open or close, so a run of notes talks.
+          const d = clamp(Math.min(o.decay ?? 0.16, dur * (o.gate ?? 1.1)), 0.035, 1.2),
+            c = o.squelch,
+            h = Math.min(hz, 3600);
+          const up = Math.round(pos * 16) % 2 === 1,
+            mid = 260 * 2 ** ((o.color ?? 0.5) * 3.2),
+            far = Math.min(x.sampleRate * 0.3, mid * 2 ** (1 + 2.2 * c));
+          const a = fil('lowpass', mid, 9 + 7 * c),
+            b = fil('bandpass', mid, 1.6);
+          for (const f of [a, b]) {
+            f.frequency.setValueAtTime(up ? mid : far, t);
+            f.frequency.exponentialRampToValueAtTime(up ? far : mid, t + d * 0.72);
+          }
+          osc('sawtooth', h).connect(a);
+          osc('square', h * 1.004).connect(gainNode(x, 0.42)).connect(a);
+          const ring = osc('sine', h * 1.5),
+            depth = gainNode(x, 0);
+          // Keep the modulation well inside the sweep: a resonant filter pushed past zero rings out of control.
+          depth.gain.setValueAtTime(Math.min(h * 1.4, mid * 0.55) * c, t);
+          depth.gain.exponentialRampToValueAtTime(1, t + d * 0.8);
+          ring.connect(depth).connect(a.frequency);
+          a.connect(gainNode(x, 0.36)).connect(mix);
+          a.connect(b).connect(gainNode(x, 0.5)).connect(mix);
+          amp.setValueAtTime(0, t);
+          amp.linearRampToValueAtTime(0.36, t + 0.002);
+          amp.exponentialRampToValueAtTime(0.2, t + d * 0.6);
+          amp.linearRampToValueAtTime(0, t + d);
+          end = d;
+          break;
+        }
         const c = osc('sine', hz),
           m = osc('sine', hz * 2.01),
           g = x.createGain(),
@@ -9847,6 +9898,45 @@ function hit(R, P, V, e, t, bar, pos, track) {
           end = d;
           break;
         }
+        if (o.psy) {
+          // Short identical notes between the kicks. Oscillators restart in phase at each note
+          // and the body is gone before the next sixteenth.
+          const h = Math.min(hz, 900),
+            c = o.psy,
+            d = clamp(Math.min(o.decay ?? 0.084, dur * (o.gate ?? 0.86)), 0.026, 0.5);
+          const open = clamp(o.cut ?? 900, 120, 9000),
+            lp = fil('lowpass', open, o.reso ?? 3);
+          lp.frequency.setValueAtTime(open, t);
+          lp.frequency.exponentialRampToValueAtTime(Math.max(h * 1.4, open * 0.24), t + d * 0.6);
+          osc('sawtooth', h).connect(lp);
+          lp.connect(gainNode(x, 0.72 * c)).connect(mix);
+          osc('sine', h).connect(gainNode(x, 0.74)).connect(mix);
+          amp.setValueAtTime(0, t);
+          amp.linearRampToValueAtTime(0.6, t + 0.0018);
+          amp.linearRampToValueAtTime(0.5, t + d * 0.56);
+          amp.linearRampToValueAtTime(0, t + d);
+          end = d;
+          break;
+        }
+        if (o.rumble) {
+          // The reverberated tail of a kick, written as notes. Mono, 60 to 180 Hz, swelling away
+          // from the beat and ducked by the kick like any other synth.
+          const h = Math.min(hz, 400),
+            c = o.rumble,
+            d = Math.max(0.05, Math.min(o.decay ?? 0.6, dur * (o.gate ?? 1.04)));
+          const lp = fil('lowpass', o.cut ?? 165, o.reso ?? 3);
+          osc('sawtooth', h).connect(gainNode(x, 0.5)).connect(lp);
+          osc('triangle', h * 2).connect(gainNode(x, 0.34)).connect(lp);
+          noi().connect(gainNode(x, 1.5 * c)).connect(lp);
+          lp.connect(fil('highpass', 34, -3)).connect(mix);
+          osc('sine', h).connect(gainNode(x, 0.5)).connect(mix);
+          amp.setValueAtTime(0, t);
+          amp.linearRampToValueAtTime(0.5, t + d * 0.34);
+          amp.linearRampToValueAtTime(0.4, t + d * 0.78);
+          amp.linearRampToValueAtTime(0, t + d);
+          end = d;
+          break;
+        }
         if (o.motor) {
           const d = clamp(Math.min(o.decay ?? 0.38, dur * (o.gate ?? 0.91)), 0.046, 1.7);
           const h = Math.min(hz, 6400),
@@ -10074,6 +10164,34 @@ function hit(R, P, V, e, t, bar, pos, track) {
       }
       // A bass with no drawbar control uses the original subtractive voice.
       default: {
+        if (K === 'lead' && o.hoover) {
+          // Stacked saws over two square sub-octaves, a falling pitch attack and a slow beating chorus.
+          const c = o.hoover,
+            h = Math.min(hz, 2400),
+            d = clamp(Math.min(o.decay ?? 2.4, dur * (o.gate ?? 0.97)), 0.07, 4);
+          const lp = fil('lowpass', clamp(o.cut ?? 3400, 300, 14000), o.reso ?? 0.8),
+            vib = osc('sine', 5.4),
+            depth = gainNode(x, 9 + 17 * c);
+          vib.connect(depth);
+          for (const [i, cents] of [-23, -8, 9, 22].entries()) {
+            const side = x.createStereoPanner(),
+              s = osc('sawtooth', h, cents);
+            side.pan.value = (i % 2 ? 1 : -1) * (i > 1 ? 0.5 : 1) * (o.width ?? 0.7);
+            s.frequency.setValueAtTime(h * 2 ** ((o.bend ?? 7 * c) / 12), t);
+            s.frequency.exponentialRampToValueAtTime(h, t + Math.min(0.085, d * 0.4));
+            depth.connect(s.detune);
+            s.connect(gainNode(x, 0.34)).connect(side).connect(lp);
+          }
+          osc('square', h / 2).connect(gainNode(x, 0.3)).connect(lp);
+          osc('square', h / 4).connect(gainNode(x, 0.14 * c)).connect(lp);
+          lp.connect(fil('highpass', 170, -3)).connect(mix);
+          amp.setValueAtTime(0, t);
+          amp.linearRampToValueAtTime(0.25, t + 0.006);
+          amp.linearRampToValueAtTime(0.21, t + d * 0.82);
+          amp.linearRampToValueAtTime(0, t + d);
+          end = d;
+          break;
+        }
         const acid = K === 'acid',
           bass = K === 'bass',
           pad = K === 'pad';
@@ -10099,6 +10217,11 @@ function hit(R, P, V, e, t, bar, pos, track) {
         }[K];
         for (const [i, [a, d]] of set.entries()) {
           const s = osc(a, hz, d);
+          // A written slide: start on the previous pitch, reach the note in about 60 ms.
+          if (o.bend && (acid || K === 'lead')) {
+            s.frequency.setValueAtTime(hz * 2 ** (o.bend / 12), t);
+            s.frequency.exponentialRampToValueAtTime(hz, t + Math.min(0.062, dur * 0.7));
+          }
           if (set.length === 1) s.connect(f);
           else {
             const p = x.createStereoPanner();
@@ -13840,8 +13963,8 @@ const styles = {
 };
 const keysList = 'c c# d d# e f f# g g# a a# b'.split(' ');
 const parts = ['Intro', 'Groove', 'Thème', 'Montée', 'Break', 'Relance', 'Sommet', 'Sortie'];
-// The generator keeps the six modes its hooks and voicings were written for.
-const noteOptions = ['minor', 'major', 'dorian', 'phrygian', 'harmonic', 'penta'];
+// Hijaz (phrygian dominant) and locrian have seven notes too, as goa and dark psytrance need them.
+const noteOptions = ['minor', 'major', 'dorian', 'phrygian', 'harmonic', 'penta', 'hijaz', 'locrian'];
 const scaleName = P => Object.keys(SC).find(k => SC[k] === P.scale);
 function seeded(seed) {
   let v = seed;
@@ -14440,6 +14563,1112 @@ const studies = {
     plan: roPlan
   }
 };
+/* niches:start */
+/* ---------- Niches techno et psytrance ---------- */
+// One table, one writer. A niche describes a cast, its rhythmic fingerprint and its form.
+// Sources and the prescription taken from each are listed in docs/techno-psytrance.md.
+// Strip order: kick, clap, hat, bass, harmony, theme, hand percussion, line.
+// Levels: . silent, o light, x full, + enters at bar 5, - leaves at bar 5.
+const FORMS = {
+  // Club techno. One or two entries every eight bars, a real break, a fuller return.
+  club: [
+    ['x.o...o.', 'x.x+..x.'],
+    ['xoxx..x.', 'xxxxo.x.'],
+    ['xxxxoxx.', 'xxxxxxxo'],
+    ['xxxxx.xx', 'xxxxxoxx'],
+    ['..o.xo.o', 'o.o.xx.x'],
+    ['xxxx.xx.', 'xxxxxxxo'],
+    ['xxxxxxxx', 'xxxxxxxx'],
+    ['xoxx..xo', 'x.xo..o.']
+  ],
+  // Loop techno. The kick almost never leaves, layers fade in and out around one figure.
+  loop: [
+    ['x.o....o', 'x.o+...x'],
+    ['x.xx...x', 'xoxx..ox'],
+    ['xoxxxo.x', 'x.xxxxox'],
+    ['xxxxx.xx', 'xxxx.oxx'],
+    ['x.o.x..x', 'o.o.xo.x'],
+    ['xoxx.xox', 'xxxxoxxx'],
+    ['xxxxxxxx', 'xxxxxoxx'],
+    ['x.xxo..x', 'x.oo...o']
+  ],
+  // Psytrance. Kick and bass first, changes on eight bars, a beatless break.
+  psy: [
+    ['x......o', 'x.o+..o.'],
+    ['x.xx..x.', 'xxxxo.x.'],
+    ['xxxxoxx.', 'xxxx.xxx'],
+    ['xxxxx.xx', 'xxxxxoxx'],
+    ['....xo.o', '..o.xx.x'],
+    ['xxxx.xx.', 'xxxxoxxx'],
+    ['xxxxxxxx', 'xxxxxxxx'],
+    ['xxxx..xx', 'x.xo..o.']
+  ],
+  // Goa. The sequences never stop talking, no build and no drop.
+  goa: [
+    ['x......x', 'x.ox..ox'],
+    ['x.xxo..x', 'xxxx.o.x'],
+    ['xxxxoxxo', 'xxxxoxxx'],
+    ['xxxxx.xx', 'xxxx.xxx'],
+    ['..o.x.ox', 'o.xoxxox'],
+    ['xxxxoxxo', 'xxxx.xxx'],
+    ['xxxxxxxx', 'xxxxxxxx'],
+    ['xxxx.oxx', 'x.xx...x']
+  ],
+  // Night music. Texture and percussion lead, the theme stays rare.
+  dark: [
+    ['x.o....o', 'x.oxo...'],
+    ['x.xx..ox', 'xoxxo.x.'],
+    ['xxxxxo.x', 'xxxx.xxx'],
+    ['xxxxo.xx', 'xoxxx.xx'],
+    ['..o.x.xo', 'x.o.xo.x'],
+    ['xxxxoxx.', 'xxxx.xxx'],
+    ['xxxxxxxx', 'xxxxxoxx'],
+    ['xoxxo.xx', 'x.xx..o.']
+  ],
+  slow: [
+    ['..o.x..o', 'o.x.x..o'],
+    ['x.xxx..o', 'xoxxx.o.'],
+    ['xxxxxx..', 'xxxxxxx+'],
+    ['xxxxx.xx', 'xxxx.xxx'],
+    ['....xo.x', '..o.xx.o'],
+    ['xxxxxxo.', 'xxxxx.xx'],
+    ['xxxxxxxx', 'xxxxxxxx'],
+    ['xoxxx..x', 'o.o.x..o']
+  ]
+};
+const clubParts = ['Outils', 'Groove', 'Motif', 'Pression', 'Suspension', 'Retour', 'Plein régime', 'Sortie'],
+  loopParts = ['Impulsion', 'Trame', 'Figure', 'Déphasage', 'Creux', 'Retour', 'Densité', 'Dilution'],
+  psyParts = ['Kick et basse', 'Décollage', 'Premier thème', 'Montée', 'Voyage', 'Retour', 'Sommet', 'Atterrissage'],
+  nightParts = ['Lisière', 'Marche', 'Apparition', 'Nœud', 'Clairière', 'Reprise', 'Vertige', 'Aube'],
+  slowParts = ['Ouverture', 'Pouls', 'Mélodie', 'Courant', 'Apesanteur', 'Retour', 'Horizon', 'Dernière lueur'];
+const modal = [0, 0, 0, 3, 5, 6, 4],
+  dark = [0, 0, 1, 0, 3, 5, 6],
+  songful = [0, 5, 2, 6, 3, 4];
+const niches = {
+  acidTek: {
+    family: 'techno', label: 'Techno · acid', short: 'Acid techno', city: 'Londres',
+    bpm: 142, mode: 'minor', root: 'a', swing: 0.04, duck: 0.4, blend: 'long', build: 'roll',
+    form: FORMS.club, parts: clubParts, visu: ['damier lime', 'tunnel jaune', 'flux rouge'],
+    gains: [0.767, 0.78, 1.263, 0.871, 0.258, 0.427, 0.827, 1.072],
+    titles: 'Squat Party|Silver Box|Accent|Warehouse 12|Slide Rule|Resonance|Dalston Lane|Third Hour|Brick Dust|Night Shift|Bassline Riot|Cutoff',
+    roots: modal, hook: { n: [3, 4], from: [0, 4, 7], moves: [0, 0, 2, -2, 3, 1] },
+    kick: { masks: ['048c'], fx: 'punch .86 dist .26', tail: 2.2, fills: ['double', 'cut', 'cut', 'none'] },
+    clap: { name: 'clap', mask: '4c', ghost: '', fx: 'room .1 decay .2' },
+    hat: { masks: ['26ae'], ghost: '13579bdf', fx: 'cut 11800 decay .06', beat: [0.5, 0.36, 1, 0.42] },
+    bass: { type: 'offbeat', fx: 'gate .72 reso 3 dist .12', sweep: [300, 560, 16], floor: 33 },
+    harm: { name: 'stab', type: 'stab', low: 55, tones: [0, 2, 4], n: 2, fx: 'decay .19 room .22 delay .22', sweep: [900, 2600, 32] },
+    theme: { name: 'lead', low: 57, bars: '0145', gate: 1, fx: 'decay .17 room .14 delay .24 pan .14 cut 3000' },
+    hand: { name: 'rim', notes: ['x(5,16,<2 3>)', 'x(3,8,1)', 'x(7,16,3)'], fx: 'pan .3 room .1' },
+    line: { name: 'acid', type: 'acid', low: 45, n: [10, 13], pool: [0, 0, 0, 0, 2, 4, 7, 7, 6], fx: 'reso 17 dist .34 delay .1', sweep: [260, 1950, 32] },
+    note: '142 BPM. Une 303 de trois à cinq notes, accents et glissés écrits pas à pas. Le filtre avance sur 32 mesures, la ligne ne change pas.',
+    prompt: 'Mineur, trois à cinq notes, énergie en montée continue. ',
+    art: { thesis: 'La 303 garde son motif. Seuls le filtre et les percussions changent autour d’elle.', keys: 'pulse dust roll clip steps drift tide echo', call: '037a', answer: '16be', contour: [0, 1, 2, 2, 0, 2, 2, 0] }
+  },
+  hardgroove: {
+    family: 'techno', label: 'Techno · hardgroove', short: 'Hardgroove', city: 'Funk en boucles',
+    bpm: 138, mode: 'dorian', root: 'g', swing: 0.26, duck: 0.34, blend: 'filter',
+    form: FORMS.club, parts: clubParts, visu: ['kaleido ambre', 'damier jaune', 'flux rouge'],
+    gains: [0.817, 0.945, 1.232, 0.853, 0.37, 1.5, 0.464, 1.47],
+    titles: 'Two Copies|Loop Funk|Conga Press|Shaker Row|Street Drums|Batida|Left Hand|Sweatbox|Horn Cut|Crossfade|Backroom|Double Pack',
+    roots: [0, 0, 3, 0, 4, 6, 5], hook: { n: [3, 5], from: [0, 2, 4], moves: [0, 1, 2, -1, -2, 3] },
+    kick: { masks: ['048c'], fx: 'punch .8 dist .17', tail: 2, fills: ['double', 'double', 'cut', 'none'] },
+    clap: { name: 'clap', mask: '4c', ghost: '7f', fx: 'room .08 decay .17' },
+    hat: { masks: ['02468ace', '0236 8abe'], ghost: '13579bdf', fx: 'cut 10800 decay .055', beat: [0.6, 0.42, 1, 0.55] },
+    bass: { type: 'riff', pool: '2367abef', n: [4, 6], moves: [0, 0, 7, 4, 6], fx: 'gate .7 reso 2', sweep: [420, 760, 32], floor: 31 },
+    harm: { name: 'chank', type: 'stab', low: 52, tones: [0, 2, 4, 6], n: 3, fx: 'decay .13 color .6 room .12', sweep: [1500, 4300, 32] },
+    theme: { name: 'brass', low: 56, bars: '1357', gate: 2, fx: 'decay .2 color .7 room .16 pan -.12 cut 2700' },
+    hand: { name: 'conga', notes: ['{x ~ ~ x ~ x x ~}%16', '{x ~ x ~ ~ x ~ x}%16', '{~ x x ~ x ~ ~ x}%16'], fx: 'pan .32 room .08 every 4 rev' },
+    line: { name: 'cow', type: 'perc', notes: ['{x ~ ~ o ~ ~}%16', '{x ~ o ~ x}%16', '{o ~ x ~ ~ x ~}%16'], fx: 'decay .07 pan -.34 cut 5200 hpf 600' },
+    note: '138 BPM. Deux boucles de percussion se répondent, charley balancé et kick doublé toutes les huit mesures.',
+    prompt: 'Dorien, motifs courts et syncopés, beaucoup de percussion. ',
+    art: { thesis: 'Deux boucles alternent comme deux copies du même disque. Retirer une percussion avant d’en ajouter une.', keys: 'pulse drift dust roll turn answer clip ghost', call: '36a', answer: '26be', contour: [1, 2, 1, 2, 0, 2, 2, 1] }
+  },
+  hypnotic: {
+    family: 'techno', label: 'Techno · hypnotique', short: 'Hypnotique', city: 'Rome',
+    bpm: 130, mode: 'phrygian', root: 'f#', swing: 0.08, duck: 0.36, blend: 'dub',
+    form: FORMS.loop, parts: loopParts, visu: ['moire glacier', 'ondes bleu', 'tunnel glacier'],
+    gains: [0.932, 1.054, 1.5, 0.816, 0.945, 0.543, 0.408, 0.901],
+    titles: 'Undertow|Seven Steps|Standing Wave|Slow Orbit|Hollow|Lagoon|Third Layer|Inner Ring|Tide Table|Grotto|Long Exposure|Iris',
+    roots: [0, 0, 0, 1, 5, 4], hook: { n: [2, 3], from: [0, 2, 4], moves: [0, 1, -1, 2] },
+    kick: { masks: ['048c'], fx: 'punch .55', tail: 2.4, fills: ['none', 'none', 'cut'] },
+    clap: { name: 'rim', mask: '7d', ghost: '3', fx: 'room .3 delay .22 pan -.22' },
+    hat: { masks: ['26ae', '2 6 ae'], ghost: '13579bdf', fx: 'cut 7600 decay .07', beat: [0.4, 0.3, 1, 0.34] },
+    bass: { type: 'rumble', fx: 'rumble .4 reso 2.5', sweep: [120, 175, 32], floor: 28 },
+    harm: { name: 'haze', type: 'pad', low: 52, tones: [0, 4], fx: 'width .9 room .5', sweep: [520, 1500, 64] },
+    theme: { name: 'ping', low: 60, bars: '0246', gate: 1, fx: 'decay .3 color .3 room .42 delay .36 cut 2400 pan .18' },
+    hand: { name: 'tom', notes: ['x(5,16,<1 2>)', 'x(3,16,3)', 'x(5,16,6)'], fx: 'tune -5 decay .18 room .22 pan .25 iter 8' },
+    line: { name: 'fm', type: 'poly', low: 57, lens: [5, 7, 9], fill: 0.55, pool: [0, 0, 0, 1, 4, 3], fx: 'decay .11 room .24 delay .3 pan -.2', sweep: [420, 2730, 32] },
+    note: '130 BPM. Une boucle de 5, 7 ou 9 pas tourne contre le kick. Aucun élément ne réclame l’attention, les couches se relaient.',
+    prompt: 'Phrygien, deux ou trois notes, énergie stable. Entrées dub sur 32 mesures. ',
+    art: { thesis: 'La répétition doit rester confortable. Déplacer une couche à la fois, puis la laisser tourner.', keys: 'drift holes space tide dust echo veil walk', call: '27c', answer: '5b', contour: [0, 1, 1, 1, 0, 1, 2, 0] }
+  },
+  minimalTek: {
+    family: 'techno', label: 'Techno · minimale', short: 'Minimale', city: 'Detroit, école Hood',
+    bpm: 128, mode: 'minor', root: 'd#', swing: 0.2, duck: 0.3, blend: 'swap',
+    form: FORMS.loop, parts: loopParts, visu: ['damier blanc', 'moire blanc', 'orbite glacier'],
+    gains: [1.024, 0.729, 1.175, 0.644, 0.317, 0.638, 0.862, 1.407],
+    titles: 'One Riff|Bare Wall|Grid|Nine Parts|Skeleton|Second Pulse|Small Room|Reduction|Wire Frame|Residual|Margin|Plain Text',
+    roots: [0, 0, 0, 3, 6, 5], hook: { n: [3, 5], from: [0, 4, 7], moves: [0, 0, 2, 3, -3, -1] },
+    kick: { masks: ['048c'], fx: 'punch .7', tail: 1.9, fills: ['none', 'cut', 'none'] },
+    clap: { name: 'snare', mask: '4c', ghost: 'f', fx: 'decay .1 room .06 cut 6200' },
+    hat: { masks: ['26ae'], ghost: '37bf', fx: 'cut 12500 decay .045', beat: [0.4, 0.4, 1, 0.5] },
+    bass: { type: 'riff', pool: '2356abde', n: [2, 4], moves: [0, 0, 0, 2, 6], fx: 'gate .6 reso 1', sweep: [260, 420, 32], floor: 29 },
+    harm: { name: 'stab', type: 'stab', low: 51, tones: [0, 2, 4], n: 2, fx: 'decay .12 room .1', sweep: [700, 2400, 32] },
+    theme: { name: 'lead', low: 55, bars: '01234567', gate: 1, fx: 'decay .13 width .2 room .12 delay .12', sweep: [520, 3640, 32] },
+    hand: { name: 'open', notes: ['x(3,16,6)', '~ [~ x] ~ [~ ~ x ~]', '[~ ~ x ~] ~ ~ [~ ~ x ~]'], fx: 'decay .12 pan .25 cut 8800' },
+    line: { name: 'zap', type: 'poly', low: 60, lens: [3, 5, 6], fill: 0.4, pool: [0, 0, 4, 7], fx: 'decay .06 color .3 width .4 room .12' },
+    note: '128 BPM. Un seul riff, un kick et un filtre. Les contretemps des autres voix dessinent un second rythme à l’intérieur du premier.',
+    prompt: 'Mineur, riff unique de trois à cinq notes, peu d’énergie. ',
+    art: { thesis: 'Un riff répété à chaque mesure. La variation vient du filtre et des percussions retirées.', keys: 'holes clip dust tide pulse turn drift', call: '036a', answer: '05ad', contour: [0, 0, 1, 1, 0, 1, 2, 0] }
+  },
+  peakTek: {
+    family: 'techno', label: 'Techno · peak time', short: 'Peak time', city: 'Grande salle',
+    bpm: 136, mode: 'phrygian', root: 'f', swing: 0.06, duck: 0.5, blend: 'long', build: 'roll',
+    form: FORMS.club, parts: clubParts, visu: ['tunnel rouge', 'flux blanc', 'damier rouge'],
+    gains: [0.84, 0.76, 1.305, 0.712, 0.376, 0.569, 0.795, 0.645],
+    titles: 'Main Floor|Pressure Door|Red Line|Concrete|Siren Light|Overhead|Four AM|Mass|Impact Zone|Steel Roof|Voltage|Curfew',
+    roots: dark, hook: { n: [3, 4], from: [0, 4, 7], moves: [0, 1, -1, 1, 3, -3] },
+    kick: { masks: ['048c'], fx: 'punch .82 dist .22', tail: 2.3, fills: ['cut', 'cut', 'double', 'stop'] },
+    clap: { name: 'clap', mask: '4c', ghost: '', fx: 'room .18 decay .24' },
+    hat: { masks: ['26ae'], ghost: '048c13579bdf', fx: 'cut 10400 decay .075', beat: [0.42, 0.3, 1, 0.36] },
+    bass: { type: 'rumble', fx: 'rumble .75 reso 3 dist .2', sweep: [140, 240, 32], floor: 29 },
+    harm: { name: 'pad', type: 'gate', low: 53, tones: [0, 2, 4], fx: 'attack .006 decay .07 room .3', sweep: [700, 3400, 32] },
+    theme: { name: 'lead', low: 60, bars: '0 2 46', gate: 2, fx: 'decay .3 width .7 room .34 delay .28 cut 3600' },
+    hand: { name: 'open', notes: ['[~ x]*4', '[~ x]*3 [~ x ~ x]'], fx: 'decay .16 pan .2' },
+    line: { name: 'acid', type: 'poly', low: 45, lens: [6, 7, 12], fill: 0.7, pool: [0, 0, 1, 0, 7, 4], fx: 'reso 9 dist .2 room .1', sweep: [240, 1690, 32] },
+    note: '136 BPM. Rumble entre les kicks, un seul thème long et une montée de caisse claire qui double toutes les deux mesures.',
+    prompt: 'Phrygien, thème court et reconnaissable, énergie en pic. ',
+    art: { thesis: 'Le thème arrive rarement et seul. Le silence d’une double croche avant le retour vaut un effet de plus.', keys: 'roll tide clip space echo dust pulse steps', call: '06c', answer: '37be', contour: [0, 1, 2, 3, 0, 2, 3, 0] }
+  },
+  melodicTek: {
+    family: 'techno', label: 'Techno · mélodique', short: 'Mélodique', city: 'Berlin, après minuit',
+    bpm: 123, mode: 'minor', root: 'a', swing: 0.1, duck: 0.48, blend: 'piano', build: 'filter',
+    form: FORMS.club, parts: clubParts, visu: ['ondes bleu', 'orbite rose', 'flux glacier'],
+    gains: [0.866, 0.835, 1.373, 0.704, 0.549, 0.497, 0.795, 0.732],
+    titles: 'Afterlight|Nova|Glass Sea|Pale Signal|Human Error|Aurora Line|Evergreen|Distance|Falling Up|Mirror Lake|Silent Alarm|Last Planet',
+    roots: songful, hook: { n: [3, 5], from: [2, 4, 7], moves: [1, -1, 2, -2, 3, -3] },
+    kick: { masks: ['048c'], fx: 'punch .58', tail: 2.3, fills: ['none', 'cut', 'cut'] },
+    clap: { name: 'clap', mask: '4c', ghost: '', fx: 'room .24 decay .2' },
+    hat: { masks: ['26ae'], ghost: '37bf159d', fx: 'cut 9800 decay .06', beat: [0.4, 0.28, 1, 0.42] },
+    bass: { type: 'riff', follow: true, pool: '2346abce', n: [5, 7], moves: [0, 0, 4, 0, 7], fx: 'gate .82 reso 1.5', sweep: [300, 620, 32], floor: 29 },
+    harm: { name: 'satin', type: 'pad', low: 52, tones: [0, 2, 4, 6], fx: 'width .9 room .45 attack .12', sweep: [900, 3400, 32] },
+    theme: { name: 'lead', low: 62, bars: '0145 7', gate: 3, follow: true, fx: 'decay .55 width .6 room .4 delay .34 cut 3300' },
+    hand: { name: 'rim', notes: ['x(3,8,2)', 'x(5,16,2)', 'x(3,16,3)'], fx: 'pan .28 room .25 delay .15' },
+    line: { name: 'pluck', type: 'arp', arp: ['up 16', 'updown 16', '"[0 2 1 3 2 1 3 2]*2"'], fx: 'decay .2 room .25 delay .22 width .7', sweep: [700, 5980, 32] },
+    note: '123 BPM. Quatre accords, arpège en doubles croches et basse appuyée sur la quinte. La mélodie attend le premier break.',
+    prompt: 'Mineur, quatre accords et une mélodie de trois à cinq notes. ',
+    art: { thesis: 'L’arpège porte l’harmonie, le thème parle par-dessus. Ouvrir le filtre avant d’ajouter une voix.', keys: 'tide space echo steps ghost walk veil drift', call: '06a', answer: '26c', contour: [0, 1, 1, 2, 0, 2, 2, 0] }
+  },
+  schranz: {
+    family: 'techno', label: 'Techno · schranz', short: 'Schranz', city: 'Francfort',
+    bpm: 154, mode: 'phrygian', root: 'e', swing: 0.05, duck: 0.6, blend: 'swap',
+    form: FORMS.loop, parts: loopParts, visu: ['damier rouge', 'flux blanc', 'tunnel rouge'],
+    gains: [0.906, 0.52, 0.782, 0.677, 0.441, 1.005, 0.727, 1.5],
+    titles: 'Washing Drum|Overdrive|Grain|Pressure Loop|Iron Belt|Saturation|Red Meter|Stamping|Compressor|Raw Edge|Friction|Hard Copy',
+    roots: dark, hook: { n: [3, 4], from: [0, 1, 7], moves: [0, 0, 1, -1, 3] },
+    kick: { masks: ['048c'], fx: 'punch .8 dist .5', tail: 2, fills: ['double', 'none', 'cut', 'triple'] },
+    clap: { name: 'clap', mask: '4c', ghost: 'af', fx: 'dist .4 decay .15' },
+    hat: { masks: ['02468ace'], ghost: '13579bdf', fx: 'dist .35 cut 8800 decay .06', beat: [0.6, 0.5, 1, 0.6] },
+    bass: { type: 'rumble', fx: 'rumble 1 reso 4 dist .45', sweep: [170, 320, 16], floor: 28 },
+    harm: { name: 'stab', type: 'stab', low: 52, tones: [0, 4], n: 4, fx: 'decay .09 dist .4', sweep: [500, 3000, 32] },
+    theme: { name: 'zap', low: 52, bars: '2367', gate: 1, fx: 'decay .1 color .8 dist .2 width .4' },
+    hand: { name: 'tom', notes: ['{x ~ x x ~ x}%16', '{x x ~ x ~ ~ x ~}%16', '{~ x x}%16'], fx: 'tune 3 decay .07 dist .45 pan .22' },
+    line: { name: 'cow', type: 'perc', notes: ['{x o ~ x ~}%16', '{x ~ o x o ~ x}%16', '{x ~ o}%16'], fx: 'decay .04 dist .45 hpf 900 cut 5400 pan -.3' },
+    note: '154 BPM. Boucles de percussion saturées et comprimées, développées sur 16 à 32 mesures. La saleté compte plus que la vitesse.',
+    prompt: 'Phrygien, boucles denses, énergie haute et régulière. ',
+    art: { thesis: 'Le grain remplace la mélodie. Faire respirer la boucle par le filtre, sans casser le flot.', keys: 'pulse dust roll drift clip turn tide', call: '03a', answer: '26b', contour: [1, 2, 2, 2, 1, 2, 2, 1] }
+  },
+  brumTek: {
+    family: 'techno', label: 'Techno · industrielle', short: 'Industrielle', city: 'Birmingham',
+    bpm: 135, mode: 'locrian', root: 'g', swing: 0, duck: 0.45, blend: 'drop',
+    form: FORMS.loop, parts: loopParts, visu: ['moire blanc', 'damier bleu', 'tunnel bleu'],
+    gains: [0.791, 0.737, 1.037, 0.686, 0.229, 1.06, 0.546, 0.966],
+    titles: 'Foundry|Cold Press|Blown Monitor|Canal Street|Discipline|Answering Tape|Grit|Iron Lung|Third Shift|Unmixed|Furnace|Black Country',
+    roots: [0, 0, 1, 4, 0, 3], hook: { n: [2, 4], from: [0, 4, 6], moves: [0, 1, -1, 4, -4] },
+    kick: { masks: ['048c', '04 8be', '0 378c', '048c'], fx: 'punch .74 dist .34', tail: 2, fills: ['cut', 'none', 'stop'] },
+    clap: { name: 'snare', mask: 'c', ghost: '3a', fx: 'dist .3 decay .13 room .16 cut 5400' },
+    hat: { masks: ['2 5 8 be', '26 9ce'], ghost: '07', fx: 'dist .2 cut 7400 decay .05', beat: [0.7, 0.6, 1, 0.6] },
+    bass: { type: 'riff', pool: '1235679bdef', n: [4, 7], moves: [0, 0, 1, 0, 4], fx: 'dist .35 gate .8 reso 5', sweep: [220, 700, 16], floor: 29 },
+    harm: { name: 'oxide', type: 'stab', low: 50, tones: [0, 3, 4], n: 2, fx: 'decay .4 dist .25 room .35 delay .25', sweep: [600, 2200, 32] },
+    theme: { name: 'wire', low: 55, bars: '1256', gate: 2, fx: 'decay .24 color .85 dist .3 room .25 delay .2' },
+    hand: { name: 'tom', notes: ['{x ~ ~ x ~ ~ x ~ ~ ~ x}%16', '{x ~ x ~ ~ x ~}%16', '{x ~ ~ ~ x ~ ~ x ~}%16'], fx: 'tune -3 decay .13 dist .3 pan -.28' },
+    line: { name: 'fm', type: 'poly', low: 46, lens: [7, 10, 11], fill: 0.5, pool: [0, 0, 1, 4, 6], fx: 'decay .08 dist .4 pan .25 room .1', sweep: [500, 4420, 16] },
+    note: '135 BPM. Presque pas de mélodie. Tambours empilés, accents hérités du dub et coupures qui interrompent le flot.',
+    prompt: 'Locrien, presque sans mélodie, accents décalés. ',
+    art: { thesis: 'Interrompre plutôt que remplir. Un accident net vaut mieux qu’une transition lisse.', keys: 'clip turn pulse holes drift breath space', call: '15b', answer: '37e', contour: [0, 1, 2, 2, 0, 1, 2, 0] }
+  },
+  hardTek: {
+    family: 'techno', label: 'Techno · hard', short: 'Hard techno', city: 'Entrepôt',
+    bpm: 150, mode: 'phrygian', root: 'f', swing: 0, duck: 0.62, blend: 'drop', build: 'roll',
+    form: FORMS.club, parts: clubParts, visu: ['flux rouge', 'tunnel blanc', 'damier rouge'],
+    gains: [0.801, 0.341, 0.72, 0.59, 0.343, 0.873, 0.467, 0.679],
+    titles: 'Second Drop|Hangar|Collision|No Daylight|Hammer|Red Zone|Bunker Choir|Crash Barrier|Last Warning|Heavy Duty|Run|Hard Reset',
+    roots: dark, hook: { n: [3, 5], from: [0, 4, 7], moves: [0, 1, 1, -1, 3, -2] },
+    kick: { masks: ['048c'], fx: 'punch .9 dist .6', tail: 2.6, fills: ['triple', 'stop', 'double', 'cut'] },
+    clap: { name: 'clap', mask: '4c', ghost: '', fx: 'dist .25 room .15 decay .2' },
+    hat: { masks: ['26ae'], ghost: '048c', fx: 'dist .15 cut 10500 decay .07', beat: [0.45, 0.4, 1, 0.4] },
+    bass: { type: 'rumble', fx: 'rumble .9 reso 4 dist .4', sweep: [160, 300, 16], floor: 29 },
+    harm: { name: 'pad', type: 'gate', low: 53, tones: [0, 2, 4], fx: 'attack .005 decay .05 dist .2 room .28', sweep: [800, 4200, 16] },
+    theme: { name: 'lead', low: 60, bars: '02 46', gate: 2, fx: 'hoover .55 cut 4200 room .3 delay .16' },
+    hand: { name: 'open', notes: ['[~ x]*4'], fx: 'decay .13 dist .15 pan .18' },
+    line: { name: 'acid', type: 'acid', low: 45, n: [11, 14], pool: [0, 0, 0, 1, 7, 8], fx: 'reso 15 dist .5 room .08', sweep: [400, 2990, 16] },
+    note: '150 BPM. Kick distordu et accordé, rumble traité à part, second retour plus chargé que le premier.',
+    prompt: 'Phrygien, énergie 4 ou 5, second retour plus fort. ',
+    art: { thesis: 'Écrire le second retour en premier. Tout ce qui précède prépare son impact.', keys: 'roll clip tide dust pulse steps space', call: '046c', answer: '26ae', contour: [1, 2, 2, 3, 0, 2, 3, 1] }
+  },
+  brokenTek: {
+    family: 'techno', label: 'Techno · broken', short: 'Broken', city: 'Royaume-Uni',
+    bpm: 133, mode: 'minor', root: 'g', swing: 0.3, duck: 0.32, blend: 'splice',
+    form: FORMS.club, parts: clubParts, visu: ['orbite lime', 'flux glacier', 'moire lime'],
+    gains: [0.772, 0.686, 1.32, 0.747, 0.276, 0.82, 0.813, 0.409],
+    titles: 'Three and a Half|Light Switch|Side Street|Loose Wire|Skip|Estuary|Half Step|Off Centre|Wet Pavement|Sub Station|Cut Tape|Slant',
+    roots: [0, 0, 3, 5, 6, 1], hook: { n: [2, 4], from: [0, 2, 4], moves: [1, -1, 2, 3, -3] },
+    kick: { masks: ['0a', '0 3a', '0a', '0 7a'], fx: 'punch .72 dist .1', tail: 2.6, fills: ['none', 'cut', 'double'] },
+    clap: { name: 'snare', mask: '4c', ghost: '7', fx: 'decay .14 room .2 cut 8200' },
+    hat: { masks: ['2 6 9 ce', '23 6b e'], ghost: '0358', fx: 'cut 9200 decay .05', beat: [0.6, 0.5, 1, 0.7] },
+    bass: { type: 'sub', pool: '0368acd', n: [2, 4], moves: [0, 0, 6, 2, 4], fx: 'gate .95 reso 0', sweep: [150, 320, 32], floor: 28 },
+    harm: { name: 'dub', type: 'stab', low: 52, tones: [0, 2, 4, 6], n: 2, fx: 'room .4 delay .4 width .8', sweep: [600, 2400, 32] },
+    theme: { name: 'vowel', low: 57, bars: '1 3 57', gate: 2, fx: 'decay .2 color .4 room .25 delay .3' },
+    hand: { name: 'rim', notes: ['{~ ~ x ~ ~ x ~ x}%16', '{x ~ ~ x ~ ~ ~ x ~ ~ x ~}%16', 'x(5,16,<3 7>)'], fx: 'pan .3 room .2 delay .22' },
+    line: { name: 'ping', type: 'walk', low: 60, hits: 'x(5,16,<1 4>)', range: 7, loop: 2, fx: 'decay .12 color .7 room .25 pan -.28 sometimes mute' },
+    note: '133 BPM. Kick sur le premier temps et la croche avant le quatrième, caisse claire sur 2 et 4, sub tenu et voix coupée.',
+    prompt: 'Mineur, batterie cassée, sub long et peu de notes. ',
+    art: { thesis: 'Les percussions dansent les unes autour des autres. Le sub remplit ce que le kick laisse vide.', keys: 'holes turn ghost dust clip echo drift space', call: '37b', answer: '26d', contour: [0, 1, 1, 2, 0, 1, 2, 0] }
+  },
+  ebmTek: {
+    family: 'techno', label: 'Techno · EBM', short: 'EBM techno', city: 'Héritage belge et allemand',
+    bpm: 126, mode: 'minor', root: 'e', swing: 0, duck: 0.16, blend: 'duel',
+    form: FORMS.club, parts: clubParts, visu: ['damier blanc', 'tunnel rouge', 'moire rouge'],
+    gains: [0.917, 0.453, 1.367, 1.5, 0.613, 0.475, 0.367, 1.243],
+    titles: 'Body Heat|Leather|March Order|Muscle Memory|Command|Steel Floor|Push Pull|Sweat and Salt|Uniform|Machine Room|Control|Pulse Width',
+    roots: [0, 0, 5, 6, 3, 1], hook: { n: [3, 4], from: [0, 2, 4], moves: [0, 2, -2, 1, -1] },
+    kick: { masks: ['048c'], fx: 'punch .9 dist .15', tail: 1.2, fills: ['cut', 'double', 'none'] },
+    clap: { name: 'snare', mask: '4c', ghost: '', fx: 'snap .85 decay .2 room .14' },
+    hat: { masks: ['02468ace'], ghost: 'f', fx: 'cut 9000 decay .045', beat: [0.6, 0.4, 1, 0.5] },
+    bass: { type: 'ebm', fx: 'gate .55 reso 5 dist .16', sweep: [420, 1250, 32], floor: 28 },
+    harm: { name: 'brass', type: 'stab', low: 50, tones: [0, 4], n: 2, fx: 'decay .24 color .8 room .14', sweep: [1200, 3000, 32] },
+    theme: { name: 'throat', low: 46, bars: '0 2 4 6', gate: 2, fx: 'color .5 cut 900 decay .26 dist .22 room .12 delay .12' },
+    hand: { name: 'tom', notes: ['~ ~ ~ [~ x x ~]', '[~ ~ x ~] ~ [~ ~ x x] ~', '~ [~ ~ ~ x] ~ [x ~ x ~]'], fx: 'tune -2 decay .2 pan .24' },
+    line: { name: 'zap', type: 'poly', low: 52, lens: [8, 16], fill: 0.45, pool: [0, 0, 7, 4, 2], fx: 'decay .09 color .5 width .3 dist .12' },
+    note: '126 BPM. Basse en doubles croches avec sauts d’octave et deux niveaux d’accent, kick très court, voix scandée.',
+    prompt: 'Mineur, basse en doubles croches, phrases scandées. ',
+    art: { thesis: 'La basse est le riff. Le reste ponctue comme un ordre, puis se tait.', keys: 'clip pulse roll turn breath steps', call: '048', answer: '268a', contour: [1, 1, 2, 2, 0, 2, 2, 1] }
+  },
+  deepTek: {
+    family: 'techno', label: 'Techno · deep', short: 'Deep techno', city: 'Écoute longue',
+    bpm: 128, mode: 'dorian', root: 'd', swing: 0.16, duck: 0.34, blend: 'dub',
+    form: FORMS.loop, parts: loopParts, visu: ['ondes bleu', 'moire bleu', 'orbite glacier'],
+    gains: [1.064, 1.164, 1.5, 0.577, 0.492, 0.418, 0.399, 0.488],
+    titles: 'Silt|Low Cloud|Night Ferry|Mineral|Rain Gauge|Below Deck|Moss|Faint Signal|Driftwood|Depth Chart|Grey Water|Fathom',
+    roots: [0, 0, 3, 6, 4, 2], hook: { n: [2, 3], from: [2, 4, 7], moves: [1, -1, 2, -2] },
+    kick: { masks: ['048c'], fx: 'punch .46', tail: 2.5, fills: ['none', 'none', 'cut'] },
+    clap: { name: 'rim', mask: '4c', ghost: 'a', fx: 'color .5 room .3 pan -.12' },
+    hat: { masks: ['26ae'], ghost: '159d37bf', fx: 'cut 6800 decay .08', beat: [0.4, 0.34, 1, 0.5] },
+    bass: { type: 'sub', pool: '0236 9abe', n: [3, 5], moves: [0, 0, 0, 4, 6], fx: 'gate .9 reso 0', sweep: [140, 290, 64], floor: 28 },
+    harm: { name: 'dub', type: 'stab', low: 50, tones: [0, 2, 4], n: 2, fx: 'decay .5 room .48 delay .46 width .9', sweep: [420, 2300, 32] },
+    theme: { name: 'wood', low: 58, bars: '1 5', gate: 2, fx: 'decay .34 room .4 delay .3 pan .2' },
+    hand: { name: 'conga', notes: ['x(5,16,<2 3>)', 'x(3,16,7)', 'x(7,16,1)'], fx: 'decay .16 room .25 pan .28 cut 3600 iter 8' },
+    line: { name: 'fm', type: 'walk', low: 60, hits: 'x(3,16,<2 5>)', range: 6, loop: 4, fx: 'decay .16 room .4 delay .4 pan -.3 cut 1900' },
+    note: '128 BPM. Un accord dub et un second toutes les huit mesures. Les filtres se déplacent lentement, la mélodie reste rare.',
+    prompt: 'Dorien, accords dub rares et longues entrées. ',
+    art: { thesis: 'De petits changements sur de longues durées. L’écho de l’accord est déjà une phrase.', keys: 'space tide drift holes echo veil dust', call: '6b', answer: '29', contour: [0, 1, 1, 1, 0, 1, 1, 0] }
+  },
+  neoRave: {
+    family: 'techno', label: 'Techno · neo-rave', short: 'Neo-rave', city: 'Hoovers et euphorie',
+    bpm: 146, mode: 'minor', root: 'f', swing: 0.05, duck: 0.52, blend: 'long', build: 'roll',
+    form: FORMS.club, parts: clubParts, visu: ['kaleido rose', 'flux lime', 'tunnel jaune'],
+    gains: [0.845, 0.783, 1.007, 0.783, 0.278, 1.027, 0.655, 0.89],
+    titles: 'Field at Dawn|Smile|Whistle Crew|Loud Colours|Big Tent|Free Party|Laser Grid|Motorway|Rush Hour|White Gloves|Arms Up|Orbital Road',
+    roots: [0, 5, 3, 6, 4, 0], hook: { n: [4, 5], from: [0, 4, 7], moves: [0, 2, -2, 1, -1, 3] },
+    kick: { masks: ['048c'], fx: 'punch .82 dist .3', tail: 2.1, fills: ['double', 'stop', 'cut'] },
+    clap: { name: 'clap', mask: '4c', ghost: '', fx: 'room .16 decay .22' },
+    hat: { masks: ['26ae'], ghost: '048c', fx: 'cut 11500 decay .07', beat: [0.5, 0.3, 1, 0.4] },
+    bass: { type: 'offbeat', follow: true, fx: 'gate .8 reso 2 dist .18', sweep: [340, 780, 16], floor: 29 },
+    harm: { name: 'stab', type: 'stab', low: 55, tones: [0, 2, 4, 7], n: 4, fx: 'decay .2 room .25 delay .12', sweep: [1400, 4600, 16] },
+    theme: { name: 'lead', low: 58, bars: '0145', gate: 2, follow: true, fx: 'hoover .85 cut 4800 room .24 delay .18' },
+    hand: { name: 'open', notes: ['[~ x]*4'], fx: 'decay .17 pan .2' },
+    line: { name: 'pluck', type: 'arp', arp: ['updown 16', 'up 16', '"{0 1 2 3 2 1}%16"'], fx: 'decay .13 room .16 delay .16 width .8', sweep: [1200, 7280, 16] },
+    note: '146 BPM. Hoover à chute de hauteur, accords plaqués en syncope et retour franc après la montée.',
+    prompt: 'Mineur, quatre accords chantables et hoover sur le motif. ',
+    art: { thesis: 'Un gros timbre, une phrase simple. Le hoover laisse toujours deux mesures vides.', keys: 'roll steps space tide echo pulse clip', call: '036a', answer: '046c', contour: [1, 1, 2, 3, 0, 2, 3, 1] }
+  },
+  bleepTek: {
+    family: 'techno', label: 'Techno · bleep', short: 'Bleep', city: 'Sheffield',
+    bpm: 122, mode: 'minor', root: 'a#', swing: 0.22, duck: 0.2, blend: 'dubplate',
+    form: FORMS.club, parts: clubParts, visu: ['orbite bleu', 'damier glacier', 'ondes lime'],
+    gains: [0.839, 0.931, 1.24, 0.827, 0.41, 1.052, 0.968, 0.585],
+    titles: 'Five Tones|Test Signal|Speaker Cone|Steel City|Low Frequency|Blues Party|Tone Generator|Coal Yard|Sub Level|Cassette|Pinned Meter|Telephone',
+    roots: [0, 0, 3, 5, 4, 6], hook: { n: [5, 5], from: [0, 2, 4, 7], moves: [2, -2, 1, -1, 3, -3] },
+    kick: { masks: ['048c', '048 bc', '048c', '04 7ac'], fx: 'punch .74', tail: 2, fills: ['none', 'cut', 'double'] },
+    clap: { name: 'clap', mask: '4c', ghost: 'e', fx: 'decay .16 room .06' },
+    hat: { masks: ['02 5 8ae', '2 46 9ce'], ghost: '37bf', fx: 'cut 12000 decay .05', beat: [0.7, 0.6, 1, 0.6] },
+    bass: { type: 'sub', pool: '0367abd', n: [3, 5], moves: [0, 0, 2, 4, -1], fx: 'gate .92 reso 0', sweep: [160, 260, 32], floor: 28 },
+    harm: { name: 'haze', type: 'pad', low: 52, tones: [0, 2, 4], fx: 'width .7 room .25', sweep: [600, 1300, 32] },
+    theme: { name: 'ping', low: 69, bars: '0145', gate: 1, fx: 'decay .16 color .1 delay .16 room .08 cut 5200' },
+    hand: { name: 'cow', notes: ['x(3,16,3)', '{x ~ ~ x ~ ~ ~ x}%16', 'x(5,16,2)'], fx: 'decay .09 pan .3 cut 4800' },
+    line: { name: 'wood', type: 'walk', low: 57, hits: 'x(5,16,<3 6>)', range: 5, loop: 2, fx: 'decay .14 room .12 pan -.26' },
+    note: '122 BPM. Sub en vedette, cinq bips et une 909 syncopée. Beaucoup de vide entre les trois.',
+    prompt: 'Mineur, exactement cinq bips, sub grave et batterie sèche. ',
+    art: { thesis: 'Les cinq bips parlent avec la batterie. Le sub répond quand ils se taisent.', keys: 'holes pulse turn ghost steps clip echo', call: '0369c', answer: '24ace', contour: [0, 1, 1, 2, 0, 1, 2, 0] }
+  },
+  techSoul: {
+    family: 'techno', label: 'Techno · hi-tech soul', short: 'Hi-tech soul', city: 'Detroit',
+    bpm: 130, mode: 'dorian', root: 'c', swing: 0.24, duck: 0.26, blend: 'piano',
+    form: FORMS.club, parts: clubParts, visu: ['ondes ambre', 'kaleido bleu', 'orbite rose'],
+    gains: [0.821, 0.679, 1.242, 0.595, 0.805, 1.027, 0.337, 0.798],
+    titles: 'Woodward|Belle Isle|String Section|Solar Wind|Second City|Motor Jazz|Open Window|Promise|Blue Hour|River Light|Grand Boulevard|Tomorrow',
+    roots: [0, 3, 4, 2, 6, 1], hook: { n: [4, 6], from: [2, 4, 6, 7], moves: [1, -1, 2, -2, 3] },
+    kick: { masks: ['048c'], fx: 'punch .66', tail: 2, fills: ['none', 'cut', 'double'] },
+    clap: { name: 'snare', mask: '4c', ghost: '7f', fx: 'decay .16 room .12' },
+    hat: { masks: ['02 4 68a ce', '0236 8abe'], ghost: '13579bdf', fx: 'cut 11500 decay .055', beat: [0.6, 0.4, 1, 0.55] },
+    bass: { type: 'riff', follow: true, pool: '0235679abe', n: [5, 7], moves: [0, 4, 6, 7, 2], fx: 'gate .75 reso 1', sweep: [380, 720, 32], floor: 31 },
+    harm: { name: 'keys', type: 'stab', low: 52, tones: [0, 2, 4, 6, 8], n: 3, fx: 'decay .3 room .16', sweep: [2600, 5200, 32] },
+    theme: { name: 'satin', low: 62, bars: '01 45', gate: 4, follow: true, fx: 'decay .7 width .8 room .35 cut 4200' },
+    hand: { name: 'conga', notes: ['{x ~ x x ~ x ~ x}%16', '{x ~ ~ x x ~ x ~}%16', 'x(7,16,2)'], fx: 'pan .3 room .1 every 4 rev' },
+    line: { name: 'pluck', type: 'arp', arp: ['updown 16', '"[0 2 3 1]*4"', 'down 16'], fx: 'decay .16 room .2 delay .24 width .6', sweep: [1600, 6240, 32] },
+    note: '130 BPM. Accords de neuvième plaqués, cordes au-dessus et 909 qui roule en doubles croches.',
+    prompt: 'Dorien, accords riches et mélodie de cordes. ',
+    art: { thesis: 'Quatre accords suffisent. Les cordes tiennent la tension pendant que le piano se déplace.', keys: 'strum ghost steps space tide dust echo', call: '036a', answer: '28c', contour: [0, 1, 2, 2, 0, 2, 2, 0] }
+  },
+  gabberTek: {
+    family: 'techno', label: 'Hardcore · gabber', short: 'Gabber', city: 'Rotterdam',
+    bpm: 174, mode: 'minor', root: 'f', swing: 0, duck: 0.7, blend: 'drop', build: 'roll',
+    form: FORMS.club, parts: clubParts, visu: ['flux rouge', 'damier jaune', 'kaleido rouge'],
+    gains: [0.951, 0.465, 0.892, 0.92, 0.268, 0.702, 0.808, 0.713],
+    titles: 'Harbour|Kop|Square Wave|North Side|Energy Hall|Shaved|Container|Terror Line|Maas|Stamp|Sportswear|Never Sleep',
+    roots: [0, 0, 5, 6, 1, 3], hook: { n: [4, 5], from: [0, 2, 4, 7], moves: [0, 1, -1, 2, -2, 3] },
+    kick: { masks: ['048c', '048c', '048c', '048ce'], fx: 'punch .95 dist .9', tail: 3.1, fills: ['triple', 'double', 'stop', 'triple'] },
+    clap: { name: 'clap', mask: '4c', ghost: '', fx: 'dist .3 decay .14' },
+    hat: { masks: ['26ae'], ghost: '', fx: 'cut 9500 decay .06', beat: [0.5, 0.5, 1, 0.5] },
+    bass: { type: 'offbeat', fx: 'gate .7 dist .5 reso 3', sweep: [300, 700, 16], floor: 29 },
+    harm: { name: 'stab', type: 'stab', low: 55, tones: [0, 2, 4], n: 4, fx: 'decay .14 dist .25 room .16', sweep: [1600, 4800, 16] },
+    theme: { name: 'lead', low: 57, bars: '0145', gate: 2, fx: 'hoover 1 cut 5200 room .2 dist .12' },
+    hand: { name: 'open', notes: ['[~ x]*4'], fx: 'decay .1 pan .18' },
+    line: { name: 'acid', type: 'acid', low: 48, n: [9, 12], pool: [0, 0, 2, 4, 7, 7], fx: 'reso 13 dist .5', sweep: [500, 3120, 16] },
+    note: '174 BPM. Le kick 909 saturé jusqu’au carré porte la note. Hoover et accords entrent par blocs de huit mesures.',
+    prompt: 'Mineur, motif simple de quatre ou cinq notes, énergie 5. ',
+    art: { thesis: 'Le kick est l’instrument principal. Tout le reste reste court et lisible au-dessus.', keys: 'roll clip pulse steps tide breath', call: '046', answer: '24ac', contour: [1, 2, 2, 3, 0, 2, 3, 1] }
+  },
+  goaTrance: {
+    family: 'psy', label: 'Psytrance · Goa', short: 'Goa', city: 'Goa, années 90',
+    bpm: 140, mode: 'hijaz', root: 'a', swing: 0, duck: 0.2, blend: 'long',
+    form: FORMS.goa, parts: psyParts, visu: ['kaleido ambre', 'orbite jaune', 'flux rose'],
+    gains: [0.84, 0.746, 0.937, 0.684, 0.183, 0.376, 0.302, 0.915],
+    titles: 'Anjuna Sunrise|Third Serpent|Banyan|Saffron|Moon Tide|Astral Ferry|Hill Top|Copper Temple|Disco Valley|Night Market|Solar Monk|Last Monsoon',
+    roots: [0, 0, 1, 3, 6, 5], hook: { n: [5, 7], from: [0, 4, 7], moves: [0, 0, 1, -1, 1, -1, 2] },
+    kick: { masks: ['048c'], fx: 'punch .78', tail: 1.7, fills: ['none', 'cut', 'none'] },
+    clap: { name: 'clap', mask: '4c', ghost: '', fx: 'room .12 decay .16' },
+    hat: { masks: ['26ae'], ghost: '048c', fx: 'cut 11000 decay .06', beat: [0.45, 0.3, 1, 0.3] },
+    bass: { type: 'gallop', fx: 'psy .8 gate .92 reso 5', sweep: [520, 1150, 32], floor: 31 },
+    harm: { name: 'reel', type: 'pad', low: 52, tones: [0, 4], fx: 'width .8 room .4', sweep: [1100, 2900, 32] },
+    theme: { name: 'lead', type: 'sequence', low: 64, bars: '0123 4567', gate: 1, follow: true, slide: true, fx: 'decay .16 reso 6 width .25 room .2 delay .3 pan .04', sweep: [900, 4940, 16] },
+    hand: { name: 'conga', notes: ['x(7,16,2)', 'x(5,16,<1 3>)', '{x ~ ~ x ~ x}%16'], fx: 'pan .28 room .15' },
+    line: { name: 'acid', type: 'goa', low: 50, fx: 'reso 14 dist .14 delay .2 pan -.25', sweep: [380, 2470, 16] },
+    note: '140 BPM, phrygien dominant. Deux séquences en doubles croches, la seconde dans les trous de la première. Pas de montée ni de chute.',
+    prompt: 'Mode hijaz, notes répétées autour de la tonique et de la seconde bémol. ',
+    art: { thesis: 'Le filtre raconte plus que les notes. Faire revenir la seconde bémol, puis la résoudre.', keys: 'ghost steps tide walk space echo drift', call: '0236 8a', answer: '0346 9c', contour: [0, 1, 2, 2, 1, 2, 2, 0] }
+  },
+  fullOn: {
+    family: 'psy', label: 'Psytrance · full-on', short: 'Full-on', city: 'Matin de festival',
+    bpm: 145, mode: 'minor', root: 'g', swing: 0, duck: 0.16, blend: 'long', build: 'roll',
+    form: FORMS.psy, parts: psyParts, visu: ['flux jaune', 'kaleido lime', 'tunnel ambre'],
+    gains: [0.911, 0.742, 1.25, 0.664, 0.437, 0.481, 0.665, 0.534],
+    titles: 'Daylight Savings|Golden Gate|First Ray|Desert Bloom|High Noon|Open Sky|Sun Drum|Carmel|Clear Water|Salt Flats|Heatwave|Horizon Line',
+    roots: songful, hook: { n: [4, 6], from: [2, 4, 7], moves: [1, -1, 2, -2, 0, 3] },
+    kick: { masks: ['048c'], fx: 'punch .9', tail: 1.45, fills: ['cut', 'cut', 'stop', 'none'] },
+    clap: { name: 'clap', mask: '4c', ghost: '', fx: 'room .1 decay .15' },
+    hat: { masks: ['26ae'], ghost: '13579bdf', fx: 'cut 12500 decay .05', beat: [0.4, 0.34, 1, 0.34] },
+    bass: { type: 'roll', fx: 'psy .9 gate .84 reso 4', sweep: [750, 1150, 16], floor: 31, climb: true },
+    harm: { name: 'satin', type: 'pad', low: 55, tones: [0, 2, 4], fx: 'width .9 room .4', sweep: [1200, 4200, 32] },
+    theme: { name: 'lead', low: 64, bars: '0123 4567', gate: 2, follow: true, slide: true, fx: 'decay .3 reso 3 width .5 room .28 delay .3', sweep: [1600, 6760, 16] },
+    hand: { name: 'open', notes: ['[~ x]*4'], fx: 'decay .13 pan .2' },
+    line: { name: 'fm', type: 'arp', arp: ['updown 16', 'up 16', '"{0 1 2 3 1 2}%16"'], fx: 'squelch .5 decay .07 color .62 room .16 delay .2 pan -.18' },
+    note: '145 BPM. Kick puis trois doubles croches de basse identiques. Mélodie ouverte, deux phrases qui se répondent, retour après un silence.',
+    prompt: 'Mineur lumineux, mélodies de quatre à six notes. ',
+    art: { thesis: 'La basse ne bouge pas, la mélodie monte. Doubler la phrase à l’octave seulement au sommet.', keys: 'space steps tide echo roll ghost dust', call: '0368b', answer: '046ac', contour: [0, 1, 2, 3, 0, 2, 3, 0] }
+  },
+  progPsy: {
+    family: 'psy', label: 'Psytrance · progressive', short: 'Progressive', city: 'Europe',
+    bpm: 137, mode: 'minor', root: 'f', swing: 0.04, duck: 0.22, blend: 'dub',
+    form: FORMS.psy, parts: psyParts, visu: ['ondes glacier', 'orbite bleu', 'flux glacier'],
+    gains: [0.933, 0.738, 1.062, 0.845, 0.387, 0.689, 0.76, 0.417],
+    titles: 'Slow Reveal|Northern Line|Inner Garden|Long Wave|Copenhagen|Arc|Second Nature|Meridian|Lucid|Perpetual|Open Circuit|Evening Plane',
+    roots: [0, 0, 5, 3, 6, 2], hook: { n: [2, 4], from: [0, 4, 7], moves: [1, -1, 2, -2, 0] },
+    kick: { masks: ['048c'], fx: 'punch .76', tail: 1.7, fills: ['none', 'cut', 'none'] },
+    clap: { name: 'clap', mask: '4c', ghost: '', fx: 'room .16 decay .17' },
+    hat: { masks: ['26ae'], ghost: '37bf', fx: 'cut 10400 decay .055', beat: [0.4, 0.3, 1, 0.42] },
+    bass: { type: 'roll', fx: 'psy .7 gate .9 reso 3', sweep: [420, 800, 32], floor: 29 },
+    harm: { name: 'pad', type: 'pad', low: 53, tones: [0, 2, 4], fx: 'room .45', sweep: [600, 2200, 64] },
+    theme: { name: 'pluck', low: 62, bars: '0 2 4 67', gate: 2, fx: 'decay .3 room .35 delay .4 width .7 cut 4200' },
+    hand: { name: 'rim', notes: ['x(3,16,3)', 'x(5,16,<2 6>)', '{~ ~ x ~ ~ x}%16'], fx: 'pan .3 room .22 delay .2' },
+    line: { name: 'fm', type: 'poly', low: 55, lens: [6, 10, 12], fill: 0.6, pool: [0, 0, 4, 2, 7], fx: 'squelch .35 decay .08 color .4 room .2 delay .22 pan -.24' },
+    note: '137 BPM. Les éléments apparaissent puis se transforment sur de longs arcs. Basse ronde, thème bref, filtres sur 64 mesures.',
+    prompt: 'Mineur, thème bref et longues transitions. ',
+    art: { thesis: 'Faire entrer les éléments sans les annoncer. Une seule idée mélodique pour tout le titre.', keys: 'tide drift space echo walk holes veil', call: '06b', answer: '38c', contour: [0, 1, 1, 2, 0, 1, 2, 0] }
+  },
+  offbeatPsy: {
+    family: 'psy', label: 'Psytrance · offbeat', short: 'Offbeat', city: 'Hambourg',
+    bpm: 138, mode: 'minor', root: 'g#', swing: 0.06, duck: 0.3, blend: 'swap', build: 'roll',
+    form: FORMS.psy, parts: psyParts, visu: ['damier jaune', 'kaleido rose', 'orbite lime'],
+    gains: [0.867, 0.709, 1.062, 0.663, 0.283, 1.205, 0.716, 0.59],
+    titles: 'One Between|Harbour Light|Bounce|Elbe|Rubber Sole|Sunday Field|Trampoline|Fairground|Good Weather|Left Right|Playground|Encore',
+    roots: [0, 5, 3, 6, 0, 2], hook: { n: [4, 6], from: [0, 2, 4, 7], moves: [0, 1, -1, 2, -2] },
+    kick: { masks: ['048c'], fx: 'punch .84', tail: 1.8, fills: ['cut', 'stop', 'double'] },
+    clap: { name: 'clap', mask: '4c', ghost: '', fx: 'room .12 decay .18' },
+    hat: { masks: ['26ae'], ghost: '37bf', fx: 'cut 11500 decay .055', beat: [0.4, 0.3, 1, 0.5] },
+    bass: { type: 'offbeat', follow: true, fx: 'psy 1 decay .16 gate .95 reso 5 dist .08', sweep: [700, 1500, 16], floor: 32 },
+    harm: { name: 'stab', type: 'gate', low: 55, tones: [0, 2, 4], fx: 'decay .1 room .24', sweep: [1100, 3600, 16] },
+    theme: { name: 'vowel', low: 60, bars: '01 45', gate: 1, follow: true, fx: 'decay .13 color .6 room .18 delay .22' },
+    hand: { name: 'open', notes: ['[~ x]*4'], fx: 'decay .12 pan .2' },
+    line: { name: 'fm', type: 'walk', low: 57, hits: 'x(7,16,<1 3>)', range: 7, loop: 2, fx: 'squelch .6 decay .09 color .55 room .14 pan -.22' },
+    note: '138 BPM. Une seule basse entre deux kicks. Voix découpées, accords hachés et beaucoup de rebond.',
+    prompt: 'Mineur, motifs découpés et rebondissants. ',
+    art: { thesis: 'Le rebond vient du vide après la basse. Garder cette place libre.', keys: 'clip pulse space steps roll tide echo', call: '0357', answer: '046a', contour: [0, 1, 2, 3, 0, 2, 2, 0] }
+  },
+  twilightPsy: {
+    family: 'psy', label: 'Psytrance · twilight', short: 'Twilight', city: 'Afrique du Sud',
+    bpm: 147, mode: 'harmonic', root: 'e', swing: 0, duck: 0.16, blend: 'long', build: 'roll',
+    form: FORMS.psy, parts: nightParts, visu: ['tunnel bleu', 'flux rouge', 'moire rose'],
+    gains: [0.905, 0.521, 1.263, 0.703, 0.242, 0.624, 0.718, 0.74],
+    titles: 'Table Mountain|Blue Hour|Jackal|Karoo Night|Long Shadow|Ember Road|Nocturne|Cape Wind|Velvet Claw|Before Light|Witch Hazel|South Pass',
+    roots: [0, 0, 1, 5, 3, 6], hook: { n: [4, 6], from: [0, 4, 7], moves: [0, 1, -1, 2, -2, 4] },
+    kick: { masks: ['048c'], fx: 'punch .9 dist .06', tail: 1.42, fills: ['stop', 'cut', 'none'] },
+    clap: { name: 'snare', mask: '4c', ghost: '', fx: 'decay .12 room .1 cut 9000' },
+    hat: { masks: ['26ae'], ghost: '13579bdf', fx: 'cut 11500 decay .045', beat: [0.4, 0.36, 1, 0.36] },
+    bass: { type: 'roll', fx: 'psy 1 gate .84 reso 7 dist .1', sweep: [640, 1500, 16], floor: 28, climb: true },
+    harm: { name: 'oxide', type: 'pad', low: 52, tones: [0, 2, 4], fx: 'decay 1.4 room .4', sweep: [700, 2400, 32] },
+    theme: { name: 'lead', low: 60, bars: '01 3 45 7', gate: 1, slide: true, fx: 'decay .17 reso 9 dist .15 room .18 delay .22', sweep: [900, 4680, 16] },
+    hand: { name: 'open', notes: ['[~ x]*4', '[~ x ~ ~] [~ ~ x ~] [~ x ~ ~] [~ ~ x ~]'], fx: 'decay .1 pan .22' },
+    line: { name: 'fm', type: 'walk', low: 52, hits: 'x(9,16,<0 5>)', range: 8, loop: 2, fx: 'squelch .85 decay .07 color .48 room .12 delay .14 pan -.26' },
+    note: '147 BPM. Basse plus grave et plus sombre que le full-on, riffs accrocheurs en mineur harmonique.',
+    prompt: 'Mineur harmonique, riffs courts, sombres mais dansants. ',
+    art: { thesis: 'Un riff accrocheur sur une basse sombre. Poser la question avant la fin de la nuit.', keys: 'steps ghost roll clip tide drift echo', call: '0268b', answer: '0357c', contour: [0, 1, 2, 2, 0, 2, 3, 0] }
+  },
+  forestPsy: {
+    family: 'psy', label: 'Psytrance · forest', short: 'Forest', city: 'Scandinavie',
+    bpm: 150, mode: 'phrygian', root: 'f', swing: 0, duck: 0.14, blend: 'dub',
+    form: FORMS.dark, parts: nightParts, visu: ['moire lime', 'ondes lime', 'kaleido glacier'],
+    gains: [0.745, 1.3, 1.312, 0.851, 0.584, 0.312, 0.381, 0.445],
+    titles: 'Root System|Wet Bark|Owl Hours|Lichen|Under Ferns|Spore|Peat|Night Insects|Crooked Pine|Hollow Log|Moss Circle|Rain on Leaves',
+    roots: [0, 0, 1, 3, 5, 4], hook: { n: [3, 5], from: [0, 3, 7], moves: [1, -1, 2, -2, 4, -4] },
+    kick: { masks: ['048c'], fx: 'punch .6', tail: 1.35, fills: ['none', 'cut', 'none'] },
+    clap: { name: 'rim', mask: '6e', ghost: '39', fx: 'color .7 room .28 pan -.3 delay .12' },
+    hat: { masks: ['26ae', '2 6 9 e'], ghost: '37bf', fx: 'cut 7800 decay .04', beat: [0.4, 0.3, 1, 0.4] },
+    bass: { type: 'roll', fx: 'psy .6 decay .058 gate .8 reso 3', sweep: [420, 720, 32], floor: 29 },
+    harm: { name: 'haze', type: 'pad', low: 50, tones: [0, 1, 4], fx: 'width 1 room .55', sweep: [400, 1300, 64] },
+    theme: { name: 'wood', low: 58, bars: '2 5 7', gate: 2, fx: 'decay .3 room .45 delay .38 pan .25' },
+    hand: { name: 'conga', notes: ['{x ~ ~ x ~ ~ x ~ x ~ ~}%16', 'x(7,16,<0 3 5>)', '{~ x ~ ~ x x ~}%16'], fx: 'tune 4 decay .08 room .3 pan .3 iter 8' },
+    line: { name: 'fm', type: 'walk', low: 55, hits: 'x(11,16,<0 3 7>)', range: 11, loop: 4, fx: 'squelch 1 decay .045 color .3..0.8/8:rand room .3 delay .24 pan rand sometimes mute' },
+    note: '150 BPM. Kick discret, basse très courte et textures organiques découpées en très petits fragments. Peu de coupures.',
+    prompt: 'Phrygien, mélodie rare, texture et percussion de bois. ',
+    art: { thesis: 'La forêt bruisse autour d’un kick discret. Aucune voix ne reste assez longtemps pour devenir un refrain.', keys: 'drift holes walk space dust veil echo ghost', call: '28b', answer: '5d', contour: [0, 1, 1, 2, 1, 1, 2, 0] }
+  },
+  darkPsy: {
+    family: 'psy', label: 'Psytrance · darkpsy', short: 'Darkpsy', city: 'Russie et Allemagne',
+    bpm: 154, mode: 'locrian', root: 'f#', swing: 0, duck: 0.14, blend: 'splice',
+    form: FORMS.dark, parts: nightParts, visu: ['tunnel rouge', 'moire bleu', 'damier rouge'],
+    gains: [0.872, 0.683, 1.5, 0.762, 0.158, 0.407, 0.466, 0.696],
+    titles: 'Black Milk|Cellar Door|Nerve|Ninth Floor|Wrong Voice|Static Choir|Tooth|Cold Storage|Thin Walls|Parasite|Witness|No Reflection',
+    roots: [0, 0, 1, 4, 3, 1], hook: { n: [3, 5], from: [0, 4, 6], moves: [1, -1, 4, -4, 0, 3] },
+    kick: { masks: ['048c'], fx: 'punch .88 dist .12', tail: 1.35, fills: ['stop', 'double', 'cut'] },
+    clap: { name: 'snare', mask: 'c', ghost: '6', fx: 'decay .1 dist .2 room .16 cut 6500' },
+    hat: { masks: ['26ae'], ghost: '13579bdf', fx: 'cut 9000 decay .035', beat: [0.5, 0.4, 1, 0.4] },
+    bass: { type: 'roll', fx: 'psy 1 decay .062 gate .82 reso 8 dist .2', sweep: [500, 1500, 16], floor: 28 },
+    harm: { name: 'oxide', type: 'pad', low: 49, tones: [0, 1, 4], fx: 'decay 1.5 color .9 room .5 dist .12', sweep: [380, 1500, 32] },
+    theme: { name: 'throat', low: 46, bars: '1 4 6', gate: 3, fx: 'color .75 cut 760 decay .4 dist .25 room .35 delay .25' },
+    hand: { name: 'tom', notes: ['{x ~ ~ x x ~ ~}%16', 'x(5,16,<2 7>)', '{~ ~ x ~ x}%16'], fx: 'tune 5 decay .05 dist .2 pan .3' },
+    line: { name: 'fm', type: 'walk', low: 46, hits: 'x(11,16,<0 2>)', range: 13, loop: 2, fx: 'squelch 1 decay .05 color .2..0.9/4:rand dist .2 room .14 pan rand every 4 rev' },
+    note: '154 BPM. Dissonances de seconde et de quinte diminuée, basse résonante et voix déformées. La tension ne se résout pas.',
+    prompt: 'Locrien, dissonance, énergie haute et peu de mélodie. ',
+    art: { thesis: 'Ne jamais confirmer ce que l’oreille croit reconnaître. Changer la texture, garder la course.', keys: 'clip turn dust drift steps holes space', call: '15a', answer: '3bd', contour: [1, 1, 2, 2, 0, 2, 2, 1] }
+  },
+  hiTechPsy: {
+    family: 'psy', label: 'Psytrance · hi-tech', short: 'Hi-tech', city: 'Très rapide',
+    bpm: 188, mode: 'phrygian', root: 'g', swing: 0, duck: 0.1, blend: 'splice',
+    form: FORMS.dark, parts: psyParts, visu: ['flux glacier', 'damier lime', 'tunnel lime'],
+    gains: [0.982, 0.643, 1.024, 0.772, 0.325, 1.5, 0.929, 0.609],
+    titles: 'Clock Error|Microchip|Nanosecond|Buffer|Hyperlink|Glass Bug|Packet Loss|Turbine|Zero Latency|Pixel Rain|Overclock|Segfault',
+    roots: [0, 0, 1, 5, 6, 3], hook: { n: [5, 7], from: [0, 4, 7], moves: [0, 1, -1, 2, -2, 7, -7] },
+    kick: { masks: ['048c'], fx: 'punch .95', tail: 1.3, fills: ['stop', 'triple', 'double'] },
+    clap: { name: 'snare', mask: '4c', ghost: '', fx: 'decay .07 cut 9500' },
+    hat: { masks: ['26ae'], ghost: '', fx: 'cut 12500 decay .032', beat: [0.5, 0.4, 1, 0.4] },
+    bass: { type: 'roll', fx: 'psy 1 decay .05 gate .82 reso 5', sweep: [900, 2000, 16], floor: 31 },
+    harm: { name: 'prism', type: 'gate', low: 55, tones: [0, 2, 4], fx: 'decay .07 room .2 width .9', sweep: [1300, 4800, 16] },
+    theme: { name: 'zap', low: 60, bars: '0 2 45 7', gate: 1, fx: 'decay .07 color .7 room .12 delay .16 width .8' },
+    hand: { name: 'open', notes: ['[~ x]*4', '[~ x]*2 [~ x ~ x] [~ x]'], fx: 'decay .055 pan .2' },
+    line: { name: 'fm', type: 'walk', low: 57, hits: 'x(13,16,<0 3>)', range: 14, loop: 2, fx: 'squelch .9 decay .034 color .3..1/4:rand room .1 pan rand rarely ply' },
+    note: '188 BPM. Basse et kick très courts, glitchs accordés et relances brutales. Tout est quantifié.',
+    prompt: 'Phrygien, notes très courtes, énergie 4 ou 5. ',
+    art: { thesis: 'À cette vitesse, une phrase compte huit mesures. Des gestes nets, des silences nets.', keys: 'clip roll dust turn steps space pulse', call: '0248', answer: '37bd', contour: [1, 1, 2, 2, 0, 2, 3, 1] }
+  },
+  psycore: {
+    family: 'psy', label: 'Psytrance · psycore', short: 'Psycore', city: 'Au-delà de 200',
+    bpm: 212, mode: 'locrian', root: 'f', swing: 0, duck: 0.08, blend: 'drop',
+    form: FORMS.dark, parts: nightParts, visu: ['flux blanc', 'damier blanc', 'kaleido rouge'],
+    gains: [1.066, 0.749, 1.134, 0.921, 0.934, 1.31, 0.578, 0.807],
+    titles: 'Fever|Two Hundred|Skull Garden|Swarm|Red Shift|Vortex|Insomnia|Pulse Field|Black Salt|Razor Moth|White Noise|Event Horizon',
+    roots: [0, 0, 1, 4, 5, 3], hook: { n: [3, 5], from: [0, 4, 7], moves: [1, -1, 3, -3, 4] },
+    kick: { masks: ['048c'], fx: 'punch .7', tail: 1.25, fills: ['stop', 'cut', 'none'] },
+    clap: { name: 'rim', mask: 'c', ghost: '', fx: 'room .2 pan -.2' },
+    hat: { masks: ['26ae', '2a'], ghost: '', fx: 'cut 9500 decay .028', beat: [0.5, 0.4, 1, 0.4] },
+    bass: { type: 'roll', fx: 'psy .9 decay .045 gate .8 reso 3', sweep: [600, 1300, 16], floor: 29 },
+    harm: { name: 'haze', type: 'pad', low: 49, tones: [0, 1, 4], fx: 'width 1 room .6', sweep: [350, 1400, 32] },
+    theme: { name: 'wire', low: 55, bars: '0 3 5', gate: 4, fx: 'decay .3 color .9 room .45 delay .3' },
+    hand: { name: 'tom', notes: ['{x ~ ~ ~ x ~ ~}%16', 'x(3,16,<3 6>)', '{~ x ~ ~ ~}%16'], fx: 'tune 6 decay .04 pan .3 room .16' },
+    line: { name: 'fm', type: 'walk', low: 50, hits: 'x(11,16,<0 5>)', range: 14, loop: 4, fx: 'squelch 1 decay .032 color .2..1/4:rand dist .15 room .22 pan rand' },
+    note: '212 BPM. Basse sur une seule hauteur, peu de percussion et nappes réverbérées qui tournent lentement au-dessus.',
+    prompt: 'Locrien, basse sur une note, nappes longues et énergie 5. ',
+    art: { thesis: 'La vitesse devient une surface continue. Poser dessus des gestes lents.', keys: 'space veil drift clip tide holes echo', call: '0a', answer: '6', contour: [1, 1, 2, 2, 0, 2, 2, 0] }
+  },
+  zenonPsy: {
+    family: 'psy', label: 'Psytrance · zenonesque', short: 'Zenonesque', city: 'Australie',
+    bpm: 133, mode: 'dorian', root: 'e', swing: 0.2, duck: 0.28, blend: 'dubplate',
+    form: FORMS.loop, parts: loopParts, visu: ['orbite glacier', 'moire bleu', 'damier bleu'],
+    gains: [0.951, 0.711, 1.115, 0.707, 0.23, 0.706, 0.397, 0.557],
+    titles: 'Dry Creek|Clockwork|Low Scrub|Crooked Funk|Ironbark|Night Lizard|Salt Pan|Double Helix|Magpie|Red Dirt|Soft Machine|Ghost Gum',
+    roots: [0, 0, 3, 6, 1, 4], hook: { n: [3, 5], from: [0, 2, 4], moves: [1, -1, 2, 3, -3] },
+    kick: { masks: ['048c'], fx: 'punch .62', tail: 1.8, fills: ['none', 'cut', 'none'] },
+    clap: { name: 'snare', mask: '4c', ghost: '7a', fx: 'decay .09 room .14 cut 7200' },
+    hat: { masks: ['2 6 9 ae', '26 bce'], ghost: '3', fx: 'cut 9800 decay .04', beat: [0.6, 0.5, 1, 0.7] },
+    bass: { type: 'riff', pool: '1235679abdef', n: [6, 8], moves: [0, 0, 0, 2, 6, 7], fx: 'psy .7 gate .9 reso 5 decay .11', sweep: [380, 900, 32], floor: 28 },
+    harm: { name: 'dub', type: 'stab', low: 52, tones: [0, 2, 4, 6], n: 2, fx: 'room .32 delay .34 width .8', sweep: [600, 2100, 32] },
+    theme: { name: 'clav', low: 55, bars: '1 3 5 67', gate: 1, fx: 'decay .16 color .6 room .18 delay .22 cut 3000' },
+    hand: { name: 'conga', notes: ['{x ~ ~ x ~ x ~ ~ x ~}%16', 'x(5,16,<3 6>)', '{~ x ~ x x ~ ~}%16'], fx: 'decay .1 pan .3 room .16 every 4 rev' },
+    line: { name: 'fm', type: 'walk', low: 52, hits: 'x(5,16,<2 5 7>)', range: 8, loop: 4, fx: 'squelch .7 decay .08 color .25..0.7/8:walk room .26 delay .22 pan -.26 sometimes mute' },
+    note: '133 BPM. Syncopes souples, détails discrets et une phrase qui change un peu à chaque retour.',
+    prompt: 'Dorien, syncopes et petites variations. Énergie 2 ou 3. ',
+    art: { thesis: 'Le psychédélisme se cache dans le groove. Varier une note plutôt que d’ajouter une piste.', keys: 'holes drift turn dust ghost echo clip steps', call: '27b', answer: '16ad', contour: [0, 1, 1, 1, 0, 1, 2, 0] }
+  },
+  suomiPsy: {
+    family: 'psy', label: 'Psytrance · suomisaundi', short: 'Suomisaundi', city: 'Finlande',
+    bpm: 142, mode: 'dorian', root: 'a', swing: 0.18, duck: 0.12, blend: 'splice',
+    form: FORMS.goa, parts: nightParts, visu: ['kaleido lime', 'damier rose', 'orbite jaune'],
+    gains: [0.841, 0.62, 1.014, 0.875, 0.163, 1.5, 0.832, 0.676],
+    titles: 'Sauna Break|Rubber Duck|Moose Crossing|Arcade|Midsummer|Wrong Button|Lake Disco|Funky Reindeer|Pocket Comet|Cardboard UFO|Salmiakki|Garage Rocket',
+    roots: [0, 3, 4, 6, 1, 0], hook: { n: [5, 7], from: [0, 2, 4, 7], moves: [1, -1, 2, -2, 4, -5, 3] },
+    kick: { masks: ['048c'], fx: 'punch .72', tail: 2, fills: ['double', 'stop', 'triple', 'cut'] },
+    clap: { name: 'snare', mask: '4c', ghost: 'bf', fx: 'decay .13 room .1' },
+    hat: { masks: ['0236 8abe', '26 9ace'], ghost: '5d', fx: 'cut 10800 decay .05', beat: [0.6, 0.5, 1, 0.6] },
+    bass: { type: 'riff', pool: '0235678abdef', n: [7, 10], moves: [0, 0, 7, 4, 6, 2, 3], fx: 'gate .8 reso 9 attack .012', sweep: [360, 1000, 8], floor: 31 },
+    harm: { name: 'clav', type: 'stab', low: 52, tones: [0, 2, 6], n: 4, fx: 'decay .14 color .7 width .6 room .08', sweep: [1800, 4200, 8] },
+    theme: { name: 'brass', low: 57, bars: '01 3 5 67', gate: 2, follow: true, fx: 'decay .22 color .6 room .16 delay .18 cut 3200' },
+    hand: { name: 'cow', notes: ['{x ~ x ~ ~ x ~}%16', 'x(5,16,<2 3>)', '{~ ~ x x ~}%16'], fx: 'decay .1 pan .32 cut 5400' },
+    line: { name: 'acid', type: 'acid', low: 48, n: [9, 12], pool: [0, 0, 2, 4, 5, 7, 9], fx: 'reso 16 dist .15 delay .18 pan -.25 rarely up', sweep: [300, 2860, 8] },
+    note: '142 BPM. Basse funk qui chevauche volontairement le kick, 303 élastique, cuivres et surprises. Peu de règles.',
+    prompt: 'Dorien, mélodies bondissantes, contrastes fréquents. ',
+    art: { thesis: 'Prendre la route de côté. Une idée drôle, bien placée, puis la suivante.', keys: 'turn clip ghost steps roll dust answer', call: '0357a', answer: '246bd', contour: [1, 1, 2, 1, 2, 2, 2, 1] }
+  },
+  psychill: {
+    family: 'psy', label: 'Psytrance · psychill', short: 'Psychill', city: 'Après la fête',
+    bpm: 94, mode: 'minor', root: 'd', swing: 0.12, duck: 0.22, blend: 'dub',
+    form: FORMS.slow, parts: slowParts, visu: ['ondes glacier', 'orbite bleu', 'moire rose'],
+    gains: [1.064, 1.162, 1.287, 0.683, 0.487, 0.405, 0.315, 0.568],
+    titles: 'Derived Light|Tea Garden|Slow Planet|Breathing Room|Coral|Kelp|Far Village|Low Gravity|Morning Fog|Ocean Floor|Paper Boat|Stillness',
+    roots: [0, 5, 3, 6, 2, 4], hook: { n: [3, 5], from: [2, 4, 7], moves: [1, -1, 2, -2, 3] },
+    kick: { masks: ['0 8', '0 7a', '0 8', '0 3 8'], fx: 'punch .42', tail: 1.8, fills: ['none'] },
+    clap: { name: 'rim', mask: '4c', ghost: 'e', fx: 'color .4 room .4 delay .24' },
+    hat: { masks: ['26ae'], ghost: '37bf', fx: 'cut 7600 decay .07', beat: [0.4, 0.3, 1, 0.5] },
+    bass: { type: 'sub', follow: true, pool: '0236 8abe', n: [4, 6], moves: [0, 0, 4, 7, 2], fx: 'gate .86 reso 1', sweep: [220, 520, 32], floor: 28 },
+    harm: { name: 'pad', type: 'pad', low: 50, tones: [0, 2, 4, 6], fx: 'room .6 attack .4', sweep: [500, 2200, 32] },
+    theme: { name: 'reed', low: 60, bars: '01 45', gate: 4, follow: true, fx: 'decay 1.2 room .5 delay .35' },
+    hand: { name: 'conga', notes: ['x(5,16,<2 3>)', '{x ~ ~ x ~ ~ x ~}%16', 'x(7,16,1)'], fx: 'room .3 pan .26 iter 4' },
+    line: { name: 'pluck', type: 'arp', arp: ['updown 8', '"[0 2 1 3]*2"', 'up 8'], fx: 'decay .4 room .45 delay .42 width .9', sweep: [900, 5460, 32] },
+    note: '94 BPM. Couches lentes, arpège dans l’écho et mélodie de vent. Le tempo laisse la réverbération finir ses phrases.',
+    prompt: 'Mineur, mélodie calme, énergie 1 à 3. ',
+    art: { thesis: 'Construire lentement. Une couche n’entre que lorsque la précédente est devenue un décor.', keys: 'space tide walk veil echo drift steps', call: '06', answer: '4a', contour: [0, 0, 1, 1, 0, 1, 1, 0] }
+  },
+  psyBreaks: {
+    family: 'psy', label: 'Psytrance · psybreaks', short: 'Psybreaks', city: 'Royaume-Uni',
+    bpm: 138, mode: 'phrygian', root: 'f#', swing: 0.2, duck: 0.2, blend: 'splice', build: 'roll',
+    form: FORMS.psy, parts: psyParts, visu: ['flux lime', 'orbite rose', 'kaleido bleu'],
+    gains: [0.817, 0.606, 1.107, 0.624, 0.255, 0.524, 0.277, 0.669],
+    titles: 'Broken Orbit|Snake Charm|Elastic|Fault Line|Funk Probe|Zero G|Sidewinder|Loose Atoms|Crash Course|Liquid Metal|Bent|Night Crawler',
+    roots: [0, 0, 1, 5, 3, 6], hook: { n: [4, 6], from: [0, 4, 7], moves: [0, 1, -1, 2, -3, 3] },
+    kick: { masks: ['0 7a', '0 3a', '0 7a', '0 2 ad'], fx: 'punch .8 dist .1', tail: 1.9, fills: ['double', 'cut', 'none'] },
+    clap: { name: 'snare', mask: '4c', ghost: '79f', fx: 'snap .7 decay .18 room .1' },
+    hat: { masks: ['02468ace', '0246 9ace'], ghost: '37bf', fx: 'cut 11000 decay .045', beat: [0.7, 0.5, 1, 0.6] },
+    bass: { type: 'riff', pool: '1235689bcdef', n: [7, 9], moves: [0, 0, 0, 1, 7, 4], fx: 'psy .9 gate .9 reso 7 decay .1', sweep: [500, 1600, 8], floor: 29 },
+    harm: { name: 'prism', type: 'stab', low: 54, tones: [0, 2, 4], n: 2, fx: 'decay .3 room .3 delay .2', sweep: [900, 3000, 32] },
+    theme: { name: 'lead', low: 60, bars: '01 45 7', gate: 1, slide: true, fx: 'decay .18 reso 7 room .2 delay .26', sweep: [900, 4420, 16] },
+    hand: { name: 'conga', notes: ['{x ~ ~ x ~ x ~}%16', 'x(5,16,<1 4>)', '{~ x x ~ ~ x ~ ~}%16'], fx: 'pan .3 room .12 chunk 4 ply' },
+    line: { name: 'acid', type: 'acid', low: 45, n: [8, 11], pool: [0, 0, 1, 4, 7, 7], fx: 'reso 16 dist .25 delay .14 pan -.2', sweep: [260, 2470, 16] },
+    note: '138 BPM. Batterie cassée, kicks fantômes et basse psychédélique qui change de timbre toutes les quelques mesures.',
+    prompt: 'Phrygien, batterie cassée, 303 et phrases courtes. ',
+    art: { thesis: 'La basse roule dans les trous du break. Les caisses fantômes préparent chaque reprise.', keys: 'pulse turn roll ghost clip dust echo', call: '036a', answer: '27bd', contour: [0, 1, 2, 2, 0, 2, 3, 0] }
+  },
+  nitzhonot: {
+    family: 'psy', label: 'Psytrance · nitzhonot', short: 'Nitzhonot', city: 'Israël',
+    bpm: 150, mode: 'hijaz', root: 'e', swing: 0, duck: 0.24, blend: 'long', build: 'roll',
+    form: FORMS.psy, parts: psyParts, visu: ['flux ambre', 'kaleido jaune', 'orbite ambre'],
+    gains: [0.55, 0.511, 0.74, 0.836, 0.356, 0.596, 0.392, 1.118],
+    titles: 'Golden Desert|Sea Road|Victory Lap|Jaffa Night|Open Gate|Minaret|Bonfire|Southern Star|Orange Grove|Sandstorm Choir|White City|New Year',
+    roots: [0, 3, 6, 5, 1, 0], hook: { n: [6, 8], from: [0, 4, 7], moves: [1, -1, 1, -1, 2, -2, 0] },
+    kick: { masks: ['048c'], fx: 'punch 1 dist .16', tail: 1.7, pitch: 7, fills: ['triple', 'double', 'cut'] },
+    clap: { name: 'clap', mask: '4c', ghost: '', fx: 'room .14 decay .18' },
+    hat: { masks: ['26ae'], ghost: '048c', fx: 'cut 12000 decay .06', beat: [0.4, 0.3, 1, 0.3] },
+    bass: { type: 'offbeat', follow: true, fx: 'gate .8 reso 2 dist .1', sweep: [420, 820, 16], floor: 28 },
+    harm: { name: 'pad', type: 'pad', low: 52, tones: [0, 2, 4], fx: 'room .4 width .9', sweep: [1000, 3600, 16] },
+    theme: { name: 'lead', low: 64, bars: '0123 4567', gate: 2, follow: true, slide: true, fx: 'decay .24 reso 2 width .6 room .34 delay .34', sweep: [2200, 8060, 16] },
+    hand: { name: 'open', notes: ['[~ x]*4'], fx: 'decay .15 pan .2' },
+    line: { name: 'pluck', type: 'goa', low: 64, fx: 'decay .12 room .25 delay .25 pan -.3 width .7', sweep: [1500, 6500, 16] },
+    note: '150 BPM. Kick au claquement aigu, mélodies orientales en phrygien dominant et basse sur le contretemps.',
+    prompt: 'Mode hijaz, mélodies longues et chantantes, énergie haute. ',
+    art: { thesis: 'La mélodie commande. Elle se présente seule, puis revient à l’octave sur le kick.', keys: 'steps space echo ghost tide roll', call: '0246 8b', answer: '0346 ad', contour: [0, 1, 2, 3, 0, 2, 3, 0] }
+  },
+  tribalPsy: {
+    family: 'psy', label: 'Psytrance · tribal', short: 'Tribal', city: 'Basse ternaire',
+    bpm: 138, mode: 'hijaz', root: 'g', swing: 0, duck: 0.2, blend: 'dub',
+    form: FORMS.goa, parts: psyParts, visu: ['kaleido ambre', 'ondes ambre', 'flux jaune'],
+    gains: [0.885, 1.188, 1.5, 0.734, 0.179, 0.485, 0.416, 0.724],
+    titles: 'Three Fires|Ritual|Clay Drum|Caravan|Masked Dance|Dust Circle|Stone Path|Bone Flute|River Crossing|Feather|Old Rhythm|Sun Gate',
+    roots: [0, 0, 1, 3, 6, 4], hook: { n: [3, 5], from: [0, 4, 7], moves: [0, 1, -1, 2, -2] },
+    kick: { masks: ['048c'], fx: 'punch .78', tail: 1.8, fills: ['none', 'triple', 'cut'] },
+    clap: { name: 'rim', mask: '4c', ghost: '', fx: 'color .8 room .2' },
+    hat: { masks: ['048c'], ghost: '', triplet: true, fx: 'cut 9800 decay .045', beat: [0.7, 0.7, 0.7, 0.7] },
+    bass: { type: 'triplet', fx: 'psy .85 gate .84 reso 5 decay .1', sweep: [520, 1100, 16], floor: 31 },
+    harm: { name: 'reel', type: 'pad', low: 50, tones: [0, 4], fx: 'width .8 room .45', sweep: [900, 2400, 32] },
+    theme: { name: 'reed', low: 60, bars: '01 45', gate: 3, fx: 'decay .6 color .7 room .35 delay .28' },
+    hand: { name: 'conga', notes: ['{x ~ x x ~ x}%12', '{x x ~ x ~ ~}%12', '{~ x x ~ x x}%12'], fx: 'room .2 pan .28 every 4 rev' },
+    line: { name: 'tom', type: 'perc', notes: ['{x ~ ~ o ~ x}%12', '{o ~ x ~ ~ x ~ ~ x}%12', '{x ~ o ~}%12'], fx: 'tune -2 decay .16 room .24 pan -.28' },
+    note: '138 BPM. Basse en triolets entre les kicks, peaux jouées par douze et anche en phrygien dominant.',
+    prompt: 'Mode hijaz, ternaire, mélodie d’anche. ',
+    art: { thesis: 'Le ternaire pousse sans accélérer. La flûte parle quand les peaux se retirent.', keys: 'drift turn space echo holes walk steps', call: '06a', answer: '28c', contour: [0, 1, 2, 2, 1, 2, 2, 0] }
+  },
+  rawTrance: {
+    family: 'psy', label: 'Trance · raw', short: 'Raw trance', city: '303 et 909',
+    bpm: 144, mode: 'minor', root: 'a', swing: 0, duck: 0.34, blend: 'filter',
+    form: FORMS.loop, parts: psyParts, visu: ['tunnel glacier', 'flux lime', 'ondes blanc'],
+    gains: [0.726, 0.686, 1.177, 0.833, 0.134, 0.871, 0.594, 0.647],
+    titles: 'Straight Road|Analog Sun|Basement Star|Night Bus North|Long Take|Echo Park|Loop Station|Unedited|Grey Sunrise|One Take|Silver Rain|Runway',
+    roots: [0, 5, 6, 3, 0, 4], hook: { n: [4, 6], from: [0, 2, 4, 7], moves: [0, 2, -2, 1, -1, 3] },
+    kick: { masks: ['048c'], fx: 'punch .8 dist .18', tail: 2, fills: ['none', 'double', 'cut'] },
+    clap: { name: 'clap', mask: '4c', ghost: '', fx: 'room .12 decay .18' },
+    hat: { masks: ['26ae'], ghost: '048c13579bdf', fx: 'cut 11000 decay .06', beat: [0.45, 0.35, 1, 0.4] },
+    bass: { type: 'gallop', follow: true, fx: 'gate .7 reso 3', sweep: [340, 700, 32], floor: 33 },
+    harm: { name: 'reel', type: 'pad', low: 55, tones: [0, 2, 4], fx: 'width .8 room .36', sweep: [900, 3200, 32] },
+    theme: { name: 'pluck', type: 'sequence', low: 64, bars: '0123 4567', gate: 1, follow: true, fx: 'decay .16 room .22 delay .34 width .5', sweep: [1100, 5980, 32] },
+    hand: { name: 'open', notes: ['[~ x]*4'], fx: 'decay .16 pan .2' },
+    line: { name: 'acid', type: 'acid', low: 48, n: [9, 13], pool: [0, 0, 0, 2, 4, 7, 6], fx: 'reso 15 dist .22 delay .16 pan -.18', sweep: [260, 2210, 32] },
+    note: '144 BPM. Séquence trance jouée d’un trait, 303 et 909. Peu d’effets, beaucoup de filtre.',
+    prompt: 'Mineur, séquence en doubles croches et 303. ',
+    art: { thesis: 'Une prise longue, deux machines. Le filtre fait toute la dramaturgie.', keys: 'tide ghost dust steps echo drift space', call: '0368a', answer: '046ac', contour: [0, 1, 2, 2, 1, 2, 2, 0] }
+  },
+  upliftPsy: {
+    family: 'psy', label: 'Psytrance · uplifting', short: 'Uplifting psy', city: 'Grand écran',
+    bpm: 140, mode: 'minor', root: 'f#', swing: 0, duck: 0.4, blend: 'piano', build: 'roll',
+    form: FORMS.psy, parts: psyParts, visu: ['ondes rose', 'flux bleu', 'tunnel glacier'],
+    gains: [0.893, 0.692, 0.957, 0.704, 0.558, 0.615, 0.599, 0.822],
+    titles: 'Open Arms|Skyline|First Light|Higher Ground|Northern Star|Together|Wings|Long Road Home|Daybreak|Evermore|Altitude|Reunion',
+    roots: songful, hook: { n: [4, 6], from: [2, 4, 7], moves: [1, -1, 2, -2, 3, -1] },
+    kick: { masks: ['048c'], fx: 'punch .84', tail: 1.7, fills: ['cut', 'stop', 'cut'] },
+    clap: { name: 'clap', mask: '4c', ghost: '', fx: 'room .2 decay .22' },
+    hat: { masks: ['26ae'], ghost: '37bf', fx: 'cut 12000 decay .06', beat: [0.4, 0.3, 1, 0.4] },
+    bass: { type: 'roll', follow: true, fx: 'psy .75 gate .88 reso 2', sweep: [520, 900, 16], floor: 29 },
+    harm: { name: 'satin', type: 'gate', low: 55, tones: [0, 2, 4, 7], fx: 'attack .006 decay .16 width 1 room .35', sweep: [1400, 5200, 32] },
+    theme: { name: 'lead', low: 65, bars: '0123 4567', gate: 3, follow: true, fx: 'decay .4 width .8 room .42 delay .34 cut 5200' },
+    hand: { name: 'open', notes: ['[~ x]*4'], fx: 'decay .16 pan .2' },
+    line: { name: 'pluck', type: 'arp', arp: ['updown 16', 'up 16', '"[0 2 1 3]*4"'], fx: 'decay .16 room .28 delay .28 width .9', sweep: [1500, 7800, 16] },
+    note: '140 BPM. Quatre accords, mélodie ouverte et basse psychédélique qui suit l’harmonie. Le break expose le thème entier.',
+    prompt: 'Mineur, quatre accords et mélodie mémorable. ',
+    art: { thesis: 'Le break donne la mélodie entière. Le retour ne change pas les notes, il change le sol.', keys: 'space steps tide echo ghost roll walk', call: '0368', answer: '046c', contour: [0, 1, 2, 3, 0, 2, 3, 0] }
+  },
+  psyTek: {
+    family: 'psy', label: 'Psytrance · psy-techno', short: 'Psy-techno', city: 'Entre deux salles',
+    bpm: 132, mode: 'phrygian', root: 'f', swing: 0.1, duck: 0.36, blend: 'swap',
+    form: FORMS.loop, parts: loopParts, visu: ['moire lime', 'tunnel lime', 'damier glacier'],
+    gains: [0.824, 0.745, 1.392, 0.809, 0.817, 1.217, 0.723, 0.67],
+    titles: 'Dual Use|Membrane|Cold Fusion|Deep Cell|Interzone|Carbon|Subnet|Phase Two|Black Glass|Halogen|Transit|Night Lab',
+    roots: [0, 0, 0, 1, 5, 6], hook: { n: [3, 4], from: [0, 4, 7], moves: [0, 1, -1, 3] },
+    kick: { masks: ['048c'], fx: 'punch .72 dist .12', tail: 2.1, fills: ['none', 'cut', 'double'] },
+    clap: { name: 'clap', mask: 'c', ghost: '', fx: 'room .2 decay .16' },
+    hat: { masks: ['26ae'], ghost: '13579bdf', fx: 'cut 9200 decay .05', beat: [0.4, 0.32, 1, 0.36] },
+    bass: { type: 'roll', fx: 'psy .6 gate .94 reso 4 dist .1', sweep: [300, 620, 32], floor: 29 },
+    harm: { name: 'haze', type: 'pad', low: 51, tones: [0, 4], fx: 'width .9 room .4', sweep: [450, 1600, 64] },
+    theme: { name: 'zap', low: 58, bars: '0 3 4 7', gate: 1, fx: 'decay .14 color .5 room .24 delay .3 width .5' },
+    hand: { name: 'rim', notes: ['{x ~ ~ x ~}%16', 'x(5,16,<1 3>)', '{~ x ~ ~ x ~ ~}%16'], fx: 'pan .3 room .2 iter 8' },
+    line: { name: 'fm', type: 'poly', low: 50, lens: [7, 9, 11], fill: 0.6, pool: [0, 0, 1, 0, 4, 7], fx: 'squelch .55 decay .07 color .35 room .16 delay .18 pan -.2' },
+    note: '132 BPM. Basse psychédélique et retenue techno. Une ligne de 7, 9 ou 11 pas glisse contre la grille.',
+    prompt: 'Phrygien, trois ou quatre notes, énergie stable. ',
+    art: { thesis: 'Le vocabulaire vient de la psytrance, la patience vient de la techno.', keys: 'drift tide holes dust clip echo space', call: '37c', answer: '16a', contour: [0, 1, 1, 2, 0, 1, 2, 0] }
+  }
+};
+const nicheSalt = id => [...id].reduce((n, c) => (Math.imul(n, 31) + c.charCodeAt(0)) >>> 0, 7) % 90000;
+const nicheBits = text => stepsOf(text.replaceAll(' ', ''));
+// Draw distinct steps from a pool, in order.
+function drawSteps(roll, pool, n) {
+  const left = pool.slice(),
+    out = [];
+  while (out.length < n && left.length) out.push(left.splice(roll(left.length), 1)[0]);
+  return out.sort((a, b) => a - b);
+}
+function nicheHarmony(r) {
+  const spec = niches[r.style],
+    roll = streamFor(r, 2, nicheSalt(r.style));
+  const pick = () => rollOf(roll, spec.roots) % SC[r.mode].length;
+  const path = [0, pick(), pick(), pick()];
+  // A pedal is welcome, four identical bars are not: move one harmony in the second half.
+  if (path.every(d => !d)) path[2 + roll(2)] = spec.roots.find(d => d) % SC[r.mode].length;
+  return path;
+}
+function nicheHook(r) {
+  const { hook } = niches[r.style],
+    roll = streamFor(r, 3, nicheSalt(r.style) + 11),
+    home = rollOf(roll, hook.from),
+    n = hook.n[0] + roll(hook.n[1] - hook.n[0] + 1);
+  const steps = drawSteps(roll, [0, 1, 2, 3, 4, 5, 6, 7], n);
+  // Start on an anchor, walk by the intervals of the genre, return close to the start.
+  let d = home;
+  const cell = steps.map((_, i) => {
+    if (i) d = clamp(d + rollOf(roll, hook.moves), home - 4, home + 6);
+    return clamp(d, -4, 12);
+  });
+  if (n > 2 && roll(3)) cell[n - 1] = home;
+  if (new Set(cell).size === 1 && n > 2) cell[n - 2] = clamp(home + rollOf(roll, hook.moves.filter(Boolean)), -4, 12);
+  const out = Array(8).fill(null);
+  steps.forEach((t, i) => (out[t] = cell[i]));
+  return out;
+}
+// The bass signature of a title: one step removed, doubled or added on the second bar of four.
+// The other bars keep the pure pattern of the genre.
+function bassSignature(roll, base, free) {
+  const options = [
+    ...base.map(t => ['drop', t]),
+    ...base.map(t => ['double', t]),
+    ...free.map(t => ['add', t])
+  ];
+  const [kind, step] = rollOf(roll, options),
+    extra = free.length > 3 && roll(2) ? rollOf(roll, free) : null;
+  return { kind, step, extra: kind === 'add' && extra === step ? null : extra };
+}
+function nichePhrase(r, part, cycle, pass) {
+  const spec = niches[r.style],
+    { mode, root, energy, bpm } = r,
+    scale = SC[mode],
+    S = scale.length,
+    pitch = pc(root),
+    motion = r.variation ?? 3,
+    passes = (r.length ?? 64) / 64,
+    sec = 15 / bpm,
+    gains = spec.gains ?? Array(8).fill(0.6);
+  const { pos, last, add, raw, finish } = phraseWriter(r, part, cycle, pass, spec.visu[r.seed % 3], spec.duck);
+  const salt = nicheSalt(r.style),
+    dice = (lane, offset) => streamFor(r, lane, salt + offset),
+    absolute = (kind, d, low) => register(scale, d, low - (REGISTER[kind] || 48) - pitch);
+  const rows = spec.form[part],
+    row = rows[Math.min(rows.length - 1, Math.floor((pass * rows.length) / passes))];
+  const level = (i, b) => (({ x: 2, o: 1, '.': 0 })[row[i]] ?? ((row[i] === '+') === b >= 4 ? 2 : 0));
+  const rise = spec.build && part === 3 && pass === passes - 1,
+    peak = part === 6,
+    quiet = part === 4;
+  const fill = motion > 1 && !last && !quiet ? rollOf(dice(0, 41 + pos + cycle * 97), spec.kick.fills) : 'none';
+  // The last sixteenth before a return stays empty for everyone.
+  const hush = (b, t) => (rise && b === 7 && t >= 14) || (fill === 'stop' && b === 7 && t >= 12);
+  const bars = n => Array.from({ length: 8 }, (_, b) => n(b));
+  const sweep = (text, lane, offset) => {
+    if (!text) return '';
+    const scaleBy = 0.86 + dice(lane, offset)(29) / 100,
+      [a, z, k] = text,
+      shape = k > 16 ? 'tri' : rise ? 'up' : 'sin';
+    return ' cut ' + Math.round(a * scaleBy) + '..' + Math.round(z * scaleBy) + '/' + k + ':' + shape;
+  };
+  const voices = [],
+    sound = (i, name, fx) => (voices[i] = [name, 'gain ' + (typeof fx[0] === 'number' ? fx[0].toFixed(3) : fx[0]) + ' ' + fx[1]]);
+
+  // Kick. Tuned to the title, its tail expressed in sixteenths so it clears the bass at any tempo.
+  const beats = bars(b => {
+    const k = level(0, b);
+    if (!k) return [];
+    let steps = nicheBits(spec.kick.masks[b % spec.kick.masks.length]);
+    if (rise && b === 7) steps = steps.filter(t => t < 8);
+    const out = steps.filter(t => !hush(b, t)).map(t => [t, 'x']);
+    if (b !== 7 || rise || k < 2) return out;
+    if (fill === 'cut') return out.filter(([t]) => t < 12);
+    if (fill === 'double') return [...out, [14, 'x']];
+    if (fill === 'triple') return [...out.filter(([t]) => t < 12), [12, '[x x x]']];
+    return out;
+  });
+  beats.forEach(pairs => add(0, pairs, 4));
+  const semis = ((pitch - 31) % 12 + 12) % 12,
+    tune = (semis > 5 ? semis - 12 : semis) - 0.35 + (spec.kick.pitch ?? 0);
+  sound(0, 'kick', [
+    gains[0],
+    'decay ' + (spec.kick.tail * sec).toFixed(3) + ' tune ' + tune.toFixed(2) + ' ' + spec.kick.fx +
+      (row[0] === 'o' ? ' hpf 160' : '')
+  ]);
+
+  // Backbeat. During a build it becomes the roll: eighths, sixteenths, thirty-seconds, then nothing.
+  const clap = spec.clap,
+    rolled = rise && spec.build === 'roll' && level(1, 7);
+  bars(b => {
+    const k = level(1, b);
+    if (rolled && b >= 4) {
+      const gap = b < 6 ? 2 : 1;
+      return add(1, Array.from({ length: 16 / gap }, (_, i) => [i * gap, b === 7 ? '[x x]' : 'x']).filter(([t]) => !hush(b, t)), gap);
+    }
+    if (!k) return add(1, []);
+    const out = nicheBits(clap.mask).filter(t => k > 1 || t > 8).map(t => [t, 'x']);
+    if (k > 1 && b % 2 && motion > 1) for (const t of nicheBits(clap.ghost)) out.push([t, 'o']);
+    if (fill === 'cut' && b === 7) out.push([14, 'x'], [15, 'o']);
+    add(1, out.filter(([t]) => !hush(b, t)));
+  });
+  sound(1, clap.name, [
+    rolled ? perBar([1, 1, 1, 1, 0.42, 0.56, 0.72, 0.9].map(v => (v * gains[1]).toFixed(3))) : gains[1],
+    clap.fx
+  ]);
+
+  // Hats. The accent shape carries the swing feel; ghosts follow the energy.
+  const shade = dice(0, 70),
+    beat = spec.hat.beat.map(v => clamp(v * (0.92 + shade(17) / 100), 0.1, 1) * gains[2]),
+    ghosts = nicheBits(spec.hat.ghost),
+    kept = drawSteps(dice(0, 72), ghosts, Math.round((ghosts.length * clamp(energy + (peak ? 1 : 0), 1, 5)) / 5));
+  bars(b => {
+    const k = level(2, b);
+    if (!k) return add(2, []);
+    if (spec.hat.triplet)
+      return add(2, [0, 4, 8, 12].filter(t => !hush(b, t)).map(t => [t, k > 1 ? (t % 8 ? '[x o x]' : '[x o o]') : '[~ ~ x]']), 4);
+    const main = k > 1 ? nicheBits(spec.hat.masks[b % spec.hat.masks.length]) : [2, 6, 10, 14];
+    const out = k > 1 ? kept.filter(t => !main.includes(t)).map(t => [t, 'x']) : [];
+    out.push(...main.map(t => [t, 'x']));
+    if (k > 1 && b % 4 === 3 && motion > 2) out.push([15, '[x x]']);
+    add(2, out.filter(([t]) => !hush(b, t)));
+  });
+  sound(2, 'hat', ['"[' + beat.map(v => v.toFixed(3)).join(' ') + ']*4"', spec.hat.fx]);
+
+  // Bass. Families follow the kick; everything between two kicks belongs to it.
+  const low = spec.bass,
+    base = dice(1, 5),
+    four = low.type;
+  const families = {
+    roll: [1, 2, 3, 5, 6, 7, 9, 10, 11, 13, 14, 15],
+    rumble: [1, 2, 3, 5, 6, 7, 9, 10, 11, 13, 14, 15],
+    gallop: [2, 3, 6, 7, 10, 11, 14, 15],
+    offbeat: [2, 6, 10, 14],
+    ebm: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+    triplet: [0, 4, 8, 12]
+  };
+  const free = { gallop: [1, 5, 9, 13], offbeat: [1, 3, 5, 7, 9, 11, 13, 15] }[four] ?? [],
+    grid = families[four],
+    sign = grid && bassSignature(base, grid, free);
+  const riff =
+    !grid &&
+    [0, 1].map(i => {
+      const line = dice(1, 20 + i),
+        steps = drawSteps(line, nicheBits(low.pool), low.n[0] + line(low.n[1] - low.n[0] + 1));
+      return steps.map((t, j) => [t, j ? rollOf(line, low.moves) : 0]);
+    });
+  const jump = dice(1, 30),
+    octaves = rollOf(jump, [[2], [6, 14], [3, 11], [10], [7, 15], [2, 10], [3, 6, 11, 14]]),
+    run = rollOf(jump, [[0, 0], [S, 0], [1, 0], [0, 1], [S, S], [S - 1, S]]),
+    triple = rollOf(jump, ['[~ 0 ~]', '[~ 0 0 0]', '[~ 0 [0 0]]', '[~ [0 0] 0]', '[~ ~ 0]']),
+    tripleAt = jump(4);
+  const cells = bars(b => {
+    const k = level(3, b);
+    if (!k) return [];
+    const chord = low.follow ? r.chords[b >> 1] : 0,
+      d = absolute('bass', chord, low.floor);
+    let out;
+    if (k === 1) out = [2, 6, 10, 14].map(t => [t, d]);
+    else if (riff)
+      out = riff[b % 2].map(([t, v]) => [t, d + ((((v % S) + S) % S) + (v >= S ? S : 0)) - (v < 0 ? S : 0)]);
+    else if (four === 'triplet')
+      out = grid.map((t, i) => [t, (b % 4 === 1 && i === tripleAt ? triple : '[~ 0 0]').replaceAll('0', d)]);
+    else {
+      out = grid.map(t => [t, d + (four === 'ebm' && octaves.includes(t) ? S : 0)]);
+      if (b % 4 === 1) {
+        if (sign.kind === 'drop') out = out.filter(([t]) => t !== sign.step);
+        if (sign.kind === 'double') out = out.map(([t, v]) => (t === sign.step ? [t, '[' + v + ' ' + v + ']'] : [t, v]));
+        if (sign.kind === 'add') out.push([sign.step, d]);
+        if (sign.extra != null) out.push([sign.extra, d]);
+      }
+      // Every fourth bar drops its last sixteenth. Every eighth one turns on the octave or the second.
+      if (four === 'roll' && b === 3 && motion > 1) out = out.filter(([t]) => t !== 15);
+      if (four === 'roll' && b === 7 && motion > 1) out = out.map(([t, v]) => (t > 13 ? [t, v + run[t - 14]] : [t, v]));
+      if (low.climb && peak && b % 4 === 2) out = out.map(([t, v]) => (t > 8 && t < 12 ? [t, v + S] : [t, v]));
+    }
+    if (fill === 'cut' && b === 7 && four === 'rumble') out = out.filter(([t]) => t < 12);
+    if (rise && b > 5) out = out.filter(([t]) => b === 6 && t < 8);
+    return out.filter(([t]) => !hush(b, t));
+  });
+  cells.forEach(pairs => add(3, pairs, four === 'triplet' ? 4 : four === 'sub' ? 5 : four === 'rumble' || grid ? 1 : 2));
+  const force = low.type === 'ebm' ? '"[1 .62 .8 .7]*4"' : null;
+  sound(3, 'bass', [
+    force ? force.replace(/[\d.]+(?=[ \]])/g, v => (v * gains[3]).toFixed(3)) : gains[3],
+    low.fx + sweep(low.sweep, 1, 60)
+  ]);
+
+  // Harmony.
+  const harm = spec.harm,
+    stab = [0, 1].map(i =>
+      drawSteps(dice(2, 10 + i), [1, 2, 3, 5, 6, 7, 9, 10, 11, 13, 14], Math.max(1, harm.n - (i ? 0 : 1)))
+    ),
+    gate = rollOf(dice(2, 14), ['0236 8abe', '0235 68ad', '0346 8bce', '0236 79ce', '0356 8ade', '2367 abef']);
+  bars(b => {
+    const k = quiet ? Math.max(1, level(4, b)) : level(4, b);
+    if (!k) return add(4, []);
+    const d = absolute(harm.name, r.chords[b >> 1], harm.low),
+      chord = wordChord(harm.tones.map(t => d + t));
+    if (harm.type === 'pad' || quiet) return add(4, k > 1 || quiet || b % 2 === 0 ? [[0, chord]] : [], quiet && harm.type !== 'pad' ? 6 : 16);
+    const steps = harm.type === 'gate' ? nicheBits(gate) : stab[b % 2];
+    add(4, steps.filter((t, i) => (k > 1 || i % 2 === 0) && !hush(b, t)).map(t => [t, chord]), harm.type === 'gate' ? 1 : 2);
+  });
+  sound(4, harm.name, [gains[4], harm.fx + sweep(harm.sweep, 2, 60)]);
+
+  // Theme. The first half asks, the second half answers on another chord tone.
+  const theme = spec.theme,
+    motif = r.hook.flatMap((v, j) => (v === null ? [] : [[j * 2, v]])),
+    shown = nicheBits(theme.bars),
+    turnTo = rollOf(dice(3, 20), [2, 4, -1, 1]),
+    ornament = dice(3, 22)(3);
+  const tones = [],
+    slides = [];
+  bars(b => {
+    const k = level(5, b);
+    if (!k || !shown.includes(b) || (k === 1 && b > 3)) {
+      slides.push('0');
+      return add(5, []);
+    }
+    const d = absolute(theme.name, theme.follow ? r.chords[b >> 1] : 0, theme.low),
+      answer = b >= 4;
+    let notes = motif.map(([t, v], i) => [t, d + v + (answer && i === motif.length - 1 && motion > 1 ? turnTo : 0)]);
+    if (theme.type === 'sequence') {
+      // Sixteenths. Melody on the eighths, its own echo or the tonic between them.
+      const at = new Map(notes);
+      let held = notes[0][1];
+      notes = Array.from({ length: 16 }, (_, t) => {
+        if (at.has(t)) held = at.get(t);
+        return [t, t % 2 ? (ornament === 1 ? held : d) : (at.get(t) ?? (ornament === 2 ? held : d))];
+      }).filter(([t]) => k > 1 || t % 4 !== 1);
+    } else if (b % 4 === 3 && motion > 2) notes = notes.map(([t, v], i) => (i === 1 ? [Math.min(15, t + 1), v] : [t, v]));
+    if (peak && pass % 2 && b >= 4 && theme.low < 63) notes = notes.map(([t, v], i) => [t, i % 2 ? v : v + (theme.low < 60 ? S : 0)]);
+    notes = notes.filter(([t]) => !hush(b, t));
+    add(5, notes, theme.gate);
+    tones.push(...notes.map(n => n[1]));
+    if (theme.slide) {
+      const semi = v => scalePitch(scale, v);
+      const glide = notes.map(([t, v], i) => [t, i && i % 3 === 1 ? clamp(semi(notes[i - 1][1]) - semi(v), -7, 7) : 0]);
+      slides.push(pattern(glide[0]?.[0] === 0 ? glide : [[0, 0], ...glide], 16));
+    }
+  });
+  sound(5, theme.name, [gains[5], theme.fx + (theme.slide ? ' bend ' + perBar(slides) : '') + sweep(theme.sweep, 3, 60)]);
+
+  // Loops written in the live language. A mask follows the form, so the pattern itself stays readable.
+  const form = i => {
+    const on = bars(b => level(i, b));
+    if (on.every(k => k === 2)) return '';
+    if (!on.some(Boolean)) return ' mask "~"';
+    return ' mask "<' + on.map((k, b) => (k === 2 || (k === 1 && b % 2) ? 'x' : '~')).join(' ') + '>"';
+  };
+  const hand = spec.hand;
+  raw(6, rollOf(dice(0, 80), hand.notes));
+  sound(6, hand.name, [gains[6], hand.fx + form(6)]);
+
+  const line = spec.line,
+    lane = dice(3, 40),
+    floor = line.low ? absolute(line.name, 0, line.low) : 0;
+  let lineGain = gains[7],
+    extra = '';
+  if (line.type === 'perc') raw(7, rollOf(dice(3, 41), line.notes));
+  else if (line.type === 'arp') {
+    const n = rollOf(lane, line.arp);
+    raw(7, 'x', 'chords "<' + r.chords.flatMap(d => [d, d]).join(' ') + '>"');
+    extra = ' follow arp ' + n;
+  } else if (line.type === 'poly') {
+    // The loop length does not divide the bar, so its accent keeps moving against the kick.
+    const n = rollOf(lane, line.lens);
+    const cell = Array.from({ length: n }, (_, i) => (!i || lane(100) < line.fill * 100 ? floor + rollOf(lane, line.pool) : '~'));
+    if (cell.filter(v => v !== '~').length < 2) cell[n >> 1] = floor + line.pool.find(Boolean);
+    raw(7, '{' + cell.join(' ') + '}%16');
+  } else if (line.type === 'walk') {
+    raw(7, line.hits);
+    extra = ' walk ' + floor + '..' + (floor + line.range) + ' loop ' + line.loop + ' seed ' + (1 + lane(9000));
+  } else {
+    // 303 writing. Few pitches, an accent shape and slides that live on their own steps.
+    const goa = line.type === 'goa',
+      n = goa ? 16 : line.n[0] + lane(line.n[1] - line.n[0] + 1),
+      steps = goa ? Array.from({ length: 16 }, (_, t) => t) : [0, ...drawSteps(lane, Array.from({ length: 15 }, (_, t) => t + 1), n - 1)];
+    const strong = goa ? [2, 6, 10, 13] : drawSteps(lane, steps, 4 + lane(2)),
+      glide = drawSteps(lane, steps.filter(t => t), 2 + lane(3));
+    const second = lane(2) ? 6 : 14;
+    const cell = steps.map(t => {
+      if (!t) return [t, 0];
+      if (!goa) return [t, rollOf(lane, line.pool)];
+      // Repeated tonic, the flat second leaning on it, two or three jumps of an octave.
+      if (t === second) return [t, 1];
+      if (strong.includes(t)) return [t, rollOf(lane, [S, S, 2, 4, 1])];
+      return [t, rollOf(lane, [0, 0, 0, 0, 1, 2])];
+    });
+    const semi = v => scalePitch(scale, v);
+    bars(b => {
+      const k = level(7, b),
+        shift = goa ? r.chords[b >> 1] : 0;
+      let notes = k ? cell.filter(([t]) => (k > 1 || strong.includes(t) || !t) && !hush(b, t)) : [];
+      if (b === 7 && motion > 2) notes = notes.map(([t, v], i) => (i === notes.length - 1 ? [t, v + (v < S ? S : 0)] : [t, v]));
+      add(7, notes.map(([t, v]) => [t, floor + v + shift]), 1);
+    });
+    lineGain = '"[' + Array.from({ length: 16 }, (_, t) => ((strong.includes(t) ? 1 : 0.6) * gains[7]).toFixed(3)).join(' ') + ']"';
+    if (line.name === 'acid') {
+      const bends = Array.from({ length: 16 }, (_, t) => {
+        const i = steps.indexOf(t);
+        return i > 0 && glide.includes(t) ? clamp(semi(cell[i - 1][1]) - semi(cell[i][1]), -12, 12) : 0;
+      });
+      extra = ' bend "[' + bends.join(' ') + ']"';
+    }
+  }
+  sound(7, line.name, [lineGain, extra + ' ' + line.fx + sweep(line.sweep, 3, 62) + (['acid', 'goa'].includes(line.type) ? '' : form(7))]);
+  return finish(voices);
+}
+function nicheMix(m, i, { part }, age, r) {
+  // Mono and clear below, width and air above. The break sends more, the drop sends less.
+  m.db = [0, 0, 0, 0, 0, 0, 0, 0][i];
+  m.space = m.echo = 0;
+  const open = part === 4;
+  if (i === 4) {
+    m.hp = 190;
+    m.space = open ? 0.18 : 0.04;
+    m.db = open ? 1.2 : 0;
+  }
+  if (i === 5) {
+    m.hp = 170;
+    m.echo = open ? 0.14 : part === 7 ? 0.1 : 0.03;
+  }
+  if (i === 6) m.hp = 210;
+  if (i === 7) {
+    m.hp = r.style === 'tribalPsy' ? 90 : 200;
+    m.echo = open ? 0.12 : 0.02;
+  }
+}
+const nicheKeys = [0, 0, 7, 7, 2, 2, 0, 5];
+for (const [id, spec] of Object.entries(niches))
+  studies[id] = {
+    family: spec.family,
+    label: spec.label,
+    bpm: spec.bpm,
+    mode: spec.mode,
+    root: spec.root,
+    swing: spec.swing,
+    seed: 100 + (nicheSalt(id) % 800),
+    demo: 1999,
+    sections: spec.parts,
+    titles: spec.titles.split('|'),
+    chords: [[0, 0, 0, spec.roots.find(Boolean)]],
+    hook: [0, null, null, 2, null, null, 0, null],
+    length: 128,
+    blend: spec.blend,
+    feel: spec.family === 'psy' ? 0 : 12,
+    note: spec.label + ' · ' + spec.note,
+    prompt: 'Reste en ' + id + ' à ' + spec.bpm + ' BPM. ' + spec.prompt,
+    harmony: nicheHarmony,
+    melody: nicheHook,
+    write: nichePhrase,
+    plan: (count, seed, arc) =>
+      studyPlan(id, count, seed, arc, {
+        homes: [0, 10, 5].map(n => (pc(spec.root) + n) % 12),
+        keys: nicheKeys,
+        contour: spec.form === FORMS.slow ? [1, 2, 3, 3, 2, 4, 3, 2] : spec.form === FORMS.loop ? [2, 3, 3, 4, 3, 4, 4, 2] : [3, 3, 4, 4, 3, 5, 5, 3]
+      }),
+    mix: nicheMix
+  };
+/* niches:end */
 Object.assign(styles, studies);
 function sectionLabel(r, part) {
   return (studies[r.style]?.sections ?? parts)[part];
@@ -14518,7 +15747,9 @@ function roPlan(count, seed, arc) {
 }
 function phraseWriter(r, part, cycle, pass, visu, duck) {
   const spec = studies[r.style],
-    bars = Array.from({ length: 8 }, () => []);
+    bars = Array.from({ length: 8 }, () => []),
+    written = [],
+    common = [];
   const header = [
     '// ' +
       titleOf(r) +
@@ -14543,12 +15774,20 @@ function phraseWriter(r, part, cycle, pass, visu, duck) {
     first: pos === 0,
     last: pos === (r.length ?? 64) / 8 - 1,
     add: (i, notes, gate) => bars[i].push(pattern(notes, gate)),
+    // A line already written in the live language, with the global line it needs.
+    raw(i, text, line) {
+      written[i] = text;
+      if (line) common.push(line);
+    },
     finish: voices =>
       header
+        .slice(0, -1)
         .concat(
+          common,
+          '',
           voices.map(
             ([name, sound], i) =>
-              name + ' "<' + bars[i].join(' ') + '>" ' + sound + ' feel ' + (r.feel ?? spec.feel) / 100
+              name + ' "' + (written[i] ?? '<' + bars[i].join(' ') + '>') + '" ' + sound + ' feel ' + (r.feel ?? spec.feel) / 100
           )
         )
         .join('\n')
@@ -18258,7 +19497,7 @@ function checkRecipe(r) {
     typeof r.style !== 'string' ||
     !Object.hasOwn(styles, r.style) ||
     !int(r.seed, 1, 999999) ||
-    !int(r.bpm, 70, 190) ||
+    !int(r.bpm, 70, 220) ||
     !keysList.includes(r.root) ||
     !noteOptions.includes(r.mode) ||
     !int(r.energy, 1, 5) ||
@@ -18711,7 +19950,7 @@ function recipeFromControls() {
   const r = {
     style: $('genre').value,
     seed,
-    bpm: clamp(Math.round(+$('tempoGen').value), 70, 190),
+    bpm: clamp(Math.round(+$('tempoGen').value), 70, 220),
     root: $('keyGen').value,
     mode: $('scaleGen').value,
     energy: +$('driveGen').value,
@@ -18915,12 +20154,27 @@ function refreshRecipe() {
   paintRoll(r, program);
   saveSoon();
 }
+// Menus list the general styles, the cities, then the two families of niches.
+const FAMILIES = { base: 'Styles', ville: 'Scènes de ville', techno: 'Techno', psy: 'Psytrance' };
+const familyOf = id => studies[id]?.family ?? (Object.hasOwn(studies, id) ? 'ville' : 'base');
+function fillGrouped(select, rows) {
+  for (const [key, label] of Object.entries(FAMILIES)) {
+    const own = rows.filter(([id]) => familyOf(id) === key);
+    if (!own.length) continue;
+    const group = document.createElement('optgroup');
+    group.label = label;
+    for (const [id, text] of own) group.append(new Option(text, id));
+    select.append(group);
+  }
+}
 const examples = { house: 218, pulse: 287, acid: 224, breaks: 221, garage: 203, liquid: 219, afro: 239, dusk: 335 };
 function initComposer() {
   bindComposer();
   for (const [id, spec] of Object.entries(studies)) examples[id] = spec.seed;
-  for (const [style, seed] of Object.entries(examples))
-    $('songDemo').add(new Option(styles[style].label + ' · ' + seed, style));
+  fillGrouped(
+    $('songDemo'),
+    Object.entries(examples).map(([style, seed]) => [style, styles[style].label + ' · ' + seed])
+  );
   $('songDemo').onchange = () => {
     const style = $('songDemo').value;
     if (!style) return;
@@ -18941,7 +20195,7 @@ function initComposer() {
         ' et Évolution automatique.'
     );
   };
-  for (const [k, s] of Object.entries(styles)) $('genre').add(new Option(s.label, k));
+  fillGrouped($('genre'), Object.entries(styles).map(([k, s]) => [k, s.label]));
   for (const key of keysList) $('keyGen').add(new Option(key.toUpperCase(), key));
   for (const key of noteOptions) $('scaleGen').add(new Option(key, key));
   parts.forEach((part, i) => {
@@ -19031,7 +20285,7 @@ function initComposer() {
     keepRecipe();
     $('keyGen').value = keysList[live.P.root];
     $('scaleGen').value = noteOptions.find(k => SC[k] === live.P.scale) ?? 'minor';
-    $('tempoGen').value = clamp(Math.round(live.P.bpm), 70, 190);
+    $('tempoGen').value = clamp(Math.round(live.P.bpm), 70, 220);
     refreshRecipe();
   };
   $('listenScore').onclick = hearScore;
@@ -19469,13 +20723,13 @@ function checkSetPlan(list) {
     !valid(list, ['bpm', 'length', 'tracks']) ||
     !Number.isInteger(list.bpm) ||
     list.bpm < 70 ||
-    list.bpm > 190 ||
+    list.bpm > 220 ||
     ![64, 128, 256].includes(list.length) ||
     !Array.isArray(list.tracks) ||
     list.tracks.length < 2 ||
     list.tracks.length > 32
   )
-    throw Error('Prévois 2 à 32 titres, 64, 128 ou 256 mesures et un tempo de 70 à 190 BPM.');
+    throw Error('Prévois 2 à 32 titres, 64, 128 ou 256 mesures et un tempo de 70 à 220 BPM.');
   const keys = 'style seed root mode energy blend hook chords variation feel swing lanes'.split(' ');
   for (const [index, item] of list.tracks.entries()) {
     try {
@@ -20007,8 +21261,8 @@ function startSet() {
       side = 0,
       join = null;
     if (playing) {
-      if (live.P.bpm < 70 || live.P.bpm > 190 || !Number.isInteger(live.P.bpm))
-        throw Error('Choisis un tempo entier de 70 à 190 BPM sur A.');
+      if (live.P.bpm < 70 || live.P.bpm > 220 || !Number.isInteger(live.P.bpm))
+        throw Error('Choisis un tempo entier de 70 à 220 BPM sur A.');
       // Join at the current clock without replacing either audible program.
       list.bpm = live.P.bpm;
       const time = agentPosition(),
@@ -20192,7 +21446,7 @@ function localSet() {
   return buildSet(
     route,
     number('setCount', 2, 32),
-    number('setTempo', 70, 190),
+    number('setTempo', 70, 220),
     +$('setLength').value,
     seed,
     $('setArc').value
@@ -20555,7 +21809,7 @@ function updateSetView(full = false) {
   }
 }
 function initSet() {
-  for (const [k, v] of Object.entries(setRoutes)) $('setRoute').add(new Option(v.title, k));
+  fillGrouped($('setRoute'), Object.entries(setRoutes).map(([k, v]) => [k, v.title]));
   $('setRoute').onchange = () => {
     const study = studies[$('setRoute').value];
     $('setLength').value = study?.length ?? 64;
@@ -20564,7 +21818,7 @@ function initSet() {
     loadSetList(localSet());
   };
   for (const id of ['setArc', 'setCount', 'setLength', 'setSeed']) $(id).onchange = () => loadSetList(localSet());
-  $('setTempo').onchange = () => loadSetList({ ...showList, bpm: clamp(Math.round(+$('setTempo').value), 70, 190) });
+  $('setTempo').onchange = () => loadSetList({ ...showList, bpm: clamp(Math.round(+$('setTempo').value), 70, 220) });
   $('rollSet').onclick = () => {
     $('setSeed').value = randomSeed(+$('setSeed').value);
     loadSetList(localSet());
@@ -20785,7 +22039,7 @@ function agentPrompt() {
     $('idea').value.slice(0, 800) +
     '\nRéponds uniquement par un objet JSON sans commentaire. Garde les clés de cet exemple. style parmi ' +
     Object.keys(styles).join(', ') +
-    '. seed entier 1..999999, bpm entier 70..190, root parmi ' +
+    '. seed entier 1..999999, bpm entier 70..220, root parmi ' +
     keysList.join(' ') +
     ', mode parmi ' +
     noteOptions.join(' ') +
@@ -23230,6 +24484,41 @@ const portraits = {
     swing: 'Fin de la phrase de clavinet renversée'
   }
 };
+  // Niches derive their portrait from the same cast the writer uses, so both always agree.
+  for (const [id, spec] of Object.entries(niches)) {
+    const { art, harm, theme, hand, line, gains } = spec,
+      pads = ['pad', 'haze', 'satin', 'reel', 'oxide'].includes(harm.name);
+    portraits[id] = {
+      label: spec.short,
+      detail: spec.city,
+      thesis: art.thesis,
+      voice: theme.name,
+      pair: harm.name,
+      shade: line.name,
+      hand: hand.name,
+      partner: spec.clap.name,
+      home: clamp(theme.low + 4, 50, 76),
+      gain: gains?.[5] ?? 0.6,
+      gate: theme.gate,
+      call: art.call.replaceAll(' ', ''),
+      answer: art.answer.replaceAll(' ', ''),
+      silence: spec.family === 'psy' ? [2, 3, 6, 7] : [1, 3, 5, 7],
+      turns: [0, 2, 3, 4],
+      keys: art.keys.split(' ').filter(k => k !== 'answer' && k !== 'arch'),
+      breathe: [harm.name, 'mask "<x x ~ x x x ~ ~>"'],
+      turn: pads ? [hand.name, 'every 4 shift'] : [harm.name, 'every 4 rev'],
+      push: [hand.name, 'chunk 4 ply'],
+      echo: spec.bpm > 140 ? 'echo 1 3/16 .34' : 'echo 2 3/16 .34',
+      move: 'off 1/8 2 .36',
+      split: '<A A B B A A B B>',
+      bridge: 'B',
+      contour: art.contour,
+      swing: pads ? 'Percussion déplacée d’un temps' : 'Accords retournés toutes les quatre mesures',
+      pulse: line.type === 'walk' ? 'x(7,16,1)' : 'x(5,16,3)',
+      tide: harm.sweep && harm.sweep[0] + '..' + Math.min(9000, harm.sweep[1] * 2) + '/8:up',
+      turnBars: spec.form === FORMS.loop ? 8 : 4
+    };
+  }
   // Listen to the score, not the sound card. Interlock a single percussion with another
 // instrument by looking for vacancies, preserving the attack before a downbeat.
 function negativeSpace(ctx, data) {
@@ -23245,7 +24534,7 @@ function negativeSpace(ctx, data) {
     vienna: 'snare',
     parisCut: 'chank',
     detroit: 'fm'
-  }[ctx.r.style];
+  }[ctx.r.style] ?? ctx.who.partner;
   const voice = data.P.v.find(v => v.name === partner);
   const perBar = ctx.r.style === 'roDub' || ctx.r.style === 'berlinArc' ? 2 : 3;
   const bars = [];
@@ -23571,8 +24860,11 @@ function contourWalk(ctx) {
       salt(salt0, q, 8) < (brief === 'deep' ? 0.29 : 0.17)
     )
       return [decision('rest', 'Conserver un repère avant le prochain changement.')];
+    // Best ideas first. The others only serve when the score leaves no room for those,
+    // and nothing may add weight before a handover.
+    const closing = part === 7 || q + 1 === frontier || (part === 4 && q % ctx.width === 0);
     return candidates
-      .slice(0, 3)
+      .filter((k, i) => i < 3 || !closing || (cost[k] ?? 0) <= 0)
       .map(k =>
         decision(
           k,
@@ -23610,7 +24902,7 @@ function contourWalk(ctx) {
     steps: 'add'
   };
   // Quote the first theme using today's harmony. Silence and accents belong to the destination style.
-  function subject(ctx, answer) {
+  function subject(ctx, answer, lean) {
     const { r, who, fingerprint: f, role, round } = ctx,
       sc = SC[r.mode],
       pc0 = pc(r.root);
@@ -23625,7 +24917,9 @@ function contourWalk(ctx) {
       }
       const chord = r.chords[b >> 1],
         turn = answer || b >= 4;
-      const grid = stepsOf(turn ? who.answer : who.call);
+      const full = stepsOf(turn ? who.answer : who.call);
+      // The lean form keeps the first notes and the pickup, so the theme stays recognisable.
+      const grid = lean && full.length > 3 ? [...full.slice(0, 2), full.at(-1)] : full;
       const target = turn && b >= 4 ? who.turns[1] : 0;
       const anchor = register(sc, chord + target, floor - 3);
       const voiced = grid.map((t, i) => {
@@ -23643,7 +24937,7 @@ function contourWalk(ctx) {
     }
     return '<' + bars.join(' ') + '>';
   }
-  function rewrite(data, ctx, state, why) {
+  function rewrite(data, ctx, state, why, form = 0) {
     const { who: p, r, energy, brief } = ctx,
       raw = data.code.split('\n'),
       prefix = [],
@@ -23653,7 +24947,9 @@ function contourWalk(ctx) {
       edits = [];
     const find = voice => {
       const v = data.P.v.find(v => v.kind === voice);
-      if (!v || ['kick', 'bass', 'snare', 'clap', 'throat'].includes(v.kind) || (v.p.slice && v.kind !== 'hat'))
+      // A throat is an anchor like the bass, unless it carries the theme of the style.
+      const anchors = ['kick', 'bass', 'snare', 'clap', ...(p.voice === 'throat' ? [] : ['throat'])];
+      if (!v || anchors.includes(v.kind) || (v.p.slice && v.kind !== 'hat'))
         throw Error('voix protégée ' + voice);
       if (r.style === 'nyDub' && voice === 'tine') throw Error('anticipation protégée');
       return v;
@@ -23706,8 +25002,8 @@ function contourWalk(ctx) {
     let annotation = '';
     if (['motif', 'memory', 'reply'].includes(state)) {
       const reply = state === 'reply',
-        motif = subject(ctx, reply);
-      const fx = gentle ? '' : reply ? p.move : state === 'memory' && ctx.role % 2 === 0 ? p.echo : '';
+        motif = subject(ctx, reply, form > 1);
+      const fx = gentle || form ? '' : reply ? p.move : state === 'memory' && ctx.role % 2 === 0 ? p.echo : '';
       put(p.voice, fx, { notes: motif, gain: p.gain, db: fx ? -1.35 : 0 });
       if (r.style === 'nyDub' || r.style === 'sanJuan' || (strong && reply)) silence();
       else if (!reply) close();
@@ -23741,10 +25037,10 @@ function contourWalk(ctx) {
               ? 'x(5,16,3)'
               : r.style === 'berlinArc'
                 ? 'x(3,16,1)'
-                : 'x(5,16,1)';
+                : (p.pulse ?? 'x(5,16,1)');
       put(p.hand, 'struct "' + rhythm + '"', { notes: 'x', db: -1.4 });
     } else if (state === 'space') put(p.voice, 'jux rev', { db: -2.5 });
-    else if (state === 'drift') put(p.hand, 'iter ' + (r.style === 'roDub' || r.style === 'berlinArc' ? 8 : 4));
+    else if (state === 'drift') put(p.hand, 'iter ' + (p.turnBars ?? (r.style === 'roDub' || r.style === 'berlinArc' ? 8 : 4)));
     else if (state === 'steps') put(p.voice, 'add "<0 0 0 2 0 0 0 -2>"');
     else if (state === 'dust')
       put(p.hand, 'rarely ply seed ' + (1 + Math.floor(salt(ctx.salt0, ctx.q, 12) * 99998)), { db: -1 });
@@ -23754,8 +25050,8 @@ function contourWalk(ctx) {
     else if (state === 'tide')
       put(p.pair, '', {
         cut:
-          (r.style === 'berlinArc' ? '420..2800' : r.style === 'parisCut' ? '620..5900' : '700..3850') +
-          '/8:up',
+          p.tide ||
+          (r.style === 'berlinArc' ? '420..2800' : r.style === 'parisCut' ? '620..5900' : '700..3850') + '/8:up',
         db: -0.75
       });
     else if (state === 'clip') put(p.pair, 'every 2 half');
@@ -23852,9 +25148,12 @@ function contourWalk(ctx) {
     const prior = scan(before.P, age, t.changed);
     for (let b = 0; b < 8; b++) {
       totals[b] += delta.totals[b] - prior.totals[b];
-      if (totals[b] < 1 || totals[b] > Math.max(54, source.totals[b] + 7) || totals[b] > 80) return false;
+      // The ceiling follows the style. A score already past 80 onsets keeps its own density.
+      const room = source.totals[b] + 7;
+      if (totals[b] < 1 || totals[b] > Math.max(54, room) || totals[b] > Math.max(80, room)) return false;
     }
-    if (!delta.sum || delta.sum - prior.sum > Math.max(17, 0.18 * source.sum)) return false;
+    // The recurring theme is the point of the phrase: only the bar limit applies to it.
+    if (!delta.sum || (!t.motif.length && delta.sum - prior.sum > Math.max(17, 0.18 * source.sum))) return false;
     if (
       t.changed.some(
         name =>
@@ -23887,9 +25186,16 @@ function contourWalk(ctx) {
     const pool = choices(ctx, pressure);
     for (const [kind, why] of pool) {
       if (kind === 'rest' || kind === 'end') return preserve(kind, why);
-      const modified = rewrite(data, ctx, kind, why);
-      if (accept(data, modified, stats, ctx.age)) return modified;
+      // In a full score the theme loses its ornament, then some notes, before it gives up.
+      const forms = ['motif', 'memory', 'reply'].includes(kind) ? 3 : 1;
+      for (let form = 0; form < forms; form++) {
+        const modified = rewrite(data, ctx, kind, why, form);
+        if (accept(data, modified, stats, ctx.age)) return modified;
+      }
     }
+    const { voice, pair, hand } = ctx.who;
+    if (data.P.v.every(v => ![voice, pair, hand].includes(v.kind) || !stats.stats[v.name].count))
+      return preserve('rest', 'Les voix du thème ne sont pas encore entrées.');
     return preserve('rest', 'La proposition était trop dense, inaudible ou hors du registre prévu.');
   }
   function direct(run, item, bar, data, brief = policy.brief, blending = false) {
@@ -24005,6 +25311,17 @@ const daImage = (() => {
     detroit: ['damier', 'tunnel', 'moire', 'lime', 'blanc', 'Grille et signal'],
     nyDub: ['kaleido', 'orbite', 'flux', 'rose', 'jaune', 'Reflets chauds et volutes']
   };
+  // A niche already names three scenes; two of their palettes light the roles.
+  for (const [id, spec] of Object.entries(niches)) {
+    const scenes = spec.visu.map(v => v.split(' ')),
+      pal = scenes[0][1];
+    looks[id] = [
+      ...scenes.map(v => v[0]),
+      pal,
+      scenes.map(v => v[1]).find(c => c !== pal) ?? (pal === 'blanc' ? 'glacier' : 'blanc'),
+      spec.short + ' · ' + scenes.map(v => TITLES[VIS.indexOf(v[0])]).join(', ')
+    ];
+  }
   const control = { linked: true, manual: false };
   let last = null,
     previousFocus = null;
@@ -24114,6 +25431,32 @@ const daUI = (() => {
   };
   function markButtons(group, n) {
     [...$(group).children].forEach((b, j) => b.setAttribute('aria-pressed', String(n === j)));
+  }
+  // Eleven to eighteen scenes at a time. Focus stays on the chosen one.
+  let shownFamily = null;
+  function listScenes() {
+    const key = familyOf(id),
+      ids = cityIds.filter(k => familyOf(k) === key);
+    if (shownFamily !== key) {
+      shownFamily = key;
+      $('daChoices').replaceChildren(
+        ...ids.map((k, j) => {
+          const btn = document.createElement('button');
+          for (const [tag, text] of [['span', pad(j + 1)], ['b', profiles[k].label], ['span', String(studies[k].bpm)]]) {
+            const el = document.createElement(tag);
+            el.textContent = text;
+            btn.append(el);
+          }
+          btn.onclick = () => {
+            id = k;
+            prepare();
+          };
+          return btn;
+        })
+      );
+      for (const b of $('daFamilies').children) b.setAttribute('aria-pressed', String(b.dataset.family === key));
+    }
+    markButtons('daChoices', ids.indexOf(id));
   }
   function color(row) {
     const state = row.trace.state;
@@ -24347,7 +25690,7 @@ const daUI = (() => {
       spec = studies[id];
     stop();
     headline(id);
-    markButtons('daChoices', cityIds.indexOf(id));
+    listScenes();
     $('daStyle').value = id;
     if (reset) {
       deck = 0;
@@ -24546,21 +25889,16 @@ const daUI = (() => {
     const select = $('daBrief');
     for (const [k, v] of Object.entries(D.briefs)) select.add(new Option(v.name, k));
     select.value = D.policy.brief;
-    for (const [j, k] of cityIds.entries()) {
-      const p = profiles[k],
-        s = studies[k];
-      $('daStyle').add(new Option(p.label + ' · ' + p.detail, k));
-      const btn = document.createElement('button');
-      for (const t of [pad(j + 1), p.label, String(s.bpm)]) {
-        const el = document.createElement(t === p.label ? 'b' : 'span');
-        el.textContent = t;
-        btn.append(el);
-      }
-      btn.onclick = () => {
-        id = k;
+    fillGrouped($('daStyle'), cityIds.map(k => [k, profiles[k].label + ' · ' + profiles[k].detail]));
+    for (const key of ['ville', 'techno', 'psy']) {
+      const b = document.createElement('button');
+      b.textContent = { ville: 'Villes', techno: 'Techno', psy: 'Psy' }[key];
+      b.dataset.family = key;
+      b.onclick = () => {
+        id = cityIds.find(k => familyOf(k) === key);
         prepare();
       };
-      $('daChoices').append(btn);
+      $('daFamilies').append(b);
     }
     $('daStyle').onchange = () => {
       id = $('daStyle').value;

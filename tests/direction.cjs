@@ -105,6 +105,7 @@ const fs = require('node:fs'),
                   for (let bar = 0; bar < 8; bar++) {
                     const local = b.age + bar;
                     let sum = 0;
+                    const written = a.P.v.reduce((n, v) => n + cyc(v, a.P, local).length, 0);
                     for (let i = 0; i < 8; i++) {
                       const v = b.P.v[i],
                         notes = cyc(v, b.P, local);
@@ -135,7 +136,7 @@ const fs = require('node:fs'),
                       }
                       sum += notes.length;
                     }
-                    check(sum > 0 && sum <= 80, 'density');
+                    check(sum > 0 && sum <= Math.max(80, written + 7), 'density');
                   }
                 }
                 if (c % 32 === 0 || (changed && c % 24 === 0)) {

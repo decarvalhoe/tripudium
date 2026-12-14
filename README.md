@@ -62,6 +62,10 @@ Voir [les trajets vidéo et les adresses OSC](https://decarvalhoe.github.io/trip
 | Detroit · techno bass | 136 | [5 min 11](https://decarvalhoe.github.io/tripudium/?ecoute=detroit) | [28 min 28](https://decarvalhoe.github.io/tripudium/?ecoute=detroit&long=1) | [Plan](sets/Detroit-136.json) |
 | New York · boogie dub | 108 | [5 min 56](https://decarvalhoe.github.io/tripudium/?ecoute=nyDub) | [33 min 47](https://decarvalhoe.github.io/tripudium/?ecoute=nyDub&long=1) | [Plan](sets/New-York-108.json) |
 
+### Techno et psytrance
+
+34 niches s’ajoutent aux études de ville, 16 en techno et 18 en psytrance, de 94 à 212 BPM. Choisis-les dans **Composer → Style**, **Set live → Parcours** ou **Direction → Techno / Psy**. Chaque niche a un plan court dans [`sets/niches/`](sets/niches/), à ouvrir avec **Set live → Ouvrir**. [Le guide](docs/techno-psytrance.md) donne les règles de composition et leurs sources.
+
 Dans un lien d’écoute, **Jouer le set** en haut de la fenêtre lance le parcours affiché au tempo indiqué. **Lancer le set** fait la même chose sous la liste. Dans la session habituelle, **Jouer A/B** démarre les platines et **Lancer le set** lance le parcours.
 
 Les liens d’écoute ouvrent une session temporaire, avec le master à 32 %. Exporte tes changements avant de fermer. [Retour à ta session habituelle](https://decarvalhoe.github.io/tripudium/).

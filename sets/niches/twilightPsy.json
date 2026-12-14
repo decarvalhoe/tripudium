@@ -1,0 +1,39 @@
+{
+  "bpm": 147,
+  "length": 64,
+  "tracks": [
+    {
+      "style": "twilightPsy",
+      "seed": 989945,
+      "root": "d",
+      "mode": "harmonic",
+      "energy": 3,
+      "blend": "long",
+      "feel": 0,
+      "swing": 0,
+      "variation": 3
+    },
+    {
+      "style": "twilightPsy",
+      "seed": 251358,
+      "root": "d",
+      "mode": "harmonic",
+      "energy": 3,
+      "blend": "long",
+      "feel": 0,
+      "swing": 0,
+      "variation": 3
+    },
+    {
+      "style": "twilightPsy",
+      "seed": 134167,
+      "root": "a",
+      "mode": "harmonic",
+      "energy": 3,
+      "blend": "long",
+      "feel": 0,
+      "swing": 0,
+      "variation": 3
+    }
+  ]
+}

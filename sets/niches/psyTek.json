@@ -1,0 +1,39 @@
+{
+  "bpm": 132,
+  "length": 64,
+  "tracks": [
+    {
+      "style": "psyTek",
+      "seed": 989945,
+      "root": "d#",
+      "mode": "phrygian",
+      "energy": 2,
+      "blend": "swap",
+      "feel": 0,
+      "swing": 12,
+      "variation": 3
+    },
+    {
+      "style": "psyTek",
+      "seed": 134166,
+      "root": "d#",
+      "mode": "phrygian",
+      "energy": 3,
+      "blend": "swap",
+      "feel": 0,
+      "swing": 13,
+      "variation": 3
+    },
+    {
+      "style": "psyTek",
+      "seed": 963619,
+      "root": "a#",
+      "mode": "phrygian",
+      "energy": 2,
+      "blend": "swap",
+      "feel": 0,
+      "swing": 10,
+      "variation": 3
+    }
+  ]
+}

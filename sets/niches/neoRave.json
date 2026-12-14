@@ -1,0 +1,39 @@
+{
+  "bpm": 146,
+  "length": 64,
+  "tracks": [
+    {
+      "style": "neoRave",
+      "seed": 989945,
+      "root": "d#",
+      "mode": "minor",
+      "energy": 3,
+      "blend": "long",
+      "feel": 13,
+      "swing": 7,
+      "variation": 3
+    },
+    {
+      "style": "neoRave",
+      "seed": 908316,
+      "root": "d#",
+      "mode": "minor",
+      "energy": 3,
+      "blend": "long",
+      "feel": 18,
+      "swing": 5,
+      "variation": 3
+    },
+    {
+      "style": "neoRave",
+      "seed": 500066,
+      "root": "a#",
+      "mode": "minor",
+      "energy": 3,
+      "blend": "long",
+      "feel": 15,
+      "swing": 4,
+      "variation": 3
+    }
+  ]
+}

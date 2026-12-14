@@ -1,0 +1,39 @@
+{
+  "bpm": 154,
+  "length": 64,
+  "tracks": [
+    {
+      "style": "schranz",
+      "seed": 989945,
+      "root": "d",
+      "mode": "phrygian",
+      "energy": 2,
+      "blend": "swap",
+      "feel": 13,
+      "swing": 7,
+      "variation": 3
+    },
+    {
+      "style": "schranz",
+      "seed": 908316,
+      "root": "d",
+      "mode": "phrygian",
+      "energy": 3,
+      "blend": "swap",
+      "feel": 18,
+      "swing": 5,
+      "variation": 3
+    },
+    {
+      "style": "schranz",
+      "seed": 500066,
+      "root": "a",
+      "mode": "phrygian",
+      "energy": 2,
+      "blend": "swap",
+      "feel": 15,
+      "swing": 4,
+      "variation": 3
+    }
+  ]
+}

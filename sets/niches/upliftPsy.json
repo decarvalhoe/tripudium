@@ -1,0 +1,39 @@
+{
+  "bpm": 140,
+  "length": 64,
+  "tracks": [
+    {
+      "style": "upliftPsy",
+      "seed": 989945,
+      "root": "e",
+      "mode": "minor",
+      "energy": 3,
+      "blend": "piano",
+      "feel": 0,
+      "swing": 0,
+      "variation": 3
+    },
+    {
+      "style": "upliftPsy",
+      "seed": 251358,
+      "root": "e",
+      "mode": "minor",
+      "energy": 3,
+      "blend": "piano",
+      "feel": 0,
+      "swing": 0,
+      "variation": 3
+    },
+    {
+      "style": "upliftPsy",
+      "seed": 134167,
+      "root": "b",
+      "mode": "minor",
+      "energy": 3,
+      "blend": "piano",
+      "feel": 0,
+      "swing": 0,
+      "variation": 3
+    }
+  ]
+}

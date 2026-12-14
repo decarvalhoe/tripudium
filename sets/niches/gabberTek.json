@@ -1,0 +1,39 @@
+{
+  "bpm": 174,
+  "length": 64,
+  "tracks": [
+    {
+      "style": "gabberTek",
+      "seed": 989945,
+      "root": "d#",
+      "mode": "minor",
+      "energy": 3,
+      "blend": "drop",
+      "feel": 13,
+      "swing": 0,
+      "variation": 3
+    },
+    {
+      "style": "gabberTek",
+      "seed": 134166,
+      "root": "d#",
+      "mode": "minor",
+      "energy": 3,
+      "blend": "drop",
+      "feel": 9,
+      "swing": 0,
+      "variation": 3
+    },
+    {
+      "style": "gabberTek",
+      "seed": 963619,
+      "root": "a#",
+      "mode": "minor",
+      "energy": 3,
+      "blend": "drop",
+      "feel": 14,
+      "swing": 0,
+      "variation": 3
+    }
+  ]
+}

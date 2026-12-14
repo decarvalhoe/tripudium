@@ -1,0 +1,39 @@
+{
+  "bpm": 138,
+  "length": 64,
+  "tracks": [
+    {
+      "style": "offbeatPsy",
+      "seed": 989945,
+      "root": "f#",
+      "mode": "minor",
+      "energy": 3,
+      "blend": "swap",
+      "feel": 0,
+      "swing": 8,
+      "variation": 3
+    },
+    {
+      "style": "offbeatPsy",
+      "seed": 134166,
+      "root": "f#",
+      "mode": "minor",
+      "energy": 3,
+      "blend": "swap",
+      "feel": 0,
+      "swing": 9,
+      "variation": 3
+    },
+    {
+      "style": "offbeatPsy",
+      "seed": 963619,
+      "root": "c#",
+      "mode": "minor",
+      "energy": 3,
+      "blend": "swap",
+      "feel": 0,
+      "swing": 6,
+      "variation": 3
+    }
+  ]
+}

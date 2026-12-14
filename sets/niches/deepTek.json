@@ -1,0 +1,39 @@
+{
+  "bpm": 128,
+  "length": 64,
+  "tracks": [
+    {
+      "style": "deepTek",
+      "seed": 989945,
+      "root": "c",
+      "mode": "dorian",
+      "energy": 2,
+      "blend": "dub",
+      "feel": 13,
+      "swing": 18,
+      "variation": 3
+    },
+    {
+      "style": "deepTek",
+      "seed": 908316,
+      "root": "c",
+      "mode": "dorian",
+      "energy": 3,
+      "blend": "dub",
+      "feel": 18,
+      "swing": 16,
+      "variation": 3
+    },
+    {
+      "style": "deepTek",
+      "seed": 500066,
+      "root": "g",
+      "mode": "dorian",
+      "energy": 2,
+      "blend": "dub",
+      "feel": 15,
+      "swing": 15,
+      "variation": 3
+    }
+  ]
+}

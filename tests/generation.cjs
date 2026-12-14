@@ -113,7 +113,7 @@ async function main() {
             seed: i + 1,
             mode: noteOptions[i],
             length: i % 2 ? 64 : 128,
-            root: keysList[i * 2],
+            root: keysList[(i * 2) % 12],
             energy: 1 + (i % 5),
             feel: i % 2 ? 0 : 100,
             swing: i % 2 ? 0 : 65,
@@ -148,7 +148,7 @@ async function main() {
       return { counts, bars };
     });
     assert.ok(Object.hasOwn(coverage.counts, 'roDub'));
-    assert.equal(coverage.bars, Object.keys(coverage.counts).length * 576);
+    assert.equal(coverage.bars, Object.keys(coverage.counts).length * 768);
     console.log(coverage);
     for (const style of Object.keys(coverage.counts)) {
       await p.selectOption('#songDemo', style);
