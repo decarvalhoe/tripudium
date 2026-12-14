@@ -20,6 +20,48 @@ Tripudium réunit un instrument de live coding et une régie VJ dans un seul fic
 
 Le navigateur peut mémoriser l’accès au dossier dans son stockage local. **Reconnecter** redemande l’accès et **Actualiser** réindexe la sélection. La croix à côté de la banque l’oublie sans toucher aux originaux ni interrompre le morceau chargé. Les fichiers, leurs chemins et les autorisations restent sur l’ordinateur. L’export JSON et les requêtes de composition n’incluent pas la bibliothèque. Comme tout signal du mix, les morceaux joués sont audibles dans le master enregistré et les sorties audio activées.
 
+## Set hybride en direct
+
+[Préparer un set hybride](https://decarvalhoe.github.io/tripudium/?hybride=1) ou ouvrir **Banques → Set hybride**. La sélection et le mix s’exécutent sur cet appareil. Claude est facultatif.
+
+1. Ajoute une ou plusieurs banques. Choisis **Toutes les banques**, **Banque choisie** ou **Favoris**, puis **Analyser tout** à l’arrêt. Tu peux interrompre et reprendre le calcul. L’analyse décode un fichier à la fois, jusqu’à 12 minutes et 128 Mio. Les formats dépendent du navigateur.
+2. Choisis une durée, un parcours d’énergie, une alternance et une couleur pour les créations. Laisse le tempo vide pour favoriser les disques proches du même BPM. **Plan de Set live** reprend les motifs et styles du plan préparé dans le studio, y compris un plan proposé par Claude. Tripudium ajuste la tonalité au disque voisin.
+3. **Préparer le set** affiche l’ordre, les points de départ, les vitesses et les transitions. Vérifie la durée calculée. **Essai · 1 min** enchaîne une création, un disque et une création sur 32 mesures. Les formats de 15 à 120 minutes utilisent des extraits et des phrases de 8 mesures. Un même enregistrement est retenu une seule fois. Si la sélection est trop étroite, les créations occupent les places libres.
+4. **Lancer en auto** remplace les deux programmes à l’arrêt. Le prochain fichier est décodé à l’avance. Le moteur prépare aussi une composition de secours si ce fichier manque ou arrive en retard. Les platines partagent l’horloge Web Audio, le transfert des basses, le filtre, le crossfader et le fondu final. **Retour au mix** laisse la lecture active.
+5. **M** ou **BEAT SYNC** rend les faders au DJ. Le fichier continue jusqu’à son terme si tu le laisses jouer. **Maj + M** ou **Maj + BEAT SYNC** relance la suite sur la prochaine phrase, en partant de la platine dominante. Les commandes restent locales, même en cas de coupure Internet.
+
+Le tempo, la grille, l’énergie et la tonalité sont des estimations. Le calage utilise une variation de vitesse jusqu’à ±6 % qui change aussi la hauteur. Pour les introductions libres ou les tempos fluctuants, contrôle le résultat au casque et ajuste le BPM ou le repère dans **Banques**, puis prépare le set à nouveau.
+
+Les mesures restent en cache local dans la limite du stockage du navigateur. **Exporter** dans **Set hybride** produit un index de mesures et d’empreintes audio sans les noms ni les fichiers. Pour le réutiliser, ajoute les mêmes fichiers, clique sur **Importer l’analyse** puis **Analyser tout**. Garde cet index privé. Le JSON de session ne contient ni ces empreintes ni les disques du set.
+
+## Claude dans le studio
+
+Le [panneau Agent](https://decarvalhoe.github.io/tripudium/?agent=claude) interroge un pont local facultatif. Chaque personne utilise sa propre clé API Anthropic. Le site public ne fournit aucun crédit et ne demande pas de coller la clé dans la page.
+
+Depuis le répertoire de Tripudium avec Node.js 20 ou ultérieur, indique le chemin d’un fichier privé contenant la clé. Place ce fichier hors du dépôt.
+
+```sh
+node src/claude.cjs "/chemin/prive/cle-anthropic.txt"
+```
+
+Ouvre [le studio sur ce PC](http://127.0.0.1:17848/?agent=claude) ou le panneau Agent du site publié. Pour ce dernier, le navigateur peut demander l’accès au réseau local. **Connecter** liste les modèles renvoyés par l’API. Le pont choisit l’espace par défaut si nécessaire. La variable d’environnement `TRIPUDIUM_WORKSPACE_ID` permet d’en préciser un.
+
+- **Tester le modèle** demande une partition d’essai et vérifie sa compilation en préservant le brouillon et la lecture.
+- **Composer avec Claude** transmet la consigne musicale, les paramètres et un exemple de structure. Vérifie la réponse avant de choisir **Écouter et modifier** ou **Préparer le set**. **Annuler la proposition** restaure le brouillon précédent.
+- **Faire tester par Claude** demande deux titres fictifs, teste leur plan, la compilation des phrases, l’alternance, le fondu, la sortie et la largeur de l’interface. Le second appel transmet les six indicateurs de réussite pour obtenir un bilan. Ce diagnostic se déroule hors lecture, sans évaluer le rendu audio ni le contrôleur physique.
+
+Chaque demande de génération peut consommer des crédits API. Le diagnostic en utilise deux. Le pont écoute uniquement sur `127.0.0.1:17848` et accepte les requêtes du studio local et de l’origine `https://decarvalhoe.github.io`. La clé reste dans le processus Node et sert à l’authentification auprès d’Anthropic. Il n’y a aucun appel de composition automatique pendant le set. Ferme le pont avec **Ctrl + C**. Il s’arrête après huit heures d’inactivité.
+
+Pour rattacher un dossier déjà analysé au studio local, ajoute les chemins du dossier et de l’index exporté.
+
+```sh
+node src/claude.cjs "/chemin/prive/cle-anthropic.txt" "/musique" "/chemin/prive/analyse.json"
+```
+
+[Set hybride sur ce PC](http://127.0.0.1:17848/?hybride=1) retrouve les fichiers correspondant à l’index. Seule cette version locale peut lire les morceaux rattachés au pont. La version en ligne demande une sélection dans le navigateur. Aucun fichier, chemin ni index de banque n’est transmis à Claude.
+
+Les tests `node tests/claude.cjs` et `node tests/hybride.cjs` utilisent Chrome et `playwright-core`. Ils emploient une API simulée et des sons synthétiques, sans clé réelle ni frais.
+
 ## Direction artistique
 
 [Essayer la direction à București](https://decarvalhoe.github.io/tripudium/?direction=story) · [Carnet, 11 comparaisons et guide de régie](https://decarvalhoe.github.io/tripudium/recherche/) · [Set de 10 min 19](https://decarvalhoe.github.io/tripudium/recherche/#set)
