@@ -403,4 +403,4 @@ Le mandat d’origine couvre bien plus que le set roumain. Ce tableau situe ce q
 5. **Dramaturgie du set.** L’agent sait maintenant ce que sonne chaque titre : s’en servir pour écrire un parcours sur plusieurs heures (densité, brillance, tension) plutôt qu’une simple vague d’énergie.
 6. **Niche suivante.** La méthode se transpose ainsi : écrire la table des personas d’après une recherche sourcée, donner un niveau par rôle, relever avec `outils/ecoute.cjs` le niveau commun de la niche et la place réelle de ses pistes, passer `outils/calibre.cjs` sur douze titres, comparer avec la version d’origine par `--page`, puis écrire le test de la niche sur le modèle de `tests/rominimal.cjs`.
 
-Le chantier vit sur la branche `rominimal-direction-artistique`. Rien n’est commité.
+Le chantier vit sur la branche `rominimal-direction-artistique`, partie de `main` à `16c092c`.
