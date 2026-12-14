@@ -1,0 +1,23 @@
+{
+ "mode": "set",
+ "cible": -16,
+ "extraits": [
+  {
+   "mesures": 800,
+   "titres": [
+    "0 · Zori",
+    "96 · Umbră",
+    "192 · Izvor",
+    "288 · Lună",
+    "384 · Ploaie",
+    "480 · Lac",
+    "576 · Mal",
+    "672 · Nisip",
+    "768 · Zori"
+   ],
+   "lufs": -15.72,
+   "gain": -0.28,
+   "short": false
+  }
+ ]
+}

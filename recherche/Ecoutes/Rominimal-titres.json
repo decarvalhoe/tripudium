@@ -1,0 +1,78 @@
+{
+ "mode": "titres",
+ "cible": -16,
+ "extraits": [
+  {
+   "titre": "Zori",
+   "graine": 899922,
+   "intention": "Percussions longues · tribal · tambours accordés (balafon) · basse en appels espacés · petite pièce en bois · swing 58 %",
+   "mesure": 56,
+   "lufs": -15.97,
+   "gain": -0.03,
+   "short": false
+  },
+  {
+   "titre": "Umbră",
+   "graine": 160803,
+   "intention": "Microhouse de traviole · curieux · voix hachée (voix de synthèse) · basse en appels espacés · cabine sèche · swing 60 %",
+   "mesure": 152,
+   "lufs": -15.38,
+   "gain": -0.62,
+   "short": false
+  },
+  {
+   "titre": "Izvor",
+   "graine": 674452,
+   "intention": "Mélodie de chambre électronique · rêveur · motif (corde pincée) · basse chantante · grand volume sombre · swing 56 %",
+   "mesure": 248,
+   "lufs": -15.41,
+   "gain": -0.59,
+   "short": false
+  },
+  {
+   "titre": "Lună",
+   "graine": 72045,
+   "intention": "Musique de chambre · tendre · phrases courtes (vibraphone) · basse en longues notes · petite pièce en bois · swing 58 %",
+   "mesure": 344,
+   "lufs": -14.82,
+   "gain": -1.18,
+   "short": false
+  },
+  {
+   "titre": "Ploaie",
+   "graine": 38060,
+   "intention": "Modulaire aquatique · suspendu · ostinato (pluck fm) · basse doublée par son écho · ressort de dub · swing 58 %",
+   "mesure": 440,
+   "lufs": -16.35,
+   "gain": 0.35,
+   "short": false
+  },
+  {
+   "titre": "Lac",
+   "graine": 544139,
+   "intention": "Groove élastique · nerveux · motif (clavisynth) · basse chantante · cabine sèche · swing 58 %",
+   "mesure": 536,
+   "lufs": -15.49,
+   "gain": -0.51,
+   "short": false
+  },
+  {
+   "titre": "Mal",
+   "graine": 981814,
+   "intention": "Réduction hypnotique · nocturne · ostinato (bip modulaire) · basse pincée · cabine sèche · swing 59 %",
+   "mesure": 632,
+   "lufs": -15.75,
+   "gain": -0.25,
+   "short": false
+  },
+  {
+   "titre": "Nisip",
+   "graine": 3961,
+   "intention": "Microhouse de traviole · bancal · voix hachée (voix de synthèse) · basse en appels espacés · petite pièce en bois · swing 58 %",
+   "mesure": 728,
+   "lufs": -14.73,
+   "gain": -1.27,
+   "short": false
+  }
+ ]
+}
