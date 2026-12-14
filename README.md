@@ -6,6 +6,19 @@ Le *tripudium* était une danse rituelle romaine où l’on frappait le sol du p
 
 Tripudium réunit un instrument de live coding et une régie VJ dans un seul fichier `index.html`. Le moteur Web Audio associe synthèse et instruments enregistrés. Les images sont calculées avec WebGL2. Le set fonctionne hors ligne, sans compilation. Pour transmettre les visuels directement à une autre application, utilise le [pont Windows](#envoi-direct-vers-resolume-et-obs).
 
+## Partager Tripudium
+
+Le lien à transmettre est **[decarvalhoe.github.io/tripudium/](https://decarvalhoe.github.io/tripudium/)**. Le studio est public et fonctionne sans compte, sans installation et sans clé API. À la première visite, choisis une niche dans Composition et clique sur **Autopilote**. Le navigateur garde ta session sur ce poste.
+
+Dans la barre du haut, clique sur **Partager**. Sur petit écran, cherche les trois points reliés.
+
+- **Le studio** donne le lien d’accueil. Chacun retrouve sa propre session en revenant.
+- **Départ du set** propose la niche, la durée par titre, la direction et la graine du générateur. Par exemple, [écouter București en mode Espace](https://decarvalhoe.github.io/tripudium/?live=roDub&set=128.deep.541). Le destinataire lance **Écouter** dans une session temporaire à 32 % du volume général. **Exporter** garde son travail en JSON sans remplacer son studio. Le lien reproduit les réglages de départ du générateur. Les interventions du DJ, les modèles distants, le tempo manuel et la suite du mix peuvent différer.
+- **Copier le lien** fonctionne aussi sur ordinateur. **Envoyer** ouvre le partage du système quand il est disponible. Scanne le QR code ou clique dessus pour le télécharger en PNG.
+- **Télécharger le studio pour jouer hors ligne** enregistre le fichier autonome `Tripudium.html` avec les instruments intégrés. Pour transférer ton travail, exporte aussi ta session dans le menu et importe-la sur l’autre poste.
+
+Le partage ne joint ni code personnel, ni fichiers audio, ni mémoire DJ, ni clés. Le QR code est généré directement dans le navigateur avec [uqr](https://github.com/unjs/uqr), dont la licence est incluse dans `index.html`. Les banques locales se choisissent sur chaque poste. Les services Claude et les sorties Spout ou NDI demandent leurs ponts locaux respectifs.
+
 ## Code live en continu
 
 [Ouvrir la scène de code](https://decarvalhoe.github.io/tripudium/?live=roDub), choisir une niche puis cliquer sur **Autopilote**. Le moteur local compose sur huit voix et assure les transitions entre A et B. Il garde un thème sur plusieurs titres, évalue les événements de chaque proposition et prépare le nouveau code avant le prochain départ. La lecture n’a pas de fin programmée.
@@ -548,7 +561,7 @@ Les permissions audio et MIDI, les fenêtres publiques, les mires, l’enregistr
 
 `node tests/banques.cjs` vérifie deux lecteurs locaux avec des signaux synthétiques, le fondu, le retour au code, le profil MIDI simulé et la réouverture d’un dossier de test dans Chrome. Aucun accès à une bibliothèque personnelle n’est nécessaire.
 
-Les tests de navigateur utilisent Node, Chrome et `playwright-core`. Lance `node tests/publication.cjs` pour vérifier les comparaisons, l’isolation des liens d’écoute, la restauration de la conduite et le retour en manuel. Lance `node tests/direction.cjs index.html audit.json --plein` pour vérifier les 132 configurations et `node tests/extraits.cjs index.html extraits` pour régénérer les 33 rendus WAV.
+Les tests de navigateur utilisent Node, Chrome et `playwright-core`. Lance `node tests/partage.cjs` pour tester les liens et la reprise des sessions. L’option `--online` vérifie aussi que le téléchargement public correspond au fichier du dépôt. Lance `node tests/publication.cjs` pour vérifier les comparaisons, l’isolation des liens d’écoute, la restauration de la conduite et le retour en manuel. Lance `node tests/direction.cjs index.html audit.json --plein` pour vérifier les 132 configurations et `node tests/extraits.cjs index.html extraits` pour régénérer les 33 rendus WAV.
 
 Les tests `node tests/regie.cjs` et `node tests/resolume.cjs` utilisent des récepteurs de test locaux. Ils vérifient le relais WebGL, les messages OSC et la perte de liaison. La réception dans les logiciels de scène et la préécoute sur le contrôleur demandent une répétition sur le matériel utilisé.
 

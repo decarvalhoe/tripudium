@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101113">
 <title>Tripudium — Régie live</title>
+<meta name="description" content="Compose et mixe en direct sur deux platines de code. Explore 45 niches musicales avec l’autopilote et projette tes visuels depuis ton navigateur.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Tripudium — Studio de code live">
+<meta property="og:description" content="Deux platines, 45 niches et un autopilote musical. Ouvre le studio et lance ton premier set sans compte ni installation.">
+<meta property="og:image" content="https://decarvalhoe.github.io/tripudium/surfaces/Partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tripudium, deux platines de code live dans le navigateur">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23bcfa55' d='M0 25l7-18h6L6 25zm9 0l7-18h6l-7 18zm9 0l7-18h6l-7 18z'/%3E%3C/svg%3E">
 <style>
 :root {
@@ -7027,6 +7037,54 @@ html[data-da] #liveState strong::after {
 #memoryMsg {font-size:12px}
 #memoryMsg:empty {display:none}
 
+/* Public links */
+#shareStudio { gap: 6px; padding-inline: 10px; flex: none; color: var(--a); }
+#shareDlg { width: min(514px, calc(100% - 24px)); }
+#shareDlg [hidden], #sharedNotice[hidden] { display: none; }
+.shareChoice, .shareActions, .shareCard { display: flex; gap: 8px; }
+.shareChoice button, .shareActions button { flex: 1; height: 38px; font-size: 13px; }
+.shareCard { align-items: center; gap: 21px; margin: 19px 0; }
+#sharePng { flex: none; width: 156px; height: 156px; padding: 0; border: 0; border-radius: 8px; background: white; }
+#sharePng:hover { outline: 2px solid var(--a); outline-offset: 3px; }
+#shareQr { width: 100%; height: 100%; image-rendering: pixelated; border-radius: inherit; }
+.shareKicker { color: var(--a); font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+#shareDlg #shareName { font-size: 20px; letter-spacing: -.03em; line-height: 1.22; margin: 8px 0; color: var(--fg); }
+#shareDetail { margin: 0; line-height: 1.48; }
+#shareDlg #shareUrl { display: block; resize: none; width: 100%; font: 12px/1.45 var(--mono); background: var(--well); margin: 0 0 10px; min-height: 38px; field-sizing: content; overflow-wrap: anywhere; padding: 9px 11px; border: 1px solid var(--line); border-radius: 7px; color: #d6e9ff; }
+#shareState { color: var(--a); margin-top: 12px; font-size: 13px; }
+#shareState:not(:empty) { margin-bottom: 7px; }
+#shareDlg small { display: block; color: var(--muted); font-size: 12px; line-height: 1.45; }
+#shareOffline { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+#shareOffline a { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; text-decoration: none; color: #c0dae9; }
+#shareOffline a:hover { text-decoration: underline; }
+#sharedNotice { background: #15251e; color: #cae9d3; padding: 5px 12px; font-size: 12px; flex: none; gap: 8px; }
+#sharedNotice b { color: var(--a); padding-right: 8px; border-right: 1px solid #476253; }
+#sharedNotice button { color: #d5f6e1; border-color: #41594c; background: #22382e; height: 26px; font-size: 12px; padding-inline: 8px; }
+#sharedNotice #sharedLaunch { color: #121f09; background: var(--a); border-color: var(--a); }
+#sharedNotice button:hover { filter: brightness(1.12); }
+@container module (max-width: 550px) {
+  #sharedNotice { padding: 5px 7px; gap: 5px; font-size: 11px; }
+  #sharedNotice b { display: none; }
+  #sharedNotice button { font-size: 11px; padding-inline: 6px; }
+}
+@media (max-width: 1170px) {
+  #shareStudio span { display: none; }
+  #shareStudio { padding: 0; width: 32px; }
+}
+@media (max-width: 810px) {
+  #shareStudio { width: 28px; }
+}
+@media (max-width: 480px) {
+  .shareChoice button, .shareActions button { padding-inline: 6px; gap: 5px; font-size: 12px; }
+  .shareCard { flex-direction: column; text-align: center; gap: 12px; margin: 14px 0; }
+  #shareDlg #shareName { font-size: 18px; margin: 5px 0; }
+  .shareKicker { font-size: 10px; }
+  #shareDetail { font-size: 12px; }
+}
+@media (max-width: 350px) {
+  .shareChoice svg, .shareActions svg { display: none; }
+}
+
 </style>
 </head>
 <body>
@@ -7048,6 +7106,7 @@ html[data-da] #liveState strong::after {
   <div class="toolbar">
     <button id="rec" aria-label="Enregistrer le master" title="Enregistrer le master stéréo" aria-pressed="false"><span class="dot"></span>REC</button>
     <button id="outs" aria-label="Sorties vidéo" title="Configurer les sorties vidéo"><i data-i="display"></i><span>Sorties</span><b class="dot" hidden></b></button>
+    <button id="shareStudio" title="Partager Tripudium" aria-label="Partager Tripudium" aria-haspopup="dialog" aria-controls="shareDlg"><i data-i="share"></i><span>Partager</span></button>
     <div class="sep"></div>
     <button id="full" class="flat sq" aria-label="Plein écran" title="Plein écran"><i data-i="full"></i></button>
     <button id="help" class="flat sq" title="Aide et raccourcis" aria-label="Aide"><i data-i="help"></i></button>
@@ -7148,6 +7207,11 @@ html[data-da] #liveState strong::after {
         <button id="craft" class="sq flat" aria-label="Techniques" title="Appliquer une technique de composition au brouillon"><i data-i="spark"></i></button>
         <button id="replOpen" class="sq flat" aria-label="Affichage du code" title="Mise en forme, graphismes et code à l’image" aria-expanded="false" aria-controls="replPanel"><i data-i="sliders"></i></button>
       </div>
+    </div>
+    <div id="sharedNotice" class="row" hidden>
+     <b>Set partagé</b><span>Session temporaire</span><div class="spacer"></div>
+     <button id="sharedLaunch"><i data-i="play"></i>Écouter</button>
+     <button id="sharedSave" title="Garder une copie de cette session">Exporter</button>
     </div>
     <div id="lcControls" aria-label="Autopilote de code">
      <div class="lcPick"><span>Niche</span><select id="lcStyle" aria-label="Niche de l’autopilote"></select></div>
@@ -7324,9 +7388,33 @@ html[data-da] #liveState strong::after {
   <div class="actions"><button class="go" data-close>Retour au live</button></div>
  </div>
 </dialog>
+<dialog id="shareDlg" data-title="Partager Tripudium">
+ <div class="body">
+  <div class="shareChoice" role="group" aria-label="Contenu du lien">
+   <button id="shareHome" aria-pressed="true"><i data-i="code"></i>Le studio</button>
+   <button id="shareSet" aria-pressed="false"><i data-i="waves"></i>Départ du set</button>
+  </div>
+  <div class="shareCard">
+   <button id="sharePng" aria-label="Télécharger le QR code en PNG" title="Télécharger le QR code en PNG"><canvas id="shareQr" aria-hidden="true"></canvas></button>
+   <div>
+    <div class="shareKicker">Lien public · sans compte</div>
+    <h3 id="shareName"></h3>
+    <p id="shareDetail"></p>
+   </div>
+  </div>
+  <textarea id="shareUrl" rows="3" spellcheck="false" readonly aria-label="Lien public à partager"></textarea>
+  <div class="shareActions">
+   <button class="go" id="shareCopy"><i data-i="copyLink"></i>Copier le lien</button>
+   <button id="shareSend" hidden><i data-i="share"></i>Envoyer…</button>
+  </div>
+  <div id="shareState" role="status"></div>
+  <small>Ton code, tes fichiers, ta mémoire DJ et tes clés API restent sur ton poste.</small>
+  <div id="shareOffline" hidden><a href="./index.html" download="Tripudium.html"><i data-i="download"></i>Télécharger le studio pour jouer hors ligne</a></div>
+ </div>
+</dialog>
 <dialog id="session" data-title="Session">
  <div class="body">
-  <p>La session conserve les surfaces, les deux platines, le brouillon, les scènes, les affectations MIDI et les réglages vidéo. Exporte un fichier avant de changer de poste.</p>
+  <p id="sessionInfo">La session conserve les surfaces, les deux platines, le brouillon, les scènes, les affectations MIDI et les réglages vidéo. Exporte un fichier avant de changer de poste.</p>
   <div class="actions">
    <button id="import"><i data-i="upload"></i>Importer</button><input type="file" id="file" accept=".json,application/json" hidden>
    <button id="export" class="go"><i data-i="download"></i>Exporter le set</button>
@@ -7889,6 +7977,8 @@ const $ = id => document.getElementById(id),
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)),
   pad = (n, k = 2) => String(n).padStart(k, '0');
 const icons = {
+  share: 'M17 5a2.7 2.7 0 1 0 5.4 0A2.7 2.7 0 1 0 17 5M2 12a2.7 2.7 0 1 0 5.4 0A2.7 2.7 0 1 0 2 12M17 19a2.7 2.7 0 1 0 5.4 0A2.7 2.7 0 1 0 17 19M7.2 10.8l10-4.6M7.2 13.2l10 4.6',
+  copyLink: 'M9 9h12v12H9zM5 15H3V3h12v2',
   folder:'M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z M3 10h18',
   levels:
     'M3 11h2m-2 4h2m-2 4h2M9 7h2M9 3h2m-2 8h2m-2 4h2m-2 4h2m4-12h2m-2 4h2m-2 4h2m-2 4h2m4-8h.4M21 15h.4M21 19h.4',
@@ -13386,26 +13476,29 @@ const duo = (() => {
     level: ['Trop fort', 'Réduire cette voix de 3 dB dans les prochaines phrases.'],
     repeat: ['Répétition', 'Pénaliser les phrases dont les accents reviennent aux mêmes endroits.']
   };
-  try {
-    const list = JSON.parse(localStorage.getItem(storage) || '[]');
-    if (Array.isArray(list))
-      history = list
-        .filter(
-          h =>
-            h &&
-            typeof h.raw === 'string' &&
-            typeof h.voice === 'string' &&
-            Array.isArray(h.grid) &&
-            Object.hasOwn(rules, h.reason)
-        )
-        .slice(0, maxRecords);
-  } catch {
-    saved = false;
+  function loadMemory() {
+    if (sharedStart) return;
+    try {
+      const list = JSON.parse(localStorage.getItem(storage) || '[]');
+      if (Array.isArray(list))
+        history = list
+          .filter(
+            h =>
+              h &&
+              typeof h.raw === 'string' &&
+              typeof h.voice === 'string' &&
+              Array.isArray(h.grid) &&
+              Object.hasOwn(rules, h.reason)
+          )
+          .slice(0, maxRecords);
+    } catch {
+      saved = false;
+    }
   }
   function save() {
     history.length = Math.min(history.length, maxRecords);
     try {
-      localStorage.setItem(storage, JSON.stringify(history));
+      if (!sharedStart) localStorage.setItem(storage, JSON.stringify(history));
       saved = true;
     } catch {
       saved = false;
@@ -13954,7 +14047,7 @@ const duo = (() => {
     const selected = history.find(x => x.id === id) || history[0];
     selectedId = selected?.id;
     $('memStatus').textContent =
-      (saved ? 'Sur ce navigateur' : 'Stockage indisponible · temporaire') +
+      (sharedStart ? 'Set partagé · temporaire' : saved ? 'Sur ce navigateur' : 'Stockage indisponible · temporaire') +
       ' · ' +
       history.length +
       ' / ' +
@@ -14173,6 +14266,7 @@ const duo = (() => {
     }
   }
   function init() {
+    loadMemory();
     for (const i of [0, 1]) {
       const a = area(i),
         pane = $('duo' + i);
@@ -30980,6 +31074,24 @@ function consoleFrame() {
 /* ---------- Départ muet, sans ouvrir d’écran ni de périphérique ---------- */
 // Audition links are isolated. Opening a demo must never rewrite the artist's saved session.
 const demoQuery = new URLSearchParams(location.search);
+// Only these four bounded musical settings can enter a shared opening.
+// Never serialize an editor, the current URL, local history or a session snapshot.
+const publicStudio = 'https://decarvalhoe.github.io/tripudium/';
+function readOpening(params) {
+  const style = params.get('live');
+  if (
+    !Object.hasOwn(studies, style) ||
+    !params.has('set') ||
+    params.getAll('live').length !== 1 ||
+    params.getAll('set').length !== 1
+  )
+    return null;
+  if (['ecoute', 'direction', 'banques', 'hybride', 'agent'].some(key => params.has(key))) return null;
+  const match = /^(64|128|256)\.(story|deep|peak)\.([1-9]\d{0,5})$/.exec(params.get('set'));
+  if (!match) return null;
+  return { style, length: Number(match[1]), intent: match[2], seed: Number(match[3]) };
+}
+const sharedStart = readOpening(demoQuery);
 // Policy code runs inside Tripudium's script before boot. No timer, disk, API, MIDI or network.
 const artDirection = (() => {
   // Each study owns a cast, a rhythmic fingerprint, an articulation and a repertoire.
@@ -32072,7 +32184,7 @@ function boot() {
     raw = null,
     safe = true;
   try {
-    raw = demoStyle ? null : localStorage.getItem(SESSION_KEY);
+    raw = demoStyle || sharedStart ? null : localStorage.getItem(SESSION_KEY);
     if (raw) saved = validate(JSON.parse(raw));
   } catch {
     warning = 'Session locale illisible · set initial chargé.';
@@ -32091,13 +32203,14 @@ function boot() {
   else {
     ta.value = scenes[0].code;
     evaluate();
+    if (sharedStart) $('vol').value = 0.32;
     $('vol').oninput();
     syncFx();
   }
   initConsole();
   initBoards();
   showRepl();
-  canSave = safe && !demoStyle;
+  canSave = safe && !demoStyle && !sharedStart;
   if (demoStyle) openDemo();
   if (glFailed) say('WebGL2 indisponible · aperçu simplifié, projection désactivée.', true);
   else if (warning) say(warning, true);
@@ -37903,7 +38016,7 @@ const liveLab = (() => {
     };
     dlg.showModal();
   }
-  function previewOpening(first = false) {
+  function previewOpening(first = false, seed = randomSeed()) {
     const style = $('lcStyle').value;
     if (
       !Object.hasOwn(studies, style) ||
@@ -37921,7 +38034,7 @@ const liveLab = (() => {
       return;
     if (!first && opening?.P !== live.P) return;
     if (opening) opening.run.flow.abandoned = true;
-    const run = create(style, +$('lcLength').value, randomSeed(), intention());
+    const run = create(style, +$('lcLength').value, seed, intention());
     const entry = run.entries[0],
       data = layout(score(run, entry, 0, false));
     delete data.agentEntry;
@@ -37936,7 +38049,7 @@ const liveLab = (() => {
     refreshStudio();
     syncEditor(true);
     render(true);
-    say('Aperçu · Autopilote pour lancer le set');
+    say(sharedStart ? 'Session temporaire · exporte le set pour le garder.' : 'Aperçu · Autopilote pour lancer le set');
     requestAnimationFrame(duo.frameVoices);
   }
   function launch() {
@@ -38287,6 +38400,7 @@ const liveLab = (() => {
     $('editor').toggleAttribute('data-writing', state);
     $('auto').hidden = !!editorSide && !auto && !spec && !run;
     pressed('auto', state || auto);
+    if (sharedStart) $('sharedLaunch').hidden = playing || starting || !!run || auto || !spec;
     put('auto', state ? 'Reprendre' : run ? 'Relancer' : auto ? 'Manuel' : 'Autopilote');
     $('auto').title = state
       ? 'Figer la phrase et rendre les platines · M'
@@ -38583,6 +38697,7 @@ const liveLab = (() => {
   }
 
   function remember() {
+    if (sharedStart) return;
     try {
       localStorage.setItem(
         cfgKey,
@@ -38603,6 +38718,135 @@ const liveLab = (() => {
     else if (!run?.active) put('lcCloudMsg', 'Démarre le set pour inviter Claude.');
     else if (cloud) put('lcCloudMsg', 'Prêt · choisis le nombre maximal de propositions.');
   }
+  function setupSharing() {
+    const dlg = $('shareDlg'),
+      field = $('shareUrl'),
+      send = $('shareSend'),
+      home = $('shareHome'),
+      set = $('shareSet'),
+      qr = $('shareQr');
+    const status = message => {
+      $('shareState').textContent = message;
+    };
+    let item = null,
+      link = publicStudio;
+    function select(useSet) {
+      const song = useSet && item;
+      link = publicStudio;
+      if (song) {
+        const { style, length, intent, seed } = song;
+        link += '?live=' + style + '&set=' + length + '.' + intent + '.' + seed;
+        $('shareName').textContent = studies[style].label;
+        $('shareDetail').textContent =
+          motions[intent] +
+          ' · ' +
+          length +
+          ' mesures par titre. ' +
+          (song.original
+            ? 'Même point de départ. Chacun fait évoluer son mix.'
+            : 'Nouveau départ dans cette niche, avec tes réglages.');
+      } else {
+        $('shareName').textContent = 'Tripudium';
+        $('shareDetail').textContent =
+          'Deux platines de code live et ' +
+          Object.keys(studies).length +
+          ' niches. Ouvre le lien, choisis un style et lance l’autopilote.';
+      }
+      pressed('shareHome', !song);
+      pressed('shareSet', !!song);
+      field.value = link;
+      field.scrollLeft = 0;
+      status('');
+      send.hidden =
+        typeof navigator.share !== 'function' ||
+        (typeof navigator.canShare === 'function' && !navigator.canShare({ url: link }));
+      // A failed QR render must never block the plain link.
+      try {
+        const { data, size } = encodeShareQR(link, { ecc: 'M', border: 4 });
+        const scale = 24;
+        qr.width = qr.height = size * scale;
+        const ctx = qr.getContext('2d');
+        ctx.fillStyle = 'white';
+        ctx.fillRect(0, 0, qr.width, qr.height);
+        ctx.fillStyle = 'black';
+        data.forEach((line, y) =>
+          line.forEach((black, x) => {
+            if (black) ctx.fillRect(x * scale, y * scale, scale, scale);
+          })
+        );
+        $('sharePng').hidden = false;
+      } catch {
+        $('sharePng').hidden = true;
+      }
+    }
+    $('shareStudio').onclick = () => {
+      const style = active()?.flow.style ?? $('lcStyle').value;
+      const run =
+        active() ||
+        (opening?.P === live.P &&
+        opening.run.flow.style === style &&
+        opening.run.list.length === +$('lcLength').value &&
+        opening.run.flow.intent === intention()
+          ? opening.run
+          : null);
+      item = Object.hasOwn(studies, style)
+        ? {
+            style,
+            length: run?.list.length ?? Number($('lcLength').value),
+            intent: run?.flow.intent ?? intention(),
+            seed: run?.flow.seed ?? randomSeed(),
+            original: !!run
+          }
+        : null;
+      set.disabled = !item;
+      set.title = item ? 'Partager les réglages de départ du générateur' : 'Choisis une niche en mode Composition';
+      $('shareOffline').hidden = !location.href.startsWith(publicStudio);
+      select(false);
+      dlg.showModal();
+    };
+    home.onclick = () => select(false);
+    set.onclick = () => select(true);
+    field.onclick = () => field.select();
+    $('sharePng').onclick = () => {
+      const filename = link === publicStudio ? 'Tripudium-Studio.png' : 'Tripudium-' + item.style + '-' + item.seed + '.png';
+      qr.toBlob(file => {
+        if (file) download(file, filename);
+        else status('QR code indisponible. Copie le lien.');
+      });
+    };
+    function fallback() {
+      field.focus();
+      field.select();
+      status('Lien sélectionné. Utilise la commande Copier de ton appareil.');
+    }
+    $('shareCopy').onclick = async () => {
+      const current = link;
+      try {
+        await navigator.clipboard.writeText(current);
+        if (current === link && dlg.open) status('Lien copié.');
+      } catch {
+        if (current === link && dlg.open) fallback();
+      }
+    };
+    send.onclick = async () => {
+      try {
+        await navigator.share({ title: 'Tripudium', url: link });
+      } catch (err) {
+        if (err.name !== 'AbortError') fallback();
+      }
+    };
+    if (sharedStart) {
+      $('sharedNotice').hidden = false;
+      $('sharedLaunch').onclick = toggleAgent;
+      $('sharedSave').onclick = () => {
+        $('export').click();
+        say('Set exporté · session habituelle préservée.');
+      };
+      $('sessionInfo').textContent =
+        'Set partagé · les changements restent dans cet onglet. Exporte le set pour le garder. Ton studio habituel reste intact.';
+    }
+  }
+
   function init() {
     const style = $('lcStyle'),
       dir = $('lcDirection'),
@@ -38614,16 +38858,21 @@ const liveLab = (() => {
     style.add(new Option('Libre · code A', 'classic'));
     // On the public site only, greet a new visitor with both live decks.
     // Explicit links still win, and a returning DJ keeps the saved layout.
-    let query = new URLSearchParams(location.search).get('live');
+    let query = demoQuery.get('live');
     if (!query && document.querySelector('meta[name=tripudium-offline]')) query = '1';
-    if (!location.search && location.hostname === 'decarvalhoe.github.io' && canSave) {
-      try {
-        if (!localStorage.getItem(SESSION_KEY)) query = '1';
-      } catch {}
+    const published = location.href.startsWith(publicStudio);
+    const downloaded = location.protocol === 'file:' && location.pathname.endsWith('/Tripudium.html');
+    let fresh = false;
+    try {
+      fresh = !localStorage.getItem(SESSION_KEY);
+    } catch {
+      fresh = true; // Storage may be disabled on a guest device.
     }
+    if (!query && (published || downloaded) && fresh && !['agent', 'banques', 'hybride'].some(k => demoQuery.has(k)))
+      query = '1';
     let cfg = {};
     try {
-      cfg = JSON.parse(localStorage.getItem(cfgKey)) || {};
+      cfg = sharedStart || JSON.parse(localStorage.getItem(cfgKey)) || {};
     } catch {}
     style.value = Object.hasOwn(studies, query)
       ? query
@@ -38632,6 +38881,7 @@ const liveLab = (() => {
         : fallback;
     if ([64, 128, 256].includes(cfg.length)) len.value = String(cfg.length);
     if (Object.hasOwn(motions, cfg.intent)) dir.value = cfg.intent;
+    setupSharing();
     for (let i = 0; i < 32; i++) $('lcBeats').append(document.createElement('i'));
     for (const a of [ta, tb])
       a.addEventListener('wheel', () => (lastScroll = performance.now() + 8000), { passive: true });
@@ -38730,19 +38980,706 @@ const liveLab = (() => {
     ) {
       const i = boards.items.findIndex(b => b.rows.some(r => r.cells.some(c => c.id === 'editor')));
       if (i !== -1) {
-        let fresh = false;
-        try {
-          fresh = canSave && !localStorage.getItem(SESSION_KEY);
-        } catch {}
+        // A shared start is isolated, even for a visitor with a saved studio.
         switchBoard(i);
         maximize('editor');
-        if (fresh) previewOpening(true);
+        if (fresh || sharedStart) previewOpening(true, sharedStart?.seed);
       }
     }
     render(true);
   }
   return { init, frameView, create, extend, score, commitPhrase, steer, dispose, launch, clear, prepare, refresh: () => render(true) };
 })();
+
+/* QR encoder only, uqr 0.1.2 (https://github.com/unjs/uqr). Rendering helpers omitted.
+MIT License
+
+Copyright (c) Project Nayuki
+Copyright (c) 2023 Anthony Fu <https://github.com/antfu>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+const encodeShareQR = (() => {
+  var QrCodeDataType = /* @__PURE__ */ ((QrCodeDataType2) => {
+    QrCodeDataType2[QrCodeDataType2["Border"] = -1] = "Border";
+    QrCodeDataType2[QrCodeDataType2["Data"] = 0] = "Data";
+    QrCodeDataType2[QrCodeDataType2["Function"] = 1] = "Function";
+    QrCodeDataType2[QrCodeDataType2["Position"] = 2] = "Position";
+    QrCodeDataType2[QrCodeDataType2["Timing"] = 3] = "Timing";
+    QrCodeDataType2[QrCodeDataType2["Alignment"] = 4] = "Alignment";
+    return QrCodeDataType2;
+  })(QrCodeDataType || {});
+
+  var __defProp = Object.defineProperty;
+  var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+  var __publicField = (obj, key, value) => {
+    __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
+    return value;
+  };
+  const LOW = [0, 1];
+  const MEDIUM = [1, 0];
+  const QUARTILE = [2, 3];
+  const HIGH = [3, 2];
+  const EccMap = {
+    L: LOW,
+    M: MEDIUM,
+    Q: QUARTILE,
+    H: HIGH
+  };
+  const NUMERIC_REGEX = /^[0-9]*$/;
+  const ALPHANUMERIC_REGEX = /^[A-Z0-9 $%*+.\/:-]*$/;
+  const ALPHANUMERIC_CHARSET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
+  const MIN_VERSION = 1;
+  const MAX_VERSION = 40;
+  const PENALTY_N1 = 3;
+  const PENALTY_N2 = 3;
+  const PENALTY_N3 = 40;
+  const PENALTY_N4 = 10;
+  const ECC_CODEWORDS_PER_BLOCK = [
+    // Version: (note that index 0 is for padding, and is set to an illegal value)
+    // 0,  1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40    Error correction level
+    [-1, 7, 10, 15, 20, 26, 18, 20, 24, 30, 18, 20, 24, 26, 30, 22, 24, 28, 30, 28, 28, 28, 28, 30, 30, 26, 28, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30],
+    // Low
+    [-1, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26, 30, 22, 22, 24, 24, 28, 28, 26, 26, 26, 26, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28],
+    // Medium
+    [-1, 13, 22, 18, 26, 18, 24, 18, 22, 20, 24, 28, 26, 24, 20, 30, 24, 28, 28, 26, 30, 28, 30, 30, 30, 30, 28, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30],
+    // Quartile
+    [-1, 17, 28, 22, 16, 22, 28, 26, 26, 24, 28, 24, 28, 22, 24, 24, 30, 28, 28, 26, 28, 30, 24, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30]
+    // High
+  ];
+  const NUM_ERROR_CORRECTION_BLOCKS = [
+    // Version: (note that index 0 is for padding, and is set to an illegal value)
+    // 0, 1, 2, 3, 4, 5, 6, 7, 8, 9,10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40    Error correction level
+    [-1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 4, 4, 4, 4, 4, 6, 6, 6, 6, 7, 8, 8, 9, 9, 10, 12, 12, 12, 13, 14, 15, 16, 17, 18, 19, 19, 20, 21, 22, 24, 25],
+    // Low
+    [-1, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5, 5, 8, 9, 9, 10, 10, 11, 13, 14, 16, 17, 17, 18, 20, 21, 23, 25, 26, 28, 29, 31, 33, 35, 37, 38, 40, 43, 45, 47, 49],
+    // Medium
+    [-1, 1, 1, 2, 2, 4, 4, 6, 6, 8, 8, 8, 10, 12, 16, 12, 17, 16, 18, 21, 20, 23, 23, 25, 27, 29, 34, 34, 35, 38, 40, 43, 45, 48, 51, 53, 56, 59, 62, 65, 68],
+    // Quartile
+    [-1, 1, 1, 2, 4, 4, 4, 5, 6, 8, 8, 11, 11, 16, 16, 18, 16, 19, 21, 25, 25, 25, 34, 30, 32, 35, 37, 40, 42, 45, 48, 51, 54, 57, 60, 63, 66, 70, 74, 77, 81]
+    // High
+  ];
+  class QrCode {
+    /* -- Constructor (low level) and fields -- */
+    // Creates a new QR Code with the given version number,
+    // error correction level, data codeword bytes, and mask number.
+    // This is a low-level API that most users should not use directly.
+    // A mid-level API is the encodeSegments() function.
+    constructor(version, ecc, dataCodewords, msk) {
+      this.version = version;
+      this.ecc = ecc;
+      /* -- Fields -- */
+      // The width and height of this QR Code, measured in modules, between
+      // 21 and 177 (inclusive). This is equal to version * 4 + 17.
+      __publicField(this, "size");
+      // The index of the mask pattern used in this QR Code, which is between 0 and 7 (inclusive).
+      // Even if a QR Code is created with automatic masking requested (mask = -1),
+      // the resulting object still has a mask value between 0 and 7.
+      __publicField(this, "mask");
+      // The modules of this QR Code (false = light, true = dark).
+      // Immutable after constructor finishes. Accessed through getModule().
+      __publicField(this, "modules", []);
+      __publicField(this, "types", []);
+      if (version < MIN_VERSION || version > MAX_VERSION)
+        throw new RangeError("Version value out of range");
+      if (msk < -1 || msk > 7)
+        throw new RangeError("Mask value out of range");
+      this.size = version * 4 + 17;
+      const row = Array.from({ length: this.size }, () => false);
+      for (let i = 0; i < this.size; i++) {
+        this.modules.push(row.slice());
+        this.types.push(row.map(() => 0));
+      }
+      this.drawFunctionPatterns();
+      const allCodewords = this.addEccAndInterleave(dataCodewords);
+      this.drawCodewords(allCodewords);
+      if (msk === -1) {
+        let minPenalty = 1e9;
+        for (let i = 0; i < 8; i++) {
+          this.applyMask(i);
+          this.drawFormatBits(i);
+          const penalty = this.getPenaltyScore();
+          if (penalty < minPenalty) {
+            msk = i;
+            minPenalty = penalty;
+          }
+          this.applyMask(i);
+        }
+      }
+      this.mask = msk;
+      this.applyMask(msk);
+      this.drawFormatBits(msk);
+    }
+    /* -- Accessor methods -- */
+    // Returns the color of the module (pixel) at the given coordinates, which is false
+    // for light or true for dark. The top left corner has the coordinates (x=0, y=0).
+    // If the given coordinates are out of bounds, then false (light) is returned.
+    getModule(x, y) {
+      return x >= 0 && x < this.size && y >= 0 && y < this.size && this.modules[y][x];
+    }
+    /* -- Private helper methods for constructor: Drawing function modules -- */
+    // Reads this object's version field, and draws and marks all function modules.
+    drawFunctionPatterns() {
+      for (let i = 0; i < this.size; i++) {
+        this.setFunctionModule(6, i, i % 2 === 0, QrCodeDataType.Timing);
+        this.setFunctionModule(i, 6, i % 2 === 0, QrCodeDataType.Timing);
+      }
+      this.drawFinderPattern(3, 3);
+      this.drawFinderPattern(this.size - 4, 3);
+      this.drawFinderPattern(3, this.size - 4);
+      const alignPatPos = this.getAlignmentPatternPositions();
+      const numAlign = alignPatPos.length;
+      for (let i = 0; i < numAlign; i++) {
+        for (let j = 0; j < numAlign; j++) {
+          if (!(i === 0 && j === 0 || i === 0 && j === numAlign - 1 || i === numAlign - 1 && j === 0))
+            this.drawAlignmentPattern(alignPatPos[i], alignPatPos[j]);
+        }
+      }
+      this.drawFormatBits(0);
+      this.drawVersion();
+    }
+    // Draws two copies of the format bits (with its own error correction code)
+    // based on the given mask and this object's error correction level field.
+    drawFormatBits(mask) {
+      const data = this.ecc[1] << 3 | mask;
+      let rem = data;
+      for (let i = 0; i < 10; i++)
+        rem = rem << 1 ^ (rem >>> 9) * 1335;
+      const bits = (data << 10 | rem) ^ 21522;
+      for (let i = 0; i <= 5; i++)
+        this.setFunctionModule(8, i, getBit(bits, i));
+      this.setFunctionModule(8, 7, getBit(bits, 6));
+      this.setFunctionModule(8, 8, getBit(bits, 7));
+      this.setFunctionModule(7, 8, getBit(bits, 8));
+      for (let i = 9; i < 15; i++)
+        this.setFunctionModule(14 - i, 8, getBit(bits, i));
+      for (let i = 0; i < 8; i++)
+        this.setFunctionModule(this.size - 1 - i, 8, getBit(bits, i));
+      for (let i = 8; i < 15; i++)
+        this.setFunctionModule(8, this.size - 15 + i, getBit(bits, i));
+      this.setFunctionModule(8, this.size - 8, true);
+    }
+    // Draws two copies of the version bits (with its own error correction code),
+    // based on this object's version field, iff 7 <= version <= 40.
+    drawVersion() {
+      if (this.version < 7)
+        return;
+      let rem = this.version;
+      for (let i = 0; i < 12; i++)
+        rem = rem << 1 ^ (rem >>> 11) * 7973;
+      const bits = this.version << 12 | rem;
+      for (let i = 0; i < 18; i++) {
+        const color = getBit(bits, i);
+        const a = this.size - 11 + i % 3;
+        const b = Math.floor(i / 3);
+        this.setFunctionModule(a, b, color);
+        this.setFunctionModule(b, a, color);
+      }
+    }
+    // Draws a 9*9 finder pattern including the border separator,
+    // with the center module at (x, y). Modules can be out of bounds.
+    drawFinderPattern(x, y) {
+      for (let dy = -4; dy <= 4; dy++) {
+        for (let dx = -4; dx <= 4; dx++) {
+          const dist = Math.max(Math.abs(dx), Math.abs(dy));
+          const xx = x + dx;
+          const yy = y + dy;
+          if (xx >= 0 && xx < this.size && yy >= 0 && yy < this.size)
+            this.setFunctionModule(xx, yy, dist !== 2 && dist !== 4, QrCodeDataType.Position);
+        }
+      }
+    }
+    // Draws a 5*5 alignment pattern, with the center module
+    // at (x, y). All modules must be in bounds.
+    drawAlignmentPattern(x, y) {
+      for (let dy = -2; dy <= 2; dy++) {
+        for (let dx = -2; dx <= 2; dx++) {
+          this.setFunctionModule(
+            x + dx,
+            y + dy,
+            Math.max(Math.abs(dx), Math.abs(dy)) !== 1,
+            QrCodeDataType.Alignment
+          );
+        }
+      }
+    }
+    // Sets the color of a module and marks it as a function module.
+    // Only used by the constructor. Coordinates must be in bounds.
+    setFunctionModule(x, y, isDark, type = QrCodeDataType.Function) {
+      this.modules[y][x] = isDark;
+      this.types[y][x] = type;
+    }
+    /* -- Private helper methods for constructor: Codewords and masking -- */
+    // Returns a new byte string representing the given data with the appropriate error correction
+    // codewords appended to it, based on this object's version and error correction level.
+    addEccAndInterleave(data) {
+      const ver = this.version;
+      const ecl = this.ecc;
+      if (data.length !== getNumDataCodewords(ver, ecl))
+        throw new RangeError("Invalid argument");
+      const numBlocks = NUM_ERROR_CORRECTION_BLOCKS[ecl[0]][ver];
+      const blockEccLen = ECC_CODEWORDS_PER_BLOCK[ecl[0]][ver];
+      const rawCodewords = Math.floor(getNumRawDataModules(ver) / 8);
+      const numShortBlocks = numBlocks - rawCodewords % numBlocks;
+      const shortBlockLen = Math.floor(rawCodewords / numBlocks);
+      const blocks = [];
+      const rsDiv = reedSolomonComputeDivisor(blockEccLen);
+      for (let i = 0, k = 0; i < numBlocks; i++) {
+        const dat = data.slice(k, k + shortBlockLen - blockEccLen + (i < numShortBlocks ? 0 : 1));
+        k += dat.length;
+        const ecc = reedSolomonComputeRemainder(dat, rsDiv);
+        if (i < numShortBlocks)
+          dat.push(0);
+        blocks.push(dat.concat(ecc));
+      }
+      const result = [];
+      for (let i = 0; i < blocks[0].length; i++) {
+        blocks.forEach((block, j) => {
+          if (i !== shortBlockLen - blockEccLen || j >= numShortBlocks)
+            result.push(block[i]);
+        });
+      }
+      return result;
+    }
+    // Draws the given sequence of 8-bit codewords (data and error correction) onto the entire
+    // data area of this QR Code. Function modules need to be marked off before this is called.
+    drawCodewords(data) {
+      if (data.length !== Math.floor(getNumRawDataModules(this.version) / 8))
+        throw new RangeError("Invalid argument");
+      let i = 0;
+      for (let right = this.size - 1; right >= 1; right -= 2) {
+        if (right === 6)
+          right = 5;
+        for (let vert = 0; vert < this.size; vert++) {
+          for (let j = 0; j < 2; j++) {
+            const x = right - j;
+            const upward = (right + 1 & 2) === 0;
+            const y = upward ? this.size - 1 - vert : vert;
+            if (!this.types[y][x] && i < data.length * 8) {
+              this.modules[y][x] = getBit(data[i >>> 3], 7 - (i & 7));
+              i++;
+            }
+          }
+        }
+      }
+    }
+    // XORs the codeword modules in this QR Code with the given mask pattern.
+    // The function modules must be marked and the codeword bits must be drawn
+    // before masking. Due to the arithmetic of XOR, calling applyMask() with
+    // the same mask value a second time will undo the mask. A final well-formed
+    // QR Code needs exactly one (not zero, two, etc.) mask applied.
+    applyMask(mask) {
+      if (mask < 0 || mask > 7)
+        throw new RangeError("Mask value out of range");
+      for (let y = 0; y < this.size; y++) {
+        for (let x = 0; x < this.size; x++) {
+          let invert;
+          switch (mask) {
+            case 0:
+              invert = (x + y) % 2 === 0;
+              break;
+            case 1:
+              invert = y % 2 === 0;
+              break;
+            case 2:
+              invert = x % 3 === 0;
+              break;
+            case 3:
+              invert = (x + y) % 3 === 0;
+              break;
+            case 4:
+              invert = (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0;
+              break;
+            case 5:
+              invert = x * y % 2 + x * y % 3 === 0;
+              break;
+            case 6:
+              invert = (x * y % 2 + x * y % 3) % 2 === 0;
+              break;
+            case 7:
+              invert = ((x + y) % 2 + x * y % 3) % 2 === 0;
+              break;
+            default:
+              throw new Error("Unreachable");
+          }
+          if (!this.types[y][x] && invert)
+            this.modules[y][x] = !this.modules[y][x];
+        }
+      }
+    }
+    // Calculates and returns the penalty score based on state of this QR Code's current modules.
+    // This is used by the automatic mask choice algorithm to find the mask pattern that yields the lowest score.
+    getPenaltyScore() {
+      let result = 0;
+      for (let y = 0; y < this.size; y++) {
+        let runColor = false;
+        let runX = 0;
+        const runHistory = [0, 0, 0, 0, 0, 0, 0];
+        for (let x = 0; x < this.size; x++) {
+          if (this.modules[y][x] === runColor) {
+            runX++;
+            if (runX === 5)
+              result += PENALTY_N1;
+            else if (runX > 5)
+              result++;
+          } else {
+            this.finderPenaltyAddHistory(runX, runHistory);
+            if (!runColor)
+              result += this.finderPenaltyCountPatterns(runHistory) * PENALTY_N3;
+            runColor = this.modules[y][x];
+            runX = 1;
+          }
+        }
+        result += this.finderPenaltyTerminateAndCount(runColor, runX, runHistory) * PENALTY_N3;
+      }
+      for (let x = 0; x < this.size; x++) {
+        let runColor = false;
+        let runY = 0;
+        const runHistory = [0, 0, 0, 0, 0, 0, 0];
+        for (let y = 0; y < this.size; y++) {
+          if (this.modules[y][x] === runColor) {
+            runY++;
+            if (runY === 5)
+              result += PENALTY_N1;
+            else if (runY > 5)
+              result++;
+          } else {
+            this.finderPenaltyAddHistory(runY, runHistory);
+            if (!runColor)
+              result += this.finderPenaltyCountPatterns(runHistory) * PENALTY_N3;
+            runColor = this.modules[y][x];
+            runY = 1;
+          }
+        }
+        result += this.finderPenaltyTerminateAndCount(runColor, runY, runHistory) * PENALTY_N3;
+      }
+      for (let y = 0; y < this.size - 1; y++) {
+        for (let x = 0; x < this.size - 1; x++) {
+          const color = this.modules[y][x];
+          if (color === this.modules[y][x + 1] && color === this.modules[y + 1][x] && color === this.modules[y + 1][x + 1])
+            result += PENALTY_N2;
+        }
+      }
+      let dark = 0;
+      for (const row of this.modules)
+        dark = row.reduce((sum, color) => sum + (color ? 1 : 0), dark);
+      const total = this.size * this.size;
+      const k = Math.ceil(Math.abs(dark * 20 - total * 10) / total) - 1;
+      result += k * PENALTY_N4;
+      return result;
+    }
+    /* -- Private helper functions -- */
+    // Returns an ascending list of positions of alignment patterns for this version number.
+    // Each position is in the range [0,177), and are used on both the x and y axes.
+    // This could be implemented as lookup table of 40 variable-length lists of integers.
+    getAlignmentPatternPositions() {
+      if (this.version === 1) {
+        return [];
+      } else {
+        const numAlign = Math.floor(this.version / 7) + 2;
+        const step = this.version === 32 ? 26 : Math.ceil((this.version * 4 + 4) / (numAlign * 2 - 2)) * 2;
+        const result = [6];
+        for (let pos = this.size - 7; result.length < numAlign; pos -= step)
+          result.splice(1, 0, pos);
+        return result;
+      }
+    }
+    // Can only be called immediately after a light run is added, and
+    // returns either 0, 1, or 2. A helper function for getPenaltyScore().
+    finderPenaltyCountPatterns(runHistory) {
+      const n = runHistory[1];
+      const core = n > 0 && runHistory[2] === n && runHistory[3] === n * 3 && runHistory[4] === n && runHistory[5] === n;
+      return (core && runHistory[0] >= n * 4 && runHistory[6] >= n ? 1 : 0) + (core && runHistory[6] >= n * 4 && runHistory[0] >= n ? 1 : 0);
+    }
+    // Must be called at the end of a line (row or column) of modules. A helper function for getPenaltyScore().
+    finderPenaltyTerminateAndCount(currentRunColor, currentRunLength, runHistory) {
+      if (currentRunColor) {
+        this.finderPenaltyAddHistory(currentRunLength, runHistory);
+        currentRunLength = 0;
+      }
+      currentRunLength += this.size;
+      this.finderPenaltyAddHistory(currentRunLength, runHistory);
+      return this.finderPenaltyCountPatterns(runHistory);
+    }
+    // Pushes the given value to the front and drops the last value. A helper function for getPenaltyScore().
+    finderPenaltyAddHistory(currentRunLength, runHistory) {
+      if (runHistory[0] === 0)
+        currentRunLength += this.size;
+      runHistory.pop();
+      runHistory.unshift(currentRunLength);
+    }
+  }
+  function appendBits(val, len, bb) {
+    if (len < 0 || len > 31 || val >>> len !== 0)
+      throw new RangeError("Value out of range");
+    for (let i = len - 1; i >= 0; i--)
+      bb.push(val >>> i & 1);
+  }
+  function getBit(x, i) {
+    return (x >>> i & 1) !== 0;
+  }
+  class QrSegment {
+    // Creates a new QR Code segment with the given attributes and data.
+    // The character count (numChars) must agree with the mode and the bit buffer length,
+    // but the constraint isn't checked. The given bit buffer is cloned and stored.
+    constructor(mode, numChars, bitData) {
+      this.mode = mode;
+      this.numChars = numChars;
+      this.bitData = bitData;
+      if (numChars < 0)
+        throw new RangeError("Invalid argument");
+      this.bitData = bitData.slice();
+    }
+    /* -- Methods -- */
+    // Returns a new copy of the data bits of this segment.
+    getData() {
+      return this.bitData.slice();
+    }
+  }
+  const MODE_NUMERIC = [1, 10, 12, 14];
+  const MODE_ALPHANUMERIC = [2, 9, 11, 13];
+  const MODE_BYTE = [4, 8, 16, 16];
+  function numCharCountBits(mode, ver) {
+    return mode[Math.floor((ver + 7) / 17) + 1];
+  }
+  function makeBytes(data) {
+    const bb = [];
+    for (const b of data)
+      appendBits(b, 8, bb);
+    return new QrSegment(MODE_BYTE, data.length, bb);
+  }
+  function makeNumeric(digits) {
+    if (!isNumeric(digits))
+      throw new RangeError("String contains non-numeric characters");
+    const bb = [];
+    for (let i = 0; i < digits.length; ) {
+      const n = Math.min(digits.length - i, 3);
+      appendBits(Number.parseInt(digits.substring(i, i + n), 10), n * 3 + 1, bb);
+      i += n;
+    }
+    return new QrSegment(MODE_NUMERIC, digits.length, bb);
+  }
+  function makeAlphanumeric(text) {
+    if (!isAlphanumeric(text))
+      throw new RangeError("String contains unencodable characters in alphanumeric mode");
+    const bb = [];
+    let i;
+    for (i = 0; i + 2 <= text.length; i += 2) {
+      let temp = ALPHANUMERIC_CHARSET.indexOf(text.charAt(i)) * 45;
+      temp += ALPHANUMERIC_CHARSET.indexOf(text.charAt(i + 1));
+      appendBits(temp, 11, bb);
+    }
+    if (i < text.length)
+      appendBits(ALPHANUMERIC_CHARSET.indexOf(text.charAt(i)), 6, bb);
+    return new QrSegment(MODE_ALPHANUMERIC, text.length, bb);
+  }
+  function makeSegments(text) {
+    if (text === "")
+      return [];
+    else if (isNumeric(text))
+      return [makeNumeric(text)];
+    else if (isAlphanumeric(text))
+      return [makeAlphanumeric(text)];
+    else
+      return [makeBytes(toUtf8ByteArray(text))];
+  }
+  function isNumeric(text) {
+    return NUMERIC_REGEX.test(text);
+  }
+  function isAlphanumeric(text) {
+    return ALPHANUMERIC_REGEX.test(text);
+  }
+  function getTotalBits(segs, version) {
+    let result = 0;
+    for (const seg of segs) {
+      const ccbits = numCharCountBits(seg.mode, version);
+      if (seg.numChars >= 1 << ccbits)
+        return Number.POSITIVE_INFINITY;
+      result += 4 + ccbits + seg.bitData.length;
+    }
+    return result;
+  }
+  function toUtf8ByteArray(str) {
+    str = encodeURI(str);
+    const result = [];
+    for (let i = 0; i < str.length; i++) {
+      if (str.charAt(i) !== "%") {
+        result.push(str.charCodeAt(i));
+      } else {
+        result.push(Number.parseInt(str.substring(i + 1, i + 3), 16));
+        i += 2;
+      }
+    }
+    return result;
+  }
+  function getNumRawDataModules(ver) {
+    if (ver < MIN_VERSION || ver > MAX_VERSION)
+      throw new RangeError("Version number out of range");
+    let result = (16 * ver + 128) * ver + 64;
+    if (ver >= 2) {
+      const numAlign = Math.floor(ver / 7) + 2;
+      result -= (25 * numAlign - 10) * numAlign - 55;
+      if (ver >= 7)
+        result -= 36;
+    }
+    return result;
+  }
+  function getNumDataCodewords(ver, ecl) {
+    return Math.floor(getNumRawDataModules(ver) / 8) - ECC_CODEWORDS_PER_BLOCK[ecl[0]][ver] * NUM_ERROR_CORRECTION_BLOCKS[ecl[0]][ver];
+  }
+  function reedSolomonComputeDivisor(degree) {
+    if (degree < 1 || degree > 255)
+      throw new RangeError("Degree out of range");
+    const result = [];
+    for (let i = 0; i < degree - 1; i++)
+      result.push(0);
+    result.push(1);
+    let root = 1;
+    for (let i = 0; i < degree; i++) {
+      for (let j = 0; j < result.length; j++) {
+        result[j] = reedSolomonMultiply(result[j], root);
+        if (j + 1 < result.length)
+          result[j] ^= result[j + 1];
+      }
+      root = reedSolomonMultiply(root, 2);
+    }
+    return result;
+  }
+  function reedSolomonComputeRemainder(data, divisor) {
+    const result = divisor.map((_) => 0);
+    for (const b of data) {
+      const factor = b ^ result.shift();
+      result.push(0);
+      divisor.forEach((coef, i) => result[i] ^= reedSolomonMultiply(coef, factor));
+    }
+    return result;
+  }
+  function reedSolomonMultiply(x, y) {
+    if (x >>> 8 !== 0 || y >>> 8 !== 0)
+      throw new RangeError("Byte out of range");
+    let z = 0;
+    for (let i = 7; i >= 0; i--) {
+      z = z << 1 ^ (z >>> 7) * 285;
+      z ^= (y >>> i & 1) * x;
+    }
+    return z;
+  }
+  function encodeSegments(segs, ecl, minVersion = 1, maxVersion = 40, mask = -1, boostEcl = true) {
+    if (!(MIN_VERSION <= minVersion && minVersion <= maxVersion && maxVersion <= MAX_VERSION) || mask < -1 || mask > 7)
+      throw new RangeError("Invalid value");
+    let version;
+    let dataUsedBits;
+    for (version = minVersion; ; version++) {
+      const dataCapacityBits2 = getNumDataCodewords(version, ecl) * 8;
+      const usedBits = getTotalBits(segs, version);
+      if (usedBits <= dataCapacityBits2) {
+        dataUsedBits = usedBits;
+        break;
+      }
+      if (version >= maxVersion)
+        throw new RangeError("Data too long");
+    }
+    for (const newEcl of [MEDIUM, QUARTILE, HIGH]) {
+      if (boostEcl && dataUsedBits <= getNumDataCodewords(version, newEcl) * 8)
+        ecl = newEcl;
+    }
+    const bb = [];
+    for (const seg of segs) {
+      appendBits(seg.mode[0], 4, bb);
+      appendBits(seg.numChars, numCharCountBits(seg.mode, version), bb);
+      for (const b of seg.getData())
+        bb.push(b);
+    }
+    const dataCapacityBits = getNumDataCodewords(version, ecl) * 8;
+    appendBits(0, Math.min(4, dataCapacityBits - bb.length), bb);
+    appendBits(0, (8 - bb.length % 8) % 8, bb);
+    for (let padByte = 236; bb.length < dataCapacityBits; padByte ^= 236 ^ 17)
+      appendBits(padByte, 8, bb);
+    const dataCodewords = Array.from({ length: Math.ceil(bb.length / 8) }, () => 0);
+    bb.forEach((b, i) => dataCodewords[i >>> 3] |= b << 7 - (i & 7));
+    return new QrCode(version, ecl, dataCodewords, mask);
+  }
+
+  function encode(data, options) {
+    const {
+      ecc = "L",
+      boostEcc = false,
+      minVersion = 1,
+      maxVersion = 40,
+      maskPattern = -1,
+      border = 1
+    } = options || {};
+    const segment = typeof data === "string" ? makeSegments(data) : Array.isArray(data) ? [makeBytes(data)] : void 0;
+    if (!segment)
+      throw new Error(`uqr only supports encoding string and binary data, but got: ${typeof data}`);
+    const qr = encodeSegments(
+      segment,
+      EccMap[ecc],
+      minVersion,
+      maxVersion,
+      maskPattern,
+      boostEcc
+    );
+    const result = addBorder({
+      version: qr.version,
+      maskPattern: qr.mask,
+      size: qr.size,
+      data: qr.modules,
+      types: qr.types
+    }, border);
+    if (options?.invert)
+      result.data = result.data.map((row) => row.map((mod) => !mod));
+    options?.onEncoded?.(result);
+    return result;
+  }
+  function addBorder(input, border = 1) {
+    if (!border)
+      return input;
+    const { size } = input;
+    const newSize = size + border * 2;
+    input.size = newSize;
+    input.data.forEach((row) => {
+      for (let i = 0; i < border; i++) {
+        row.unshift(false);
+        row.push(false);
+      }
+    });
+    for (let i = 0; i < border; i++) {
+      input.data.unshift(Array.from({ length: newSize }, (_) => false));
+      input.data.push(Array.from({ length: newSize }, (_) => false));
+    }
+    const b = QrCodeDataType.Border;
+    input.types.forEach((row) => {
+      for (let i = 0; i < border; i++) {
+        row.unshift(b);
+        row.push(b);
+      }
+    });
+    for (let i = 0; i < border; i++) {
+      input.types.unshift(Array.from({ length: newSize }, (_) => b));
+      input.types.push(Array.from({ length: newSize }, (_) => b));
+    }
+    return input;
+  }
+  return encode;
+})();
+
 duo.init();
 
 boot();
