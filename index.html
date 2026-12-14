@@ -7085,6 +7085,23 @@ html[data-da] #liveState strong::after {
 #sharedNotice button { color: #d5f6e1; border-color: #41594c; background: #22382e; height: 26px; font-size: 12px; padding-inline: 8px; }
 #sharedNotice #sharedLaunch { color: #121f09; background: var(--a); border-color: var(--a); }
 #sharedNotice button:hover { filter: brightness(1.12); }
+#sharedNotice #leavePractice, #sessionLeave, #helpLeave { color:#10210c; background:var(--a); border-color:var(--a); }
+#sharedNotice #leavePractice { margin-left: auto; }
+#sharedNotice:has(#leavePractice:not([hidden])) span { display:none; }
+#exitPractice { width:min(450px,96vw); }
+#exitPractice .body { padding:18px; }
+#exitPractice p { line-height:1.55; margin:0 0 12px; }
+#exitPractice .actions { flex-wrap:wrap; margin-top:16px; padding-top:0; border:0; }
+#exitPractice #practicePrevious, #exitPractice #practiceError { color:#ffdaa1; }
+#exitPractice .practiceOther { padding-top:14px; margin-top:16px; border-top:1px solid #46525e; }
+#exitPractice a { color:#a0e5e7; text-underline-offset:3px; }
+#exitPractice small { display:block; margin-top:6px; line-height:1.45; }
+#previousStudio { margin:10px 0; }
+#sessionLeave, #helpLeave { margin:0 0 10px; }
+@container module (max-width: 550px) {
+  #sharedNotice:has(#leavePractice:not([hidden])) { flex-wrap:wrap; }
+  #sharedNotice:has(#leavePractice:not([hidden])) .spacer { display:none; }
+}
 @container module (max-width: 550px) {
   #sharedNotice { padding: 5px 7px; gap: 5px; font-size: 11px; }
   #sharedNotice b { display: none; }
@@ -7328,6 +7345,7 @@ body:has(#firstMix:not([hidden])) .tourTarget {
      <b>Set partagé</b><span>Session temporaire</span><div class="spacer"></div>
      <button id="sharedLaunch"><i data-i="play"></i>Écouter</button>
      <button id="sharedSave" title="Garder une copie de cette session">Exporter</button>
+     <button id="leavePractice" hidden>Quitter l’entraînement</button>
     </div>
     <div id="lcControls" aria-label="Autopilote de code">
      <div class="lcPick"><span>Niche</span><select id="lcStyle" aria-label="Niche de l’autopilote"></select></div>
@@ -7476,8 +7494,23 @@ body:has(#firstMix:not([hidden])) .tourTarget {
  <div class="body"><label>Position<select id="moveTo"></select></label><div class="actions"><button data-close>Annuler</button><button id="movePanel" class="go">Déplacer</button></div></div>
 </dialog>
 <div id="dropHint" hidden></div>
+<dialog id="exitPractice" data-title="Quitter l’entraînement">
+ <div class="body">
+  <p>Continue ici avec les deux platines, le code et l’agent en cours. La sauvegarde automatique démarre et tes choix rejoignent la mémoire du DJ sur ce navigateur.</p>
+  <p id="practicePrevious" hidden>Ce set deviendra ta session habituelle. Tu pourras exporter la précédente depuis le menu Session.</p>
+  <p id="practiceError" role="alert" hidden></p>
+  <div class="actions">
+   <button data-close>Annuler</button>
+   <button class="go" id="practiceKeep">Continuer ce set</button>
+  </div>
+  <div class="practiceOther"><a href="?studio=1" target="_blank" rel="noopener noreferrer">Ouvrir mon studio dans un autre onglet ↗</a>
+   <small>Retrouve ta session habituelle et laisse cet entraînement intact.</small>
+  </div>
+ </div>
+</dialog>
 <dialog id="dlg" data-title="Jouer en direct">
  <div class="body">
+  <button id="helpLeave" hidden>Quitter l’entraînement</button>
   <a class="tourReplay" href="?tuto=1" target="_blank" rel="noopener noreferrer"><i data-i="spark"></i>Tutoriel du premier mix ↗</a>
   <small>Entraîne-toi dans un autre onglet. Ta session reste intacte.</small>
   <p>Jouer lance la scène préparée. Le mixeur agit tout de suite. Le code et les scènes changent au prochain début de cycle. Pendant le set continu, écris sur A ou B. Évaluer protège tes lignes sur ce titre. Reprendre suspend l’agent.</p>
@@ -7532,6 +7565,7 @@ body:has(#firstMix:not([hidden])) .tourTarget {
 </dialog>
 <dialog id="session" data-title="Session">
  <div class="body">
+  <button id="sessionLeave" hidden>Quitter l’entraînement</button>
   <a class="tourReplay" href="?tuto=1" target="_blank" rel="noopener noreferrer"><i data-i="spark"></i>Tutoriel du premier mix ↗</a>
   <p id="sessionInfo">La session conserve les surfaces, les deux platines, le brouillon, les scènes, les affectations MIDI et les réglages vidéo. Exporte un fichier avant de changer de poste.</p>
   <div class="actions">
@@ -7539,6 +7573,7 @@ body:has(#firstMix:not([hidden])) .tourTarget {
    <button id="export" class="go"><i data-i="download"></i>Exporter le set</button>
   </div>
   <p id="importMsg" role="status"></p>
+  <button id="previousStudio" hidden>Exporter le studio précédent</button>
   <div id="rescueBox" hidden>
    <p>Une session précédente n’a pas pu être relue. Elle est conservée telle quelle dans ce navigateur.</p>
    <div class="actions"><button id="rescue"><i data-i="download"></i>Exporter la copie de secours</button></div>
@@ -13694,30 +13729,63 @@ const duo = (() => {
       ' La catégorie guide les prochaines propositions. La note reste privée.'
     );
   }
+  function storedChoices() {
+    const list = JSON.parse(localStorage.getItem(storage) || '[]');
+    if (!Array.isArray(list)) throw Error();
+    return list
+      .filter(
+        h =>
+          h &&
+          typeof h.raw === 'string' &&
+          typeof h.voice === 'string' &&
+          Array.isArray(h.grid) &&
+          Object.hasOwn(rules, h.reason)
+      )
+      .slice(0, maxRecords);
+  }
   function loadMemory() {
     if (temporaryStudio) return;
     try {
-      const list = JSON.parse(localStorage.getItem(storage) || '[]');
-      if (Array.isArray(list))
-        history = list
-          .filter(
-            h =>
-              h &&
-              typeof h.raw === 'string' &&
-              typeof h.voice === 'string' &&
-              Array.isArray(h.grid) &&
-              Object.hasOwn(rules, h.reason)
-          )
-          .slice(0, maxRecords);
+      history = storedChoices();
     } catch {
       saved = false;
     }
   }
+  // Preserve the actual records, including notes and the ID referenced by Undo.
+  // The same limits apply as for ordinary new choices.
+  function joinStudio(commit) {
+    const earlier = storedChoices(),
+      seen = new Set();
+    let positives = 0;
+    const merged = [...history, ...earlier]
+      .filter(h => {
+        const key = JSON.stringify([h.style, h.voice, !!h.good, h.good ? null : h.decision || h.raw]);
+        if (seen.has(key) || (h.good && positives >= 24)) return false;
+        seen.add(key);
+        if (h.good) positives++;
+        return true;
+      })
+      .slice(0, maxRecords);
+    const previous = localStorage.getItem(storage);
+    if (history.length) localStorage.setItem(storage, JSON.stringify(merged));
+    try {
+      commit();
+    } catch (error) {
+      if (history.length) {
+        if (previous === null) localStorage.removeItem(storage);
+        else localStorage.setItem(storage, previous);
+      }
+      throw error;
+    }
+    history = merged;
+    saved = true;
+    badge();
+  }
   function save() {
     history.length = Math.min(history.length, maxRecords);
     try {
-      if (!temporaryStudio) localStorage.setItem(storage, JSON.stringify(history));
-      saved = true;
+      if (!temporaryStudio && ownsStudio()) localStorage.setItem(storage, JSON.stringify(history));
+      saved = !studioSuperseded;
     } catch {
       saved = false;
     }
@@ -14700,7 +14768,7 @@ const duo = (() => {
     init,
     active,
     kept,
-    refusals, decline, book,
+    refusals, decline, book, joinStudio,
     protected: e => !!(states.get(e)?.pins.size || states.get(e)?.strips.size || states.get(e)?.cuts.size || drafts[e.side]?.entry === e || pending[e.side]?.entry === e),
     strip,
     write,
@@ -19520,7 +19588,27 @@ function flxControl(side, k, v) {
 const SESSION_KEY = 'tripudium.stage.1',
   RESCUE_KEY = SESSION_KEY + '.secours';
 let saveTimer = 0,
+  studioSuperseded = false,
   canSave = false;
+// A background tab can be frozen until pagehide. Check the same generation
+// on save as on the storage event to prevent a stale tab from winning.
+const studioEpochKey = SESSION_KEY + '.generation';
+let studioEpoch = null;
+function ownsStudio() {
+  if (studioSuperseded) return false;
+  try {
+    if (localStorage.getItem(studioEpochKey) === studioEpoch) return true;
+  } catch {
+    return true;
+  }
+  studioSuperseded = true;
+  canSave = false;
+  clearTimeout(saveTimer);
+  const note = 'Un autre onglet a enregistré son set. Sauvegarde suspendue ici. Exporte ce set pour le garder.';
+  $('sessionInfo').textContent = note;
+  say(note, true);
+  return false;
+}
 function snapshot() {
   return {
     version: 1,
@@ -19547,7 +19635,7 @@ function snapshot() {
   };
 }
 function saveNow() {
-  if (!canSave) return;
+  if (!canSave || !ownsStudio()) return;
   clearTimeout(saveTimer);
   try {
     localStorage.setItem(SESSION_KEY, JSON.stringify(snapshot()));
@@ -31337,10 +31425,10 @@ function readOpening(params) {
   return { style, length: Number(match[1]), intent: match[2], seed: Number(match[3]) };
 }
 const sharedStart = readOpening(demoQuery);
-const practice =
+let practice =
   demoQuery.get('tuto') === '1' &&
   !['live', 'set', 'direction', 'ecoute', 'banques', 'hybride', 'agent'].some(key => demoQuery.has(key));
-const temporaryStudio = !!sharedStart || practice;
+let temporaryStudio = !!sharedStart || practice;
 // Policy code runs inside Tripudium's script before boot. No timer, disk, API, MIDI or network.
 const artDirection = (() => {
   // Each study owns a cast, a rhythmic fingerprint, an articulation and a repertoire.
@@ -39427,7 +39515,7 @@ const liveLab = (() => {
   }
 
   function remember() {
-    if (temporaryStudio) return;
+    if (temporaryStudio || !ownsStudio()) return;
     try {
       localStorage.setItem(
         cfgKey,
@@ -39464,6 +39552,131 @@ const liveLab = (() => {
               : 'Aucun plafond par set · cadence du pont limitée.') + ' Les quotas Anthropic restent applicables.'
           : 'Prêt · choisis le nombre de propositions.'
       );
+  }
+  // A tutorial replay is isolated until the DJ explicitly adopts its two decks.
+  // Do not restart the transport or serialize the live director's session.
+  function setupPracticeExit() {
+    const previousKey = SESSION_KEY + '.before-practice';
+    const exit = $('exitPractice'),
+      backup = $('previousStudio');
+    const entries = [$('leavePractice'), $('sessionLeave'), $('helpLeave')];
+    const description = $('sessionInfo').textContent;
+    const showButtons = on => {
+      for (const button of entries) button.hidden = !on;
+      for (const link of document.querySelectorAll('.tourReplay,.tourReplay + small')) link.hidden = on;
+    };
+    function updateBackup() {
+      try {
+        backup.hidden = temporaryStudio || !localStorage.getItem(previousKey);
+      } catch {
+        backup.hidden = true;
+      }
+    }
+    backup.onclick = () => {
+      try {
+        const raw = localStorage.getItem(previousKey);
+        if (!raw) throw Error();
+        download(new Blob([raw], { type: 'application/json' }), 'Tripudium-avant-entrainement-' + stamp() + '.json');
+        put('importMsg', 'Studio précédent exporté. Utilise Importer à l’arrêt pour le retrouver.');
+      } catch {
+        put('importMsg', 'Copie indisponible.');
+      }
+    };
+    try {
+      studioEpoch = localStorage.getItem(studioEpochKey);
+    } catch {}
+    addEventListener('storage', event => {
+      if (event.key === studioEpochKey && !temporaryStudio && canSave && !ownsStudio()) updateBackup();
+    });
+    updateBackup();
+    if (!practice) return;
+    showButtons(true);
+    let hasPrevious;
+    const fail = () => {
+      $('practiceError').hidden = false;
+      put(
+        'practiceError',
+        'Impossible de sauvegarder sur ce navigateur. Ton mix continue ici. Exporte le set avant de fermer cet onglet.'
+      );
+    };
+    function ask() {
+      if (!practice) return;
+      $('practiceError').hidden = true;
+      $('practiceKeep').disabled = false;
+      try {
+        hasPrevious = !!localStorage.getItem(SESSION_KEY);
+        $('practicePrevious').hidden = !hasPrevious;
+      } catch {
+        fail();
+        $('practiceKeep').disabled = true;
+      }
+      exit.showModal();
+    }
+    for (const b of entries) b.onclick = ask;
+    $('practiceKeep').onclick = () => {
+      if (!practice) return;
+      const original = location.href;
+      let previous,
+        oldBackup,
+        backed = false,
+        written = false,
+        changed = false;
+      try {
+        previous = localStorage.getItem(SESSION_KEY);
+        if (previous && !hasPrevious) {
+          $('practicePrevious').hidden = false;
+          hasPrevious = true;
+          return;
+        }
+        const next = JSON.stringify(snapshot());
+        validate(JSON.parse(next));
+        const url = new URL(original);
+        url.searchParams.delete('tuto');
+        window.history.replaceState(window.history.state, '', url);
+        changed = true;
+        if (previous) {
+          oldBackup = localStorage.getItem(previousKey);
+          localStorage.setItem(previousKey, previous);
+          backed = true;
+        }
+        localStorage.setItem(SESSION_KEY, next);
+        written = true;
+        // Publish the change of writer only after the snapshot and its backup exist.
+        const epoch = String(Date.now());
+        duo.joinStudio(() => localStorage.setItem(studioEpochKey, epoch));
+        studioEpoch = epoch;
+      } catch {
+        const restoreKey = (key, raw) => (raw === null ? localStorage.removeItem(key) : localStorage.setItem(key, raw));
+        try {
+          if (written) restoreKey(SESSION_KEY, previous);
+        } catch {}
+        try {
+          if (backed) restoreKey(previousKey, oldBackup);
+        } catch {}
+        if (changed) window.history.replaceState(window.history.state, '', original);
+        fail();
+        return;
+      }
+      practice = temporaryStudio = false;
+      demoQuery.delete('tuto');
+      canSave = true;
+      if (!$('firstMix').hidden) $('tourExit').click();
+      $('sharedNotice').hidden = true;
+      showButtons(false);
+      updateBackup();
+      put('sessionInfo', description);
+      remember();
+      try {
+        localStorage.setItem('tripudium.first-mix.1', 'seen');
+        const current = active()?.flow.pilot || armed;
+        if (current?.kind === 'local') localStorage.setItem(modelKey, current.model);
+      } catch {}
+      const run = active();
+      if (run?.active) replan(run);
+      for (const d of [exit, $('session'), $('dlg')]) if (d.open) d.close();
+      render(true);
+      say('Studio actif · set et mémoire enregistrés sur ce navigateur.');
+    };
   }
   function setupSharing() {
     const dlg = $('shareDlg'),
@@ -39630,6 +39843,7 @@ const liveLab = (() => {
         : fallback;
     if ([64, 128, 256].includes(cfg.length)) len.value = String(cfg.length);
     if (Object.hasOwn(motions, cfg.intent)) dir.value = cfg.intent;
+    setupPracticeExit();
     setupSharing();
     for (let i = 0; i < 32; i++) $('lcBeats').append(document.createElement('i'));
     for (const a of [ta, tb])
@@ -39740,7 +39954,7 @@ const liveLab = (() => {
         maximize('editor');
         if (fresh || temporaryStudio) previewOpening(true, sharedStart?.seed);
         const firstVisit = fresh && query === '1' && (published || downloaded) && !sharedStart &&
-          !['agent', 'banques', 'hybride', 'set', 'ecoute', 'direction'].some(k => demoQuery.has(k));
+          !['studio', 'agent', 'banques', 'hybride', 'set', 'ecoute', 'direction'].some(k => demoQuery.has(k));
         if (practice || firstVisit) startFirstMix();
       }
     }
@@ -39937,7 +40151,8 @@ function startFirstMix() {
       );
       point(running() ? $('auto') : $('menu'));
       action(alt, 'Partager…', () => $('shareStudio').click());
-      action(main, 'Terminer', finish, 'check');
+      if (practice) $('tourText').textContent = 'Après le guide, choisis Quitter l’entraînement pour garder ce set dans ton studio. Tu peux aussi continuer à tester sans enregistrer.';
+      action(main, practice ? 'Fin du guide' : 'Terminer', finish, 'check');
     }
     panel.scrollTop = 0;
   }

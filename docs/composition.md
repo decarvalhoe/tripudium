@@ -72,7 +72,7 @@ Le navigateur transmet la consigne de niche et, pour les thèmes, une partition 
 - **−** dans l’éditeur retire une voix. **Refuser le geste** dans Agent écarte une orientation prévue pour cette section de la niche. Le filtre reste actif si tu changes de modèle. Tes ordres manuels gardent la priorité.
 - **Refuser le thème** rétablit la version précédente du titre et sa transition tant que l’entrée est à au moins seize mesures et qu’aucune intervention du DJ ne serait écrasée. Le couple accords et mélodie rejeté est bloqué sur les prochaines propositions de Claude pour cette niche.
 - **Mémoire des refus** permet de préciser plus tard la raison d’un choix, de l’oublier, ou d’effacer les refus d’une seule niche après confirmation. Les préférences positives restent séparées. Seules les catégories musicales sont communiquées aux modèles. Le texte libre et les lignes rejetées restent privés. Une panne, un délai dépassé ou une sortie invalide ne créent aucun refus.
-- **Exporter les choix** conserve les règles sans les commentaires privés. La mémoire est propre à ce navigateur et à cette adresse. Les sessions de tutoriel `?tuto=1` et les sets ouverts en mode partage isolé ne modifient pas la mémoire du studio habituel.
+- **Exporter les choix** conserve les règles sans les commentaires privés. La mémoire est propre à ce navigateur et à cette adresse. Un set partagé reste isolé. En entraînement (`?tuto=1`), la mémoire est temporaire jusqu’à ce que tu choisisses **Quitter l’entraînement → Continuer ce set**. Les choix de l’entraînement rejoignent alors ceux du studio dans la limite des 64 entrées. Le modèle actif reste en place et la musique continue.
 
 ### Ripple et la projection
 

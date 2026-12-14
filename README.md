@@ -18,7 +18,12 @@ Tripudium réunit un instrument de live coding et une régie VJ dans un seul fic
 4. Clique sur **Voir le gain**, puis baisse le curseur. Le nombre dans le code de la platine change avec ton geste.
 5. Utilise **Reprendre** pour suspendre l’agent en gardant la musique. **Terminer** ferme le guide. Le bouton **Arrêter** coupe le son.
 
-**Passer** ferme le guide à tout moment. Pour le refaire, ouvre **Aide** ou le menu **☰**, puis **Tutoriel du premier mix**. Cet entraînement s’ouvre dans un autre onglet, sans remplacer la session enregistrée. Exporte tes essais avant de le fermer si tu souhaites les garder. Les liens de sets partagés ouvrent directement le set.
+**Passer** ferme le guide à tout moment. Pour le refaire, ouvre **Aide** ou le menu **☰**, puis **Tutoriel du premier mix**. Cet entraînement s’ouvre dans un autre onglet. Les liens de sets partagés ouvrent directement le set.
+
+Pour quitter le mode temporaire, choisis **Quitter l’entraînement** au-dessus des platines, dans **☰** ou dans **Aide**.
+
+- **Continuer ce set** conserve le son, le code et l’agent pendant le passage au studio. La sauvegarde automatique démarre et les choix du DJ rejoignent la mémoire du navigateur. La dernière session remplacée est disponible dans **☰ → Exporter le studio précédent**. Recharge cette copie avec **Importer** à l’arrêt.
+- **[Ouvrir mon studio dans un autre onglet](https://decarvalhoe.github.io/tripudium/?studio=1)** retrouve la session enregistrée et laisse l’entraînement ouvert. Le nouvel onglet démarre sans son.
 
 ## Partager Tripudium
 
