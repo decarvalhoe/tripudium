@@ -32,6 +32,13 @@ Ce guide réunit les procédés relevés dans la documentation, les bibliothèqu
 | Arpéger | `arp updown 16` | Ou des rangs, comme `arp "0 2 1 3"` |
 | Monter | `cut 300..4500/8:up` | Repart du bas au bout de huit mesures |
 | Aérer | `mask "<x!7 ~>"` | Une mesure de silence sur huit |
+| Basse psytrance | `bass "[~ 0 0 0]*4" psy .9` | Trois notes courtes entre les kicks |
+| Grave techno | `rumble .6` | Une traîne respire sous le kick |
+| Rave | `lead … hoover .8` | Scies désaccordées qui tombent |
+| Faire parler une ligne FM | `squelch .7` | Le filtre s’ouvre et se ferme d’un pas à l’autre |
+| Glisser une 303 | `bend "0 0 7 0"` | En demi-tons, un motif à part |
+| Découper un sample | `hat "0 3 <5 7> 2" chop 8 fit 1` | Après chargement du son dans la tranche. Le motif donne les numéros de tranche |
+| Jouer de l’image | `texte glitch 0..1/8:up` | Le code se déchire jusqu’à la reprise |
 | Construire un morceau | `form "<A!8 B!8>"` avec `in B` | 26 sections au plus |
 
 Les transformations s’appliquent dans l’ordre écrit. `off 1/8 2 every 4 rev` inverse aussi la copie. `every 4 rev off 1/8 2` copie la version inversée. `chance`, `arp`, `strum`, `mask` et `in` agissent toujours à la fin. `fast`, `slow` et `late` gardent leur comportement d’origine.
@@ -63,6 +70,19 @@ fm "{0 3 7 4 1}%8" gain .4 jux rev delay .3 in BC
 pad "<Em7 F^7>" gain .4 room .6 in C
 ```
 
+## Ce que montrent les vidéos actuelles
+
+Les tendances relevées en décembre 2026, et leur place ici :
+
+| Tendance | Dans Tripudium |
+| --- | --- |
+| Code plein cadre, notes allumées en direct | `visu code`, `texte` et l’éditeur graphique |
+| Curseurs dans le code | Clic sur une valeur |
+| Clip vertical, caméra en haut et code en dessous | **Affichage du code → Clip vidéo** |
+| « From scratch » chronométré | **Affichage du code → From Scratch** |
+| Breaks redécoupés | `chop` et `fit` |
+| Techno dure, rave, psytrance | [Les 34 niches](techno-psytrance.md), aussi dans **Session → Charger un brouillon**, modifiables ligne par ligne |
+
 ## Sources
 
 | Source | Ce qu’on en retient |
@@ -93,7 +113,7 @@ Ces outils ne se branchent pas sur Tripudium.
 
 ## Pas encore repris
 
-- Découpe libre d’un échantillon importé. `slice` ne traite que la batterie fournie.
+- Placement libre des points de coupe. `chop` découpe un échantillon importé en parts égales.
 - Édition à plusieurs.
 - Modulation audio à haute vitesse et chaînes d’effets libres.
 - Gammes microtonales.

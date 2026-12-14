@@ -22,10 +22,10 @@ const { pathToFileURL } = require('node:url'),
     await page.click('#setLink');
     assert.equal(await page.textContent('#deskPlay'), 'Jouer A/B');
     const ids = await page.evaluate(() => Object.keys(studies));
-    const plans = fs
-      .readdirSync(dir)
+    const plans = [dir, path.join(dir, 'niches')]
+      .flatMap(d => fs.readdirSync(d).map(f => path.join(d, f)))
       .filter(f => f.endsWith('.json'))
-      .map(f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')))
+      .map(f => JSON.parse(fs.readFileSync(f, 'utf8')))
       .filter(p => ids.includes(p.tracks[0].style));
     assert.deepEqual(plans.map(p => p.tracks[0].style).sort(), ids.sort());
     const state = await page.evaluate(() => {

@@ -35,6 +35,16 @@ class BridgeTests(unittest.TestCase):
             with self.subTest(invalid=invalid), self.assertRaises(ValueError):
                 bridge.validate_frame({**frame, **invalid})
 
+    def test_frame_from_before_the_code_picture(self):
+        frame = {k: [0] * n for k, n in bridge.VECTORS.items() if k not in bridge.CODE}
+        frame.update({k: low for k, (low, high) in bridge.SCALARS.items()})
+        frame.update({k: False for k in bridge.FLAGS})
+        frame.update(mode=0, prevMode=0, turn=0)
+        self.assertEqual(len(bridge.validate_frame(dict(frame))["hits"]), 96)
+        self.assertEqual(bridge.validate_frame({**frame, "mode": 8})["mode"], 8)
+        with self.assertRaises(ValueError):
+            bridge.validate_frame({**frame, "hits": [0] * 4})
+
     def test_label_dimensions_and_unpack_limit(self):
         header = struct.pack("!II", 1920, 160)
         pixels = bytes(1920 * 160 * 4)

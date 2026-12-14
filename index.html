@@ -406,7 +406,8 @@ header {
   min-height: 0;
   position: relative;
   background: #131418;
-  --fs: clamp(14px, min(1.18vw, 1.92vh), 23px);
+  --zoom: 1;
+  --fs: calc(clamp(14px, min(1.18vw, 1.92vh), 23px) * var(--zoom));
   --lh: 1.66;
   --indent: 3.7em;
   --top: 1.1em;
@@ -460,7 +461,7 @@ header {
   color: #d7d9e1;
 }
 #hl b {
-  font-weight: inherit;
+  font-weight: 600;
   color: #c4f787;
 }
 #hl .n {
@@ -489,6 +490,164 @@ header {
 }
 #hl .p span {
   border-radius: 3px;
+}
+#hl .p .q {
+  color: #7f89b8;
+}
+#hl i {
+  font-style: normal;
+  color: #4c515f;
+}
+#hl b.g {
+  color: #9aa1b1;
+}
+.families #hl b.rythme {
+  color: #ffb36b;
+}
+.families #hl b.basse {
+  color: #7fd6ff;
+}
+.families #hl b.accords {
+  color: #c9a6ff;
+}
+#codeFx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#codeHelp,
+#knobPop,
+#replPanel {
+  position: absolute;
+  z-index: 6;
+  background: #1c1e24;
+  border: 1px solid #454a56;
+  border-radius: 9px;
+  box-shadow: 0 12px 34px #000a;
+}
+#codeHelp[hidden],
+#knobPop[hidden],
+#replPanel[hidden],
+#scratch[hidden],
+#clipChip[hidden] {
+  display: none;
+}
+#codeHelp {
+  max-width: min(460px, 94%);
+  padding: 4px;
+}
+#codeHelp button {
+  display: grid;
+  grid-template-columns: 5.5em minmax(0, 1fr) auto;
+  gap: 10px;
+  width: 100%;
+  height: 29px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  justify-items: start;
+}
+#codeHelp b,
+#codeHelp code {
+  font: 600 12px var(--mono);
+  color: var(--a);
+}
+#codeHelp code {
+  font-weight: 400;
+  color: #9db0ff;
+}
+#codeHelp span {
+  color: var(--muted);
+  font-weight: 400;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#codeHelp [aria-pressed="true"] {
+  background: #343a2c;
+}
+#knobPop {
+  padding: 9px 12px;
+  display: grid;
+  gap: 5px;
+  width: min(290px, 92%);
+}
+#knobPop b {
+  font: 600 12px var(--mono);
+  color: #ffb680;
+}
+#knobPop label {
+  display: grid;
+  grid-template-columns: 3.4em minmax(0, 1fr) 4em;
+  justify-items: stretch;
+  gap: 8px;
+}
+#knobPop label > input {
+  width: 100%;
+}
+#knobPop output {
+  font: 12px var(--mono);
+  text-align: right;
+}
+#replPanel {
+  right: 10px;
+  top: 8px;
+  width: min(300px, calc(100% - 20px));
+  max-height: calc(100% - 16px);
+  overflow: auto;
+  padding: 12px 14px;
+  display: grid;
+  gap: 7px;
+}
+#replPanel h3 {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+#replPanel label {
+  justify-content: flex-start;
+  font-weight: 450;
+  min-height: 26px;
+}
+#replPanel label > select,
+#replPanel label > input[type="range"] {
+  margin-left: auto;
+  width: 148px;
+  height: 30px;
+}
+#scratch,
+#clipChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+#scratch b,
+#clipChip b {
+  font: 700 14px var(--mono);
+  color: var(--amber);
+}
+#clipChip b:before {
+  content: "● ";
+  color: var(--err);
+}
+#scratch button,
+#clipChip button {
+  height: 26px;
+  padding: 0 9px;
+  font-size: 12px;
+}
+.clipRow {
+  display: grid;
+  grid-template-columns: minmax(0, 210px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+#clipView {
+  width: 100%;
+  background: #000;
+  border-radius: 8px;
 }
 .bottomLine {
   height: 39px;
@@ -6433,16 +6592,44 @@ html[data-da] #liveState strong::after {
         <button id="undo" class="sq flat" aria-label="Version précédente" title="Rétablir la dernière version"><i data-i="undo"></i></button>
         <button id="mut" class="sq flat" aria-label="Varier" title="Générer une variation dans le brouillon"><i data-i="dice"></i></button>
         <button id="craft" class="sq flat" aria-label="Techniques" title="Appliquer une technique de composition au brouillon"><i data-i="spark"></i></button>
+        <button id="replOpen" class="sq flat" aria-label="Affichage du code" title="Mise en forme, graphismes et code à l’image" aria-expanded="false" aria-controls="replPanel"><i data-i="sliders"></i></button>
       </div>
       <button id="run" class="tint" title="Évaluer le code · Ctrl+Entrée">Évaluer<kbd>Ctrl ↵</kbd></button>
     </div>
     <div class="editor">
+      <canvas id="codeFx" aria-hidden="true"></canvas>
       <pre id="gutter" aria-hidden="true"></pre><pre id="hl" aria-hidden="true"></pre>
       <textarea id="codeB" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" maxlength="32000" aria-label="Code de B" hidden></textarea>
       <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" maxlength="32000" aria-label="Code du live"></textarea>
+      <div id="codeHelp" hidden></div>
+      <div id="knobPop" role="group" aria-label="Curseur de la valeur" hidden></div>
+      <div id="replPanel" role="group" aria-label="Affichage du code" hidden>
+        <h3>Mise en forme</h3>
+        <label><input type="checkbox" data-repl="tidy">Ranger à chaque évaluation</label>
+        <label><input type="checkbox" data-repl="compact">Raccourcir les motifs</label>
+        <label>Largeur<select data-repl="width"><option value="auto">Selon l’écran</option><option value="56">56 signes</option><option value="72">72 signes</option><option value="96">96 signes</option></select></label>
+        <label>Taille<input type="range" data-repl="size" min="80" max="160" step="5"></label>
+        <button id="tidyNow" title="Alt+Maj+F">Ranger maintenant</button>
+        <h3>Graphismes</h3>
+        <label><input type="checkbox" data-repl="color">Couleurs par famille</label>
+        <label><input type="checkbox" data-repl="roll">Notes de chaque voix</label>
+        <label><input type="checkbox" data-repl="levels">Activité des voix</label>
+        <label><input type="checkbox" data-repl="scope">Oscilloscope</label>
+        <label><input type="checkbox" data-repl="knobs">Curseurs sur les valeurs</label>
+        <label><input type="checkbox" data-repl="help">Proposer les mots</label>
+        <label><input type="checkbox" data-repl="match">Couleurs du visuel</label>
+        <label>Note jouée<select data-repl="light"><option value="bloc">Bloc</option><option value="neon">Néon</option><option value="trait">Soulignée</option><option value="non">Sans</option></select></label>
+        <h3>Code à l’image</h3>
+        <label>Traitement<select id="panelStyle"></select></label>
+        <label>Intensité<input type="range" id="panelAmount" min="0" max="1" step=".01"></label>
+        <h3>Jouer</h3>
+        <div class="row"><button id="scratchGo" title="Page vide et décompte de neuf minutes">From Scratch · 9 min</button><button id="clipOpen">Clip vidéo</button></div>
+      </div>
     </div>
     <div class="bottomLine">
       <span id="state"></span><button id="cancel" hidden>Annuler</button>
+ <span id="scratch" hidden><b id="scratchTime"></b><button id="scratchEnd">Terminer</button><button id="scratchPlay">Revoir</button><button id="scratchSave">Exporter</button><button id="scratchClose">Fermer</button></span>
+      <span id="clipChip" hidden><b id="clipTime">0:00</b><button id="clipStop">Arrêter le clip</button></span>
       <div class="spacer"></div><i data-i="grid"></i>
       <label for="quant" class="hideSmall">Quantification</label>
       <select id="quant" title="Appliquer le code et les scènes au prochain cycle" aria-label="Quantification"><option value="1">1 mesure</option><option value="2">2 mesures</option><option value="4">4 mesures</option><option value="8">8 mesures</option></select>
@@ -6523,12 +6710,13 @@ html[data-da] #liveState strong::after {
   <p>Sorties ouvre jusqu’à quatre fenêtres publiques. Place chacune sur son écran, puis double-clique dessus pour l’agrandir. B commande le noir depuis la régie ou une sortie. Les visuels peuvent être intenses. Réduis la réaction audio, le mouvement ou la luminosité dans Réglages.</p>
   <p>Préparer permet de choisir un visuel et une couleur en privé. Envoyer lance le fondu vers le public. Le menu Aperçu VJ permet de contrôler le rendu d’une sortie corrigée. La mire globale affiche une seule grille commune à toutes les sorties.</p>
   <h3>Langage</h3><p>Une ligne par voix avec un nom unique, un motif entre guillemets et ses réglages. Un motif dure une mesure de quatre temps.</p>
+  <p>Une ligne qui commence par | continue la voix du dessus. Alt+Maj+F range le code, Ctrl+/ met une voix en commentaire, Alt+↑ ou ↓ la déplace, Tab complète un mot. Un clic sur une valeur ouvre son curseur.</p>
   <h3>Motifs</h3><dl><dt>x ~ x o</dt><dd>coup, silence, coup, coup doux</dd><dt>0 2 4 / a2 c3</dt><dd>degrés de la gamme, ou notes</dd><dt>[a b]</dt><dd>groupe dans un seul temps</dd><dt>[0,2,4]</dt><dd>accord</dd><dt>&lt;a b&gt;</dt><dd>un élément différent par mesure</dd><dt>x*4 &nbsp; x/2</dt><dd>accélérer, ralentir</dd><dt>x!3 &nbsp; x@3</dt><dd>répéter, allonger</dd><dt>x(3,8) &nbsp; x(3,8,2)</dt><dd>rythme euclidien, avec rotation. x(-3,8) joue ses silences, x(&lt;3 5&gt;,8) alterne</dd><dt>x? &nbsp; x?.2</dt><dd>absent une fois sur deux, ou une fois sur cinq</dd><dt>[a | b]</dt><dd>choix au hasard à chaque mesure</dd><dt>0..7</dt><dd>suite de degrés</dd><dt>a _ b</dt><dd>prolonger la note précédente</dd><dt>{a b c}%4</dt><dd>boucle de 3 pas jouée sur une grille de 4</dd><dt>Am7 F^7</dt><dd>accord nommé, en majuscule. La basse joue la fondamentale</dd></dl>
 <h3>Set live</h3><p>Choisis un parcours, le nombre de titres et leur durée. Lancer le set compose puis mixe les deux platines. En lecture, Prendre le relais utilise le tempo de A. La touche M, Manuel, BEAT SYNC sur la FLX4 ou un mouvement de tranche fige les phrases au mix actuel. Maj + M ou Shift + BEAT SYNC rend le mix à l’agent. Il poursuit le titre dominant à la prochaine phrase puis prépare le suivant. Le casque et le master restent libres. Aucun appel réseau sans demande explicite dans Agent.</p><h3>Studio audio</h3><p>Les deux platines de Mix live sont synchronisées. Studio ouvre les réglages audio. B suit le tempo de A. Charge B puis déplace le fondu vers la droite. Choisis Pan, Coupe-bas, Écho ou Réverb. pour les potentiomètres d’une banque. Clique sur un nom pour ouvrir la tranche. Les réglages fins se font en glissant avec Maj. Double-clique pour réinitialiser un réglage. Dans Composer, choisis un exemple puis écoute une section de huit mesures à l’arrêt. Les cadenas gardent des parties lors du prochain tirage. Tu peux modifier les accords et les degrés du motif. L’évolution automatique développe 64, 128 ou 256 mesures. Les exports WAV et MIDI commencent à l’intro. Manuel fige le morceau en cours.</p><h3>Voix</h3><p>kick snare clap hat open rim tom cow riser conga acid bass lead fm stab pad keys pluck tine wood prism dub haze vowel chank satin oxide wire mutehorn throat chime felt reed brass ping reel aerial cipher zap clav. Ajoute un chiffre pour doubler une voix, comme fm2.</p>
-<h3>Réglages</h3><dl><dt>gain pan cut reso dist delay room decay hpf oct tune width attack punch</dt><dd>un nombre, un balayage 300..2000/8 (sur 8 mesures), rand, ou un motif "&lt;400 900&gt;". Ajoute :up, :down, :tri, :sq, :walk ou :rand pour changer la forme du balayage</dd><dt>bass psy .9 &nbsp; bass rumble .7</dt><dd>basse psytrance en notes courtes, ou traîne grave entre les kicks</dd><dt>lead hoover .8 &nbsp; fm squelch .8</dt><dd>hoover à chute de hauteur, ou balayage résonant alterné</dd><dt>acid bend 5</dt><dd>glisser depuis cinq demi-tons au-dessus. Accepte un motif pas à pas</dd><dt>fast 2, slow 2, late .25</dt><dd>temps de la ligne</dd><dt>chance .7</dt><dd>probabilité de chaque note</dd></dl>
+<h3>Réglages</h3><dl><dt>gain pan cut reso dist delay room decay hpf oct tune width attack punch</dt><dd>un nombre, un balayage 300..2000/8 (sur 8 mesures), rand, ou un motif "&lt;400 900&gt;". Ajoute :up, :down, :tri, :sq, :walk ou :rand pour changer la forme du balayage</dd><dt>bass psy .9 &nbsp; bass rumble .7</dt><dd>basse psytrance en notes courtes, ou traîne grave entre les kicks</dd><dt>lead hoover .8 &nbsp; fm squelch .8</dt><dd>hoover à chute de hauteur, ou balayage résonant alterné</dd><dt>acid bend 5</dt><dd>glisser depuis cinq demi-tons au-dessus. Accepte un motif pas à pas</dd><dt>chop 8 &nbsp; fit 1</dt><dd>sample chargé : jouer sa tranche 0 à 7 selon le numéro écrit, et le caler sur une mesure</dd><dt>fast 2, slow 2, late .25</dt><dd>temps de la ligne</dd><dt>chance .7</dt><dd>probabilité de chaque note</dd></dl>
 <h3>Transformations</h3><p>Elles s’appliquent dans l’ordre écrit. Les effets possibles sont rev, fast, ply, mute, roll, stut, half, shift, up, down et thin.</p><dl><dt>every 4 rev</dt><dd>un effet toutes les quatre mesures</dd><dt>chunk 4 ply</dt><dd>un effet sur un quart de la mesure, qui avance à chaque mesure</dd><dt>sometimes ply</dt><dd>au hasard. often et rarely sont plus ou moins fréquents</dd><dt>jux rev</dt><dd>original à gauche, transformé à droite</dd><dt>off 1/8 2 .6</dt><dd>copie décalée d’une croche, deux degrés plus haut, à 60 %</dd><dt>echo 3 1/8 .6</dt><dd>trois répétitions qui s’éteignent</dd><dt>iter 4</dt><dd>décaler le départ d’un quart à chaque mesure</dd><dt>struct "x(5,8)"</dt><dd>donner ce rythme aux notes du motif</dd><dt>walk 0..7 &nbsp; alea 0..7</dt><dd>remplacer les notes par une ligne sinueuse, ou par des degrés au hasard</dd><dt>loop 4 12</dt><dd>répéter quatre mesures à partir de la treizième, hasard compris</dd><dt>seed 3</dt><dd>un autre tirage, toujours reproductible</dd></dl>
 <h3>Harmonie et forme</h3><dl><dt>chords "&lt;0 5 2 6&gt;"</dt><dd>progression commune, en degrés ou en accords nommés. Une ligne à part</dd><dt>follow</dt><dd>suivre la progression. x joue l’accord, 0 1 2 ses notes</dd><dt>arp updown 16</dt><dd>arpéger par doubles croches. up, down, alea, ou des rangs "0 2 1 3"</dd><dt>strum .4</dt><dd>égrener l’accord</dd><dt>add "&lt;0 2&gt;"</dt><dd>transposer le motif en degrés</dd><dt>form "&lt;A!8 B!8&gt;"</dt><dd>sections du morceau. Une ligne à part</dd><dt>in AB</dt><dd>jouer seulement dans ces sections</dd><dt>mask "&lt;x!7 ~&gt;"</dt><dd>couper la voix une mesure sur huit</dd></dl>
-<h3>Global</h3><dl><dt>bpm 134</dt><dd>tempo, de 40 à 240</dd><dt>scale a phrygian</dt><dd>minor, major, dorian, phrygian, harmonic, penta, lydian, mixolydian, locrian, melodic, hijaz, pentamaj, blues, hirajoshi, tons, chroma</dd><dt>seed 12</dt><dd>changer tous les tirages au hasard du morceau</dd><dt>swing .3 &nbsp; duck .7</dt><dd>swing, et creux des synthés sous le kick</dd><dt>visu tunnel rouge</dt><dd>flux, orbite, tunnel, kaleido, ondes, moire, damier ou noir. Palettes disponibles en lime, bleu, rose, rouge, jaune, blanc, ambre et glacier</dd></dl>
+<h3>Global</h3><dl><dt>bpm 134</dt><dd>tempo, de 40 à 240</dd><dt>scale a phrygian</dt><dd>minor, major, dorian, phrygian, harmonic, penta, lydian, mixolydian, locrian, melodic, hijaz, pentamaj, blues, hirajoshi, tons, chroma</dd><dt>seed 12</dt><dd>changer tous les tirages au hasard du morceau</dd><dt>swing .3 &nbsp; duck .7</dt><dd>swing, et creux des synthés sous le kick</dd><dt>feel .15</dt><dd>jeu humain commun à toutes les voix</dd><dt>texte glitch .6</dt><dd>le code dans l’image : net, neon, onde, glitch, pluie, tunnel, miroir, zoom ou pochoir. Intensité fixe ou balayée, 0..1/8:up</dd><dt>visu "&lt;tunnel!8 code!8&gt;" rouge</dt><dd>une image par mesure. texte accepte aussi un motif</dd><dt>visu tunnel rouge</dt><dd>flux, orbite, tunnel, kaleido, ondes, moire, damier, code ou noir. Palettes disponibles en lime, bleu, rose, rouge, jaune, blanc, ambre et glacier</dd></dl>
 
   <div class="actions"><button class="go" data-close>Retour au live</button></div>
  </div>
@@ -6560,6 +6748,20 @@ html[data-da] #liveState strong::after {
   <div class="actions"><button id="factory">Rétablir l’original</button><div class="spacer"></div><button data-close>Annuler</button><button class="go" id="saveSlot">Sauvegarder</button></div>
  </div>
 </dialog>
+<dialog id="clipDlg" data-title="Clip vidéo">
+ <div class="body">
+  <p>Le visuel, le code et le master dans une seule vidéo. L’enregistrement continue quand cette fenêtre est fermée.</p>
+  <div class="clipRow"><canvas id="clipView" width="1080" height="1920" aria-label="Aperçu du clip"></canvas>
+   <div>
+    <label>Format<select id="clipSize"><option value="portrait">Vertical 9:16</option><option value="carre">Carré</option><option value="paysage">Paysage 16:9</option></select></label>
+    <label>Caméra<input type="checkbox" id="clipCam"></label>
+    <label>Code lisible<input type="checkbox" id="clipCode" checked></label>
+    <label>Durée<select id="clipMax"><option value="30">30 s</option><option value="60" selected>60 s</option><option value="90">90 s</option><option value="0">Sans limite</option></select></label>
+    <p id="clipNote" role="status">La caméra est facultative. Son image reste sur cet ordinateur.</p>
+   </div></div>
+  <div class="actions"><button data-close>Fermer</button><button class="go" id="clipGo">Enregistrer</button></div>
+ </div>
+</dialog>
 <dialog id="fxDlg" data-title="Réglages VJ">
  <div class="body">
   <label>Fondu entre visuels<select id="fade"><option value="0">Coupe franche</option><option value="1">1 temps</option><option value="2">2 temps</option><option value="4">1 mesure</option><option value="8">2 mesures</option></select></label>
@@ -6569,6 +6771,8 @@ html[data-da] #liveState strong::after {
   <label>Détail <span class="spacer"></span><input id="detail" type="range" min=".4" max="1.8" step=".05"><output></output></label>
   <label>Cadence maximale<select id="rate"><option>24</option><option>30</option><option>60</option></select></label>
   <label>Afficher le code validé sur les sorties<input type="checkbox" id="overlay"></label>
+  <label>Traitement du code<select id="codeStyle"></select></label>
+  <label>Intensité du code<span class="spacer"></span><input id="codeAmount" type="range" min="0" max="1" step=".01"></label>
   <p>Les basses modulent le relief, les médiums les lignes et les aigus les accents. Règle la vitesse et la réaction sur zéro pour une image fixe.</p>
   <details><summary>Réagir à une source audio externe</summary>
    <p>Relie une entrée de ta carte son pour piloter les images avec un mix externe. L’analyse reste locale, sans retour vers les enceintes ni vers REC.</p>
@@ -7043,8 +7247,13 @@ function download(blob, name) {
   setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 }
 const stamp = () => new Date().toISOString().slice(0, 19).replace(/[T:]/g, '-');
-const VIS = ['flux', 'orbite', 'tunnel', 'kaleido', 'ondes', 'moire', 'damier', 'noir'];
-const TITLES = ['Flux', 'Orbite', 'Tunnel', 'Prisme', 'Ondes', 'Moiré', 'Damier', 'Noir'];
+// Order matters: the number of a scene is its shader, its OSC value and its MIDI action.
+const VIS = ['flux', 'orbite', 'tunnel', 'kaleido', 'ondes', 'moire', 'damier', 'noir', 'code'];
+const TITLES = ['Flux', 'Orbite', 'Tunnel', 'Prisme', 'Ondes', 'Moiré', 'Damier', 'Noir', 'Code'];
+const SHOWN = VIS.filter(v => v !== 'noir');
+// Ways to draw the running code over a picture. The number is the branch in the shader.
+const TEXTS = { net: 1, neon: 2, onde: 3, glitch: 4, pluie: 5, tunnel: 6, miroir: 7, zoom: 8, pochoir: 9 };
+const TEXT_NAMES = { net: 'Net', neon: 'Néon', onde: 'Onde', glitch: 'Glitch', pluie: 'Pluie', tunnel: 'Tunnel', miroir: 'Miroir', zoom: 'Zoom', pochoir: 'Pochoir' };
 const PAL = {
   lime: ['#cbff4b', '#2ae6aa'],
   glacier: ['#71ebff', '#3b80ff'],
@@ -7066,91 +7275,115 @@ const DEFAULTS = [
   {
     name: 'Impulsion',
     code: [
-      'bpm 134',
+      'bpm 138',
       'scale a phrygian',
-      'visu flux lime',
+      'feel .1',
+      'duck .55',
+      'form "<A!8 B!8>"',
+      'visu "<flux!8 code!8>" lime',
+      'texte "<net!8 neon!8>" .4..1/8:up',
       '',
-      'kick  "x*4" dist .24',
-      'clap  "~ x ~ x" room .22',
-      'hat   "x(11,16)" gain "[.52 .18]*8"',
-      'bass  "[~ 0]*4" cut 460 dist .3',
-      'acid  "0 0 7 0 <3 5> 0 1 8" cut 320..1800/8 reso 12',
-      'pad   "<[0,2,4] [1,3,5]>" room .55 gain .42'
+      'kick "x*4" dist .24 punch .8 every 8 roll',
+      'clap "~ x" room .22 in B',
+      'hat "x(11,16)" gain "[.52 .18]*8" rarely ply',
+      'bass "[~ 0 0 0]*4" gain .8 rumble .6 cut 110..180/16:tri',
+      'acid "0 0 7 0 <3 5> 0 1 8" fast 2 cut 320..2400/16:tri reso 15 bend "0 0 7 0 0 0 -5 0" dist .25',
+      'pad "<[0,2,4] [1,3,5]>" gain .4 room .55 in B'
     ]
   },
   {
     name: 'Orbite',
     code: [
-      'bpm 134',
-      'scale a phrygian',
-      'visu orbite glacier',
+      'bpm 130',
+      'scale f# minor',
+      'swing .1',
+      'feel .15',
+      'duck .5',
+      'visu "<orbite!12 code!4>" glacier',
+      'texte zoom .2..0.8/16:sin',
       '',
-      'kick  "x*4" dist .2',
-      'snare "~ x ~ [x o]" room .2',
-      'hat   "[~ x]*4" gain .5',
-      'bass  "0(5,8)" cut 380',
-      'fm    "<7 3 1 0>(7,16)" gain .6 delay .48',
-      'stab  "[0,2,4](3,8,1)" cut 1200 room .45 gain .55'
+      'kick "x*4" punch .55',
+      'rim "x(3,16,2)" gain .5 room .3 iter 4',
+      'hat "{x x o x o}%16" gain .42 decay .05',
+      'bass "[~ 0 0 0]*4" rumble .5 cut 90..150/32:tri',
+      'fm "{0 ~ 4 ~ 7 ~ 3}%16" gain .5 squelch .5 decay .12 delay .35 cut 600..2600/32:tri',
+      'ping "<7 ~ 9 ~>(3,8)" gain .4 delay .5 room .4',
+      'haze "[0,4]" gain .5 room .6 mask "<x!6 ~!2>"'
     ]
   },
   {
     name: 'Prisme',
     code: [
-      'bpm 136',
-      'scale d dorian',
-      'visu kaleido rose',
+      'bpm 142',
+      'scale g hijaz',
+      'chords "<0 0 1 0>"',
+      'duck .3',
+      'visu "<kaleido!8 code!4 kaleido!4>" "<ambre!8 rose!8>"',
+      'texte "<miroir!8 neon!4 miroir!4>" .7',
       '',
-      'kick  "x*4" dist .35',
-      'clap  "~ x ~ x" delay .18',
-      'hat   "x*16" gain "[.18 .2 .6 .2]*4"',
-      'bass  "[~ 0 0 ~]*4" cut 250..920/4',
-      'lead  "4 7 ~ 2 <3 5> ~ 0 2" delay .46 gain .6',
-      'rim   "x(3,8,1)" gain .32 pan rand'
+      'kick "x*4" decay .18 punch .85',
+      'bass "[~ 0 0 0]*4" psy .9 cut 500..1100/16:tri',
+      'hat "[~ x]*4" gain .5',
+      'clap "~ x" gain .6 room .1',
+      'lead "0 4 0 5 0 4 1 0 7 4 5 4 1 0 4 1" gain .5 cut 900..4200/8:tri reso 8 delay .25 bend "0 0 0 5 0 0 0 0"',
+      'acid "x(-9,16)" struct "x(7,16)" walk 7..14 loop 2 seed 3 gain .4 reso 13 cut 500..2200/16:sin pan -.25'
     ]
   },
   {
     name: 'Transit',
     code: [
-      'bpm 138',
+      'bpm 146',
       'scale e minor',
+      'duck .35',
+      'form "<A!8 B!8>"',
       'visu tunnel ambre',
+      'texte "<~!4 glitch!4>" 0..1/8:up',
       '',
-      'kick  "x*4" dist .3',
-      'snare "~ x ~ x" room .23',
-      'open  "[~ x]*4" gain .4',
-      'hat   "x(13,16)" gain .26',
-      'acid  "0 0 7 0 3 1 0 0" fast 2 cut 300..2400/8',
-      'tom   "0(5,16)" gain .55 delay .2'
+      'kick "x*4" punch .9 decay .17 mask "<x!7 ~>"',
+      'bass "[~ 0 0 0]*4" psy .9 cut 450..1300/8:up mask "<x!7 ~>"',
+      'hat "[~ x]*4" gain .5',
+      'snare "<~!7 [x*4 x*8]>" gain .3..0.7/8:up room .2',
+      'fm "0 7 3 5 10 7 3 1" fast 2 gain .45 squelch .7 decay .1 jux rev',
+      'lead "x" walk 4..11 loop 4 seed 5 struct "x(7,16)" gain .4 hoover .3 delay .3 in B'
     ]
   },
   {
     name: 'Éther',
     code: [
-      'bpm 128',
-      'scale d minor',
+      'bpm 122',
+      'scale d dorian',
+      'swing .15',
+      'feel .3',
+      'chords "<Dm9 Bb^7 Fadd9 C7sus4>"',
       'visu ondes bleu',
+      'texte onde .2..0.7/16:sin',
       '',
-      'kick  "x ~ ~ o" cut 400',
-      'rim   "x(5,16)" pan rand delay .4 gain .45',
-      'hat   "o(3,8)" room .35',
-      'bass  "<0 3 5 1>" decay 1.2',
-      'fm    "[0 4 2 <7 9>]*2" delay .4 decay .42 gain .4',
-      'pad   "<[0,2,4] [3,5,7]>" room .7 cut 800..2300/8'
+      'kick "x*4" punch .5 cut 900',
+      'rim "x(5,16)" gain .4 pan rand delay .4',
+      'hat "[~ x]*4" gain .35 decay .05 sometimes ply',
+      'bass "x ~ x? x" follow gain .7 decay .5 cut 300',
+      'keys "~ x ~ <x [x x]>" follow strum .3 gain .5 room .4',
+      'pluck "x" follow arp updown 16 gain .35 delay .4 cut 600..3600/16:tri',
+      'pad "x" follow gain .4 room .7 cut 700..2000/8'
     ]
   },
   {
     name: 'Rupture',
     code: [
-      'bpm 148',
+      'bpm 150',
       'scale e minor',
-      'visu moire rouge',
+      'duck .6',
+      'form "<A!8 B!8>"',
+      'visu "<moire!8 code!8>" rouge',
+      'texte "<pochoir!8 glitch!8>" .8',
       '',
-      'kick  "x ~ x ~ ~ ~ ~ ~ ~ ~ x x? ~ ~ ~ ~" dist .28',
-      'snare "~ ~ ~ ~ x ~ ~ o ~ o ~ ~ x ~ ~ o" every 4 ply',
-      'hat   "x*8" gain "[.6 .3]*4"',
-      'bass  "<0 0 5 3>@3 <0 7>" cut 200..1400/2 dist .5',
-      'lead  "0 4 7 <9 11> 7 4 <2 3> 4" cut 1800 delay .3 gain .5',
-      'cow   "x(3,16,2)" gain .3 pan .4'
+      'kick "x ~ x ~ ~ ~ ~ ~ ~ ~ x x?.3 ~ ~ ~ ~" punch .9 dist .4',
+      'snare "~ x ~ x" room .12 every 4 stut',
+      'hat "x*16" gain "[.6 .25 .4 .25]*4" chunk 4 ply',
+      'bass "<0 0 5 3>@3 <0 7>" rumble .4 cut 200..900/4 dist .4',
+      'lead "<[0 ~ ~ 0 ~ ~ 3 ~] [5 ~ ~ 3 ~ ~ 1 ~]>" hoover .8 gain .5 room .25 in B',
+      'stab "[0,2,4](3,8,1)" gain .5 cut 1600 off 3/16 2 .4',
+      'cow "x(3,16,2)" gain .25 pan .4'
     ]
   }
 ].map(s => ({ ...s, code: s.code.join('\n'), mix: {}, fx: factoryFx() }));
@@ -7176,7 +7409,7 @@ const SET = [
       ['acid "0 0 7 0 1 0 0 3 0 0 7 8 0 1 0 5" cut 260..900/8 reso 12'],
       ['clap "~ x ~ x" room .25', 'open "[~ x]*4" gain .35 decay .12'],
       ['acid "0 0 7 0 1 0 0 3 0 0 7 8 0 1 0 5" cut 400..2600/8 reso 16 dist .5 delay .2', 'visu moire rouge'],
-      ['rim "x(5,16)" gain .5 pan rand delay .3', 'hat "x*16" gain "[.3 .15 .7 .2]*4"'],
+      ['rim "x(5,16)" gain .5 pan rand delay .3 iter 4', 'hat "x*16" gain "[.3 .15 .7 .2]*4" rarely ply', 'texte net .6'],
       ['-kick', '-clap', '-open', 'pad "<[0,2,4] [1,3,5]>" cut 500..1800/8 room .6', 'visu ondes rouge'],
       ['riser "x/2" gain .6', 'snare "<x*4 x*8 x*8 x*16>" gain .3..0.7/4 room .2'],
       [
@@ -7203,7 +7436,7 @@ const SET = [
         'snare "~ x ~ x" room .15'
       ],
       ['hat "x(11,16)" gain "[.6 .25]*8" pan -.5..0.5/2', 'bass "0(5,8) <3 5>(3,8)" cut 300..1200/4 dist .3'],
-      ['fm "<0 2 4 6>(7,16)" oct 1 decay .18 delay .4 gain .6', 'swing .2'],
+      ['fm "<0 2 4 6>(7,16)" oct 1 decay .18 delay .4 gain .6 squelch .4', 'swing .2', 'texte onde .5'],
       ['lead "<[0 ~ 4 7] [2 4 ~ 9]>*2" cut 1800 delay .5 room .3 gain .6', 'visu kaleido bleu'],
       ['cow "x(3,16,2)" gain .35 pan .4', 'fm "<0 2 4 6>(7,16)" oct 1 decay .18 delay .4 gain .6 every 3 rev'],
       ['-kick', '-snare', '-bass', 'pad "<[0,2,4,6] [5,7,9] [3,5,7] [4,6,8]>" room .7 cut 900', 'visu ondes bleu'],
@@ -7217,11 +7450,74 @@ const SET = [
     ]
   },
   {
+    n: 'Psychédélique',
+    s: [
+      [
+        '*',
+        '// psytrance, phrygien dominant',
+        'bpm 144',
+        'scale g hijaz',
+        'swing 0',
+        'duck .3',
+        'visu kaleido ambre',
+        'kick "x*4" decay .17 punch .85',
+        'bass "[~ 0 0 0]*4" psy .9 cut 500'
+      ],
+      ['hat "[~ x]*4" gain .5', 'bass "[~ 0 0 0]*4" psy .9 cut 450..1200/16:tri', 'texte onde .4'],
+      ['lead "0 4 0 5 0 4 1 0" fast 2 cut 900..3600/8:tri reso 8 delay .25 gain .5', 'clap "~ x" gain .6'],
+      ['acid "x(-9,16)" walk 7..14 loop 2 reso 13 cut 500..2200/16 gain .4 pan -.25', 'visu code lime'],
+      ['-kick', '-bass', '-clap', 'lead "<0 4 5 1>" decay .9 room .5 delay .5 gain .5', 'texte tunnel .8', 'visu ondes rose'],
+      ['snare "<x*4 x*8 x*16 [x*16 ~]>" gain .2..0.7/4:up room .2', 'texte glitch 0..1/4:up'],
+      [
+        '-snare',
+        'kick "x*4" decay .17 punch .9',
+        'bass "[~ 0 0 0]*4" psy .9 cut 500..1600/8:tri',
+        'lead "0 4 0 5 0 4 1 0 7 4 5 4 1 0 4 1" cut 1200..5200/8:tri reso 8 delay .25 gain .5 bend "0 0 0 5 0 0 0 0"',
+        'visu code ambre',
+        'texte neon .9'
+      ],
+      ['fm "{0 7 3 5 10}%16" squelch .7 decay .1 gain .35 jux rev', '-acid', 'visu kaleido rose', 'texte miroir .7']
+    ]
+  },
+  {
+    n: 'Rave',
+    s: [
+      [
+        '*',
+        '// hoover, 909 et accords plaqués',
+        'bpm 148',
+        'scale f minor',
+        'swing 0',
+        'duck .6',
+        'visu damier jaune',
+        'kick "x*4" punch .85 dist .3',
+        'hat "[~ x]*4" gain .5'
+      ],
+      ['bass "[~ 0 0 0]*4" rumble .6 cut 110..180/16:tri', 'clap "~ x" room .15', 'texte net .7'],
+      ['stab "[0,2,4](3,8,1)" gain .55 cut 1500 off 3/16 2 .4'],
+      ['lead "<[0 ~ ~ 0 ~ ~ 3 ~] [5 ~ ~ 3 ~ ~ 1 ~]>" hoover .8 gain .5 room .2', 'visu tunnel rouge'],
+      ['hat "x*16" gain "[.5 .2 .8 .2]*4" chunk 4 ply', 'texte glitch .5'],
+      ['-kick', '-clap', '-bass', 'lead "<0 5 3 1>" hoover .6 decay 1.4 room .5 gain .5', 'visu code jaune', 'texte zoom .8'],
+      ['snare "<x*4 x*8 x*8 [x*16 ~]>" gain .3..0.8/4:up room .2', 'riser "x/4" gain .6'],
+      [
+        '-snare',
+        '-riser',
+        'kick "x*4" punch .95 dist .5 every 8 roll',
+        'bass "[~ 0 0 0]*4" rumble .8 cut 120..220/8:tri',
+        'clap "~ x" room .2',
+        'lead "<[0 ~ ~ 0 ~ ~ 3 ~] [5 ~ ~ 3 ~ 7 1 ~]>" hoover .9 gain .55 room .2',
+        'visu code rouge',
+        'texte glitch .9'
+      ]
+    ]
+  },
+  {
     n: 'Final',
     s: [
       [
         '*',
         '// breakbeat, on accélère',
+        'texte pochoir .8',
         'bpm 160',
         'scale e minor',
         'swing 0',
@@ -7249,7 +7545,7 @@ const SET = [
 ];
 const keyOf = l => (l.trim().startsWith('//') ? '//' : l.trim().replace(/^_/, '').split(/\s/)[0]);
 function applyOps(txt, ops) {
-  let L = txt.split('\n').filter(l => l.trim());
+  let L = flatten(txt).split('\n').filter(l => l.trim());
   if (ops.includes('*')) {
     const k = ops.map(keyOf);
     L = L.filter(l => k.includes(keyOf(l)));
@@ -7274,7 +7570,7 @@ const DR = 'kick snare clap hat open rim tom cow riser conga'.split(' '),
       ' '
     );
 const NUM =
-    'gain pan cut reso dist delay room decay hpf oct tune width attack punch feel color swell gate pocket organ pick phase slice upright sub bend rate shell beads logdrum caja rasp bajo coro rewind brush boom motor snap thumb psy rumble hoover squelch'.split(
+    'gain pan cut reso dist delay room decay hpf oct tune width attack punch feel color swell gate pocket organ pick phase slice upright sub bend rate shell beads logdrum caja rasp bajo coro rewind brush boom motor snap thumb psy rumble hoover squelch chop fit'.split(
       ' '
     ),
   LIM = {
@@ -7321,7 +7617,10 @@ const NUM =
     psy: [0, 1],
     rumble: [0, 1],
     hoover: [0, 1],
-    squelch: [0, 1]
+    squelch: [0, 1],
+    chop: [0, 64],
+    fit: [0, 16],
+    texte: [0, 1]
   };
 const SC = {
   minor: [0, 2, 3, 5, 7, 8, 10],
@@ -7654,6 +7953,255 @@ function parseVal(tok, name) {
   }
   throw Error('valeur incomprise pour ' + name + ' : ' + tok);
 }
+/* ---------- Lignes repliées et mise en forme ---------- */
+// A line that starts with | continues the voice above it, inside a pattern or between settings.
+// Folding keeps every character at its place, so columns, errors and lights still line up.
+function unfold(txt) {
+  const out = [];
+  txt.split('\n').forEach((raw, i) => {
+    const more = /^(\s*)\|/.exec(raw);
+    if (more && out.length) {
+      const up = out.at(-1),
+        cut = up.text.indexOf('//', up.from);
+      if (cut >= 0) up.text = up.text.slice(0, cut) + ' '.repeat(up.text.length - cut);
+      up.from = up.text.length + 1;
+      up.text += ' ' + more[1] + ' ' + raw.slice(more[0].length);
+      up.raw += '\n' + raw;
+    } else out.push({ text: raw, raw, line: i, from: 0 });
+  });
+  return out;
+}
+const blocks = txt => unfold(txt).map(l => l.raw);
+const flatLine = l => l.text.replace(/\s+$/, '').replace(/(\S)\s+/g, '$1 ');
+const flatten = txt => unfold(txt).map(flatLine).join('\n');
+const GLOBALS = ['bpm', 'scale', 'swing', 'feel', 'duck', 'seed', 'chords', 'form', 'visu', 'texte'];
+const lineNo = (area, row) => unfold(area.value).findIndex(l => l.line === row) + 1;
+const blockAt = (txt, offset) => unfold(txt.slice(0, offset)).length - 1;
+// Shorter spelling of a written pattern. Only plain notes, rests, groups and alternations are
+// rewritten: chance, polymeter and euclid keep their text because their place matters.
+function compactPattern(source) {
+  const s = source.trim().replace(/\s+/g, ' ');
+  if (!/^[\w#.^~\-,@!*\s<>[\]]*$/.test(s) || /\.\.|_|\*\d*\.|[A-Za-z0-9]\*|[>\]]\*/.test(s)) return s;
+  let i = 0;
+  const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+  function list(end) {
+    const stacks = [[]];
+    for (;;) {
+      while (s[i] === ' ') i++;
+      if (i >= s.length || s[i] === end) {
+        if ((i >= s.length) !== !end) throw 0;
+        i++;
+        return stacks;
+      }
+      if (s[i] === ',') {
+        i++;
+        stacks.push([]);
+        continue;
+      }
+      let n;
+      if (s[i] === '[' || s[i] === '<') {
+        const alt = s[i++] === '<',
+          inner = list(alt ? '>' : ']');
+        if (alt && inner.length > 1) throw 0;
+        n = alt ? cycle(inner[0]) : group(inner);
+      } else {
+        const m = /^(?:[~-](?=[\s\],>@!]|$)|-?[A-Za-z0-9#.^]+)/.exec(s.slice(i));
+        if (!m) throw 0;
+        i += m[0].length;
+        n = { t: m[0] === '-' ? '~' : m[0], one: true };
+      }
+      let w = 1,
+        rep = 1;
+      for (let m; (m = /^([@!])(\d+)/.exec(s.slice(i))); i += m[0].length) m[1] === '@' ? (w = +m[2]) : (rep = +m[2]);
+      if (w < 1 || rep < 1 || rep > 64) throw 0;
+      while (rep--) stacks.at(-1).push({ ...n, w });
+    }
+  }
+  const show = x => (x.t === '~' && x.w === 2 ? '~ ~' : x.t + (x.w > 1 ? '@' + x.w : ''));
+  // Period of a list that repeats itself a whole number of times.
+  function period(items, key) {
+    for (let p = 1; p <= items.length / 2; p++)
+      if (items.length % p === 0 && items.every((x, j) => key(x) === key(items[j % p]))) return p;
+    return items.length;
+  }
+  // Returns { t: text, one: a single token, bare: text without its brackets }.
+  function group(stacks) {
+    if (stacks.length > 1) {
+      const parts = stacks.map(x => line(x).bare);
+      return { t: '[' + parts.join(',') + ']', one: true };
+    }
+    const r = line(stacks[0]);
+    return r.one ? r : { t: '[' + r.bare + ']', one: true, bare: r.bare };
+  }
+  function line(items) {
+    if (!items.length) throw 0;
+    if (items.every(x => x.t === '~')) return { t: '~', bare: '~', one: true };
+    const k = items.reduce((a, x) => gcd(a, x.w), 0);
+    const L = items.map(x => ({ ...x, w: x.w / k }));
+    // Neighbouring rests become one.
+    for (let j = L.length - 1; j > 0; j--)
+      if (L[j].t === '~' && L[j - 1].t === '~') {
+        L[j - 1].w += L[j].w;
+        L.splice(j, 1);
+      }
+    if (L.length === 1) return { t: L[0].t, bare: L[0].t, one: true };
+    const still = L.every(x => !x.t.includes('<')),
+      p = still ? period(L, x => show(x)) : L.length,
+      n = L.length / p;
+    if (n > 1) {
+      const cell = L.slice(0, p),
+        t = (p === 1 ? cell[0].t : '[' + cell.map(x => show(x)).join(' ') + ']') + '*' + n;
+      return { t, bare: t, one: true };
+    }
+    const bare = L.map(x => show(x)).join(' ');
+    return { t: '[' + bare + ']', bare, one: false };
+  }
+  function cycle(items) {
+    if (!items.length) throw 0;
+    const still = items.every(x => !x.t.includes('<')),
+      L = still ? items.slice(0, period(items, x => x.t)) : items;
+    if (L.length === 1) return { t: L[0].t, bare: L[0].bare ?? L[0].t, one: true };
+    const out = [];
+    for (const x of L) {
+      if (out.at(-1)?.t === x.t) out.at(-1).n++;
+      else out.push({ t: x.t, n: 1 });
+    }
+    const bare = out.map(x => x.t + (x.n > 1 ? '!' + x.n : '')).join(' ');
+    return { t: '<' + bare + '>', bare: '<' + bare + '>', one: true };
+  }
+  let text;
+  try {
+    const stacks = list(''),
+      r = stacks.length > 1 ? { bare: stacks.map(x => line(x).bare).join(',') } : line(stacks[0]);
+    text = r.bare;
+    const own = stacks.length === 1 && stacks[0].length === 1 && stacks[0][0].bare;
+    if (own) text = own;
+    if (text.length >= s.length) return s;
+    // Never trust a shorter spelling: both must give the same events for sixteen bars.
+    const [a, b] = [parsePat(s, 0), parsePat(text, 0)],
+      same = (x, y) =>
+        x.length === y.length &&
+        x.every((e, j) => e.v === y[j].v && Math.abs(e.b - y[j].b) < 1e-7 && Math.abs(e.d - y[j].d) < 1e-7);
+    const order = E => E.sort((x, y) => Math.round((x.b - y.b) * 1e6) || (x.v < y.v ? -1 : x.v > y.v ? 1 : 0));
+    for (let c = 0; c < 16; c++) if (!same(order(ask(a, c)), order(ask(b, c)))) return s;
+    return text;
+  } catch {
+    return s;
+  }
+}
+// Same values, fewer signs. Sweeps keep their leading zeros, two dots and a third one are hard to read.
+const shortValues = t =>
+  t.replace(/(^|[^\d.])(-?)(\d*\.\d+)(?![\d.])/g, (_, a, m, v) => a + m + shortNumber(v.length > 7 ? String(+(+v).toFixed(4)) : v));
+const shortNumber = t =>
+  /^-?\d*\.?\d+$/.test(t) ? t.replace(/^(-?)0+(?=\.\d)/, '$1').replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '') || '0' : t;
+// Sound first, then space. Transformations stay in the order they were written.
+const SETTINGS =
+  'gain psy rumble hoover squelch decay attack gate punch tune oct bend color width cut reso dist hpf swell room delay pan feel pocket'.split(' ');
+const ARITY = { every: 2, chunk: 2, sometimes: 1, often: 1, rarely: 1, jux: 1, iter: 1, struct: 1, walk: 1, alea: 1, seed: 1, in: 1, mask: 1, add: 1, strum: 1, fast: 1, slow: 1, late: 1, chance: 1 };
+function settings(tk) {
+  const sound = [],
+    moves = [],
+    plain = t => /^\d*\.?\d+$/.test(t ?? '');
+  for (let j = 0; j < tk.length; j++) {
+    const k = tk[j],
+      from = j;
+    if (NUM.includes(k)) j++;
+    else if (k === 'off' || k === 'echo') j += plain(tk[j + 3]) ? 3 : 2;
+    else if (k === 'loop' || k === 'arp') j += plain(tk[j + 2]) ? 2 : 1;
+    else j += ARITY[k] ?? 0;
+    const part = tk.slice(from, j + 1);
+    if (NUM.includes(k)) sound.push([k, part[1]]);
+    else moves.push(part);
+  }
+  const rank = k => (SETTINGS.indexOf(k) + 1 || 10.5),
+    last = new Map(sound);
+  return [...[...last].sort((a, b) => rank(a[0]) - rank(b[0])), ...moves];
+}
+// Same music, readable page: short patterns, aligned columns, folded long lines.
+function pretty(txt, { cols = 92, compact = true } = {}) {
+  const lines = unfold(txt).map(l => {
+      const at = l.text.indexOf('//', l.from),
+        body = at < 0 ? l.text : l.text.slice(0, at);
+      return { tk: body.match(/"[^"]*"?|[^\s"]+/g) || [], note: at < 0 ? '' : l.text.slice(at).trim() };
+    }),
+    tidy = t => (t[0] !== '"' ? (t.includes('..') ? t : shortValues(t)) : compact ? '"' + compactPattern(t.slice(1, t.length > 1 && t.endsWith('"') ? -1 : undefined)) + '"' : t),
+    head = [],
+    body = [];
+  let target = head;
+  for (const l of lines) {
+    const k = l.tk[0];
+    if (k && !GLOBALS.includes(k)) target = body;
+    (k && GLOBALS.includes(k) ? head : target).push(l);
+  }
+  while (body.length && !body.at(-1).tk.length && !body.at(-1).note) body.pop();
+  const voices = body.filter(l => l.tk.length),
+    wide = Math.max(4, ...voices.map(l => l.tk[0].length)) + 1,
+    patterns = voices.map(l => tidy(l.tk[1] ?? '')),
+    column = Math.min(34, Math.max(0, ...patterns.filter(t => t.length <= 34).map(t => t.length))),
+    out = [];
+  // Break a long pattern between bars of < >, otherwise between its groups.
+  const fold = (text, room) => {
+    const rows = [];
+    let depth = 0,
+      from = 0,
+      stop = -1;
+    const limit = /^"<[^<]*$/.test(text) || /^"<.*>"$/.test(text) ? 1 : 0;
+    for (let i = 0; i < text.length; i++) {
+      if ('[<{('.includes(text[i])) depth++;
+      if (']>})'.includes(text[i])) depth--;
+      if (text[i] === ' ' && depth <= limit) stop = i;
+      if (i - from >= room && stop > from) {
+        rows.push(text.slice(from, stop));
+        from = stop + 1;
+        stop = -1;
+      }
+    }
+    return [...rows, text.slice(from)];
+  };
+  // One groove for everybody is said once.
+  const feels = voices.map(l => settings(l.tk.slice(2)).find(p => p[0] === 'feel')?.[1]),
+    shared = voices.length > 1 && !head.some(l => l.tk[0] === 'feel') && /^\d*\.?\d+$/.test(feels[0]) && feels.every(f => +f === +feels[0]);
+  if (shared) head.push({ tk: ['feel', feels[0]], note: '' });
+  const globals = head.filter(l => l.tk.length || l.note).sort((a, b) => rankOf(a) - rankOf(b));
+  function rankOf(l) {
+    return l.tk.length ? 1 + GLOBALS.indexOf(l.tk[0]) : 0;
+  }
+  for (const l of globals) out.push([l.tk.map(tidy).join(' '), l.note].filter(Boolean).join(l.tk.length ? '  ' : ''));
+  if (globals.length && body.length) out.push('');
+  while (body.length && !body[0].tk.length && !body[0].note) body.shift();
+  let empty = false;
+  for (const l of body) {
+    if (!l.tk.length) {
+      if (l.note || !empty) out.push(l.note);
+      empty = !l.note;
+      continue;
+    }
+    empty = false;
+    const name = l.tk[0].padEnd(wide),
+      next = ' '.repeat(wide) + '| ',
+      rows = fold(tidy(l.tk[1] ?? ''), Math.max(24, cols - wide - 2));
+    let row = name + rows[0];
+    for (const r of rows.slice(1)) {
+      out.push(row);
+      row = next + r;
+    }
+    const parts = settings(l.tk.slice(2))
+      .filter(p => !(shared && p[0] === 'feel'))
+      .map(p => p.map(t => (NUM.includes(p[0]) && t[0] === '"' ? shortValues(tidy(t)) : tidy(t))).join(' '));
+    let first = rows.length === 1;
+    for (const p of parts) {
+      const gap = first ? ' '.repeat(Math.max(2, wide + column + 2 - row.length)) : '  ';
+      if (row.length + gap.length + p.length > cols && row.trim() !== '|') {
+        out.push(row);
+        row = next + p;
+      } else row += (row === next ? '' : gap) + p;
+      first = false;
+    }
+    if (l.note) row += '  ' + l.note;
+    out.push(row);
+  }
+  return out.join('\n').replace(/[ \t]+$/gm, '');
+}
 /* ---------- harmonie et transformations ---------- */
 const CHORDS = {
   '': [0, 4, 7],
@@ -7778,27 +8326,35 @@ function option(V, tk, j) {
   } else return -1;
   return j;
 }
+const VISU = Object.fromEntries(VIS.map((v, i) => [v, i]));
+// Picture written for one bar, when the score sequences its pictures.
+function sceneAt(P, c) {
+  if (!P.scenes) return null;
+  const pick = (n, was) => (n ? (ask(n, c)[0]?.v ?? was) : was);
+  return { mode: pick(P.scenes.visu, P.visu), pal: pick(P.scenes.pal, P.pal) };
+}
 function compile(txt) {
   if (txt.length > 32000) throw Error('Code trop long');
   const P = { bpm: 130, root: 9, scale: SC.minor, swing: 0, duck: 0.6, visu: 'flux', pal: 'lime', v: [], seed: 0 };
-  txt.split('\n').forEach((raw, i) => {
+  unfold(txt).forEach(({ text, raw, line: i, from }) => {
     try {
-      const l = raw.split('//')[0];
+      const at = text.indexOf('//', from),
+        l = at < 0 ? text : text.slice(0, at);
       if (!l.trim()) return;
-      if (l.length > 1500) throw Error('Ligne trop longue');
+      if (l.length > 2400) throw Error('Ligne trop longue');
       const tk = l.match(/"[^"]*"|\S+/g),
         h = tk[0];
       if (
-        (['bpm', 'swing', 'duck', 'seed', 'chords', 'form'].includes(h) && tk.length !== 2) ||
+        (['bpm', 'swing', 'feel', 'duck', 'seed', 'chords', 'form'].includes(h) && tk.length !== 2) ||
         (h === 'scale' && tk.length !== 3) ||
-        (h === 'visu' && tk.length > 3)
+        (['visu', 'texte'].includes(h) && (tk.length < 2 || tk.length > 3))
       )
         throw Error('Nombre de paramètres incorrect pour ' + h);
       if (h == 'bpm') {
         const n = +tk[1];
         if (!(n >= 40 && n <= 240)) throw Error('bpm : entre 40 et 240');
         P.bpm = n;
-      } else if (h == 'swing' || h == 'duck') {
+      } else if (h == 'swing' || h == 'duck' || h == 'feel') {
         const n = +tk[1];
         if (!(n >= 0 && n <= 1)) throw Error(h + ' : entre 0 et 1');
         P[h] = n;
@@ -7814,12 +8370,30 @@ function compile(txt) {
         P.root = r;
         P.scale = SC[tk[2]];
       } else if (h == 'visu') {
-        if (!VIS.includes(tk[1])) throw Error('visu : ' + VIS.join(', '));
-        P.visu = tk[1];
-        if (tk[2]) {
-          if (!Object.hasOwn(PAL, tk[2])) throw Error('couleurs : ' + Object.keys(PAL).join(', '));
-          P.pal = tk[2];
-        }
+        // A picture, or a pattern with one picture per bar.
+        const scene = v => Object.hasOwn(VISU, v),
+          set = (tok, valid, msg) => {
+            if (tok[0] !== '"') {
+              if (!valid(tok)) throw Error(msg);
+              return { first: tok };
+            }
+            const n = quoted(tok, h, valid, msg + ' ·');
+            return { first: ask(n, 0)[0]?.v, n };
+          };
+        const A = set(tk[1], scene, 'visu : ' + VIS.join(', ')),
+          B = tk[2] ? set(tk[2], v => Object.hasOwn(PAL, v), 'couleurs : ' + Object.keys(PAL).join(', ')) : {};
+        P.visu = A.first ?? 'noir';
+        if (B.first) P.pal = B.first;
+        P.scenes = A.n || B.n ? { visu: A.n, pal: B.n } : undefined;
+      } else if (h == 'texte') {
+        const names = 'texte : ' + Object.keys(TEXTS).join(', '),
+          valid = v => Object.hasOwn(TEXTS, v);
+        if (tk[1][0] !== '"' && !valid(tk[1])) throw Error(names);
+        P.texte = {
+          n: tk[1][0] === '"' ? quoted(tk[1], h, valid, names + ' ·') : parsePat(tk[1], 0),
+          amount: tk[2] ? parseVal(tk[2], 'texte') : () => 0.6
+        };
+        checkPattern(P.texte.n, valid, names);
       } else {
         const name = h.replace(/^_/, ''),
           kind = name.replace(/\d+$/, '');
@@ -7877,6 +8451,7 @@ function compile(txt) {
     const missing = V.in && [...V.in].find(k => !P.formText.includes(k));
     if (missing) stop('section ' + missing + ' absente de form');
     if (P.seed) V.seed = stir(V.seed, P.seed);
+    if (P.feel != null) V.p.feel ??= () => P.feel;
   }
   return P;
 }
@@ -8696,12 +9271,17 @@ function hit(R, P, V, e, t, bar, pos, track) {
   if (sample) {
     const s = x.createBufferSource();
     s.buffer = sample.buffer;
-    const ratio = SY.includes(K) ? hz / (440 * 2 ** ((midi('0', P, V, 0) - 69) / 12)) : 2 ** ((o.tune ?? 0) / 12);
+    // chop n: the note number picks a slice, x follows the place in the bar. fit n: n bars long.
+    const parts = Math.round(o.chop ?? 0),
+      at = /^-?\d+$/.test(e.v) ? ((+e.v % parts) + parts) % parts : Math.floor((pos % 1) * parts + 1e-6);
+    const own = parts ? 2 ** ((o.tune ?? 0) / 12) : 0;
+    const ratio = own || o.fit ? (own || 2 ** ((o.tune ?? 0) / 12)) * (o.fit ? sample.buffer.duration / (o.fit * bar) : 1) : SY.includes(K) ? hz / (440 * 2 ** ((midi('0', P, V, 0) - 69) / 12)) : 2 ** ((o.tune ?? 0) / 12);
     s.playbackRate.value = clamp(ratio, 0.25, 4);
     src.push(s);
     s.connect(mix);
-    const length = sample.buffer.duration / s.playbackRate.value;
-    end = Math.min(length, o.decay ?? 12);
+    const length = sample.buffer.duration / s.playbackRate.value / (parts || 1);
+    if (parts) s.off = (sample.buffer.duration * at) / parts;
+    end = Math.min(length, o.decay ?? 12, parts || o.gate ? dur * (o.gate ?? 1) : 12);
     amp.setValueAtTime(0, t);
     amp.linearRampToValueAtTime(0.8, t + Math.min(o.attack ?? 0.001, end * 0.3));
     amp.setValueAtTime(0.8, t + end * 0.88);
@@ -10405,7 +10985,7 @@ function sendB() {
     say(queuedB ? 'B · envoi mesure ' + (queuedB.target + 1) : 'Code B chargé');
   } catch (e) {
     badB = e.line ?? 0;
-    say('B · ligne ' + (badB + 1) + ' · ' + e.message, true);
+    say('B · ligne ' + lineNo(tb, badB) + ' · ' + e.message, true);
   }
   paint();
   updateState();
@@ -10423,7 +11003,7 @@ function editorStateB() {
   el.textContent =
     'B · ' +
     (badB >= 0
-      ? 'Erreur ligne ' + (badB + 1)
+      ? 'Erreur ligne ' + lineNo(tb, badB)
       : queued
         ? 'Mes. ' + (queued.target + 1) + (dirtyB ? ' · modifié' : '')
         : dirtyB
@@ -10431,6 +11011,687 @@ function editorStateB() {
           : 'SYNC');
   $('cancel').hidden = !queuedB;
 }
+/* ---------- Éditeur graphique ---------- */
+// Everything here draws around the text or rewrites its layout. The score stays plain text.
+const REPL = { tidy: true, compact: true, width: 'auto', color: true, roll: true, levels: true, scope: true, knobs: true, help: true, light: 'bloc', match: false, size: 100 };
+let repl = { ...REPL };
+const CHORDKINDS = ['pad', 'haze', 'satin', 'keys', 'felt', 'dub', 'vowel', 'stab', 'chank', 'brass', 'reed', 'oxide', 'reel', 'tine', 'aerial'];
+function FAMILY(k) {
+  if (DR.includes(k)) return 'rythme';
+  if (k !== 'acid' && LOWKINDS.includes(k)) return 'basse';
+  return CHORDKINDS.includes(k) ? 'accords' : 'melodie';
+}
+const FAMILY_COLOR = { rythme: '#ffb36b', basse: '#7fd6ff', accords: '#c9a6ff', melodie: '#bcfa55' };
+const metrics = { cw: 8, lh: 24, top: 16, left: 50, w: 0, h: 0 };
+function measureEditor() {
+  const cs = getComputedStyle(hl),
+    g = (measureEditor.g ??= document.createElement('canvas').getContext('2d'));
+  g.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+  Object.assign(metrics, {
+    cw: g.measureText('0'.repeat(80)).width / 80,
+    lh: parseFloat(cs.lineHeight),
+    top: parseFloat(cs.paddingTop),
+    left: parseFloat(cs.paddingLeft),
+    w: hl.clientWidth,
+    h: hl.clientHeight
+  });
+}
+const rollWidth = () => (repl.roll && metrics.w > 560 ? clamp(metrics.w * 0.17, 100, 280) : 0);
+function editorCols() {
+  if (repl.width !== 'auto') return +repl.width;
+  if (!metrics.w) return 88;
+  return clamp(Math.floor((metrics.w - metrics.left - rollWidth() - 26) / metrics.cw), 44, 110);
+}
+const arranged = text => (repl.tidy ? pretty(text, { cols: editorCols(), compact: repl.compact }) : text);
+const neat = new Map();
+// Generated phrases reach the editor already laid out. The notes are the same, so is the mix.
+function layout(data) {
+  if (!repl.tidy || !(data.generated || data.agentEntry)) return data;
+  const key = editorCols() + (repl.compact ? ':' : ';') + data.code;
+  let code = neat.get(key);
+  if (!code) {
+    try {
+      code = arranged(data.code);
+      compile(code);
+    } catch {
+      code = data.code;
+    }
+    if (neat.size > 40) neat.clear();
+    neat.set(key, code);
+  }
+  if (code === data.code) return data;
+  const P = compile(code);
+  for (const k of Object.keys(data.P)) if (!(k in P)) P[k] = data.P[k];
+  P.offset = data.P.offset;
+  return { ...data, code, P };
+}
+function tidyEditor(area = editB() ? tb : ta) {
+  const before = area.value,
+    at = area.selectionStart,
+    signs = before.slice(0, at).replace(/[\s|]/g, '').length;
+  let next;
+  try {
+    next = pretty(before, { cols: editorCols(), compact: repl.compact });
+    compile(next);
+  } catch {
+    return false;
+  }
+  if (next === before) return true;
+  if (area === tb) {
+    rememberB();
+    updateDraftB(next);
+  } else draft(next);
+  let left = signs,
+    i = 0;
+  while (i < next.length && left > 0) if (!/[\s|]/.test(next[i++])) left--;
+  area.setSelectionRange(i, i);
+  return true;
+}
+/* Values and rows found while the text is coloured. */
+let knobs = [],
+  rows = [];
+function readRows(groups) {
+  knobs = [];
+  rows = [];
+  let offset = 0;
+  for (const g of groups) {
+    const at = g.text.indexOf('//', g.from),
+      tokens = [...(at < 0 ? g.text : g.text.slice(0, at)).matchAll(/"[^"]*"?|[^\s"]+/g)],
+      name = tokens[0]?.[0].replace(/^_/, '') ?? '',
+      kind = name.replace(/\d+$/, ''),
+      voice = DR.includes(kind) || SY.includes(kind);
+    rows.push({ line: g.line, n: g.raw.split('\n').length, raw: g.raw, name, kind, voice, mute: tokens[0]?.[0][0] === '_', len: Math.max(...g.raw.split('\n').map(l => l.length)) });
+    tokens.forEach((t, j) => {
+      const key = voice ? tokens[j - 1]?.[0] : name,
+        fits = voice ? j > 2 && NUM.includes(key) : j === 1 && ['bpm', 'swing', 'duck', 'feel'].includes(name),
+        lim = { bpm: [40, 240], swing: [0, 1], duck: [0, 1] }[name] ?? LIM[key];
+      if (!fits || !/^-?[\d.]/.test(t[0])) return;
+      const [row, col] = placeOf(g.raw, g.line, t.index);
+      knobs.push({ name, key, voice, lim, tok: t[0], at: offset + t.index, row, col });
+    });
+    offset += g.raw.length + 1;
+  }
+}
+const isLog = k => k === 'cut' || k === 'hpf';
+const ratioOf = (v, { key, lim: [a, b] }) => clamp(isLog(key) ? Math.log(v / a) / Math.log(b / a) : (v - a) / (b - a), 0, 1);
+const valueOf = (r, { key, lim: [a, b] }) => (isLog(key) ? a * (b / a) ** r : a + (b - a) * r);
+const spell = (v, key) =>
+  shortNumber(String(isLog(key) ? Math.round(v / 10 ** Math.max(0, Math.floor(Math.log10(v)) - 2)) * 10 ** Math.max(0, Math.floor(Math.log10(v)) - 2) : key === 'bpm' ? Math.round(v) : +v.toFixed(Math.abs(v) < 2 ? 2 : 1)));
+const editedDeck = () => (editorSide ? deckB : live);
+function voiceOf(row) {
+  const V = row.voice && editedDeck().P.v.find(v => v.name === row.name);
+  return V && V.raw === row.raw ? V : null;
+}
+/* Drawing under the text, at most thirty times a second. */
+const codeFx = $('codeFx'),
+  voiceGlow = new Map(),
+  rollCache = new Map();
+let wave = null;
+function rollNotes(V, P, bar) {
+  const key = V.name + '|' + bar,
+    hit = rollCache.get(key);
+  if (hit?.P === P && hit.V === V) return hit;
+  let E = [];
+  try {
+    E = cyc(V, P, bar).map(e => ({ b: e.b, d: e.d, v: e.velocity ?? 1, n: SY.includes(V.kind) ? midi(e.v, P, V, 0) : e.v === 'o' ? 1 : 0 }));
+  } catch {}
+  const lo = Math.min(...E.map(e => e.n)),
+    hi = Math.max(...E.map(e => e.n)),
+    out = { P, V, E, lo, span: Math.max(1, hi - lo) };
+  if (rollCache.size > 96) rollCache.clear();
+  rollCache.set(key, out);
+  return out;
+}
+let replFrame = 0;
+function drawRepl() {
+  if (!editorVisible() || ++replFrame % 2 || !codeFx.clientWidth) return;
+  const dpr = Math.min(2, devicePixelRatio),
+    w = codeFx.clientWidth,
+    h = codeFx.clientHeight;
+  if (w !== metrics.w || h !== metrics.h) {
+    measureEditor();
+    metrics.w = w;
+    metrics.h = h;
+  }
+  if (codeFx.width !== Math.round(w * dpr) || codeFx.height !== Math.round(h * dpr)) {
+    codeFx.width = Math.round(w * dpr);
+    codeFx.height = Math.round(h * dpr);
+  }
+  const g = codeFx.getContext('2d'),
+    { cw, lh, top, left } = metrics,
+    D = editedDeck(),
+    P = D.P,
+    area = editorSide ? tb : ta,
+    sx = area.scrollLeft,
+    sy = area.scrollTop,
+    pos = playing ? Math.max(0, atBeat / 4 - (P.offset || 0)) : 0,
+    bar = Math.floor(pos),
+    place = pos - bar,
+    tint = repl.match ? PAL[vis.pal][0] : null,
+    now = performance.now();
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.clearRect(0, 0, w, h);
+  if (repl.scope && playing && !calm && R?.meters) {
+    wave ??= new Float32Array(2048);
+    R.meters[0].getFloatTimeDomainData(wave);
+    g.beginPath();
+    const y0 = h - 34;
+    let from = 1;
+    while (from < 900 && !(wave[from - 1] < 0 && wave[from] >= 0)) from++;
+    for (let i = 0; i <= 260; i++) g.lineTo((i / 260) * w, y0 - clamp(wave[Math.min(2047, from + i * 4)] * 70, -30, 30));
+    g.strokeStyle = (tint ?? '#bcfa55') + '55';
+    g.lineWidth = 1.5;
+    g.stroke();
+  }
+  const room = rollWidth(),
+    x0 = w - room - 10;
+  for (const r of rows) {
+    if (!r.voice) continue;
+    const y = top + r.line * lh - sy,
+      height = r.n * lh;
+    if (y > h || y + height < 0) continue;
+    const V = voiceOf(r),
+      color = tint ?? (repl.color ? FAMILY_COLOR[FAMILY(r.kind)] : '#aeb5c4'),
+      heard = V && !r.mute && audible(r.name, P, editorSide ? deckB.mix : mix),
+      glow = heard ? Math.exp(-(now - (voiceGlow.get(editorSide + r.name) ?? -1e9)) / 190) : 0;
+    if (repl.levels) {
+      g.fillStyle = color + (heard ? '66' : '22');
+      g.fillRect(left - 11, y + 3, 3, height - 6);
+      if (glow > 0.02) {
+        g.globalAlpha = glow;
+        g.fillStyle = color;
+        g.fillRect(left - 12, y + 3, 5, height - 6);
+        g.globalAlpha = glow * 0.1;
+        g.fillRect(left - 7, y, w, height);
+        g.globalAlpha = 1;
+      }
+    }
+    if (!room || !V) continue;
+    const { E, lo, span } = rollNotes(V, P, bar),
+      box = Math.min(height, lh * 2) - 8,
+      thick = span === 1 ? box * 0.5 : clamp(box / (span + 1), 2.5, 7);
+    // Text that runs under the notes wins.
+    const under = left + r.len * cw - sx > x0 ? 0.3 : 1;
+    g.fillStyle = '#ffffff0a';
+    g.fillRect(x0, y + 3, room, box + 2);
+    for (let k = 1; k < 4; k++) g.fillRect(x0 + (room * k) / 4, y + 3, 1, box + 2);
+    for (const e of E) {
+      const on = playing && place >= e.b && place < e.b + Math.max(e.d, 0.03);
+      g.globalAlpha = under * (heard ? (on ? 1 : 0.28 + 0.3 * Math.min(1, e.v)) : 0.16);
+      g.fillStyle = on ? '#ffffff' : color;
+      g.fillRect(
+        x0 + e.b * room + 0.5,
+        y + 4 + (box - thick) * (span === 1 && E.every(q => q.n === lo) ? 0.5 : 1 - (e.n - lo) / span),
+        Math.max(2, e.d * room - 1.5),
+        thick
+      );
+    }
+    g.globalAlpha = 1;
+    if (playing && !r.mute) {
+      g.fillStyle = '#ffffff55';
+      g.fillRect(x0 + place * room, y + 2, 1, box + 4);
+    }
+  }
+  if (repl.knobs) {
+    const voices = new Map(rows.filter(r => r.voice).map(r => [r.name, voiceOf(r)]));
+    for (const k of knobs) {
+      const x = left + k.col * cw - sx,
+        y = top + (k.row + 1) * lh - sy - lh * 0.13,
+        size = k.tok.length * cw;
+      if (y < 0 || y > h || x > w) continue;
+      const V = k.voice && voices.get(k.name),
+        raw = V?.p?.[k.key] ? V.p[k.key](pos) : parseFloat(k.tok);
+      g.fillStyle = '#ffffff1f';
+      g.fillRect(x, y, size, 2);
+      g.fillStyle = k === knobNow ? '#fff' : '#ffb680';
+      const r = ratioOf(raw, k);
+      if (k.tok.includes('..')) g.fillRect(x + r * (size - 4), y - 1, 4, 4);
+      else g.fillRect(x, y, Math.max(1.5, r * size), 2);
+    }
+  }
+}
+/* A cursor opens under the value the performer clicks. */
+let knobNow = null,
+  knobSync = false;
+function openKnob() {
+  const area = editorSide ? tb : ta,
+    at = area.selectionStart,
+    k = area.selectionEnd === at && repl.knobs ? knobs.find(k => at >= k.at && at <= k.at + k.tok.length) : null;
+  if (!k) return closeKnob();
+  knobNow = k;
+  const D = editedDeck();
+  knobSync = area.value === D.code && !(editorSide ? queuedB : pend);
+  if (editorSide) rememberB();
+  else remember(ta.value);
+  const pop = $('knobPop'),
+    m = /^(-?[\d.]+?)\.\.(-?[\d.]+)(?:\/([\d.]+))?(?::(\w+))?$/.exec(k.tok),
+    make = (label, v, put) => {
+      const l = document.createElement('label'),
+        input = document.createElement('input'),
+        out = document.createElement('output');
+      Object.assign(input, { type: 'range', min: 0, max: 1, step: 0.002, value: ratioOf(+v, k) });
+      out.textContent = v;
+      input.setAttribute('aria-label', k.name + ' ' + k.key + (label ? ' ' + label : ''));
+      input.oninput = () => {
+        out.textContent = spell(valueOf(+input.value, k), k.key);
+        put(out.textContent);
+      };
+      l.append(label, input, out);
+      return l;
+    },
+    choose = (label, options, v, put) => {
+      const l = document.createElement('label'),
+        s = document.createElement('select');
+      for (const [value, text] of options) s.add(new Option(text, value));
+      if (![...s.options].some(o => o.value === v)) s.add(new Option(v, v));
+      s.value = v;
+      s.onchange = () => put(s.value);
+      l.append(label, s);
+      return l;
+    };
+  const title = document.createElement('b');
+  title.textContent = k.voice ? k.name + ' · ' + k.key : k.key;
+  pop.replaceChildren(title);
+  if (m) {
+    const part = [m[1], m[2], m[3] ?? '4', m[4] ?? 'sin'],
+      put = i => v => {
+        part[i] = v;
+        turnKnob(part[0] + '..' + part[1] + '/' + part[2] + ':' + part[3]);
+      };
+    pop.append(
+      make('de', m[1], put(0)),
+      make('à', m[2], put(1)),
+      choose('en', ['1', '2', '4', '8', '16', '32', '64'].map(v => [v, v + ' mes.']), part[2], put(2)),
+      choose('forme', [['sin', 'sinus'], ['up', 'montée'], ['down', 'descente'], ['tri', 'triangle'], ['sq', 'carré'], ['walk', 'dérive'], ['rand', 'hasard']], part[3], put(3))
+    );
+  } else {
+    pop.append(make('', k.tok, turnKnob));
+    if (k.voice && ['cut', 'reso', 'room', 'delay', 'dist', 'decay', 'pan', 'width', 'color'].includes(k.key)) {
+      const b = document.createElement('button');
+      b.textContent = 'Balayer';
+      b.title = 'Transformer en mouvement sur huit mesures';
+      b.onclick = () => {
+        const r = ratioOf(+k.tok, k);
+        turnKnob(spell(valueOf(Math.max(0, r - 0.22), k), k.key) + '..' + spell(valueOf(Math.min(1, r + 0.22), k), k.key) + '/8:tri');
+        area.setSelectionRange(knobNow.at + 1, knobNow.at + 1);
+        openKnob();
+      };
+      pop.append(b);
+    }
+  }
+  pop.hidden = false;
+  const { cw, lh, top, left, w, h } = metrics,
+    y = top + (k.row + 1) * lh - area.scrollTop + 5;
+  pop.style.left = clamp(left + k.col * cw - area.scrollLeft - 12, 8, Math.max(8, w - pop.offsetWidth - 8)) + 'px';
+  pop.style.top = (y + pop.offsetHeight > h - 4 ? Math.max(4, y - pop.offsetHeight - lh - 8) : y) + 'px';
+}
+function closeKnob() {
+  knobNow = null;
+  $('knobPop').hidden = true;
+}
+// The text changes with the cursor. A synchronised deck also hears it at once, without waiting for the bar.
+function turnKnob(tok) {
+  const area = editorSide ? tb : ta,
+    k = knobNow;
+  if (!k || area.value.slice(k.at, k.at + k.tok.length) !== k.tok) return closeKnob();
+  if (tok === k.tok) return;
+  const text = area.value.slice(0, k.at) + tok + area.value.slice(k.at + k.tok.length),
+    D = editedDeck();
+  let P;
+  try {
+    P = compile(text);
+  } catch {
+    return;
+  }
+  if (knobSync) {
+    for (const V of P.v) {
+      const old = D.P.v.find(v => v.name === V.name);
+      old.raw = V.raw;
+      old.line = V.line;
+      old.p = V.p;
+    }
+    for (const key of ['swing', 'duck', 'feel']) D.P[key] = P[key];
+    if (k.key !== 'bpm' || !playing) D.P.bpm = P.bpm;
+    D.code = text;
+    if (k.key === 'bpm' && playing) knobSync = false;
+  }
+  area.value = text;
+  k.tok = tok;
+  if (editorSide) {
+    dirtyB = text !== (queuedB || deckB).code;
+    badB = -1;
+  } else badLine = -1;
+  paint();
+  knobNow = knobs.find(n => n.at === k.at) ?? k;
+  selected = scenes.findIndex(s => s.code === live.code);
+  updateState();
+  saveSoon();
+}
+/* Words offered while typing. */
+const WORDS = {
+  gain: ['niveau', 'gain .8'], pan: ['gauche −1, droite 1', 'pan -.3'], cut: ['filtre, en hertz', 'cut 300..3000/8:tri'], reso: ['résonance du filtre', 'reso 12'],
+  dist: ['saturation', 'dist .3'], delay: ['envoi d’écho', 'delay .35'], room: ['réverbération', 'room .3'], decay: ['longueur du son', 'decay .2'], hpf: ['coupe-bas', 'hpf 180'],
+  oct: ['octave', 'oct 1'], tune: ['accord en demi-tons', 'tune 2'], width: ['largeur stéréo', 'width .6'], attack: ['attaque', 'attack .02'], punch: ['impact du kick', 'punch .8'],
+  feel: ['jeu humain', 'feel .2'], color: ['timbre', 'color .5'], gate: ['durée des notes', 'gate .8'], bend: ['glissé, en demi-tons', 'bend "0 0 7 0"'],
+  psy: ['basse psytrance, notes courtes', 'psy .9', 'bass'], rumble: ['traîne grave entre les kicks', 'rumble .6', 'bass'], hoover: ['hoover rave', 'hoover .8', 'lead'], squelch: ['balayage résonant', 'squelch .7', 'fm'],
+  boom: ['longue queue grave', 'boom .6', 'kick'], slice: ['batterie jouée en tranches', 'slice 1', 'kick snare hat'],
+  chop: ['découper le sample chargé', 'chop 8'], fit: ['caler le sample sur des mesures', 'fit 1'],
+  every: ['effet toutes les n mesures', 'every 4 rev'], chunk: ['effet sur un quart qui avance', 'chunk 4 ply'], sometimes: ['effet une fois sur deux', 'sometimes ply'], often: ['effet souvent', 'often up'], rarely: ['effet rarement', 'rarely ply'],
+  jux: ['transformé à droite seulement', 'jux rev'], off: ['copie décalée et transposée', 'off 1/8 2 .5'], echo: ['répétitions de notes', 'echo 3 3/16 .55'], iter: ['départ qui avance', 'iter 4'], struct: ['emprunter un rythme', 'struct "x(5,8)"'],
+  walk: ['mélodie sinueuse', 'walk 0..7 loop 4', 'mel'], alea: ['degrés au hasard', 'alea 0..7 loop 4', 'mel'], loop: ['répéter n mesures', 'loop 4'], mask: ['couper des mesures', 'mask "<x!7 ~>"'], add: ['transposer en degrés', 'add "<0!3 2>"', 'mel'],
+  follow: ['suivre la ligne chords', 'follow', 'mel'], arp: ['arpéger', 'arp updown 16', 'mel'], strum: ['égrener l’accord', 'strum .4', 'mel'], in: ['sections où jouer', 'in AB'], seed: ['autre tirage', 'seed 3'], fast: ['accélérer', 'fast 2'], slow: ['ralentir', 'slow 2'], chance: ['probabilité de chaque note', 'chance .7']
+};
+const LINES = {
+  bpm: ['tempo', 'bpm 134'], scale: ['gamme', 'scale a phrygian'], swing: ['swing', 'swing .2'], feel: ['jeu humain commun', 'feel .15'], duck: ['creux sous le kick', 'duck .5'], seed: ['tirages au hasard', 'seed 7'],
+  chords: ['progression commune', 'chords "<0 5 2 6>"'], form: ['sections du morceau', 'form "<A!8 B!8>"'], visu: ['image', 'visu code lime'], texte: ['le code dans l’image', 'texte glitch .6']
+};
+let offers = [],
+  offer = 0,
+  offerFrom = 0;
+function closeHelp() {
+  offers = [];
+  $('codeHelp').hidden = true;
+}
+function help(area) {
+  if (!repl.help) return closeHelp();
+  const at = area.selectionStart,
+    g = unfold(area.value.slice(0, at)).at(-1),
+    word = /[a-z]+$/.exec(g.text)?.[0] ?? '',
+    before = g.text.slice(0, g.text.length - word.length);
+  if (!word || g.text.includes('//') || (before.split('"').length - 1) % 2 || /[\w#.]$/.test(before)) return closeHelp();
+  const tk = before.match(/"[^"]*"|\S+/g) ?? [],
+    head = tk[0]?.replace(/^_/, ''),
+    kind = head?.replace(/\d+$/, ''),
+    last = tk.at(-1),
+    plain = L => L.map(v => [v, '', v]);
+  let L;
+  if (!tk.length) L = [...Object.entries(LINES).map(([k, [d, t]]) => [k, d, t]), ...[...DR, ...SY].map(k => [k, FAMILY(k), k + ' "' + (DR.includes(k) ? 'x*4' : '0 ~ 2 4') + '"'])];
+  else if (head === 'visu') L = plain(tk.length === 1 ? VIS : Object.keys(PAL));
+  else if (head === 'texte') L = plain(tk.length === 1 ? Object.keys(TEXTS) : []);
+  else if (head === 'scale') L = plain(tk.length === 2 ? Object.keys(SC) : []);
+  else if (GLOBALS.includes(head)) L = [];
+  else if (['jux', 'sometimes', 'often', 'rarely'].includes(last) || ['every', 'chunk'].includes(tk.at(-2))) L = plain(FX);
+  else if (last === 'arp') L = plain(ARPS);
+  else
+    L = Object.entries(WORDS)
+      .filter(([k, [, , only]]) => !tk.includes(k) && (!only || (only === 'mel' ? SY.includes(kind) : only.split(' ').includes(kind))))
+      .map(([k, [d, t]]) => [k, d, t]);
+  offers = L.filter(([k]) => k.startsWith(word) && k !== word).slice(0, 7);
+  if (!offers.length) return closeHelp();
+  offer = 0;
+  offerFrom = at - word.length;
+  const [row, col] = [area.value.slice(0, offerFrom).split('\n').length - 1, offerFrom - area.value.lastIndexOf('\n', offerFrom - 1) - 1],
+    box = $('codeHelp'),
+    { cw, lh, top, left, w, h } = metrics;
+  box.hidden = false;
+  showOffers();
+  const y = top + (row + 1) * lh - area.scrollTop + 4;
+  box.style.left = clamp(left + col * cw - area.scrollLeft - 10, 6, Math.max(6, w - box.offsetWidth - 6)) + 'px';
+  box.style.top = (y + box.offsetHeight > h ? Math.max(4, y - box.offsetHeight - lh - 8) : y) + 'px';
+}
+function showOffers() {
+  $('codeHelp').replaceChildren(
+    ...offers.map(([k, d, t], i) => {
+      const el = document.createElement('button');
+      el.tabIndex = -1;
+      el.setAttribute('aria-pressed', String(i === offer));
+      for (const [tag, text] of [['b', k], ['span', d], ['code', t === k ? '' : t]]) {
+        const part = document.createElement(tag);
+        part.textContent = text;
+        el.append(part);
+      }
+      el.onpointerdown = e => {
+        e.preventDefault();
+        takeOffer(i);
+      };
+      return el;
+    })
+  );
+}
+function takeOffer(i) {
+  const area = editB() ? tb : ta,
+    text = offers[i][2],
+    end = area.selectionStart;
+  area.setRangeText(text, offerFrom, end, 'end');
+  closeHelp();
+  area.oninput();
+  closeHelp();
+}
+/* Keys of the text itself. */
+function replaceText(area, text, from, to = from) {
+  if (area === tb) {
+    rememberB();
+    updateDraftB(text);
+  } else {
+    hand();
+    draft(text);
+  }
+  area.setSelectionRange(from, to);
+}
+function editorKey(e) {
+  const area = e.currentTarget;
+  if (offers.length) {
+    if (e.key === 'Tab' && !e.shiftKey) {
+      e.preventDefault();
+      return takeOffer(offer);
+    }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      offer = (offer + (e.key === 'ArrowDown' ? 1 : -1) + offers.length) % offers.length;
+      return showOffers();
+    }
+  }
+  if (e.key === 'Escape' && (offers.length || knobNow)) {
+    // Escape closes what is open here before it may stop the sound.
+    e.preventDefault();
+    e.stopPropagation();
+    closeHelp();
+    return closeKnob();
+  }
+  if (e.altKey && e.shiftKey && e.code === 'KeyF') {
+    e.preventDefault();
+    say(tidyEditor(area) ? 'Code rangé · la musique ne change pas' : 'Corrige l’erreur avant de ranger', false);
+    return;
+  }
+  const text = area.value,
+    at = area.selectionStart;
+  if ((e.ctrlKey || e.metaKey) && (e.key === '/' || e.key === ':')) {
+    e.preventDefault();
+    const B = blocks(text),
+      i = blockAt(text, at),
+      off = /^\s*\/\//.test(B[i]);
+    const size = B[i].length;
+    B[i] = off ? B[i].replace(/^(\s*)\/\/ ?/, '$1') : '// ' + flatten(B[i]);
+    return replaceText(area, B.join('\n'), Math.max(0, at + Math.min(0, B[i].length - size)));
+  }
+  if (e.altKey && !e.ctrlKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+    const B = blocks(text),
+      i = blockAt(text, at),
+      j = i + (e.key === 'ArrowUp' ? -1 : 1);
+    e.preventDefault();
+    if (j < 0 || j >= B.length) return;
+    const start = k => B.slice(0, k).reduce((n, l) => n + l.length + 1, 0),
+      inside = at - start(i);
+    [B[i], B[j]] = [B[j], B[i]];
+    replaceText(area, B.join('\n'), start(j) + inside);
+  }
+}
+for (const area of [ta, tb]) {
+  area.addEventListener('keydown', editorKey);
+  area.addEventListener('click', openKnob);
+  area.addEventListener('input', () => {
+    closeKnob();
+    help(area);
+  });
+  area.addEventListener('scroll', () => {
+    closeKnob();
+    closeHelp();
+  });
+  area.addEventListener('blur', () => setTimeout(() => offers.length && closeHelp(), 120));
+}
+$('knobPop').onkeydown = e => {
+  if (e.key !== 'Escape') return;
+  e.stopPropagation();
+  closeKnob();
+  (editorSide ? tb : ta).focus();
+};
+addEventListener('pointerdown', e => {
+  if (knobNow && !$('knobPop').contains(e.target) && e.target !== (editorSide ? tb : ta)) closeKnob();
+  if (!$('replPanel').hidden && !$('replPanel').contains(e.target) && !$('replOpen').contains(e.target)) $('replPanel').hidden = true;
+});
+/* Display settings. */
+const checkRepl = r =>
+  !!r && Object.keys(REPL).every(k => typeof r[k] === typeof REPL[k]) && r.size >= 80 && r.size <= 160 && ['bloc', 'neon', 'trait', 'non'].includes(r.light) && ['auto', '56', '72', '96'].includes(r.width);
+function showRepl() {
+  const e = $('editor');
+  e.dataset.light = repl.light;
+  e.classList.toggle('families', repl.color);
+  e.style.setProperty('--zoom', repl.size / 100);
+  for (const el of $('replPanel').querySelectorAll('[data-repl]')) {
+    if (el.type === 'checkbox') el.checked = repl[el.dataset.repl];
+    else el.value = repl[el.dataset.repl];
+  }
+  for (const id of ['codeStyle', 'panelStyle']) $(id).value = codeLook.style;
+  for (const id of ['codeAmount', 'panelAmount']) $(id).value = codeLook.amount;
+  measureEditor();
+  rollCache.clear();
+  paint();
+}
+for (const el of $('replPanel').querySelectorAll('[data-repl]'))
+  el.oninput = () => {
+    repl[el.dataset.repl] = el.type === 'checkbox' ? el.checked : el.type === 'range' ? +el.value : el.value;
+    showRepl();
+    if (['width', 'compact', 'tidy', 'roll', 'size'].includes(el.dataset.repl)) refold();
+    saveSoon();
+  };
+// Only the layout of synchronised programs moves, so they stay synchronised.
+function refold() {
+  if (!repl.tidy || knobNow || offers.length) return;
+  for (const [D, area, waits] of [[live, ta, pend], [deckB, tb, queuedB]]) {
+    if (!D || waits || area.value !== D.code) continue;
+    const code = arranged(D.code);
+    if (code === D.code) continue;
+    const scene = scenes.find(s => s.code === D.code),
+      at = area.selectionStart;
+    if (!relayout(D, code)) continue;
+    if (scene) scene.code = code;
+    area.value = code;
+    area.setSelectionRange(at, at);
+  }
+  paint();
+  updateState();
+}
+let foldTimer;
+new ResizeObserver(() => {
+  clearTimeout(foldTimer);
+  foldTimer = setTimeout(() => {
+    if (!editorVisible()) return;
+    measureEditor();
+    refold();
+  }, 220);
+}).observe(hl);
+function relayout(D, code) {
+  try {
+    const P = compile(code);
+    for (const V of P.v) {
+      const old = D.P.v.find(v => v.name === V.name);
+      Object.assign(old, { raw: V.raw, line: V.line, n: V.n });
+    }
+    D.code = code;
+    return true;
+  } catch {
+    return false;
+  }
+}
+for (const id of ['codeStyle', 'panelStyle'])
+  $(id).replaceChildren(new Option('Selon la partition', 'auto'), new Option('Jamais', 'non'), ...Object.entries(TEXT_NAMES).map(([k, t]) => new Option(t, k)));
+for (const [a, b] of [['codeStyle', 'codeAmount'], ['panelStyle', 'panelAmount']]) {
+  $(a).onchange = () => {
+    codeLook.style = $(a).value;
+    showRepl();
+    saveSoon();
+  };
+  $(b).oninput = () => {
+    codeLook.amount = +$(b).value;
+    showRepl();
+    saveSoon();
+  };
+}
+$('replOpen').onclick = () => {
+  $('replPanel').hidden = !$('replPanel').hidden;
+  $('replOpen').setAttribute('aria-expanded', String(!$('replPanel').hidden));
+};
+$('tidyNow').onclick = () => {
+  if (tidyEditor()) say('Code rangé · la musique ne change pas');
+  else say('Corrige l’erreur avant de ranger', true);
+};
+/* ---------- From Scratch ---------- */
+// An empty page, nine minutes, and every evaluation kept to be played back.
+const scratch = { on: false, end: 0, log: [], replay: 0 };
+function scratchStart() {
+  hand();
+  Object.assign(scratch, { on: true, end: performance.now() + 9 * 60000, log: [], start: performance.now() });
+  draft('');
+  $('replPanel').hidden = true;
+  if (!editorVisible()) showDraft();
+  ta.focus();
+  say('Page vide · neuf minutes. Le décompte part maintenant');
+  scratchClock();
+}
+function scratchStop() {
+  scratch.on = false;
+  scratch.replay++;
+  scratchClock();
+}
+function scratchClock() {
+  const left = Math.max(0, scratch.end - performance.now()),
+    box = $('scratch');
+  if (scratch.on && !left) {
+    scratch.on = false;
+    say('Temps écoulé · ' + scratch.log.length + ' envois gardés');
+  }
+  box.hidden = !scratch.on && !scratch.log.length;
+  if (box.hidden) return;
+  $('scratchTime').textContent = scratch.on ? Math.floor(left / 60000) + ':' + pad(Math.floor(left / 1000) % 60) : scratch.log.length + ' envois';
+  $('scratchEnd').hidden = !scratch.on;
+  $('scratchPlay').hidden = $('scratchSave').hidden = $('scratchClose').hidden = scratch.on || !scratch.log.length;
+  if (scratch.on) setTimeout(scratchClock, 400);
+}
+$('scratchEnd').onclick = scratchStop;
+$('scratchClose').onclick = () => {
+  scratch.log = [];
+  scratchStop();
+};
+$('scratchSave').onclick = () =>
+  download(new Blob([JSON.stringify({ format: 'tripudium-scratch', version: 1, log: scratch.log }, null, 2)], { type: 'application/json' }), 'Tripudium-scratch-' + stamp() + '.json');
+$('scratchPlay').onclick = async () => {
+  const turn = ++scratch.replay,
+    log = scratch.log.slice();
+  hand();
+  if (!playing) await play();
+  const id = ++job;
+  let was = log[0].bar;
+  for (const step of log) {
+    const until = curBar + clamp(step.bar - was, 1, 8);
+    was = step.bar;
+    while (playing && turn === scratch.replay && id === job && (curBar < until || pend)) await nap(90);
+    if (!playing || turn !== scratch.replay || id !== job) break;
+    if (!(await morph(step.code, id))) break;
+    caret = -1;
+    ta.value = step.code;
+    evaluate(step.code, { cycle: 1, automatic: true });
+  }
+  caret = -1;
+  paint();
+};
+$('scratchGo').onclick = scratchStart;
+const lightOf = c =>
+  ({
+    bloc: [[{ background: c, color: '#111' }, { background: 'transparent' }], { duration: 210 }],
+    neon: [[{ color: '#fff', textShadow: `0 0 5px ${c},0 0 15px ${c},0 0 30px ${c}` }, { textShadow: '0 0 0 transparent' }], { duration: 420 }],
+    trait: [[{ boxShadow: 'inset 0 -3px 0 ' + c, color: '#fff' }, { boxShadow: 'inset 0 -3px 0 transparent' }], { duration: 300 }],
+    non: [[], { duration: 0 }]
+  })[repl.light];
 function paint() {
   if (!editorVisible()) {
     paintPending = true;
@@ -10438,64 +11699,74 @@ function paint() {
   }
   paintPending = false;
   let off = 0;
-  const L = (editorLines = (editorSide ? tb : ta).value.split('\n'));
+  const text = (editorSide ? tb : ta).value,
+    groups = unfold(text),
+    bad = editorSide ? badB : badLine;
+  editorLines = [];
+  for (const l of groups) editorLines[l.line] = l.raw;
+  readRows(groups);
   hl.innerHTML =
-    L.map((l, li) => {
-      const at = !editorSide && caret >= off && caret <= off + l.length ? caret - off : -1;
-      off += l.length + 1;
-      let h = '',
-        i = 0;
-      const put = (s, cls) => {
-        if (!s) return;
-        let a = at >= i && at < i + s.length ? at - i : -1;
-        h +=
-          (cls ? `<span class="${cls}">` : '') +
-          (a < 0 ? esc(s) : esc(s.slice(0, a)) + CUR_ + esc(s.slice(a))) +
-          (cls ? '</span>' : '');
-        i += s.length;
-      };
-      const cm = l.indexOf('//'),
-        body = cm < 0 ? l : l.slice(0, cm),
-        mu = /^\s*_/.test(l);
-      (body.match(/"[^"]*"?|\s+|[^\s"]+/g) || []).forEach((s, j) => {
-        if (mu) put(s, 'm');
-        else if (s[0] == '"') {
-          h += '<span class="p">';
-          let k = 0;
-          for (const m of s.matchAll(/-?[\w#.^]+/g)) {
-            put(s.slice(k, m.index));
-            h += `<span data-k="${li}|${i}">`;
-            put(m[0]);
+    groups
+      .map(({ text: l, raw, line: li, from }) => {
+        const at = !editorSide && caret >= off && caret <= off + l.length ? caret - off : -1;
+        off += l.length + 1;
+        let h = '',
+          i = 0;
+        // Colours follow the folded line, the signs come from the page as written.
+        const put = (s, cls) => {
+          if (!s) return;
+          const a = at >= i && at < i + s.length ? at - i : -1,
+            t = raw.slice(i, i + s.length),
+            mark = x => esc(x).replace(/^([ \t]*)\|/gm, (m, g, k) => (k || /\n$/.test(raw.slice(0, i)) || x[0] === '\n' ? g + '<i>|</i>' : m));
+          h += (cls ? `<span class="${cls}">` : '') + (a < 0 ? mark(t) : mark(t.slice(0, a)) + CUR_ + esc(t.slice(a))) + (cls ? '</span>' : '');
+          i += s.length;
+        };
+        const cm = l.indexOf('//', from),
+          body = cm < 0 ? l : l.slice(0, cm),
+          mu = /^\s*_/.test(l);
+        let word = 0;
+        for (const s of body.match(/"[^"]*"?|\s+|[^\s"]+/g) || []) {
+          if (/^\s/.test(s)) put(s);
+          else if (mu) put(s, 'm');
+          else if (s[0] == '"') {
+            h += '<span class="p">';
+            let k = 0;
+            for (const m of s.matchAll(/-?[\w#.^]+/g)) {
+              put(s.slice(k, m.index), 'q');
+              h += `<span data-k="${li}|${i}">`;
+              put(m[0]);
+              h += '</span>';
+              k = m.index + m[0].length;
+            }
+            put(s.slice(k), 'q');
             h += '</span>';
-            k = m.index + m[0].length;
-          }
-          put(s.slice(k));
-          h += '</span>';
-        } else if (/^\s/.test(s)) put(s);
-        else if (!j) {
-          h += '<b>';
-          put(s);
-          h += '</b>';
-        } else put(s, /^[a-z]/.test(s) ? 'k' : 'n');
-      });
-      if (cm >= 0) put(l.slice(cm), 'm');
-      if (at == i) h += CUR_;
-      return `<span class="l${li == (editorSide ? badB : badLine) ? ' bad' : ''}">${h || '&#8203;'}</span>`;
-    }).join('\n') + '\n';
+          } else if (!word) {
+            h += `<b class="${GLOBALS.includes(s) ? 'g' : FAMILY(s.replace(/\d+$/, ''))}">`;
+            put(s);
+            h += '</b>';
+          } else put(s, /^[a-z]/.test(s) ? 'k' : 'n');
+          if (!/^\s/.test(s)) word++;
+        }
+        if (cm >= 0) put(l.slice(cm), 'm');
+        if (at == i) h += CUR_;
+        return `<span class="l${li == bad ? ' bad' : ''}">${h || '&#8203;'}</span>`;
+      })
+      .join('\n') + '\n';
   spans = new Map();
   hl.querySelectorAll('[data-k]').forEach(s => {
     const [i, c] = s.dataset.k.split('|');
     const k = i + '|' + c;
     spans.has(k) || spans.set(k, s);
   });
-  $('gutter').textContent = L.map((_, i) => i + 1).join('\n');
+  // Voices are counted, folded lines are not.
+  $('gutter').textContent = groups.map((l, i) => i + 1 + '\n'.repeat(l.raw.split('\n').length - 1)).join('\n');
   syncScroll();
 }
 
 const nap = ms => new Promise(r => setTimeout(r, ms));
 async function morph(to, id) {
-  const L = ta.value.split('\n'),
-    T = to.split('\n');
+  const L = blocks(ta.value),
+    T = blocks(to);
   const type = async (txt, c, ms) => {
     if (id != job) return false;
     ta.value = txt;
@@ -10524,16 +11795,22 @@ async function morph(to, id) {
     }
     const o = L[i];
     if (o == t) continue;
+    // Columns may move without a word changing: nobody types that.
+    if (o.replace(/[\s|]+/g, ' ') === t.replace(/[\s|]+/g, ' ')) {
+      L[i] = t;
+      continue;
+    }
     let a = 0,
       b = 0;
     while (a < o.length && a < t.length && o[a] == t[a]) a++;
     while (b < o.length - a && b < t.length - a && o[o.length - 1 - b] == t[t.length - 1 - b]) b++;
     const tail = o.slice(o.length - b);
-    for (let k = o.length - b; k > a; k--) {
+    const pace = n => (n > 70 ? 4 : n > 30 ? 2 : 1);
+    for (let k = o.length - b; k > a; k -= pace(k - a)) {
       L[i] = o.slice(0, k - 1) + tail;
       if (!(await type(join(L), offs(L, i) + k - 1, 16))) return false;
     }
-    for (let k = a + 1; k <= t.length - b; k++) {
+    for (let k = a + 1; k <= t.length - b; k += pace(t.length - b - k)) {
       L[i] = t.slice(0, k) + tail;
       if (!(await type(join(L), offs(L, i) + k, 14 + Math.random() * 34 + (t[k - 1] == ' ' ? 30 : 0)))) return false;
     }
@@ -10542,7 +11819,7 @@ async function morph(to, id) {
   return id == job;
 }
 function mutate(txt) {
-  const L = txt.split('\n'),
+  const L = flatten(txt).split('\n'),
     c = L.map((l, i) => i).filter(i => /^\s*[a-z]+\d*\s+"/.test(L[i]));
   if (!c.length) return txt;
   const rnd = n => Math.floor(Math.random() * n);
@@ -10552,7 +11829,8 @@ function mutate(txt) {
     if (!m) continue;
     let [, a, p, z] = m;
     const sy = SY.includes(a.trim().split(/[\d\s]/)[0]);
-    switch (rnd(7)) {
+    const kind = a.trim().replace(/^_/, '').split(/[\d\s]/)[0];
+    switch (rnd(11)) {
       case 0:
         if (/\(\d+,\d+/.test(p)) p = p.replace(/\((\d+),(\d+)/, (_, x, s) => `(${1 + rnd(Math.min(+s, 11))},${s}`);
         else if (sy)
@@ -10588,15 +11866,34 @@ function mutate(txt) {
       case 6:
         if (/ off /.test(z)) z = z.replace(/ off \S+ -?\d+(?: [\d.]+)?/, '');
         else if (sy) z += ` off ${['1/8', '3/16', '1/4'][rnd(3)]} ${[0, 2, 4, 7][rnd(4)]} .5`;
+        break;
+      case 7:
+        // The colour each voice gained after the first version of the language.
+        {
+          const own = { bass: rnd(2) ? 'psy .9' : 'rumble .6', lead: 'hoover .6', fm: 'squelch .6', kick: 'boom .3' }[kind];
+          if (own && !new RegExp(' ' + own.split(' ')[0] + ' ').test(z)) z += ' ' + own;
+        }
+        break;
+      case 8:
+        if (/ bend /.test(z)) z = z.replace(/ bend (?:"[^"]*"|\S+)/, '');
+        else if (kind === 'acid' || kind === 'lead') z += ` bend "0 0 ${[5, 7, -5][rnd(3)]} 0 0 ${[0, 3, -7][rnd(3)]} 0 0"`;
+        break;
+      case 9:
+        if (/ mask /.test(z)) z = z.replace(/ mask "[^"]*"/, '');
+        else if (kind !== 'kick') z += [' mask "<x!7 ~>"', ' mask "<x x ~ x>"', ' mask "<~!4 x!4>"'][rnd(3)];
+        break;
+      case 10:
+        if (/cut [\d.]+\.\.[\d.]+\/\d+$/.test(z) || /cut \S+\.\.\S+\/\d+ /.test(z)) z = z.replace(/(cut \S+?\/\d+)(?::\w+)?/, '$1:' + ['up', 'tri', 'walk'][rnd(3)]);
+        else if (sy && /"[^"<{(]*"/.test(a + p + '"')) z += ` jux ${['rev', 'half'][rnd(2)]}`;
     }
     const n = a + p + z;
-    if (n != L[i] && n.length < 110) {
+    if (n != L[i] && n.length < 420) {
       const M = [...L];
       M[i] = n;
       const t = M.join('\n');
       try {
         compile(t);
-        return t;
+        return arranged(t);
       } catch {}
     }
   }
@@ -10741,6 +12038,8 @@ function makeBar(c, t) {
     if (!change && !pend && !auto) change = advanceScore(0, c);
     if (!changeB && !queuedB) changeB = advanceScore(1, c);
   }
+  if (change) change = layout(change);
+  if (changeB) changeB = layout(changeB);
   const data = change || plan?.data || live,
     dataB = changeB || plan?.dataB || deckB,
     P = data.P,
@@ -10773,6 +12072,10 @@ function advance(now) {
     prepareAgentChannel(1, mark.changeB);
     if (mark.changeB) commitB(mark.changeB);
     if (mark.change) commit(mark.data, mark.c);
+    if (!locked && !isDirecting() && live.P.scenes) {
+      const scene = sceneAt(live.P, Math.max(0, mark.c - (live.P.offset || 0)));
+      if (scene.mode !== vis.mode || scene.pal !== vis.pal) setVisual(scene.mode, scene.pal, false);
+    }
   }
   if (mark) atBeat = mark.c * 4 + clamp(((now - mark.t) * 4) / mark.dur, 0, 4);
   while (events.length && events[0].t <= now) {
@@ -10791,21 +12094,18 @@ function advance(now) {
       )
         spans
           .get(V.line + '|' + e.col)
-          ?.animate([{ background: '#75dfff', color: '#111' }, { background: 'transparent' }], { duration: 210 });
+          ?.animate(...lightOf('#75dfff'));
       if (V.kind === 'kick' && audible(V.name, deckB.P, deckB.mix) && consoleMix[1].on && cross > 0) energy.kick = 1;
+      voiceGlow.set('1' + V.name, performance.now());
+      if (onAir() === deckB && audible(V.name, deckB.P, deckB.mix)) flashCode(V, e);
       continue;
     }
     if (now - t > 0.18 || !consoleMix[0].on || cross >= 1 || !audible(V.name, live.P, mix)) continue;
     if (V.kind === 'kick') energy.kick = 1;
-
+    voiceGlow.set('0' + V.name, performance.now());
+    if (onAir() === live) flashCode(V, e);
     if (!calm && editorVisible() && editorSide === 0 && V.raw === editorLines[V.line])
-      spans.get(V.line + '|' + e.col)?.animate(
-        [
-          { background: '#bcfa55', color: '#111' },
-          { background: 'transparent', color: '#b4c2ff' }
-        ],
-        { duration: 210 }
-      );
+      spans.get(V.line + '|' + e.col)?.animate(...lightOf(repl.match ? PAL[vis.pal][0] : '#bcfa55'));
   }
 }
 function schedule() {
@@ -11098,7 +12398,7 @@ function updateState() {
   el.className = badLine >= 0 ? 'error' : waiting || dirty ? 'dirty' : '';
   el.innerHTML =
     badLine >= 0
-      ? icon('close') + 'Erreur ligne ' + (badLine + 1)
+      ? icon('close') + 'Erreur ligne ' + lineNo(ta, badLine)
       : waiting
         ? icon('clock') + 'Mesure ' + pad(waiting.target + 1, 3) + (waiting.code !== ta.value ? ' · modifié' : '')
         : dirty
@@ -11140,13 +12440,14 @@ function evaluate(text = ta.value, opts = {}) {
     badLine = e.line ?? 0;
     paint();
     updateState();
-    say('Ligne ' + (badLine + 1) + ' · ' + e.message + (playing ? ' · lecture préservée' : ''), true);
+    say('Ligne ' + lineNo(ta, badLine) + ' · ' + e.message + (playing ? ' · lecture préservée' : ''), true);
     return false;
   }
   badLine = -1;
   paint();
   const data = { code: text, P, ...opts };
   remember(text);
+  if (scratch.on) scratch.log.push({ bar: playing ? curBar : 0, at: Math.round((performance.now() - scratch.start) / 1000), code: text });
   if (playing) {
     const n = opts.cycle || +$('quant').value;
     data.target = Math.ceil(nextBar / n) * n;
@@ -11205,7 +12506,7 @@ async function pilot() {
     while (playing && id === job && (curBar < from + 4 || pend)) await nap(100);
     if (id !== job || !playing) return;
     const ops = STEPS[step],
-      to = ops ? applyOps(live.code, ops) : mutate(live.code);
+      to = arranged(ops ? applyOps(live.code, ops) : mutate(live.code));
     say('L’autopilote écrit une variation');
     if (!(await morph(to, id))) return;
     caret = -1;
@@ -11230,6 +12531,9 @@ $('auto').onclick = () => {
   }
 };
 $('run').onclick = () => {
+  closeHelp();
+  closeKnob();
+  if (repl.tidy) tidyEditor();
   if (editB()) return sendB();
   hand();
   evaluate();
@@ -11244,7 +12548,7 @@ $('mut').onclick = () => {
   }
   hand();
   const t = mutate(ta.value);
-  if (t !== ta.value) {
+  if (flatten(t) !== flatten(ta.value)) {
     draft(t);
     say('Variation préparée · Évaluer pour appliquer');
   } else say('Aucune variation disponible.');
@@ -11260,7 +12564,7 @@ const addTo = text => line => {
 };
 const topLine = text => lines => {
   if (lines.some(l => keyOf(l) === keyOf(text))) return lines;
-  const at = lines.findIndex(l => l.trim() && !/^\s*(\/\/|(bpm|scale|swing|duck|visu|seed|chords|form)\b)/.test(l));
+  const at = lines.findIndex(l => l.trim() && !/^\s*\/\//.test(l) && !GLOBALS.includes(keyOf(l)));
   return at < 0 ? [...lines, text] : [...lines.slice(0, at), text, ...lines.slice(at)];
 };
 const PROGRESSION = 'chords "<0 5 2 6>"';
@@ -11285,6 +12589,20 @@ const CRAFT = [
   ['Forme'],
   ['any', 'Respiration', 'Coupe la voix une mesure sur huit, juste avant la reprise.', 'mask "<x!7 ~>"'],
   ['syn', 'Montée de filtre', 'Ouvre le filtre pendant huit mesures puis repart du bas.', 'cut 300..4500/8:up'],
+  ['line', 'Image par sections', 'Le code devient l’image pendant la seconde moitié de la phrase.', 'visu "<tunnel!8 code!8>" lime'],
+  ['Couleurs'],
+  ['bass', 'Basse psytrance', 'Notes identiques et très courtes. À écrire entre les kicks, par exemple [~ 0 0 0]*4.', 'psy .9'],
+  ['bass', 'Rumble', 'Une traîne grave respire entre les kicks.', 'rumble .6'],
+  ['lead', 'Hoover', 'Scies désaccordées et chute de hauteur, pour la rave.', 'hoover .8'],
+  ['fm', 'Squelch', 'Balayage résonant qui s’ouvre et se ferme d’un pas à l’autre.', 'squelch .7'],
+  ['acid lead', 'Glissé écrit', 'La note arrive de sept demi-tons plus haut. Change le motif pas à pas.', 'bend "0 0 7 0 0 0 -5 0"'],
+  ['any', 'Sample en tranches', 'Charge un son dans la tranche de mixage, puis écris les numéros de tranche dans le motif.', 'chop 8 fit 1'],
+  ['Code à l’image'],
+  ['line', 'Code au néon', 'Le programme s’affiche dans le visuel et chaque note allume son signe.', 'texte neon .7'],
+  ['line', 'Glitch qui monte', 'Le texte se déchire de plus en plus pendant huit mesures.', 'texte glitch 0..1/8:up'],
+  ['line', 'Gros plan', 'L’image zoome sur la ligne qui joue.', 'texte zoom .7'],
+  ['line', 'Image dans les lettres', 'Le visuel n’apparaît que dans le texte.', 'texte pochoir .9'],
+  ['Morceau'],
   ['text', 'Morceau en sections', 'Répartit les voix entre groove, thème, break et retour sur 32 mesures.', 'form "<A!8 B!8 C!8 B!8>"']
 ];
 let craftPast = [];
@@ -11309,15 +12627,21 @@ function arrange(lines) {
     [/^(snare|clap)$/, 'B']
   ];
   return lines.map(l => {
-    if (!/^\s*_?[a-z]+\d*\s+"/.test(l) || ['chords','form'].includes(keyOf(l))) return l;
+    if (!/^\s*_?[a-z]+\d*\s+"/.test(l) || GLOBALS.includes(keyOf(l))) return l;
     const kind = keyOf(l).replace(/\d+$/, '');
     return addTo('in ' + (roles.find(([r]) => r.test(kind))?.[1] ?? 'B'))(l);
   });
 }
 function applyCraft([kind, , , text], index) {
-  const lines = craftArea().value.split('\n');
+  const lines = flatten(craftArea().value).split('\n');
   let next = lines.slice();
   if (kind === 'text') next = topLine(text)(arrange(next));
+  else if (kind === 'line') {
+    // One line of its own: replace it or add it above the voices.
+    const at = next.findIndex(l => keyOf(l) === keyOf(text));
+    if (at < 0) next = topLine(text)(next);
+    else next[at] = text;
+  }
   else {
     const line = next[index];
     if (line == null) throw Error('Choisis une voix.');
@@ -11332,18 +12656,18 @@ function applyCraft([kind, , , text], index) {
   }
   const code = next.join('\n');
   compile(code);
-  return code;
+  return arranged(code);
 }
 function craftLines() {
-  return craftArea()
-    .value.split('\n')
+  return flatten(craftArea().value)
+    .split('\n')
     .map((l, i) => [l, i])
-    .filter(([l]) => /^\s*_?[a-z]+\d*\s+"/.test(l) && !["chords","form"].includes(keyOf(l)));
+    .filter(([l]) => /^\s*_?[a-z]+\d*\s+"/.test(l) && !GLOBALS.includes(keyOf(l)));
 }
 function refreshCraft(keep) {
   const area = craftArea(),
     all = craftLines(),
-    here = area.value.slice(0, area.selectionStart).split('\n').length - 1,
+    here = blockAt(area.value, area.selectionStart),
     sel = $('craftLine');
   sel.replaceChildren(...all.map(([l, i]) => new Option(i + 1 + ' · ' + keyOf(l), keyOf(l))));
   const name = keep ?? all.find(([, i]) => i === here)?.[0];
@@ -11356,7 +12680,10 @@ function showCraftLine() {
     kind = keyOf(line).replace(/\d+$/, '');
   $('craftCode').textContent = line.trim() || 'Ajoute d’abord une voix dans le code.';
   for (const b of $('craftList').querySelectorAll('button'))
-    b.disabled = !line || (b.dataset.kind === 'syn' && !SY.includes(kind)) || (b.dataset.kind === 'drum' && !DR.includes(kind));
+    b.disabled =
+      !line ||
+      !{ any: true, text: true, line: true, syn: SY.includes(kind), drum: DR.includes(kind) }[b.dataset.kind] &&
+        !b.dataset.kind.split(' ').includes(kind);
   $('craftUndo').disabled = craftPast.at(-1)?.after !== craftArea().value;
 }
 function craftSay(text, bad = false) {
@@ -11384,7 +12711,7 @@ $('craftList').append(
         craftDraft(after);
         craftPast.push({ before, after });
         refreshCraft(name);
-        craftSay(t[1] + (t[0] === 'text' ? ' ajouté au morceau.' : ' ajouté à ' + name + '.'));
+        craftSay(t[1] + (['text', 'line'].includes(t[0]) ? ' ajouté au morceau.' : ' ajouté à ' + name + '.'));
       } catch (e) {
         craftSay(e.message, true);
       }
@@ -11433,9 +12760,9 @@ ta.oninput = () => {
   saveSoon();
 };
 function muteLine(area = ta) {
-  const lines = area.value.split('\n'),
-    i = area.value.slice(0, area.selectionStart).split('\n').length - 1;
-  if (!/^\s*_?[a-z]+\d*\s+"/.test(lines[i])) return;
+  const lines = blocks(area.value),
+    i = blockAt(area.value, area.selectionStart);
+  if (!/^\s*_?[a-z]+\d*\s+"/.test(lines[i]) || GLOBALS.includes(keyOf(lines[i]))) return;
   const old = area.selectionStart,
     unset = /^\s*_/.test(lines[i]);
   lines[i] = lines[i].replace(/^(\s*)_?/, '$1' + (unset ? '' : '_'));
@@ -11519,7 +12846,7 @@ $('restore').onclick = () => {
   showDraft();
 };
 const PRE = SET.map(t => [t.n, t.s.reduce(applyOps, '')]);
-PRE.push(['Page blanche', 'bpm 130\nscale a minor\nvisu flux blanc\nkick "x*4"']);
+PRE.push(['Page blanche', 'bpm 130\nscale a minor\nvisu code blanc\nkick "x*4"']);
 try {
   const s = localStorage.getItem('algorave');
   if (s && s.length <= 32000) PRE.push(['Ancien brouillon', s]);
@@ -11530,8 +12857,15 @@ $('pre').onchange = e => {
   const val = e.target.value;
   if (!val) return;
   hand();
-  step = SET.slice(0, +val + 1).flatMap(t => t.s).length;
-  draft(PRE[val][1]);
+  const niche = studies[val];
+  if (niche) {
+    // One full phrase of the style, ready to be taken apart.
+    const r = setRecipe({ bpm: niche.bpm, length: 128 }, { style: val, mode: niche.mode, root: niche.root, energy: 4, seed: niche.seed ?? 541 });
+    draft(arranged(phraseCode(r, 12)));
+  } else {
+    step = SET.slice(0, +val + 1).flatMap(t => t.s).length % (STEPS.length + 8);
+    draft(arranged(PRE[val][1]));
+  }
   e.target.value = '';
   $('session').close();
   showDraft();
@@ -11811,8 +13145,8 @@ function syncVis() {
   $('cue').textContent = cue ? 'Annuler' : 'Préparer';
   $('take').hidden = !cue;
   $('monitor').disabled = !!cue;
-  $('vCount').textContent = i === 7 ? '' : pad(i + 1) + ' / 07';
-  [...$('thumbs').children].forEach((el, n) => el.setAttribute('aria-pressed', i === n));
+  $('vCount').textContent = i === 7 ? '' : pad(SHOWN.indexOf(visible.mode) + 1) + ' / ' + pad(SHOWN.length);
+  [...$('thumbs').children].forEach((el, n) => el.setAttribute('aria-pressed', SHOWN[n] === visible.mode));
   [...$('swatches').children].forEach(el => el.setAttribute('aria-pressed', visible.pal === el.title));
   pressed('black', blackout);
   pressed('liveBlack', blackout);
@@ -11831,8 +13165,8 @@ function setBlack(v) {
 }
 function browse(delta) {
   const s = cue || vis,
-    i = VIS.indexOf(s.mode);
-  setVisual(VIS[((i === 7 ? 0 : i) + delta + 7) % 7], s.pal);
+    n = SHOWN.length;
+  setVisual(SHOWN[(Math.max(0, SHOWN.indexOf(s.mode)) + delta + n) % n], s.pal);
 }
 $('cue').onclick = () => {
   cue = cue ? null : { ...vis };
@@ -11949,6 +13283,9 @@ uniform mat3 H;
 uniform vec4 crop,edges;
 uniform vec2 stretch,flip;
 uniform sampler2D labels;
+// The running code as an image: branch, amount, texture ready, beat. Page is line height, columns, focus.
+uniform vec4 code,page;
+uniform vec4 hits[24];
 #define TAU 6.2831853
 mat2 rot(float t){float s=sin(t),c=cos(t);return mat2(c,-s,s,c);}
 float hash(vec2 p){
@@ -12034,6 +13371,22 @@ vec3 design(vec2 p,int m,vec3 A,vec3 B){
   float l=length(p-o),j=length(p+o);
   float w=sin((l+j)*12.*detail-t*2.)*sin((l-j)*15.*detail+t);
   c+=mix(A,B,.5+.5*sin(j*4.+t))*(.14+.85*smoothstep(.04,.64,w))*(.7+.3*cos(r*1.4));
+ }else if(m==8){
+  // Columns of falling signs behind the code. It also stands alone where the text cannot travel.
+  for(int i=0;i<2;i++){
+   float k=float(i);
+   vec2 g=p*vec2(15.,8.5)*(1.+.8*k)*detail+vec2(k*7.3,0.);
+   float col=floor(g.x),sp=.35+.9*hash(vec2(col,k+3.));
+   float y=g.y-t*sp*(3.+2.*k);
+   vec2 id=vec2(col,floor(y));
+   vec2 cell=fract(vec2(g.x,y));
+   vec2 d=floor(cell*vec2(5.,7.));
+   float inside=step(1.,d.x)*step(d.x,3.)*step(1.,d.y)*step(d.y,5.);
+   float sign=step(.5,hash(id*3.1+d+floor(t*1.5+hash(id)*9.)))*inside;
+   float trail=fract(hash(vec2(col,k))-g.y*.06-t*sp*.18);
+   c+=mix(B,A,trail)*sign*pow(trail,3.)*(.30-.13*k)*(.6+mid+.8*hi);
+  }
+  c+=B*.05*(1.-smoothstep(0.,1.6,r))*(1.+2.*bass);
  }else{
   vec2 q=p*rot(.16*t)*(2.2+.24*bass)*detail;
   q+=.65*sin(q.yx*1.52+t*.71);
@@ -12042,6 +13395,77 @@ vec3 design(vec2 p,int m,vec3 A,vec3 B){
   c+=B*exp(-abs(v)*18.)*.28;
  }
  c*=1.-.31*smoothstep(.63,2.05,r);
+ return c;
+}
+// Red is the name of a voice, green its notes, blue everything else. A faint blue is the plate.
+vec3 ink(vec2 q){
+ if(any(lessThan(q,vec2(0.)))||any(greaterThan(q,vec2(1.))))return vec3(0.);
+ return textureLod(labels,q,0.).rgb;
+}
+float body(vec3 k){return max(max(k.r,k.g),smoothstep(.22,1.,k.b));}
+float lit(vec2 q){
+ float v=0.;
+ for(int i=0;i<24;i++){
+  vec4 h=hits[i];if(h.w<=.01)continue;
+  vec2 m=vec2(.004,page.x*.06);
+  vec2 e=step(h.xy-m,q)*step(q,vec2(h.z,h.y+page.x)+m);
+  v=max(v,e.x*e.y*h.w);
+ }
+ return v;
+}
+vec3 paintCode(vec2 st,vec3 c){
+ int s=int(code.x+.5);
+ float k=code.y,kick=amp.x,t=T;
+ vec2 q=st,o=vec2(0.);
+ if(s==3)q+=vec2(.016*sin(st.y*26.+t*3.),.02*sin(st.x*9.-t*2.4)+.012*sin(st.x*23.+t*4.))*k*(.5+1.6*amp.y+kick);
+ if(s==4){
+  float row=floor(st.y*(14.+20.*hash(vec2(floor(code.w),3.)))),n=hash(vec2(row,floor(code.w*4.)));
+  q.x+=step(1.-.55*k*(.25+kick),n)*(n-.75)*.35*k;
+  o=vec2(.0015+.012*kick,0.)*k;
+ }
+ if(s==5){
+  float col=floor(st.x*64.),n=hash(vec2(col,9.));
+  q.y=fract(st.y-k*(t*(.05+.16*n)));
+ }
+ if(s==6){
+  vec2 p=(st-.5)*vec2(ratio,1.)*2.;p*=rot(.12*sin(t*.3)*k);
+  float l=max(length(p),.02);
+  q=vec2(fract(atan(p.y,p.x)/TAU*2.+.25+t*.02),fract(.45/l*(.6+.5*k)+t*.16));
+ }
+ if(s==7){
+  vec2 p=(st-.5)*vec2(ratio,1.);
+  float a=atan(p.y,p.x)+t*.12*k,w=TAU/(4.+4.*floor(k*2.+.5));
+  a=abs(mod(a,w)-w*.5);
+  q=vec2(cos(a),sin(a))*length(p)*(1.15-.2*kick)/vec2(ratio,1.)*1.5+vec2(.07,.12);
+ }
+ if(s==8){
+  float z=1.+k*2.6+.25*kick*k;
+  q=(st-.5)/z+mix(vec2(.5),page.zw,min(1.,k*1.4));
+ }
+ vec3 i=ink(q);
+ if(s==4)i=vec3(ink(q+o).r,i.g,ink(q-o).b);
+ float g=body(i),h=lit(q);
+ vec3 tone=mix(vec3(.86,.89,.93),colA,max(i.r,.0));
+ tone=mix(tone,mix(colB,vec3(1.),.35),i.g);
+ if(s==4)tone=mix(tone,vec3(body(ink(q+o)),g,body(ink(q-o))),.5*k);
+ if(s==9){
+  // The picture shows through the letters only.
+  return mix(c,c*g*2.2+tone*g*(.42+.6*h),mix(.55,1.,k));
+ }
+ float plate=step(.1,i.b)*(s==1?mix(.45,.86,k):s==2||s==8?.22:.38);
+ c*=1.-plate;
+ if(s==2||s==8||s==6){
+  float halo=0.;
+  for(int n=0;n<8;n++){
+   float a=float(n)*TAU/8.;
+   halo+=body(ink(q+vec2(cos(a)/ratio,sin(a))*page.x*.16))+.6*body(ink(q+vec2(cos(a+.4)/ratio,sin(a+.4))*page.x*.34));
+  }
+  c+=mix(colB,colA,.4+.4*i.r)*halo*.062*(.35+k*(.65+1.4*kick));
+ }
+ float fade=s==5?.35+.65*fract(hash(vec2(floor(st.x*64.),9.))+st.y-t*.2):s==6?smoothstep(.08,.5,length((st-.5)*vec2(ratio,1.)*2.)):1.;
+ c=mix(c,tone*(1.+.35*kick*k),g*fade*(s==1?1.:.94));
+ // A note that plays lights its own sign.
+ c+=colA*h*(.26+.9*g)*fade;
  return c;
 }
 void main(){
@@ -12064,7 +13488,8 @@ void main(){
   if(fadeT<1.)c=mix(design(p,prevMode,oldA,oldB),c,smoothstep(0.,1.,fadeT));
   c*=light;
  }
- if(grid||caption){vec4 l=texture(labels,grid&&!sharedGrid?loc:st);c=mix(c,l.rgb,l.a);}
+ if(grid){vec4 l=texture(labels,sharedGrid?st:loc);c=mix(c,l.rgb,l.a);}
+ else if(caption&&code.x>.5)c=mix(c,paintCode(st,c),code.z);
  vec4 pos=vec4(loc,1.-loc);
  vec4 m=mix(vec4(1.),smoothstep(vec4(0.),max(edges,vec4(.00001)),pos),step(vec4(.0001),edges));
  c=clamp(c,0.,1.)*pow(m.x*m.y*m.z*m.w,1./gammaV);
@@ -12076,6 +13501,122 @@ void main(){
  vec2 v=vec2(gl_VertexID<<1&2,gl_VertexID&2);
  gl_Position=vec4(v*2.-1.,0,1);uv=vec2(v.x,1.-v.y);
 }`;
+// Coloured by role for the shader: red for names, green for notes, blue for the rest.
+function codePage(g, w, h, text) {
+  const all = text.split('\n'),
+    lines = all.slice(0, 48).map(l => (l.length > 120 ? l.slice(0, 119) + '…' : l)),
+    size = Math.max(
+      11,
+      Math.min(64, Math.floor((w * 0.9) / (Math.max(24, ...lines.map(l => l.length)) * 0.602)), Math.floor((h * 0.86) / (lines.length * 1.42)))
+    ),
+    step = size * 1.42;
+  g.fillStyle = '#000';
+  g.fillRect(0, 0, w, h);
+  g.font = '600 ' + size + 'px "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace';
+  g.textBaseline = 'middle';
+  const cw = g.measureText('0'.repeat(50)).width / 50,
+    width = Math.max(...lines.map(l => l.length)) * cw,
+    x0 = Math.max(w * 0.03, (w - width) / 2),
+    y0 = Math.max(h * 0.03, (h - lines.length * step) / 2);
+  let open = false;
+  lines.forEach((l, i) => {
+    const y = y0 + i * step,
+      cm = l.indexOf('//');
+    if (l.trim()) {
+      g.fillStyle = '#000028';
+      const lead = l.length - l.trimStart().length;
+      g.fillRect(x0 + (lead - 0.6) * cw, y, (l.trimEnd().length - lead + 1.2) * cw, step);
+    }
+    const name = /^\s*_?[a-z]+\d*/.exec(l)?.[0].length ?? 0;
+    if (!/^\s*\|/.test(l)) open = false;
+    // Runs of one colour, drawn at exact columns so every note keeps its rectangle.
+    let from = 0,
+      role = '';
+    const roleAt = j => {
+      if (cm >= 0 && j >= cm) return '#0000c8';
+      if (l[j] === '"') {
+        open = !open;
+        return '#0000c8';
+      }
+      return open ? (/[\w#.^]/.test(l[j]) ? '#00ff00' : '#0000b4') : j < name ? '#ff0000' : '#0000ff';
+    };
+    for (let j = 0; j <= l.length; j++) {
+      const next = j < l.length ? roleAt(j) : '';
+      if (next === role) continue;
+      if (role && l.slice(from, j).trim()) {
+        g.fillStyle = role;
+        g.fillText(l.slice(from, j), x0 + from * cw, y + step * 0.53);
+      }
+      from = j;
+      role = next;
+    }
+  });
+  codeLayout = { text, w, h, cw, step, x0, y0, rows: lines.length };
+}
+let codeLayout = null,
+  codeHits = [];
+const hitData = new Float32Array(96),
+  noHits = new Float32Array(96);
+// Physical row and column of one character of a folded line.
+function placeOf(raw, line, col) {
+  const cut = raw.lastIndexOf('\n', col - 1),
+    row = cut < 0 ? 0 : raw.slice(0, cut + 1).split('\n').length - 1;
+  return [line + row, cut < 0 ? col : col - cut - 1];
+}
+function flashCode(V, e) {
+  clipFlash(V, e);
+  if (e.col == null) return;
+  const [row, col] = placeOf(V.raw, V.line, e.col);
+  codeHits.unshift({ row, col, n: String(e.v).length, t: performance.now() });
+  if (codeHits.length > 24) codeHits.pop();
+}
+// What the score, the operator or the picture asks for, in that order of weakness.
+const onAir = () => (cross >= 0.5 && consoleMix[1].on ? deckB : live);
+function codeState(now) {
+  const P = onAir().P,
+    bar = playing ? Math.max(0, atBeat / 4 - (P.offset || 0)) : 0;
+  let style = overlay ? 1 : 0,
+    amount = codeLook.amount;
+  if (vis.mode === 'code' && !style) style = 2;
+  if (P.texte) {
+    const name = ask(P.texte.n, Math.floor(bar)).findLast(e => e.b <= bar % 1 + 1e-6)?.v;
+    style = name ? TEXTS[name] : vis.mode === 'code' ? 2 : 0;
+    amount = P.texte.amount(bar);
+  }
+  if (codeLook.style !== 'auto') {
+    style = TEXTS[codeLook.style] ?? 0;
+    amount = codeLook.amount;
+  }
+  hitData.fill(0);
+  const L = codeLayout;
+  let fx = 0.5,
+    fy = 0.5;
+  if (L && style) {
+    codeHits.forEach((k, i) => {
+      const x = (L.x0 + k.col * L.cw) / L.w,
+        y = (L.y0 + k.row * L.step) / L.h;
+      hitData.set([x, y, x + (k.n * L.cw) / L.w, Math.exp(-(now - k.t) / 130)], i * 4);
+    });
+    // The close-up glides to the row that plays instead of jumping on every note.
+    const k = codeHits[0];
+    if (k) {
+      const c = codeFocus,
+        a = 1 - Math.exp(-Math.min(200, now - c.t) / 420);
+      c.x += ((L.x0 + (k.col + 6) * L.cw) / L.w - c.x) * a;
+      c.y += ((L.y0 + (k.row + 0.5) * L.step) / L.h - c.y) * a;
+    }
+    codeFocus.t = now;
+    fx = clamp(codeFocus.x, 0.2, 0.8);
+    fy = clamp(codeFocus.y, 0.1, 0.9);
+  }
+  return {
+    code: [style, amount, 1, playing ? atBeat % 4096 : 0],
+    page: [L ? L.step / L.h : 0.05, 0, fx, fy],
+    hits: Array.from(hitData, v => Math.round(v * 1e4) / 1e4)
+  };
+}
+const codeFocus = { x: 0.5, y: 0.5, t: 0 };
+let codeLook = { style: 'auto', amount: 0.6 };
 function labelTexture(id, grid, ratio) {
   const el = document.createElement('canvas');
   el.width = 1920;
@@ -12116,25 +13657,7 @@ function labelTexture(id, grid, ratio) {
     g.font = 'bold 32px monospace';
     g.fillText('TRIPUDIUM   /   ' + id, w / 2, h * 0.13);
   } else {
-    const lines = live.code.split('\n').slice(0, 24);
-    const size = Math.max(
-      12,
-      Math.min(
-        43,
-        Math.floor(1720 / (Math.max(1, ...lines.map(s => s.length)) * 0.61)),
-        Math.floor((h * 0.78) / (lines.length * 1.4))
-      )
-    );
-    g.font = size + 'px monospace';
-    g.textBaseline = 'top';
-    lines.forEach((s, i) => {
-      if (!s) return;
-      const y = 0.1 * h + i * size * 1.4;
-      g.fillStyle = 'rgba(3,4,6,.82)';
-      g.fillRect(0.06 * w - 10, y - 5, g.measureText(s).width + 20, size * 1.23);
-      g.fillStyle = '#fafff4';
-      g.fillText(s, 0.06 * w, y);
-    });
+    codePage(g, w, h, onAir().code);
   }
   return el;
 }
@@ -12202,11 +13725,14 @@ function outputGeometry(w, h, out, ratio) {
 function outputState(now, grid, monitorId, thumb = null, override = null) {
   const S = thumb || override || vis;
   const sharedGrid = !thumb && !override && wallGrid;
-  const v = thumb ? 0 : fx.react;
+  const v = thumb ? 0 : fx.react,
+    text = thumb ? null : codeState(now);
   return {
     grid: grid || sharedGrid,
     sharedGrid,
-    caption: !thumb && overlay && !!monitorId,
+    // The private monitor shows the text as soon as the score or the picture calls for it.
+    caption: !!text && text.code[0] > 0 && (!!monitorId || !override || override.mode === 'code'),
+    ...(text ?? { code: [0, 0, 0, 0], page: [0.05, 0, 0.5, 0.5], hits: noHits }),
     black: !thumb && !override && blackout,
     T: thumb?.t ?? phase,
     light: thumb ? 1 : fx.light,
@@ -12226,7 +13752,7 @@ function labelSpec(state, id, out, ratio) {
   if (!grid && !caption) return null;
   const zone = (ratio * out.crop[2]) / out.crop[3];
   return {
-    key: grid ? (sharedGrid ? 'shared' + ratio : 'grid' + id + zone) : live.code + ':' + ratio,
+    key: grid ? (sharedGrid ? 'shared' + ratio : 'grid' + id + zone) : onAir().code + ':' + ratio,
     create: () => labelTexture(sharedGrid ? '＋' : id, grid, grid && !sharedGrid ? zone : ratio)
   };
 }
@@ -12319,6 +13845,9 @@ function createRenderer(cv, id = '') {
     for (const k of ['grid', 'sharedGrid', 'caption', 'black', 'mode', 'prevMode'])
       gl.uniform1i(uniform(k), state[k]);
     for (const k of ['T', 'light', 'detail', 'fadeT']) gl.uniform1f(uniform(k), state[k]);
+    gl.uniform4fv(uniform('code'), state.code ?? [0, 0, 0, 0]);
+    gl.uniform4fv(uniform('page'), state.page ?? [0.05, 0, 0.5, 0.5]);
+    if (state.hits) gl.uniform4fv(uniform('hits[0]'), state.hits);
     for (const k of ['amp', 'colA', 'colB', 'oldA', 'oldB']) gl.uniform3fv(uniform(k), state[k]);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
@@ -12365,11 +13894,11 @@ function initVisual() {
     glFailed = true;
     say('WebGL2 indisponible · aperçu simplifié, projection désactivée.', true);
   }
-  const colors = ['lime', 'glacier', 'ambre', 'rose', 'bleu', 'jaune', 'rouge'];
-  VIS.slice(0, 7).forEach((mode, i) => {
+  const colors = ['lime', 'glacier', 'ambre', 'rose', 'bleu', 'jaune', 'rouge', 'lime'];
+  SHOWN.forEach((mode, i) => {
     const b = document.createElement('button'),
       thumb = document.createElement('canvas');
-    b.title = TITLES[i];
+    b.title = TITLES[VIS.indexOf(mode)];
     b.setAttribute('aria-label', b.title);
     b.append(thumb);
     thumb.width = 196;
@@ -12433,6 +13962,8 @@ function frame(now) {
   if (now - lastClock > 32) {
     daUI.relay(now);
     drawMeter();
+    drawRepl();
+    clipFrame(now);
     studioFrame();
     consoleFrame();
     renderClock();
@@ -12470,6 +14001,193 @@ function frame(now) {
     updateOutputStats();
   }
 }
+
+/* ---------- Clip vidéo ---------- */
+// Picture, camera and running code in one frame, recorded with the stereo master.
+const clip = { on: false, rec: null, cam: null, draw: null, hits: [], text: '', from: '', t0: 0, last: 0 };
+const CLIP_SIZES = { portrait: [1080, 1920], carre: [1080, 1080], paysage: [1920, 1080] };
+const clipBusy = () => clip.on || $('clipDlg').open;
+function clipPage() {
+  const D = onAir(),
+    cols = $('clipSize').value === 'paysage' ? 84 : 46;
+  if (clip.from === D.code + cols) return;
+  clip.from = D.code + cols;
+  clip.hits = [];
+  try {
+    clip.text = pretty(D.code, { cols }).replace(/^\/\/.*\n/, '');
+    clip.P = compile(clip.text);
+    clip.P.offset = D.P.offset;
+  } catch {
+    clip.text = D.code;
+    clip.P = null;
+  }
+}
+// The clip has its own layout: find the sign of the same note in it.
+function clipFlash(V, e) {
+  if (!clipBusy() || !clip.P || !mark) return;
+  const own = clip.P.v.find(v => v.name === V.name);
+  if (!own) return;
+  const key = own.name + (mark.c - (onAir().P.offset || 0));
+  clip.seen ??= new Map();
+  if (clip.seen.owner !== clip.P || clip.seen.size > 64) (clip.seen = new Map()).owner = clip.P;
+  let E = clip.seen.get(key);
+  if (!E) clip.seen.set(key, (E = cyc(own, clip.P, Math.max(0, mark.c - (onAir().P.offset || 0)))));
+  const same = E.find(x => Math.abs(x.b - e.b) < 1e-5 && x.v === e.v);
+  if (same?.col == null) return;
+  const [row, col] = placeOf(own.raw, own.line, same.col);
+  clip.hits.unshift({ row, col, n: String(e.v).length, t: performance.now() });
+  if (clip.hits.length > 40) clip.hits.pop();
+}
+function clipCover(g, img, iw, ih, x, y, w, h, mirror = false) {
+  const z = Math.max(w / iw, h / ih);
+  g.save();
+  g.beginPath();
+  g.rect(x, y, w, h);
+  g.clip();
+  g.translate(x + w / 2, y + h / 2);
+  g.scale(mirror ? -z : z, z);
+  g.drawImage(img, -iw / 2, -ih / 2);
+  g.restore();
+}
+function clipFrame(now) {
+  if (!clipBusy() || now - clip.last < 31) return;
+  clip.last = now;
+  const cv = $('clipView'),
+    [w, h] = CLIP_SIZES[$('clipSize').value],
+    g = cv.getContext('2d'),
+    tall = h >= w,
+    cam = clip.cam?.videoWidth ? clip.cam : null,
+    [a, b] = PAL[vis.pal];
+  if (cv.width !== w || cv.height !== h) {
+    if (clip.on) return;
+    cv.width = w;
+    cv.height = h;
+  }
+  clip.gl ??= document.createElement('canvas');
+  clip.draw ??= createRenderer(clip.gl);
+  if (clip.draw) {
+    const was = codeLook.style;
+    // The shader keeps the picture, the text is set below at a size a phone can read.
+    codeLook.style = $('clipCode').checked ? 'non' : was;
+    clip.draw(now, 1280, 720, plain);
+    codeLook.style = was;
+    clipCover(g, clip.gl, 1280, 720, 0, 0, w, h);
+  }
+  const camH = cam ? (tall ? h * 0.42 : h) : 0,
+    camW = tall ? w : w * 0.34;
+  if (cam) clipCover(g, cam, cam.videoWidth, cam.videoHeight, 0, 0, camW, camH, true);
+  if ($('clipCode').checked) {
+    clipPage();
+    const x0 = cam && !tall ? camW : 0,
+      y0 = cam && tall ? camH : tall ? h * 0.24 : 0,
+      W = w - x0,
+      H = h - y0 - (tall ? h * 0.06 : 0),
+      L = clip.text.split('\n').slice(0, 44),
+      size = Math.min(44, (W * 0.92) / (Math.max(24, ...L.map(l => l.length)) * 0.602), (H * 0.94) / (L.length * 1.45)),
+      step = size * 1.45;
+    g.font = '600 ' + size + 'px "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace';
+    g.textBaseline = 'middle';
+    const cw = g.measureText('0'.repeat(50)).width / 50,
+      x = x0 + W * 0.04,
+      y = y0 + (H - L.length * step) / 2;
+    g.fillStyle = 'rgba(5,6,9,.66)';
+    g.fillRect(x0, y0, W, h - y0);
+    for (const k of clip.hits) {
+      const p = Math.exp(-(now - k.t) / 150);
+      if (p < 0.03) continue;
+      g.globalAlpha = p;
+      g.fillStyle = a;
+      g.fillRect(x + (k.col - 0.2) * cw, y + (k.row + 0.06) * step, (k.n + 0.4) * cw, step * 0.88);
+    }
+    g.globalAlpha = 1;
+    let open = false,
+      color = a;
+    L.forEach((l, i) => {
+      if (!/^\s*\|/.test(l)) {
+        open = false;
+        const kind = /^\s*_?([a-z]+)/.exec(l)?.[1];
+        color = DR.includes(kind) || SY.includes(kind) ? FAMILY_COLOR[FAMILY(kind)] : b;
+      }
+      for (const m of l.matchAll(/"|[^\s"]+/g)) {
+        if (m[0] === '"') open = !open;
+        g.fillStyle = m[0] === '"' || m[0] === '|' ? '#8a90a0' : open ? '#dfe6ff' : m.index === 0 ? color : /^[a-z]/.test(m[0]) ? '#8fdcd8' : '#ffc08d';
+        g.fillText(m[0], x + m.index * cw, y + (i + 0.5) * step);
+      }
+    });
+  }
+  if (clip.on) {
+    const s = (now - clip.t0) / 1000;
+    putText('clipTime', Math.floor(s / 60) + ':' + pad(Math.floor(s) % 60));
+    if (+$('clipMax').value && s >= +$('clipMax').value) clipStop();
+  }
+}
+async function clipCamera(on) {
+  clip.cam?.srcObject?.getTracks().forEach(t => t.stop());
+  clip.cam = null;
+  if (!on) return;
+  try {
+    if (!navigator.mediaDevices?.getUserMedia) throw Error('ouvre Tripudium en https ou sur localhost');
+    const stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 } }, audio: false }),
+      v = document.createElement('video');
+    Object.assign(v, { srcObject: stream, muted: true, playsInline: true });
+    await v.play();
+    clip.cam = v;
+    putText('clipNote', 'Caméra prête. Son image reste sur cet ordinateur.');
+  } catch (e) {
+    $('clipCam').checked = false;
+    putText('clipNote', 'Caméra indisponible · ' + e.message);
+  }
+}
+async function clipStart() {
+  if (clip.on) return;
+  if (!window.MediaRecorder) return putText('clipNote', 'Enregistrement non disponible sur ce navigateur.');
+  if (!playing) await play();
+  if (!playing) return;
+  try {
+    clip.last = 0;
+    clipFrame(performance.now());
+    const type = ['avc1.640028,mp4a.40.2', 'avc1.42E01E,mp4a.40.2', 'avc1.640028,opus', 'avc1.42E01E,opus'].map(c => 'video/mp4;codecs=' + c).concat('video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm').find(t => MediaRecorder.isTypeSupported(t)),
+      stream = new MediaStream([...$('clipView').captureStream(30).getVideoTracks(), ...R.send.stream.getAudioTracks()]),
+      rec = new MediaRecorder(stream, { ...(type ? { mimeType: type } : {}), videoBitsPerSecond: 9e6, audioBitsPerSecond: 256000 }),
+      chunks = [];
+    rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+    rec.onstop = () => {
+      stream.getVideoTracks().forEach(t => t.stop());
+      clip.on = false;
+      $('clipChip').hidden = true;
+      if (!chunks.length) return say('Aucune image enregistrée.', true);
+      const mime = rec.mimeType || type || 'video/webm';
+      clip.blob = new Blob(chunks, { type: mime });
+      download(clip.blob, 'Tripudium-clip-' + stamp() + (mime.includes('mp4') ? '.mp4' : '.webm'));
+      say('Clip prêt à télécharger');
+      if (!$('clipDlg').open) clipCamera(false);
+    };
+    rec.start(1000);
+    Object.assign(clip, { on: true, rec, t0: performance.now() });
+    $('clipChip').hidden = false;
+    $('clipDlg').close();
+    if (!editorVisible()) showDraft();
+    say('Clip en cours · image, code et master');
+  } catch (e) {
+    putText('clipNote', 'Clip impossible · ' + e.message);
+  }
+}
+function clipStop() {
+  if (clip.rec?.state !== 'inactive') clip.rec?.stop();
+}
+$('clipOpen').onclick = () => {
+  $('replPanel').hidden = true;
+  $('clipDlg').showModal();
+};
+$('clipCam').onchange = () => clipCamera($('clipCam').checked);
+$('clipGo').onclick = clipStart;
+$('clipStop').onclick = clipStop;
+$('clipDlg').addEventListener('close', () => {
+  if (!clip.on) {
+    $('clipCam').checked = false;
+    clipCamera(false);
+  }
+});
 
 /* ---------- Diffusion et calibration des projecteurs ---------- */
 const ports = ['A', 'B', 'C', 'D'];
@@ -13168,7 +14886,7 @@ for (const [k, n, max] of [
   });
 }
 for (let i = 0; i < 6; i++) midiAction('scene' + i, 'Scène ' + pad(i + 1), false, () => launch(i));
-for (let i = 0; i < 7; i++)
+for (const i of SHOWN.map(v => VIS.indexOf(v)))
   midiAction('visu' + i, 'Visuel · ' + TITLES[i], false, () => setVisual(VIS[i], (cue || vis).pal));
 for (let i = 0; i < 24; i++) {
   midiAction('db' + i, 'Gain piste ' + (i + 1), true, v => channel(i, 'db', 6 - 66 * (1 - v) ** 2));
@@ -13659,6 +15377,8 @@ function snapshot() {
     fade,
     rate,
     overlay,
+    codeLook: { ...codeLook },
+    repl: { ...repl },
     aspect,
     outputs,
     bindings,
@@ -13775,6 +15495,9 @@ function validate(s) {
   }
   assert(s.bindings && typeof s.bindings === 'object' && !Array.isArray(s.bindings), 'MIDI');
   for (const [k, v] of Object.entries(s.bindings)) assert(/^\d+\/(Note|CC)\/\d+$/.test(k) && actions.has(v), 'MIDI');
+  if (s.codeLook !== undefined)
+    assert(s.codeLook && ['auto', 'non', ...Object.keys(TEXTS)].includes(s.codeLook.style) && num(s.codeLook.amount, 0, 1), 'code à l’image');
+  if (s.repl !== undefined) assert(checkRepl(s.repl), 'affichage du code');
   if (s.surfaces !== undefined) assert(checkBoards(s.surfaces), 'surfaces');
   if (s.studio) validateStudio(s.studio, assert, checkMix, num);
   return s;
@@ -13793,6 +15516,8 @@ function restore(s) {
   fade = s.fade;
   rate = s.rate;
   overlay = s.overlay;
+  codeLook = { style: 'auto', amount: 0.6, ...s.codeLook };
+  repl = { ...REPL, ...s.repl };
   aspect = s.aspect;
   outputs = s.outputs;
   bindings = s.bindings;
@@ -13819,6 +15544,7 @@ function restore(s) {
   updateState();
   syncFx();
   if (deskReady) displayBoard();
+  showRepl();
   saveSoon();
 }
 $('quant').onchange = saveSoon;
@@ -15745,6 +17471,17 @@ function roPlan(count, seed, arc) {
   }
   return result;
 }
+// The code enters the picture where the form turns: it tears during the rise, drifts in the break,
+// then glows at the summit. Every niche keeps its own pair of treatments.
+const breakTexts = ['onde .5', 'tunnel .7', 'zoom .6', 'pluie .5'],
+  peakTexts = ['neon .7', 'miroir .7', 'pochoir .8', 'glitch .6'];
+function textFor(style, part) {
+  if (!studies[style].parts) return [];
+  const n = Object.keys(studies).indexOf(style);
+  if (part === 3) return ['texte glitch 0..0.7/8:up'];
+  if (part === 4) return ['texte ' + breakTexts[n % 4]];
+  return part === 6 ? ['texte ' + peakTexts[(n >> 1) % 4]] : [];
+}
 function phraseWriter(r, part, cycle, pass, visu, duck) {
   const spec = studies[r.style],
     bars = Array.from({ length: 8 }, () => []),
@@ -15765,6 +17502,7 @@ function phraseWriter(r, part, cycle, pass, visu, duck) {
     'swing ' + (r.swing ?? Math.round(spec.swing * 100)) / 100,
     'duck ' + duck,
     'visu ' + visu,
+    ...textFor(r.style, part),
     ''
   ];
   const pos = part * ((r.length ?? 64) / 64) + pass;
@@ -20169,6 +21907,7 @@ function fillGrouped(select, rows) {
 }
 const examples = { house: 218, pulse: 287, acid: 224, breaks: 221, garage: 203, liquid: 219, afro: 239, dusk: 335 };
 function initComposer() {
+  fillGrouped($('pre'), Object.keys(studies).map(k => [k, styles[k].label]));
   bindComposer();
   for (const [id, spec] of Object.entries(studies)) examples[id] = spec.seed;
   fillGrouped(
@@ -20946,6 +22685,21 @@ function dubExchange(pair, item, bar) {
     }
   }
 }
+// Those three handoffs were written for one city each. A niche borrows them with other instruments,
+// so its own theme and clap must leave room as well.
+const BLEND_VOICE = { piano: 'felt', dubplate: 'clav', drop: 'throat' };
+function themeExchange(pair, item, bar) {
+  const own = BLEND_VOICE[item.blend];
+  if (!own || pair.some(d => d?.P.v.some(v => v.kind === own))) return;
+  const after = bar - item.start >= (item.blend === 'piano' ? 16 : 8);
+  pair.forEach((d, side) => {
+    if (!d || (side === item.side) === after) return;
+    for (const v of d.P.v) {
+      if (FAMILY(v.kind) === 'melodie') d.mix[v.name].db -= 10;
+      if (v.kind === 'clap' && item.blend !== 'drop') d.mix[v.name].db -= 12;
+    }
+  });
+}
 function planSetBar(run, c) {
   const pair = [null, null];
   if (c % 8) return pair;
@@ -20964,6 +22718,7 @@ function planSetBar(run, c) {
   if (blending && item.blend === 'piano') pianoExchange(pair, item, c);
   if (blending && item.blend === 'dubplate') nyExchange(pair, item, c);
   if (blending && item.blend === 'tape') tapeExchange(pair, item, c);
+  if (blending) themeExchange(pair, item, c);
   // A silent deck can be cued before the handoff. Its intro restarts on the actual downbeat.
   if (!blending && next && (c === next.start - 8 || c === item.start + item.span || c === run.join?.until)) {
     const ready = writeSetPhrase(next, next.start);
@@ -25286,6 +27041,7 @@ function boot() {
   }
   initConsole();
   initBoards();
+  showRepl();
   canSave = safe && !demoStyle;
   if (demoStyle) openDemo();
   if (glFailed) say('WebGL2 indisponible · aperçu simplifié, projection désactivée.', true);

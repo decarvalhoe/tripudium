@@ -293,6 +293,10 @@ Les six emplacements contiennent des arrangements modifiables. Le numéro de sc�
 | Ctrl ou ⌘ + Entrée | Évaluer le brouillon |
 | Ctrl ou ⌘ + . | Démarrer ou arrêter |
 | Ctrl ou ⌘ + M | Couper ou rétablir la voix à la ligne du curseur |
+| Alt + Maj + F | Ranger le code |
+| Ctrl ou ⌘ + / | Mettre la voix en commentaire ou la rétablir |
+| Alt + ↑ ou ↓ dans l’éditeur | Déplacer la voix |
+| Tab quand une liste est ouverte | Compléter le mot |
 | M ou Maj + M hors saisie | Prendre la main sur le set ou le rendre à l’agent |
 | Alt + 1 à 6 | Lancer une scène sur la platine sélectionnée dans Scènes |
 | Ctrl ou ⌘ + Alt + 1 à 9 | Rappeler une surface |
@@ -319,6 +323,28 @@ bass  "[~ 0]*4" cut 460 dist .3
 acid  "0 0 7 0 <3 5> 0 1 8" cut 320..1800/8 reso 12
 pad   "<[0,2,4] [1,3,5]>" room .55 gain .42
 ```
+
+Une ligne qui commence par `|` continue la voix du dessus. Elle peut couper les réglages ou le motif :
+
+```text
+lead "<[4 0 6 0 6 0 0 0]!4
+     | [5 1 7 1 7 1 1 1]!2>"  gain .4  decay .16
+     | cut 880..4800/16:sin  room .2
+```
+
+### L’éditeur graphique
+
+**Évaluer** range le code : réglages généraux en haut, noms et motifs alignés, lignes coupées à la largeur du panneau, répétitions raccourcies. Les notes ne changent pas. Les phrases du set et de l’autopilote arrivent déjà rangées.
+
+- Chaque voix montre ses notes à droite du texte, avec la tête de lecture. La barre de gauche s’allume quand elle joue.
+- Les couleurs des noms distinguent rythme, basse, accords et mélodie.
+- Clique sur une valeur pour ouvrir son curseur. Pour un balayage, il règle le départ, l’arrivée, la durée et la forme. Si le code est synchronisé, le son suit aussitôt. Sinon, la valeur part à la prochaine évaluation.
+- La liste de mots s’ouvre pendant la saisie, avec leur rôle.
+- Le bouton **Affichage du code** règle la largeur, la taille, la façon dont les notes s’allument et chaque élément graphique. Ces choix sont gardés dans la session.
+
+**From Scratch · 9 min** part d’une page vide avec un décompte. Chaque envoi est gardé : **Revoir** rejoue l’évolution du code en musique et **Exporter** l’enregistre en JSON.
+
+**Clip vidéo** enregistre le visuel, le code et le master dans un seul fichier, en vertical, carré ou paysage. La caméra est facultative et son image reste sur l’ordinateur. Le format du fichier (MP4 ou WebM) dépend du navigateur.
 
 ### Développer un motif
 
@@ -349,12 +375,37 @@ Le bouton **?** décrit les voix, les motifs, les rythmes euclidiens, les notes 
 
 ## Régie VJ
 
-Les sept générateurs sont Flux, Orbite, Tunnel, Prisme, Ondes, Moiré et Damier. Les identifiants dans le code sont `flux`, `orbite`, `tunnel`, `kaleido`, `ondes`, `moire` et `damier`. La commande `visu noir blanc` charge un fond noir. Le bouton **Noir** masque aussi les mires et le code sur toutes les sorties.
+Les huit générateurs sont Flux, Orbite, Tunnel, Prisme, Ondes, Moiré, Damier et Code. Les identifiants dans le code sont `flux`, `orbite`, `tunnel`, `kaleido`, `ondes`, `moire`, `damier` et `code`. La commande `visu noir blanc` charge un fond noir. Le bouton **Noir** masque aussi les mires et le code sur toutes les sorties.
+
+### Le code comme image
+
+Le programme en cours peut entrer dans le visuel. Chaque note jouée y allume son propre signe. La partition décide quand et comment :
+
+```text
+visu  "<tunnel!8 code!8>" "<lime!8 rouge!8>"
+texte "<net!8 glitch!8>" 0..1/8:up
+```
+
+| `texte` | Effet |
+| --- | --- |
+| `net` | Texte lisible sur un fond assombri |
+| `neon` | Halo qui respire avec le kick |
+| `onde` | Les lignes ondulent avec le grave et les médiums |
+| `glitch` | Bandes décalées et couleurs séparées |
+| `pluie` | Les colonnes tombent |
+| `tunnel` | Le code tapisse un tunnel |
+| `miroir` | Kaléidoscope de texte |
+| `zoom` | Gros plan sur la ligne qui joue |
+| `pochoir` | Le visuel n’apparaît que dans les lettres |
+
+Le second nombre règle l’intensité, fixe ou balayée. **Réglages VJ → Traitement du code** impose un choix, quelle que soit la partition. Le code affiché est celui de la platine dominante. Pendant un set automatique, l’image suit la direction du set, et `texte` reste actif.
+
+### Réglages
 
 - Le menu **Aperçu VJ** permet de contrôler la toile entière ou l’une des sorties A à D avec sa correction géométrique.
 - Les miniatures et les palettes agissent directement, sauf pendant **Préparer**. La préparation privée concerne le générateur et la couleur. Les curseurs de réglage restent actifs sur la diffusion.
 - Le **cadenas** maintient le visuel et ses paramètres pendant les changements de scène. Les commandes VJ manuelles restent disponibles.
-- **Réglages** ajuste la durée du fondu en temps musicaux, la vitesse, le détail, la luminosité, la réaction au son et la cadence maximale. L’option d’affichage du code projette le programme validé, limité aux 24 premières lignes. Le brouillon reste en régie.
+- **Réglages** ajuste la durée du fondu en temps musicaux, la vitesse, le détail, la luminosité, la réaction au son et la cadence maximale. L’option d’affichage du code projette le programme validé, limité aux 48 premières lignes. Le brouillon reste en régie.
 - Pour accompagner un autre musicien, ouvre **Réglages → Réagir à une source audio externe**. Sélectionne l’entrée de l’interface et autorise-la. Le signal pilote les visuels sans être renvoyé aux enceintes ni à REC. Pour arrêter cette analyse, clique sur **Déconnecter** ou **Entrée VJ ×**. Le tempo de référence reste celui de Tripudium.
 - Certains motifs sont très contrastés. Pour une image plus calme, sélectionne **Mouvement réduit**. Vérifie la luminosité et les changements de scène sur le dispositif réel avant l’ouverture au public.
 
@@ -460,6 +511,8 @@ Avec `node tests/echo.cjs`, mesure les deux lignes de délai des pistes *oxide* 
 Avec `node tests/ensemble.cjs`, contrôle les huit pistes de chaque étude séparément. Le test rend les attaques sur huit canaux en amont des effets de retour et du master. Une crête suffit à détecter une piste muette. Pour juger la balance des instruments, écoute aussi le rendu du set.
 
 Lance `node tests/booth.cjs` pour vérifier le fondu de 32 mesures, la reprise avec une FLX4 simulée et les brouillons de A et B.
+
+Lance `node tests/code.cjs` pour vérifier que la mise en forme ne change aucune note, puis les traitements du code à l’image, les curseurs, la complétion et les réglages sauvegardés.
 
 Lance `node tests/set.cjs` pour vérifier les parcours, les différents fondus, les boucles, les révisions du plan et le retour au mode manuel par MIDI simulé. Le test intervient aussi après programmation du premier temps suivant par Web Audio et vérifie que la régie ne redémarre pas après rechargement.
 

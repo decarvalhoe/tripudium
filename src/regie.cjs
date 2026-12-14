@@ -14,14 +14,14 @@ const scalars = {
   deck: 1,
   cross: 1,
   blend: 1,
-  style: 11,
+  style: 99,
   role: 3,
   motif: 1,
   drive: 1,
   auto: 1,
   black: 1,
   running: 1,
-  mode: 7,
+  mode: 8,
   palette: 7
 };
 const fields = ['T', 'speed', 'light', 'detail', 'fadeT', 'mode', 'prevMode'],

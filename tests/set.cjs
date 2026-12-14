@@ -66,6 +66,7 @@ async function main() {
             check(new Set(labels.slice(n - 7, n + 1)).size === 8, 'duplicate name in ' + id);
         }
       }
+      const themeGap = (a, b) => Math.min(...Object.keys(a).filter(k => b[k] && FAMILY(k.replace(/\d+$/, '')) === 'melodie').map(k => a[k].db - b[k].db));
       const transitions = new Set();
       let bars = 0;
       for (const route of Object.keys(setRoutes))
@@ -88,7 +89,9 @@ async function main() {
                 const entered = b >= item.start + 8;
                 const [a, bed] = (entered ? [item, out] : [out, item]).map(d => pair[d.side].mix);
                 check(item.span === 16 && a.bass.db - bed.bass.db > 21, 'Face B rhythm change');
-                check(bed.clav.hp >= 330 && bed.clav.db > bed.tine.db + 15, 'clavinet over the other record');
+                // Niches borrow this handoff without its clavinet: their theme steps back instead.
+                if (bed.clav && bed.tine) check(bed.clav.hp >= 330 && bed.clav.db > bed.tine.db + 15, 'clavinet over the other record');
+                else if (!bed.clav) check(themeGap(a, bed) >= 9, 'dubplate theme');
                 const pos = [5, 7, 8, 11].map(q => {
                   const m = mixFrame(run, item.start + q);
                   check(Math.max(...m.low) >= -3.02, 'Face B low shelf');
@@ -131,14 +134,14 @@ async function main() {
                 const main = b < item.start + 16 ? out.side : item.side;
                 const a = pair[main].mix, other = pair[1 - main].mix;
                 check(item.span === 32 && a.bass.db - other.bass.db >= 20, 'log drum handoff');
-                check(a.felt.db - other.felt.db >= 18 && other.hat.db > -11, 'piano handoff');
+                check((a.felt ? a.felt.db - other.felt.db >= 18 : themeGap(a, other) >= 9) && other.hat.db > -11, 'piano handoff');
                 const mid = mixFrame(run, item.start + 16);
                 check(Math.abs(mid.cross - 0.5) < 0.0001 && Math.min(...mid.low) > -3.02, 'piano alignment');
               }
               if (item.blend === 'drop') {
                 const main = b < item.start + 8 ? out.side : item.side;
                 const a = pair[main].mix, other = pair[1 - main].mix;
-                check(a.bass.db - other.bass.db >= 17 && a.throat.db - other.throat.db >= 10, 'double drop');
+                check(a.bass.db - other.bass.db >= 17 && (a.throat ? a.throat.db - other.throat.db >= 10 : themeGap(a, other) >= 9), 'double drop');
                 for (let n = -32; n <= 32; n++) {
                   const m = mixFrame(run, item.start + 8 + n / 64);
                   const power = m.low.reduce((sum, db) => sum + 10 ** (db / 10), 0);
