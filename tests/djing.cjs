@@ -21,7 +21,10 @@ async function main() {
     });
     p.setDefaultTimeout(10000);
     await p.goto(process.argv[2] || pathToFileURL(path.resolve(__dirname, '../index.html')).href);
+    const studioURL = p.url();
+    let reloading = false;
     p.on('request', r => {
+      if (reloading && r.isNavigationRequest() && r.method() === 'GET' && r.url() === studioURL) return;
       if (/^https?:/.test(r.url()) && !r.url().endsWith('/favicon.ico')) external.push(r.method());
     });
     const click = id => p.click('#' + id),
@@ -227,7 +230,10 @@ async function main() {
     assert(report.before[1] < -25 && report.before[0] > 0 && report.after[0] < -25 && report.after[1] > 0);
     assert(report.mid[1] < -8 && report.high[0] < 0 && report.echo && report.drop < -23 && report.cut === 0);
     assert(Math.abs(report.span - 4) < 0.001 && report.clean);
+    // A hosted studio fetches its own document once to verify persisted cues.
+    reloading = true;
     await p.reload();
+    reloading = false;
     assert(
       await p.evaluate(() => {
         const prefs = Object.values(JSON.parse(localStorage.getItem('tripudium.crate.edits.2')));

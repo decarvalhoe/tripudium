@@ -99,15 +99,18 @@ const { start } = require('../src/regie.cjs');
     const illuminated = 'getComputedStyle(document.querySelector("canvas")).visibility==="visible"';
     await out.waitForFunction(illuminated);
     await capture(out, 'scene');
-    assert.ok(
+    // The first video frame and the first OSC bundle travel independently.
+    const receivedLiveFrame = () =>
       packets.some(
         t =>
           t['/tripudium/running'] === 1 &&
           t['/tripudium/bpm'] === 124 &&
           t['/tripudium/auto'] === 1 &&
           t['/tripudium/style'] === 1
-      )
-    );
+      );
+    const deadline = Date.now() + 2000;
+    while (!receivedLiveFrame() && Date.now() < deadline) await new Promise(done => setTimeout(done, 25));
+    assert.ok(receivedLiveFrame());
     await click('liveState');
     await capture(p, 'regie');
     await click('daHand');
