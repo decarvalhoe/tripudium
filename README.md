@@ -6,6 +6,20 @@ Le *tripudium* était une danse rituelle romaine où l’on frappait le sol du p
 
 Tripudium réunit un instrument de live coding et une régie VJ dans un seul fichier `index.html`. Le moteur Web Audio associe synthèse et instruments enregistrés. Les images sont calculées avec WebGL2. Le set fonctionne hors ligne, sans compilation. Pour transmettre les visuels directement à une autre application, utilise le [pont Windows](#envoi-direct-vers-resolume-et-obs).
 
+## Premier mix
+
+[Ouvrir le tutoriel dans une session d’entraînement](https://decarvalhoe.github.io/tripudium/?tuto=1)
+
+À la première ouverture du studio en ligne ou du fichier téléchargé `Tripudium.html`, le guide propose cinq étapes dans Composition. Les commandes encadrées sont celles du studio. Le son reste coupé jusqu’à ton premier lancement.
+
+1. Choisis une niche ou garde celle qui est prête sur A et B.
+2. Lance l’autopilote avec le volume général limité à 32 % au départ. **Sans son** permet de continuer en silence.
+3. Demande à l’agent d’**Aérer** la prochaine phrase ou explore les directions musicales à l’arrêt.
+4. Clique sur **Voir le gain**, puis baisse le curseur. Le nombre dans le code de la platine change avec ton geste.
+5. Utilise **Reprendre** pour suspendre l’agent en gardant la musique. **Terminer** ferme le guide. Le bouton **Arrêter** coupe le son.
+
+**Passer** ferme le guide à tout moment. Pour le refaire, ouvre **Aide** ou le menu **☰**, puis **Tutoriel du premier mix**. Cet entraînement s’ouvre dans un autre onglet, sans remplacer la session enregistrée. Exporte tes essais avant de le fermer si tu souhaites les garder. Les liens de sets partagés ouvrent directement le set.
+
 ## Partager Tripudium
 
 Le lien à transmettre est **[decarvalhoe.github.io/tripudium/](https://decarvalhoe.github.io/tripudium/)**. Le studio est public et fonctionne sans compte, sans installation et sans clé API. À la première visite, choisis une niche dans Composition et clique sur **Autopilote**. Le navigateur garde ta session sur ce poste.
@@ -561,7 +575,9 @@ Les permissions audio et MIDI, les fenêtres publiques, les mires, l’enregistr
 
 `node tests/banques.cjs` vérifie deux lecteurs locaux avec des signaux synthétiques, le fondu, le retour au code, le profil MIDI simulé et la réouverture d’un dossier de test dans Chrome. Aucun accès à une bibliothèque personnelle n’est nécessaire.
 
-Les tests de navigateur utilisent Node, Chrome et `playwright-core`. Lance `node tests/partage.cjs` pour tester les liens et la reprise des sessions. L’option `--online` vérifie aussi que le téléchargement public correspond au fichier du dépôt. Lance `node tests/publication.cjs` pour vérifier les comparaisons, l’isolation des liens d’écoute, la restauration de la conduite et le retour en manuel. Lance `node tests/direction.cjs index.html audit.json --plein` pour vérifier les 132 configurations et `node tests/extraits.cjs index.html extraits` pour régénérer les 33 rendus WAV.
+Les tests de navigateur utilisent Node, Chrome et `playwright-core`. Lance `node tests/tutoriel.cjs` pour les parcours avec et sans son, la reprise du guide et la protection de la session. Son option `--online` vérifie le site publié.
+
+Lance `node tests/partage.cjs` pour tester les liens et la reprise des sessions. L’option `--online` vérifie aussi que le téléchargement public correspond au fichier du dépôt. Lance `node tests/publication.cjs` pour vérifier les comparaisons, l’isolation des liens d’écoute, la restauration de la conduite et le retour en manuel. Lance `node tests/direction.cjs index.html audit.json --plein` pour vérifier les 132 configurations et `node tests/extraits.cjs index.html extraits` pour régénérer les 33 rendus WAV.
 
 Les tests `node tests/regie.cjs` et `node tests/resolume.cjs` utilisent des récepteurs de test locaux. Ils vérifient le relais WebGL, les messages OSC et la perte de liaison. La réception dans les logiciels de scène et la préécoute sur le contrôleur demandent une répétition sur le matériel utilisé.
 

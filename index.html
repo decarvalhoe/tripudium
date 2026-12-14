@@ -594,6 +594,7 @@ header {
   justify-items: stretch;
   gap: 8px;
 }
+#knobPop label.singleValue { grid-template-columns: minmax(0, 1fr) 4em; }
 #knobPop label > input {
   width: 100%;
 }
@@ -7085,6 +7086,83 @@ html[data-da] #liveState strong::after {
   .shareChoice svg, .shareActions svg { display: none; }
 }
 
+/* First mix. Leave the transport and the real performance controls usable. */
+#firstMix {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  grid-template-areas: "index lesson actions exit";
+  align-items: center;
+  column-gap: clamp(14px, 1.8vw, 30px);
+  flex: none;
+  margin: var(--gap) var(--pad) 0;
+  padding: 14px 16px 14px 20px;
+  background: linear-gradient(110deg, #203021, #172222 32%, #151e24 82%);
+  border: 1px solid #3c5446;
+  border-radius: var(--radius);
+  max-height: 39dvh;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+#firstMix[hidden], #firstMix [hidden] { display: none; }
+.tourIndex { grid-area: index; width: 160px; font: 600 11px var(--mono); color: var(--a); }
+.tourIndex > div { display: flex; align-items: center; gap: 5px; justify-content: space-between; }
+#tourLabel { text-transform: uppercase; letter-spacing: .1em; }
+#tourCount { color: #c7dbc9; font-variant-numeric: tabular-nums; }
+#tourTicks { margin-top: 11px; }
+#tourTicks i { flex: 1; border-radius: 2px; height: 4px; background: #45594f; }
+#tourTicks i.done { background: var(--a); }
+#tourLesson { grid-area: lesson; padding-left: clamp(14px, 1.6vw, 28px); border-left: 1px solid #3b5046; }
+#tourLesson h2 { color: #f5f9f7; margin: 0; font: 650 17px/1.25 "Segoe UI", system-ui, sans-serif; letter-spacing: -.02em; }
+#tourText { margin: 4px 0 0; color: #c3d4d2; font-size: 13px; line-height: 1.45; }
+.tourActions { grid-area: actions; display: flex; align-items: center; gap: 7px; }
+#firstMix button { height: 35px; }
+#firstMix .flat { color: #c4d4d8; padding-inline: 8px; }
+#firstMix .flat:hover { background: #304044; color: #fff; }
+#tourExit { grid-area: exit; justify-self: end; font-size: 12px; gap: 6px; }
+#firstMix #tourAction { min-width: 116px; }
+#tourExit svg { width: 15px; height: 15px; }
+#firstMix button:focus-visible, .tourReplay:focus-visible { outline: 2px solid #e0ffb0; outline-offset: 2px; }
+.tourReplay { display: flex; align-items: center; gap: 8px; width: fit-content; color: var(--a); font-weight: 600; font-size: 14px; padding-block: 6px; text-underline-offset: 4px; }
+.tourReplay + small { display: block; margin-bottom: 12px; }
+body:has(#firstMix:not([hidden])) .tourTarget {
+  outline: 2px solid var(--a); outline-offset: 2px; box-shadow: 0 0 0 5px #b8fa531a;
+}
+@media (max-width: 1060px) {
+  #firstMix { column-gap: 10px; padding: 11px 10px 11px 14px; }
+  .tourIndex { width: 137px; }
+  #firstMix .tourActions { gap: 3px; }
+  #tourExit span { display: none; }
+}
+@media (max-width: 820px) {
+  #firstMix { grid-template-columns: 1fr auto; grid-template-areas: "index exit" "lesson lesson" "actions actions"; padding: 6px 12px 10px; row-gap: 5px; }
+  #tourLesson { border: 0; padding: 0; }
+  .tourIndex { width: auto; display: flex; align-items: center; gap: 12px; }
+  #tourCount { margin-left: 3px; }
+  #tourTicks { flex: 1; max-width: 132px; margin: 0; }
+  #tourTicks i { height: 3px; }
+  #tourExit span { display: inline; }
+  #firstMix #tourExit { padding: 0; height: 27px; }
+  .tourActions { width: 100%; justify-content: flex-end; }
+  #tourBack { margin-right: auto; }
+  #tourLesson h2 { font-size: 16px; }
+  #tourText { font-size: 12px; margin-top: 2px; }
+  #firstMix button { font-size: 12px; }
+  #firstMix #tourAction { padding-inline: 10px; min-width: 96px; }
+}
+@media (max-width: 780px) {
+  body.focusModule:has(#firstMix:not([hidden])) #surface .surfaceLine { flex: 1; min-height: 380px; }
+  body.focusModule:has(#firstMix:not([hidden])) #surface .dockCell { flex: 1; height: auto; }
+}
+@media (max-width: 355px) {
+  #firstMix { padding-inline: 8px; }
+  #firstMix .flat, #firstMix #tourAction { padding-inline: 5px; gap: 4px; }
+  #tourExit span { display: none; }
+}
+@media (max-height: 520px) {
+  #firstMix { margin-top: 4px; padding-block: 6px; }
+  #tourText { line-height: 1.3; }
+}
+
 </style>
 </head>
 <body>
@@ -7128,6 +7206,22 @@ html[data-da] #liveState strong::after {
     <button id="arrange" aria-label="Modifier la surface" aria-pressed="false" title="Déplacer, redimensionner et ajouter des modules"><i data-i="layout"></i><span>Modifier la surface</span></button>
   </div>
 </nav>
+<section id="firstMix" hidden aria-label="Tutoriel du premier mix">
+ <div class="tourIndex">
+  <div><span id="tourLabel">Premier mix</span><span id="tourCount"></span></div>
+  <div id="tourTicks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+ </div>
+ <div id="tourLesson" aria-live="polite" aria-atomic="true">
+  <h2 id="tourTitle"></h2>
+  <p id="tourText"></p>
+ </div>
+ <div class="tourActions">
+  <button class="sq flat" id="tourBack" aria-label="Étape précédente" title="Étape précédente"><i data-i="left"></i></button>
+  <button class="flat" id="tourAlt"></button>
+  <button class="go" id="tourAction"></button>
+ </div>
+ <button class="flat" id="tourExit" aria-label="Passer le tutoriel" title="Fermer le tutoriel"><span>Passer</span><i data-i="close"></i></button>
+</section>
 <section id="crDock" aria-label="Lecture des morceaux locaux" hidden></section>
 <section id="livePlan" aria-label="Suivi du set" hidden>
  <div id="liveState"><strong id="liveMode"></strong><small id="liveNumber"></small></div>
@@ -7362,6 +7456,8 @@ html[data-da] #liveState strong::after {
 <div id="dropHint" hidden></div>
 <dialog id="dlg" data-title="Jouer en direct">
  <div class="body">
+  <a class="tourReplay" href="?tuto=1" target="_blank" rel="noopener noreferrer"><i data-i="spark"></i>Tutoriel du premier mix ↗</a>
+  <small>Entraîne-toi dans un autre onglet. Ta session reste intacte.</small>
   <p>Jouer lance la scène préparée. Le mixeur agit tout de suite. Le code et les scènes changent au prochain début de cycle. Pendant le set continu, écris sur A ou B. Évaluer protège tes lignes sur ce titre. Reprendre suspend l’agent.</p>
   <h3>Surfaces</h3><p>Mix live réunit les deux platines. Composition ajoute le code et la tranche sélectionnée. Performance regroupe les pads et effets. Régie VJ agrandit le moniteur. Le bouton + crée une disposition ou importe une surface sans remplacer le set.</p><p>Dans Modifier la surface, déplace un titre sur un module pour les échanger. Vise un bord pour insérer le module, ou clique sur le titre pour choisir la position. Tire les séparateurs pour redimensionner. Surface permet de renommer, dupliquer ou exporter. Termine avant le live pour verrouiller la disposition.</p><h3>Raccourcis</h3><dl><dt>Ctrl ou ⌘ + Alt + 1 … 9</dt><dd>Changer de surface</dd>
   <dt>Ctrl + Entrée</dt><dd>Évaluer le code. Un second envoi remplace celui en attente.</dd>
@@ -7414,6 +7510,7 @@ html[data-da] #liveState strong::after {
 </dialog>
 <dialog id="session" data-title="Session">
  <div class="body">
+  <a class="tourReplay" href="?tuto=1" target="_blank" rel="noopener noreferrer"><i data-i="spark"></i>Tutoriel du premier mix ↗</a>
   <p id="sessionInfo">La session conserve les surfaces, les deux platines, le brouillon, les scènes, les affectations MIDI et les réglages vidéo. Exporte un fichier avant de changer de poste.</p>
   <div class="actions">
    <button id="import"><i data-i="upload"></i>Importer</button><input type="file" id="file" accept=".json,application/json" hidden>
@@ -13477,7 +13574,7 @@ const duo = (() => {
     repeat: ['Répétition', 'Pénaliser les phrases dont les accents reviennent aux mêmes endroits.']
   };
   function loadMemory() {
-    if (sharedStart) return;
+    if (temporaryStudio) return;
     try {
       const list = JSON.parse(localStorage.getItem(storage) || '[]');
       if (Array.isArray(list))
@@ -13498,7 +13595,7 @@ const duo = (() => {
   function save() {
     history.length = Math.min(history.length, maxRecords);
     try {
-      if (!sharedStart) localStorage.setItem(storage, JSON.stringify(history));
+      if (!temporaryStudio) localStorage.setItem(storage, JSON.stringify(history));
       saved = true;
     } catch {
       saved = false;
@@ -14047,7 +14144,7 @@ const duo = (() => {
     const selected = history.find(x => x.id === id) || history[0];
     selectedId = selected?.id;
     $('memStatus').textContent =
-      (sharedStart ? 'Set partagé · temporaire' : saved ? 'Sur ce navigateur' : 'Stockage indisponible · temporaire') +
+      (temporaryStudio ? 'Session temporaire' : saved ? 'Sur ce navigateur' : 'Stockage indisponible · temporaire') +
       ' · ' +
       history.length +
       ' / ' +
@@ -14861,6 +14958,7 @@ function openKnob() {
         out.textContent = spell(valueOf(+input.value, k), k.key);
         put(out.textContent);
       };
+      if (!label) l.className = 'singleValue';
       l.append(label, input, out);
       return l;
     },
@@ -31092,6 +31190,10 @@ function readOpening(params) {
   return { style, length: Number(match[1]), intent: match[2], seed: Number(match[3]) };
 }
 const sharedStart = readOpening(demoQuery);
+const practice =
+  demoQuery.get('tuto') === '1' &&
+  !['live', 'set', 'direction', 'ecoute', 'banques', 'hybride', 'agent'].some(key => demoQuery.has(key));
+const temporaryStudio = !!sharedStart || practice;
 // Policy code runs inside Tripudium's script before boot. No timer, disk, API, MIDI or network.
 const artDirection = (() => {
   // Each study owns a cast, a rhythmic fingerprint, an articulation and a repertoire.
@@ -32184,7 +32286,7 @@ function boot() {
     raw = null,
     safe = true;
   try {
-    raw = demoStyle || sharedStart ? null : localStorage.getItem(SESSION_KEY);
+    raw = demoStyle || temporaryStudio ? null : localStorage.getItem(SESSION_KEY);
     if (raw) saved = validate(JSON.parse(raw));
   } catch {
     warning = 'Session locale illisible · set initial chargé.';
@@ -32203,14 +32305,14 @@ function boot() {
   else {
     ta.value = scenes[0].code;
     evaluate();
-    if (sharedStart) $('vol').value = 0.32;
+    if (temporaryStudio) $('vol').value = 0.32;
     $('vol').oninput();
     syncFx();
   }
   initConsole();
   initBoards();
   showRepl();
-  canSave = safe && !demoStyle && !sharedStart;
+  canSave = safe && !demoStyle && !temporaryStudio;
   if (demoStyle) openDemo();
   if (glFailed) say('WebGL2 indisponible · aperçu simplifié, projection désactivée.', true);
   else if (warning) say(warning, true);
@@ -38049,7 +38151,7 @@ const liveLab = (() => {
     refreshStudio();
     syncEditor(true);
     render(true);
-    say(sharedStart ? 'Session temporaire · exporte le set pour le garder.' : 'Aperçu · Autopilote pour lancer le set');
+    say(temporaryStudio ? 'Session temporaire · exporte le set pour le garder.' : 'Aperçu · Autopilote pour lancer le set');
     requestAnimationFrame(duo.frameVoices);
   }
   function launch() {
@@ -38697,7 +38799,7 @@ const liveLab = (() => {
   }
 
   function remember() {
-    if (sharedStart) return;
+    if (temporaryStudio) return;
     try {
       localStorage.setItem(
         cfgKey,
@@ -38835,15 +38937,17 @@ const liveLab = (() => {
         if (err.name !== 'AbortError') fallback();
       }
     };
-    if (sharedStart) {
-      $('sharedNotice').hidden = false;
+    if (temporaryStudio) {
+      $('sharedNotice').hidden = practice;
+      $('sharedLaunch').hidden = practice;
+      if (practice) $('sharedNotice').querySelector('b').textContent = 'Entraînement';
       $('sharedLaunch').onclick = toggleAgent;
       $('sharedSave').onclick = () => {
         $('export').click();
         say('Set exporté · session habituelle préservée.');
       };
       $('sessionInfo').textContent =
-        'Set partagé · les changements restent dans cet onglet. Exporte le set pour le garder. Ton studio habituel reste intact.';
+        (practice ? 'Entraînement' : 'Set partagé') + ' · les changements restent dans cet onglet. Exporte le set pour le garder. Ton studio habituel reste intact.';
     }
   }
 
@@ -38858,7 +38962,7 @@ const liveLab = (() => {
     style.add(new Option('Libre · code A', 'classic'));
     // On the public site only, greet a new visitor with both live decks.
     // Explicit links still win, and a returning DJ keeps the saved layout.
-    let query = demoQuery.get('live');
+    let query = practice ? '1' : demoQuery.get('live');
     if (!query && document.querySelector('meta[name=tripudium-offline]')) query = '1';
     const published = location.href.startsWith(publicStudio);
     const downloaded = location.protocol === 'file:' && location.pathname.endsWith('/Tripudium.html');
@@ -38872,7 +38976,7 @@ const liveLab = (() => {
       query = '1';
     let cfg = {};
     try {
-      cfg = sharedStart || JSON.parse(localStorage.getItem(cfgKey)) || {};
+      cfg = practice ? {} : sharedStart || JSON.parse(localStorage.getItem(cfgKey)) || {};
     } catch {}
     style.value = Object.hasOwn(studies, query)
       ? query
@@ -38983,13 +39087,323 @@ const liveLab = (() => {
         // A shared start is isolated, even for a visitor with a saved studio.
         switchBoard(i);
         maximize('editor');
-        if (fresh || sharedStart) previewOpening(true, sharedStart?.seed);
+        if (fresh || temporaryStudio) previewOpening(true, sharedStart?.seed);
+        const firstVisit = fresh && query === '1' && (published || downloaded) && !sharedStart &&
+          !['agent', 'banques', 'hybride', 'set', 'ecoute', 'direction'].some(k => demoQuery.has(k));
+        if (practice || firstVisit) startFirstMix();
       }
     }
     render(true);
   }
   return { init, frameView, create, extend, score, commitPhrase, steer, dispose, launch, clear, prepare, refresh: () => render(true) };
 })();
+
+// Keep the lesson outside the transport. It follows the same controls as the DJ.
+function startFirstMix() {
+  const panel = $('firstMix'),
+    style = $('lcStyle'),
+    direction = $('lcDirection');
+  const main = $('tourAction'),
+    alt = $('tourAlt'),
+    back = $('tourBack'),
+    exit = $('tourExit');
+  const key = 'tripudium.first-mix.1';
+  if (!practice) {
+    try {
+      if (localStorage.getItem(key)) return;
+      localStorage.setItem(key, 'seen');
+    } catch {
+      try {
+        if (sessionStorage.getItem(key)) return;
+        sessionStorage.setItem(key, 'seen');
+      } catch {}
+    }
+  }
+  const events = new AbortController(),
+    options = { signal: events.signal };
+  const on = (element, event, fn) => element.addEventListener(event, fn, options);
+  const running = () => !!(playing && showRun?.active && showRun.flow);
+  let step = 0,
+    target = null,
+    wasRunning = false,
+    lastState = '',
+    openedKnob = null;
+  function point(el) {
+    target?.classList.remove('tourTarget');
+    target = el;
+    target?.classList.add('tourTarget');
+  }
+  function finish() {
+    watch.disconnect();
+    events.abort();
+    point(null);
+    if (openedKnob && knobNow === openedKnob) closeKnob();
+    const focused = panel.contains(document.activeElement);
+    panel.hidden = true;
+    if (practice) $('sharedNotice').hidden = false;
+    if (focused) (editorVisible() && !$('auto').hidden ? $('auto') : $('play')).focus({ preventScroll: true });
+  }
+  function copy(title, description) {
+    $('tourTitle').textContent = title;
+    $('tourText').textContent = description;
+  }
+  function action(btn, label, fn, symbol) {
+    btn.hidden = !label;
+    btn.textContent = label || '';
+    if (symbol) btn.insertAdjacentHTML('afterbegin', icon(symbol));
+    btn.onclick = fn;
+  }
+  const next = () => show(step + 1);
+  function show(n) {
+    if (openedKnob && knobNow === openedKnob) closeKnob();
+    openedKnob = null;
+    point(null);
+    step = n;
+    const total = $('tourTicks').children.length;
+    panel.dataset.step = step;
+    $('tourCount').textContent = step + ' / ' + total;
+    Array.from($('tourTicks').children).forEach((tick, i) => tick.classList.toggle('done', i < step));
+    back.hidden = step === 1;
+    main.disabled = false;
+    action(alt, '', null);
+    const niche = studies[style.value];
+    if (step === 1 && style.disabled) {
+      copy(
+        'Ton style est déjà en lecture',
+        'La niche reste fixe pendant le set. Tu peux encore guider l’agent ou modifier le code à la main.'
+      );
+      point(style);
+      action(main, 'Continuer', next, 'right');
+    } else if (step === 1) {
+      copy(
+        'Choisis ton style',
+        niche
+          ? 'Garde « ' +
+              niche.label +
+              ' » ou explore les ' +
+              Object.keys(studies).length +
+              ' niches du menu encadré. Chaque style a son rythme et ses sons.'
+          : 'En mode Libre, tu écris le code de A. Choisis une niche pour que l’agent compose sur les deux platines.'
+      );
+      point(style);
+      action(main, niche ? 'Garder ce style' : 'Continuer', next, 'right');
+    } else if (step === 2) {
+      point($('auto'));
+      if (running()) {
+        copy(
+          'Les deux platines travaillent ensemble',
+          'Le code joue sur une platine pendant que l’autre prépare la suite. L’autopilote gère les transitions.'
+        );
+        action(main, 'Continuer', next, 'right');
+      } else if (!niche || auto || (showRun && !showRun.flow) || crates.inUse()) {
+        copy(
+          'Le son et le code',
+          'Jouer lance la musique déjà écrite. Pour un mix automatique sur A et B, choisis une niche en mode Code et active Autopilote.'
+        );
+        action(main, 'Continuer', next, 'right');
+      } else {
+        const level = Math.min(0.32, Number($('vol').value));
+        copy(
+          'Lance l’autopilote',
+          'La platine A joue, B prépare la suite. L’agent écrit le code et mixe les deux. Pour arrêter le son, utilise ■ en haut.'
+        );
+        action(alt, playing ? 'Suivant' : 'Sans son', next);
+        action(
+          main,
+          starting ? 'Démarrage…' : playing ? 'Activer l’agent' : 'Lancer à ' + Math.round(level * 100) + ' %',
+          () => {
+            if (starting || running()) return;
+            const old = $('vol').value;
+            if (!playing) {
+              $('vol').value = Math.min(0.32, Number(old));
+              $('vol').oninput();
+            }
+            $('auto').click();
+            if (!starting && !running()) {
+              $('vol').value = old;
+              $('vol').oninput();
+              $('tourText').textContent = $('msg').textContent;
+            } else sync();
+          },
+          'play'
+        );
+        main.disabled = starting;
+      }
+    } else if (step === 3) {
+      if (running()) {
+        const rest = $('lcCues').querySelector('[data-lc="rest"]');
+        point(rest.offsetWidth ? rest : $('lcSwitch'));
+        copy(
+          'Fais respirer le mix',
+          rest.offsetWidth
+            ? 'Aérer allège la prochaine phrase disponible. Une phrase dure huit mesures. Relance propose de nouvelles percussions.'
+            : 'Aérer allège la prochaine phrase de huit mesures. Retrouve cette commande et les autres variations dans Partition.'
+        );
+        action(
+          main,
+          'Aérer',
+          () => {
+            if (running()) rest.click();
+          },
+          'waves'
+        );
+        action(alt, 'Suivant', next);
+      } else {
+        point(direction);
+        copy(
+          'Donne une direction au set',
+          'Récit alterne les intensités. Espace allège les arrangements et Pression pousse le rythme.'
+        );
+        if (direction.disabled) action(main, 'Continuer', next, 'right');
+        else {
+          const choice = direction.value === 'deep' ? 'peak' : 'deep';
+          action(
+            main,
+            choice === 'deep' ? 'Essayer Espace' : 'Essayer Pression',
+            () => {
+              direction.value = choice;
+              direction.dispatchEvent(new Event('change', { bubbles: true }));
+            },
+            'waves'
+          );
+          action(alt, 'Suivant', next);
+        }
+      }
+    } else if (step === 4) {
+      copy(
+        'Modifie le son dans le code',
+        'Sur une ligne de batterie, x marque un coup et ~ un silence. Le gain règle le volume. Essaie son curseur dans le code.'
+      );
+      point($('duo' + editorSide).querySelector('.duoNav button[data-voice]:not([data-muted])'));
+      action(alt, 'Suivant', next);
+      action(main, 'Voir le gain', revealGain, 'sliders');
+    } else {
+      copy(
+        running() ? 'Garde la main sur ton mix' : 'Garde ton travail',
+        running()
+          ? 'Reprendre (Manuel sur mobile) suspend l’agent sans couper la musique. Le bouton ■ arrête le mix. Exporte ton set via ☰.'
+          : 'Dans le menu ☰, choisis Exporter le set pour garder ton code. Partager envoie le studio ou les réglages de départ du générateur.'
+      );
+      point(running() ? $('auto') : $('menu'));
+      action(alt, 'Partager…', () => $('shareStudio').click());
+      action(main, 'Terminer', finish, 'check');
+    }
+    panel.scrollTop = 0;
+  }
+  // The existing knob edits the actual code. Merely revealing it never rewrites a line.
+  function revealGain() {
+    if ($('lcWork').hasAttribute('data-score')) $('lcSwitch').click();
+    const area = editorSide ? tb : ta;
+    const k = knobs.find(
+      k =>
+        k.voice &&
+        k.key === 'gain' &&
+        Number.isFinite(Number(k.tok)) &&
+        editedDeck().P.v.some(v => v.name === k.name && !v.mute)
+    );
+    if (!repl.knobs || !k || area.value.slice(k.at, k.at + k.tok.length) !== k.tok) {
+      copy(
+        'Essaie une modification',
+        'Dans le code, baisse légèrement le nombre qui suit gain. Valide avec Évaluer ou Ctrl + Entrée.'
+      );
+      point($('duo' + editorSide).querySelector('.duoPlay'));
+      action(main, 'Continuer', next, 'right');
+      action(alt, '', null);
+      return;
+    }
+    const { cw, lh, top, left } = metrics;
+    area.setSelectionRange(k.at + 1, k.at + 1);
+    area.scrollTop = Math.max(0, top + k.row * lh - 8);
+    area.scrollLeft = Math.max(0, left + k.col * cw - area.clientWidth * 0.48);
+    // Scrolling closes the popover, so wait for the new position before opening it.
+    requestAnimationFrame(() => {
+      if (
+        panel.hidden ||
+        step !== 4 ||
+        area !== (editorSide ? tb : ta) ||
+        area.selectionStart !== k.at + 1 ||
+        !knobs.includes(k)
+      )
+        return;
+      openKnob();
+      if (!knobNow) return;
+      openedKnob = knobNow;
+      point($('knobPop'));
+      copy(
+        'À toi de régler « ' + k.name + ' »',
+        'Glisse le curseur vers la gauche. Regarde la valeur de gain changer sur la platine ' +
+          (editorSide ? 'B' : 'A') +
+          '.'
+      );
+      const input = $('knobPop').querySelector('input');
+      input?.focus({ preventScroll: true });
+      input?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    });
+  }
+  function sync() {
+    if (!editorVisible() || panelEdit) return finish();
+    const now = running(),
+      state = [playing, starting, now, auto, !!showRun].join('/');
+    if (state === lastState) return;
+    lastState = state;
+    if (now && !wasRunning && step <= 2) show(3);
+    else if (step === 2 || step === 3 || step === 5) show(step);
+    wasRunning = now;
+  }
+  const watch = new MutationObserver(sync);
+  watch.observe($('play'), { attributes: true, attributeFilter: ['aria-label'] });
+  watch.observe($('auto'), { attributes: true, attributeFilter: ['aria-pressed'] });
+  watch.observe($('surfaceTabs'), { childList: true });
+  on(exit, 'click', finish);
+  on(back, 'click', () => show(step - 1));
+  on(style, 'change', () => {
+    if (step === 1 && studies[style.value]) show(2);
+    else if (step <= 4) show(step);
+  });
+  on(direction, 'change', () => {
+    if (step !== 3) return;
+    copy(
+      'Direction choisie',
+      'Le set suit maintenant « ' +
+        direction.selectedOptions[0].textContent +
+        ' ». Tu peux modifier cette direction pendant la lecture.'
+    );
+    action(main, 'Continuer', next, 'right');
+    action(alt, '', null);
+  });
+  on($('lcCues'), 'click', e => {
+    if (step !== 3 || !e.target.closest('[data-lc]') || !showRun?.flow?.directive) return;
+    const at = showRun.flow.directive.at + 1;
+    copy(
+      'Consigne envoyée',
+      'L’agent a reçu « ' +
+        e.target.textContent +
+        ' » pour la mesure ' +
+        at +
+        '. Tu peux continuer à jouer pendant qu’il prépare la phrase.'
+    );
+    action(main, 'Continuer', next, 'right');
+    action(alt, '', null);
+  });
+  on($('knobPop'), 'change', () => {
+    if (step !== 4 || !knobNow) return;
+    openedKnob = knobNow;
+    copy(
+      'Ta première modulation',
+      knobSync && running() && knobNow.voice
+        ? 'Le losange ◆ signale ta ligne. L’agent la garde pour ce titre. Au clavier, valide tes modifications avec Ctrl + Entrée.'
+        : knobSync
+          ? 'Le code et le son suivent le curseur. Avec une saisie au clavier, utilise Évaluer pour valider tes changements.'
+          : 'Ta modification est dans le brouillon. Utilise Évaluer pour la faire jouer.'
+    );
+    action(main, 'Continuer', next, 'right');
+    action(alt, '', null);
+  });
+  panel.hidden = false;
+  if (practice) $('tourLabel').textContent = 'Entraînement';
+  show(1);
+  sync();
+}
 
 /* QR encoder only, uqr 0.1.2 (https://github.com/unjs/uqr). Rendering helpers omitted.
 MIT License
