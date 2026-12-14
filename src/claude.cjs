@@ -53,6 +53,30 @@ function collect(root, index) {
   visit(root, '');
   return { catalog, tracks, label: path.basename(root) };
 }
+// Constrain only the synthetic fixture, independently of the artist's prompt.
+function scenarioFormat() {
+  const object = (properties) => ({
+    type: 'object',
+    properties,
+    required: Object.keys(properties),
+    additionalProperties: false
+  });
+  const choice = (...values) => ({ type: 'string', enum: values });
+  const song = object({
+    style: choice('roDub', 'house'),
+    root: choice('a', 'c', 'd', 'e', 'f', 'g'),
+    mode: choice('minor', 'major'),
+    seed: { type: 'integer' },
+    energy: { type: 'integer', enum: [1, 2, 3, 4, 5] },
+    blend: choice('swap', 'long', 'filter')
+  });
+  const schema = object({
+    bpm: { type: 'integer' },
+    length: { type: 'integer', enum: [64] },
+    tracks: { type: 'array', items: song }
+  });
+  return { format: { type: 'json_schema', schema } };
+}
 function serve({ filename, workspace, root, indexPath }) {
   const claude = client(credentials(filename), workspace);
   const nonce = randomBytes(24).toString('hex');
@@ -180,7 +204,7 @@ function serve({ filename, workspace, root, indexPath }) {
           tests[k] = body.results[k];
         }
         prompt =
-          'Commente en français les résultats de ton test Tripudium avec deux titres synthétiques. Vrai signifie réussite. Les contrôles sont la validité du plan, la compilation des phrases, l’alternance A/B, les bornes du crossfader et de l’EQ, le fondu de sortie et l’absence de débordement horizontal dans Agent. Ne déduis ni écoute ni mesure de matériel. Indique les échecs réellement observés et propose un seul prochain test pratique. Réponds en deux ou trois phrases, sans balises ni code. ' +
+          'Commente en français les résultats de ton test Tripudium avec deux titres synthétiques. Vrai signifie réussite. Le champ plan porte uniquement sur ta réponse au format demandé pour les deux titres. Si plan vaut faux, les cinq autres contrôles ont réellement été effectués sur un plan témoin valide. Ne présente pas les vérifications réussies comme des échecs. Les contrôles sont la validité du plan, la compilation des phrases, l’alternance A/B, les bornes du crossfader et de l’EQ, le fondu de sortie et l’absence de débordement horizontal dans Agent. Ne déduis ni écoute ni mesure de matériel. Indique les échecs réellement observés et propose un seul prochain test pratique. Réponds en deux ou trois phrases, sans titre, balises, Markdown ni code. ' +
           JSON.stringify(tests);
       } else if (
         !Object.hasOwn(prefixes, kind) ||
@@ -197,6 +221,7 @@ function serve({ filename, workspace, root, indexPath }) {
       try {
         const answer = await claude.message({
           model,
+          ...(kind === 'scenario' && claude.supportsSchema(model) ? { output_config: scenarioFormat() } : {}),
           max_tokens: kind === 'set' ? 6200 : kind === 'review' ? 450 : 1300,
           system:
             kind === 'review'

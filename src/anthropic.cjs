@@ -12,6 +12,7 @@ function credentials(filename) {
 function client(secret, workspace = '') {
   if (!secret || (workspace && !/^wrkspc_[A-Za-z0-9]{8,72}$/.test(workspace)))
     throw Error('Paramètres Claude invalides.');
+  const structured = new Set();
   let resolved = workspace,
     busy;
   const bad = (status, code) => Object.assign(Error(code), { status });
@@ -67,6 +68,7 @@ function client(secret, workspace = '') {
       }
       for (const v of reply.data) {
         if (!/^claude-[a-zA-Z0-9._-]{1,90}$/.test(v.id) || v.lifecycle === 'retired') continue;
+        if (v.capabilities?.structured_outputs?.supported) structured.add(v.id);
         models.push({
           id: v.id,
           label: /^Claude [a-zA-Z0-9 .()_-]{1,96}$/.test(v.display_name) ? v.display_name : v.id
@@ -92,6 +94,6 @@ function client(secret, workspace = '') {
     if (!(await models()).some((m) => m.id === body.model)) throw bad(400, 'Modèle indisponible');
     return api('messages', body);
   }
-  return { models, message };
+  return { models, message, supportsSchema: (model) => structured.has(model) };
 }
 module.exports = { credentials, client };

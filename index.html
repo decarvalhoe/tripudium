@@ -26513,35 +26513,59 @@ const modelDesk = (() => {
           document.querySelector('[data-pane="agent"]').scrollWidth <=
           document.querySelector('[data-pane="agent"]').clientWidth + 2
       };
+      let list;
       try {
-        const list = parseSetPlan(raw);
+        list = parseSetPlan(raw);
         if (list.tracks.length !== 2 || list.length !== 64) throw Error();
         tests.plan = true;
-        const entries = setTimeline(list, 0, 0);
-        const run = { entries, list, repeat: false, join: null };
-        const last = entries.at(-1);
-        observation = list.bpm + ' BPM · ' + blends[last.blend] + ' mesures';
-        tests.alternance = entries[0].side === 0 && last.side === 1 && last.start % 8 === 0;
-        tests.compilation = entries.every((e) =>
+      } catch {
+        // Separate the model's output contract from the engine under test.
+        // No extra generation or change to the live plan on invalid output.
+        list = checkSetPlan({
+          bpm: 124,
+          length: 64,
+          tracks: [
+            { style: 'house', seed: 152, mode: 'minor', energy: 2, blend: 'swap', root: 'd' },
+            { style: 'roDub', seed: 176, mode: 'minor', energy: 3, blend: 'long', root: 'a' }
+          ]
+        });
+      }
+      const probe = (fn) => {
+        try {
+          return !!fn();
+        } catch {
+          return false;
+        }
+      };
+      const entries = setTimeline(list, 0, 0);
+      const run = { entries, list, repeat: false, join: null };
+      const last = entries.at(-1);
+      observation = list.bpm + ' BPM · ' + blends[last.blend] + ' mesures';
+      tests.alternance = entries[0].side === 0 && last.side === 1 && last.start % 8 === 0;
+      tests.compilation = probe(() =>
+        entries.every((e) =>
           Array.from({ length: 8 }, (_, n) => writeSetPhrase(e, e.start + n * 8)).every((p) => p.P.v.length > 0)
-        );
+        )
+      );
+      tests.fondu = probe(() => {
         const frames = Array.from({ length: last.span * 8 + 1 }, (_, i) => mixFrame(run, last.start + i / 8));
-        tests.fondu =
+        return (
           frames[0].cross < 0.01 &&
           frames.at(-1).cross > 0.99 &&
           frames.every(
             (f) =>
               f.cross >= 0 && f.cross <= 1 && f.filter.every(Number.isFinite) && f.low.every(Number.isFinite)
-          );
-        tests.sortie = mixFrame(run, endMeasure(run)).tail < 0.001;
-      } catch {}
-      const failures = Object.keys(tests).filter((k) => !tests[k]);
-      observation = [
-        observation,
-        failures.length ? 'À vérifier · ' + failures.join(', ') : '6 contrôles réussis'
-      ]
-        .filter(Boolean)
-        .join(' · ');
+          )
+        );
+      });
+      tests.sortie = probe(() => mixFrame(run, endMeasure(run)).tail < 0.001);
+      const failures = Object.keys(tests).filter((k) => k !== 'plan' && !tests[k]);
+      const summary = tests.plan ? '' : 'Proposition Claude non conforme. Essai sur le plan témoin.\n';
+      observation =
+        summary +
+        observation +
+        ' · ' +
+        (failures.length ? 'À vérifier · ' + failures.join(', ') : (tests.plan ? 6 : 5) + ' contrôles réussis');
       report.textContent = observation + '\n2 / 2 · Claude examine les mesures…';
       const reply = await act('review', tests);
       report.textContent =

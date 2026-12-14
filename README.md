@@ -48,7 +48,7 @@ Ouvre [le studio sur ce PC](http://127.0.0.1:17848/?agent=claude) ou le panneau 
 
 - **Tester le modèle** demande une partition d’essai et vérifie sa compilation en préservant le brouillon et la lecture.
 - **Composer avec Claude** transmet la consigne musicale, les paramètres et un exemple de structure. Vérifie la réponse avant de choisir **Écouter et modifier** ou **Préparer le set**. **Annuler la proposition** restaure le brouillon précédent.
-- **Faire tester par Claude** demande deux titres fictifs, teste leur plan, la compilation des phrases, l’alternance, le fondu, la sortie et la largeur de l’interface. Le second appel transmet les six indicateurs de réussite pour obtenir un bilan. Ce diagnostic se déroule hors lecture, sans évaluer le rendu audio ni le contrôleur physique.
+- **Faire tester par Claude** demande deux titres fictifs, teste leur plan, la compilation des phrases, l’alternance, le fondu, la sortie et la largeur de l’interface. Si le plan reçu est invalide, le moteur effectue les cinq autres contrôles avec un plan témoin local et le signale. Le second appel transmet les six indicateurs de réussite pour obtenir un bilan. Ce diagnostic se déroule hors lecture, sans évaluer le rendu audio ni le contrôleur physique.
 
 Chaque demande de génération peut consommer des crédits API. Le diagnostic en utilise deux. Le pont écoute uniquement sur `127.0.0.1:17848` et accepte les requêtes du studio local et de l’origine `https://decarvalhoe.github.io`. La clé reste dans le processus Node et sert à l’authentification auprès d’Anthropic. Il n’y a aucun appel de composition automatique pendant le set. Ferme le pont avec **Ctrl + C**. Il s’arrête après huit heures d’inactivité.
 

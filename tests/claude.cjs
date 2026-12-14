@@ -103,6 +103,24 @@ const send = global.fetch;
     await action('clDiag');
     assert.match(await p.textContent('#clReport'), /6 contrôles réussis/);
     assert.deepEqual(JSON.parse(await p.inputValue('#agentScore')), plan);
+    // A rejected model proposal must not produce false negatives for
+    // compilation, audio automation or handoff. Force this case without a key.
+    let observed;
+    await p.route('**/score', async (route) => {
+      const request = route.request().postDataJSON();
+      if (request.kind === 'review') observed = request.results;
+      await route.fulfill({ json: { text: request.kind === 'scenario' ? '{}' : 'Plan témoin.' } });
+    });
+    await action('clDiag');
+    assert.deepEqual(observed, {
+      plan: false,
+      compilation: true,
+      alternance: true,
+      fondu: true,
+      sortie: true,
+      interface: true
+    });
+    assert.match(await p.textContent('#clReport'), /plan témoin[\s\S]*5 contrôles réussis/);
     assert.equal(calls.length, 6);
     assert(!calls.some((x) => x.includes('EssaiPrivé')));
     assert(!(await p.evaluate(() => JSON.stringify(localStorage))).includes(fake));
