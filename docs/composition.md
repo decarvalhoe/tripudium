@@ -11,6 +11,21 @@ Ce guide réunit les procédés relevés dans la documentation, les bibliothèqu
 5. Essaie **Espace** pour ménager des silences, **Pression** pour renforcer les relances ou **Récit** pour faire voyager le thème. **Aérer**, **Rappel** et **Relance** demandent une intervention sur la prochaine phrase disponible. Pendant un passage A/B, la transition reste prioritaire. Les commandes **−**, **+** et **Avancer** restent disponibles dans la bande de mix.
 6. Pour improviser avec l’agent, écris sur A ou sur B, puis clique sur **Évaluer A** ou **Évaluer B**. Pour prendre tout le mix, utilise **Reprendre**, **M** hors du code ou **BEAT SYNC**. La lecture continue. **Relancer** ou **Maj + M** hors du code redonne le mix à l’agent.
 
+### Prises de code
+
+**Prises** se trouve à côté de **REC** et dans **☰ → Prises de code**. **REC** sert à enregistrer le master en audio. **Prises** garde les programmes qui ont effectivement atteint le transport, y compris tes modifications validées. Les brouillons et les propositions encore en attente sont exclus.
+
+1. Choisis **Enregistrer le live** puis démarre le transport. Si le set tourne déjà, la capture inclut la mesure en cours. Tu peux continuer à coder. La prise s’achève par **Finir le live** ou à l’arrêt du transport. Attends le message de sauvegarde avant de quitter la page.
+2. Pour isoler un titre du set automatique, choisis **Garder ce titre** pendant qu’il domine le mix. Le nom et la platine sont indiqués. Les 288 dernières mesures de cette lecture restent en mémoire vive pour retrouver son début disponible. L’enregistrement suit le titre jusqu’à sa sortie, y compris sa fin sous l’autre platine. **Finir le titre** le coupe plus tôt. Le fader et l’égalisation de la platine sont remis au neutre pour l’écouter seul. Tu peux garder le titre et le live entier en parallèle.
+3. À l’arrêt, sélectionne une prise et clique sur **Rejouer**. Le menu **Départ** apparaît quand la prise comporte plusieurs chapitres, aux changements de titre ou de platine dominante. **Arrêter** retrouve tes deux programmes et leur balance d’origine. Pour improviser à partir de la prise, appuie sur **M** hors de l’éditeur ou sur **Prises → Reprendre la main**. La lecture automatique de la prise s’arrête, la musique continue et le code redevient éditable.
+4. Renomme la prise et **exporte le fichier .tripu** pour l’archiver hors du navigateur. **Importer une prise** crée une nouvelle entrée. **Code .txt** déroule les changements de code annotés par mesure. Le texte peut contenir tes propres commentaires. Seul le fichier .tripu conserve la chronologie du mix pour la relecture.
+
+La bibliothèque est locale à ce navigateur et à cette adresse. Elle survit à une fermeture normale avec IndexedDB. Si le stockage est bloqué ou plein, exporte immédiatement les entrées marquées **Temporaire**. Une prise enregistrée explicitement pendant l’entraînement reste dans la bibliothèque. Vider les données du site peut la supprimer.
+
+Le fichier contient un dictionnaire des programmes distincts, la position dans les motifs, les changements de tempo, les réglages des pistes, les fondus, les filtres, les égaliseurs et les réglages du master. Les gestes sont relevés jusqu’à 32 fois par mesure. La dernière mesure est conservée entière. Le navigateur compresse ce fichier en gzip quand il le permet. La relecture consomme zéro jeton IA. Ni les appels aux modèles, ni leurs consignes, ni les identifiants de connexion ne sont enregistrés.
+
+L’application synthétise de nouveau la musique avec le moteur et les instruments disponibles. Une réverbération commencée avant un chapitre, les gestes très rapides et les variations du moteur peuvent donner un rendu différent. Le volume d’écoute et la préécoute restent à ta main. Les fichiers musicaux, le micro et les samples chargés à la main ne sont pas incorporés. Recharge tes samples sur les mêmes voix et les mêmes platines. Le set hybride avec des disques externes ne peut pas être capturé dans ce format.
+
 ### L’agent écoute les titres avant de les jouer
 
 À l’ouverture de la scène, l’agent rend quatre mesures en silence pour comparer les timbres, les attaques et l’harmonie aux derniers titres joués. Il évalue jusqu’à six candidats pour București et quatre pour les autres niches. Une proposition peut changer tant qu’elle est assez loin de son entrée. Une piste déjà préparée, modifiée par le DJ ou confiée à Claude reste en place.
@@ -48,6 +63,16 @@ Pour chaque phrase de huit mesures, l’IA peut demander une réponse rythmique,
 La lecture suit toujours l’horloge du navigateur. Les opérations réseau n’entrent jamais dans le calcul des notes à l’instant de leur lecture. Une consigne trop tardive est ignorée. Une réponse invalide ou une coupure laisse le moteur autonome prendre le relais. Le modèle choisi est sollicité à nouveau sur des phrases ultérieures, avec un délai en cas d’échec. Aucune bascule automatique vers un service payant.
 
 **Revenir en autonome** arrête les nouvelles demandes en conservant le set. **M**, le bouton **Reprendre** ou la commande de reprise de la FLX4 rendent les platines au DJ. **Maj + M** repart en autonome. Un rechargement n’active jamais à lui seul une direction externe.
+
+#### Envoyer une consigne pendant le set
+
+En direction continue **Ollama** ou **Claude**, une barre s’affiche au-dessus des deux éditeurs dans **Composition**. Écris jusqu’à 240 caractères puis appuie sur **Entrée** ou **Envoyer**. Par exemple, « Une respiration, puis la basse, puis une relance rythmique ». Le statut indique la première mesure prévue et le geste proposé. Survole-le pour lire le plan.
+
+- **1 plan** transmet la consigne pour trois phrases disponibles de huit mesures. Lorsque le modèle a proposé un plan exploitable, la consigne cesse d’être transmise.
+- **En continu** joint la consigne aux plans suivants et aux prochaines compositions de thèmes de Claude. Une nouvelle consigne remplace la précédente. **Effacer** retire la consigne et les gestes encore en attente. La musique déjà engagée continue.
+- Pendant une demande, tu peux envoyer une correction. La réponse dépassée est ignorée et seule ta dernière indication est traitée au prochain tour. Les transitions, tes lignes protégées et tes commandes manuelles restent prioritaires. Les modèles proposent des gestes musicaux parmi ceux du moteur. Pour garder une ligne à l’identique, protège-la dans le code.
+
+Le texte part seulement vers le directeur actif. Avec Ollama, il est traité sur le poste du relais. Avec Claude, il est envoyé à Anthropic et la demande peut être facturée, même si tu changes ensuite d’avis. Les appels ponctuels aux thèmes de Claude conservent leur budget et ne déclenchent pas la barre de direction continue. La consigne disparaît à l’arrêt, à la reprise manuelle ou au changement de modèle. Si le studio indique **Actualise le relais Ollama**, remplace le relais local après ton set, relance-le et redemande la liste des modèles.
 
 #### Connecter Ollama depuis GitHub Pages
 

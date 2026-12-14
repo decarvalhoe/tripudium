@@ -51,6 +51,7 @@ Le partage ne joint ni code personnel, ni fichiers audio, ni mémoire DJ, ni cl�
 - **Agent → Autonome** confie la musique au moteur du navigateur. Le studio démarre dans ce mode.
 - **Agent → IA locale** utilise le modèle de conversation de ton choix dans Ollama sur ce poste. Lance `node src/ollama.cjs`, puis **Voir les modèles** et **Activer en continu**. Depuis le site publié, tu peux aussi [télécharger le relais seul](https://decarvalhoe.github.io/tripudium/src/ollama.cjs).
 - **Agent → Claude** propose 1, 4 ou 8 appels pour les thèmes, ou une direction continue sans plafond de demandes par set. Chaque génération peut être facturée. Le [guide de direction artistique](docs/composition.md#direction-artistique-du-set) explique la connexion, le mode `--live` du pont et la reprise manuelle.
+- **Consigne IA** apparaît au-dessus du code pendant la direction continue avec Ollama ou Claude. Écris « Une respiration, puis la basse, puis une relance rythmique » et valide avec Entrée. **1 plan** guide trois phrases de huit mesures. **En continu** garde la consigne jusqu’à son remplacement, son effacement ou la fin de la direction IA.
 - **Agent → Mémoire des refus** regroupe les retraits de lignes, les gestes et les thèmes rejetés. Tu peux préciser la raison, oublier un choix ou effacer les refus de cette niche.
 
 [Guide du set continu et des commandes de scène](docs/composition.md#jouer-un-set-continu) · [Instruments et commande `sound`](docs/timbres.md) · [București : une intention par titre](docs/rominimal.md)
@@ -58,6 +59,17 @@ Le partage ne joint ni code personnel, ni fichiers audio, ni mémoire DJ, ni cl�
 La banque intégrée réunit 162 prises de la [Versilian Community Sample Library](https://github.com/sgossner/VCSL) sous CC0. Les prises, regroupées en 24 sons, se combinent avec quarante timbres de synthèse et les voix d’origine.
 
 Dans **București**, chaque titre part d’une intention : une sensibilité de la scène parmi huit, un geste de basse, une signature, une salle, une matière de fond et un événement rare. Survole la ligne des sons pour la lire. Le [document de la niche](docs/rominimal.md) réunit la recherche, les mesures et les réglages `space`, `grain`, `heat`, `drift`, `dip`, `sway`, `vary` et `crush`. Avant de jouer un titre, l’agent en écoute quatre mesures hors ligne : il règle son niveau et la place de chaque piste, et choisit parmi plusieurs candidats celui qui sonne le plus loin des titres précédents. Ce choix à l’oreille vaut pour toutes les niches.
+
+## Garder les morceaux en code
+
+**Prises** dans la barre du haut ouvre la bibliothèque de ce navigateur. Sur mobile, passe par **☰ → Prises de code**.
+
+- **Enregistrer le live** arme A et B avant le départ ou inclut la mesure en cours. **Finir le live** ou l’arrêt du transport sauvegarde la prise.
+- **Garder ce titre** isole la platine dominante en set automatique. Tu peux le décider après avoir entendu le début. Tripudium poursuit la capture jusqu’à la sortie du titre.
+- À l’arrêt, choisis une prise, éventuellement un chapitre, puis **Rejouer**. Le moteur audio relit le code et les gestes du mix sans demander de génération. **M** hors du code te rend les platines. **Arrêter** pendant la relecture retrouve le studio de départ.
+- Pour garder une copie ou changer de poste, utilise **Exporter .tripu** puis **Importer une prise**. **Code .txt** permet de consulter les changements dans un éditeur.
+
+La prise concerne les platines en mode Code. Les samples personnels et les sources audio externes restent sur leur poste. [Détails et limites de la relecture](docs/composition.md#prises-de-code).
 
 ## Banques de morceaux locaux
 

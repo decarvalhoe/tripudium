@@ -7061,6 +7061,67 @@ html[data-da] #liveState strong::after {
 #memoryMsg:empty {display:none}
 
 /* Public links */
+#takes { display:flex; flex:none; gap:6px; color:#a1e3e2; padding-inline:10px; }
+#takes[data-mode=record], #takeRoll[data-record], #takeTrack[data-record] { color:#ffdcd6; background:#4c2023; border-color:#da7666; }
+#takes[data-mode=play] { color:var(--a); border-color:var(--a); }
+#takeDesk { width:min(565px,96vw); }
+#takeDesk .body { padding:16px; }
+#takeDesk [hidden], #takeDesk [hidden].takeRow { display:none!important; }
+#takeDesk p { font-size:13px; line-height:1.5; color:#c0ccda; margin:8px 0 12px; }
+#takeDesk small { display:block; color:#acccd3; margin-top:9px; font-size:12px; line-height:1.4; }
+#takeDesk .takeRow { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+#takeDesk .takeHead { justify-content:space-between; margin-top:16px; }
+#takeDesk .takeHero { padding:14px; border:1px solid #33595a; background:#102124; border-radius:9px; }
+#takeState { color:#90e7e0; }
+#takeCount { font:12px var(--mono); color:#d5ecea; margin-left:auto; }
+#takeDesk #takeAlert { color:#ffcd90; }
+#takeAlert:empty { display:none; }
+#takeShelf { display:grid; gap:4px; max-height:22vh; overflow:auto; margin:11px 0; font-size:13px; color:#bdc9d4; }
+#takeShelf button { width:100%; height:auto; padding:9px; justify-content:space-between; flex-wrap:wrap; min-width:0; gap:4px; text-align:left; }
+#takeShelf b { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:550; }
+#takeShelf button span { font:11px var(--mono); color:#b8c9d3; }
+#takeShelf button[aria-pressed=true] { border-color:#539c98; background:#1c3938; color:#c4fffb; }
+#takeDetail .takeRow { margin:9px 0; }
+#takeDesk #takeName { flex:1; min-width:110px; }
+#takeDesk #takeDelete { margin-left:auto; color:#ffb59e; }
+#takeFrom { margin-top:9px; display:flex; align-items:center; gap:8px; font-size:13px; }
+#takeFrom select { flex:1; min-width:0; }
+#takeDesk summary { cursor:pointer; color:#a5dadd; font-size:13px; }
+#takeDesk details { margin-top:14px; }
+@media (max-width:1280px) {
+ #takes span { display:none; }
+ #takes { padding:0; width:32px; }
+}
+@media (max-width:880px) { #takes { display:none; } }
+#aiLive { flex:none; display:flex; align-items:center; gap:6px; padding:4px 10px 7px; background:#142429; }
+#aiLive[hidden] { display:none; }
+#aiLive input { min-width:40px; flex:1; width:100%; padding:5px 8px; font-size:13px; height:30px; }
+#aiLive button, #aiLive select { font-size:12px; height:30px; padding:0 8px; min-width:0; }
+#aiLive label { font-size:12px; color:#90e7e0; font-weight:600; }
+#aiLive #aiReport { font-size:11px; color:#b8d7df; max-width:min(27%,260px); text-overflow:ellipsis; white-space:nowrap; overflow:hidden; }
+@container module (max-width:710px) {
+ #aiLive label, #aiLive #aiReport:empty {display:none;}
+ #aiLive { flex-wrap:wrap; gap:4px; padding:4px 6px; }
+ #aiLive #aiReport { order:5; width:100%; max-width:100%; }
+ #aiLive button, #aiLive select { padding-inline:5px; font-size:11px; }
+}
+
+#aiLive input,#takeDesk #takeName { background:#10161c; border:1px solid #405159; color:#e6f2f7; border-radius:5px; padding-inline:9px; }
+#aiLive input::placeholder { color:#9fb4bf; opacity:1; }
+#aiLive input:focus,#takeDesk #takeName:focus { outline:1px solid #78d8d0; outline-offset:0; }
+#takeDesk #takeSamples { color:#f0d49b; }
+#aiLive #aiReport { font-variant-numeric:tabular-nums; }
+@container module (max-width:710px) {
+ #aiLive #aiReport::before { content:attr(data-via) " · "; font-weight:600; color:#90e7e0; }
+}
+@container module (max-width:475px) {
+ #aiLive input { flex-basis:100%; }
+ #aiLive #aiReport { flex:1; min-width:65px; text-align:left; }
+}
+
+
+#takeSession[data-capturing]::after { content:'●'; color:#ff7f79; margin-left:auto; }
+@media (max-width:880px) { #menu[data-capturing] { box-shadow:inset 0 -3px #ff7f79; } }
 #shareStudio { gap: 6px; padding-inline: 10px; flex: none; color: var(--a); }
 #shareDlg { width: min(514px, calc(100% - 24px)); }
 #shareDlg [hidden], #sharedNotice[hidden] { display: none; }
@@ -7222,6 +7283,7 @@ body:has(#firstMix:not([hidden])) .tourTarget {
   </div>
   <div class="toolbar">
     <button id="rec" aria-label="Enregistrer le master" title="Enregistrer le master stéréo" aria-pressed="false"><span class="dot"></span>REC</button>
+    <button id="takes" title="Prises de code · A + B" aria-label="Prises de code" aria-haspopup="dialog" aria-controls="takeDesk"><i data-i="code"></i><span>Prises</span></button>
     <button id="outs" aria-label="Sorties vidéo" title="Configurer les sorties vidéo"><i data-i="display"></i><span>Sorties</span><b class="dot" hidden></b></button>
     <button id="shareStudio" title="Partager Tripudium" aria-label="Partager Tripudium" aria-haspopup="dialog" aria-controls="shareDlg"><i data-i="share"></i><span>Partager</span></button>
     <div class="sep"></div>
@@ -7354,6 +7416,16 @@ body:has(#firstMix:not([hidden])) .tourTarget {
      <button id="lcFocus" title="Agrandir le code et la partition" aria-label="Vue scène du code"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M12 3v14M5 8l2 2-2 2M8 12h2"/></svg><span>Scène</span></button>
      <button id="lcAgent" title="Autonome, IA locale ou Claude" aria-label="Options de l’agent"><i data-i="spark"></i><span>Agent</span></button>
     </div>
+    <form id="aiLive" hidden autocomplete="off">
+     <label for="aiHint" id="aiLabel">Consigne IA</label>
+     <input id="aiHint" aria-label="Consigne musicale à l’IA" maxlength="240" placeholder="Garde la basse, espace les accords…" autocomplete="off" enterkeyhint="send">
+     <select id="aiScope" aria-label="Durée de la consigne" title="Un plan de trois phrases ou jusqu’à l’effacement">
+      <option value="once">1 plan</option><option value="stay">En continu</option>
+     </select>
+     <button class="go" type="submit" id="aiSend">Envoyer</button>
+     <button type="button" id="aiClear" title="Retirer la consigne et les propositions en attente">Effacer</button>
+     <span role="status" id="aiReport"></span>
+    </form>
     <div id="lcWork">
      <div id="lcSource">
      <div id="duoPanes">
@@ -7563,10 +7635,45 @@ body:has(#firstMix:not([hidden])) .tourTarget {
   <div id="shareOffline" hidden><a href="./index.html" download="Tripudium.html"><i data-i="download"></i>Télécharger le studio pour jouer hors ligne</a></div>
  </div>
 </dialog>
+<dialog id="takeDesk" data-title="Prises de code">
+ <div class="body">
+  <div class="takeHero">
+   <div class="takeRow"><strong id="takeState">Code A + B</strong><span id="takeCount"></span></div>
+   <p id="takeGuide">Garde les deux platines et leur mix, sans piste audio. La relecture ne sollicite aucune IA.</p>
+   <div class="takeRow">
+    <button id="takeRoll" class="go">Enregistrer le live</button>
+    <button id="takeTrack">Garder ce titre</button>
+    <button id="takeResume" class="go" hidden>Reprendre la main</button>
+    <button id="takeStop" hidden>Arrêter la relecture</button>
+   </div>
+   <small id="takeFocus"></small>
+  </div>
+  <div class="takeRow takeHead"><b>Sur ce navigateur</b><button id="takeLoad">Importer une prise</button><input type="file" id="takeFile" hidden accept=".tripu,.gz,.json"></div>
+  <p id="takeAlert" role="status"></p>
+  <div id="takeShelf" aria-label="Prises enregistrées"></div>
+  <div id="takeDetail" hidden>
+   <p id="takeSamples" hidden>Des samples personnels étaient chargés. Recharge-les sur les mêmes voix pour retrouver les timbres.</p>
+   <div class="takeRow"><input id="takeName" aria-label="Nom de la prise" maxlength="80"><button id="takeRename">Renommer</button></div>
+   <div class="takeRow">
+    <button id="takeListen" class="go"><i data-i="play"></i>Rejouer</button>
+    <button id="takeExport">Exporter .tripu</button>
+    <button id="takeText">Code .txt</button>
+    <button id="takeDelete">Supprimer</button>
+   </div>
+   <p id="takeConfirm" hidden>Effacer cette prise de ce navigateur ? <button id="takeYes">Confirmer</button> <button id="takeNo">Annuler</button></p>
+   <label id="takeFrom">Départ<select id="takeChapters" aria-label="Début de la relecture"></select></label>
+  </div>
+  <details><summary>Ce que contient une prise</summary><p>Le live conserve les programmes A et B, leur position dans les motifs, le tempo, les niveaux, les égaliseurs et les fondus. Les codes sont relevés à la mesure. Les mouvements du mix sont échantillonnés 32 fois par mesure. La dernière mesure est gardée entière.</p>
+  <p>« Garder ce titre » isole la platine dominante du set automatique, depuis son début disponible jusqu’à sa sortie. Les 288 dernières mesures jouées restent en mémoire vive jusqu’à l’arrêt.</p>
+  <p>Les disques, le micro et les samples personnels restent hors du fichier. Recharge tes samples sur les mêmes voix. L’export .tripu est portable. Le texte contient le code de chaque changement, commentaires compris. Le volume d’écoute reste à ta main.</p></details>
+  <div class="actions"><button data-close>Retour au live</button></div>
+ </div>
+</dialog>
 <dialog id="session" data-title="Session">
  <div class="body">
   <button id="sessionLeave" hidden>Quitter l’entraînement</button>
   <a class="tourReplay" href="?tuto=1" target="_blank" rel="noopener noreferrer"><i data-i="spark"></i>Tutoriel du premier mix ↗</a>
+  <button id="takeSession"><i data-i="code"></i>Prises de code</button>
   <p id="sessionInfo">La session conserve les surfaces, les deux platines, le brouillon, les scènes, les affectations MIDI et les réglages vidéo. Exporte un fichier avant de changer de poste.</p>
   <div class="actions">
    <button id="import"><i data-i="upload"></i>Importer</button><input type="file" id="file" accept=".json,application/json" hidden>
@@ -7814,6 +7921,7 @@ body:has(#firstMix:not([hidden])) .tourTarget {
    </div>
    <div id="localPane" hidden>
      <p>Ollama dirige les prochaines phrases de huit mesures. Le son continue si le modèle prend du retard.</p>
+     <p>En jeu, écris une consigne dans Composition. Elle guide les trois prochaines phrases disponibles ou reste active en continu. Seul le modèle de ce poste la reçoit.</p>
      <div class="lcForm"><button id="localList">Voir les modèles</button><select id="localModel" aria-label="Modèle Ollama" disabled><option>Non connecté</option></select></div>
      <div class="lcForm"><button class="go" id="localStart" disabled>Activer en continu</button></div>
      <p id="localMsg" role="status">Lance Ollama et le relais sur cet ordinateur. Autorise le réseau local si Chrome le demande.</p>
@@ -7822,6 +7930,7 @@ body:has(#firstMix:not([hidden])) .tourTarget {
    </div>
    <div id="cloudPane" hidden>
      <p>Claude peut écrire les thèmes des prochains titres et, en continu, diriger les variations du set. Chaque demande peut être facturée par Anthropic.</p>
+     <p>En direction continue, tu peux envoyer une consigne depuis Composition. Elle part chez Anthropic avec le plan suivant. En continu, elle guide aussi les prochains thèmes.</p>
      <div class="lcForm"><select id="lcBridge" aria-label="Pont Claude"><option value="default">Pont Tripudium · par défaut</option><option value="duo">Pont Tripudium Duo · 17852</option></select><button id="lcConnect">Voir les modèles</button></div>
      <div class="lcForm"><select id="lcModel" aria-label="Modèle Claude" disabled><option>Non connecté</option></select>
        <select id="lcLimit" aria-label="Nombre d’appels Claude"><option value="1">1 appel</option><option value="4">4 appels max.</option><option value="8">8 appels max.</option><option value="live">Continu · sans plafond</option></select>
@@ -7833,7 +7942,7 @@ body:has(#firstMix:not([hidden])) .tourTarget {
      <p>Ctrl + Entrée garde tes lignes. Le bouton − retire une voix. Donne ta raison dans Mémoire, maintenant ou plus tard. Tes mouvements de mix restent prioritaires. Hors du code, M reprend la main et arrête les demandes. Maj + M relance en autonome.</p>
      <p>L’IA reçoit les paramètres musicaux, les catégories de refus et, pour les thèmes, un motif généré. L’audio, les fichiers, le code édité et les notes personnelles restent sur le poste. La clé Claude reste dans le pont.</p>
    </details>
-   <div id="lcManualActions"><button id="lcSoundsAlt">Sons</button><button id="lcSnapshot">Exporter la phrase</button><button id="lcDeskStop" hidden>Quitter le set continu</button></div>
+   <div id="lcManualActions"><button id="lcSoundsAlt">Sons</button><button id="takeAgent">Prises de code</button><button id="lcSnapshot">Exporter la phrase</button><button id="lcDeskStop" hidden>Quitter le set continu</button></div>
    <div class="actions"><button data-close>Retour au code</button></div>
  </div>
 </dialog>
@@ -15949,12 +16058,806 @@ function commitB(data) {
   refreshStudio(true);
   saveSoon();
 }
+// Capture the heard score, never the proposed lookahead or the audio buffers.
+// A row holds [A, phaseA, B, phaseB, mixer, changes, title, dominant deck].
+// Identical programs share one dictionary entry. Control changes are sparse.
+const codeTakes = (() => {
+  const kind = 'tripudium.code',
+    steps = 32,
+    limit = 32768,
+    maxBytes = 48 * 1024 * 1024;
+  const strip = ['db', 'mute', 'solo', ...Object.keys(trackLimits)],
+    channels = ['on', ...Object.keys(deckLimits)],
+    masters = Object.keys(masterLimits);
+  const baseCount = 1 + channels.length * 2 + masters.length;
+  const table = new Map(),
+    ring = [];
+  let rolling = null,
+    one = null,
+    player = null,
+    lastTick = -1,
+    session = null,
+    selectedId = null,
+    loading = 0,
+    busy = false,
+    db,
+    ready = false;
+  const current = () => table.get(selectedId);
+  const tell = msg => {
+    $('takeAlert').textContent = msg;
+  };
+  const fail = () => {
+    throw Error('Prise invalide ou trop volumineuse.');
+  };
+  const check = test => {
+    if (!test) fail();
+  };
+  const label = () =>
+    new Date().toLocaleString('fr-CH', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+  const clipName = text =>
+    String(text || 'Live')
+      .trim()
+      .slice(0, 80);
+  const clean = name => name.replace(/[^\p{Letter}\p{Number} _.-]/gu, '-').slice(0, 78) || 'Tripudium';
+  const size = n =>
+    n < 1024 ? n + ' o' : n < 1048576 ? (n / 1024).toFixed(1) + ' ko' : (n / 1048576).toFixed(2) + ' Mo';
+  const time = s => Math.floor(s / 60) + ' min ' + String(Math.floor(s % 60)).padStart(2, '0') + ' s';
+  const bit = n => +!!n;
+  const q = n => (typeof n === 'boolean' ? bit(n) : Math.round(n * 10000) / 10000);
+  const empty = freshMix();
+  const num = (v, a, b) => Number.isFinite(v) && v >= a && v <= b;
+  const integer = (v, a, b) => Number.isInteger(v) && v >= a && v <= b;
+  function vector() {
+    const v = [q(cross)];
+    for (const i of [0, 1]) {
+      const f = consoleMix[i];
+      for (const k of channels) v.push(q(f[k]));
+    }
+    for (const k of masters) v.push(q(sound[k]));
+    for (const i of [0, 1]) {
+      const D = onDeck(i),
+        M = i ? deckB.mix : mix;
+      for (const voice of D.P.v) {
+        const fields = M[voice.name] || empty;
+        for (const k of strip)
+          v.push(
+            k === 'mute' ? bit(fields.mute || voice.mute || duo.silenced(D.P, voice.name)) : q(fields[k] ?? empty[k])
+          );
+      }
+    }
+    return v;
+  }
+  function changed(frame, tick, values) {
+    const prev = frame.last,
+      change = [tick];
+    if (prev.length !== values.length) return;
+    for (let j = 0; j < prev.length; j++) if (prev[j] !== values[j]) change.push(j, values[j]);
+    if (change.length > 1) {
+      frame.row[5].push(change);
+      frame.last = values;
+    }
+  }
+  function capture(c) {
+    const side = masterSide(),
+      entry = onDeck(side).origin;
+    const title = entry?.recipe ? titleOf(entry.recipe) : side ? deckB.name : scenes[selected]?.name;
+    const start = D => Math.max(0, c - (D.P.offset || 0));
+    const v = vector();
+    const row = [live.code, start(live), deckB.code, start(deckB), v, [], clipName(title || names[side]), side];
+    return {
+      row,
+      last: v,
+      c,
+      origin: [live.origin, deckB.origin].map(e => e?.start),
+      samples: kits.some(m => m.size > 0)
+    };
+  }
+  // Extract the dominant track from a set without baking the A/B crossfade into it.
+  function isolate(frame, i, title) {
+    const r = frame.row,
+      offset = i * 2;
+    const first = baseCount,
+      last = r[4].length;
+    const split = first + frame.countA * strip.length;
+    function solo(v) {
+      const own = v.slice(i ? split : first, i ? last : split);
+      const out = [i];
+      for (const side of [0, 1]) {
+        const d = newDeck(side === i);
+        for (const k of channels) out.push(q(d[k]));
+      }
+      return [...out, ...v.slice(first - masters.length, first), ...own, ...own];
+    }
+    const values = r[4].slice(),
+      init = solo(values);
+    const part = {
+      row: [r[offset], r[offset + 1], r[offset], r[offset + 1], init, [], title, i],
+      last: init,
+      samples: frame.samples
+    };
+    for (const d of r[5]) {
+      for (let j = 1; j < d.length; j += 2) values[d[j]] = d[j + 1];
+      changed(part, d[0], solo(values));
+    }
+    return part;
+  }
+  function pack(frames, title, solo = null) {
+    const codes = [],
+      dictionary = new Map(),
+      bars = [];
+    let samples = false;
+    const id = code => {
+      if (!dictionary.has(code)) {
+        dictionary.set(code, codes.length);
+        codes.push(code);
+      }
+      return dictionary.get(code);
+    };
+    for (const frame of frames) {
+      const r = (solo == null ? frame : isolate(frame, solo, title)).row;
+      bars.push([id(r[0]), r[1], id(r[2]), r[3], r[4], r[5].slice(), r[6], r[7]]);
+      samples ||= frame.samples;
+    }
+    return { kind, version: 1, steps, codes, bars, samples };
+  }
+  const mixBounds = [
+    [0, 1],
+    ...[0, 1].flatMap(() => [[0, 1], ...Object.values(deckLimits)]),
+    ...Object.values(masterLimits)
+  ];
+  const stripBounds = [[-96, 12], [0, 1], [0, 1], ...Object.values(trackLimits)];
+  function validValue(j, value) {
+    const k = (j - baseCount) % strip.length;
+    if (j === 1 || j === 1 + channels.length || (j >= baseCount && (k === 1 || k === 2)))
+      return value === 0 || value === 1;
+    if (j === baseCount - masters.length + masters.indexOf('time')) return [0.25, 0.5, 0.75, 1].includes(value);
+    const bounds = j < baseCount ? mixBounds[j] : stripBounds[k];
+    return bounds && num(value, ...bounds);
+  }
+  // Imported files are data. Validate IDs, dimensions, control ranges and all
+  // DSL programs before touching the audio context. Yield between short batches.
+  async function inspect(data) {
+    check(data?.kind === kind && data.version === 1 && data.steps === steps);
+    const { codes, bars } = data;
+    check(
+      Array.isArray(bars) &&
+        integer(bars.length, 1, limit) &&
+        Array.isArray(codes) &&
+        integer(codes.length, 1, 2 * bars.length)
+    );
+    const info = [],
+      chapters = [];
+    let seconds = 0,
+      until = performance.now() + 9;
+    for (const code of codes) {
+      check(typeof code === 'string' && code.length > 0 && code.length <= 32000);
+      const P = compile(code);
+      check(P.v.length <= 24 && num(P.bpm, 20, 400));
+      info.push([P.v.length, P.bpm]);
+      if (performance.now() > until) {
+        await nap(0);
+        until = performance.now() + 9;
+      }
+    }
+    let prev = null;
+    for (const [index, r] of bars.entries()) {
+      check(Array.isArray(r) && r.length === 8);
+      for (const j of [0, 2]) check(integer(r[j], 0, codes.length - 1) && integer(r[j + 1], 0, 10000000));
+      check(typeof r[6] === 'string' && r[6].length <= 80 && integer(r[7], 0, 1));
+      check(Array.isArray(r[4]) && r[4].length === baseCount + (info[r[0]][0] + info[r[2]][0]) * strip.length);
+      check(r[4].every((x, i) => validValue(i, x)));
+      check(Array.isArray(r[5]) && r[5].length < steps);
+      let tick = 0;
+      for (const change of r[5]) {
+        check(Array.isArray(change) && change.length % 2 === 1 && integer(change[0], tick + 1, steps - 1));
+        tick = change[0];
+        let slot = -1;
+        for (let j = 1; j < change.length; j += 2) {
+          check(integer(change[j], slot + 1, r[4].length - 1) && validValue(change[j], change[j + 1]));
+          slot = change[j];
+        }
+      }
+      if (!prev || prev[6] !== r[6] || prev[7] !== r[7]) chapters.push([index, r[6], r[7]]);
+      seconds += 240 / info[r[0]][1];
+      prev = r;
+      if (performance.now() > until) {
+        await nap(0);
+        until = performance.now() + 9;
+      }
+    }
+    return { chapters, seconds, bars: bars.length, programs: codes.length, samples: !!data.samples };
+  }
+  async function encode(data) {
+    const raw = new Blob([JSON.stringify(data)], { type: 'application/json' });
+    if (raw.size > maxBytes) throw Error('Prise trop longue. Fractionne le live.');
+    if (typeof CompressionStream !== 'function') return raw;
+    return new Response(raw.stream().pipeThrough(new CompressionStream('gzip'))).blob();
+  }
+  async function decode(blob) {
+    check(blob.size <= maxBytes);
+    const header = new Uint8Array(await blob.slice(0, 2).arrayBuffer());
+    let stream = blob.stream();
+    if (header[0] === 31 && header[1] === 139) stream = stream.pipeThrough(new DecompressionStream('gzip'));
+    const parts = [],
+      reader = stream.getReader();
+    let total = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if ((total += value.byteLength) > maxBytes) {
+        await reader.cancel();
+        fail();
+      }
+      parts.push(value);
+    }
+    return JSON.parse(await new Blob(parts).text());
+  }
+  function store() {
+    return (db ??= new Promise((ok, no) => {
+      const req = indexedDB.open('tripudium-code-takes', 1);
+      req.onupgradeneeded = () => req.result.createObjectStore('takes', { keyPath: 'id' });
+      req.onsuccess = () => ok(req.result);
+      req.onerror = req.onblocked = () => no(Error('Stockage bloqué'));
+    }));
+  }
+  async function request(method, arg) {
+    const database = await store();
+    return new Promise((ok, no) => {
+      const tx = database.transaction('takes', method === 'getAll' ? 'readonly' : 'readwrite');
+      const q = tx.objectStore('takes')[method](arg);
+      tx.oncomplete = () => ok(q.result);
+      tx.onabort = tx.onerror = () => no(Error('Stockage indisponible'));
+    });
+  }
+  async function persist(row) {
+    try {
+      await request('put', { ...row, temporary: false });
+      row.temporary = false;
+    } catch {
+      row.temporary = true;
+    }
+  }
+  async function save(data, name) {
+    loading++;
+    refresh();
+    try {
+      await nap(0);
+      const meta = await inspect(data);
+      const blob = await encode(data);
+      const row = {
+        ...meta,
+        blob,
+        name: clipName(name),
+        id: crypto.randomUUID?.() ?? Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-'),
+        date: Date.now()
+      };
+      await persist(row);
+      table.set(row.id, row);
+      select(row.id);
+      const note = row.temporary
+        ? 'Stockage indisponible · exporte la prise avant de fermer.'
+        : 'Prise enregistrée · ' + row.name + ' · ' + size(blob.size);
+      tell(note);
+      say(note, !!row.temporary);
+    } catch (e) {
+      const msg = 'Prise non enregistrée · ' + String(e.message).slice(0, 120);
+      tell(msg);
+      say(msg, true);
+    } finally {
+      loading--;
+      refresh();
+    }
+  }
+  function finishTrack() {
+    const t = one;
+    one = null;
+    if (t?.frames.length) save(pack(t.frames, t.title, t.side), t.title);
+    refresh();
+  }
+  function finishLive() {
+    const t = rolling;
+    rolling = null;
+    if (t?.length) save(pack(t, 'Live'), 'Live · ' + label());
+    refresh();
+  }
+  function listen(c) {
+    const tick = clamp(Math.floor((atBeat / 4 - c) * steps), 0, steps - 1);
+    const prev = ring.at(-1);
+    if (prev?.c !== c) {
+      if (one && (c >= one.until || !showRun?.active || onDeck(one.side).origin?.start !== one.from)) finishTrack();
+      const frame = capture(c);
+      frame.countA = live.P.v.length;
+      ring.push(frame);
+      if (ring.length > 288) ring.shift();
+      if (rolling) rolling.push(frame);
+      if (one) one.frames.push(frame);
+      lastTick = tick;
+      if (rolling?.length >= limit) {
+        finishLive();
+        rolling = [];
+      }
+      if (rolling || one || $('takeDesk').open) refresh();
+    } else if (tick > lastTick) {
+      lastTick = tick;
+      changed(prev, tick, vector());
+    }
+  }
+  function target() {
+    if (!playing || !mark || !showRun?.active || showRun.hybrid || !ring.length) return null;
+    const side = masterSide(),
+      e = onDeck(side).origin;
+    if (!e?.recipe || e.start > curBar) return null;
+    return {
+      side,
+      from: e.start,
+      until: e.start + (e.playBars ?? showRun.list.length),
+      title: clipName(titleOf(e.recipe))
+    };
+  }
+  function roll() {
+    if (player) return;
+    if (rolling) {
+      finishLive();
+      return;
+    }
+    if (crates.inUse() || showRun?.hybrid)
+      return tell(
+        'Passe sur les platines de code. Les disques externes ne peuvent pas être reproduits par une partition.'
+      );
+    rolling = ring.length ? [ring.at(-1)] : [];
+    tell('');
+    refresh();
+    $('takeDesk').close();
+    say(playing ? 'Prise de code en cours · A + B' : 'Prise de code armée · lance le live');
+  }
+  function keep() {
+    if (one) {
+      finishTrack();
+      return;
+    }
+    const t = target();
+    if (!t) return;
+    one = { ...t, frames: ring.filter(f => f.c >= t.from && f.origin[t.side] === t.from) };
+    tell('');
+    refresh();
+    $('takeDesk').close();
+    say('Titre en cours de capture · ' + t.title);
+  }
+
+  // Use the same scheduler, clock, routing and instruments as the live set.
+  // The original decks and drafts are parked until Stop. M keeps the heard phrase.
+  function controls(v) {
+    cross = v[0];
+    let index = 1;
+    for (const d of consoleMix) for (const k of channels) d[k] = k === 'on' ? !!v[index++] : v[index++];
+    for (const k of masters) sound[k] = v[index++];
+  }
+  function levels(v, P, start) {
+    const m = {};
+    for (const voice of P.v) {
+      const f = (m[voice.name] = {});
+      for (const k of strip) f[k] = k === 'mute' || k === 'solo' ? !!v[start++] : v[start++];
+    }
+    return m;
+  }
+  function pair(c) {
+    const p = player,
+      r = p.data.bars[c + p.from],
+      prev = c && p.data.bars[c + p.from - 1];
+    // Let a phrase continue through unchanged bars. The clock advances the
+    // pattern phase without resetting the editors or the audio buses.
+    if (
+      prev &&
+      plan &&
+      [0, 2].every(j => r[j] === prev[j] && r[j + 1] === prev[j + 1] + 1) &&
+      r[4].every((v, i) => i < baseCount || v === prev[4][i]) &&
+      !prev[5].some(d => d.some((v, i) => i % 2 && v >= baseCount))
+    )
+      return [null, null];
+    let pos = baseCount;
+    return [0, 2].map(j => {
+      const code = p.data.codes[r[j]],
+        P = compile(code);
+      P.offset = c - r[j + 1];
+      const data = {
+        take: true,
+        generated: true,
+        code,
+        P,
+        mix: levels(r[4], P, pos),
+        name: r[7] === j / 2 ? r[6] : 'Prise ' + names[j / 2]
+      };
+      pos += P.v.length * strip.length;
+      return data;
+    });
+  }
+  function replayTick(c) {
+    const p = player,
+      row = p.data.bars[p.from + c];
+    if (!row) return;
+    const fresh = p.c !== c;
+    if (fresh) {
+      p.c = c;
+      p.next = 0;
+      p.v = row[4].slice();
+    }
+    const tick = Math.floor((atBeat / 4 - c) * steps);
+    let consoleChanged = fresh,
+      strips = false;
+    while (row[5][p.next]?.[0] <= tick) {
+      const d = row[5][p.next++];
+      for (let i = 1; i < d.length; i += 2) {
+        const key = d[i];
+        p.v[key] = d[i + 1];
+        if (key < baseCount) consoleChanged = true;
+        else strips = true;
+      }
+    }
+    if (consoleChanged) {
+      const time = sound.time;
+      controls(p.v);
+      applySound();
+      if (fresh || time !== sound.time) syncEcho(R, live.P.bpm, R.x.currentTime);
+      if (fresh || R.x.currentTime - p.paint > 0.1) {
+        refreshFade();
+        p.paint = R.x.currentTime;
+      }
+    }
+    if (strips) {
+      mix = levels(p.v, live.P, baseCount);
+      deckB.mix = levels(p.v, deckB.P, baseCount + live.P.v.length * strip.length);
+      setGains(live.P, mix, R.x.currentTime);
+      setGains(deckB.P, deckB.mix, R.x.currentTime, false, R.other);
+    }
+    if (fresh) {
+      refresh();
+      say('Relecture · ' + row[6] + ' · ' + (c + 1) + ' / ' + p.length + ' mes. · M pour reprendre');
+    }
+  }
+  function tick() {
+    if (!playing || !mark) return;
+    if (player) {
+      replayTick(curBar);
+      if (curBar + 1 >= player.length && atBeat / 4 >= player.length) stop();
+      return;
+    }
+    if (crates.inUse() || showRun?.hybrid) {
+      if (rolling) finishLive();
+      if (one) finishTrack();
+      ring.length = 0;
+      return;
+    }
+    try {
+      listen(curBar);
+    } catch {
+      // Never let a storage or capture error interrupt the audio scheduler.
+      ring.length = 0;
+      if (rolling) finishLive();
+      if (one) finishTrack();
+      tell('Capture interrompue · le live continue.');
+      say($('takeAlert').textContent, true);
+      refresh();
+    }
+  }
+  function release(restore) {
+    if (!player) return false;
+    const orig = session;
+    player = null;
+    session = null;
+    if (restore) {
+      ({ live, deckB, mix, consoleMix, cross, sound, selected, scores, dirtyB, badB } = orig);
+      ta.value = orig.a;
+      tb.value = orig.b;
+      if (!locked) setVisual(orig.mode, orig.pal, false);
+    } else {
+      retractSetChanges();
+      say('Reprise manuelle · les phrases jouées restent sur A et B');
+    }
+    ta.readOnly = tb.readOnly = false;
+    pickup.clear();
+    paint();
+    updateState();
+    syncEditor(true);
+    refreshStudio(true);
+    renderMix();
+    renderScenes();
+    liveLab.refresh();
+    refresh();
+    return true;
+  }
+  function stopped() {
+    if (rolling) finishLive();
+    if (one) finishTrack();
+    ring.length = 0;
+    lastTick = -1;
+    release(true);
+    refresh();
+  }
+  async function replay() {
+    const row = current(),
+      from = +$('takeChapters').value;
+    if (!row || busy) return;
+    const allowed = () =>
+      !playing &&
+      !starting &&
+      !showRun &&
+      !auto &&
+      !crates.inUse() &&
+      !scratch.on &&
+      !pend &&
+      !queuedB &&
+      !rolling &&
+      !one;
+    if (!allowed()) return tell('Arrête le transport et repasse les deux platines en mode Code.');
+    busy = true;
+    refresh();
+    try {
+      const data = await decode(row.blob);
+      check(integer(from, 0, data.bars.length - 1));
+      await inspect(data);
+      if (!allowed() || row !== current() || !$('takeDesk').open) return;
+      if (ta.value !== live.code || dirtyB)
+        return tell('Évalue le brouillon ou garde-le dans un fichier avant la relecture.');
+      session = {
+        live,
+        deckB,
+        mix,
+        consoleMix,
+        cross,
+        sound,
+        selected,
+        scores,
+        dirtyB,
+        badB,
+        a: ta.value,
+        b: tb.value,
+        mode: vis.mode,
+        pal: vis.pal
+      };
+      player = { data, from, length: data.bars.length - from, c: -1, paint: -1 };
+      scores = [null, null];
+      consoleMix = consoleMix.map(v => ({ ...v }));
+      sound = { ...sound };
+      controls(data.bars[from][4]);
+      ta.readOnly = tb.readOnly = true;
+      $('takeDesk').close();
+      await play();
+      if (!starting && !playing) release(true);
+    } catch (e) {
+      release(true);
+      tell('Lecture impossible · ' + String(e.message).slice(0, 130));
+    } finally {
+      busy = false;
+      refresh();
+    }
+  }
+  function downloadable(row, extension) {
+    return 'Tripudium-' + clean(row.name) + extension;
+  }
+  async function textScore() {
+    const row = current();
+    if (!row) return;
+    try {
+      const { codes, bars } = await decode(row.blob);
+      const lines = ['// ' + row.name + ' · ' + bars.length + ' mesures · Tripudium'];
+      const prev = [null, null];
+      let length = 0;
+      for (const [c, r] of bars.entries())
+        for (const j of [0, 2]) {
+          const key = r[j] + '/' + (c - r[j + 1]),
+            side = j / 2;
+          if (prev[side] === key) continue;
+          prev[side] = key;
+          if (r[0] === r[2] && !r[4][1 + side * channels.length]) continue;
+          if ((length += codes[r[j]].length) > maxBytes) throw Error();
+          lines.push(
+            '',
+            '// ── Mesure ' + (c + 1) + ' · ' + names[side] + ' · cycle ' + (r[j + 1] + 1) + ' ──',
+            codes[r[j]]
+          );
+        }
+      download(new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' }), downloadable(row, '.txt'));
+    } catch {
+      tell('Écriture impossible.');
+    }
+  }
+  function select(id) {
+    selectedId = id;
+    const currentRow = current(),
+      box = $('takeShelf');
+    box.replaceChildren();
+    if (!table.size) box.textContent = 'Tes prises apparaîtront ici. Aucun audio stocké.';
+    for (const row of [...table.values()].sort((a, b) => b.date - a.date)) {
+      const b = document.createElement('button'),
+        title = document.createElement('b'),
+        meta = document.createElement('span');
+      title.textContent = row.name;
+      meta.textContent =
+        (row.temporary ? 'Temporaire · ' : '') +
+        time(row.seconds) +
+        ' · ' +
+        row.bars +
+        ' mes. · ' +
+        size(row.blob.size);
+      b.append(title, meta);
+      b.setAttribute('aria-pressed', String(row.id === id));
+      b.onclick = () => {
+        select(row.id);
+        tell(row.samples ? 'Samples personnels utilisés · recharge-les pour retrouver les timbres.' : '');
+      };
+      box.append(b);
+    }
+    $('takeDetail').hidden = !currentRow;
+    $('takeConfirm').hidden = true;
+    if (currentRow) {
+      $('takeName').value = currentRow.name;
+      $('takeSamples').hidden = !currentRow.samples;
+      const menu = $('takeChapters');
+      menu.replaceChildren(
+        ...currentRow.chapters.map(
+          ([i, title, side]) => new Option('Mes. ' + (i + 1) + ' · ' + names[side] + ' · ' + title, i)
+        )
+      );
+      $('takeFrom').hidden = menu.options.length < 2;
+    }
+    refresh();
+  }
+  function refresh() {
+    if (!ready) return;
+    const button = $('takes'),
+      mode = player ? 'play' : rolling || one ? 'record' : 'idle';
+    button.dataset.mode = mode;
+    $('menu').toggleAttribute('data-capturing', mode === 'record');
+    $('takeSession').toggleAttribute('data-capturing', mode === 'record');
+    const n = player ? Math.max(0, player.c + 1) : (rolling?.length ?? one?.frames.length ?? 0);
+    const caption = player ? 'Relecture' : mode === 'record' ? (n ? 'Prise en cours' : 'Prise armée') : 'Code A + B';
+    const length = player ? n + ' / ' + player.length + ' mes.' : n ? n + ' mes.' : loading ? 'Sauvegarde…' : '';
+    button.title = caption + ' · ' + (length || 'Prises de code');
+    button.querySelector('span').textContent = player ? 'Relecture' : mode === 'record' ? 'Code ●' : 'Prises';
+    $('takeState').textContent = caption;
+    $('takeCount').textContent = length;
+    $('takeRoll').textContent = rolling ? (n ? 'Finir le live' : 'Désarmer') : 'Enregistrer le live';
+    $('takeRoll').disabled = !!(loading && !rolling);
+    $('takeRoll').toggleAttribute('data-record', !!rolling);
+    $('takeTrack').textContent = one ? 'Finir le titre' : 'Garder ce titre';
+    $('takeTrack').toggleAttribute('data-record', !!one);
+    $('takeTrack').hidden = $('takeRoll').hidden = !!player;
+    $('takeResume').hidden = $('takeStop').hidden = !player;
+    $('takeResume').disabled = !playing || !mark;
+    const t = target();
+    $('takeTrack').disabled = !t && !one;
+    $('takeFocus').textContent = player
+      ? 'Arrêter restaure le studio. M reprend le code en cours sur les deux platines.'
+      : one
+        ? one.title + ' · sauvegarde à la sortie du titre'
+        : t
+          ? names[t.side] + ' · ' + t.title + ' · début inclus depuis la mesure ' + (Math.max(t.from, ring[0].c) + 1)
+          : !playing
+            ? 'Arme la prise avant de jouer. Le titre seul devient disponible pendant un set automatique.'
+            : 'La prise est sauvegardée lorsque tu arrêtes le transport.';
+    $('takeGuide').textContent = player
+      ? 'Lecture du code enregistré · aucun appel IA.'
+      : rolling
+        ? 'Les deux platines et le mix sont capturés. Tu peux aussi garder un titre isolé.'
+        : 'Garde les deux platines et leur mix, sans piste audio. La relecture ne sollicite aucune IA.';
+    $('takeListen').disabled = !!(playing || starting || rolling || one || busy || loading);
+    $('takeListen').textContent = playing ? 'Rejouer à l’arrêt' : 'Rejouer';
+    $('takeLoad').disabled = busy;
+  }
+  function open() {
+    if ($('session').open) $('session').close();
+    if ($('lcDesk').open) $('lcDesk').close();
+    refresh();
+    $('takeDesk').showModal();
+  }
+  async function init() {
+    ready = true;
+    addEventListener('beforeunload', e => {
+      if (loading || rolling?.length || one?.frames.length) {
+        e.preventDefault();
+        e.returnValue = true;
+      }
+    });
+    $('takes').onclick = $('takeSession').onclick = $('takeAgent').onclick = open;
+    $('takeRoll').onclick = roll;
+    $('takeTrack').onclick = keep;
+    $('takeListen').onclick = replay;
+    $('takeStop').onclick = () => {
+      if (player) stop();
+    };
+    $('takeResume').onclick = () => {
+      if (player && playing && mark) {
+        $('takeDesk').close();
+        takeControl('Relecture');
+      }
+    };
+    $('takeExport').onclick = () => {
+      const row = current();
+      if (row) download(row.blob, downloadable(row, '.tripu'));
+    };
+    $('takeText').onclick = textScore;
+    $('takeLoad').onclick = () => {
+      const f = $('takeFile');
+      f.value = '';
+      f.click();
+    };
+    $('takeFile').onchange = async () => {
+      const file = $('takeFile').files[0];
+      if (!file || busy) return;
+      busy = true;
+      refresh();
+      try {
+        const raw = await decode(file);
+        // Only keep fields used for playback, never opaque properties from imports.
+        const { kind, version, steps, codes, bars, samples } = raw;
+        await save(
+          { kind, version, steps, codes, bars, samples: !!samples },
+          file.name.replace(/^Tripudium-/, '').replace(/\.(tripu|json|gz)$/i, '')
+        );
+      } catch {
+        tell('Fichier de prise invalide. Tes enregistrements restent inchangés.');
+      } finally {
+        busy = false;
+        refresh();
+      }
+    };
+    $('takeRename').onclick = async () => {
+      const row = current(),
+        name = $('takeName').value.trim();
+      if (!row || !name) return;
+      row.name = clipName(name);
+      await persist(row);
+      select(row.id);
+      tell(row.temporary ? 'Renommage temporaire.' : 'Prise renommée.');
+    };
+    $('takeDelete').onclick = () => {
+      $('takeConfirm').hidden = false;
+    };
+    $('takeNo').onclick = () => {
+      $('takeConfirm').hidden = true;
+    };
+    $('takeYes').onclick = async () => {
+      const row = current();
+      if (!row || $('takeConfirm').hidden) return;
+      try {
+        if (!row.temporary) await request('delete', row.id);
+        table.delete(row.id);
+        select([...table.values()].sort((a, b) => b.date - a.date)[0]?.id);
+        tell('Prise supprimée.');
+      } catch {
+        tell('Suppression impossible.');
+      }
+    };
+    refresh();
+    try {
+      for (const row of await request('getAll')) table.set(row.id, row);
+    } catch {
+      tell('Bibliothèque temporaire · exporte les prises avant de fermer.');
+    }
+    select(selectedId ?? [...table.values()].sort((a, b) => b.date - a.date)[0]?.id);
+  }
+  return {
+    init,
+    open,
+    tick,
+    stopped,
+    pair,
+    release,
+    refresh,
+    get playing() {
+      return !!player;
+    },
+    ended: c => player && c >= player.length
+  };
+})();
+
 function makeBar(c, t) {
   let change = pend && c >= pend.target ? pend : null,
     changeB = queuedB && c >= queuedB.target ? queuedB : null;
   if (change) pend = null;
   if (changeB) queuedB = null;
-  if (isDirecting()) {
+  if (codeTakes.playing) [change, changeB] = codeTakes.pair(c);
+  else if (isDirecting()) {
     if (showRun.hybrid) hybrid.atBar(showRun, c, t);
     [change, changeB] = planSetBar(showRun, c);
   } else {
@@ -15962,8 +16865,8 @@ function makeBar(c, t) {
     if (auto) change = duo.freeBar(change, c);
     if (!changeB && !queuedB) changeB = advanceScore(1, c);
   }
-  if (change) change = layout(change);
-  if (changeB) changeB = layout(changeB);
+  if (change && !change.take) change = layout(change);
+  if (changeB && !changeB.take) changeB = layout(changeB);
   const data = change || plan?.data || live,
     dataB = changeB || plan?.dataB || deckB,
     P = data.P,
@@ -16040,6 +16943,7 @@ function schedule() {
   if (!plan && nextTime < now) nextTime = now + 0.02;
   advance(now - (R.x.outputLatency || 0));
   clockSet();
+  codeTakes.tick();
   if (!playing) return;
   const horizon = now + (document.hidden ? 1.25 : isDirecting() ? 0.21 : 0.135);
   // Skip missed hits after a long stall instead of playing a burst.
@@ -16055,16 +16959,16 @@ function schedule() {
         if (t < now - 0.022) continue;
         try {
           if (crates.muted(side)) continue;
-          if (side && !plan.dataB.arm && !consoleMix[1].on && !consoleMix[1].cue && !cueTrack[1]) continue;
+          if (side && !codeTakes.playing && !plan.dataB.arm && !consoleMix[1].on && !consoleMix[1].cue && !cueTrack[1]) continue;
           const unit = side ? R.other : R;
           const sources = hit(unit, P, V, e, Math.max(now + 0.002, t), plan.dur, barIndex + e.b, bus(V, unit));
-          if (sources) events.push({ t, V, e, side, agentSources: isDirecting() ? sources : null });
+          if (sources) events.push({ t, V, e, side, agentSources: isDirecting() || codeTakes.playing ? sources : null });
         } catch (err) {
           say('Note ignorée · ' + err.message, true);
         }
       }
     }
-    if (nextTime >= horizon) break;
+    if (nextTime >= horizon || codeTakes.ended(nextBar)) break;
     makeBar(nextBar, nextTime);
   }
 }
@@ -16100,7 +17004,7 @@ async function play(fileSide = null) {
   starting = true;
   const token = ++startToken;
   const text = ta.value;
-  const initial = isDirecting() ? -1 : (fileSide ?? crates.first());
+  const initial = isDirecting() || codeTakes.playing ? -1 : (fileSide ?? crates.first());
   if (initial < 0 && text !== live.code && !evaluate(text)) {
     starting = false;
     return;
@@ -16112,7 +17016,7 @@ async function play(fileSide = null) {
     const next = (R = mk(x));
     if (initial >= 0) crates.prime(next);
     await ready;
-    if (isDirecting() || live.P.v.some(v => v.sound) || deckB.P.v.some(v => v.sound)) await studioTones.ready;
+    if (codeTakes.playing || isDirecting() || live.P.v.some(v => v.sound) || deckB.P.v.some(v => v.sound)) await studioTones.ready;
     if (startToken !== token) return;
     await routeAudio(next);
     if (startToken !== token) return;
@@ -16144,6 +17048,7 @@ async function play(fileSide = null) {
       R = null;
       transport();
       stopSet();
+      if (codeTakes.playing) codeTakes.stopped();
       say('Audio indisponible · ' + e.message, true);
     }
   }
@@ -16205,6 +17110,7 @@ function stop(panic = false) {
     releaseInput();
     scores = [null, null];
   }
+  codeTakes.stopped();
   paint();
   transport();
   updateState();
@@ -16903,7 +17809,7 @@ $('pre').onchange = e => {
 function hotkey(e) {
   if (e.defaultPrevented || e.repeat || e.isComposing) return;
   if (
-    isDirecting() &&
+    (isDirecting() || codeTakes.playing) &&
     !e.ctrlKey &&
     !e.metaKey &&
     !e.altKey &&
@@ -19635,7 +20541,7 @@ function snapshot() {
   };
 }
 function saveNow() {
-  if (!canSave || !ownsStudio()) return;
+  if (codeTakes.playing || !canSave || !ownsStudio()) return;
   clearTimeout(saveTimer);
   try {
     localStorage.setItem(SESSION_KEY, JSON.stringify(snapshot()));
@@ -19644,7 +20550,7 @@ function saveNow() {
   }
 }
 function saveSoon() {
-  if (canSave) {
+  if (canSave && !codeTakes.playing) {
     clearTimeout(saveTimer);
     saveTimer = setTimeout(saveNow, 250);
   }
@@ -28347,7 +29253,7 @@ function retractSetChanges() {
   if (!playing || !R) return;
   const now = R.x.currentTime;
   advance(now);
-  const index = marks.findIndex(m => m.change?.agentEntry || m.changeB?.agentEntry);
+  const index = marks.findIndex(m => m.change?.take || m.change?.agentEntry || m.changeB?.agentEntry);
   if (index < 0) return;
   const boundary = marks[index];
   marks.splice(index);
@@ -28383,6 +29289,7 @@ function resumeSource(run) {
   };
 }
 function takeControl(reason = 'Manuel') {
+  if (codeTakes.playing) return codeTakes.release(false);
   if (!isDirecting()) return false;
   const run = showRun;
   run.active = false;
@@ -28416,6 +29323,7 @@ function stopSet() {
 }
 function startSet() {
   try {
+    if (codeTakes.playing) throw Error('Appuie sur M avant de lancer un set.');
     if (starting || isDirecting()) return;
     if (showRun?.flow) return liveLab.launch();
     if (playing && showRun?.hybrid) return hybrid.resume(showRun);
@@ -38405,6 +39313,7 @@ const liveLab = (() => {
       takeControl('Code live');
       return;
     }
+    if (codeTakes.playing) throw Error('Appuie sur M avant de reprendre la composition.');
     if (starting || scratch.on || scratch.replay) throw Error('Termine le décompte ou le démarrage en cours.');
     if (showRun && !existing)
       throw Error('Un autre set occupe les platines. Arrête son transport avant de choisir une niche.');
@@ -38547,6 +39456,90 @@ const liveLab = (() => {
     if (run.active) prepare(run, nextClean(run));
     run.flow.revision++;
   }
+  // A hint belongs only to the connected director, for this performance.
+  // Serialize it with pending calls. Stale responses cannot refill a cleared plan.
+  let briefOwner;
+  function briefView(p) {
+    const form = $('aiLive'),
+      input = $('aiHint');
+    if (briefOwner !== p) {
+      form.reset();
+      briefOwner = p;
+    }
+    form.hidden = !p;
+    if (!p) {
+      put('aiReport', '');
+      $('aiReport').title = '';
+      input.title = '';
+      return;
+    }
+    const cloud = p.kind === 'cloud',
+      supported = cloud || p.hints;
+    const to = cloud ? 'Claude · facturable' : 'Ollama';
+    const state = !supported
+      ? 'Actualise le relais Ollama'
+      : p.note || (p.hint ? 'En attente' : '3 phrases de 8 mesures');
+    const msg = p.hint && p.error ? 'En attente · ' + p.error : state;
+    $('aiReport').dataset.via = to;
+    put('aiLabel', to);
+    put('aiReport', msg);
+    $('aiReport').title = [p.hint?.text, msg, p.preview].filter(Boolean).join(' · ');
+    input.disabled = $('aiScope').disabled = $('aiSend').disabled = !supported;
+    input.placeholder = !supported
+      ? 'Installe le dernier relais dans Agent → IA locale'
+      : p.hint?.text || 'Garde la basse, espace les accords…';
+    input.title = to + ' · ' + p.model + ' · 240 caractères max. Tu peux remplacer la consigne en cours.';
+    $('aiSend').title = cloud ? 'Nouvelle demande facturable à Claude' : 'Envoyer sur ce poste';
+    $('aiClear').disabled = !(p.hint || p.hasHint || input.value);
+  }
+  function resumeBrief(run, p) {
+    if (!current(run, p) || !p.redo || p.job || run.flow.remote) return;
+    p.redo = false;
+    queueMicrotask(() => conduct(run, p));
+  }
+  function setBrief(clear) {
+    const run = active(),
+      p = run?.flow.pilot;
+    if (!p || !current(run, p) || p !== briefOwner || (p.kind === 'local' && !p.hints)) return;
+    const field = $('aiHint'),
+      text = field.value.trim();
+    if (!clear && (!text || text.length > 240 || /[\x00-\x1f\x7f]|sk-ant-|Bearer\s+\S{12}/i.test(text))) {
+      put('aiReport', 'Consigne musicale uniquement');
+      field.focus();
+      return;
+    }
+    field.value = '';
+    if (clear && !p.hint && !p.hasHint) {
+      briefView(p);
+      return;
+    }
+    p.hint = clear ? null : { text, sticky: $('aiScope').value === 'stay' };
+    p.hasHint = !clear;
+    p.preview = '';
+    p.note = clear ? 'Consigne retirée' : p.job || run.flow.remote ? 'En attente du modèle…' : 'Préparation…';
+    p.generation = (p.generation || 0) + 1;
+    p.plan.clear();
+    p.redo = !clear;
+    replan(run);
+    if (!clear) {
+      p.error = '';
+      p.retry = 0;
+      resumeBrief(run, p);
+    }
+    render(true);
+    if (field === document.activeElement) field.blur();
+  }
+  function bindBrief() {
+    $('aiLive').onkeydown = e => {
+      if (e.key !== 'Escape' && !((e.ctrlKey || e.metaKey) && e.key === '.')) e.stopPropagation();
+    };
+    $('aiLive').onsubmit = e => {
+      e.preventDefault();
+      setBrief(false);
+    };
+    $('aiHint').oninput = () => briefView(active()?.flow.pilot);
+    $('aiClear').onclick = () => setBrief(true);
+  }
   function contextFor(run, p) {
     const f = run.flow,
       t = f.history.at(-1);
@@ -38581,6 +39574,7 @@ const liveLab = (() => {
         .filter(v => duo.kept(e.side, v.name))
         .map(v => v.name.replace(/\d+$/, ''))
         .filter(n => [...DR, ...SY].includes(n)),
+      ...(p.hint ? { hint: p.hint.text } : {}),
       cues: slots.map(s => [s.part, s.energy, s.blocked])
     };
     return { slots, music };
@@ -38609,7 +39603,7 @@ const liveLab = (() => {
     menu.replaceChildren(new Option('Recherche…', ''));
     cloudButtons();
     try {
-      const { session, models } = await localPost('local-models', 'models', {}, AbortSignal.timeout(23000));
+      const { session, models, hints } = await localPost('local-models', 'models', {}, AbortSignal.timeout(23000));
       const list = models.filter(m => typeof m.id === 'string' && /^[-\w.][-\w.:/]{0,159}$/.test(m.id));
       if (!session || !list.length) throw Error('empty');
       let saved;
@@ -38619,12 +39613,12 @@ const liveLab = (() => {
         } catch {}
       menu.replaceChildren(...list.map(m => new Option(m.id, m.id)));
       menu.value = [previous, saved, 'lfm2.5:8b', list[0].id].find(id => list.some(m => m.id === id));
-      localSession = { session };
+      localSession = { session, hints: hints === true };
       put(
         'localMsg',
         list.length +
           (list.length > 1 ? ' modèles' : ' modèle') +
-          ' sur ce poste. Le premier chargement peut prendre une minute.'
+          (hints ? ' sur ce poste. Le premier chargement peut prendre une minute.' : ' · télécharge et relance le dernier relais pour activer les consignes.')
       );
     } catch (e) {
       menu.replaceChildren(new Option('Non connecté', ''));
@@ -38645,6 +39639,7 @@ const liveLab = (() => {
     if (!run) return;
     const f = run.flow,
       p = f.pilot;
+    if (p) briefView(null);
     f.pilot = null;
     p?.job?.abort();
     p?.plan.clear();
@@ -38704,6 +39699,7 @@ const liveLab = (() => {
       'Varie les gestes récents. Une réponse et une respiration au service de la progression. ' +
       'Renvoie uniquement {"moves":[{"move":"bass","brief":"story"},{"move":"drums","brief":"peak"},{"move":"rest","brief":"deep"}]}. ' +
       'Adapte cet exemple. move parmi drums, bass, chords, hook, memory, rest, keep. brief parmi deep (espace), story (récit), peak (pression). ' +
+      (music.hint ? 'Suis dans l’ordre les indications musicales du DJ dans hint. Elles priment sur intent et la variété. Maintiens le format et respecte les refus et les voix verrouillées. ' : '') +
       JSON.stringify(music);
     f.billed = (f.billed || 0) + 1;
     const response = await (
@@ -38747,6 +39743,7 @@ const liveLab = (() => {
     }
     const ctx = p.plan.size <= 1 ? contextFor(run, p) : null;
     if (ctx) {
+      const generation = p.generation;
       const ctrl = (p.job = new AbortController()),
         signal = AbortSignal.any([ctrl.signal, AbortSignal.timeout(local ? 98000 : 65000)]);
       f.revision++;
@@ -38756,6 +39753,7 @@ const liveLab = (() => {
           ? await localPost('direct', p.session, { model: p.model, ...ctx.music }, signal)
           : await claudePlan(f, ctx.music, signal);
         if (!current(run, p) || signal.aborted || ctrl !== p.job) return;
+        if (generation !== p.generation) return;
         const steps = result.moves;
         if (
           !Array.isArray(steps) ||
@@ -38770,7 +39768,7 @@ const liveLab = (() => {
         )
           throw Object.assign(Error(), { status: 422 });
         const memory = duo.refusals(f.style);
-        let skipped = 0;
+        let skipped = 0, first;
         for (const [i, s] of ctx.slots.entries()) {
           const { move, brief } = steps[i];
           if (
@@ -38782,16 +39780,24 @@ const liveLab = (() => {
             skipped++;
             continue;
           }
-          p.plan.set(s.bar, { bar: s.bar, serial: s.serial, part: s.part, move, brief });
+          p.plan.set(s.bar, { bar: s.bar, serial: s.serial, part: s.part, move, brief, hinted: !!p.hint });
+          first ??= s.bar;
         }
         p.error = '';
         p.misses = 0;
+        if (p.hint) {
+          p.preview = [...p.plan.values()].map(s => 'Mes. ' + (s.bar + 1) + ' · ' + verbs[s.move]).join(' → ');
+          p.note = first == null ? 'Reportée au plan suivant' :
+            (p.hint.sticky ? 'En continu' : 'Plan reçu') + ' · mes. ' + (first + 1) + ' · ' + verbs[p.plan.get(first).move];
+          if (!p.hint.sticky && first != null) p.hint = null;
+        }
         p.last = skipped ? 'Propositions tardives ou écartées · ' + skipped : '';
         replan(run);
       } catch (e) {
-        if (current(run, p) && p.job === ctrl && !ctrl.signal.aborted) retry(p, e);
+        if (generation === p.generation && current(run, p) && p.job === ctrl && !ctrl.signal.aborted) retry(p, e);
       } finally {
         if (p.job === ctrl) p.job = null;
+        resumeBrief(run, p);
         if (current(run, p)) {
           f.revision++;
           render(true);
@@ -38807,6 +39813,10 @@ const liveLab = (() => {
     const p = run.flow.pilot;
     if (!p) return;
     for (const c of p.plan.keys()) if (c <= bar) p.plan.delete(c);
+    if (p.hasHint && !p.hint && ![...p.plan.values()].some(q => q.hinted)) {
+      p.hasHint = false;
+      p.note = p.preview = '';
+    }
     if (t.director) p.heard = (t.director === t.type ? verbs[t.type] : 'Adaptation autonome') + ' · mes. ' + (bar + 1);
     if (!t.age && p.kind === 'cloud') p.needTheme = true;
     queueMicrotask(() => conduct(run, p));
@@ -38916,6 +39926,7 @@ const liveLab = (() => {
     put('localStart', run?.active ? 'Activer en continu' : 'Préparer l’autopilote');
   }
   function initPilot() {
+    bindBrief();
     $('pilotAuto').onclick = autonomous;
     $('pilotLocal').onclick = () => showPane('local');
     $('pilotCloud').onclick = () => showPane('cloud');
@@ -38935,7 +39946,7 @@ const liveLab = (() => {
         try {
           localStorage.setItem(modelKey, model);
         } catch {}
-      const next = { kind: 'local', model, session: localSession.session };
+      const next = { kind: 'local', model, ...localSession };
       armed = null;
       if (run?.active) {
         detach(run);
@@ -39004,6 +40015,7 @@ const liveLab = (() => {
   async function requestTheme(run) {
     const f = run.flow;
     const continuous = f.pilot?.kind === 'cloud';
+    const generation = f.pilot?.generation;
     if ((!f.requests && !continuous) || f.remote || !run.active || run !== showRun || !f.model) return;
     const item = run.entries.find(e => e.start - nextBar >= 16 && !e.external && !duo.protected(e) && !e.instruments && e.serial >= (f.remoteFrom || 0));
     if (!item) return;
@@ -39025,6 +40037,7 @@ const liveLab = (() => {
     };
     const transitions = [...new Set([item.blend, 'filter', 'swap', 'long'].filter(blend => overlap({ blend }) === item.span))];
     const constraints = ' Refus du DJ pour cette niche [voix ou geste, raison] à respecter : ' + JSON.stringify(duo.refusals(f.style).tags) +
+      (continuous && f.pilot.hint?.sticky ? '. Intention musicale du DJ à respecter dans ce cadre ' + JSON.stringify(f.pilot.hint.text) : '') +
       (continuous ? '. Choisis aussi la transition « blend » parmi ' + transitions.join(', ') + '.' : '');
     const prompt =
       'Compose une partition originale pour Tripudium. ' +
@@ -39044,6 +40057,10 @@ const liveLab = (() => {
         await modelDesk.call('score', { model: f.model, prompt, kind: 'track', live: continuous }, f.session, abort.signal, f.bridge)
       ).json();
       if (!run.active || showRun !== run || abort.signal.aborted || f.remote !== abort) return;
+      if (continuous && generation !== f.pilot?.generation) {
+        f.message = 'Consigne modifiée · thème conservé';
+        return;
+      }
       if (typeof response.text !== 'string' || response.text.length > 4096) throw Error('Partition invalide');
       const raw = JSON.parse(response.text.trim().replace(/^```(?:json)?\s*/i, '').replace(/```$/, ''));
       const blend = continuous && transitions.includes(raw.blend) ? raw.blend : item.blend;
@@ -39078,6 +40095,7 @@ const liveLab = (() => {
     } finally {
       clearTimeout(timeout);
       if (f.remote === abort) f.remote = null;
+      if (continuous && f.pilot) resumeBrief(run, f.pilot);
       if (showRun === run) {
         render(true);
         if ($('lcDesk').open) cloudButtons();
@@ -39212,6 +40230,7 @@ const liveLab = (() => {
     if ($('lcDesk').open) cloudButtons();
     $('lcAgent').toggleAttribute('data-pilot', !!(f?.pilot || f?.remote || f?.requests || armed));
     $('lcAgent').title = f?.pilot ? nameOf(f.pilot) + ' · ' + f.pilot.model : 'Autonome, IA locale ou Claude';
+    briefView(f?.pilot);
     $('editor').toggleAttribute('data-lc', !!run);
     $('editor').toggleAttribute('data-writing', state);
     $('auto').hidden = !!editorSide && !auto && !spec && !run;
@@ -40970,5 +41989,6 @@ hybrid.init();
 modelDesk.init();
 if (nativeDesk) $('clStatus').textContent = 'Sélectionne un fichier de clé avec Connecter. Aucun accès requis pour le live local.';
 liveLab.init();
+codeTakes.init();
 studioTones.ready.then(() => liveLab.refresh());
 </script></body></html>

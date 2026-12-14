@@ -80,7 +80,8 @@ const { createServer } = require('../src/ollama.cjs');
     const pre = await post(list, {}, 'models', origin, 'OPTIONS');
     assert.equal(pre.status, 204);
     assert.equal(pre.headers['access-control-allow-origin'], origin);
-    const { session, models } = (await post(list)).body;
+    const { session, models, hints } = (await post(list)).body;
+    assert.equal(hints, true);
     assert.deepEqual(models, [{ id: model }]);
     const ctx = {
       model,
@@ -108,11 +109,18 @@ const { createServer } = require('../src/ollama.cjs');
     const res = await post('direct', ctx, session);
     assert.equal(res.status, 200);
     assert.deepEqual(res.body, { moves: Array(3).fill({ move: 'hook', brief: 'story' }) });
+    assert.ok(!('hint' in JSON.parse(requests.at(-1).data.messages[1].content)));
+    const hint = 'Garde la basse, espace les accords';
+    assert.equal((await post('direct', { ...ctx, hint }, session)).status, 200);
+    assert.equal(JSON.parse(requests.at(-1).data.messages[1].content).hint, hint);
+    for (const invalid of ['X'.repeat(241), ' ', 'test\n', ['test'], 3, 'sk-ant-exemple']) {
+      assert.equal((await post('direct', { ...ctx, hint: invalid }, session)).status, 400);
+    }
     bad = true;
     assert.equal((await post('direct', ctx, session)).status, 422);
     digest = 'changed';
     assert.equal((await post('direct', ctx, session)).status, 409);
-    assert.equal(requests.filter((r) => r.url.endsWith('/chat')).length, 2);
+    assert.equal(requests.filter((r) => r.url.endsWith('/chat')).length, 3);
     console.log('OK · origines, sessions, modèles locaux, schéma fermé, filtrage, refus, remplacement du modèle');
   } finally {
     global.fetch = realFetch;
