@@ -1,0 +1,56 @@
+# Choisir le son d’un titre
+
+[Ouvrir București · deep dub](https://decarvalhoe.github.io/tripudium/?live=roDub) et cliquer sur **Sons** au-dessus de la partition. Sur un écran étroit, passer par **Agent → Sons**.
+
+1. À l’arrêt, choisir une voix. Le bouton ▶ joue quelques notes ou frappes sur la sortie système. L’écoute est désactivée pendant le set.
+2. Sur l’aperçu d’un nouveau set, **Appliquer au titre** garde les choix au démarrage de l’autopilote. Changer de niche crée un nouvel aperçu.
+3. Pendant l’autopilote, sélectionner A ou B avant d’ouvrir **Sons**. Les changements entrent à la prochaine phrase de huit mesures et durent jusqu’à la fin de ce titre. Si le titre se termine trop tôt, choisir la platine qui arrive.
+4. En manuel, **Écrire dans le code** prépare un brouillon. Cliquer sur **Évaluer** pour l’entendre. Valider les modifications en attente avant de rouvrir le sélecteur.
+
+Les samples personnels de la platine gardent la priorité. Retirer le sample de la piste pour accéder aux autres instruments. La préécoute de référence d’une composition utilise son propre mix.
+
+## Comparer des instruments sur le même motif
+
+Copier ce fragment dans l’éditeur en mode manuel et l’évaluer. Remplacer `upright` par `velvet`, puis `zither` par `vibes`. Les notes, les départs, les effets, les noms de pistes et leurs affectations MIDI restent les mêmes.
+
+```text
+bpm 124
+scale a dorian
+swing .35
+duck .46
+kick "x*4" sound thud gain .86 decay .28
+clap "~ x ~ x" sound solo gain .49 room .17
+hat "~ x ~ x ~ o ~ x" sound sand gain .36
+bass "~ 0 ~ 0 ~ ~ 2 ~" sound muted gain .7 gate .84
+dub "~ [2,6,8] ~ ~" sound upright gain .72 cut 2700 room .24 delay .25
+wood "~ ~ ~ [4 2]" sound zither gain .46 room .21
+```
+
+La commande `sound` est facultative. La supprimer restaure la synthèse de la voix. Le code d’une phrase enregistrée contient ses choix d’instruments.
+
+| Famille de piste | Sons disponibles |
+| --- | --- |
+| Kick | `round` rond, `knock` sec, `thud` feutré |
+| Basse | `rubber` élastique, `muted` étouffée, `pulse` pulsée |
+| Autres percussions | `claps` groupe, `solo` mains, `skin` caisse claire, `brush` charleston fermé, `loose` ouvert, `seed` petit shaker, `sand` grand shaker, `cabasa`, `cajon`, `bongo`, `tumba` congas, `tek` darbouka, `log` tambour à fente, `clave` claves |
+| Claviers enregistrés | `piano` piano à queue Kawai, `upright` piano droit Knight, `ep` piano FM et `clavi` Clavisynth du TX81Z |
+| Lames et cordes | `vibes` vibraphone, `marimba`, `bala` balafon, `kalimba`, `zither` đàn tranh, `harp` harpe |
+| Synthèse mélodique | `velvet` orgue, `halo` cordes, `glass` attaque FM, `smoke` nappe |
+
+## Comment le set évite les répétitions
+
+Le mode continu compare douze propositions à chacun des quatre titres précédents. Le choix tient compte des instruments, du couple accords et mélodie et de la forme. Le moteur compare aussi les attaques sur une grille de doubles croches. Il ignore le kick dans cette comparaison pour préserver le repère du danseur. Une nouvelle tonalité à elle seule ne rend pas le motif inédit. Un titre garde ses instruments pendant les variations.
+
+Dans **București**, huit grilles rythmiques croisent les accents de charleston, les réponses de basse et les entrées d’accords. Quatre formes modifient les silences et les relances. Un piano peut détacher la note supérieure d’un accord, le vibraphone répondre par une double frappe et la harpe anticiper une note. Les parties de synthèse spécialisées des autres niches conservent leurs propres techniques. Plusieurs niches partagent une palette.
+
+## Banque locale
+
+Les 162 prises proviennent de la [Versilian Community Sample Library](https://github.com/sgossner/VCSL/tree/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e) sous CC0. Le [relevé des prises](timbres-sources.json) donne la révision, les chemins et empreintes Git, les hauteurs de référence et la position des prises dans la banque. La mention CC0 concerne les enregistrements.
+
+Les prises sont raccourcies, recentrées en stéréo, ajustées en niveau et séparées par des silences. Le lecteur compense le décalage du décodeur et transpose la prise la plus proche. Le piano à queue, le piano FM et le vibraphone ont deux nuances. Les percussions alternent entre plusieurs frappes selon leur position dans la mesure.
+
+Le fichier HTML autonome contient un MP3 stéréo de 2,27 Mo. Il est décodé une fois par page en mémoire, soit environ 44 Mo de données audio. Si le décodage échoue, les pistes concernées reprennent leur synthèse d’origine. Aucune banque distante ni clé API n’est nécessaire.
+
+## Vérification
+
+Avec Node, Chrome et `playwright-core`, lancer `node tests/timbres.cjs`. Le test rend les 34 sons, compare les mesures 49 à 56 de 24 titres de la même niche et contrôle un changement en lecture. Il vérifie aussi le brouillon manuel, les samples personnels et le repli sur la synthèse. Les indicateurs de répétition mesurent le placement des notes et les choix d’instruments. L’équilibre du mix se juge à l’écoute.

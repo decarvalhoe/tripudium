@@ -4,18 +4,21 @@
 
 Le *tripudium* était une danse rituelle romaine où l’on frappait le sol du pied en cadence.
 
-Tripudium réunit un instrument de live coding et une régie VJ dans un seul fichier `index.html`. Le son est synthétisé avec Web Audio et les images sont calculées avec WebGL2. Le set fonctionne hors ligne, sans compilation. Pour transmettre les visuels directement à une autre application, utilise le [pont Windows](#envoi-direct-vers-resolume-et-obs).
+Tripudium réunit un instrument de live coding et une régie VJ dans un seul fichier `index.html`. Le moteur Web Audio associe synthèse et instruments enregistrés. Les images sont calculées avec WebGL2. Le set fonctionne hors ligne, sans compilation. Pour transmettre les visuels directement à une autre application, utilise le [pont Windows](#envoi-direct-vers-resolume-et-obs).
 
 ## Code live en continu
 
 [Ouvrir la scène de code](https://decarvalhoe.github.io/tripudium/?live=roDub), choisir une niche puis cliquer sur **Autopilote**. Le moteur local compose sur huit voix et assure les transitions entre A et B. Il garde un thème sur plusieurs titres, évalue les événements de chaque proposition et prépare le nouveau code avant le prochain départ. La lecture n’a pas de fin programmée.
 
 - Choisis **Récit**, **Espace** ou **Pression** et une durée de 64, 128 ou 256 mesures par titre. **Rappel**, **Aérer** et **Relance** dirigent la prochaine phrase disponible hors transition.
+- **Sons** affiche les instruments de la platine sélectionnée. À l’arrêt, écoute chaque piste seule. En autopilote, remplace son instrument à la prochaine phrase du titre. Un sample chargé à la main reste prioritaire.
 - **Scène** juxtapose le code, les ondes et la partition. Sur petit écran, **Partition** permet d’alterner les vues. Clique sur une voix pour retrouver sa ligne.
 - **M**, un clic dans le code ou **BEAT SYNC** sur la FLX4 suspend l’agent en gardant le son. Hors du champ de saisie, **Maj + M** reprend le relais. **Agent → Quitter le set continu** libère les réglages.
 - L’option **Agent → Voir les modèles** utilise le pont Claude. Le DJ demande explicitement 1, 4 ou 8 propositions au maximum. Aucun appel payant au démarrage.
 
-[Guide du set continu et des commandes de scène](docs/composition.md#jouer-un-set-continu)
+[Guide du set continu et des commandes de scène](docs/composition.md#jouer-un-set-continu) · [Instruments et commande `sound`](docs/timbres.md)
+
+La banque intégrée réunit 162 prises de la [Versilian Community Sample Library](https://github.com/sgossner/VCSL) sous CC0. Les prises, regroupées en 24 sons, se combinent avec dix nouveaux timbres de synthèse et les voix d’origine.
 
 ## Banques de morceaux locaux
 
