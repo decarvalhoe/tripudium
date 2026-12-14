@@ -6,6 +6,25 @@ Le *tripudium* était une danse rituelle romaine où l’on frappait le sol du p
 
 Tripudium réunit un instrument de live coding et une régie VJ dans un seul fichier `index.html`. Le moteur Web Audio associe synthèse et instruments enregistrés. Les images sont calculées avec WebGL2. Le set fonctionne hors ligne, sans compilation. Pour transmettre les visuels directement à une autre application, utilise le [pont Windows](#envoi-direct-vers-resolume-et-obs).
 
+## Premier mix
+
+[Ouvrir le tutoriel dans une session d’entraînement](https://decarvalhoe.github.io/tripudium/?tuto=1)
+
+À la première ouverture du studio en ligne ou du fichier téléchargé `Tripudium.html`, le guide propose cinq étapes dans Composition. Les commandes encadrées sont celles du studio. Le son reste coupé jusqu’à ton premier lancement.
+
+1. Choisis une niche ou garde celle qui est prête sur A et B.
+2. Lance l’autopilote avec le volume général limité à 32 % au départ. **Sans son** permet de continuer en silence.
+3. Demande à l’agent d’**Aérer** la prochaine phrase ou explore les directions musicales à l’arrêt.
+4. Clique sur **Voir le gain**, puis baisse le curseur. Le nombre dans le code de la platine change avec ton geste.
+5. Utilise **Reprendre** pour suspendre l’agent en gardant la musique. **Terminer** ferme le guide. Le bouton **Arrêter** coupe le son.
+
+**Passer** ferme le guide à tout moment. Pour le refaire, ouvre **Aide** ou le menu **☰**, puis **Tutoriel du premier mix**. Cet entraînement s’ouvre dans un autre onglet. Les liens de sets partagés ouvrent directement le set.
+
+Pour quitter le mode temporaire, choisis **Quitter l’entraînement** au-dessus des platines, dans **☰** ou dans **Aide**.
+
+- **Continuer ce set** conserve le son, le code et l’agent pendant le passage au studio. La sauvegarde automatique démarre et les choix du DJ rejoignent la mémoire du navigateur. La dernière session remplacée est disponible dans **☰ → Exporter le studio précédent**. Recharge cette copie avec **Importer** à l’arrêt.
+- **[Ouvrir mon studio dans un autre onglet](https://decarvalhoe.github.io/tripudium/?studio=1)** retrouve la session enregistrée et laisse l’entraînement ouvert. Le nouvel onglet démarre sans son.
+
 ## Partager Tripudium
 
 Le lien à transmettre est **[decarvalhoe.github.io/tripudium/](https://decarvalhoe.github.io/tripudium/)**. Le studio est public et fonctionne sans compte, sans installation et sans clé API. À la première visite, choisis une niche dans Composition et clique sur **Autopilote**. Le navigateur garde ta session sur ce poste.
@@ -29,7 +48,12 @@ Le partage ne joint ni code personnel, ni fichiers audio, ni mémoire DJ, ni cl�
 - **Ctrl + Entrée** valide les lignes modifiées au prochain cycle. L’agent les garde sur ce titre et continue sur les autres voix. Un diamant repère tes lignes. **Maj + clic** sur leur nom en rend une à l’agent. **Libérer** lui rend tous les réglages protégés de la platine.
 - **−** dans la marge retire la voix en douceur. **Annuler** la rappelle. **Préciser le motif** ou **Mémoire** permet d’expliquer le retrait, immédiatement ou après le set. Les préférences musicales et les retraits se conservent par niche sur ce navigateur.
 - **M** hors du code, **Reprendre** ou **BEAT SYNC** sur la FLX4 suspend l’agent en gardant le son. **Maj + M** reprend le relais. **Agent → Quitter le set continu** libère les réglages.
-- L’option **Agent → Voir les modèles** utilise le pont Claude. Le DJ demande explicitement 1, 4 ou 8 propositions au maximum. Aucun appel payant au démarrage.
+- **Agent → Autonome** confie la musique au moteur du navigateur. Le studio démarre dans ce mode.
+- **Agent → IA locale** utilise le modèle de conversation de ton choix dans Ollama sur ce poste. Lance `node src/ollama.cjs`, puis **Voir les modèles** et **Activer en continu**. Depuis le site publié, tu peux aussi [télécharger le relais seul](https://decarvalhoe.github.io/tripudium/src/ollama.cjs).
+- **Agent → Abonnements** utilise sur ton poste les clients officiels Codex avec ChatGPT ou Claude Code avec ton compte Claude. Ouvre le [guide de connexion](docs/composition.md#agents-par-abonnement). La direction à la demande attend ta consigne. La direction continue peut aussi écrire les prochains thèmes et choisir les transitions.
+- **Agent → Claude API** propose 1, 4 ou 8 appels pour les thèmes, ou une direction continue sans plafond de demandes par set. Chaque génération peut être facturée. Le [guide de direction artistique](docs/composition.md#direction-artistique-du-set) explique la connexion, le mode `--live` du pont et la reprise manuelle.
+- **Consigne IA** apparaît au-dessus du code une fois le set lancé avec un abonnement, Ollama ou Claude API en continu. Écris « Une respiration, puis la basse, puis une relance rythmique » et valide avec Entrée. **1 plan** guide trois phrases de huit mesures. **En continu** garde la consigne jusqu’à son remplacement, son effacement ou la fin de la direction IA.
+- **Agent → Mémoire des refus** regroupe les retraits de lignes, les gestes et les thèmes rejetés. Tu peux préciser la raison, oublier un choix ou effacer les refus de cette niche.
 
 [Guide du set continu et des commandes de scène](docs/composition.md#jouer-un-set-continu) · [Instruments et commande `sound`](docs/timbres.md) · [București : une intention par titre](docs/rominimal.md) · [Peak time : réglé sur 330 disques](docs/peaktime.md)
 
@@ -38,6 +62,17 @@ La banque intégrée réunit 162 prises de la [Versilian Community Sample Librar
 Dans **București**, chaque titre part d’une intention : une sensibilité de la scène parmi huit, un geste de basse, une signature, une salle, une matière de fond et un événement rare. Survole la ligne des sons pour la lire. Le [document de la niche](docs/rominimal.md) réunit la recherche, les mesures et les réglages `space`, `grain`, `heat`, `drift`, `dip`, `sway`, `vary` et `crush`. Avant de jouer un titre, l’agent en écoute quatre mesures hors ligne : il règle son niveau et la place de chaque piste, et choisit parmi plusieurs candidats celui qui sonne le plus loin des titres précédents. Ce choix à l’oreille vaut pour toutes les niches.
 
 Dans **Techno · peak time**, chaque titre part aussi d’une intention : une sensibilité parmi huit, un grave entre les kicks (levée, contretemps ou roulement), une figure de charley, une signature et une forme avec ses breaks, sa montée et ses chutes de kick. Ces choix suivent les proportions relevées sur 330 disques du commerce, mesurés sur place avec `node outils/disques.cjs`. Le [document de la niche](docs/peaktime.md) donne la recherche, les mesures, les treize instruments ajoutés et ce qui reste à faire.
+
+## Garder les morceaux en code
+
+**Prises** dans la barre du haut ouvre la bibliothèque de ce navigateur. Sur mobile, passe par **☰ → Prises de code**.
+
+- **Enregistrer le live** arme A et B avant le départ ou inclut la mesure en cours. **Finir le live** ou l’arrêt du transport sauvegarde la prise.
+- **Garder ce titre** isole la platine dominante en set automatique. Tu peux le décider après avoir entendu le début. Tripudium poursuit la capture jusqu’à la sortie du titre.
+- À l’arrêt, choisis une prise, éventuellement un chapitre, puis **Rejouer**. Le moteur audio relit le code et les gestes du mix sans demander de génération. **M** hors du code te rend les platines. **Arrêter** pendant la relecture retrouve le studio de départ.
+- Pour garder une copie ou changer de poste, utilise **Exporter .tripu** puis **Importer une prise**. **Code .txt** permet de consulter les changements dans un éditeur.
+
+La prise concerne les platines en mode Code. Les samples personnels et les sources audio externes restent sur leur poste. [Détails et limites de la relecture](docs/composition.md#prises-de-code).
 
 ## Banques de morceaux locaux
 
@@ -85,7 +120,7 @@ Ouvre [le studio sur ce PC](http://127.0.0.1:17848/?agent=claude) ou le panneau 
 - **Composer avec Claude** transmet la consigne musicale, les paramètres et un exemple de structure. Vérifie la réponse avant de choisir **Écouter et modifier** ou **Préparer le set**. **Annuler la proposition** restaure le brouillon précédent.
 - **Faire tester par Claude** demande deux titres fictifs, teste leur plan, la compilation des phrases, l’alternance, le fondu, la sortie et la largeur de l’interface. Si le plan reçu est invalide, le moteur effectue les cinq autres contrôles avec un plan témoin local et le signale. Le second appel transmet les six indicateurs de réussite pour obtenir un bilan. Ce diagnostic se déroule hors lecture, sans évaluer le rendu audio ni le contrôleur physique.
 
-Chaque demande de génération peut consommer des crédits API. Le diagnostic en utilise deux. Le pont écoute uniquement sur `127.0.0.1:17848` et accepte les requêtes du studio local et de l’origine `https://decarvalhoe.github.io`. La clé reste dans le processus Node et sert à l’authentification auprès d’Anthropic. Il n’y a aucun appel de composition automatique pendant le set. Ferme le pont avec **Ctrl + C**. Il s’arrête après huit heures d’inactivité.
+Chaque demande de génération peut consommer des crédits API. Le diagnostic en utilise deux. Le pont écoute uniquement sur `127.0.0.1:17848` et accepte les requêtes du studio local et de l’origine `https://decarvalhoe.github.io`. La clé reste dans le processus Node et sert à l’authentification auprès d’Anthropic. Les commandes de direction continue effectuent des appels automatiques uniquement après activation explicite pour le set. Ferme le pont avec **Ctrl + C**. Il s’arrête après huit heures d’inactivité.
 
 Pour rattacher un dossier déjà analysé au studio local, ajoute les chemins du dossier et de l’index exporté.
 
@@ -559,11 +594,15 @@ Les permissions audio et MIDI, les fenêtres publiques, les mires, l’enregistr
 
 ## Vérification du moteur
 
+`node tests/ollama.cjs` teste le relais avec un serveur Ollama simulé. `node tests/pilotage.cjs` vérifie les modes, les veto et la continuité avec des modèles simulés.
+
 `node tests/continu.cjs` vérifie toutes les niches, la fenêtre glissante du set, le code et ses notes, les passages A/B, l’aperçu avant le premier changement, les commandes MIDI simulées, la reprise du brouillon et les réponses Claude simulées.
 
 `node tests/banques.cjs` vérifie deux lecteurs locaux avec des signaux synthétiques, le fondu, le retour au code, le profil MIDI simulé et la réouverture d’un dossier de test dans Chrome. Aucun accès à une bibliothèque personnelle n’est nécessaire.
 
-Les tests de navigateur utilisent Node, Chrome et `playwright-core`. Lance `node tests/partage.cjs` pour tester les liens et la reprise des sessions. L’option `--online` vérifie aussi que le téléchargement public correspond au fichier du dépôt. Lance `node tests/publication.cjs` pour vérifier les comparaisons, l’isolation des liens d’écoute, la restauration de la conduite et le retour en manuel. Lance `node tests/direction.cjs index.html audit.json --plein` pour vérifier les 132 configurations et `node tests/extraits.cjs index.html extraits` pour régénérer les 33 rendus WAV.
+Les tests de navigateur utilisent Node, Chrome et `playwright-core`. Lance `node tests/tutoriel.cjs` pour les parcours avec et sans son, la reprise du guide et la protection de la session. Son option `--online` vérifie le site publié.
+
+Lance `node tests/partage.cjs` pour tester les liens et la reprise des sessions. L’option `--online` vérifie aussi que le téléchargement public correspond au fichier du dépôt. Lance `node tests/publication.cjs` pour vérifier les comparaisons, l’isolation des liens d’écoute, la restauration de la conduite et le retour en manuel. Lance `node tests/direction.cjs index.html audit.json --plein` pour vérifier les 132 configurations et `node tests/extraits.cjs index.html extraits` pour régénérer les 33 rendus WAV.
 
 Les tests `node tests/regie.cjs` et `node tests/resolume.cjs` utilisent des récepteurs de test locaux. Ils vérifient le relais WebGL, les messages OSC et la perte de liaison. La réception dans les logiciels de scène et la préécoute sur le contrôleur demandent une répétition sur le matériel utilisé.
 

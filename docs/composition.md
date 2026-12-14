@@ -11,6 +11,21 @@ Ce guide réunit les procédés relevés dans la documentation, les bibliothèqu
 5. Essaie **Espace** pour ménager des silences, **Pression** pour renforcer les relances ou **Récit** pour faire voyager le thème. **Aérer**, **Rappel** et **Relance** demandent une intervention sur la prochaine phrase disponible. Pendant un passage A/B, la transition reste prioritaire. Les commandes **−**, **+** et **Avancer** restent disponibles dans la bande de mix.
 6. Pour improviser avec l’agent, écris sur A ou sur B, puis clique sur **Évaluer A** ou **Évaluer B**. Pour prendre tout le mix, utilise **Reprendre**, **M** hors du code ou **BEAT SYNC**. La lecture continue. **Relancer** ou **Maj + M** hors du code redonne le mix à l’agent.
 
+### Prises de code
+
+**Prises** se trouve à côté de **REC** et dans **☰ → Prises de code**. **REC** sert à enregistrer le master en audio. **Prises** garde les programmes qui ont effectivement atteint le transport, y compris tes modifications validées. Les brouillons et les propositions encore en attente sont exclus.
+
+1. Choisis **Enregistrer le live** puis démarre le transport. Si le set tourne déjà, la capture inclut la mesure en cours. Tu peux continuer à coder. La prise s’achève par **Finir le live** ou à l’arrêt du transport. Attends le message de sauvegarde avant de quitter la page.
+2. Pour isoler un titre du set automatique, choisis **Garder ce titre** pendant qu’il domine le mix. Le nom et la platine sont indiqués. Les 288 dernières mesures de cette lecture restent en mémoire vive pour retrouver son début disponible. L’enregistrement suit le titre jusqu’à sa sortie, y compris sa fin sous l’autre platine. **Finir le titre** le coupe plus tôt. Le fader et l’égalisation de la platine sont remis au neutre pour l’écouter seul. Tu peux garder le titre et le live entier en parallèle.
+3. À l’arrêt, sélectionne une prise et clique sur **Rejouer**. Le menu **Départ** apparaît quand la prise comporte plusieurs chapitres, aux changements de titre ou de platine dominante. **Arrêter** retrouve tes deux programmes et leur balance d’origine. Pour improviser à partir de la prise, appuie sur **M** hors de l’éditeur ou sur **Prises → Reprendre la main**. La lecture automatique de la prise s’arrête, la musique continue et le code redevient éditable.
+4. Renomme la prise et **exporte le fichier .tripu** pour l’archiver hors du navigateur. **Importer une prise** crée une nouvelle entrée. **Code .txt** déroule les changements de code annotés par mesure. Le texte peut contenir tes propres commentaires. Seul le fichier .tripu conserve la chronologie du mix pour la relecture.
+
+La bibliothèque est locale à ce navigateur et à cette adresse. Elle survit à une fermeture normale avec IndexedDB. Si le stockage est bloqué ou plein, exporte immédiatement les entrées marquées **Temporaire**. Une prise enregistrée explicitement pendant l’entraînement reste dans la bibliothèque. Vider les données du site peut la supprimer.
+
+Le fichier contient un dictionnaire des programmes distincts, la position dans les motifs, les changements de tempo, les réglages des pistes, les fondus, les filtres, les égaliseurs et les réglages du master. Les gestes sont relevés jusqu’à 32 fois par mesure. La dernière mesure est conservée entière. Le navigateur compresse ce fichier en gzip quand il le permet. La relecture consomme zéro jeton IA. Ni les appels aux modèles, ni leurs consignes, ni les identifiants de connexion ne sont enregistrés.
+
+L’application synthétise de nouveau la musique avec le moteur et les instruments disponibles. Une réverbération commencée avant un chapitre, les gestes très rapides et les variations du moteur peuvent donner un rendu différent. Le volume d’écoute et la préécoute restent à ta main. Les fichiers musicaux, le micro et les samples chargés à la main ne sont pas incorporés. Recharge tes samples sur les mêmes voix et les mêmes platines. Le set hybride avec des disques externes ne peut pas être capturé dans ce format.
+
 ### L’agent écoute les titres avant de les jouer
 
 À l’ouverture de la scène, l’agent rend quatre mesures en silence pour comparer les timbres, les attaques et l’harmonie aux derniers titres joués. Il évalue jusqu’à six candidats pour București et quatre pour les autres niches. Une proposition peut changer tant qu’elle est assez loin de son entrée. Une piste déjà préparée, modifiée par le DJ ou confiée à Claude reste en place.
@@ -31,13 +46,82 @@ Les fenêtres A et B ont chacune leur curseur, leur défilement, leurs erreurs e
 
 Après huit mesures, une ligne conservée sur le titre audible devient une préférence pour le rythme et le timbre. Les variations simples de gain, filtre, durée, délai et réverbération peuvent aussi influencer les prochains titres de façon limitée. Le gain ne monte jamais de plus de 10 % par cette voie. Les paramètres déjà modulés gardent leurs courbes. Les préférences restent indicatives, les lignes protégées sont prioritaires.
 
-La mémoire conserve au plus 64 entrées sur ce navigateur et cette adresse, dont 24 préférences positives. Une nouvelle préférence remplace la précédente pour la même voix et la même niche. Elle fonctionne localement, même avec un thème proposé par Claude. Les avis et les lignes enregistrés dans cette mémoire ne partent pas dans les demandes de thème. Si le navigateur bloque le stockage, les règles restent temporaires.
+La mémoire conserve au plus 64 entrées sur ce navigateur et cette adresse, dont 24 préférences positives. Une nouvelle préférence remplace la précédente pour la même voix et la même niche. Elle fonctionne localement, même avec un thème proposé par Claude. Les catégories de refus peuvent guider les modèles. Les commentaires et les lignes mémorisées restent sur le poste. Si le navigateur bloque le stockage, les règles restent temporaires.
 
-### Thèmes proposés par Claude
+### Direction artistique du set
 
-L’agent local maintient l’horloge et décide du mix. Une fois le pont local lancé et le set en cours, ouvre **Agent → Voir les modèles**, choisis le modèle et le nombre maximal d’appels, puis **Demander à Claude**. Le pont envoie la consigne de niche et la partition générée d’un futur titre. La banque audio, les manuscrits de l’éditeur et les réglages matériels restent sur la machine.
+Dans [Composition](https://decarvalhoe.github.io/tripudium/?live=roDub), choisis la niche et ouvre **Agent**. En haut, le nom indique qui dirige effectivement le set. Les boutons **IA locale**, **Abonnements** et **Claude API** ouvrent leurs réglages. L’activation est distincte. **Autonome** reprend immédiatement la direction interne.
 
-Chaque proposition peut être facturée. Le plafond s’applique à chaque demande du DJ. Le moteur accepte seulement les accords et le motif d’une réponse compatible avec le style, la tonalité, le mode, la durée et le tempo. Il compile toutes les phrases du titre avant de l’intégrer. Une réponse à moins de seize mesures de l’entrée, une partition incorrecte ou une erreur du pont laissent le moteur local poursuivre le set. **Rester en local** ou une reprise manuelle annule les demandes restantes. Une requête déjà envoyée peut être facturée.
+| Mode | Qui décide ? | Comment démarrer ? |
+|---|---|---|
+| Autonome | Le moteur du navigateur compose, orchestre et mixe. | Clique sur **Autopilote**. Ce mode est actif à l’ouverture. |
+| IA locale | Un modèle installé dans Ollama prépare par trois les gestes et les intentions des prochaines phrases. | Lance le relais, puis **IA locale → Voir les modèles**. Sélectionne un modèle et clique sur **Activer en continu**. À l’arrêt, **Préparer l’autopilote** arme la sélection jusqu’au départ. |
+| Abonnements | Codex ou Claude Code sur ce poste peut guider les phrases, composer des thèmes et choisir les transitions du set. | Ouvre **Abonnements → Connecter mes agents**, autorise cet onglet puis choisis l’agent et l’intervention. |
+| Claude API | Le modèle choisi écrit les accords et le motif des titres à venir. En continu, il dirige aussi les variations et choisit entre les transitions compatibles avec la durée prévue. | Lance le pont, démarre l’autopilote, puis **Claude API → Voir les modèles**. Choisis le modèle et la quantité d’appels. |
+
+Pour chaque phrase de huit mesures, l’IA peut demander une réponse rythmique, une basse, des accords, une variation du motif, un rappel, une respiration ou le maintien de la phrase. Elle choisit **Récit**, **Espace** ou **Pression**. Le contexte décrit la niche, le tempo, les sections à venir, l’énergie, la densité, les gestes récents, les voix protégées et les catégories de refus. Le moteur évalue les propositions sur la grille musicale. Les ordres du DJ et les transitions A/B restent prioritaires.
+
+La lecture suit toujours l’horloge du navigateur. Les opérations réseau n’entrent jamais dans le calcul des notes à l’instant de leur lecture. Une consigne trop tardive est ignorée. Une réponse invalide ou une coupure laisse le moteur autonome prendre le relais. Le modèle choisi est sollicité à nouveau sur des phrases ultérieures, avec un délai en cas d’échec. Aucune bascule automatique vers un service payant.
+
+**Revenir en autonome** arrête les nouvelles demandes en conservant le set. **M**, le bouton **Reprendre** ou la commande de reprise de la FLX4 rendent les platines au DJ. **Maj + M** repart en autonome. Un rechargement n’active jamais à lui seul une direction externe.
+
+#### Agents par abonnement
+
+L’onglet **Abonnements** utilise les clients officiels déjà installés et connectés sur l’ordinateur qui lit le set. Chaque personne utilise son compte. Le site GitHub Pages ne fournit aucun accès au compte de la personne qui le partage.
+
+1. Installe Node.js 22 ou plus récent et au moins un client natif à jour. Pour [Codex](https://developers.openai.com/codex/auth/), lance `codex login` et choisis la connexion ChatGPT. Pour [Claude Code](https://code.claude.com/docs/en/authentication), lance `claude auth login` et choisis ton compte Claude. Vérifie au besoin avec `codex login status` ou `claude auth status`.
+2. [Télécharge le relais personnel](https://decarvalhoe.github.io/tripudium/src/abonnements.cjs) ou utilise celui du dépôt. Dans le dossier du téléchargement, lance `node abonnements.cjs`. Depuis le dépôt, lance `node src/abonnements.cjs`. Laisse le terminal ouvert. Sous Windows, utilise les exécutables natifs `codex.exe` ou `claude.exe` accessibles dans le PATH du terminal.
+3. Dans [Tripudium](https://decarvalhoe.github.io/tripudium/?live=roDub), ouvre **Composition → Agent → Abonnements → Connecter mes agents**. Autorise la fenêtre et le réseau local pour ce site si le navigateur le demande. Vérifie l’adresse affichée dans la fenêtre locale, puis clique sur **Autoriser cet onglet**. La connexion seule ne lance aucune composition.
+4. Choisis l’agent, le modèle et l’intervention. Codex indique son catalogue de modèles. Claude Code résout les noms Sonnet, Haiku et Opus selon ton compte et la disponibilité. À l’arrêt, active la sélection puis lance **Autopilote**. Pendant un set, tu peux activer une autre sélection sans arrêter le transport.
+
+| Intervention | Déclenchement | Résultat |
+|---|---|---|
+| À la demande | Un envoi de la barre de consigne | Un seul plan de trois phrases de huit mesures. Le moteur autonome assure la suite. |
+| En continu · gestes et variations | Un premier plan puis un nouveau plan quand il reste au plus une proposition | La direction du jeu suit le set. En rythme régulier, compte environ un plan toutes les 16 mesures. |
+| En continu · gestes, thèmes et transitions | Les mêmes plans et une demande supplémentaire à l’entrée d’un titre quand la suite est disponible | L’agent propose une grille de quatre accords, un motif de huit pas et une transition compatible. Le moteur vérifie la partition et les refus avant de l’appliquer. |
+
+Les modes continus n’imposent aucun plafond d’appels par set. Ils utilisent les limites ou les crédits de ton compte et peuvent consommer des suppléments si tu les as activés. Vérifie les conditions de ton [compte ChatGPT pour Codex](https://developers.openai.com/codex/auth/) et de ton [forfait Claude pour le mode non interactif](https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan). Le compteur de Tripudium indique le nombre de demandes musicales du set et la dernière durée de réponse. Seul le fournisseur connaît ton solde.
+
+**M**, **Revenir en autonome** ou l’arrêt du set interrompt les demandes. Une génération déjà transmise peut compter dans ton usage. Le moteur du navigateur poursuit le mix en cas de retard, d’erreur ou de quota atteint. Une erreur du relais suspend les nouvelles demandes automatiques jusqu’à une nouvelle consigne ou une réactivation. Tripudium ne se rabat jamais sur le pont Claude API. Pour changer de compte chez le fournisseur, déconnecte d’abord le relais dans le studio et utilise le client officiel.
+
+Le relais écoute sur `127.0.0.1:17855`. Il accepte une autorisation locale par onglet et vérifie le mode de connexion à chaque demande. Les sessions par clé API sont refusées. Il appelle [Codex en lecture seule](https://developers.openai.com/codex/noninteractive/) ou [Claude Code en mode non interactif](https://code.claude.com/docs/en/cli-reference), depuis un dossier temporaire. L’application transmet le contexte musical, les indications du DJ et, pour un thème, la grille et le motif. Elle ne lit pas les fichiers de connexion. Évite toute donnée privée dans ta consigne. La relecture d’une prise fonctionne sans client connecté.
+
+**Déconnecter** retire l’accès de cet onglet. Fermer le relais avec **Ctrl + C** retire tous les accès. Le relais se ferme après huit heures d’inactivité. Au rechargement du site, l’onglet repart en autonome.
+
+#### Envoyer une consigne pendant le set
+
+Avec **Abonnements**, **Ollama** ou la direction continue de **Claude API**, une barre s’affiche au-dessus des deux éditeurs dans **Composition**. Écris jusqu’à 240 caractères puis appuie sur **Entrée** ou **Envoyer**. Par exemple, « Une respiration, puis la basse, puis une relance rythmique ». Le statut indique la première mesure prévue et le geste proposé. Survole-le pour lire le plan.
+
+- **1 plan** transmet la consigne pour trois phrases disponibles de huit mesures. Lorsque le modèle a proposé un plan exploitable, la consigne cesse d’être transmise.
+- **En continu** joint la consigne aux plans suivants et aux prochaines compositions de thèmes si cette fonction est active. Une nouvelle consigne remplace la précédente. **Effacer** retire la consigne et les gestes encore en attente. La musique déjà engagée continue.
+- Pendant une demande, tu peux envoyer une correction. La réponse dépassée est ignorée et seule ta dernière indication est traitée au prochain tour. Les transitions, tes lignes protégées et tes commandes manuelles restent prioritaires. Les modèles proposent des gestes musicaux parmi ceux du moteur. Pour garder une ligne à l’identique, protège-la dans le code.
+
+Le texte part seulement vers le directeur actif. Avec Ollama, il est traité sur le poste du relais. Avec un abonnement, il est envoyé au fournisseur du client choisi. Avec Claude API, il est envoyé à Anthropic et la demande peut être facturée, même si tu changes ensuite d’avis. Les appels ponctuels aux thèmes de Claude conservent leur budget et ne déclenchent pas la barre de direction continue. La consigne disparaît à l’arrêt, à la reprise manuelle ou au changement de modèle. Si le studio indique **Actualise le relais Ollama**, remplace le relais local après ton set, relance-le et redemande la liste des modèles.
+
+#### Connecter Ollama depuis GitHub Pages
+
+1. Sur le poste de lecture, lance Ollama et installe un modèle de conversation. Le relais requiert Node.js 22 ou plus récent. Télécharge [ollama.cjs](https://decarvalhoe.github.io/tripudium/src/ollama.cjs) et exécute `node ollama.cjs` dans le dossier du téléchargement. Depuis un clone, utilise `node src/ollama.cjs`.
+2. Dans le studio, ouvre **Agent → IA locale → Voir les modèles**. Si le navigateur le demande, [autorise l’accès au réseau local](https://developer.chrome.com/blog/local-network-access) pour ce site. Le premier chargement du modèle peut prendre une minute.
+3. Le modèle peut être changé pendant le set. Sélectionne son remplaçant et clique sur **Activer en continu**. Après un redémarrage du relais, redemande la liste et réactive le modèle. **Ctrl + C** dans le terminal coupe le relais.
+
+Le relais écoute uniquement sur `127.0.0.1:17854` et joint Ollama sur `127.0.0.1:11434`. Il filtre les modèles distants et les modèles réservés aux embeddings. Il expose deux opérations, la liste et une [décision au format JSON contraint](https://docs.ollama.com/capabilities/structured-outputs). Les sessions sont liées à l’origine du navigateur. Aucun changement de configuration réseau d’Ollama n’est nécessaire. Le nom du dernier modèle local est mémorisé sur ce navigateur, hors session temporaire.
+
+#### Donner la direction à Claude API
+
+Suis la [procédure du pont Claude](../README.md#claude-dans-le-studio). Le pont par défaut utilise le port 17848 depuis GitHub Pages. Si un ancien lanceur Duo fonctionne sur le même PC, l’option **Pont Tripudium Duo · 17852** permet de le sélectionner.
+
+- **1, 4 ou 8 appels** réservent un nombre maximal de propositions de thème. Un appel au départ, puis au plus un à chaque entrée de titre tant qu’il reste des demandes.
+- **Continu · sans plafond** demande des plans de phrases et des thèmes pendant le set. **Activer Claude sans plafond · facturable** autorise les appels pour cette lecture. Le compteur inclut les tentatives, y compris celles dont la réponse a été écartée. Ce compteur ne mesure pas les dépenses. Chaque requête déjà envoyée peut être facturée, même si tu reprends la main.
+- Le pont standard limite sa cadence à six générations par minute. Pour retirer ce plafond uniquement aux appels de direction continue, lance-le explicitement avec `node src/claude.cjs --live "/chemin/prive/cle-anthropic.txt"`. Le pont garde une seule requête en cours, la vérification d’origine et les [quotas de ton compte Anthropic](https://platform.claude.com/docs/en/api/rate-limits). Laisse ce pont ouvert uniquement pour la durée de ton utilisation.
+
+Le navigateur transmet la consigne de niche et, pour les thèmes, une partition synthétique du futur titre. Il valide la tonalité, le mode, le tempo et la durée, puis compile chaque phrase avant de l’intégrer. Un thème arrivé à moins de seize mesures du départ est écarté. Les modèles n’exécutent aucun code dans le studio et n’ont pas accès aux fichiers, à l’audio ou à la clé.
+
+#### Gérer les refus en cours de jeu
+
+- **−** dans l’éditeur retire une voix. **Refuser le geste** dans Agent écarte une orientation prévue pour cette section de la niche. Le filtre reste actif si tu changes de modèle. Tes ordres manuels gardent la priorité.
+- **Refuser le thème** rétablit la version précédente du titre et sa transition tant que l’entrée est à au moins seize mesures et qu’aucune intervention du DJ ne serait écrasée. Le couple accords et mélodie rejeté est bloqué sur les prochaines propositions de Claude pour cette niche.
+- **Mémoire des refus** permet de préciser plus tard la raison d’un choix, de l’oublier, ou d’effacer les refus d’une seule niche après confirmation. Les préférences positives restent séparées. Seules les catégories musicales sont communiquées aux modèles. Le texte libre et les lignes rejetées restent privés. Une panne, un délai dépassé ou une sortie invalide ne créent aucun refus.
+- **Exporter les choix** conserve les règles sans les commentaires privés. La mémoire est propre à ce navigateur et à cette adresse. Un set partagé reste isolé. En entraînement (`?tuto=1`), la mémoire est temporaire jusqu’à ce que tu choisisses **Quitter l’entraînement → Continuer ce set**. Les choix de l’entraînement rejoignent alors ceux du studio dans la limite des 64 entrées. Le modèle actif reste en place et la musique continue.
 
 ### Ripple et la projection
 

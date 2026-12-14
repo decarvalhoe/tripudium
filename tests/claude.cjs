@@ -44,8 +44,9 @@ const send = global.fetch;
     };
     server = serve({ filename });
     await once(server, 'listening');
+    let address = home;
     const post = (origin, route, token = 'models', body = {}) =>
-      send(home + '/' + route, {
+      send(address + '/' + route, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'X-Tripudium': token, Origin: origin },
         body: JSON.stringify(body)
@@ -122,6 +123,21 @@ const send = global.fetch;
     });
     assert.match(await p.textContent('#clReport'), /plan témoin[\s\S]*5 contrôles réussis/);
     assert.equal(calls.length, 6);
+    const commission = { kind: 'track', model, live: true, prompt: 'Compose une partition originale pour Tripudium.' };
+    assert.equal(data.live, false);
+    assert.equal((await post(site, 'score', data.session, commission)).status, 429);
+    await new Promise(resolve => server.close(resolve));
+    address = 'http://127.0.0.1:17849';
+    server = serve({ filename, port: 17849, live: true });
+    await once(server, 'listening');
+    const unlocked = await (await post(site, 'models')).json();
+    assert.equal(unlocked.live, true);
+    for (let i = 0; i < 10; i++)
+      assert.equal((await post(site, 'score', unlocked.session, commission)).status, 200);
+    assert.equal((await post('https://example.org', 'score', unlocked.session, commission)).status, 403);
+    assert.equal((await post(site, 'score', data.session, commission)).status, 403);
+    for (let i = 0; i < 7; i++)
+      assert.equal((await post(site, 'score', unlocked.session, { ...commission, live: false })).status, i < 6 ? 200 : 429);
     assert(!calls.some((x) => x.includes('EssaiPrivé')));
     assert(!(await p.evaluate(() => JSON.stringify(localStorage))).includes(fake));
     assert.deepEqual(errors, []);

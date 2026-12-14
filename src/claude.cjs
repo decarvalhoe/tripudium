@@ -75,7 +75,7 @@ function scenarioFormat() {
   });
   return { format: { type: 'json_schema', schema } };
 }
-function serve({ filename, workspace, root, indexPath, port = 17848 }) {
+function serve({ filename, workspace, root, indexPath, port = 17848, live = false }) {
   if (port !== 17848 && port !== 17849 && port !== 17850 && port !== 17851) throw error(400);
   const origin = 'http://127.0.0.1:' + port;
   const claude = client(credentials(filename), workspace);
@@ -175,7 +175,7 @@ function serve({ filename, workspace, root, indexPath, port = 17848 }) {
         const session = randomBytes(24).toString('hex');
         if (sessions.size >= 50) sessions.delete(sessions.keys().next().value);
         sessions.set(session, { source, expires: Date.now() + 8 * 3600000 });
-        return end({ models, session });
+        return end({ models, session, live });
       }
       const auth = sessions.get(req.headers['x-tripudium']);
       if (!auth || auth.source !== source || auth.expires < Date.now()) throw error(403);
@@ -214,9 +214,15 @@ function serve({ filename, workspace, root, indexPath, port = 17848 }) {
         /sk-ant-/i.test(prompt)
       )
         throw error(400);
-      calls = calls.filter((t) => t > Date.now() - 60000);
-      if (locked || calls.length >= 6) throw error(429);
-      calls.push(Date.now());
+      // Only the owner of this process can enable continuous commissions.
+      // Ordinary requests keep their own budget, including on a live bridge.
+      const directing = live && body.live === true && kind === 'track';
+      if (locked) throw error(429);
+      if (!directing) {
+        calls = calls.filter((t) => t > Date.now() - 60000);
+        if (calls.length >= 6) throw error(429);
+        calls.push(Date.now());
+      }
       locked = true;
       try {
         const answer = await claude.message({
@@ -251,6 +257,7 @@ function serve({ filename, workspace, root, indexPath, port = 17848 }) {
     console.log(
       'Pont Tripudium prêt · ' +
         origin +
+        (live ? ' · direction continue sans plafond' : '') +
         ' · ' +
         (library?.catalog.length || 0) +
         ' titres · Ctrl+C pour quitter.'
@@ -263,9 +270,11 @@ function serve({ filename, workspace, root, indexPath, port = 17848 }) {
 }
 module.exports = { serve };
 if (require.main === module) {
-  const [filename, root, indexPath] = process.argv.slice(2);
+  const args = process.argv.slice(2);
+  const live = args[0] === '--live';
+  const [filename, root, indexPath] = live ? args.slice(1) : args;
   try {
-    serve({ filename, workspace: process.env.TRIPUDIUM_WORKSPACE_ID, root, indexPath });
+    serve({ filename, workspace: process.env.TRIPUDIUM_WORKSPACE_ID, root, indexPath, live });
   } catch {
     console.error('Vérifie le fichier de clé et les chemins locaux de la banque.');
     process.exitCode = 1;
