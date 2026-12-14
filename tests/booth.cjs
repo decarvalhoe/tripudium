@@ -111,7 +111,9 @@ async function main() {
     await click('cutB');
     await p.keyboard.press('Control+Alt+2');
     assert.equal(await ev('editorSide'), 1);
-    const a = await ev('live.code'),
+    // The panel may fold A to another width. Its words must not change.
+    const words = "flatten(live.code).replace(/\\s+/g, ' ')",
+      a = await ev(words),
       code = 'bpm 123\nkick "x*4"\nbass "0 2 4 0"';
     await p.fill('#codeB', code);
     await p.selectOption('#editTarget', '0');
@@ -120,7 +122,7 @@ async function main() {
     await click('run');
     await wait("deckB.name==='Code B'");
     assert.ok(await ev('playing&&live.P.bpm===190&&deckB.P.bpm===123'));
-    assert.equal(await ev('live.code'), a);
+    assert.equal(await ev(words), a);
     await click('play');
     await p.fill('#codeB', 'un brouillon');
     await ev('saveNow()');

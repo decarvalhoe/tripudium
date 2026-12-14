@@ -80,6 +80,16 @@ function record(hz) {
     await click('hyPrepare');
     await wait(() => /compatible/.test($('hyNote').textContent));
     await p.fill('#hyTempo', '120');
+    // A niche chosen by the performer writes the creations, the records keep their own direction.
+    for (const niche of ['goaTrance', 'acidTek']) {
+      await p.selectOption('#hyStyle', niche);
+      await click('hyPrepare');
+      await wait(() => $('hyList').querySelectorAll('.hyMusic').length === 2);
+      const made = await p.$$eval('#hyList .hyRow:not(.hyMusic)', rows => rows.map(r => r.textContent));
+      const label = await p.evaluate(id => styles[id].label, niche);
+      assert(made.length >= 2 && made.every(t => t.includes(label) || t.includes('Pont percussif')), label + ' / ' + made.join(' / '));
+    }
+    await p.selectOption('#hyStyle', 'auto');
     await p.selectOption('#hyLength', '0');
     await click('hyPrepare');
     await wait(() => $('hyList').children.length === 3);
@@ -110,6 +120,15 @@ function record(hz) {
         if (all.includes('EssaiPrivé') || all.includes(track.disc.rec.audioId)) return false;
         flxMessage(0x91, 88, 127);
         return !isDirecting() && playing && crates.muted(1);
+      })
+    );
+    // The silent score under a record stays out of the picture, even when the text is forced.
+    assert(
+      await p.evaluate(() => {
+        codeLook.style = 'neon';
+        const during = codeState(performance.now()).code[0];
+        codeLook.style = 'auto';
+        return during === 0;
       })
     );
     const held = await p.evaluate(() => cross);

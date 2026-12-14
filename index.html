@@ -13764,6 +13764,8 @@ function flashCode(V, e) {
 }
 // What the score, the operator or the picture asks for, in that order of weakness.
 const onAir = () => (cross >= 0.5 && consoleMix[1].on ? deckB : live);
+// A deck that plays a record has a silent score: nothing of it belongs in the picture.
+const codeHeard = () => !crates.muted(onAir() === deckB ? 1 : 0);
 function codeState(now) {
   const P = onAir().P,
     bar = playing ? Math.max(0, atBeat / 4 - (P.offset || 0)) : 0;
@@ -13779,6 +13781,7 @@ function codeState(now) {
     style = TEXTS[codeLook.style] ?? 0;
     amount = codeLook.amount;
   }
+  if (!codeHeard()) style = 0;
   hitData.fill(0);
   const L = codeLayout;
   let fx = 0.5,
@@ -14268,7 +14271,7 @@ function clipFrame(now) {
   const camH = cam ? (tall ? h * 0.42 : h) : 0,
     camW = tall ? w : w * 0.34;
   if (cam) clipCover(g, cam, cam.videoWidth, cam.videoHeight, 0, 0, camW, camH, true);
-  if ($('clipCode').checked) {
+  if ($('clipCode').checked && codeHeard()) {
     clipPage();
     const x0 = cam && !tall ? camW : 0,
       y0 = cam && tall ? camH : tall ? h * 0.24 : 0,
@@ -28021,7 +28024,8 @@ function relay(now) {
   const signal = V.packet();
   const view = outputState(now, false, '');
   view.speed = signal.running ? (fx.speed * signal.bpm * Math.PI) / 480 : 0;
-  for (const k of ['grid', 'sharedGrid', 'caption', 'black']) delete view[k];
+  // The relayed stage has no text texture: the code scene keeps its falling signs there.
+  for (const k of ['grid', 'sharedGrid', 'caption', 'black', 'code', 'page', 'hits']) delete view[k];
   const ctrl = new AbortController(),
     timeout = setTimeout(() => ctrl.abort(), 700);
   fetch(endpoint, {
@@ -32259,8 +32263,12 @@ const hybrid = (() => {
       readIndex(JSON.parse(localStorage.getItem(key)));
     } catch {}
     $('hyStyle').add(new Option('Plan de Set live', 'plan'));
-    for (const [id, route] of Object.entries(setRoutes))
-      if (id !== 'writer') $('hyStyle').add(new Option(route.title, id));
+    fillGrouped(
+      $('hyStyle'),
+      Object.entries(setRoutes)
+        .filter(([id]) => id !== 'writer')
+        .map(([id, route]) => [id, route.title])
+    );
     $('crHybrid').onclick = () => {
       $('crates').close();
       open();
