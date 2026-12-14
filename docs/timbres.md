@@ -30,18 +30,21 @@ La commande `sound` est facultative. La supprimer restaure la synthèse de la vo
 
 | Famille de piste | Sons disponibles |
 | --- | --- |
-| Kick | `round` rond, `knock` sec, `thud` feutré |
-| Basse | `rubber` élastique, `muted` étouffée, `pulse` pulsée |
-| Autres percussions | `claps` groupe, `solo` mains, `skin` caisse claire, `brush` charleston fermé, `loose` ouvert, `seed` petit shaker, `sand` grand shaker, `cabasa`, `cajon`, `bongo`, `tumba` congas, `tek` darbouka, `log` tambour à fente, `clave` claves |
+| Kick | `round` rond, `knock` sec, `thud` feutré, `soft` doux, `tight` court, `deep` profond |
+| Basse | `rubber` élastique, `muted` étouffée, `pulse` pulsée, `pure` sub tenu, `analog` analogique, `tide` dub, `knot` FM, `gravel` granuleuse |
+| Percussions enregistrées | `claps` groupe, `solo` mains, `skin` caisse claire, `brush` charleston fermé, `loose` ouvert, `seed` petit shaker, `sand` grand shaker, `cabasa`, `cajon`, `bongo`, `tumba` congas, `tek` darbouka, `log` tambour à fente, `clave` claves |
+| Percussions de synthèse | `tick` clic, `pop` bulle, `drip` goutte, `block` woodblock, `tok` bois grave, `tin` métal, `clink` verre, `flick` doigts, `grit` shaker, `stick` baguette, `palm` clap feutré, `dull` tom étouffé, `hiss` charleston analogique, `dust` poussière |
 | Claviers enregistrés | `piano` piano à queue Kawai, `upright` piano droit Knight, `ep` piano FM et `clavi` Clavisynth du TX81Z |
 | Lames et cordes | `vibes` vibraphone, `marimba`, `bala` balafon, `kalimba`, `zither` đàn tranh, `harp` harpe |
-| Synthèse mélodique | `velvet` orgue, `halo` cordes, `glass` attaque FM, `smoke` nappe |
+| Synthèse mélodique | `velvet` orgue, `halo` cordes, `glass` attaque FM, `smoke` nappe, `bleep` bip modulaire, `tube` résonateur, `drum` peau accordée, `wurl` piano à anches, `vox` voix de synthèse, `cloud` nuage de grains, `wind` souffle accordé, `pizz` corde pincée |
+
+Les percussions de synthèse acceptent `vary` : chaque frappe change un peu de hauteur, de durée, de brillance et de place. Les basses `pure`, `analog`, `tide`, `knot` et `gravel` glissent avec `bend`. [La salle, la matière de fond, la chaleur et la dérive](rominimal.md#dans-le-langage) s’écrivent en tête de programme.
 
 ## Comment le set évite les répétitions
 
 Le mode continu compare douze propositions à chacun des quatre titres précédents. Le choix tient compte des instruments, du couple accords et mélodie et de la forme. Le moteur compare aussi les attaques sur une grille de doubles croches. Il ignore le kick dans cette comparaison pour préserver le repère du danseur. Une nouvelle tonalité à elle seule ne rend pas le motif inédit. Un titre garde ses instruments pendant les variations.
 
-Dans **București**, huit grilles rythmiques croisent les accents de charleston, les réponses de basse et les entrées d’accords. Quatre formes modifient les silences et les relances. Un piano peut détacher la note supérieure d’un accord, le vibraphone répondre par une double frappe et la harpe anticiper une note. Les parties de synthèse spécialisées des autres niches conservent leurs propres techniques. Plusieurs niches partagent une palette.
+Dans **București**, chaque titre part d’une [intention](rominimal.md) : une sensibilité parmi huit, un geste de basse, une signature, une salle et une stratégie d’évolution. Le choix du titre suivant compare ces intentions par le timbre mesuré de leurs instruments, et écarte un voisin de même sensibilité ou de même signature. Un piano peut détacher la note supérieure d’un accord. Une piste peut rester silencieuse pendant tout un titre. Les parties de synthèse spécialisées des autres niches conservent leurs propres techniques. Plusieurs niches partagent une palette.
 
 ## Banque locale
 
@@ -53,4 +56,4 @@ Le fichier HTML autonome contient un MP3 stéréo de 2,27 Mo. Il est décodé un
 
 ## Vérification
 
-Avec Node, Chrome et `playwright-core`, lancer `node tests/timbres.cjs`. Le test rend les 34 sons, compare les mesures 49 à 56 de 24 titres de la même niche et contrôle un changement en lecture. Il vérifie aussi le brouillon manuel, les samples personnels et le repli sur la synthèse. Les indicateurs de répétition mesurent le placement des notes et les choix d’instruments. L’équilibre du mix se juge à l’écoute.
+Avec Node, Chrome et `playwright-core`, lancer `node tests/timbres.cjs`. Le test rend les 64 sons, compare les mesures 49 à 56 de 24 titres de la même niche et contrôle un changement en lecture. `node outils/timbres.cjs` relève le niveau, le centre spectral et la durée de chaque son. Il vérifie aussi le brouillon manuel, les samples personnels et le repli sur la synthèse. Les indicateurs de répétition mesurent le placement des notes et les choix d’instruments. L’équilibre du mix se juge à l’écoute.

@@ -16,9 +16,11 @@ Tripudium réunit un instrument de live coding et une régie VJ dans un seul fic
 - **M**, un clic dans le code ou **BEAT SYNC** sur la FLX4 suspend l’agent en gardant le son. Hors du champ de saisie, **Maj + M** reprend le relais. **Agent → Quitter le set continu** libère les réglages.
 - L’option **Agent → Voir les modèles** utilise le pont Claude. Le DJ demande explicitement 1, 4 ou 8 propositions au maximum. Aucun appel payant au démarrage.
 
-[Guide du set continu et des commandes de scène](docs/composition.md#jouer-un-set-continu) · [Instruments et commande `sound`](docs/timbres.md)
+[Guide du set continu et des commandes de scène](docs/composition.md#jouer-un-set-continu) · [Instruments et commande `sound`](docs/timbres.md) · [București : une intention par titre](docs/rominimal.md)
 
-La banque intégrée réunit 162 prises de la [Versilian Community Sample Library](https://github.com/sgossner/VCSL) sous CC0. Les prises, regroupées en 24 sons, se combinent avec dix nouveaux timbres de synthèse et les voix d’origine.
+La banque intégrée réunit 162 prises de la [Versilian Community Sample Library](https://github.com/sgossner/VCSL) sous CC0. Les prises, regroupées en 24 sons, se combinent avec quarante timbres de synthèse et les voix d’origine.
+
+Dans **București**, chaque titre part d’une intention : une sensibilité de la scène parmi huit, un geste de basse, une signature, une salle, une matière de fond et un événement rare. Survole la ligne des sons pour la lire. Le [document de la niche](docs/rominimal.md) réunit la recherche, les mesures et les réglages `space`, `grain`, `heat`, `drift`, `dip`, `sway`, `vary` et `crush`. Avant de jouer un titre, l’agent en écoute quatre mesures hors ligne : il règle son niveau et la place de chaque piste, et choisit parmi plusieurs candidats celui qui sonne le plus loin des titres précédents. Ce choix à l’oreille vaut pour toutes les niches.
 
 ## Banques de morceaux locaux
 
@@ -206,7 +208,7 @@ Dans **Composer** ou **Studio → Composer**, choisis **Boucle manuelle**, puis 
 | Acid | 224 | 138 | Résonance et doubles croches |
 | Breaks | 221 | 142 | Frappes syncopées et motif FM |
 | Downtempo | 335 | 94 | Piano électrique, notes longues et silences |
-| București · deep dub | 413 | 124 | Rim déphasé, basse courte et réponses dub |
+| București · deep dub | 413 | 124 | Une intention par titre : sensibilité, geste de basse, signature et salle |
 | London · 2-step soul | 919 | 132 | Kick brisé, basse d’orgue et syllabes synthétiques |
 | Paris · disco filtrée | 707 | 126 | Basse en octaves, guitare au phaser et refrain de cordes |
 | Berlin · dub techno | 909 | 132 | Accord bref, échos croisés et longues basses centrées |

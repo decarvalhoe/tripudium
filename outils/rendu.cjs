@@ -1,0 +1,143 @@
+// node outils/rendu.cjs sortie.wav [--niche roDub] [--graine 18437] [--duree 128] [--mesures 320]
+//                                 [--intention story] [--page index.html] [--rapport sortie.json]
+// Rend hors ligne le set continu (autopilote) avec le planificateur, les deux
+// platines et le master de la page. Chrome isolé, sortie muette, aucun appel réseau.
+'use strict';
+const { chromium } = require('playwright-core');
+const path = require('node:path'),
+  fs = require('node:fs'),
+  { pathToFileURL } = require('node:url');
+
+function options(argv) {
+  const o = { niche: 'roDub', graine: 18437, duree: 128, mesures: 320, intention: 'story', page: null, rapport: null };
+  const rest = [];
+  for (let i = 0; i < argv.length; i++) {
+    const m = /^--(\w+)$/.exec(argv[i]);
+    if (m && Object.hasOwn(o, m[1])) o[m[1]] = argv[++i];
+    else rest.push(argv[i]);
+  }
+  for (const k of ['graine', 'duree', 'mesures']) o[k] = Number(o[k]);
+  o.sortie = rest[0];
+  return o;
+}
+
+async function main() {
+  const o = options(process.argv.slice(2));
+  if (!o.sortie) throw Error('Usage : node outils/rendu.cjs sortie.wav [--niche roDub] [--graine n] [--duree 64|128|256] [--mesures n]');
+  const page0 = o.page ? path.resolve(o.page) : path.join(__dirname, '..', 'index.html');
+  const browser = await chromium.launch({
+    channel: 'chrome',
+    headless: true,
+    args: ['--mute-audio', '--enable-unsafe-swiftshader']
+  });
+  try {
+    const page = await browser.newPage({ viewport: { width: 1366, height: 768 } }),
+      errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    page.setDefaultTimeout(30000);
+    await page.goto(pathToFileURL(page0).href);
+    await page.evaluate(() => studioTones.ready);
+    const dest = page.waitForEvent('download', { timeout: 3600000 });
+    const started = Date.now();
+    const report = await page.evaluate(async o => {
+      // Même graine pour le bruit et la réponse de salle : deux rendus d'une même version sont identiques.
+      const dice = seeded(o.graine);
+      Math.random = () => dice(16777216) / 16777216;
+      const run = liveLab.create(o.niche, o.duree, o.graine, o.intention);
+      showRun = run;
+      cross = 0;
+      consoleMix[0] = newDeck(true);
+      consoleMix[1] = newDeck(false);
+      const sr = 48000,
+        sec = 240 / run.list.bpm,
+        start = 0.085,
+        end = start + o.mesures * sec;
+      const x = new OfflineAudioContext(2, Math.ceil(sr * (end + 0.05)), sr);
+      x.createMediaStreamDestination = () => x.createGain();
+      R = mk(x);
+      R.vol.gain.value = 0.795;
+      // L'écoute des titres est attendue avant le départ puis avant chaque pas : deux rendus
+      // d'une même version choisissent les mêmes titres, quelle que soit la vitesse de la machine.
+      const heard = () => Promise.all(run.entries.map(e => e.check).filter(Boolean));
+      await heard();
+      playing = true;
+      startTime = nextTime = start;
+      const titles = new Map();
+      const note = () => {
+        for (const e of run.entries) {
+          const memo = run.flow.cast?.get(e.serial);
+          if (titles.has(e.serial) && titles.get(e.serial).graine !== e.recipe.seed) titles.delete(e.serial);
+          if (titles.has(e.serial) && e.level != null)
+            Object.assign(titles.get(e.serial), {
+              balance: +e.level.toFixed(2),
+              pistes: e.tilt?.map(v => +v.toFixed(2)) ?? null,
+              audition: memo?.audition ?? null,
+              empreinte: memo?.print ?? null
+            });
+          if (!titles.has(e.serial))
+            titles.set(e.serial, {
+              serie: e.serial,
+              debut: e.start,
+              recouvrement: e.span,
+              platine: e.side,
+              titre: titleOf(e.recipe),
+              graine: e.recipe.seed,
+              tonique: e.recipe.root,
+              mode: e.recipe.mode,
+              energie: e.recipe.energy,
+              distribution: orchestration.design(e.recipe.style, e.recipe.seed).cast,
+              intention: typeof roCraft !== 'undefined' && e.recipe.style === 'roDub' ? roCraft.describe(e.recipe.seed) : null
+            });
+        }
+      };
+      note();
+      const steps = Math.ceil(end / 0.09);
+      let done;
+      for (let i = 0; i < steps; i++) {
+        schedule();
+        await heard();
+        note();
+        const wait = i + 1 < steps ? x.suspend(((i + 1) * end) / steps) : null;
+        if (!i) done = x.startRendering();
+        else await x.resume();
+        if (wait) await wait;
+      }
+      const buf = await done;
+      playing = false;
+      const l = buf.getChannelData(0),
+        r = buf.getChannelData(1);
+      let peak = 0;
+      for (let j = 0; j < l.length; j++) {
+        const v = Math.max(Math.abs(l[j]), Math.abs(r[j]));
+        if (!Number.isFinite(v)) throw Error('PCM invalide');
+        if (v > peak) peak = v;
+      }
+      download(pcmWave(buf), 'rendu.wav');
+      return {
+        niche: o.niche,
+        graine: o.graine,
+        bpm: run.list.bpm,
+        duree: o.duree,
+        mesures: o.mesures,
+        secondes: buf.duration,
+        seconde0: start,
+        mesure: sec,
+        crete: peak,
+        titres: [...titles.values()].filter(t => t.debut < o.mesures)
+      };
+    }, o);
+    await (await dest).saveAs(path.resolve(o.sortie));
+    report.rendu = (Date.now() - started) / 1000;
+    report.erreurs = errors;
+    const json = o.rapport ? path.resolve(o.rapport) : path.resolve(o.sortie).replace(/\.wav$/i, '') + '.json';
+    fs.writeFileSync(json, JSON.stringify(report, null, 2) + '\n');
+    console.log(JSON.stringify({ ...report, titres: report.titres.map(t => t.debut + ':' + t.titre + '·' + t.graine) }));
+    if (errors.length) process.exitCode = 1;
+  } finally {
+    await browser.close();
+  }
+}
+main().catch(e => {
+  console.error(e);
+  process.exitCode = 1;
+});

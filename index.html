@@ -8174,8 +8174,46 @@ const studioTones = (() => {
     velvet: 'Orgue feutré',
     halo: 'Cordes analog.',
     glass: 'Pluck FM',
-    smoke: 'Nappe à bande'
+    smoke: 'Nappe à bande',
+    soft: 'Kick doux',
+    tight: 'Kick court',
+    deep: 'Kick profond',
+    pure: 'Sub pur',
+    analog: 'Basse analogique',
+    tide: 'Basse dub',
+    knot: 'Basse FM',
+    gravel: 'Basse granuleuse',
+    tick: 'Clic',
+    pop: 'Bulle',
+    drip: 'Goutte',
+    block: 'Woodblock',
+    tok: 'Bois grave',
+    tin: 'Métal',
+    clink: 'Verre',
+    flick: 'Doigts',
+    grit: 'Shaker de synthèse',
+    stick: 'Baguette',
+    palm: 'Clap feutré',
+    dull: 'Tom étouffé',
+    hiss: 'Charleston analogique',
+    dust: 'Poussière',
+    bleep: 'Bip modulaire',
+    tube: 'Tube résonant',
+    drum: 'Peau accordée',
+    wurl: 'Piano à anches',
+    vox: 'Voix de synthèse',
+    cloud: 'Nuage de grains',
+    wind: 'Souffle accordé',
+    pizz: 'Corde pincée'
   };
+  // Synthesised on the second bench (playCraft), grouped by the strips that may use them.
+  const craft = {
+    kick: ['soft', 'tight', 'deep'],
+    bass: ['pure', 'analog', 'tide', 'knot', 'gravel'],
+    drums: ['tick', 'pop', 'drip', 'block', 'tok', 'tin', 'clink', 'flick', 'grit', 'stick', 'palm', 'dull', 'hiss', 'dust'],
+    tuned: ['bleep', 'tube', 'drum', 'wurl', 'vox', 'cloud', 'wind', 'pizz']
+  };
+  const crafted = new Set(Object.values(craft).flat());
   const samplerKeys = Object.keys(regions);
   const originals = {
     kick: 'Grosse caisse',
@@ -8191,14 +8229,15 @@ const studioTones = (() => {
   };
   const sampledMelodies = samplerKeys.filter(k => regions[k][0][2] > 0);
   const skins = samplerKeys.filter(k => !sampledMelodies.includes(k));
-  const pitched = [...sampledMelodies, 'velvet', 'halo', 'glass', 'smoke'];
+  const pitched = [...sampledMelodies, 'velvet', 'halo', 'glass', 'smoke', ...craft.tuned],
+    struck = [...skins, ...craft.drums];
   const options = k =>
     k === 'kick'
-      ? ['round', 'knock', 'thud']
+      ? ['round', 'knock', 'thud', ...craft.kick]
       : k === 'bass'
-        ? ['rubber', 'muted', 'pulse']
+        ? ['rubber', 'muted', 'pulse', ...craft.bass]
         : DR.includes(k)
-          ? skins
+          ? struck
           : SY.includes(k)
             ? pitched
             : [];
@@ -8284,7 +8323,7 @@ const studioTones = (() => {
     s.buffer = buffer;
     s.off = (start + compensation) / 44100;
     s.portion = n / 44100;
-    s.playbackRate.value = voice.ratio;
+    s.playbackRate.value = voice.ratio * (voice.tonal && hit.cents ? 2 ** (hit.cents / 1200) : 1);
     src.push(s);
     const tonal = voice.tonal,
       id = V.sound;
@@ -8353,6 +8392,7 @@ const studioTones = (() => {
     label,
     originals,
     has: id => !!regions[id],
+    crafted: id => crafted.has(id),
     get loading() {
       return loading;
     },
@@ -8362,9 +8402,457 @@ const studioTones = (() => {
   };
 })();
 
+// Second bench of instruments. A struck object is a short excitation and a few
+// resonances, so no two hits need to be the same: "vary" moves pitch, length and
+// brightness with the place in the bar, never with a clock or a counter.
+// Level trims from the bench (node outils/timbres.cjs): one hit of each instrument carries a
+// comparable K-weighted energy at gain 1, within what its length allows under -4 dBFS.
+const CRAFT_TRIM = {
+  soft: 1.2, tight: 1.25, deep: 0.95, pure: 0.78, tide: 0.7, knot: 1.4, gravel: 1.4,
+  tick: 1.12, pop: 1.05, drip: 0.97, block: 1.15, tok: 1.55, tin: 0.84, clink: 0.64, flick: 0.81, grit: 0.52,
+  stick: 0.69, palm: 0.64, dull: 0.6, hiss: 1.05, dust: 0.57, bleep: 1.78, tube: 1.41, drum: 1.2, vox: 1.6, wind: 0.7, pizz: 2
+};
+function playCraft(id, { x, t, amp, osc, noi, mix, fil, o, dur, hz, V, e, pos, R, P, track, g0, src }) {
+  mix.gain.value = CRAFT_TRIM[id] ?? 1;
+  const beat = Math.round(pos * 16),
+    depth = o.vary ?? 0.5;
+  const sway = n => {
+    const v = Math.sin(beat * 12.9898 + n * 78.233 + (V.seed % 997) * 0.371) * 43758.5453;
+    return (2 * (v - Math.floor(v)) - 1) * depth;
+  };
+  const velocity = clamp(e.velocity ?? 1, 0.3, 1.28),
+    color = o.color ?? 0.5,
+    k = 2 ** ((o.tune ?? 0) / 12) * (1 + 0.035 * sway(1));
+  const ring = (f, level, life, type = 'sine', from = 1, glide = 0.02) => {
+    const s = osc(type, Math.min(x.sampleRate * 0.43, f)),
+      g = gainNode(x, level);
+    if (from !== 1) {
+      s.frequency.setValueAtTime(Math.min(x.sampleRate * 0.43, f * from), t);
+      s.frequency.exponentialRampToValueAtTime(f, t + glide);
+    }
+    g.gain.setValueAtTime(level, t);
+    g.gain.exponentialRampToValueAtTime(0.00008, t + life * tail);
+    s.connect(g).connect(mix);
+    return s;
+  };
+  const burst = (type, f, Q, level, life, at = 0, attack = 0.0006) => {
+    const g = gainNode(x, 0);
+    g.gain.setValueAtTime(0, t + at);
+    g.gain.linearRampToValueAtTime(level, t + at + attack);
+    g.gain.exponentialRampToValueAtTime(0.00008, t + at + attack + life * tail);
+    noi().connect(fil(type, f, Q)).connect(g).connect(mix);
+    return g;
+  };
+  // Struck objects are written by their audible length: the ramp to silence runs 2.6 times longer.
+  let tail = 1;
+  const hold = (level, span, release = 0.006) => {
+    const len = span * tail;
+    amp.setValueAtTime(level, t);
+    amp.setValueAtTime(level, t + Math.max(0.001, len - release));
+    amp.linearRampToValueAtTime(0, t + len);
+    return len;
+  };
+  const glideIn = (s, f) => {
+    if (!o.bend) return;
+    s.frequency.setValueAtTime(f * 2 ** (o.bend / 12), t);
+    s.frequency.exponentialRampToValueAtTime(f, t + Math.min(0.075, dur * 0.6));
+  };
+  if (V.kind === 'kick') {
+    // [fundamental, start ratio, shoulder ratio, shoulder s, settle s, attack s, length, thump Hz, thump level, thump s]
+    const [f0, high, shoulder, hold1, settle, attack, stretch, tipHz, tip, tipLen] = {
+      soft: [49, 2.15, 1.24, 0.022, 0.072, 0.0026, 1, 760, 0.2, 0.013],
+      tight: [55, 4.1, 1.5, 0.009, 0.033, 0.001, 0.78, 4200, 0.5, 0.007],
+      deep: [44, 1.72, 1.1, 0.03, 0.11, 0.003, 1.5, 480, 0.13, 0.018]
+    }[id];
+    const p = o.punch ?? 0.5,
+      f = f0 * 2 ** ((o.tune ?? 0) / 12) * (1 + 0.004 * sway(1));
+    const len = clamp((o.decay ?? 0.25) * stretch * (1 + 0.03 * sway(2)), 0.07, 0.95);
+    const s = osc('sine', f);
+    s.frequency.setValueAtTime(f * (high + (id === 'tight' ? 2.4 : 1.1) * p), t);
+    s.frequency.exponentialRampToValueAtTime(f * shoulder, t + hold1);
+    s.frequency.exponentialRampToValueAtTime(f, t + settle);
+    s.connect(mix);
+    // A quiet octave gives the body something to say on small speakers.
+    ring(f * 2, id === 'deep' ? 0.05 : 0.085, len * 0.5);
+    burst('bandpass', tipHz, 0.8, tip * p * (1 + 0.12 * sway(3)), tipLen);
+    amp.setValueAtTime(0, t);
+    amp.linearRampToValueAtTime(0.76, t + attack);
+    amp.exponentialRampToValueAtTime(id === 'deep' ? 0.6 : 0.5, t + len * (id === 'deep' ? 0.3 : 0.18));
+    amp.exponentialRampToValueAtTime(id === 'deep' ? 0.2 : 0.12, t + len * (id === 'deep' ? 0.7 : 0.56));
+    amp.exponentialRampToValueAtTime(0.0001, t + len);
+    duckSynth(R, P, t, track, g0);
+    return len;
+  }
+  if (V.kind === 'bass') {
+    const d = clamp(Math.min(o.decay ?? 0.54, dur * (o.gate ?? 0.89)), 0.04, 1.4),
+      a = clamp(o.attack ?? (id === 'tide' ? 0.014 : id === 'pure' ? 0.005 : 0.003), 0.0008, d * 0.25);
+    const root = osc('sine', hz);
+    glideIn(root, hz);
+    if (id === 'pure') {
+      // A sub that holds its level, then lets go quickly: no dying tail to smear the next kick.
+      root.connect(mix);
+      const two = osc('sine', hz * 2),
+        g2 = gainNode(x, 0.13);
+      glideIn(two, hz * 2);
+      g2.gain.setValueAtTime(0.13 + 0.1 * color, t);
+      g2.gain.exponentialRampToValueAtTime(0.04, t + d * 0.7);
+      two.connect(g2).connect(mix);
+      osc('sine', hz * 3).connect(gainNode(x, 0.035)).connect(mix);
+      amp.setValueAtTime(0, t);
+      amp.linearRampToValueAtTime(0.5, t + a);
+      amp.setValueAtTime(0.47, t + Math.max(a, d - 0.032));
+      amp.linearRampToValueAtTime(0, t + d);
+      return d;
+    }
+    if (id === 'analog') {
+      // Saw and a square an octave below into a four-pole filter that closes like a ladder.
+      const saw = osc('sawtooth', hz),
+        sq = osc('square', hz / (hz > 65 ? 2 : 1));
+      glideIn(saw, hz);
+      const lp1 = fil('lowpass', 800, 0.6),
+        lp2 = fil('lowpass', 800, 0.9 + (o.reso ?? 2) * 0.35);
+      const edge = clamp((o.cut ?? 520) * 2.1 * velocity, 160, 5200),
+        rest = Math.max(105, hz * 2.1);
+      for (const f of [lp1, lp2]) {
+        f.frequency.setValueAtTime(edge, t);
+        f.frequency.exponentialRampToValueAtTime(rest, t + d * 0.52);
+      }
+      saw.connect(gainNode(x, 0.5)).connect(lp1);
+      sq.connect(gainNode(x, 0.24)).connect(lp1);
+      lp1.connect(lp2).connect(mix);
+      root.connect(gainNode(x, 0.62)).connect(mix);
+      amp.setValueAtTime(0, t);
+      amp.linearRampToValueAtTime(0.44, t + a);
+      amp.exponentialRampToValueAtTime(0.3, t + d * 0.62);
+      amp.exponentialRampToValueAtTime(0.0003, t + d);
+      return d;
+    }
+    if (id === 'tide') {
+      // Dub weight: a rounded onset, a small fall in pitch and a filter that opens after the note.
+      const tri = osc('triangle', hz),
+        lp = fil('lowpass', 190, 0.7);
+      for (const s of [root, tri]) {
+        s.frequency.setValueAtTime(hz * (o.bend ? 2 ** (o.bend / 12) : 1.022), t);
+        s.frequency.exponentialRampToValueAtTime(hz, t + 0.065);
+      }
+      lp.frequency.setValueAtTime(170, t);
+      lp.frequency.linearRampToValueAtTime(clamp((o.cut ?? 330) * (0.8 + 0.4 * velocity), 150, 900), t + Math.min(0.14, d * 0.45));
+      lp.frequency.linearRampToValueAtTime(190, t + d);
+      tri.connect(gainNode(x, 0.86)).connect(lp).connect(mix);
+      root.connect(gainNode(x, 0.52)).connect(mix);
+      amp.setValueAtTime(0, t);
+      amp.linearRampToValueAtTime(0.47, t + a);
+      amp.setValueAtTime(0.44, t + Math.max(a, d - 0.06));
+      amp.linearRampToValueAtTime(0, t + d);
+      return d;
+    }
+    if (id === 'knot') {
+      // Two-operator pluck: the index falls first, so the note opens hollow and ends round.
+      const ratio = color > 0.62 ? 3 : color > 0.3 ? 2 : 1,
+        mod = osc('sine', hz * ratio),
+        index = gainNode(x, 0);
+      index.gain.setValueAtTime(hz * (1.3 + 2.3 * color) * velocity, t);
+      index.gain.exponentialRampToValueAtTime(hz * 0.12, t + d * 0.36);
+      mod.connect(index).connect(root.frequency);
+      root.connect(mix);
+      const top = osc('sine', hz * 2),
+        gt = gainNode(x, 0.16);
+      index.connect(top.frequency);
+      gt.gain.setValueAtTime(0.16, t);
+      gt.gain.exponentialRampToValueAtTime(0.01, t + d * 0.45);
+      top.connect(gt).connect(mix);
+      amp.setValueAtTime(0, t);
+      amp.linearRampToValueAtTime(0.5, t + a);
+      amp.exponentialRampToValueAtTime(0.31, t + d * 0.5);
+      amp.exponentialRampToValueAtTime(0.0003, t + d);
+      return d;
+    }
+    // gravel: the pitch is a sine, the grain is noise held by two narrow resonances above it.
+    root.connect(gainNode(x, 0.9)).connect(mix);
+    for (const [ratio, Q, level, life] of [
+      [4.02, 7, 2.3, 0.42],
+      [7.13, 10, 1.5, 0.27]
+    ])
+      burst('bandpass', Math.min(5200, hz * ratio * (1 + 0.02 * sway(ratio))), Q, level * (0.6 + 0.8 * color), d * life, 0, 0.002);
+    amp.setValueAtTime(0, t);
+    amp.linearRampToValueAtTime(0.48, t + a);
+    amp.exponentialRampToValueAtTime(0.3, t + d * 0.55);
+    amp.exponentialRampToValueAtTime(0.0003, t + d);
+    return d;
+  }
+  const scale = clamp((o.decay ?? 0.15) / 0.15, 0.3, 4) * (1 + 0.18 * sway(2)),
+    bright = 2 ** ((color - 0.5) * 1.2 + 0.25 * sway(4));
+  tail = 2.6;
+  switch (id) {
+    case 'tick':
+      burst('bandpass', 5000 * bright, 2.2, 1.5, 0.0022 * scale);
+      ring(3100 * k, 0.3, 0.0018 * scale);
+      return hold(1, 0.014 * scale + 0.004);
+    case 'pop':
+      ring(190 * k, 0.9, 0.04 * scale, 'sine', 2.85, 0.024);
+      return hold(1, 0.07 * scale);
+    case 'drip': {
+      const s = ring(1480 * k, 0.74, 0.075 * scale, 'sine', 0.35, 0.027);
+      osc('sine', 4000 * k).connect(gainNode(x, 170 * k)).connect(s.frequency);
+      amp.setValueAtTime(0, t);
+      amp.linearRampToValueAtTime(1, t + 0.004);
+      amp.setValueAtTime(1, t + 0.1 * scale);
+      amp.linearRampToValueAtTime(0, t + 0.11 * scale + 0.004);
+      return 0.11 * scale + 0.004;
+    }
+    case 'block':
+    case 'tok': {
+      const f = (id === 'block' ? 860 : 430) * k;
+      burst('bandpass', f, 14, 9, 0.004);
+      burst('bandpass', f * (id === 'block' ? 2.49 : 2.35), 11, 4.4 * bright, 0.003);
+      ring(f, 0.5, (id === 'block' ? 0.034 : 0.058) * scale);
+      ring(f * 2.47, 0.14 * bright, 0.016 * scale);
+      return hold(1, (id === 'block' ? 0.085 : 0.14) * scale);
+    }
+    case 'tin': {
+      const f = 1180 * k;
+      for (const [j, [ratio, level, life]] of [
+        [1, 0.34, 1],
+        [1.483, 0.21, 0.8],
+        [2.107, 0.17, 0.55],
+        [2.83, 0.11, 0.4],
+        [3.955, 0.08 * bright, 0.3]
+      ].entries())
+        ring(f * ratio * (1 + 0.004 * sway(10 + j)), level, 0.16 * scale * life);
+      burst('bandpass', 5400 * bright, 1.4, 0.5, 0.003);
+      return hold(1, 0.2 * scale);
+    }
+    case 'clink':
+      for (const [f, level, life] of [
+        [2380, 0.3, 0.28],
+        [4170, 0.2, 0.2],
+        [6630, 0.13 * bright, 0.12]
+      ])
+        ring(f * k, level, life * scale);
+      burst('highpass', 7000, 0.7, 0.4, 0.0015);
+      return hold(1, 0.3 * scale);
+    case 'flick':
+      burst('bandpass', 2250 * k, 2.6, 2, 0.009 * scale);
+      burst('bandpass', 2250 * k * 1.06, 2.6, 3.4, 0.022 * scale, 0.007);
+      burst('highpass', 5000, 0.7, 0.22 * bright, 0.03 * scale, 0.007);
+      return hold(1, 0.075 * scale);
+    case 'grit': {
+      // Four grains: the beads arrive, pile up and settle. Off-beats are thrown the other way.
+      const forward = beat % 2 === 0,
+        tone = fil('bandpass', 5600 * bright, 0.9),
+        g = gainNode(x, 0);
+      noi().connect(fil('highpass', 3800, 0.7)).connect(tone).connect(g).connect(mix);
+      const levels = forward ? [0.3, 0.55, 1, 0.5] : [0.5, 1, 0.55, 0.3];
+      g.gain.setValueAtTime(0, t);
+      levels.forEach((level, j) => {
+        const at = t + (0.0095 * j + 0.0012 * sway(20 + j)) * scale;
+        g.gain.linearRampToValueAtTime(level * 1.9, at + 0.002);
+        g.gain.exponentialRampToValueAtTime(level * 0.2, at + 0.0085 * scale);
+      });
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.07 * scale);
+      return hold(1, (0.075 * scale) / tail);
+    }
+    case 'stick':
+      ring(370 * k, 0.5, 0.022 * scale, 'triangle', 1.06, 0.01);
+      burst('bandpass', 1900 * k, 3, 3.2, 0.014 * scale);
+      return hold(1, 0.05 * scale);
+    case 'palm': {
+      const body = fil('lowpass', 5200 * bright, 0.5),
+        g = gainNode(x, 0),
+        hands = noi();
+      hands.connect(fil('bandpass', 1150 * k, 1.1)).connect(body);
+      hands.connect(fil('bandpass', 2400 * k, 1.4)).connect(gainNode(x, 0.4)).connect(body);
+      body.connect(g).connect(mix);
+      g.gain.setValueAtTime(0, t);
+      for (const [j, at] of [0, 0.011, 0.023].entries()) {
+        const when = t + at * (1 + 0.15 * sway(30 + j));
+        g.gain.linearRampToValueAtTime(2.6, when + 0.0012);
+        g.gain.exponentialRampToValueAtTime(0.35, when + 0.009);
+      }
+      g.gain.setValueAtTime(1.7, t + 0.034);
+      g.gain.exponentialRampToValueAtTime(0.0002, t + 0.034 + 0.11 * scale);
+      return hold(1, (0.04 + 0.115 * scale) / tail);
+    }
+    case 'dull':
+      ring(96 * k, 0.9, 0.15 * scale, 'sine', 1.34, 0.06);
+      burst('lowpass', 380, 0.7, 1.1, 0.014);
+      return hold(1, 0.2 * scale);
+    case 'hiss': {
+      // Six squares at unrelated ratios, as in an analogue drum machine, under a band of noise.
+      const band = fil('bandpass', 6400 * bright, 1.6),
+        top = fil('highpass', 5200, 0.7),
+        g = gainNode(x, 0);
+      for (const f of [263, 400, 421, 474, 587, 845]) osc('square', f * 1.92 * k).connect(gainNode(x, 0.22)).connect(band);
+      noi().connect(gainNode(x, 0.55)).connect(band);
+      band.connect(top).connect(g).connect(mix);
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(1.6, t + 0.0007);
+      g.gain.exponentialRampToValueAtTime(0.0002, t + 0.045 * scale * tail);
+      return hold(1, 0.05 * scale);
+    }
+    case 'dust': {
+      const g = gainNode(x, 0);
+      noi().connect(fil('highpass', 3000 * bright, 0.7)).connect(g).connect(mix);
+      g.gain.setValueAtTime(0, t);
+      const n = 5 + Math.round(1.5 * (1 + sway(40) / Math.max(depth, 0.01)));
+      for (let j = 0; j < n; j++) {
+        const at = t + 0.055 * scale * ((j + 0.5 + 0.45 * sway(41 + j)) / n);
+        g.gain.setValueAtTime(0, at);
+        g.gain.linearRampToValueAtTime(1.4 * (0.35 + 0.65 * Math.abs(sway(50 + j)) / Math.max(depth, 0.01)), at + 0.0003);
+        g.gain.linearRampToValueAtTime(0, at + 0.0011);
+      }
+      return hold(1, (0.065 * scale) / tail);
+    }
+  }
+  // Tuned voices. Their length follows the written decay, not the size of an object.
+  tail = 1;
+  const len = clamp(o.decay ?? 0.3, 0.03, 4);
+  switch (id) {
+    case 'bleep': {
+      const s = ring(hz, 0.34, len, 'sine', 2 ** ((2 + 5 * color) / 12), 0.009),
+        index = gainNode(x, 0);
+      index.gain.setValueAtTime(hz * 0.9 * color * velocity, t);
+      index.gain.exponentialRampToValueAtTime(0.01, t + 0.045);
+      osc('sine', hz * 2).connect(index).connect(s.frequency);
+      amp.setValueAtTime(0, t);
+      amp.linearRampToValueAtTime(1, t + 0.0015);
+      amp.setValueAtTime(1, t + len);
+      amp.linearRampToValueAtTime(0, t + len + 0.01);
+      return len + 0.01;
+    }
+    case 'tube': {
+      // Free-bar partials answer a breath of noise: a pipe, a bottle or a marimba bar, by register.
+      const f = hz * (1 + 0.003 * sway(5));
+      ring(f, 0.42, len);
+      ring(f * 2.76, 0.12 * (0.6 + 0.8 * color), len * 0.36);
+      ring(f * 5.4, 0.05 * bright, len * 0.16);
+      burst('bandpass', f, 9, 3.2, 0.006, 0, 0.0012);
+      burst('bandpass', Math.min(9000, f * 2.76), 7, 1.1 * bright, 0.004);
+      return hold(1, len);
+    }
+    case 'drum': {
+      ring(hz, 0.5, len, 'sine', 1.85, 0.028);
+      ring(hz * 1.59, 0.15, len * 0.4);
+      ring(hz * 2.14, 0.09, len * 0.3);
+      burst('bandpass', 1800 * bright, 1.2, 0.5 * velocity, 0.006);
+      return hold(1, len);
+    }
+    case 'wurl': {
+      // A reed driven harder barks: index and brightness follow the velocity.
+      const body = osc('sine', hz),
+        reed = osc('sine', hz),
+        bark = osc('sine', hz * 3);
+      const depth1 = gainNode(x, 0),
+        depth2 = gainNode(x, 0),
+        lp = fil('lowpass', clamp(3200 * (0.6 + 0.8 * color) * velocity, 700, 9000), 0.3);
+      depth1.gain.setValueAtTime(hz * 1.9 * velocity, t);
+      depth1.gain.exponentialRampToValueAtTime(hz * 0.34, t + Math.min(0.19, len * 0.6));
+      depth2.gain.setValueAtTime(hz * 0.6 * velocity, t);
+      depth2.gain.exponentialRampToValueAtTime(0.01, t + 0.026);
+      reed.connect(depth1).connect(body.frequency);
+      bark.connect(depth2).connect(body.frequency);
+      const trem = gainNode(x, 1);
+      osc('sine', 5.6).connect(gainNode(x, 0.11)).connect(trem.gain);
+      body.connect(lp).connect(trem).connect(mix);
+      amp.setValueAtTime(0, t);
+      amp.linearRampToValueAtTime(0.3, t + 0.004);
+      amp.exponentialRampToValueAtTime(0.14, t + len * 0.5);
+      amp.exponentialRampToValueAtTime(0.0002, t + len);
+      return len;
+    }
+    case 'vox': {
+      // An original synthetic voice: a pulse train, breath, and three formants of one vowel.
+      const vowel = [
+        [730, 1090, 2440],
+        [570, 840, 2410],
+        [530, 1840, 2480],
+        [300, 870, 2240]
+      ][Math.min(3, Math.floor(color * 4))];
+      const lift = hz > 350 ? 1.15 : 1,
+        cord = osc('sawtooth', hz),
+        out = fil('lowpass', 4600, 0.5);
+      const vib = gainNode(x, 0);
+      vib.gain.setValueAtTime(0, t + 0.11);
+      vib.gain.linearRampToValueAtTime(7, t + 0.3);
+      osc('sine', 5.2).connect(vib).connect(cord.detune);
+      const breath = noi().connect(gainNode(x, 0.07));
+      for (const [j, f] of vowel.entries()) {
+        const band = fil('bandpass', f * lift * (1 + 0.02 * sway(60 + j)), [9, 11, 13][j]);
+        cord.connect(band);
+        breath.connect(band);
+        band.connect(gainNode(x, [3.2, 1.7, 0.9][j])).connect(out);
+      }
+      out.connect(mix);
+      const a = Math.min(len * 0.4, o.attack ?? 0.022);
+      amp.setValueAtTime(0, t);
+      amp.linearRampToValueAtTime(0.3, t + a);
+      amp.setValueAtTime(0.27, t + Math.max(a, len * 0.72));
+      amp.linearRampToValueAtTime(0, t + len);
+      return len;
+    }
+    case 'cloud': {
+      // Ten short grains scattered over the note, each with its own octave and place in the field.
+      const span = clamp(Math.max(dur, len), 0.3, 6),
+        width = o.width ?? 0.8,
+        lp = fil('lowpass', clamp(o.cut ?? 3600, 500, 12000), 0.3);
+      for (let j = 0; j < 10; j++) {
+        const at = t + span * ((j + 0.5 + 0.45 * sway(70 + j) / Math.max(depth, 0.01)) / 10),
+          life = 0.06 + 0.05 * Math.abs(sway(80 + j)) / Math.max(depth, 0.01);
+        const s = osc(j % 3 ? 'sine' : 'triangle', hz * [1, 2, 1.5, 2, 3, 1, 4, 2, 1.5, 3][j]),
+          g = gainNode(x, 0),
+          pan = x.createStereoPanner();
+        pan.pan.value = clamp((width * sway(90 + j)) / Math.max(depth, 0.01), -1, 1);
+        g.gain.setValueAtTime(0, at);
+        g.gain.linearRampToValueAtTime(0.2, at + life * 0.4);
+        g.gain.linearRampToValueAtTime(0, at + life);
+        s.connect(g).connect(pan).connect(lp);
+      }
+      lp.connect(fil('highpass', 240, 0.6)).connect(mix);
+      return hold(1, span + 0.13);
+    }
+    case 'wind': {
+      // Noise narrowed onto the note and two of its harmonics, one stream per side.
+      const span = clamp(Math.max(dur, len), 0.3, 8),
+        width = o.width ?? 0.8;
+      for (const side of [-1, 1]) {
+        const pan = x.createStereoPanner(),
+          breath = noi();
+        pan.pan.value = side * width;
+        for (const [ratio, Q, level] of [
+          [1, 11, 5],
+          [2, 16, 3.4],
+          [3, 13, 1.8 * bright]
+        ])
+          breath.connect(fil('bandpass', Math.min(9000, hz * ratio * (side > 0 ? 1.004 : 1)), Q)).connect(gainNode(x, level)).connect(pan);
+        pan.connect(mix);
+      }
+      amp.setValueAtTime(0, t);
+      amp.linearRampToValueAtTime(0.3, t + Math.min(span * 0.4, o.attack ?? 0.35));
+      amp.setValueAtTime(0.3, t + span * 0.7);
+      amp.linearRampToValueAtTime(0, t + span + 0.2);
+      return span + 0.2;
+    }
+    default: {
+      // pizz: the plucked-string bank of the house, with a body resonance and no pick noise.
+      const string = stringPick(x, hz, false);
+      src.push(string);
+      const lp = fil('lowpass', clamp((o.cut ?? 3400) * velocity, 400, 9000), 0.4);
+      lp.frequency.setValueAtTime(lp.frequency.value, t);
+      lp.frequency.exponentialRampToValueAtTime(Math.max(300, lp.frequency.value * 0.4), t + len);
+      string.connect(lp).connect(fil('highpass', 150, 0.6)).connect(mix);
+      string.connect(fil('bandpass', 240, 3)).connect(gainNode(x, 0.5)).connect(mix);
+      amp.setValueAtTime(0, t);
+      amp.linearRampToValueAtTime(0.5, t + 0.002);
+      amp.exponentialRampToValueAtTime(0.2, t + len * 0.5);
+      amp.exponentialRampToValueAtTime(0.0003, t + len);
+      return len;
+    }
+  }
+}
 // Articulations designed for the low end and the space around the recorded
 // instruments. Each lives on the original strip, including its sends and cue.
-function playStudioSynth(id, { x, t, amp, osc, noi, mix, fil, o, dur, hz, V, e, pos, R, P, track, g0 }) {
+function playStudioSynth(id, { x, t, amp, osc, noi, mix, fil, o, dur, hz, V, e, pos, R, P, track, g0, src }) {
+  if (studioTones.crafted(id)) return playCraft(id, { x, t, amp, osc, noi, mix, fil, o, dur, hz, V, e, pos, R, P, track, g0, src });
   const flux = Math.sin(6.2831853 * (pos / 5.5 + (V.seed % 21) / 21));
   const velocity = clamp(e.velocity ?? 1, 0.3, 1.28);
   function partial(type, f, level, life, det = 0) {
@@ -8589,18 +9077,12 @@ const orchestration = (() => {
     'ebmTek',
     'peakTek'
   ]);
-  const romania = [
-    // Hats, low-end question/answer, chord placement and leading rhythm.
-    ['26ae', '269d', '36b', '2b', 'Contretemps'],
-    ['136ae', '17b', '269f', '69', 'Basse en anacrouse'],
-    ['369e', '3ae', '26ad', '3a', 'Accords décalés'],
-    ['257ad', '257b', '16b', '5e', 'Percussions croisées'],
-    ['16be', '26', '169', '79', 'Réponse espacée'],
-    ['26af', '369e', '36bf', '1a', 'Appel du dernier temps'],
-    ['279e', '16ad', '36e', '6d', 'Doubles croches'],
-    ['36ae', '37a', '259e', '29', 'Grave suspendu']
-  ];
   function design(style, seed) {
+    // București writes from an intention: instruments, groove and form all derive from it.
+    if (style === 'roDub') {
+      const id = roCraft.identity(seed);
+      return { cast: id.cast, groove: id.groove, form: id.form, ro: id.ro, id };
+    }
     let h = seed ^ 0x39ccdf8;
     for (const c of style) h = Math.imul(h ^ c.charCodeAt(0), 0x45d9f3b);
     h = Math.imul(h ^ (h >>> 16), 0x7feb352d);
@@ -8643,7 +9125,7 @@ const orchestration = (() => {
     const hand = choose(hands.has(style) ? 'tumba tek bongo log clave cajon' : 'clave log tek -');
     const cloud = choose(soft.has(style) ? 'smoke - halo -' : '- - smoke');
     const cast = [kick, back, hat, bass, chord, lead, cloud, hand];
-    return { cast, groove, form, ro: romania[groove] };
+    return { cast, groove, form };
   }
   function assign(r, code) {
     const main = design(r.style, r.seed);
@@ -8652,6 +9134,8 @@ const orchestration = (() => {
       const kind = name.replace(/\d+$/, '');
       if (!SY.includes(kind) && !DR.includes(kind)) return line;
       const i = voice++;
+      // A writer that already chose its instruments keeps them.
+      if (/(^|\s)sound\s/.test(rest) || r.style === 'roDub') return line;
       const group = DR.includes(kind) ? 0 : kind === 'bass' ? 1 : i === 4 || i === 6 ? 2 : 3;
       const lane = familySeed(r, group);
       const { cast, groove, form } = r.fixedBand || lane === r.seed ? main : design(r.style, lane);
@@ -8677,15 +9161,19 @@ const orchestration = (() => {
   }
   // Rank title candidates before scheduling. Compare the ensemble,
   // groove and form independently of the tonic.
-  function select(f, track, salt) {
-    const recent = f.arrangements;
-    let winner;
+  // The twelve candidates of a title, the cheapest first. "recent" holds the choices made for
+  // the titles before it, oldest first; the first draw wins a tie.
+  function rank(f, track, salt, recent, names, serial) {
+    const list = [];
     for (let k = 0; k < 12; k++) {
       const seed = k ? salt(track.seed, k, 94) : track.seed;
       const title = titleOf({ ...track, seed });
       const identity = design(f.style, seed);
       const { cast, groove, form } = identity;
-      let cost = f.names.includes(title) ? 80 : 0;
+      let cost = names.includes(title) ? 80 : 0;
+      // A chapter of four titles: its first one may stand further from what came before.
+      if (identity.id) cost += roCraft.cost(identity.id, recent, serial % 4 === 0);
+      else
       for (let i = 0; i < recent.length; i++) {
         const last = recent[recent.length - 1 - i],
           w = [1, 0.56, 0.31, 0.18][i];
@@ -8697,11 +9185,22 @@ const orchestration = (() => {
             (last.groove === groove ? 8 : 0) +
             (last.form === form ? 2.6 : 0));
       }
-      if (!winner || cost < winner.cost) winner = { cost, seed, identity };
+      list.push({ cost, seed, identity, title });
     }
+    return list.sort((a, b) => a.cost - b.cost);
+  }
+  function select(f, track, salt) {
+    const recent = f.arrangements,
+      winner = rank(f, track, salt, recent, f.names, f.nextSerial - 1)[0];
     track.seed = winner.seed;
+    if (winner.identity.id) {
+      // Scale and swing belong to the intention that won, not to the first draw.
+      track.mode = winner.identity.id.mode;
+      track.swing = winner.identity.id.swing;
+    }
     recent.push(winner.identity);
     if (recent.length > 4) recent.shift();
+    return winner;
   }
   function override(code, choices) {
     if (!choices) return code;
@@ -8730,10 +9229,10 @@ const orchestration = (() => {
       })
       .join('\n');
   }
-  return { design, assign, select, override };
+  return { design, assign, rank, select, override };
 })();
 const NUM =
-    'gain pan cut reso dist delay room decay hpf oct tune width attack punch feel color swell gate pocket organ pick phase slice upright sub bend rate shell beads logdrum caja rasp bajo coro rewind brush boom motor snap thumb psy rumble hoover squelch chop fit'.split(
+    'gain pan cut reso dist delay room decay hpf oct tune width attack punch feel color swell gate pocket organ pick phase slice upright sub bend rate shell beads logdrum caja rasp bajo coro rewind brush boom motor snap thumb psy rumble hoover squelch chop fit dip sway vary crush'.split(
       ' '
     ),
   LIM = {
@@ -8783,6 +9282,10 @@ const NUM =
     squelch: [0, 1],
     chop: [0, 64],
     fit: [0, 16],
+    dip: [0, 1],
+    sway: [0, 24],
+    vary: [0, 1],
+    crush: [0, 1],
     texte: [0, 1]
   };
 const SC = {
@@ -9137,7 +9640,7 @@ function unfold(txt) {
 const blocks = txt => unfold(txt).map(l => l.raw);
 const flatLine = l => l.text.replace(/\s+$/, '').replace(/(\S)\s+/g, '$1 ');
 const flatten = txt => unfold(txt).map(flatLine).join('\n');
-const GLOBALS = ['bpm', 'scale', 'swing', 'feel', 'duck', 'seed', 'chords', 'form', 'visu', 'texte'];
+const GLOBALS = ['bpm', 'scale', 'swing', 'feel', 'duck', 'space', 'grain', 'heat', 'drift', 'seed', 'chords', 'form', 'visu', 'texte'];
 const lineNo = (area, row) => unfold(area.value).findIndex(l => l.line === row) + 1;
 const blockAt = (txt, offset) => unfold(txt.slice(0, offset)).length - 1;
 // Shorter spelling of a written pattern. Only plain notes, rests, groups and alternations are
@@ -9259,7 +9762,7 @@ const shortNumber = t =>
   /^-?\d*\.?\d+$/.test(t) ? t.replace(/^(-?)0+(?=\.\d)/, '$1').replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '') || '0' : t;
 // Sound first, then space. Transformations stay in the order they were written.
 const SETTINGS =
-  'sound gain psy rumble hoover squelch decay attack gate punch tune oct bend color width cut reso dist hpf swell room delay pan feel pocket'.split(' ');
+  'sound gain psy rumble hoover squelch decay attack gate punch tune oct bend color vary width cut reso dist crush hpf swell dip room delay pan feel pocket sway'.split(' ');
 const ARITY = { every: 2, chunk: 2, sometimes: 1, often: 1, rarely: 1, jux: 1, iter: 1, struct: 1, walk: 1, alea: 1, seed: 1, in: 1, mask: 1, add: 1, strum: 1, fast: 1, slow: 1, late: 1, chance: 1 };
 function settings(tk) {
   const sound = [],
@@ -9508,19 +10011,27 @@ function compile(txt) {
       const tk = l.match(/"[^"]*"|\S+/g),
         h = tk[0];
       if (
-        (['bpm', 'swing', 'feel', 'duck', 'seed', 'chords', 'form'].includes(h) && tk.length !== 2) ||
+        (['bpm', 'swing', 'feel', 'duck', 'seed', 'chords', 'form', 'space', 'heat', 'drift'].includes(h) && tk.length !== 2) ||
         (h === 'scale' && tk.length !== 3) ||
-        (['visu', 'texte'].includes(h) && (tk.length < 2 || tk.length > 3))
+        (['visu', 'texte', 'grain'].includes(h) && (tk.length < 2 || tk.length > 3))
       )
         throw Error('Nombre de paramètres incorrect pour ' + h);
       if (h == 'bpm') {
         const n = +tk[1];
         if (!(n >= 40 && n <= 240)) throw Error('bpm : entre 40 et 240');
         P.bpm = n;
-      } else if (h == 'swing' || h == 'duck' || h == 'feel') {
+      } else if (h == 'swing' || h == 'duck' || h == 'feel' || h == 'heat' || h == 'drift') {
         const n = +tk[1];
         if (!(n >= 0 && n <= 1)) throw Error(h + ' : entre 0 et 1');
         P[h] = n;
+      } else if (h == 'space') {
+        if (!Object.hasOwn(SPACES, tk[1])) throw Error('space : ' + Object.keys(SPACES).join(', '));
+        P.space = tk[1];
+      } else if (h == 'grain') {
+        if (!Object.hasOwn(GRAINS, tk[1])) throw Error('grain : ' + Object.keys(GRAINS).join(', '));
+        const n = tk[2] == null ? 0.5 : +tk[2];
+        if (!(n >= 0 && n <= 1)) throw Error('grain : niveau entre 0 et 1');
+        P.grain = { name: tk[1], level: n };
       } else if (h == 'seed') P.seed = whole(tk[1], h, 0, 999999);
       else if (h == 'chords')
         P.chords = quoted(tk[1], h, v => /^-?\d$/.test(v) || !!chordOf(v), 'chords attend des degrés ou des accords comme Am7 ·');
@@ -9828,6 +10339,9 @@ function cyc(V, P, c) {
     let b = (e.b + V.late) % 1;
     const s = Math.round(b * 16);
     if (P.swing && s % 2 && Math.abs(b * 16 - s) < 0.01) b += (P.swing * (V.p.pocket?.(c + e.b) ?? 1)) / 32;
+    // A slow shared lag, never a jitter: voices given the same sway lean together.
+    if (V.p.sway)
+      b += ((V.p.sway(c + e.b) * P.bpm) / 240000) * (0.5 + 0.5 * Math.sin((6.2831853 * (c + e.b)) / 5.3));
     if (V.p.feel) {
       const amount = V.p.feel(c + e.b),
         hard = V.kind === 'kick',
@@ -9912,8 +10426,244 @@ function curve(a) {
   }
   return (CUR[k] = c);
 }
+// Une salle par titre. "salle" garde la réponse d'origine. Les autres ont leurs premières
+// réflexions, leur densité et une durée propre dans le grave, le médium et l'aigu.
+const SPACES = {
+  salle: { label: 'salle d’origine' },
+  studio: { label: 'cabine sèche', rt: [0.26, 0.21, 0.13], pre: 0.003, early: 9, spread: 0.021, trim: 0.72, cut: 9400 },
+  bois: { label: 'petite pièce en bois', rt: [0.66, 0.52, 0.27], pre: 0.007, early: 8, spread: 0.036, trim: 0.84, cut: 7800, modes: [173, 262, 391] },
+  plaque: { label: 'plaque dense', rt: [1.6, 1.45, 0.9], pre: 0, early: 0, trim: 1, cut: 9800, dense: true },
+  ressort: { label: 'ressort de dub', rt: [1.3, 1.05, 0.46], pre: 0.011, early: 0, trim: 0.9, cut: 4700, spring: true },
+  cave: { label: 'grand volume sombre', rt: [2.2, 1.75, 0.8], pre: 0.033, early: 5, spread: 0.094, trim: 1.08, cut: 5300 }
+};
+const drawnOnce = new Map();
+// One fixed draw per room or texture and per sample rate: computed once, then shared by both
+// decks, every render and every soundcheck. A title change never pays for it at the bar line.
+function drawOnce(x, kind, name, make) {
+  const key = kind + name + '@' + x.sampleRate;
+  if (!drawnOnce.has(key)) {
+    const roll = seeded([...(kind + name)].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 0x45d9f3b), 0x9e3779b1) >>> 0);
+    drawnOnce.set(key, make(() => roll(16777216) / 16777216));
+  }
+  const data = drawnOnce.get(key),
+    buffer = x.createBuffer(2, data[0].length, x.sampleRate);
+  buffer.copyToChannel(data[0], 0);
+  buffer.copyToChannel(data[1], 1);
+  return buffer;
+}
+function spaceImpulse(x, name) {
+  return drawOnce(x, 'space:', name, random => spaceDraw(x.sampleRate, name, random));
+}
+function spaceDraw(sr, name, random) {
+  const s = SPACES[name];
+  const len = Math.floor(sr * Math.min(4.3, Math.max(...s.rt) * 1.12 + s.pre + 0.06)),
+    ir = [new Float32Array(len), new Float32Array(len)];
+  const k1 = 1 - Math.exp((-6.2831853 * 420) / sr),
+    k2 = 1 - Math.exp((-6.2831853 * 3100) / sr);
+  for (let ch = 0; ch < 2; ch++) {
+    const d = ir[ch],
+      start = Math.round(sr * (s.pre + (ch ? 0.0006 : 0)));
+    let lo = 0,
+      mid = 0,
+      energy = 0;
+    // The three bands add up to white noise at the onset, then decay at their own rate.
+    for (let i = start; i < len; i++) {
+      const t = (i - start) / sr,
+        w = random() * 2 - 1;
+      lo += (w - lo) * k1;
+      mid += (w - mid) * k2;
+      const grow = s.dense ? 1 : Math.min(1, 0.2 + t / (s.spring ? 0.07 : 0.028));
+      d[i] =
+        grow *
+        (s.spring ? 0.35 : 1) *
+        (lo * Math.exp((-6.91 * t) / s.rt[0]) + (mid - lo) * Math.exp((-6.91 * t) / s.rt[1]) + (w - mid) * Math.exp((-6.91 * t) / s.rt[2]));
+    }
+    for (let j = 0; j < s.early; j++) {
+      const at = start + Math.round(sr * s.spread * ((j + 0.35 + 0.5 * random()) / s.early) * (ch ? 1.13 : 1));
+      if (at < len) d[at] += (j % 2 ? -1 : 1) * 9 * (1 - (0.72 * j) / s.early) * (0.75 + 0.5 * random());
+    }
+    for (const [j, f] of (s.modes ?? []).entries()) {
+      const phase = random() * 6.28;
+      for (let i = start; i < len; i++) {
+        const t = (i - start) / sr;
+        d[i] += 0.17 * Math.sin(6.2831853 * f * (ch ? 1.007 : 1) * t + phase) * Math.exp((-6.91 * t) / (s.rt[0] * (1.25 - 0.2 * j)));
+      }
+    }
+    if (s.spring) {
+      // Each trip along the spring spreads the echo a little more: lows first, highs after.
+      const trip = ch ? 0.0463 : 0.0412;
+      for (let n = 0; n < 26; n++) {
+        const at = start + Math.round(sr * trip * (n + 1)),
+          span = Math.round(sr * (0.024 + 0.0034 * n)),
+          level = 7 * 0.83 ** n * (n % 2 ? -1 : 1);
+        let phase = 0;
+        for (let i = 0; i < span && at + i < len; i++) {
+          const u = i / span;
+          phase += (6.2831853 * (140 + 3900 * u * u)) / sr;
+          d[at + i] += level * Math.sin(phase) * Math.sin(Math.PI * u) * (1 - 0.6 * u);
+        }
+      }
+    }
+    for (let i = 0; i < len; i++) energy += d[i] * d[i];
+    // Same steady return level as the original room for a given send, before the per-room trim.
+    const gain = (s.trim * Math.sqrt((0.887 * sr) / 48000)) / Math.sqrt(Math.max(energy, 1e-9));
+    for (let i = 0; i < len; i++) d[i] *= gain;
+  }
+  return ir;
+}
+function useSpace(unit, name, t) {
+  if (!unit.spaces) return;
+  // An idle convolver still costs its full price. A room left more than its own length ago
+  // is taken out of the graph, and plugged back in when a programme asks for it again.
+  for (const [k, room] of Object.entries(unit.spaces))
+    if (k !== unit.space && k !== name && room.on && t - room.left > 6) {
+      room.out.disconnect();
+      room.on = false;
+    }
+  if (unit.space === name) return;
+  if (!unit.spaces[name]) {
+    const x = unit.x,
+      cv = x.createConvolver(),
+      send = gainNode(x, 0);
+    cv.normalize = false;
+    cv.buffer = spaceImpulse(x, name);
+    unit.spaces[name] = { send, out: unit.spaceHead.connect(send).connect(cv).connect(tone(x, 'lowpass', SPACES[name].cut)), on: false, left: 0 };
+  }
+  const room = unit.spaces[name];
+  if (!room.on) {
+    room.out.connect(unit.syn);
+    room.on = true;
+  }
+  // The switch is over before the first note of the programme: its attack must reach the new
+  // room. Tails of the previous room keep ringing, since only the sends move.
+  const from = Math.max(unit.x.currentTime, t - 0.014);
+  for (const [k, other] of Object.entries(unit.spaces)) other.send.gain.setTargetAtTime(k === name ? 1 : 0, from, 0.0035);
+  unit.spaces[unit.space].left = t;
+  unit.space = name;
+}
+// Matière de fond : une boucle de 7,3 s sans raccord, jamais calée sur la mesure.
+// "gain" brings every texture to a similar place under the programme: -41 to -44 dBFS at level .5,
+// the two made of separate clicks a little lower.
+const GRAINS = {
+  vinyle: { label: 'craquements de vinyle', gain: 1.5 },
+  bande: { label: 'souffle de bande', gain: 1.45 },
+  piece: { label: 'air de la pièce', gain: 1.43 },
+  pluie: { label: 'gouttes serrées', gain: 3.6 },
+  atelier: { label: 'cliquetis épars', gain: 3 }
+};
+function grainLoop(x, name) {
+  return drawOnce(x, 'grain:', name, random => grainDraw(x.sampleRate, name, random));
+}
+function grainDraw(sr, name, random) {
+  const n = Math.round(sr * 7.3),
+    fade = Math.round(sr * 0.35),
+    total = n + fade;
+  const out = [new Float32Array(n), new Float32Array(n)];
+  const hit = (d, at, hz, ms, level) => {
+    // A decaying sine is a click with a material: its pitch says paper, glass or wood.
+    const span = Math.min(total - at, Math.round((sr * ms) / 1000) * 5),
+      w = (6.2831853 * hz) / sr,
+      k = Math.exp(-1 / ((sr * ms) / 1000));
+    let a = level;
+    for (let i = 0; i < span; i++, a *= k) d[at + i] += a * Math.sin(w * i);
+  };
+  for (let ch = 0; ch < 2; ch++) {
+    const d = new Float32Array(total);
+    let slow = 0,
+      low = 0,
+      high = 0;
+    for (let i = 0; i < total; i++) {
+      const w = random() * 2 - 1;
+      if (name === 'vinyle') {
+        high += (w - high) * 0.38;
+        d[i] = (w - high) * 0.012;
+      } else if (name === 'bande') {
+        low += (w - low) * 0.12;
+        d[i] = (w - low) * 0.0085 * (1 + 0.22 * Math.sin((6.2831853 * 0.41 * i) / sr + ch));
+      } else if (name === 'piece') {
+        slow += (w - slow) * 0.0009;
+        low += (w - low) * 0.045;
+        d[i] = (low - slow) * 0.05 + w * 0.0011;
+      } else d[i] = w * 0.0007;
+    }
+    const events =
+      name === 'vinyle' ? 62 : name === 'pluie' ? 330 : name === 'atelier' ? 21 : name === 'piece' ? 5 : 0;
+    for (let j = 0; j < events; j++) {
+      const at = Math.floor(random() * (total - 2)),
+        size = random(),
+        side = 0.35 + 0.65 * random();
+      if (name === 'vinyle') hit(d, at, 2300 + 5200 * random(), 0.16 + 0.3 * size, side * (size > 0.93 ? 0.04 : 0.006 + 0.03 * size * size));
+      else if (name === 'pluie') hit(d, at, 1900 + 5600 * random(), 0.5 + 1.6 * size, side * (0.004 + 0.021 * size * size));
+      else if (name === 'atelier') hit(d, at, 290 + 1500 * random() * random(), 2.2 + 6 * size, side * (0.008 + 0.03 * size * size));
+      else hit(d, at, 180 + 600 * random(), 9 + 14 * size, side * 0.006);
+    }
+    const o = out[ch];
+    for (let i = 0; i < n; i++) o[i] = d[i];
+    // Fold the extra tail over the start: the loop point stays inaudible.
+    for (let i = 0; i < fade; i++) {
+      const a = i / fade;
+      o[i] = d[i] * Math.sqrt(a) + d[n + i] * Math.sqrt(1 - a);
+    }
+  }
+  return out;
+}
+// Per-programme dressing of a deck: room, bed of texture and drum-bus warmth. Called with
+// the first note of a programme, so previews, renders and both decks follow the same code.
+function dress(unit, P, t) {
+  unit.dressed = P;
+  useSpace(unit, P.space ?? 'salle', t);
+  // A kick may sound before the first note of a strip it hollows.
+  for (const V of P.v) if (V.p.dip || unit.tracks.has(V.name)) bus(V, unit).depth = V.p.dip?.(0) ?? 0;
+  if (unit.heatDry) {
+    const h = P.heat ?? 0;
+    if (h !== unit.heat) {
+      unit.heatDry.gain.setTargetAtTime(1 - 0.62 * h, t, 0.02);
+      unit.heatIn.gain.setTargetAtTime(1 + 1.7 * h, t, 0.02);
+      unit.heatWet.gain.setTargetAtTime((0.74 * h) / (1 + 1.1 * h), t, 0.02);
+      unit.heat = h;
+    }
+  }
+  const g = P.grain?.level ? P.grain : null,
+    bed = unit.bed;
+  if (bed && bed.name !== g?.name) {
+    bed.level.gain.setTargetAtTime(0, t, 0.12);
+    bed.source.stop(t + 1.2);
+    unit.bed = null;
+  }
+  if (g) {
+    if (!unit.bed) {
+      const x = unit.x,
+        source = x.createBufferSource(),
+        level = gainNode(x, 0);
+      unit.grains ??= {};
+      source.buffer = unit.grains[g.name] ??= grainLoop(x, g.name);
+      source.loop = true;
+      source.connect(level).connect(unit.syn);
+      source.start(t, (unit.random ?? Math.random)() * 5);
+      unit.bed = { name: g.name, source, level };
+    }
+    unit.bed.level.gain.setTargetAtTime(GRAINS[g.name].gain * 4 * g.level ** 1.5, t, 0.5);
+  }
+}
+// Word-length reduction as a transfer curve: 12 bits at the lightest setting, 5 at the heaviest.
+const STAIRS = {};
+function stairs(amount) {
+  const k = clamp(Math.round(amount * 14), 1, 14);
+  if (STAIRS[k]) return STAIRS[k];
+  const half = 2 ** (11.5 - k / 2),
+    c = new Float32Array(16385);
+  for (let i = 0; i < c.length; i++) c[i] = Math.round((i / 8192 - 1) * half) / half;
+  return (STAIRS[k] = c);
+}
+const HEAT = Float32Array.from({ length: 2049 }, (_, i) => {
+  // Asymmetric, unit slope at rest: even harmonics first, a soft shoulder on peaks.
+  const a = 2.1,
+    b = 0.11,
+    x = i / 1024 - 1;
+  return (Math.tanh(a * (x + b)) - Math.tanh(a * b)) / (a * (1 - Math.tanh(a * b) ** 2));
+});
 // Deux platines sur une horloge audio commune. Le casque ne passe jamais dans le master.
-const trackLimits = { pan: [-1, 1], hp: [20, 4000], echo: [0, 1], space: [0, 1] };
+const trackLimits ={ pan: [-1, 1], hp: [20, 4000], echo: [0, 1], space: [0, 1] };
 const deckLimits = { level: [0, 1], trim: [-12, 6], low: [-30, 6], mid: [-30, 6], high: [-30, 6], filter: [-1, 1] };
 const masterLimits = {
   bass: [-8, 6],
@@ -10057,11 +10807,15 @@ function mk(x, renderSeed = 0) {
     const cv = x.createConvolver();
     cv.normalize = false;
     cv.buffer = ir;
-    unit.room
-      .connect(tone(x, 'highpass', 230))
+    // Other rooms are built on demand and share this send. See useSpace.
+    unit.spaceHead = unit.room.connect(tone(x, 'highpass', 230));
+    unit.spaces = { salle: { send: G(1), on: true, left: 0 } };
+    unit.space = 'salle';
+    unit.spaces.salle.out = unit.spaceHead
+      .connect(unit.spaces.salle.send)
       .connect(cv)
-      .connect(tone(x, 'lowpass', 7100))
-      .connect(unit.syn);
+      .connect(tone(x, 'lowpass', 7100));
+    unit.spaces.salle.out.connect(unit.syn);
     // Ping-pong: a mono send excites the left tap, each repeat crosses sides.
     unit.dl.channelCount = 1;
     unit.dl.channelCountMode = 'explicit';
@@ -10079,7 +10833,16 @@ function mk(x, renderSeed = 0) {
     unit.pre = stereo(G(1));
     unit.program = stereo(G(1));
     unit.syn.connect(unit.program);
-    unit.drum.connect(unit.program);
+    // The drums reach the programme dry, plus a saturated copy raised by "heat".
+    // No oversampling on that copy: both paths must stay sample-aligned.
+    unit.heatDry = G(1);
+    unit.heatIn = G(1);
+    unit.heatWet = G(0);
+    unit.heat = 0;
+    const hot = x.createWaveShaper();
+    hot.curve = HEAT;
+    unit.drum.connect(unit.heatDry).connect(unit.program);
+    unit.drum.connect(unit.heatIn).connect(hot).connect(unit.heatWet).connect(unit.program);
     unit.program.connect(unit.pre);
     unit.low = tone(x, 'lowshelf', 180);
     unit.mid = tone(x, 'peaking', 1080, 0.52);
@@ -10229,6 +10992,14 @@ function duckSynth(R, P, t, track, g0) {
     const floor = 1 - Math.min(0.95, P.duck * (R.reference ?? sound).duck * Math.min(g0, 1));
     r.setTargetAtTime(floor, t, 0.002);
     r.setTargetAtTime(1, t + 0.039, Math.min(0.069, bar * 0.033));
+    for (const b of R.tracks.values()) {
+      if (!b.depth) continue;
+      const p = b.dip.gain;
+      if (p.cancelAndHoldAtTime) p.cancelAndHoldAtTime(t);
+      else p.cancelScheduledValues(t);
+      p.setTargetAtTime(1 - Math.min(0.96, b.depth * Math.min(g0, 1)), t, 0.0025);
+      p.setTargetAtTime(1, t + 0.046, Math.min(0.058, bar * 0.028));
+    }
   }
 }
 // A small bank of original plucked-string attacks, rendered at 24 kHz once per context.
@@ -10400,14 +11171,20 @@ function hit(R, P, V, e, t, bar, pos, track) {
   const K = V.kind,
     g0 = (e.velocity ?? 1) * (o.gain ?? 1) * (e.v == 'o' ? 0.35 : 1);
   if (g0 <= 0) return;
+  if (R.dressed !== P) dress(R, P, t);
+  track.depth = o.dip ?? 0;
   const out = x.createGain();
   out.gain.value = 0;
+  // "drift" lets pitched oscillators wander like an unstable supply: a slow tide shared by
+  // the voice, plus a few cents per oscillator. The kick stays put, the bass moves a quarter as far.
+  const wander = P.drift && K !== 'kick' ? P.drift * (K === 'bass' ? 0.25 : 1) : 0,
+    tide = wander ? 9 * Math.sin(6.2831853 * (pos / 6.7 + (V.seed % 17) / 17)) : 0;
   const amp = out.gain,
     osc = (type, f, det = 0) => {
       const s = x.createOscillator();
       s.type = type;
       s.frequency.value = f;
-      s.detune.value = det;
+      s.detune.value = wander ? det + wander * (tide + 7 * ((R.random ?? Math.random)() - 0.5)) : det;
       src.push(s);
       return s;
     },
@@ -10460,9 +11237,9 @@ function hit(R, P, V, e, t, bar, pos, track) {
     amp.linearRampToValueAtTime(0, t + end);
     if (K === 'kick') duckSynth(R, P, t, track, g0);
   } else if (recorded) {
-    end = studioTones.play(recorded, { x, t, src, mix, fil, amp, o, dur, V, e });
+    end = studioTones.play(recorded, { x, t, src, mix, fil, amp, o, dur, V, e, cents: wander * tide });
   } else if (V.sound && !studioTones.has(V.sound)) {
-    end = playStudioSynth(V.sound, { x, t, amp, osc, noi, mix, fil, o, dur, hz, V, e, pos, R, P, track, g0 });
+    end = playStudioSynth(V.sound, { x, t, amp, osc, noi, mix, fil, o, dur, hz, V, e, pos, R, P, track, g0, src });
   } else if (o.slice && ['kick', 'snare', 'hat'].includes(K)) {
     const step = 15 / takeTempo,
       key = sourceSlot(K, e.v),
@@ -12059,9 +12836,30 @@ function hit(R, P, V, e, t, bar, pos, track) {
   const g = x.createGain();
   g.gain.value = g0 * (1 - (o.dist || 0) * 0.35);
   const pn = x.createStereoPanner();
-  pn.pan.value = e.pan ?? o.pan ?? ({ hat: -0.15, open: 0.21, clap: 0.08, rim: 0.22, cow: -0.18 }[K] || 0);
-  out.connect(g).connect(pn).connect(track.input);
+  const place = e.pan ?? o.pan ?? ({ hat: -0.15, open: 0.21, clap: 0.08, rim: 0.22, cow: -0.18 }[K] || 0);
+  if (o.vary && DR.includes(K) && K !== 'kick') {
+    // A struck sound also moves a little across the field, by its place in the bar.
+    const h = Math.sin((Math.round(pos * 16) * 7.13 + (V.seed % 31)) * 91.7) * 4375.85;
+    pn.pan.value = clamp(place + o.vary * 0.45 * (2 * (h - Math.floor(h)) - 1), -1, 1);
+  } else pn.pan.value = place;
+  let last = out.connect(g);
+  if (o.crush) {
+    // After the envelope, like an old sampler: the tail falls onto fewer and fewer steps.
+    const w = x.createWaveShaper();
+    w.curve = stairs(o.crush);
+    last = last.connect(w);
+  }
+  last.connect(pn).connect(track.input);
   const tap = [];
+  if (o.width && SY.includes(K) && studioTones.crafted(V.sound) && V.sound !== 'cloud' && V.sound !== 'wind') {
+    // The second bench is mono at the source. A short, quieter arrival on the far side gives it a place.
+    const far = x.createStereoPanner(),
+      wait = x.createDelay(0.03);
+    wait.delayTime.value = 0.009 + 0.001 * (V.seed % 5);
+    far.pan.value = pn.pan.value <= 0 ? 0.64 : -0.64;
+    last.connect(wait).connect(gainNode(x, 0.5 * o.width)).connect(far).connect(track.input);
+    tap.push(far);
+  }
   for (const [k, b] of [
     ['room', track.room],
     ['delay', track.delay]
@@ -12281,8 +13079,8 @@ function readRows(groups) {
     rows.push({ line: g.line, n: g.raw.split('\n').length, raw: g.raw, name, kind, voice, mute: tokens[0]?.[0][0] === '_', len: Math.max(...g.raw.split('\n').map(l => l.length)) });
     tokens.forEach((t, j) => {
       const key = voice ? tokens[j - 1]?.[0] : name,
-        fits = voice ? j > 2 && NUM.includes(key) : j === 1 && ['bpm', 'swing', 'duck', 'feel'].includes(name),
-        lim = { bpm: [40, 240], swing: [0, 1], duck: [0, 1] }[name] ?? LIM[key];
+        fits = voice ? j > 2 && NUM.includes(key) : j === 1 && ['bpm', 'swing', 'duck', 'feel', 'heat', 'drift'].includes(name),
+        lim = { bpm: [40, 240], swing: [0, 1], duck: [0, 1], heat: [0, 1], drift: [0, 1] }[name] ?? LIM[key];
       if (!fits || !/^-?[\d.]/.test(t[0])) return;
       const [row, col] = placeOf(g.raw, g.line, t.index);
       knobs.push({ name, key, voice, lim, tok: t[0], at: offset + t.index, row, col });
@@ -12528,7 +13326,7 @@ function turnKnob(tok) {
       old.line = V.line;
       old.p = V.p;
     }
-    for (const key of ['swing', 'duck', 'feel']) D.P[key] = P[key];
+    for (const key of ['swing', 'duck', 'feel', 'heat', 'drift']) D.P[key] = P[key];
     if (k.key !== 'bpm' || !playing) D.P.bpm = P.bpm;
     D.code = text;
     if (k.key === 'bpm' && playing) knobSync = false;
@@ -12552,6 +13350,7 @@ const WORDS = {
   dist: ['saturation', 'dist .3'], delay: ['envoi d’écho', 'delay .35'], room: ['réverbération', 'room .3'], decay: ['longueur du son', 'decay .2'], hpf: ['coupe-bas', 'hpf 180'],
   oct: ['octave', 'oct 1'], tune: ['accord en demi-tons', 'tune 2'], width: ['largeur stéréo', 'width .6'], attack: ['attaque', 'attack .02'], punch: ['impact du kick', 'punch .8'],
   feel: ['jeu humain', 'feel .2'], color: ['timbre', 'color .5'], gate: ['durée des notes', 'gate .8'], bend: ['glissé, en demi-tons', 'bend "0 0 7 0"'],
+  dip: ['creux propre à la piste sous le kick', 'dip .5'], sway: ['retard qui respire, en millisecondes', 'sway 6'], vary: ['frappes jamais identiques', 'vary .6'], crush: ['grain de vieux sampler', 'crush .3'],
   psy: ['basse psytrance, notes courtes', 'psy .9', 'bass'], rumble: ['traîne grave entre les kicks', 'rumble .6', 'bass'], hoover: ['hoover rave', 'hoover .8', 'lead'], squelch: ['balayage résonant', 'squelch .7', 'fm'],
   boom: ['longue queue grave', 'boom .6', 'kick'], slice: ['batterie jouée en tranches', 'slice 1', 'kick snare hat'],
   chop: ['découper le sample chargé', 'chop 8'], fit: ['caler le sample sur des mesures', 'fit 1'],
@@ -12562,6 +13361,7 @@ const WORDS = {
 };
 const LINES = {
   bpm: ['tempo', 'bpm 134'], scale: ['gamme', 'scale a phrygian'], swing: ['swing', 'swing .2'], feel: ['jeu humain commun', 'feel .15'], duck: ['creux sous le kick', 'duck .5'], seed: ['tirages au hasard', 'seed 7'],
+  space: ['salle de la platine', 'space bois'], grain: ['matière de fond et son niveau', 'grain vinyle .4'], heat: ['chaleur de la batterie', 'heat .3'], drift: ['dérive des oscillateurs', 'drift .3'],
   chords: ['progression commune', 'chords "<0 5 2 6>"'], form: ['sections du morceau', 'form "<A!8 B!8>"'], visu: ['image', 'visu code lime'], texte: ['le code dans l’image', 'texte glitch .6']
 };
 let offers = [],
@@ -12588,6 +13388,8 @@ function help(area) {
   else if (head === 'visu') L = plain(tk.length === 1 ? VIS : Object.keys(PAL));
   else if (head === 'texte') L = plain(tk.length === 1 ? Object.keys(TEXTS) : []);
   else if (head === 'scale') L = plain(tk.length === 2 ? Object.keys(SC) : []);
+  else if (head === 'space') L = tk.length === 1 ? Object.entries(SPACES).map(([k, v]) => [k, v.label, k]) : [];
+  else if (head === 'grain') L = tk.length === 1 ? Object.entries(GRAINS).map(([k, v]) => [k, v.label, k]) : [];
   else if (GLOBALS.includes(head)) L = [];
   else if (['jux', 'sometimes', 'often', 'rarely'].includes(last) || ['every', 'chunk'].includes(tk.at(-2))) L = plain(FX);
   else if (last === 'arp') L = plain(ARPS);
@@ -13109,7 +13911,10 @@ function bus(V, unit = R) {
       b = {};
     b.input = tone(x, 'highpass', 20);
     b.pan = x.createStereoPanner();
-    b.input.connect(b.pan);
+    // The strip's own sidechain: "dip" hollows this voice alone under each kick.
+    b.dip = gainNode(x, 1);
+    b.depth = 0;
+    b.input.connect(b.dip).connect(b.pan);
     for (const [key, dest] of [
       ['main', DR.includes(V.kind) ? unit.drum : unit.syn],
       ['room', unit.room],
@@ -17484,9 +18289,9 @@ const studies = {
     length: 256,
     blend: 'dub',
     feel: 63,
-    note: 'București · 124 BPM. Motif discret, basse en contretemps et relais dub sur 32 mesures. Les quatre accords et les huit pas restent éditables.',
+    note: 'București · 124 BPM. Chaque titre part d’une intention : une sensibilité, un geste de basse, une signature et une salle. Relais sur 32 mesures. Les quatre accords et les huit pas restent éditables.',
     prompt:
-      'Reste en roDub. Centre le set sur un pédalier dorien, évite de changer la tonique à chaque disque. Garde 2 à 4 notes par motif, du silence, des réponses syncopées, une progression lente et des entrées dub. Conserve le tempo et les longueurs proposées.',
+      'Reste en roDub. Garde la tonique et le mode indiqués, avec une harmonie presque immobile, et évite de changer la tonique à chaque disque. Garde 2 à 5 notes par motif, du silence, des réponses syncopées et une progression lente. Conserve le tempo et les longueurs proposées.',
     harmony: roHarmony,
     melody: roHook,
     write: roPhrase,
@@ -18607,41 +19412,6 @@ function titleOf(r) {
   const study = studies[r.style];
   return study ? study.titles[r.seed % study.titles.length] : styles[r.style].label;
 }
-function roHarmony(r) {
-  const roll = streamFor(r, 2, 511),
-    s = SC[r.mode].length;
-  const roots = [0, 0, 0, 2, 3, Math.min(4, s - 1), s - 1];
-  const pedal = roll(4) ? 0 : rollOf(roll, [3, s - 1]);
-  const p = [pedal, rollOf(roll, roots), rollOf(roll, roots), rollOf(roll, [0, s - 1, 3, 0, 2])];
-  if (p.every(n => n === pedal)) p[2] = pedal === 0 ? 3 : 0;
-  return p;
-}
-function roHook(r) {
-  const roll = streamFor(r, 3, 917),
-    s = SC[r.mode].length,
-    shape = rollOf(roll, [
-      '136',
-      '036',
-      '025',
-      '147',
-      '257',
-      '126',
-      '357',
-      '1467',
-      '046',
-      '1357',
-      '247',
-      '0356',
-      '1367',
-      '0247'
-    ]),
-    d = rollOf(roll, [0, 2, 4, s, s - 1]),
-    sign = roll(2) ? 1 : -1;
-  const cell = [d, d + sign * (1 + roll(3)), rollOf(roll, [0, 2, 3, 4, s - 1]), d];
-  const notes = Array(8).fill(null);
-  stepsOf(shape).forEach((n, j) => (notes[n] = cell[j]));
-  return notes;
-}
 function roPlan(count, seed, arc) {
   const roll = seeded(seed),
     result = [];
@@ -18659,16 +19429,20 @@ function roPlan(count, seed, arc) {
             : 2 + 2.1 * Math.sin(Math.PI * t) + 0.7 * Math.sin(5 * Math.PI * t);
     const energy = clamp(Math.round(contour), Math.max(1, prev - 1), Math.min(5, prev + 1));
     const root = keysList[(home + tonics[n % 8]) % 12];
-    const number = nextStudySeed(result, studies.roDub.titles.length, 1 + roll(999980));
+    const number = nextStudySeed(result, studies.roDub.titles.length, 1 + roll(999980)),
+      intent = roCraft.identity(number),
+      feel = 58 + roll(14);
+    // Scale and swing come from the intention. The draw below keeps published seeds where they were.
+    roll(7);
     result.push({
       style: 'roDub',
       seed: number,
       root,
-      mode: 'dorian',
+      mode: intent.mode,
       energy,
       blend: 'dub',
-      feel: 58 + roll(14),
-      swing: 29 + roll(7),
+      feel,
+      swing: intent.swing,
       variation: energy >= 4 ? 4 : 3
     });
     prev = energy;
@@ -18735,62 +19509,996 @@ function phraseWriter(r, part, cycle, pass, visu, duck) {
         .join('\n')
   };
 }
-function roPhrase(r, part, cycle, pass) {
+// București : chaque titre part d'une intention. Les notes viennent après.
+// Relevé du banc (node outils/timbres.cjs) : énergie d'une frappe à gain 1 (dB, pondération K),
+// centre spectral (Hz), durée jusqu'à −20 dB (ms) et crête (dBFS). Il règle le mix et décrit les timbres.
+// prettier-ignore
+const TIMBRES = {
+  piano:[-18.8,449,428,-6.3],upright:[-17.8,454,527,-7.6],ep:[-15.7,353,886,-4.7],clavi:[-15.7,911,605,-5.7],vibes:[-11.5,440,776,-6.1],kalimba:[-18.5,491,465,-2.6],
+  marimba:[-17,447,712,-5.7],zither:[-18.6,550,246,-4.1],bala:[-18.5,543,170,-2.1],harp:[-15.1,552,798,-5.3],claps:[-23.4,2656,66,-1.6],solo:[-26.2,1834,11,0],
+  brush:[-24.6,6857,90,-3.5],loose:[-21.1,7247,421,-8.9],seed:[-24.6,12660,23,-2.1],sand:[-24.1,5419,117,-7.2],cabasa:[-26.5,11062,36,-6.3],skin:[-27.7,627,98,-6.8],
+  cajon:[-30,233,75,-10.5],bongo:[-25.4,399,140,-4.7],tumba:[-27,182,146,-9.9],tek:[-26.7,760,58,-3.2],log:[-26.9,279,96,-7.9],clave:[-29.1,2008,109,-8.3],
+  round:[-19.5,75,206,-3.1],knock:[-19.3,86,159,-1.9],thud:[-20.1,76,175,-3.7],rubber:[-17.4,55,392,-7.4],muted:[-20,60,302,-6.2],pulse:[-17.1,60,392,-5.4],
+  velvet:[-25.2,625,277,-11.9],halo:[-28.6,718,265,-12.4],glass:[-27.5,459,200,-11.8],smoke:[-25.8,470,517,-19.4],soft:[-19.9,71,137,-3.2],tight:[-20.3,85,113,-3.1],
+  deep:[-18.9,51,270,-5.4],pure:[-17.5,56,518,-9.3],analog:[-17.9,70,338,-3.8],tide:[-17.4,56,503,-11.2],knot:[-17.7,67,321,-5.9],gravel:[-17.8,55,338,-6.8],
+  tick:[-37.6,5688,1,-6],pop:[-26.4,407,24,-3.9],drip:[-26,868,47,-7.7],block:[-30,928,22,-4],tok:[-26.1,457,37,-4],tin:[-26,1526,96,-6.6],
+  clink:[-25.9,3180,180,-10.2],flick:[-28.9,4066,14,-4],grit:[-29.4,6626,13,-4.8],stick:[-33.7,1595,11,-3.7],palm:[-26,2511,49,-5],dull:[-26,113,98,-7.8],
+  hiss:[-28.2,7334,25,-3.9],dust:[-31.6,11367,38,-3.9],bleep:[-25,462,80,-7.6],tube:[-24.9,469,80,-4.7],drum:[-24,621,71,-4.7],wurl:[-24.7,577,170,-8.4],
+  vox:[-23.2,969,126,-13.7],cloud:[-23,454,279,-10.2],wind:[-23.1,859,336,-12.9],pizz:[-24.5,755,148,-5.1],'-kick':[-19.5,75,202,-4.2],'-clap':[-26.9,4419,67,-8.2],
+  '-hat':[-29.8,11088,30,-7.6],'-bass':[-19.2,73,383,-4.3],'-dub':[-25,321,207,-7.9],'-wood':[-23.3,639,124,-5.2],'-haze':[-25.5,268,51,-19.4],'-rim':[-32.5,1729,16,-11.8]
+};
+const roCraft = (() => {
+  // Huit sensibilités de la scène. "rôle:son,son" tire d'abord le rôle, puis l'instrument qui le sert.
+  // Les sources et ce qui en est retenu sont dans docs/rominimal.md.
+  const personas = {
+    reduit: {
+      label: 'Réduction hypnotique',
+      moods: 'nocturne obstiné sec',
+      kick: 'soft soft deep thud',
+      back: 'none:- none:- off:flick,stick,tok four:flick,stick',
+      hat: 'off8:grit,hiss,seed three:grit,hiss sparse:hiss,seed,grit sixteen:grit,seed late:grit,hiss',
+      bass: 'pluck:knot,rubber,muted pluck:knot,gravel echo:pure,knot offbeat:pure,rubber',
+      chord: 'none:- none:- ostinato:tube,bleep',
+      lead: 'ostinato:bleep,tube,kalimba ostinato:bleep,tube motif:kalimba,tube,bleep reponse:bleep,drum',
+      cloud: 'none:- none:- drone:wind,smoke',
+      hand: 'three:tok,block,stick groups:tok,clave,block euclid5:tick,pop,stick call:block,tok,clave',
+      space: 'studio bois studio',
+      grain: '- vinyle atelier vinyle',
+      heat: [25, 40], drift: [20, 40], crush: [0, 20], swing: [34, 40], duck: [6, 14],
+      evolve: 'tide mutation mutation',
+      rhythm: 'pedal pedal sway',
+      modes: 'dorian minor phrygian dorian',
+      brk: 'drop2 thin none',
+      ghost: 'none skip none pickup',
+      late: 'signature none bass none'
+    },
+    chambre: {
+      label: 'Musique de chambre',
+      moods: 'tendre mélancolique feutré',
+      kick: 'soft round thud soft',
+      back: 'four:solo,palm,cajon two:palm,solo four:cajon,skin none:-',
+      hat: 'off8:brush,seed,sand sixteen:sand,seed sparse:brush,seed late:brush,seed',
+      bass: 'call:muted,tide offbeat:muted,pure tide:tide,pure hook:muted,rubber',
+      chord: 'fragment:piano,upright,ep fragment:piano,wurl swell:halo,ep stab:ep,wurl,upright',
+      lead: 'phrase:vibes,harp,zither,pizz phrase:kalimba,marimba,vibes motif:harp,pizz,vibes arpege:harp,pizz,vibes',
+      cloud: 'drone:halo,smoke swell:halo,wind none:-',
+      hand: 'call:clave,log,bongo groups:tumba,bongo,clave euclid5:clave,log three:clave,tok',
+      space: 'bois plaque bois',
+      grain: 'piece - bande piece',
+      heat: [15, 28], drift: [10, 22], crush: [0, 0], swing: [26, 32], duck: [8, 16],
+      evolve: 'accretion pendulum accretion',
+      rhythm: 'four sway four',
+      modes: 'dorian minor dorian harmonic',
+      brk: 'thin bassout none',
+      ghost: 'none none pickup',
+      late: 'hats none signature none'
+    },
+    percu: {
+      label: 'Percussions longues',
+      moods: 'tribal solaire terrien',
+      kick: 'soft tight round soft',
+      back: 'off:cajon,skin,stick,tek none:- four:cajon,skin off:tek,stick',
+      hat: 'sixteen:sand,cabasa,grit,seed sixteen:sand,grit gallop:cabasa,grit,seed tresillo:grit,cabasa',
+      bass: 'echo:pure,rubber,knot offbeat:pure,rubber call:muted,pure',
+      chord: 'none:- ostinato:drum,tube none:-',
+      lead: 'tambours:drum,tube,bala,marimba tambours:drum,drum,bala ostinato:kalimba,tube,bala',
+      cloud: 'none:- none:- drone:wind',
+      hand: 'euclid7:tumba,bongo,tek call:tumba,bongo,log groups:tek,log,clave,tok euclid5:bongo,tek,tok',
+      space: 'bois studio bois',
+      grain: 'atelier pluie - atelier',
+      heat: [28, 42], drift: [5, 15], crush: [0, 15], swing: [22, 30], duck: [5, 12],
+      evolve: 'accretion accretion mutation',
+      rhythm: 'pedal pedal sway',
+      modes: 'dorian penta minor penta',
+      brk: 'drop2 none thin',
+      ghost: 'skip pickup none',
+      late: 'bass signature none none'
+    },
+    dub: {
+      label: 'Dub profond',
+      moods: 'brumeux immergé lent',
+      kick: 'deep soft round deep',
+      back: 'two:palm,claps,solo four:palm,claps two:palm none:-',
+      hat: 'off8:hiss,brush,seed late:hiss,loose sparse:hiss,brush sixteen:seed,sand',
+      bass: 'tide:tide,pure,analog tide:tide,tide offbeat:pure,analog roll:pure,analog',
+      chord: 'stab:-,velvet,ep,wurl stab:-,-,halo swell:halo,smoke,ep',
+      lead: 'reponse:bleep,glass,kalimba,vibes motif:kalimba,vibes,glass reponse:bleep,tube',
+      cloud: 'drone:smoke,halo,wind swell:smoke,cloud,wind grains:cloud',
+      hand: 'three:tick,pop,clave call:clave,drip,tick euclid5:clave,pop groups:clave,tick',
+      space: 'ressort cave plaque ressort',
+      grain: 'vinyle bande pluie vinyle',
+      heat: [18, 30], drift: [30, 50], crush: [5, 25], swing: [28, 34], duck: [14, 26],
+      evolve: 'tide tide pendulum',
+      rhythm: 'sway pedal sway four',
+      modes: 'dorian minor dorian',
+      brk: 'thin bassout none',
+      ghost: 'none none pickup',
+      late: 'none signature none hats'
+    },
+    elastique: {
+      label: 'Groove élastique',
+      moods: 'joueur souple nerveux',
+      kick: 'tight knock soft tight',
+      back: 'two:solo,claps,palm,flick two:solo,palm four:claps,flick off:flick,stick',
+      hat: 'off8:hiss,brush,seed gallop:hiss,grit sixteen:grit,seed late:hiss,grit',
+      bass: 'hook:rubber,pulse,analog,knot hook:rubber,analog roll:pulse,pure,analog hook:knot,rubber',
+      chord: 'none:- none:- stab:clavi,ep,wurl',
+      lead: 'reponse:tube,bleep,clavi reponse:bleep,drum motif:clavi,tube',
+      cloud: 'none:- none:- none:- drone:wind',
+      hand: 'call:tok,stick,tek euclid5:tok,clave,tek groups:stick,tok three:tek,tok',
+      space: 'studio bois studio',
+      grain: '- vinyle vinyle',
+      heat: [32, 46], drift: [8, 20], crush: [0, 18], swing: [30, 36], duck: [8, 16],
+      evolve: 'pendulum mutation pendulum',
+      rhythm: 'pedal sway pedal',
+      modes: 'dorian minor dorian',
+      brk: 'drop2 bassout none',
+      ghost: 'pickup skip none',
+      late: 'none none signature'
+    },
+    melodique: {
+      label: 'Mélodie de chambre électronique',
+      moods: 'doux-amer lumineux rêveur',
+      kick: 'soft round soft deep',
+      back: 'two:palm,solo four:palm,solo,flick none:-',
+      hat: 'off8:seed,brush,hiss sixteen:seed,sand sparse:brush,seed late:seed,brush',
+      bass: 'offbeat:pure,analog,muted call:pure,tide hook:analog,muted tide:tide,pure',
+      chord: 'swell:ep,wurl,halo stab:ep,wurl,piano fragment:piano,ep swell:halo,smoke',
+      lead: 'arpege:glass,bleep,vibes,harp arpege:pizz,kalimba,glass arpege:bleep,harp motif:vibes,glass,pizz',
+      cloud: 'drone:halo,cloud,smoke swell:cloud,halo grains:cloud none:-',
+      hand: 'three:clave,tick,block call:clave,block euclid5:tick,clave groups:block,clave',
+      space: 'plaque bois plaque cave',
+      grain: 'bande - piece bande',
+      heat: [15, 28], drift: [20, 38], crush: [0, 12], swing: [24, 30], duck: [12, 22],
+      evolve: 'accretion tide accretion',
+      rhythm: 'four sway four',
+      modes: 'minor dorian minor harmonic',
+      brk: 'thin none bassout',
+      ghost: 'none none pickup',
+      late: 'signature none none hats'
+    },
+    micro: {
+      label: 'Microhouse de traviole',
+      moods: 'espiègle bancal curieux',
+      kick: 'thud soft deep thud',
+      back: 'off:flick,pop,stick none:- off:pop,tok four:flick,stick',
+      hat: 'sparse:grit,hiss,seed three:grit,seed off8:grit,seed,hiss gallop:grit,cabasa late:grit,hiss',
+      bass: 'call:knot,gravel,muted pluck:knot,gravel,rubber call:gravel,tide echo:knot,muted',
+      chord: 'none:- none:- ostinato:vox,tube fragment:clavi,vox',
+      lead: 'voix:vox voix:vox ostinato:bleep,tube,clavi motif:vox,bleep,clavi',
+      cloud: 'none:- none:- grains:cloud',
+      hand: 'call:pop,drip,tin,dust euclid7:tick,tin,pop groups:clink,tin,tick three:pop,drip,tin',
+      space: 'studio studio bois',
+      grain: 'vinyle atelier - vinyle',
+      heat: [15, 30], drift: [12, 28], crush: [18, 40], swing: [30, 38], duck: [5, 12],
+      evolve: 'mutation erosion mutation',
+      rhythm: 'pedal pedal sway',
+      modes: 'dorian phrygian minor dorian',
+      brk: 'drop2 none thin',
+      ghost: 'skip none none',
+      late: 'hats hats signature none'
+    },
+    aquatique: {
+      label: 'Modulaire aquatique',
+      moods: 'liquide suspendu clair',
+      kick: 'soft deep soft round',
+      back: 'four:palm,flick none:- two:palm off:flick,pop',
+      hat: 'off8:hiss,grit,cabasa sixteen:cabasa,grit sparse:hiss,grit late:hiss,cabasa',
+      bass: 'tide:pure,tide offbeat:pure,knot roll:pure,knot echo:pure,knot',
+      chord: 'ostinato:tube,bleep none:- swell:halo,wind',
+      lead: 'ostinato:bleep,tube,glass,kalimba ostinato:bleep,glass arpege:bleep,glass,kalimba',
+      cloud: 'drone:wind,cloud,smoke grains:cloud swell:wind,smoke none:-',
+      hand: 'three:drip,pop,clink call:drip,tin,pop euclid5:drip,tin,pop groups:clink,pop,tin',
+      space: 'plaque ressort cave plaque',
+      grain: 'pluie - pluie bande',
+      heat: [15, 28], drift: [35, 55], crush: [0, 15], swing: [26, 32], duck: [12, 22],
+      evolve: 'tide mutation tide',
+      rhythm: 'pedal sway pedal',
+      modes: 'dorian minor penta dorian',
+      brk: 'thin none bassout',
+      ghost: 'none none skip',
+      late: 'none signature none bass'
+    }
+  };
+  const names = Object.keys(personas);
+  // Figures d'une mesure : chaque chiffre hexadécimal est une double croche.
+  const FIG = {
+    hat: {
+      off8: ['26ae', '26ae', '267ae', '26abe', '236ae', '26ade'],
+      sixteen: ['0123456789abcdef', '1235679abdef', '12356789abdef'],
+      tresillo: ['0368be', '368be'],
+      sparse: ['2ae', '26e', '6ae', '2a', '3b', '7f', '2af', '6b'],
+      gallop: ['236abe', '267abe', '23ae'],
+      // La dernière double croche du temps : avec le swing, le charleston tombe dans la grosse caisse.
+      late: ['37bf', '37bf', '3bf', '37b', '7bf']
+    },
+    back: ['7e', '3b', '5d', '6f', '4b', 'a'],
+    bass: {
+      offbeat: ['26ae', '2ae', '26a', '6ae', '26e', '2a', '27ae', '26af', '36ae', '26be'],
+      roll: ['2367abef', '1235679abdef', '23ab', '2367abe', '367abef', '67ef'],
+      echo: ['2a', '6e', '2', 'a', '26', '3b', '7e', '36'],
+      hook: ['36b', '269d', '17b', '3ae', '26ad', '16be', '369e', '27a'],
+      call: ['6', '2', 'a', '3b', '6e', 'b', '7', '3e'],
+      pluck: ['2367a', '136ae', '269be', '2579be', '36abe', '1367ad'],
+      tide: ['2', 'a', '26', '6', '3', 'b', '7', '2b']
+    },
+    stab: ['2b', '69', '3a', '79', '5e', '6d', '1a', '29'],
+    call: [
+      ['36b', '17ae'],
+      ['259', '16b'],
+      ['37a', '26d'],
+      ['3b', '169e']
+    ],
+    tambours: [
+      ['2379c', '036ad'],
+      ['036ad', '2579c'],
+      ['1479b', '036be'],
+      ['0369c', '257ad']
+    ],
+    arpege: [
+      ['0369c', '258b'],
+      ['02468', '9bd'],
+      ['0358b', '26ad'],
+      ['0246a', '37b']
+    ],
+    contour: [
+      [0, 0, 1, 0],
+      [0, 2, 0, 1],
+      [0, 1, 2, 0],
+      [0, 0, 2, 1],
+      [0, 3, 0, 2]
+    ]
+  };
+  const EVOLVE = ['accretion', 'tide', 'mutation', 'pendulum', 'erosion'],
+    EVENTS = ['trou', 'eclipse', 'begaiement', 'echo', 'double', 'coupure', 'intrus'];
+  const stirSeed = seed => {
+    let h = (seed ^ 0x51ed27) >>> 0;
+    h = Math.imul(h ^ (h >>> 15), 0x2c1b3c6d);
+    h = Math.imul(h ^ (h >>> 12), 0x297a2d39);
+    return (h ^ (h >>> 15)) >>> 0;
+  };
+  const cache = new Map();
+  function identity(seed) {
+    let id = cache.get(seed);
+    if (id) return id;
+    const roll = seeded(stirSeed(seed)),
+      take = text => {
+        const a = text.split(' ');
+        return a[roll(a.length)];
+      },
+      role = text => {
+        const [name, pool] = take(text).split(':'),
+          a = pool.split(',');
+        return [name, a[roll(a.length)]];
+      },
+      between = ([lo, hi]) => lo + roll(hi - lo + 1);
+    const key = names[roll(names.length)],
+      p = personas[key];
+    const [backRole, back] = role(p.back),
+      [hatFig, hat] = role(p.hat),
+      [bassMode, bass] = role(p.bass),
+      [chordRole, chord] = role(p.chord),
+      [sign, lead] = role(p.lead),
+      [cloudRole, cloud] = role(p.cloud),
+      [handFig, hand] = role(p.hand);
+    const grain = take(p.grain),
+      evolve = take(p.evolve);
+    id = {
+      seed,
+      persona: key,
+      label: p.label,
+      mood: take(p.moods),
+      kick: take(p.kick),
+      back,
+      backRole,
+      hat,
+      hatFig,
+      bass,
+      bassMode,
+      chord,
+      chordRole,
+      lead,
+      sign,
+      cloud,
+      cloudRole,
+      hand,
+      handFig,
+      space: take(p.space),
+      grain,
+      grainLevel: grain === '-' ? 0 : (35 + roll(26)) / 100,
+      heat: between(p.heat) / 100,
+      drift: between(p.drift) / 100,
+      crush: between(p.crush) / 100,
+      swing: between(p.swing),
+      duck: between(p.duck) / 100,
+      evolve,
+      rhythm: take(p.rhythm),
+      mode: take(p.modes),
+      brk: take(p.brk),
+      ghost: take(p.ghost),
+      late: take(p.late),
+      event: EVENTS[roll(EVENTS.length)],
+      eventAt: (30 + roll(46)) / 100,
+      tension: roll(100) / 100,
+      phase: roll(16),
+      voicing: roll(4),
+      accent: roll(3),
+      // Indices dans les réserves de figures. Une piste que l'agent fait varier retire les siennes.
+      fig: Array.from({ length: 8 }, () => roll(240)),
+      punch: (34 + roll(26)) / 100,
+      lag: { hat: roll(6), hand: 1 + roll(7), bass: 1 + roll(4), back: roll(3) },
+      side: roll(2) ? 1 : -1
+    };
+    // Sans clap, rien ne joue entre 1,2 et 4 kHz si la main est grave ou très aiguë : elle prend
+    // alors un instrument de cette bande, dans la réserve de la sensibilité. Aucun tirage en plus.
+    const centre = v => TIMBRES[v]?.[1] ?? 0,
+      upper = v => centre(v) >= 1200 && centre(v) <= 4500;
+    if (id.backRole === 'none' && !upper(id.hand)) {
+      const own = [...new Set(p.hand.split(' ').flatMap(group => group.split(':')[1].split(',')))].filter(upper);
+      id.hand = own[id.fig[7] % own.length] ?? id.hand;
+    }
+    id.cast = [id.kick, id.back, id.hat, id.bass, id.chord, id.lead, id.cloud, id.hand];
+    // Repères lus par le reste de la régie : huit familles de groove, quatre formes.
+    id.groove = (['off8', 'sixteen', 'tresillo', 'sparse', 'gallop', 'late'].indexOf(hatFig) + 3 * ['three', 'groups', 'euclid5', 'euclid7', 'call'].indexOf(handFig) + 5 * Object.keys(FIG.bass).indexOf(bassMode) + 40) % 8;
+    id.form = EVOLVE.indexOf(evolve) % 4;
+    id.ro = ['26ae', '36b', '269d', '2b', p.label + ' · ' + id.mood];
+    if (cache.size > 600) cache.clear();
+    cache.set(seed, id);
+    return id;
+  }
+  const SIGNS = {
+    ostinato: 'ostinato',
+    motif: 'motif',
+    tambours: 'tambours accordés',
+    voix: 'voix hachée',
+    arpege: 'arpège',
+    phrase: 'phrases courtes',
+    reponse: 'réponses rares'
+  };
+  const BASSES = {
+    offbeat: 'en contretemps',
+    roll: 'roulante',
+    echo: 'doublée par son écho',
+    hook: 'chantante',
+    call: 'en appels espacés',
+    pluck: 'pincée',
+    tide: 'en longues notes'
+  };
+  const soundName = (v, kind) => (v === '-' ? studioTones.originals[kind] : studioTones.names[v]).toLowerCase();
+  // L'intention en une phrase, pour l'écran du DJ et les rapports.
+  function describe(seed) {
+    const id = identity(seed);
+    return (
+      id.label + ' · ' + id.mood + ' · ' + SIGNS[id.sign] + (id.sign === 'reponse' ? '' : ' (' + soundName(id.lead, 'wood') + ')') +
+      ' · basse ' + BASSES[id.bassMode] + ' · ' + SPACES[id.space].label + ' · swing ' + Math.round(50 + id.swing / 4) + ' %'
+    );
+  }
+  // Distance entre deux intentions. Les instruments comptent par leur timbre mesuré, pas par leur
+  // nom : deux claviers voisins rapprochent deux titres, un bois et un métal les éloignent.
+  const laneWeight = [0.4, 0.6, 1, 1.4, 1.5, 2.2, 0.6, 1.1],
+    laneKind = ['kick', 'clap', 'hat', 'bass', 'dub', 'wood', 'haze', 'rim'];
+  const tone = (v, i) => TIMBRES[v === '-' ? '-' + laneKind[i] : v] ?? [-25, 500, 100];
+  const silent = (id, i) => (i === 1 && id.backRole === 'none') || (i === 4 && id.chordRole === 'none') || (i === 6 && id.cloudRole === 'none');
+  function distance(a, b) {
+    let d = a.persona === b.persona ? 0 : 2.4;
+    for (let i = 0; i < 8; i++) {
+      const off = [silent(a, i), silent(b, i)];
+      if (off[0] && off[1]) continue;
+      if (off[0] !== off[1]) {
+        d += laneWeight[i] * 1.2;
+        continue;
+      }
+      if (a.cast[i] === b.cast[i]) continue;
+      const x = tone(a.cast[i], i),
+        y = tone(b.cast[i], i);
+      // Une octave de centre spectral ou un facteur quatre de durée valent un instrument différent.
+      d += laneWeight[i] * clamp(0.35 + 0.5 * Math.abs(Math.log2(x[1] / y[1])) + 0.25 * Math.abs(Math.log2((x[2] + 8) / (y[2] + 8))), 0, 1.3);
+    }
+    d += a.bassMode === b.bassMode ? 0 : 1.5;
+    d += a.hatFig === b.hatFig ? 0 : 1.1;
+    d += a.handFig === b.handFig ? 0 : 0.9;
+    d += a.sign === b.sign ? 0 : 1.7;
+    d += a.chordRole === b.chordRole ? 0 : 0.7;
+    d += a.space === b.space ? 0 : 0.7;
+    d += a.mode === b.mode ? 0 : 0.5;
+    d += a.evolve === b.evolve ? 0 : 0.4;
+    d += Math.min(0.8, Math.abs(a.swing - b.swing) / 10);
+    return d;
+  }
+  // Coût d'un candidat face aux derniers titres du set : assez loin du précédent pour être
+  // reconnu, assez proche pour rester dans la même nuit. Un chapitre de quatre titres peut
+  // s'ouvrir sur un écart plus franc.
+  function cost(id, recent, opening) {
+    let c = 0;
+    for (let i = 0; i < recent.length; i++) {
+      const past = recent[recent.length - 1 - i].id;
+      if (!past) continue;
+      const d = distance(id, past),
+        w = [1, 0.55, 0.3, 0.18][i];
+      c += w * (Math.max(0, 7.5 - d) * 3 + (i === 0 && !opening ? Math.max(0, d - 13.5) * 0.7 : 0));
+      if (past.persona === id.persona) c += [9, 5, 1.5, 0][i];
+      if (past.sign === id.sign && past.lead === id.lead) c += [8, 4, 2, 1][i];
+      if (past.bass === id.bass && past.bassMode === id.bassMode) c += [5, 2, 1, 0][i];
+      if (past.kick === id.kick && i === 0) c += 1.2;
+    }
+    return c;
+  }
+  return { identity, describe, distance, cost, personas, FIG };
+})();
+function roHarmony(r) {
+  const id = roCraft.identity(r.seed),
+    roll = streamFor(r, 2, 511),
+    s = SC[r.mode].length;
+  const seventh = s - 1,
+    fourth = s === 5 ? 2 : 3;
+  // Une pédale tient huit mesures, une bascule change au milieu, le pas lent garde quatre appuis.
+  if (id.rhythm === 'pedal') return roll(3) ? [0, 0, 0, 0] : [0, 0, 0, rollOf(roll, [seventh, fourth])];
+  if (id.rhythm === 'sway') {
+    const other = rollOf(roll, [seventh, fourth, fourth, 2]);
+    return [0, 0, other, other];
+  }
+  const roots = [0, 0, 0, 2, fourth, Math.min(4, s - 1), seventh];
+  const pedal = roll(4) ? 0 : rollOf(roll, [fourth, seventh]);
+  const p = [pedal, rollOf(roll, roots), rollOf(roll, roots), rollOf(roll, [0, seventh, fourth, 0, 2])];
+  if (p.every(n => n === pedal)) p[2] = pedal === 0 ? fourth : 0;
+  return p;
+}
+function roHook(r) {
+  const id = roCraft.identity(r.seed),
+    roll = streamFor(r, 3, 917),
+    s = SC[r.mode].length,
+    third = s === 5 ? 1 : 2,
+    fifth = s === 5 ? 3 : 4;
+  // La signature fixe le nombre de notes : deux pour une voix, cinq ou six pour un arpège.
+  const count = { ostinato: 3, motif: 3, tambours: 4, voix: 2, arpege: 5, phrase: 4, reponse: 2 }[id.sign] + (roll(4) ? 0 : 1);
+  const shape = rollOf(
+    roll,
+    {
+      2: ['16', '25', '36', '14', '37', '03', '27', '15', '26', '04', '35', '47'],
+      3: ['136', '036', '025', '147', '257', '126', '357', '046', '247', '037', '146', '235', '156', '027'],
+      4: ['1467', '1357', '0356', '1367', '0247', '0246'],
+      5: ['01357', '02467', '13567', '02357', '01346'],
+      6: ['012467', '013567', '023567', '012357']
+    }[count]
+  );
+  const notes = Array(8).fill(null),
+    slots = stepsOf(shape);
+  if (id.sign === 'arpege') {
+    // Monte dans l'accord puis redescend d'un degré : un arc, pas une gamme.
+    const ladder = [0, third, fifth, s, s + third, s + fifth, 2 * s],
+      from = roll(3),
+      top = Math.ceil(count * (roll(2) ? 0.7 : 0.5)),
+      fall = roll(3) === 0;
+    slots.forEach((n, j) => (notes[n] = ladder[from + (j < top ? j : 2 * top - j - 2)] ?? s));
+    // One arc in three starts from its summit.
+    if (fall) {
+      const line = slots.map(n => notes[n]).reverse();
+      slots.forEach((n, j) => (notes[n] = line[j]));
+    }
+    return notes;
+  }
+  const d = rollOf(roll, [0, third, fifth, s, s - 1]),
+    sign = roll(2) ? 1 : -1;
+  // Une couleur étrangère à l'accord quand le titre porte de la tension.
+  const colour = id.tension > 0.66 ? rollOf(roll, [1, s === 5 ? 2 : 3, s - 1]) : rollOf(roll, [0, third, fifth, s - 1]);
+  const cell = [d, d + sign * (1 + roll(3)), colour, d, d + sign * 2, rollOf(roll, [0, fifth, s])];
+  slots.forEach((n, j) => (notes[n] = cell[j]));
+  return notes;
+}
+// Gain staging for one title, read from its own score. A full section is written once at a
+// neutral energy; each strip weighs its hits by the measured energy of its instrument. The
+// bass is then set against the kick, then the middle, presence and air against the low end, within
+// what each instrument may peak at. Returns a trim in dB per strip, kept for the whole title.
+// How many times longer a strip may ring when its peak ceiling keeps it from its energy:
+// the hat up to an open hat, the clap and the hand less, the others not at all.
+const RO_BODY = [1, 2.2, 3.2, 1, 1, 1, 1, 2];
+const roBalances = new Map(),
+  RO_MIX = { bass: -0.8, mid: -2, presence: -6, air: -9.5, loud: -15.8 };
+const roKey = r => [r.seed, r.lanes?.join('.'), r.mode, r.length, r.variation, r.fixedBand ? 1 : 0, r.bpm, r.hook.join('.'), r.chords.join('.')].join('|');
+// Before a title goes on air the agent plays four bars of it to itself, off line and in
+// silence, as a DJ does in the headphones. Three readings come out of them: the loudness
+// (BS.1770 weighting, before the master), a fingerprint of what the title sounds like, and what
+// each of its strips really weighs. The set never waits: a title not heard yet plays untrimmed.
+const earQueue = [],
+  earChecks = new Map();
+let earBusy = false;
+// A turn of the event loop that a hidden page does not delay, unlike a timer.
+const earBreath = () =>
+  new Promise(next => {
+    const c = new MessageChannel();
+    c.port1.onmessage = () => next();
+    c.port2.postMessage(0);
+  });
+async function earTurn() {
+  if (earBusy) return;
+  earBusy = true;
+  // One title at a time, after the current task: the clock of the set comes first.
+  while (earQueue.length) {
+    const job = earQueue.shift();
+    await new Promise(next => setTimeout(next, 0));
+    job.resolve(await job.run());
+  }
+  earBusy = false;
+}
+const earKey = r =>
+  [r.style, r.seed, r.root, r.lanes?.join('.'), r.mode, r.length, r.variation, r.fixedBand ? 1 : 0, r.bpm, r.feel, r.swing, r.hook.join('.'), r.chords.join('.')].join('|');
+// Tables of the analysis, built on the first title heard: window, bit reversal, 26 mel bands
+// from 40 Hz to 12 kHz, pitch classes from 196 Hz to 2 kHz, seven bands of balance.
+const earTables = (() => {
+  let T;
+  return () => {
+    if (T) return T;
+    const N = 4096,
+      M = 26,
+      half = N / 2,
+      rate = 48000;
+    const cos = new Float64Array(half),
+      sin = new Float64Array(half),
+      win = new Float64Array(N),
+      rev = new Uint16Array(N);
+    for (let i = 0; i < half; i++) {
+      cos[i] = Math.cos((2 * Math.PI * i) / N);
+      sin[i] = -Math.sin((2 * Math.PI * i) / N);
+    }
+    for (let i = 0; i < N; i++) {
+      win[i] = 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / N);
+      for (let b = 0; b < 12; b++) rev[i] |= ((i >> b) & 1) << (11 - b);
+    }
+    const mel = f => 2595 * Math.log10(1 + f / 700),
+      hz = m => 700 * (10 ** (m / 2595) - 1);
+    const edges = Array.from({ length: M + 2 }, (_, i) => hz(mel(40) + ((mel(12000) - mel(40)) * i) / (M + 1)));
+    const tri = [];
+    for (let m = 0; m < M; m++) {
+      const lo = edges[m],
+        ce = edges[m + 1],
+        hi = edges[m + 2],
+        from = Math.ceil((lo * N) / rate),
+        to = Math.min(half - 1, Math.floor((hi * N) / rate));
+      const w = new Float64Array(Math.max(0, to - from + 1));
+      for (let k = from; k <= to; k++) {
+        const f = (k * rate) / N;
+        w[k - from] = f < ce ? (f - lo) / (ce - lo) : (hi - f) / (hi - ce);
+      }
+      tri.push({ from, w });
+    }
+    const dct = Array.from({ length: 13 }, (_, c) => Float64Array.from({ length: M }, (_, m) => Math.cos((Math.PI * c * (m + 0.5)) / M)));
+    const pitch = new Int8Array(half).fill(-1);
+    for (let k = 1; k < half; k++) {
+      const f = (k * rate) / N;
+      // Above the bass: its fundamental alone would make every title look the same.
+      if (f >= 196 && f <= 2000) pitch[k] = ((Math.round(12 * Math.log2(f / 440) + 69) % 12) + 12) % 12;
+    }
+    const bands = [20, 60, 120, 300, 1200, 4000, 8000, 16000].map(f => Math.min(half - 1, Math.max(1, Math.round((f * N) / rate))));
+    return (T = { N, M, half, rate, cos, sin, win, rev, tri, dct, pitch, bands });
+  };
+})();
+function earFFT(re, im, T) {
+  const { N, rev, cos, sin } = T;
+  for (let i = 0; i < N; i++) {
+    const j = rev[i];
+    if (j > i) {
+      let x = re[i];
+      re[i] = re[j];
+      re[j] = x;
+      x = im[i];
+      im[i] = im[j];
+      im[j] = x;
+    }
+  }
+  for (let len = 2; len <= N; len <<= 1) {
+    const h = len >> 1,
+      step = N / len;
+    for (let i = 0; i < N; i += len)
+      for (let k = 0, w = 0; k < h; k++, w += step) {
+        const a = i + k,
+          b = a + h,
+          xr = re[b] * cos[w] - im[b] * sin[w],
+          xi = re[b] * sin[w] + im[b] * cos[w];
+        re[b] = re[a] - xr;
+        im[b] = im[a] - xi;
+        re[a] += xr;
+        im[a] += xi;
+      }
+  }
+}
+// The fingerprint of a rendered title. Timbre: mean and spread of thirteen cepstral coefficients.
+// Harmony: energy of the twelve pitch classes. Rhythm: the attack found near each sixteenth in
+// three bands (low, middle, high), as the body feels it. Balance: seven bands in dB.
+async function earPrint(b, t0, bar) {
+  const T = earTables(),
+    { N, M, half } = T,
+    hop = N / 2;
+  const l = b.getChannelData(0),
+    r = b.getChannelData(1);
+  const re = new Float64Array(N),
+    im = new Float64Array(N),
+    mel = new Float64Array(M),
+    power = new Float64Array(half);
+  const mfcc = new Float64Array(13),
+    sq = new Float64Array(13),
+    chroma = new Float64Array(12);
+  let frames = 0;
+  for (let at = Math.round(t0 * b.sampleRate), n = 0; at + N <= b.length; at += hop, n++) {
+    if (n % 16 === 15) await earBreath();
+    for (let i = 0; i < N; i++) {
+      re[i] = 0.5 * (l[at + i] + r[at + i]) * T.win[i];
+      im[i] = 0;
+    }
+    earFFT(re, im, T);
+    let e = 0;
+    for (let k = 1; k < half; k++) {
+      const p = re[k] * re[k] + im[k] * im[k];
+      re[k] = p;
+      power[k] += p;
+      e += p;
+      if (T.pitch[k] >= 0) chroma[T.pitch[k]] += p;
+    }
+    if (e <= 1e-7) continue;
+    for (let m = 0; m < M; m++) {
+      const { from, w } = T.tri[m];
+      let s = 0;
+      for (let k = 0; k < w.length; k++) s += re[from + k] * w[k];
+      mel[m] = Math.log(s + 1e-10);
+    }
+    for (let c = 0; c < 13; c++) {
+      let s = 0;
+      for (let m = 0; m < M; m++) s += mel[m] * T.dct[c][m];
+      mfcc[c] += s;
+      sq[c] += s * s;
+    }
+    frames++;
+  }
+  if (!frames) return null;
+  await earBreath();
+  // Attacks: level every millisecond in each band, its rise over six, the strongest near each step.
+  const step = bar / 16,
+    ms = Math.round(b.sampleRate / 1000),
+    bars = Math.floor((b.duration - t0) / bar),
+    grid = [];
+  for (const [ch, weight] of [
+    [5, 1],
+    [6, 1],
+    [4, 0.5]
+  ]) {
+    const x = b.getChannelData(ch),
+      n = Math.floor(x.length / ms),
+      block = new Float32Array(n + 4),
+      flux = new Float32Array(n);
+    for (let j = 0; j < n; j++) {
+      let s = 0;
+      for (let i = j * ms, end = i + ms; i < end; i++) s += x[i] * x[i];
+      block[j] = s;
+    }
+    const env = j => Math.sqrt((block[j] + block[j + 1] + block[j + 2] + block[j + 3]) / (4 * ms));
+    for (let j = 6; j < n; j++) flux[j] = Math.max(0, env(j) - env(j - 6));
+    const g = new Float64Array(16);
+    for (let c = 0; c < bars; c++)
+      for (let s = 0; s < 16; s++) {
+        const t = (t0 + (c * 16 + s) * step) * 1000;
+        let best = 0;
+        for (let j = Math.max(6, Math.round(t - step * 330)), end = Math.min(n, Math.round(t + step * 560)); j < end; j++) if (flux[j] > best) best = flux[j];
+        g[s] += best;
+      }
+    const top = Math.max(...g, 1e-12);
+    for (const v of g) grid.push((weight * v) / top);
+  }
+  const total = power.subarray(T.bands[0], T.bands[7]).reduce((s, v) => s + v, 0) || 1e-20,
+    all = chroma.reduce((s, v) => s + v, 0) || 1;
+  return {
+    mfcc: Array.from(mfcc, v => v / frames),
+    dev: Array.from(sq, (v, c) => Math.sqrt(Math.max(0, v / frames - (mfcc[c] / frames) ** 2))),
+    chroma: Array.from(chroma, v => v / all),
+    grid,
+    bands: Array.from({ length: 7 }, (_, i) => 10 * Math.log10(Math.max(power.subarray(T.bands[i], T.bands[i + 1]).reduce((s, v) => s + v, 0) / total, 1e-12)))
+  };
+}
+// How far two heard titles stand from each other. The key is ignored: two titles a fifth apart
+// with the same intervals count as the same harmony.
+function earDistance(a, b) {
+  const cosine = (x, y, turn = 0) => {
+    let xy = 0,
+      xx = 0,
+      yy = 0;
+    for (let i = 0; i < x.length; i++) {
+      const v = y[(i + turn) % y.length];
+      xy += x[i] * v;
+      xx += x[i] * x[i];
+      yy += v * v;
+    }
+    return xy / Math.sqrt(Math.max(xx * yy, 1e-20));
+  };
+  let timbre = 0,
+    same = -1;
+  for (let c = 1; c < 13; c++) timbre += (a.mfcc[c] - b.mfcc[c]) ** 2 + 0.5 * (a.dev[c] - b.dev[c]) ** 2;
+  for (let k = 0; k < 12; k++) same = Math.max(same, cosine(a.chroma, b.chroma, k));
+  return { timbre: Math.sqrt(timbre), harmony: 1 - same, rhythm: 1 - cosine(a.grid, b.grid) };
+}
+// The level every title of a niche is brought to, in dB as heard here. Niches without a figure
+// keep the level they were written at: their titles already stand within a decibel of each
+// other. In schranz they spread over eight (outils/ecoute.cjs), so the niche gets its median.
+const EAR_LEVEL = { roDub: -15.8, schranz: -9.7 };
+function hearTitle(recipe) {
+  const key = earKey(recipe);
+  if (!earChecks.has(key)) {
+    if (earChecks.size > 200) earChecks.clear();
+    // Only the titles about to play are worth hearing. An older request still waiting is dropped.
+    while (earQueue.length >= 6) {
+      const old = earQueue.shift();
+      earChecks.delete(old.key);
+      old.resolve({ heard: null, trim: 0, print: null });
+    }
+    const job = { key };
+    earChecks.set(key, new Promise(resolve => (job.resolve = resolve)));
+    job.run = () =>
+      (async () => {
+        await studioTones.ready;
+        const rate = 48000,
+          bars = 4,
+          t0 = 0.02,
+          r = { ...recipe, energy: 3 },
+          P = compile(phraseCode(r, (3 * (r.length ?? 64)) / 64)),
+          bar = 240 / P.bpm;
+        // Fifteen channels: the stereo mix, the same weighted for loudness, the mix in three
+        // bands for the attacks, then each of the eight strips weighted alone.
+        const x = new OfflineAudioContext(15, Math.ceil(rate * (bars * bar + 0.2)), rate),
+          u = mk(x, recipe.seed),
+          out = x.createChannelMerger(15);
+        x.destination.channelInterpretation = 'discrete';
+        out.connect(x.destination);
+        u.vol.gain.value = 0;
+        const fixed = n => {
+          const g = x.createGain();
+          g.channelCount = n;
+          g.channelCountMode = 'explicit';
+          return g;
+        };
+        // The two stages of K weighting at 48 kHz.
+        const weighted = from => {
+          const shelf = x.createIIRFilter([1.53512485958697, -2.69169618940638, 1.19839281085285], [1, -1.69065929318241, 0.73248077421585]),
+            low = x.createIIRFilter([1, -2, 1], [1, -1.99004745483398, 0.99007225036621]);
+          from.connect(shelf).connect(low);
+          return low;
+        };
+        const pair = (from, at) => {
+          const split = x.createChannelSplitter(2);
+          from.connect(split);
+          split.connect(out, 0, at);
+          split.connect(out, 1, at + 1);
+        };
+        const stereo = fixed(2),
+          mono = fixed(1);
+        u.lpf.connect(stereo);
+        u.lpf.connect(mono);
+        pair(stereo, 0);
+        pair(weighted(stereo), 2);
+        const filter = (from, type, hz) => {
+          let node = from;
+          for (let i = 0; i < 2; i++) {
+            const f = x.createBiquadFilter();
+            f.type = type;
+            f.frequency.value = hz;
+            f.Q.value = -3.01;
+            node.connect(f);
+            node = f;
+          }
+          return node;
+        };
+        filter(mono, 'lowpass', 150).connect(out, 0, 4);
+        filter(filter(mono, 'highpass', 180), 'lowpass', 2600).connect(out, 0, 5);
+        filter(mono, 'highpass', 3200).connect(out, 0, 6);
+        syncEcho(u, P.bpm, 0);
+        setGains(P, {}, 0, true, u);
+        for (const [i, v] of P.v.entries()) {
+          if (i > 7) break;
+          const strip = fixed(1);
+          bus(v, u).main.connect(strip);
+          weighted(strip).connect(out, 0, 7 + i);
+        }
+        // One bar at a time: writing the notes of four bars in one go would hold the page too long.
+        for (let c = 0; c < bars; c++) {
+          for (const v of P.v) for (const e of cyc(v, P, c)) hit(u, P, v, e, t0 + (c + e.b) * bar, bar, c + e.b, bus(v, u));
+          await earBreath();
+        }
+        const b = await x.startRendering();
+        await earBreath();
+        const power = ch => {
+          let sum = 0;
+          for (const v of b.getChannelData(ch)) sum += v * v;
+          return sum / b.length;
+        };
+        const heard = -0.691 + 10 * Math.log10(Math.max(power(2) + power(3), 1e-12)),
+          stems = Array.from({ length: 8 }, (_, i) => power(7 + i)),
+          target = EAR_LEVEL[recipe.style];
+        const print = await earPrint(b, t0, bar),
+          tilt = recipe.style === 'roDub' ? roTilt(recipe, stems) : null;
+        // The level is read as it will be once the strips have moved.
+        const before = stems.reduce((sum, v) => sum + v, 0),
+          after = tilt ? stems.reduce((sum, v, i) => sum + v * 10 ** (tilt[i] / 10), 0) : before,
+          moved = before > 0 && after > 0 ? 10 * Math.log10(after / before) : 0;
+        return { heard, trim: target == null ? 0 : clamp(target - heard - moved, -3.5, 3.5), print, stems, tilt };
+      })().catch(() => ({ heard: null, trim: 0, print: null }));
+    earQueue.push(job);
+    earTurn();
+  }
+  return earChecks.get(key);
+}
+// Where each strip of a București title sits against its kick once rendered, in dB as heard
+// (loudness weighting, four bars of the full section). The figures are the medians of 96 titles,
+// by role, rounded towards mixing practice: sixteenth hats a little lower than they came out,
+// three-step hats a little higher, claps and hand percussion one decibel up because the band
+// from 1.2 to 4 kHz, where they live, measured hollow. Regenerate with outils/ecoute.cjs.
+const RO_HEARD = {
+  back: { two: -10.5, four: -12, off: -12 },
+  hat: { sixteen: -8.5, off8: -9.5, late: -10, sparse: -12, three: -13.5, tresillo: -10.5, gallop: -10.5 },
+  bass: { tide: -3, hook: -2.2, offbeat: -2, pluck: -3.5, roll: -3, call: -2.5, echo: -2.2 },
+  chord: { stab: -9, swell: -10.5, ostinato: -10, fragment: -10 },
+  lead: { motif: -6.5, phrase: -4.5, tambours: -4.5, arpege: -5.5, reponse: -12, ostinato: -5.5, voix: -6 },
+  cloud: -15,
+  hand: -9.5
+};
+// The real balance of a title. The score sets the gains from bench measurements of one hit, and
+// peak ceilings then hold most percussion back by amounts that depend on the instrument: a
+// click of one millisecond and an open hat end up fifteen decibels apart. The soundcheck hears
+// each strip alone, and three quarters of its gap to the place of its role is given back on
+// the mixer, within a few decibels. The kick is the reference and never moves.
+function roTilt(r, stems) {
+  const id = roCraft.identity(r.seed),
+    tilt = Array(8).fill(0);
+  if (!(stems[0] > 0)) return tilt;
+  const place = [0, RO_HEARD.back[id.backRole], RO_HEARD.hat[id.hatFig], RO_HEARD.bass[id.bassMode], RO_HEARD.chord[id.chordRole], RO_HEARD.lead[id.sign], RO_HEARD.cloud, RO_HEARD.hand];
+  for (let i = 1; i < 8; i++) if (stems[i] > 1e-10 && place[i] != null) tilt[i] = clamp(0.75 * (place[i] - 10 * Math.log10(stems[i] / stems[0])), -4, 3.5);
+  return tilt;
+}
+function roBalance(r) {
+  const key = roKey(r);
+  let trim = roBalances.get(key);
+  if (trim) return trim;
+  const lanes = roPhrase({ ...r, energy: 3 }, 3, 1, 0, true);
+  trim = Array(8).fill(0);
+  const energy = i => {
+      const want = lanes[i].gain * 10 ** (trim[i] / 20),
+        amp = Math.min(want, lanes[i].top);
+      // What the peak ceiling withholds comes back as length, as far as the strip may stretch.
+      return lanes[i].weight * lanes[i].unit * amp ** 2 * Math.min((want / amp) ** 2, lanes[i].stretch);
+    },
+    sum = list => list.reduce((s, i) => s + energy(i), 0),
+    group = { mid: [], presence: [], air: [] };
+  for (const i of [1, 2, 4, 5, 7]) if (lanes[i].weight) group[lanes[i].centre < 1500 ? 'mid' : lanes[i].centre < 6000 ? 'presence' : 'air'].push(i);
+  // A strip held back by its peak leaves the others of its group to make up the difference.
+  for (let pass = 0; pass < 4; pass++) {
+    if (lanes[3].weight && energy(3) > 0) trim[3] = clamp(trim[3] + 10 * Math.log10((energy(0) * 10 ** (RO_MIX.bass / 10)) / energy(3)), -7, 7);
+    const low = energy(0) + energy(3);
+    for (const name of ['mid', 'presence', 'air']) {
+      const now = sum(group[name]);
+      if (!now) continue;
+      const move = 10 * Math.log10((low * 10 ** (RO_MIX[name] / 10)) / now);
+      for (const i of group[name]) trim[i] = clamp(trim[i] + move, -7, 10);
+    }
+  }
+  if (roBalances.size > 300) roBalances.clear();
+  roBalances.set(key, trim);
+  return trim;
+}
+function roPhrase(r, part, cycle, pass, probe) {
+  const id = roCraft.identity(r.seed),
+    FIG = roCraft.FIG;
   const { energy, mode, root } = r,
     motion = r.variation ?? 3,
     scale = SC[mode],
     s = scale.length,
     pitch = pc(root),
+    third = s === 5 ? 1 : 2,
     fifth = s === 5 ? 3 : 4,
-    third = s === 5 ? 1 : 2;
-  const air = part === 4,
-    busy = part === 6,
-    entrance = part === 0,
-    exit = part === 7;
-  const { pos, bar, first, last, add, finish } = phraseWriter(r, part, cycle, pass, 'ondes glacier', 0.46);
-  const drum = streamFor(r, 0, 41),
-    low = streamFor(r, 1, 45),
-    harmony = streamFor(r, 2, 46),
-    timbre = streamFor(r, 3, 47);
-  const hatSide = drum(2) ? 1 : -1,
-    rimCycle = rollOf(drum, [5, 7, 9]),
-    rimPhase = drum(rimCycle);
-  const { ro, groove, form, cast } = orchestration.design(r.style, r.seed);
-  const keyboard = ['piano', 'upright', 'ep'].includes(cast[4]);
-  const mallets = ['kalimba', 'marimba', 'vibes'].includes(cast[5]);
-  const [, question, response, placement] = ro;
-  // Preserve the title's groove while the agent varies individual lanes.
-  const cell = familySeed(r, 1) === r.seed ? question : rollOf(low, [question, response, '36be', '27a']);
-  const answer = form === 3 && part < 3 ? question : response;
-  const high = rollOf(low, [2, fifth, s, s, third]),
-    profile = familySeed(r, 1) % 3;
-  const comp = familySeed(r, 2) === r.seed ? placement : rollOf(harmony, [placement, '69', '3a', '79']),
-    lift = harmony(3);
-  const chordAt = (degree, shadow) => {
-    // Omit the bass note. Keep a close 7th/9th shell around middle C.
-    const degrees = s === 5 ? [1, 3, 4] : shadow ? [2, 4, 6] : [[2, 6, 8], [3, 6, 8], [2, 6], [2, 4, 8]][form];
-    return degrees.map((d, j) => register(scale, degree + d, 5 - pitch + (lift === j ? 5 : 0))).sort((a, b) => a - b);
+    seventh = s === 5 ? 4 : 6;
+  const W = phraseWriter(r, part, cycle, pass, 'ondes glacier', +id.duck.toFixed(2)),
+    { pos, bar, first, last, add } = W;
+  const width = (r.length ?? 64) / 64,
+    phrases = 8 * width,
+    q = part + pass / width,
+    u = pos / Math.max(1, phrases - 1),
+    lastPass = pass === width - 1;
+  // L'orchestre appartient au titre. Seules les figures suivent la graine d'une piste variée.
+  const own = g => (r.fixedBand || familySeed(r, g) === r.seed ? id : roCraft.identity(familySeed(r, g)));
+  const snd = {
+    kick: own(0).kick,
+    back: own(0).back,
+    hat: own(0).hat,
+    hand: own(0).hand,
+    bass: own(1).bass,
+    chord: own(2).chord,
+    cloud: own(2).cloud,
+    lead: own(3).lead
   };
-  const motif = r.hook.flatMap((v, n) => (v === null ? [] : [[n, v]]));
-  const echo = [],
-    tone = [],
-    touch = [],
-    airLevel = [0.35, 0.54, 0.71, 0.82, 0.64, 0.78, 0.94, 0.38][part];
-  const baseFilter = 800 + harmony(1150),
-    colour = 0.27 + harmony(46) / 100;
-  const cutBar = 2 + timbre(4),
-    accent = low(2) ? 1 : -1;
-  const unwind = pos % 4 === 3 && motion > 1,
-    halfOpen = pass % 2 === 1,
-    turn = (part === 3 && halfOpen) || (air && pass % 2 === 0);
-  const dubOffset = (lift + pos) % 4,
-    phrasePhase = (pos + cycle) % 4;
-  const pocket = drum(3),
-    hatTone = 9900 + drum(3500),
-    snap = drum(4);
+  const streams = [streamFor(r, 0, 41), streamFor(r, 1, 45), streamFor(r, 2, 46), streamFor(r, 3, 47)];
+  const fig = (group, pool, n) => (familySeed(r, group) === r.seed ? pool[id.fig[n] % pool.length] : pool[streams[group](pool.length)]);
+  const entrance = part === 0,
+    suspend = part === 4,
+    peak = part === 6,
+    exit = part === 7,
+    dense = energy >= 4 || peak,
+    sparse = energy <= 2;
+  const prePeak = part === 5 && lastPass;
+  // Entrées lentes : la signature arrive au quart du titre, un élément peut attendre plus longtemps.
+  const hatOn = q >= (id.late === 'hats' ? 2 : 0),
+    backOn = id.backRole !== 'none' && q >= 1 && q < 7.5,
+    bassOn = q >= (id.late === 'bass' ? 2 : 1) && q < 7.5,
+    leadOn = q >= (id.late === 'signature' ? 3 : 2) && q < 7,
+    chordOn = id.chordRole !== 'none' && q >= (id.chordRole === 'stab' ? 2 : 2.5) && q < 7,
+    cloudOn = id.cloudRole !== 'none' && (id.cloudRole === 'drone' ? q >= 1 && q < 7.5 : q >= 3 && q < 6.5);
+  // Pas de grand break : la suspension retire une couche, coupe le grave ou vide deux mesures.
+  const thinBreak = suspend && id.brk === 'thin',
+    bassOut = suspend && id.brk === 'bassout' && pass === 0,
+    dropTwo = suspend && id.brk === 'drop2' && lastPass;
+  const eventPos = clamp(Math.round(id.eventAt * (phrases - 1)), 2, Math.max(2, phrases - 3)),
+    event = pos === eventPos && cycle === 0 && q >= 2 && q < 7 ? id.event : null;
+  // Ouverture des filtres sur la durée du titre, selon la stratégie d'évolution.
+  const open =
+    id.evolve === 'tide'
+      ? 0.5 + 0.5 * Math.sin(6.2831853 * (u * 1.5 + id.phase / 16))
+      : id.evolve === 'accretion'
+        ? Math.sin(Math.PI * u ** 0.8) * 0.85 + 0.1
+        : id.evolve === 'pendulum'
+          ? (pos >> 1) % 2
+            ? 0.78
+            : 0.34
+          : id.evolve === 'erosion'
+            ? 1 - 0.7 * u
+            : 0.45 + 0.12 * ((pos * 5 + id.phase) % 4);
+  const turn = id.evolve === 'mutation' ? pos >> 1 : id.evolve === 'pendulum' ? (pos >> 1) % 2 : 0;
+  const fit = d => {
+    // Le grave reste dans une octave : fondamentale de 41 à 78 Hz.
+    let n = d;
+    while (scalePitch(scale, n) + pitch >= 16) n -= s;
+    while (scalePitch(scale, n) + pitch < 4) n += s;
+    return n;
+  };
+  const shell = (degree, shadow) => {
+    const degrees = s === 5 ? [1, 3, 4] : shadow ? [2, 4, 6] : [[2, 6, 8], [3, 6, 8], [2, 6], [2, 4, 8]][id.voicing];
+    return degrees.map(d => register(scale, degree + d, 5 - pitch)).sort((a, b) => a - b);
+  };
+  const hook = r.hook.flatMap((v, n) => (v === null ? [] : [[n, v]])),
+    set = [...new Set(hook.map(([, v]) => v))];
+  if (set.length < 2) set.push((set[0] ?? 0) + fifth);
+  const hatMasks = FIG.hat[id.hatFig],
+    hatA = hatMasks ? fig(0, hatMasks, 0) : '',
+    hatB = hatMasks ? fig(0, hatMasks, 1) : '';
+  const backA = fig(0, FIG.back, 2),
+    backB = fig(0, FIG.back, 3);
+  const bassA = fig(1, FIG.bass[id.bassMode], 4),
+    bassB = fig(1, FIG.bass[id.bassMode], 5),
+    contour = fig(1, FIG.contour, 6);
+  const stab = stepsOf(fig(2, FIG.stab, 7)),
+    calls = fig(0, FIG.call, 5),
+    drumsFig = fig(3, FIG.tambours, 6),
+    arp = fig(3, FIG.arpege, 6);
+  const rot = id.phase % 4,
+    range = Array.from({ length: 16 }, (_, n) => n);
+  const leadPlace = [3, 6, 10][id.phase % 3],
+    callBar = [1, 2, 0, 3][id.voicing];
   const breaths = [],
     envelope = [],
-    replies = [];
+    tones = [],
+    echoes = [],
+    replies = [],
+    touch = [];
+  // Accent de chaque double croche du temps. Le charleston tardif porte le sien sur la dernière.
+  const accents = (id.hatFig === 'late'
+      ? [
+          [0.5, 0.3, 0.45, 1],
+          [0.4, 0.5, 0.4, 1],
+          [0.6, 0.35, 0.5, 0.9]
+        ]
+      : [
+          [0.55, 0.3, 1, 0.42],
+          [0.4, 0.62, 1, 0.5],
+          [0.7, 0.35, 0.9, 0.6]
+        ])[id.accent],
+    bassDecay = { offbeat: 0.36, roll: 0.17, echo: 0.2, hook: 0.34, call: 0.62, pluck: 0.19, tide: 0.9 }[id.bassMode];
+  // What each strip will weigh in the mix: full hits count one, ghosts an eighth, chords by note.
+  // Loudness weighting rolls off under the bass: a low note counts for less than the 55 Hz of the bench.
+  const lowWeight = d => 1.23 / (1 + (38.1 / (440 * 2 ** ((pitch + scalePitch(scale, d) - 45) / 12))) ** 4);
+  const tally = Array(8).fill(0),
+    heard = list => list.reduce((s, [, v]) => s + (v === 'o' ? 0.1225 : typeof v === 'string' && v[0] === '[' ? v.split(',').length : 1), 0);
   for (let b = 0; b < 8; b++) {
     const z = bar + b,
       odd = b % 2,
@@ -18799,190 +20507,381 @@ function roPhrase(r, part, cycle, pass) {
       chord = r.chords[pair],
       dice = streamFor(r, 0, 213 + z + cycle * 257),
       run = streamFor(r, 1, 213 + z + cycle * 257);
-    const suspend = air && (form === 1 ? b >= 4 : form === 2 ? b < 2 : b < 4);
-    const shadow = suspend || (form === 3 && part === 3 && b >= 6) || (form === 2 && part === 2 && b === 6),
-      open = energy >= 4 || busy,
-      thin = (first && b < 4) || (last && b >= 4);
-    const pull = (end && (part === 3 || part === 5) && motion >= 2) || (air && b === (form === 1 ? 7 : 3));
-    const pickup = !thin && !entrance && !exit && !shadow && motion >= 2 && (b + groove) % 8 === 5;
-    const kick = [0, 4, 8, 12].filter(n => !(pull && n === 12) && !(last && end && n >= 8)).map(n => [n, 'x']);
-    if (!thin && busy && end && motion > 3) kick.push([15, 'o']);
-    if (pickup && (busy || part === 5) && !end) kick.push([form % 2 ? 11 : 15, 'o']);
+    const thin = (first && b < 4) || (last && b >= 4),
+      strip = prePeak && b >= 4,
+      hole = event === 'trou' && end,
+      noKick = (dropTwo && b >= 6) || (event === 'eclipse' && b >= 6);
+    // Grosse caisse : quatre temps, une frappe fantôme autour du temps quand le titre le demande.
+    const kick = noKick ? [] : [0, 4, 8, 12].map(n => [n, 'x']);
+    if (strip && end) kick.pop();
+    if (last && end) kick.splice(2);
+    if (!thin && !noKick && q >= 2 && id.ghost === 'pickup' && b % 4 === 3) kick.push([15, 'o']);
+    if (!thin && !noKick && q >= 2 && id.ghost === 'skip' && odd && energy >= 3) kick.push([id.phase % 2 ? 7 : 11, 'o']);
     add(0, kick);
-    const back =
-      thin || shadow || (entrance && !halfOpen && b < 2)
-        ? []
-        : [
-            [4, (b + pocket) % 4 === 1 ? 'o' : 'x'],
-            [12, odd && (motion === 1 || turn) ? 'o' : 'x']
-          ];
-    if (!thin && (part === 2 || busy) && (b + snap) % 4 === 2 && motion >= 2) back.push([3, 'o']);
-    if ((unwind && b === 6) || (turn && b === 5)) back.length = 0;
-    if (!thin && !shadow && b % 4 === 2 && motion > 1) back.push([hatSide > 0 ? 11 : 7, 'o']);
-    if (pull) back.splice(1);
-    if (form === 1 && !busy && odd) back.splice(0, 1);
-    if (form === 3 && back.length && !odd && !thin) back[0] = [5, 'o'];
-    if (pickup && !pull) back.push([form < 2 ? 15 : 10, 'o']);
+    tally[0] += heard(kick);
+    let back = [];
+    if (backOn && !thin && !thinBreak && !hole) {
+      if (id.backRole === 'two') back = [[4, odd && id.accent === 0 ? 'o' : 'x'], [12, 'x']];
+      else if (id.backRole === 'four') back = b % 4 === 1 && motion > 1 ? [[4, 'o'], [12, 'x']] : [[12, 'x']];
+      else back = stepsOf(odd ? backB : backA).map(n => [n, 'x']);
+      if (b % 4 === 3 && motion > 1 && dense) back.push([15, 'o']);
+      if (strip && end) back.length = 0;
+    }
     add(1, back);
+    tally[1] += heard(back);
     const hats = [];
-    const ticks = stepsOf(thin ? '26ae' : ro[0]);
-    for (const n of ticks) {
-      if (((shadow || thin) && ticks.indexOf(n) % 2) || (pull && n >= 13)) continue;
-      hats.push([n, n === 10 && odd && energy <= 3 ? 'o' : 'x']);
-      if (!shadow && !thin && n < 15 && (n === 6 || open) && dice(8) < motion && !ticks.includes(n + 1)) hats.push([n + 1, 'o']);
-      if (!shadow && !thin && n === 10 && odd && motion > 1) hats.push([9, 'x']);
-      if (!thin && !shadow && n === 2 && pocket === 1 && open) hats.push([0, 'o']);
+    if (hatOn && !hole && !strip) {
+      const steps = id.hatFig === 'three' ? range.filter(n => (z * 16 + n + id.phase) % 3 === 0) : stepsOf(odd ? hatB : hatA);
+      const lean = thin || (entrance && pass === 0) || (sparse && !peak),
+        steady = id.hatFig === 'off8' || id.hatFig === 'late',
+        // Une figure qui a des appuis pairs joue ses doubles croches impaires en frappes fantômes.
+        ghosts = id.hatFig !== 'sixteen' && steps.some(n => n % 2 === 0);
+      steps.forEach((n, j) => {
+        if (lean && j % 2 && !steady) return;
+        if (thin && steady && n % 8 >= 4) return;
+        hats.push([n, ghosts && n % 2 ? 'o' : 'x']);
+      });
+      if (!lean && dense && dice(8) < motion) {
+        const ghost = [5, 13, 9, 1, 15][dice(5)];
+        if (!hats.some(([n]) => n === ghost)) hats.push([ghost, 'o']);
+      }
+      if (event === 'double' && end) for (const n of range) if (!hats.some(([m]) => m === n)) hats.push([n, n % 2 ? 'o' : 'x']);
     }
-    if (pickup && !pull) hats.push([13, 'o'], [15, 'x']);
     add(2, hats);
-    // One two-bar bass idea per title. Keep the fundamental at 39–77 Hz.
-    const bass = [],
-      positions = stepsOf(odd ? answer : cell);
-    const pedal = register(scale, chord, 4 - pitch);
-    // A tide lasting four phrases, with a short pickup in the last one.
-    if (motion > 1 && phrasePhase === 2 && b % 4 === 3) positions.push(13);
-    if (motion > 1 && phrasePhase === 1 && b % 4 === 2) positions.splice(-1, 1);
-    if (unwind && b === 5) positions.splice(1);
-    if (motion >= 3 && b === 2 && profile === 2) positions.push(7);
-    if (part === 3 && halfOpen && b === 7) positions.splice(1);
-    breaths.push((0.73 + Math.sin(z * 0.37) * 0.048 - (shadow ? 0.095 : 0)).toFixed(3));
-    envelope.push(Math.round((290 + energy * 44) * (1 + 0.31 * Math.sin(0.34 * z + profile))));
-    if (!thin && !shadow && end && motion > 1) positions.push(run(2) ? 14 : 15);
-    if (!thin && odd && motion > 2 && run(5) < motion) positions.push(1 + run(7) * 2);
-    let head = 0;
-    for (const n of [...new Set(positions)].sort((a, b) => a - b)) {
-      if (((thin || shadow) && head++ % 2) || (pull && n >= 11) || (last && end && n >= 8)) continue;
-      let d = pedal;
-      if (bass.length && n >= 9 && n < 13 && (odd || profile === 1)) d += high;
-      if (n >= 13 && odd && b % 4 === 3 && motion >= 2)
-        d = register(scale, r.chords[(pair + 1) % 4] + (run(2) ? -1 : 1), 4 - pitch);
-      if (!thin && motion >= 3 && phrasePhase === 3 && n >= 13 && b % 4 === 1) d += accent;
-      if (scalePitch(scale, d) + pitch > 20) d -= s;
-      bass.push([n, d]);
+    tally[2] += hats.reduce((s, [n, v]) => s + accents[n % 4] ** 2 * (v === 'o' ? 0.1225 : 1), 0);
+    // Basse : un seul geste par titre, tenu dans une octave, à l'écart des temps.
+    const bass = [];
+    let gate = 2;
+    if (bassOn && !bassOut) {
+      const R = fit(chord),
+        marks = [R, fit(chord + fifth), fit(chord + seventh), fit(chord + third)];
+      const steps = stepsOf(odd && id.bassMode !== 'pluck' ? bassB : b % 4 === 3 && id.bassMode === 'pluck' ? bassB : bassA);
+      steps.forEach((n, j) => {
+        if (thin && j % 2) return;
+        if (dropTwo && b >= 6) return;
+        let d = R;
+        if (id.bassMode === 'hook') d = marks[contour[(j + (odd ? 2 : 0)) % 4]];
+        else if (id.bassMode === 'pluck') {
+          // Hauteurs « au hasard » mais fixées par le titre : la boucle de quatre mesures hypnotise.
+          const h = (Math.imul(j * 7 + (b % 4) * 13 + turn * 29 + id.fig[4], 0x9e3779b1) >>> 28) % 7;
+          d = [R, R, R, marks[1], marks[2], marks[3], R][h];
+        } else if (id.bassMode === 'roll') d = j % 3 === 2 && dense ? marks[2] : R;
+        else if (odd && j === steps.length - 1 && motion > 1) d = marks[id.accent ? 1 : 2];
+        bass.push([n, d]);
+      });
+      if (!thin && end && motion > 1 && !strip && id.bassMode !== 'tide') {
+        const next = fit(r.chords[(pair + 1) % 4] + (run(2) ? -1 : 1));
+        if (!bass.some(([n]) => n >= 14)) bass.push([run(2) ? 14 : 15, next]);
+      }
+      gate = { offbeat: 2, roll: 1, echo: 1, hook: odd ? 2 : 3, call: 5, pluck: 1 + (id.accent === 2 ? 1 : 0), tide: odd ? 6 : 7 }[id.bassMode];
     }
-    if (pull && !last && form === 2) bass.splice(1);
-    if (pickup && !pull && bass.length && !bass.some(([n]) => n >= 14)) bass.push([15, pedal]);
-    add(3, bass, (form === 1 && odd) || pickup ? 1 : profile === 0 ? 2 : profile === 1 ? 4 : 3);
-    const stab = [],
-      voices = chordAt(chord, odd && pair % 2);
-    const throwIt = (b === 2 + dubOffset || b === 6) && part !== 0;
-    if (
-      !thin &&
-      !(exit && odd) &&
-      !(part === 1 && b % 4 === 0) &&
-      (air || (form === 1 ? odd : !odd) || b === cutBar || (busy && energy > 2)) &&
-      !(form === 2 && part === 1 && !halfOpen) &&
-      !(turn && b === 3) &&
-      !(pass === 2 && b === 0)
-    ) {
-      if (halfOpen && b === 3 && motion > 2) stab.push([1, '[' + voices.slice(1).join(',') + ']']);
-      const steps = stepsOf(comp),
-        n = steps[odd ? 1 : 0];
-      // Separate the top note of a keyboard chord from its shell. Leave
-      // the space open when the delay is already answering the chord.
-      if (keyboard && !throwIt && voices.length === 3 && (b + pass) % 4 === 2 && n < 12) {
-        stab.push([n, '[' + voices.slice(0, 2).join(',') + ']'], [n + 2, voices[2]]);
-      } else stab.push([n, '[' + voices.join(',') + ']']);
-      if ((throwIt || busy) && !odd && n < 7 && motion > 1)
-        stab.push([steps[1], '[' + voices.slice(1).join(',') + ']']);
-    }
-    add(4, stab, cast[4] === 'velvet' || cast[4] === 'halo' ? 5 : 3);
-    echo.push(throwIt ? 1 : air ? 0.74 : odd ? 0.48 : 0.29);
-    tone.push(
-      Math.round(
-        (baseFilter + energy * 165) * airLevel * (1 + 0.3 * Math.sin(0.44 * z + lift)) + (throwIt ? 660 : 210)
-      )
-    );
-    // A short answer in the gaps, with a gesture specific to the lead.
-    const wood = [];
-    if (
-      !entrance &&
-      !exit &&
-      (b === [1, 2, 0, 3][form] || b === cutBar || (busy && b === 7) || (part === 2 && b === 3) || (pass === 2 && b === 5))
-    ) {
-      for (const [j, [n, value]] of motif.entries()) {
-        const step = n * 2 + (j === 1 && b === cutBar && motion >= 3 ? 1 : 0);
-        if (
-          (turn && j > 0) ||
-          (part === 1 && j > 1) ||
-          (pull && step >= 12) ||
-          stab.some(([t]) => Math.abs(t - step) < 2)
-        )
-          continue;
-        const d = register(scale, chord + value + (b === 7 && j === 0 ? 1 : 0), -5 - pitch);
-        wood.push([step, d]);
+    add(3, bass, gate);
+    // A held note carries more than the short one measured on the bench.
+    tally[3] += bass.reduce((s, [, d]) => s + lowWeight(d), 0) * clamp(Math.min(bassDecay, (gate * 13.2) / r.bpm) / 0.4, 0.35, 2.2);
+    breaths.push((1 + 0.06 * Math.sin(z * 0.37)).toFixed(3));
+    envelope.push(Math.round((250 + energy * 40 + 260 * open) * (1 + 0.28 * Math.sin(0.34 * z + id.accent))));
+    // Accords : un rôle par titre, souvent aucun. Le clavier détache sa note supérieure.
+    const stabs = [],
+      voices = shell(chord, odd && pair % 2);
+    const throwIt = chordOn && id.chordRole === 'stab' && (b === 2 + rot || b === 6) && !entrance;
+    if (chordOn && !thin && !hole) {
+      if (id.chordRole === 'stab') {
+        const plays = suspend || (id.voicing % 2 ? odd : !odd) || (dense && b === 2 + rot);
+        if (plays && !(event === 'echo' && end)) {
+          const n = stab[odd ? 1 : 0],
+            keyboard = ['piano', 'upright', 'ep', 'wurl'].includes(snd.chord);
+          if (keyboard && !throwIt && voices.length === 3 && (b + pass) % 4 === 2 && n < 12)
+            stabs.push([n, '[' + voices.slice(0, 2).join(',') + ']'], [n + 2, voices[2]]);
+          else stabs.push([n, '[' + voices.join(',') + ']']);
+          if ((throwIt || peak) && !odd && n < 7 && motion > 1) stabs.push([stab[1], '[' + voices.slice(1).join(',') + ']']);
+        }
+      } else if (id.chordRole === 'ostinato') {
+        // Trois notes de l'accord sur une figure de trois doubles croches : le motif se déphase.
+        for (const n of range)
+          if ((z * 16 + n + id.phase + 2) % 3 === 0 && n % 4 !== 0 && (dense || n % 2 === (odd ? 1 : 0) || n > 9))
+            stabs.push([n, voices[(Math.floor((z * 16 + n) / 3) + turn) % voices.length]]);
+      } else if (id.chordRole === 'swell') {
+        if (!odd) stabs.push([0, '[' + voices.slice(0, 2 + (dense ? 1 : 0)).join(',') + ']']);
+      } else if (b % 4 === rot || (dense && b % 4 === (rot + 2) % 4)) {
+        const n = stab[0] < 10 ? stab[0] : 3;
+        stabs.push([n, '[' + voices.slice(0, 2).join(',') + ']'], [n + 2, voices.at(-1)], [n + 5, voices[0] + s]);
       }
     }
-    if (unwind && b === 6 && !exit && !entrance) wood.push([11, voices.at(-1) - s], [14, voices[1]]);
-    replies.push((0.36 + timbre(23) * 0.01).toFixed(2));
-    if (!thin && !pull && !shadow && !exit && !entrance && wood.length && motion > 1) {
-      const [step, degree] = wood[0];
-      const gap = n => n < 16 && !wood.some(([t]) => t === n) && !stab.some(([t]) => Math.abs(t - n) < 2);
-      if (mallets && b === cutBar && gap(step + 1)) wood.push([step + 1, degree + (odd ? 2 : 4)]);
-      if (['harp', 'zither'].includes(cast[5]) && halfOpen && step > 1 && gap(step - 1))
-        wood.push([step - 1, degree - 2]);
-    }
-    add(5, wood, mallets ? 1 : 2);
-    const mist = !thin && (b === form || b === 4 || (air && odd) || (part === 3 && b === 6));
-    add(6, mist ? [[0, voices[1] + s]] : [], 16);
-    const rim = [];
-    if (!thin)
-      for (let step = 0; step < 16; step++) {
-        if ((z * 16 + step + rimPhase + cycle) % rimCycle !== 0 || step % 4 === 0 || (pull && step >= 12)) continue;
-        if (step % 4 === 2 && dice(3)) continue;
-        rim.push([step, dice(5) < (shadow ? 1 : energy) ? 'x' : 'o']);
+    add(4, stabs, { stab: ['velvet', 'halo'].includes(snd.chord) ? 5 : 3, ostinato: 1, swell: 16, fragment: 3, none: 1 }[id.chordRole]);
+    tally[4] += heard(stabs);
+    echoes.push(throwIt || (event === 'echo' && b === 6) ? 1 : suspend ? 0.6 : odd ? 0.4 : 0.22);
+    tones.push(Math.round((1000 + energy * 200 + 2300 * open) * (1 + 0.3 * Math.sin(0.44 * z + id.voicing)) + (throwIt ? 660 : 210)));
+    // Signature : l'élément dont on se souvient. Il laisse la place à l'accord qui vient de sonner.
+    let lead = [];
+    const high = v => register(scale, chord + v, -5 - pitch),
+      busy = n => stabs.some(([t]) => Math.abs(t - n) < 2);
+    if (leadOn && !thin && !hole) {
+      if (id.sign === 'ostinato') {
+        for (const n of range)
+          if ((z * 16 + n + id.phase) % 3 === 0 && (dense || !sparse || n % 2 === 0) && !(suspend && n < 8 && !odd))
+            lead.push([n, high(set[(Math.floor((z * 16 + n + id.phase) / 3) + turn) % set.length])]);
+      } else if (id.sign === 'tambours') {
+        stepsOf(odd ? drumsFig[1] : drumsFig[0]).forEach((n, j) => {
+          if (sparse && j % 2 && !peak) return;
+          lead.push([n, high(set[(j * 2 + odd + turn) % set.length]) - (j % 3 === 2 ? s : 0)]);
+        });
+      } else if (id.sign === 'voix') {
+        if ((z + id.phase) % 4 === 1 || (dense && (z + id.phase) % 8 === 6)) {
+          const v = set[turn % set.length];
+          lead.push([leadPlace, high(v)], [leadPlace + 3, high(v + (id.side > 0 ? 1 : -1))]);
+        }
+      } else if (id.sign === 'arpege') {
+        if (dense || b % 4 < 2 || suspend) {
+          const line = hook.map(([, v]) => v);
+          stepsOf(odd ? arp[1] : arp[0]).forEach((n, j) => {
+            const v = odd ? line[line.length - 1 - (j % line.length)] : line[j % line.length];
+            lead.push([n, high(v + (turn % 2 && j === 0 ? 1 : 0))]);
+          });
+        }
+      } else if (id.sign === 'phrase') {
+        const k = (b + 8 - rot) % 4;
+        if (k < 2 || (dense && k === 2 && odd))
+          for (const [j, [n, v]] of hook.entries()) lead.push([k === 1 ? 15 - n * 2 : n * 2, high(v + (k === 1 && j === hook.length - 1 ? 1 : 0))]);
+      } else if (id.sign === 'reponse') {
+        if (b % 4 === 3 || (dense && b % 4 === 1)) lead.push([leadPlace + 1, voices.at(-1) + (b === 7 ? s : 0)]);
+      } else if (b === callBar || b === callBar + 4 || (dense && b === 2 + rot) || (suspend && b === 5)) {
+        for (const [j, [n, v]] of hook.entries()) {
+          if (part === 2 && pass === 0 && j > 1) continue;
+          lead.push([n * 2 + (j === 1 && b >= 4 && motion >= 3 ? 1 : 0), high(v + (b >= 4 && j === hook.length - 1 ? 1 : 0))]);
+        }
       }
-    if (!thin && b === cutBar && motion >= 3) rim.push([11, 'o'], [13, 'x']);
-    if (!thin && odd && open) rim.push([pocket === 0 ? 5 : 3, 'o']);
-    if (!thin && b === 4 && halfOpen) rim.push([7, 'x'], [9, 'o'], [10, 'o']);
-    add(7, rim);
-    touch.push((0.28 + 0.047 * energy + (b === cutBar ? 0.09 : 0)).toFixed(2));
+      lead = lead.filter(([n]) => n >= 0 && n < 16 && (id.sign === 'ostinato' || id.sign === 'tambours' || !busy(n)));
+      if (event === 'begaiement' && end && lead.length) {
+        const v = lead[0][1];
+        for (const n of [8, 9, 10, 11, 12, 13]) lead.push([n, v]);
+      }
+      if (event === 'intrus' && b === 5) {
+        // Une seule note hors de la gamme, brève, un demi-ton au-dessus de la tonique.
+        const name = keysList[(pitch + 1) % 12];
+        lead.push([11, name + (pc(name) > 6 ? 3 : 4)]);
+      }
+    }
+    add(5, lead, { ostinato: 1, tambours: 1, voix: 3, arpege: 2, phrase: 2, reponse: 3, motif: 2 }[id.sign]);
+    tally[5] += heard(lead);
+    replies.push((1 + 0.1 * Math.sin(z * 0.53 + id.phase)).toFixed(2));
+    const mist = [];
+    if (cloudOn && !thin) {
+      if (id.cloudRole === 'drone' ? !odd : id.cloudRole === 'swell' ? b % 4 >= 2 : b % 4 === 0)
+        mist.push([0, register(scale, chord + (id.accent ? fifth : 0), 5 - pitch) + (id.cloudRole === 'grains' ? s : 0)]);
+    }
+    add(6, mist, 16);
+    // Percussion de main : figure de trois, groupement 3+3+3+3+4, collier euclidien ou appel et réponse.
+    const hand = [];
+    if (!hole && !thinBreak) {
+      let steps =
+        id.handFig === 'three'
+          ? range.filter(n => (z * 16 + n + id.phase + 1) % 3 === 0 && n % 4 !== 0)
+          : id.handFig === 'groups'
+            ? [0, 3, 6, 9, 12].map(n => (n + 1 + (id.phase % 3)) % 16)
+            : id.handFig === 'euclid5'
+              ? stepsOf('036ad').map(n => (n + rot + 1) % 16)
+              : id.handFig === 'euclid7'
+                ? stepsOf('02579ce').map(n => (n + rot) % 16)
+                : stepsOf(odd ? calls[1] : calls[0]);
+      steps = [...new Set(steps)].sort((a, c) => a - c);
+      steps.forEach((n, j) => {
+        if ((thin || q < 1 || (exit && lastPass) || sparse) && j % 2) return;
+        hand.push([n, n % 4 !== 0 && (n * 7 + (odd ? 3 : 0) + id.phase) % 5 < 2 + (energy >= 4 ? 1 : 0) ? 'x' : 'o']);
+      });
+      if (!thin && end && motion >= 3 && pos % 2 === 1 && !strip) hand.push([13, 'o'], [14, 'x']);
+    }
+    add(7, hand);
+    tally[7] += heard(hand);
+    touch.push((1 + 0.12 * Math.sin(z * 0.61 + id.accent) + (end && motion > 2 ? 0.12 : 0)).toFixed(2));
   }
-  const tune = [-1.36, 0.64, -0.28, 1.25][pitch % 4],
-    color = [0.14, 0.31, 0.22][profile];
-  const param = values => '"<' + values.join(' ') + '>"';
-  return finish([
-    ['kick', 'punch .48 decay ' + (0.263 + drum(45) / 1000).toFixed(3) + ' tune ' + tune + ' dist .095 gain .86'],
-    ['clap', 'gain .52 decay .11..0.18/8 cut 5700..9200/4 room .19 pan .057 pocket .5'],
+  // Niveaux par rôle, d'après l'énergie mesurée de chaque instrument.
+  // The measured energy of a hit sets the gain, its measured peak caps it: a very short,
+  // bright sound must not reach the level of the kick to carry the same energy.
+  // A click of a few milliseconds may peak higher than a longer sound before it reads as loud.
+  const peakRoom = m => Math.max(0, 3 * (1 - m[2] / 20));
+  const level = (sound, kind, target, ceiling, hi = 1.5) => {
+    const m = TIMBRES[sound === '-' ? '-' + kind : sound] ?? [-25, 500, 100, -6];
+    return clamp(Math.min(10 ** ((target - m[0]) / 20), 10 ** ((ceiling + peakRoom(m) - m[3]) / 20)), 0.05, hi);
+  };
+  const num = v => +v.toFixed(3),
+    use = v => (v === '-' ? '' : 'sound ' + v + ' '),
+    param = values => '"<' + values.join(' ') + '>"',
+    scaled = (values, k) => param(values.map(v => num(v * k)));
+  const wet = { salle: 1, studio: 0.95, bois: 1.15, plaque: 1, ressort: 0.9, cave: 0.65 }[id.space],
+    ms = n => +((n * r.bpm) / 240000).toFixed(4);
+  // La grosse caisse sonne sur la tonique ou la quinte du titre, à moins de trois demi-tons.
+  const kickHz = { soft: 49, tight: 55, deep: 44, round: 46.6, knock: 54, thud: 49 }[snd.kick] ?? 50,
+    kickNote = 69 + 12 * Math.log2(kickHz / 440);
+  const tune = [0, 7]
+    .map(i => {
+      const d = ((((pitch + i - kickNote) % 12) + 18) % 12) - 6;
+      return d;
+    })
+    .sort((a, c) => Math.abs(a) - Math.abs(c))[0];
+  const kickLen = ({ soft: 0.235, tight: 0.19, deep: 0.33, round: 0.27, knock: 0.2, thud: 0.25 }[snd.kick] ?? 0.26) + streams[0](30) / 1000;
+  const sampledHat = studioTones.has(snd.hat),
+    hatCut = Math.round((sampledHat ? 10400 : 12200) + 2800 * open + streams[0](900));
+  const chordDecay = { stab: suspend ? 0.7 : 0.5, ostinato: 0.2, swell: 1.8, fragment: 0.7, none: 0.3 }[id.chordRole],
+    leadDecay = { ostinato: 0.18, tambours: 0.26, voix: 0.36, arpege: 0.34, phrase: 0.52, reponse: 0.62, motif: 0.4 }[id.sign];
+  // One line per strip: instrument, kind, energy asked of one hit (dB), peak allowed (dBFS), highest gain.
+  const roles = [
+    [snd.kick, 'kick', -22.5, -3, 1],
+    [snd.back, 'clap', id.backRole === 'four' ? -22.5 : -24, -9, 1.45],
+    [snd.hat, 'hat', { sixteen: -29.5, off8: -25.5, three: -27, tresillo: -27, sparse: -25, gallop: -27, late: -25.5 }[id.hatFig], -10, 1.45],
+    [snd.bass, 'bass', { offbeat: -24.5, roll: -26.5, echo: -25, hook: -25.5, call: -23.5, pluck: -26, tide: -24 }[id.bassMode], -6, 1.1],
+    [snd.chord, 'dub', { stab: -23, ostinato: -24.5, swell: -27.5, fragment: -23, none: -40 }[id.chordRole], -10, 1.4],
+    [snd.lead, 'wood', { ostinato: -24, tambours: -22.5, voix: -20, arpege: -22.5, phrase: -21, reponse: -21.5, motif: -21 }[id.sign], -7, 1.4],
+    [snd.cloud, 'haze', suspend ? -22 : -24, -12, 1.3],
+    [snd.hand, 'rim', -24, -9, 1.45]
+  ];
+  if (probe)
+    // For roBalance: what each strip weighs over these eight bars, and how far its gain may move.
+    return roles.map(([sound, kind, target, ceiling, hi], i) => {
+      const m = TIMBRES[sound === '-' ? '-' + kind : sound] ?? [-25, 500, 100, -6];
+      return { weight: tally[i], unit: 10 ** (m[0] / 10), gain: level(sound, kind, target, 0, 9), top: Math.min(hi, 10 ** ((ceiling + peakRoom(m) - m[3]) / 20)), centre: m[1], stretch: RO_BODY[i] };
+    });
+  const trim = roBalance(r),
+    gainOf = i => level(roles[i][0], roles[i][1], roles[i][2] + trim[i], roles[i][3], roles[i][4]),
+    // A strip held under its peak ceiling cannot play louder. It is made longer instead, as one
+    // reaches for the open hat or lets a clap ring: the energy withheld sets the length.
+    body = i => clamp((level(roles[i][0], roles[i][1], roles[i][2] + trim[i], 0, 9) / gainOf(i)) ** 2, 1, RO_BODY[i]),
+    span = (lo, hi, i) => num(lo * body(i)) + '..' + num(hi * body(i));
+  const hatBase = gainOf(2),
+    bassGain = gainOf(3);
+  const crush = id.crush >= 0.08 ? ' crush ' + num(id.crush) : '';
+  const lines = [
+    [
+      'kick',
+      use(snd.kick) + 'punch ' + num(id.punch) + ' decay ' + num(kickLen) + ' tune ' + num(tune) + ' dist .06 vary .3 gain ' + num(gainOf(0))
+    ],
+    [
+      'clap',
+      use(snd.back) +
+        'gain ' +
+        num(gainOf(1)) +
+        ' decay ' +
+        span(0.1, 0.16, 1) +
+        '/8 cut 6200..9800/4 vary .6 room ' +
+        num(0.5 * wet) +
+        ' pan ' +
+        num(0.14 * id.side) +
+        ' pocket .5' +
+        (id.lag.back ? ' late ' + ms(id.lag.back) : '') +
+        crush
+    ],
     [
       'hat',
-      'gain "[.34 .44 .55 .37 .33 .39 .46 .28]*2" pocket 1.12 cut ' +
-        hatTone +
+      use(snd.hat) +
+        'gain "[' +
+        accents.map(a => num(a * hatBase)).join(' ') +
+        ']*4" decay ' +
+        (sampledHat ? span(0.09, 0.18, 2) : span(0.06, 0.13, 2)) +
+        '/4 cut ' +
+        hatCut +
+        ' vary .7 room ' +
+        num(0.25 * wet) +
         ' pan ' +
-        0.13 * hatSide +
-        ' decay .059..0.118/4'
+        num(0.42 * id.side) +
+        ' pocket 1.12 sway ' +
+        (2 + id.lag.hat) +
+        (id.lag.hat ? ' late ' + ms(id.lag.hat) : '')
     ],
     [
       'bass',
-      'gain ' +
-        param(breaths) +
+      use(snd.bass) +
+        'gain ' +
+        scaled(breaths, bassGain) +
         ' color ' +
-        color +
+        num(0.2 + 0.5 * id.tension) +
         ' cut ' +
         param(envelope) +
-        ' dist .064 gate .88 decay .42 pocket .64'
+        ' dist .05 gate ' +
+        (id.bassMode === 'tide' ? '.97' : '.88') +
+        ' decay ' +
+        bassDecay +
+        ' dip ' +
+        num(id.bassMode === 'tide' || id.bassMode === 'roll' ? 0.72 : 0.5) +
+        ' pocket .64 late ' +
+        ms(id.lag.bass) +
+        (id.bassMode === 'hook' && motion > 1 ? ' bend "[0!' + (stepsOf(bassA).at(-1) ?? 9) + ' ' + (id.side > 0 ? 3 : -2) + ' 0!' + (15 - (stepsOf(bassA).at(-1) ?? 9)) + ']"' : '') +
+        (id.bassMode === 'echo' ? ' echo 2 1/16 .5' : '')
     ],
     [
       'dub',
-      'gain .96 cut ' +
-        param(tone) +
+      use(snd.chord) +
+        'gain ' +
+        num(gainOf(4)) +
+        ' cut ' +
+        param(tones) +
         ' decay ' +
-        (air ? 0.68 : 0.39) +
-        ' width .89 color ' +
-        colour +
-        ' room .53 delay ' +
-        param(echo)
+        chordDecay +
+        (id.chordRole === 'swell' ? ' attack .09' : '') +
+        ' width .86 color ' +
+        num(0.25 + 0.4 * id.tension) +
+        ' dip ' +
+        (id.chordRole === 'swell' ? '.35' : '.2') +
+        ' room ' +
+        num((id.chordRole === 'ostinato' ? 0.35 : 0.6) * wet) +
+        ' delay ' +
+        (id.chordRole === 'stab' ? param(echoes) : id.chordRole === 'ostinato' ? '.3' : '.12') +
+        crush
     ],
     [
       'wood',
-      'gain ' + param(replies) + ' decay .15..0.29/4' + ' cut 2650 pan ' + -0.16 * hatSide + ' delay .48 room .36'
+      use(snd.lead) +
+        'gain ' +
+        scaled(replies, gainOf(5)) +
+        ' decay ' +
+        num(leadDecay * 0.8) +
+        '..' +
+        num(leadDecay * 1.45) +
+        '/4 cut ' +
+        Math.round(2400 + 3600 * open) +
+        (id.sign === 'tambours' ? ' oct -1' : '') +
+        ' vary .7 width .6 pan ' +
+        num(-0.28 * id.side) +
+        ' delay ' +
+        num({ ostinato: 0.34, tambours: 0.12, voix: 0.5, arpege: 0.36, phrase: 0.3, reponse: 0.55, motif: 0.42 }[id.sign]) +
+        ' room ' +
+        num(0.5 * wet) +
+        ' sway ' +
+        (2 + id.lag.hand) +
+        (id.sign === 'voix' ? crush : '')
     ],
-    ['haze', 'gain ' + (air ? 0.92 : 0.68) + ' decay .94 cut 750..2150/8 width .92 room .77 delay .13'],
+    [
+      'haze',
+      use(snd.cloud) + 'gain ' + num(gainOf(6)) + ' decay .94 cut ' + Math.round(650 + 500 * open) + '..' + Math.round(1700 + 900 * open) + '/8 width .92 dip .3 room ' + num(0.7 * wet) + ' delay .1'
+    ],
     [
       'rim',
-      'gain ' + param(touch) + ' color .6 decay .059 cut 6800 room .31 delay .22 pocket 1.26 pan ' + -0.27 * hatSide
+      use(snd.hand) +
+        'gain ' +
+        scaled(touch, gainOf(7)) +
+        ' color .6 decay ' +
+        span(0.16, 0.3, 7) +
+        '/4 cut ' +
+        Math.round(6400 + 3000 * open) +
+        ' vary .8 room ' +
+        num(0.5 * wet) +
+        ' delay .16 pocket 1.26 sway ' +
+        (2 + id.lag.hand) +
+        ' late ' +
+        ms(id.lag.hand) +
+        ' pan ' +
+        num(-0.52 * id.side) +
+        crush
     ]
-  ]);
+  ];
+  // Habillage de la platine : salle, matière, chaleur et dérive. La matière peut se taire d'un coup.
+  const dressing =
+    'space ' +
+    id.space +
+    (id.grain !== '-' && !(event === 'coupure') ? '\ngrain ' + id.grain + ' ' + num(id.grainLevel) : '') +
+    '\nheat ' +
+    num(id.heat) +
+    '\ndrift ' +
+    num(id.drift);
+  return W.finish(lines).replace('\nvisu ', '\n' + dressing + '\nvisu ');
 }
 // Shared set constraints. The harmonic path, accents, lengths and arrangement belong to each study.
 // Only generate fresh seeds when composing a plan. Imported seeds remain authoritative.
@@ -23808,6 +25707,8 @@ function extendSet(run, bar) {
 }
 // Phrase orchestration is written into the actual channel strips, so it remains
 // editable at takeover. Never change a performer's master, monitoring or kit.
+// A title whose first bar has already been scheduled by the set on the decks.
+const titleOnAir = entry => playing && !!showRun?.entries.includes(entry) && nextBar > entry.start;
 function writeSetPhrase(entry, bar) {
   const age = bar - entry.start,
     r = entry.recipe,
@@ -23860,6 +25761,15 @@ function writeSetPhrase(entry, bar) {
       }
       if (i === 6) a.space = 0.12;
     }
+    // A title of a written set is heard the first time one of its phrases is asked for. The
+    // continuous set hears its own titles: see liveLab.
+    if (!i && r.style === 'roDub' && entry.serial == null && !entry.disc && entry.heard === undefined) {
+      entry.heard = null;
+      hearTitle(r).then(h => entry.recipe === r && h.heard != null && Object.assign(entry, { heard: h.heard }, titleOnAir(entry) ? null : { level: h.trim, tilt: h.tilt }));
+    }
+    // Level heard at the soundcheck of the title, the same for its eight strips, and what
+    // the same listening found of each strip against the others.
+    a.db += (entry.level ?? 0) + (entry.tilt?.[i] ?? 0);
     studies[r.style]?.mix?.(a, i, section, age, recipe);
     levels[v.name] = a;
   }
@@ -23876,8 +25786,26 @@ function writeSetPhrase(entry, bar) {
     arm: entry.side === 1 && age === 0
   };
 }
+// Between two București titles the handoff has a plot of its own, drawn from both intentions:
+// 0 the original relay, 1 the outgoing signature lingers over the new drums, 2 both sets of
+// percussion interlock while the melodies swap early, 3 the old melodies leave in their echo.
+const DUB_PLOTS = {
+  clapIn: [[-10, -6, 0, 0], [-10, -6, 0, 0], [-6, -2, 0, 0], [-10, -6, -2, 0]],
+  clapOut: [[0, 0, -6, -10], [0, -4, -10, -14], [0, 0, -3, -8], [0, -2, -8, -12]],
+  hatIn: [[0.5, 0, 0, 0], [0.5, 0.5, 0, 0], [0.5, 0.5, 0.5, 0], [0, 0, 0, 0]],
+  hatOut: [[0, -2, -4, -7], [-2, -6, -10, -14], [0, 0, -2, -6], [0, -3, -6, -9]],
+  handOut: [[0, 0, 0, 0], [-2, -6, -10, -14], [0, 0, 0, -3], [0, -2, -4, -6]],
+  tuneIn: [[-9, -4, -1, 0], [-14, -12, -8, -2], [-14, -10, -2, 0], [-12, -12, -3, 0]],
+  tuneOut: [[0, -1, -4, -7], [0, 0, -1, -5], [-3, -12, -16, -20], [0, -1, -14, -20]]
+};
 function dubExchange(pair, item, bar) {
   const step = (bar - item.start) / 8;
+  const coming = pair[item.side]?.agentEntry?.recipe,
+    leaving = pair[1 - item.side]?.agentEntry?.recipe;
+  const plot =
+    coming?.style === 'roDub' && leaving?.style === 'roDub'
+      ? (roCraft.identity(coming.seed).phase + roCraft.identity(leaving.seed).phase) % 4
+      : 0;
   // Four separate functions over the overlap. Low EQ alone would leave
   // both clap transients and both chord attacks fighting at the centre.
   for (const side of [0, 1]) {
@@ -23886,14 +25814,16 @@ function dubExchange(pair, item, bar) {
     if (!data) continue;
     for (const v of data.P.v) {
       const m = data.mix[v.name];
-      if (v.kind === 'clap' || v.kind === 'snare') m.db += (incoming ? [-10, -6, 0, 0] : [0, 0, -6, -10])[step];
-      if (v.kind === 'hat') m.db += (incoming ? [0.5, 0, 0, 0] : [0, -2, -4, -7])[step];
+      if (v.kind === 'clap' || v.kind === 'snare') m.db += DUB_PLOTS[incoming ? 'clapIn' : 'clapOut'][plot][step];
+      if (v.kind === 'hat') m.db += DUB_PLOTS[incoming ? 'hatIn' : 'hatOut'][plot][step];
+      if (v.kind === 'rim' && !incoming) m.db += DUB_PLOTS.handOut[plot][step];
       if (
         ['wood', 'haze', 'dub', 'pad', 'keys', 'tine', 'stab', 'oxide', 'wire', 'satin', 'chank', 'vowel'].includes(
           v.kind
         )
       ) {
-        m.db += (incoming ? [-9, -4, -1, 0] : [0, -1, -4, -7])[step];
+        m.db += DUB_PLOTS[incoming ? 'tuneIn' : 'tuneOut'][plot][step];
+        if (!incoming && plot === 3 && step < 2 && (v.kind === 'wood' || v.kind === 'dub')) m.echo = 0.35;
         if (!incoming && step === 1 && v.kind === 'dub') m.echo = 0.33;
         if (v.kind === 'oxide') {
           m.echo = incoming ? [0.07, 0.12, 0.04, 0.16][step] : [0.03, 0.37, 0.17, 0.05][step];
@@ -33456,8 +35386,11 @@ const liveLab = (() => {
     // independent seeds. Adjacent pieces inhabit nearby tonal centres.
     const seed = salt(f.seed, serial),
       roll = seeded(seed);
-    const t = spec.plan(8, seed, f.intent === 'peak' ? 'peak' : 'wave')[serial % 8];
-    orchestration.select(f, t, salt);
+    const t = spec.plan(8, seed, f.intent === 'peak' ? 'peak' : 'wave')[serial % 8],
+      drawn = t.seed,
+      choice = orchestration.select(f, t, salt);
+    f.cast.set(serial, { identity: choice.identity, name: choice.title });
+    f.cast.delete(serial - 9);
     const prior = last?.recipe;
     const index = tracks.length;
     const goal = targetLevel(f, serial);
@@ -33497,9 +35430,152 @@ const liveLab = (() => {
       role: turn,
       external: false
     };
+    // The agent listens to the title before it plays, and may still change its mind: see auditionTitle.
+    hearing.set(e, { drawn });
+    Object.defineProperty(e, 'check', { enumerable: false, get: () => listen(run, e) });
+    if (style === 'roDub') hearTitle(recipe).then(h => e.recipe === recipe && settle(run, e, h));
     tracks.push(t);
     run.entries.push(e);
     return e;
+  }
+  // What the set knows of a title beyond its recipe: the seed first drawn for it and the
+  // audition in progress. The intention and the fingerprint of each title are in flow.cast.
+  const hearing = new WeakMap();
+  // "hollow" gives, for a niche, the level under which the band from 1.2 to 4 kHz and the band
+  // above 4 kHz count as empty, in dB of the whole: one title in ten came out that way in București.
+  const AUDITION = { heard: 6, margin: 6, gain: 24, weight: [1, 1.2, 0.6], past: [1, 0.55, 0.3, 0.18], hollow: { roDub: [-25, -23.5] } };
+  function settle(run, e, h) {
+    if (h.heard == null) return;
+    e.heard = h.heard;
+    // A title already on air keeps the mix it started with: no step in the middle of a title.
+    if (!titleOnAir(e)) {
+      e.level = h.trim;
+      if (h.tilt) e.tilt = h.tilt;
+    }
+    const note = run.flow.cast.get(e.serial);
+    if (note && h.print) note.print = h.print;
+  }
+  // A title may still be replaced while nothing of it has been prepared: the same margin as a
+  // theme commissioned from Claude, which always keeps the title it was written for.
+  const replaceable = (run, e) =>
+    run.active &&
+    run.entries.includes(e) &&
+    !e.external &&
+    !e.instruments &&
+    e.start - nextBar >= 16 &&
+    (run.flow.remoteFrom || 0) <= e.serial &&
+    // On air, the next title is already cued on the silent deck: it stays as announced.
+    !(playing && showRun === run && locateSet(run, nextBar).next === e);
+  // The recipe this entry would carry with another seed: same key, energy and place in the cycle.
+  function candidate(run, e, seed) {
+    const { hook, chords, ...base } = run.list.tracks[e.index],
+      id = orchestration.design(run.flow.style, seed).id;
+    const t = { ...base, seed, ...(id ? { mode: id.mode, swing: id.swing } : {}) },
+      recipe = setRecipe(run.list, t);
+    if (e.role === 2) {
+      const quote = e.subject.filter(v => v != null).slice(0, 2);
+      recipe.hook = recipe.hook.map(n => (n === null || !quote.length ? n : quote.shift()));
+    }
+    return { t, recipe };
+  }
+  function recast(run, e, pick, made) {
+    const f = run.flow,
+      note = f.cast.get(e.serial);
+    Object.assign(run.list.tracks[e.index], made.t, { hook: made.recipe.hook.slice(), chords: made.recipe.chords.slice() });
+    e.recipe = made.recipe;
+    const at = f.arrangements.indexOf(note.identity),
+      name = f.names.indexOf(note.name);
+    if (at >= 0) f.arrangements[at] = pick.identity;
+    if (name >= 0) f.names[name] = pick.title;
+    f.cast.set(e.serial, { identity: pick.identity, name: pick.title });
+    if (e.role === 0) {
+      // The first title of a cycle gives its subject to the three that follow.
+      e.subject = made.recipe.hook.slice();
+      for (const next of run.entries) {
+        if (next.serial <= e.serial) continue;
+        if (next.role === 0 || next.external) break;
+        next.subject = e.subject.slice();
+      }
+      if (Math.floor((f.nextSerial - 1) / 4) === Math.floor(e.serial / 4)) f.subject = e.subject.slice();
+    }
+    f.revision++;
+    if (showRun === run)
+      queueMicrotask(() => {
+        if (showRun === run) drawSetList();
+      });
+  }
+  // The set memory by ear. The title drawn from intentions is heard first; then the best
+  // candidates of the same draw are heard too, and each is compared with the titles that
+  // precede it: timbre, attacks and harmony as rendered, not as written. The one standing
+  // furthest from what was just played takes the place, if the title is still far enough ahead.
+  async function auditionTitle(run, e) {
+    const f = run.flow,
+      first = e.recipe,
+      mine = await hearTitle(first);
+    if (e.recipe !== first) return;
+    settle(run, e, mine);
+    const note = f.cast.get(e.serial),
+      past = [];
+    for (let i = 1; i <= 4 && f.cast.get(e.serial - i)?.print; i++) past.push(f.cast.get(e.serial - i));
+    if (!note || !mine.print || !past.length || !replaceable(run, e)) return;
+    const names = f.names.filter(n => n !== note.name),
+      ranked = orchestration.rank(f, { ...run.list.tracks[e.index], seed: hearing.get(e).drawn }, salt, past.map(p => p.identity).reverse(), names, e.serial);
+    // Only candidates the intentions accept are heard: the ear chooses among them, it does not
+    // bring back a neighbour of the same family that the memory had set aside.
+    const pool = ranked.filter(c => c.cost <= ranked[0].cost + AUDITION.margin).slice(0, AUDITION.heard),
+      own = ranked.find(c => c.seed === first.seed);
+    if (own && !pool.includes(own)) pool[pool.length - 1] = own;
+    const tried = [];
+    for (const c of pool) {
+      const made = c === own ? { recipe: first } : candidate(run, e, c.seed),
+        h = c === own ? mine : await hearTitle(made.recipe);
+      if (e.recipe !== first || !replaceable(run, e)) return;
+      if (!h.print) continue;
+      const far = [0, 0, 0];
+      let all = 0;
+      for (const [i, p] of past.entries()) {
+        const d = earDistance(h.print, p.print),
+          w = AUDITION.past[i];
+        far[0] += w * d.timbre;
+        far[1] += w * d.rhythm;
+        far[2] += w * d.harmony;
+        all += w;
+      }
+      // A candidate with an empty band sounds hollow whatever it stands next to: it starts behind.
+      const floor = AUDITION.hollow[f.style],
+        b = h.print.bands,
+        top = 10 * Math.log10(10 ** (b[5] / 10) + 10 ** (b[6] / 10)),
+        hollow = floor ? Math.min(12, 1.5 * (Math.max(0, floor[0] - b[4]) + Math.max(0, floor[1] - top))) : 0;
+      tried.push({ c, made, h, far: far.map(v => v / all), hollow });
+    }
+    if (tried.length < 2) return;
+    // Each measure counts against its own average over the candidates, so that no unit rules.
+    const mean = [0, 1, 2].map(k => tried.reduce((s, x) => s + x.far[k], 0) / tried.length || 1e-9),
+      total = AUDITION.weight.reduce((s, w) => s + w, 0);
+    let best = null;
+    for (const x of tried) {
+      x.far = AUDITION.weight.reduce((s, w, k) => s + (w * x.far[k]) / mean[k], 0) / total;
+      x.cost = x.c.cost + x.hollow - AUDITION.gain * (x.far - 1);
+      if (!best || x.cost < best.cost) best = x;
+    }
+    const kept = tried.find(x => x.c === own);
+    note.audition = { heard: tried.length, far: +best.far.toFixed(3), before: kept ? +kept.far.toFixed(3) : null, hollow: [kept ? +kept.hollow.toFixed(1) : null, +best.hollow.toFixed(1)], changed: best.c !== own };
+    if (best.c === own) return;
+    recast(run, e, best.c, best.made);
+    f.cast.get(e.serial).audition = note.audition;
+    settle(run, e, best.h);
+  }
+  function listen(run, e) {
+    const state = hearing.get(e);
+    if (!state) return Promise.resolve();
+    if (!state.done) {
+      // In the order of the set: a title is compared with the final choice of those before it.
+      for (const p of run.entries) if (p.serial < e.serial) listen(run, p);
+      const line = hearing.get(run) ?? Promise.resolve();
+      state.done = line.then(() => auditionTitle(run, e)).catch(() => {});
+      hearing.set(run, state.done);
+    }
+    return state.done;
   }
   function create(style, length, seed, intent, bpm = studies[style]?.bpm, join = null) {
     if (!Object.hasOwn(studies, style) || ![64, 128, 256].includes(length) || !Object.hasOwn(motions, intent))
@@ -33512,6 +35588,7 @@ const liveLab = (() => {
       names: [],
       subject: null,
       arrangements: [],
+      cast: new Map(),
       fingerprints: [],
       history: [],
       cache: new Map(),
@@ -33546,6 +35623,7 @@ const liveLab = (() => {
       changed = true;
     }
     while (entries.length < 4) append(run);
+    if (showRun === run) for (const e of entries) listen(run, e);
     if (changed && showRun === run) {
       queueMicrotask(() => {
         if (showRun === run) drawSetList();
@@ -34002,6 +36080,8 @@ const liveLab = (() => {
     delete data.agentEntry;
     commit(data);
     opening = { run, P: live.P };
+    // The agent starts listening while the DJ reads the first title.
+    for (const e of run.entries) listen(run, e);
     refreshStudio();
     syncEditor(true);
     render(true);
@@ -34389,6 +36469,8 @@ const liveLab = (() => {
     const paint = D.P.v.filter(v => v.sound && studioTones.has(v.sound) && !kits[editorSide].has(v.name));
     const band = paint.length ? (studioTones.available ? paint.length + (paint.length > 1 ? ' pistes samplées' : ' piste samplée') : studioTones.loading ? 'Chargement des prises' : 'Synthèse de secours') : '';
     put('lcTones', [flavor, band].filter(Boolean).join(' · '));
+    // The whole intention of the title on hover: signature, bass, room and swing.
+    $('lcTones').title = flavor ? roCraft.describe(info.seed) : '';
     const target = run?.list.bpm ?? (playing ? live.P.bpm : (spec?.bpm ?? live.P.bpm));
     put('lcSpeed', (target !== D.P.bpm ? 'Cible · ' : '') + target + ' BPM');
     put('lcScale', keysList[D.P.root]?.toUpperCase() + '  ' + scaleName(D.P));
