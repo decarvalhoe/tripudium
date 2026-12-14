@@ -86,7 +86,11 @@ async function main() {
               mode: e.recipe.mode,
               energie: e.recipe.energy,
               distribution: orchestration.design(e.recipe.style, e.recipe.seed).cast,
-              intention: typeof roCraft !== 'undefined' && e.recipe.style === 'roDub' ? roCraft.describe(e.recipe.seed) : null
+              intention: e.recipe.style === 'roDub' && typeof roCraft !== 'undefined'
+                ? roCraft.describe(e.recipe.seed)
+                : typeof stageCraft !== 'undefined' && stageCraft.profiles[e.recipe.style]
+                  ? stageCraft.describe(orchestration.design(e.recipe.style, e.recipe.seed).portrait)
+                  : null
             });
         }
       };

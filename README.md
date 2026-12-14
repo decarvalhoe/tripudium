@@ -1,6 +1,6 @@
 # Tripudium
 
-[Ouvrir Tripudium en ligne](https://decarvalhoe.github.io/tripudium/)
+[Ouvrir Tripudium en ligne](https://decarvalhoe.github.io/tripudium/) · [Accéder aux platines A et B](https://decarvalhoe.github.io/tripudium/?live=1) · [Découvrir les 45 niches](docs/atelier.md)
 
 Le *tripudium* était une danse rituelle romaine où l’on frappait le sol du pied en cadence.
 
@@ -12,8 +12,10 @@ Tripudium réunit un instrument de live coding et une régie VJ dans un seul fic
 
 - Choisis **Récit**, **Espace** ou **Pression** et une durée de 64, 128 ou 256 mesures par titre. **Rappel**, **Aérer** et **Relance** dirigent la prochaine phrase disponible hors transition.
 - **Sons** affiche les instruments de la platine sélectionnée. À l’arrêt, écoute chaque piste seule. En autopilote, remplace son instrument à la prochaine phrase du titre. Un sample chargé à la main reste prioritaire.
-- **Scène** juxtapose le code, les ondes et la partition. Sur petit écran, **Partition** permet d’alterner les vues. Clique sur une voix pour retrouver sa ligne.
-- **M**, un clic dans le code ou **BEAT SYNC** sur la FLX4 suspend l’agent en gardant le son. Hors du champ de saisie, **Maj + M** reprend le relais. **Agent → Quitter le set continu** libère les réglages.
+- **Composition** montre A et B en parallèle. Clique sur un nom de voix pour atteindre sa ligne, sur **A + B** pour isoler un éditeur ou sur **Scène** pour agrandir l’ensemble. Sur petit écran, **Partition** ouvre les commandes de la platine choisie.
+- **Ctrl + Entrée** valide les lignes modifiées au prochain cycle. L’agent les garde sur ce titre et continue sur les autres voix. Un diamant repère tes lignes. **Maj + clic** sur leur nom en rend une à l’agent. **Libérer** lui rend tous les réglages protégés de la platine.
+- **−** dans la marge retire la voix en douceur. **Annuler** la rappelle. **Préciser le motif** ou **Mémoire** permet d’expliquer le retrait, immédiatement ou après le set. Les préférences musicales et les retraits se conservent par niche sur ce navigateur.
+- **M** hors du code, **Reprendre** ou **BEAT SYNC** sur la FLX4 suspend l’agent en gardant le son. **Maj + M** reprend le relais. **Agent → Quitter le set continu** libère les réglages.
 - L’option **Agent → Voir les modèles** utilise le pont Claude. Le DJ demande explicitement 1, 4 ou 8 propositions au maximum. Aucun appel payant au démarrage.
 
 [Guide du set continu et des commandes de scène](docs/composition.md#jouer-un-set-continu) · [Instruments et commande `sound`](docs/timbres.md) · [București : une intention par titre](docs/rominimal.md)
@@ -155,7 +157,7 @@ Les onglets changent la disposition de la régie pendant la lecture. Les deux pl
 | Surface | Usage |
 | --- | --- |
 | Mix live | Mixer deux banques de huit pistes, surveiller le master et préparer les scènes |
-| Composition | Écrire le code de A ou B, régler une tranche et tester une scène |
+| Composition | Éditer A et B côte à côte, régler une tranche et tester une scène |
 | Performance | Déclencher les instruments, couper et isoler les pistes, agir sur les effets audio et vidéo |
 | Régie VJ | Agrandir le moniteur, préparer le prochain visuel et gérer les transitions |
 
@@ -340,7 +342,7 @@ Les six emplacements contiennent des arrangements modifiables. Le numéro de sc�
 
 - **Code live** conserve un brouillon par platine. **Mix** suit la platine dominante et garde la cible stable pendant la saisie. Choisis **A** ou **B** pour fixer la destination. **Évaluer** vérifie le code avant de le transmettre. En lecture, le changement tombe au début du prochain cycle de 1, 2, 4 ou 8 mesures. Un nouvel envoi valide remplace celui en attente. Les toutes dernières millisecondes du cycle sont déjà réservées par le moteur audio.
 - **Variation** prépare une modification dans le brouillon. La flèche de retour rappelle une version précédente. Pour repartir exactement de ce que l’on entend, ouvre le menu puis **Reprendre le code en cours**.
-- **Autopilote** compose en continu dans la niche choisie. Choisis **Libre · code A** pour varier le programme de A. Un clic dans le code reprend la main. Les anciens morceaux Acide, Cobalt et Final restent disponibles dans le menu de session.
+- **Autopilote** compose en continu dans la niche choisie. Choisis **Libre · code A** pour varier le programme de A. Tu peux intervenir pendant la lecture et rendre tes lignes à l’agent avec **Libérer**. Les anciens morceaux Acide, Cobalt et Final restent disponibles dans le menu de session.
 - **Tempo** se règle avec les boutons − et +, au clavier dans le nombre, ou en cliquant au rythme sur le libellé **BPM** au moins trois fois. Le changement évalue le brouillon en entier.
 - **Mixeur** agit immédiatement. M coupe une piste, S l’isole. Plusieurs solos peuvent coexister. Un double-clic sur un fader remet la piste à 0 dB. Le bouton de réinitialisation rétablit les pistes et laisse le master en place. Une voix préfixée par `_` doit être réactivée dans le code.
 - **Sauvegarder** remplace l’emplacement choisi avec le code, les niveaux des pistes, les mutes, les solos et les paramètres visuels de scène. Le master, la géométrie et les réglages de diffusion sont communs au set. Le menu à trois points d’une scène permet de rétablir son original.
@@ -356,6 +358,7 @@ Les six emplacements contiennent des arrangements modifiables. Le numéro de sc�
 | Alt + Maj + F | Ranger le code |
 | Ctrl ou ⌘ + / | Mettre la voix en commentaire ou la rétablir |
 | Alt + ↑ ou ↓ dans l’éditeur | Déplacer la voix |
+| Alt + Retour arrière dans l’éditeur | En autopilote, retirer la voix jouée et mémoriser le refus |
 | Tab quand une liste est ouverte | Compléter le mot |
 | M ou Maj + M hors saisie | Prendre la main sur le set ou le rendre à l’agent |
 | Alt + 1 à 6 | Lancer une scène sur la platine sélectionnée dans Scènes |

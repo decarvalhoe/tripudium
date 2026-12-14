@@ -230,8 +230,12 @@ async function main() {
       )
     );
     await p.click('#code');
+    assert.ok(await p.evaluate(() => playing && isDirecting()));
+    await p.click('#codeB');
+    assert.ok(await p.evaluate(() => playing && isDirecting() && editorSide === 1));
+    await p.evaluate(() => tb.blur());
+    await p.keyboard.press('m');
     await p.waitForFunction(() => playing && !isDirecting());
-    await p.evaluate(() => ta.blur());
     await p.keyboard.press('Shift+m');
     await p.waitForFunction(() => isDirecting());
     await p.keyboard.press('m');

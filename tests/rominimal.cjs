@@ -329,11 +329,13 @@ async function main() {
         }
       }
       ok(stretched > 40 && lateHats > 20, 'stretched ' + stretched + ', late ' + lateHats);
-      // Another niche is heard the same way, and keeps the level it was written at.
+      // The shared soundcheck applies the selected title’s own, bounded corrections to deep techno.
       const tek = liveLab.create('deepTek', 64, 2024, 'story');
       await Promise.all(tek.entries.map(e => e.check));
       for (const e of tek.entries) {
-        ok(tek.flow.cast.get(e.serial).print && e.level === 0 && !e.tilt, 'other niche heard');
+        const h = await hearTitle(e.recipe);
+        ok(tek.flow.cast.get(e.serial).print && Number.isFinite(e.heard) && e.level === h.trim && Math.abs(e.level) <= 3.5, 'other niche heard');
+        ok(e.tilt?.length === 8 && e.tilt[0] === 0 && e.tilt.every((v, i) => v === h.tilt[i] && v >= -2.75 && v <= 1.8), 'other niche strips');
         ok(tek.list.tracks[e.index].seed === e.recipe.seed, 'other niche set list');
       }
       return { changed, tek: tek.entries.filter(e => tek.flow.cast.get(e.serial).audition?.changed).length };
