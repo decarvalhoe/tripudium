@@ -50,13 +50,14 @@ La mémoire conserve au plus 64 entrées sur ce navigateur et cette adresse, don
 
 ### Direction artistique du set
 
-Dans [Composition](https://decarvalhoe.github.io/tripudium/?live=roDub), choisis la niche et ouvre **Agent**. En haut, le nom indique qui dirige effectivement le set. Les boutons **IA locale** et **Claude** ouvrent leurs réglages. L’activation est distincte. **Autonome** reprend immédiatement la direction interne.
+Dans [Composition](https://decarvalhoe.github.io/tripudium/?live=roDub), choisis la niche et ouvre **Agent**. En haut, le nom indique qui dirige effectivement le set. Les boutons **IA locale**, **Abonnements** et **Claude API** ouvrent leurs réglages. L’activation est distincte. **Autonome** reprend immédiatement la direction interne.
 
 | Mode | Qui décide ? | Comment démarrer ? |
 |---|---|---|
 | Autonome | Le moteur du navigateur compose, orchestre et mixe. | Clique sur **Autopilote**. Ce mode est actif à l’ouverture. |
 | IA locale | Un modèle installé dans Ollama prépare par trois les gestes et les intentions des prochaines phrases. | Lance le relais, puis **IA locale → Voir les modèles**. Sélectionne un modèle et clique sur **Activer en continu**. À l’arrêt, **Préparer l’autopilote** arme la sélection jusqu’au départ. |
-| Claude | Le modèle choisi écrit les accords et le motif des titres à venir. En continu, il dirige aussi les variations et choisit entre les transitions compatibles avec la durée prévue. | Lance le pont, démarre l’autopilote, puis **Claude → Voir les modèles**. Choisis le modèle et la quantité d’appels. |
+| Abonnements | Codex ou Claude Code sur ce poste peut guider les phrases, composer des thèmes et choisir les transitions du set. | Ouvre **Abonnements → Connecter mes agents**, autorise cet onglet puis choisis l’agent et l’intervention. |
+| Claude API | Le modèle choisi écrit les accords et le motif des titres à venir. En continu, il dirige aussi les variations et choisit entre les transitions compatibles avec la durée prévue. | Lance le pont, démarre l’autopilote, puis **Claude API → Voir les modèles**. Choisis le modèle et la quantité d’appels. |
 
 Pour chaque phrase de huit mesures, l’IA peut demander une réponse rythmique, une basse, des accords, une variation du motif, un rappel, une respiration ou le maintien de la phrase. Elle choisit **Récit**, **Espace** ou **Pression**. Le contexte décrit la niche, le tempo, les sections à venir, l’énergie, la densité, les gestes récents, les voix protégées et les catégories de refus. Le moteur évalue les propositions sur la grille musicale. Les ordres du DJ et les transitions A/B restent prioritaires.
 
@@ -64,15 +65,38 @@ La lecture suit toujours l’horloge du navigateur. Les opérations réseau n’
 
 **Revenir en autonome** arrête les nouvelles demandes en conservant le set. **M**, le bouton **Reprendre** ou la commande de reprise de la FLX4 rendent les platines au DJ. **Maj + M** repart en autonome. Un rechargement n’active jamais à lui seul une direction externe.
 
+#### Agents par abonnement
+
+L’onglet **Abonnements** utilise les clients officiels déjà installés et connectés sur l’ordinateur qui lit le set. Chaque personne utilise son compte. Le site GitHub Pages ne fournit aucun accès au compte de la personne qui le partage.
+
+1. Installe Node.js 22 ou plus récent et au moins un client natif à jour. Pour [Codex](https://developers.openai.com/codex/auth/), lance `codex login` et choisis la connexion ChatGPT. Pour [Claude Code](https://code.claude.com/docs/en/authentication), lance `claude auth login` et choisis ton compte Claude. Vérifie au besoin avec `codex login status` ou `claude auth status`.
+2. [Télécharge le relais personnel](https://decarvalhoe.github.io/tripudium/src/abonnements.cjs) ou utilise celui du dépôt. Dans le dossier du téléchargement, lance `node abonnements.cjs`. Depuis le dépôt, lance `node src/abonnements.cjs`. Laisse le terminal ouvert. Sous Windows, utilise les exécutables natifs `codex.exe` ou `claude.exe` accessibles dans le PATH du terminal.
+3. Dans [Tripudium](https://decarvalhoe.github.io/tripudium/?live=roDub), ouvre **Composition → Agent → Abonnements → Connecter mes agents**. Autorise la fenêtre et le réseau local pour ce site si le navigateur le demande. Vérifie l’adresse affichée dans la fenêtre locale, puis clique sur **Autoriser cet onglet**. La connexion seule ne lance aucune composition.
+4. Choisis l’agent, le modèle et l’intervention. Codex indique son catalogue de modèles. Claude Code résout les noms Sonnet, Haiku et Opus selon ton compte et la disponibilité. À l’arrêt, active la sélection puis lance **Autopilote**. Pendant un set, tu peux activer une autre sélection sans arrêter le transport.
+
+| Intervention | Déclenchement | Résultat |
+|---|---|---|
+| À la demande | Un envoi de la barre de consigne | Un seul plan de trois phrases de huit mesures. Le moteur autonome assure la suite. |
+| En continu · gestes et variations | Un premier plan puis un nouveau plan quand il reste au plus une proposition | La direction du jeu suit le set. En rythme régulier, compte environ un plan toutes les 16 mesures. |
+| En continu · gestes, thèmes et transitions | Les mêmes plans et une demande supplémentaire à l’entrée d’un titre quand la suite est disponible | L’agent propose une grille de quatre accords, un motif de huit pas et une transition compatible. Le moteur vérifie la partition et les refus avant de l’appliquer. |
+
+Les modes continus n’imposent aucun plafond d’appels par set. Ils utilisent les limites ou les crédits de ton compte et peuvent consommer des suppléments si tu les as activés. Vérifie les conditions de ton [compte ChatGPT pour Codex](https://developers.openai.com/codex/auth/) et de ton [forfait Claude pour le mode non interactif](https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan). Le compteur de Tripudium indique le nombre de demandes musicales du set et la dernière durée de réponse. Seul le fournisseur connaît ton solde.
+
+**M**, **Revenir en autonome** ou l’arrêt du set interrompt les demandes. Une génération déjà transmise peut compter dans ton usage. Le moteur du navigateur poursuit le mix en cas de retard, d’erreur ou de quota atteint. Une erreur du relais suspend les nouvelles demandes automatiques jusqu’à une nouvelle consigne ou une réactivation. Tripudium ne se rabat jamais sur le pont Claude API. Pour changer de compte chez le fournisseur, déconnecte d’abord le relais dans le studio et utilise le client officiel.
+
+Le relais écoute sur `127.0.0.1:17855`. Il accepte une autorisation locale par onglet et vérifie le mode de connexion à chaque demande. Les sessions par clé API sont refusées. Il appelle [Codex en lecture seule](https://developers.openai.com/codex/noninteractive/) ou [Claude Code en mode non interactif](https://code.claude.com/docs/en/cli-reference), depuis un dossier temporaire. L’application transmet le contexte musical, les indications du DJ et, pour un thème, la grille et le motif. Elle ne lit pas les fichiers de connexion. Évite toute donnée privée dans ta consigne. La relecture d’une prise fonctionne sans client connecté.
+
+**Déconnecter** retire l’accès de cet onglet. Fermer le relais avec **Ctrl + C** retire tous les accès. Le relais se ferme après huit heures d’inactivité. Au rechargement du site, l’onglet repart en autonome.
+
 #### Envoyer une consigne pendant le set
 
-En direction continue **Ollama** ou **Claude**, une barre s’affiche au-dessus des deux éditeurs dans **Composition**. Écris jusqu’à 240 caractères puis appuie sur **Entrée** ou **Envoyer**. Par exemple, « Une respiration, puis la basse, puis une relance rythmique ». Le statut indique la première mesure prévue et le geste proposé. Survole-le pour lire le plan.
+Avec **Abonnements**, **Ollama** ou la direction continue de **Claude API**, une barre s’affiche au-dessus des deux éditeurs dans **Composition**. Écris jusqu’à 240 caractères puis appuie sur **Entrée** ou **Envoyer**. Par exemple, « Une respiration, puis la basse, puis une relance rythmique ». Le statut indique la première mesure prévue et le geste proposé. Survole-le pour lire le plan.
 
 - **1 plan** transmet la consigne pour trois phrases disponibles de huit mesures. Lorsque le modèle a proposé un plan exploitable, la consigne cesse d’être transmise.
-- **En continu** joint la consigne aux plans suivants et aux prochaines compositions de thèmes de Claude. Une nouvelle consigne remplace la précédente. **Effacer** retire la consigne et les gestes encore en attente. La musique déjà engagée continue.
+- **En continu** joint la consigne aux plans suivants et aux prochaines compositions de thèmes si cette fonction est active. Une nouvelle consigne remplace la précédente. **Effacer** retire la consigne et les gestes encore en attente. La musique déjà engagée continue.
 - Pendant une demande, tu peux envoyer une correction. La réponse dépassée est ignorée et seule ta dernière indication est traitée au prochain tour. Les transitions, tes lignes protégées et tes commandes manuelles restent prioritaires. Les modèles proposent des gestes musicaux parmi ceux du moteur. Pour garder une ligne à l’identique, protège-la dans le code.
 
-Le texte part seulement vers le directeur actif. Avec Ollama, il est traité sur le poste du relais. Avec Claude, il est envoyé à Anthropic et la demande peut être facturée, même si tu changes ensuite d’avis. Les appels ponctuels aux thèmes de Claude conservent leur budget et ne déclenchent pas la barre de direction continue. La consigne disparaît à l’arrêt, à la reprise manuelle ou au changement de modèle. Si le studio indique **Actualise le relais Ollama**, remplace le relais local après ton set, relance-le et redemande la liste des modèles.
+Le texte part seulement vers le directeur actif. Avec Ollama, il est traité sur le poste du relais. Avec un abonnement, il est envoyé au fournisseur du client choisi. Avec Claude API, il est envoyé à Anthropic et la demande peut être facturée, même si tu changes ensuite d’avis. Les appels ponctuels aux thèmes de Claude conservent leur budget et ne déclenchent pas la barre de direction continue. La consigne disparaît à l’arrêt, à la reprise manuelle ou au changement de modèle. Si le studio indique **Actualise le relais Ollama**, remplace le relais local après ton set, relance-le et redemande la liste des modèles.
 
 #### Connecter Ollama depuis GitHub Pages
 
@@ -82,7 +106,7 @@ Le texte part seulement vers le directeur actif. Avec Ollama, il est traité sur
 
 Le relais écoute uniquement sur `127.0.0.1:17854` et joint Ollama sur `127.0.0.1:11434`. Il filtre les modèles distants et les modèles réservés aux embeddings. Il expose deux opérations, la liste et une [décision au format JSON contraint](https://docs.ollama.com/capabilities/structured-outputs). Les sessions sont liées à l’origine du navigateur. Aucun changement de configuration réseau d’Ollama n’est nécessaire. Le nom du dernier modèle local est mémorisé sur ce navigateur, hors session temporaire.
 
-#### Donner la direction à Claude
+#### Donner la direction à Claude API
 
 Suis la [procédure du pont Claude](../README.md#claude-dans-le-studio). Le pont par défaut utilise le port 17848 depuis GitHub Pages. Si un ancien lanceur Duo fonctionne sur le même PC, l’option **Pont Tripudium Duo · 17852** permet de le sélectionner.
 

@@ -6826,6 +6826,27 @@ html[data-da] #liveState strong::after {
 #pilotTabs { margin:13px 0 9px; }
 #pilotTabs button { flex:1; min-height:34px; }
 #pilotTabs [aria-pressed=true] { background:#91eae2; color:#0a1a1c; border-color:transparent; }
+#lcDesk #subPane [hidden] { display:none!important; }
+#lcDesk #subPane label { display:grid; flex:1; min-width:148px; gap:5px; color:#b1c5cf; font-size:12px; }
+#lcDesk #subPane select { width:100%; min-width:0; text-overflow:ellipsis; }
+#lcDesk :is(#subMsg,#subCount) { color:#93e2db; font-size:12px; line-height:1.45; }
+#lcDesk #subPane .subCost { font-size:12px; color:#d7c9ad; }
+#lcDesk #subOptions { margin-block:10px; padding:12px; border:1px solid #35585c; background:#112226; border-radius:8px; }
+#lcDesk #subOptions .lcForm:first-child { margin:0 0 10px; }
+#lcDesk #subOptions .lcForm:last-child { margin-bottom:0; }
+@media (max-width:560px) { #lcDesk #pilotTabs { display:grid; grid-template-columns:repeat(2,1fr); } }
+#lcDesk #subLinked { color:#91eae2; flex:1; min-width:145px; font-size:12px; line-height:1.5; }
+#lcDesk #subPane label select { justify-self:stretch; max-width:100%; inline-size:100%; }
+#lcDesk #subPane #subHelp { font-size:12px; margin:7px 0; }
+#lcDesk #subOptions .lcForm:first-child { display:grid; grid-template-columns:1fr 1fr; }
+#lcDesk #subOptions label { min-width:0; }
+#lcDesk #subOptions select { padding-inline:7px; }
+#lcDesk #subPane .lcForm { display:flex; align-items:center; gap:8px; }
+@media (max-width:480px) {
+ #lcDesk #subOptions select { font-size:11px; padding-inline:3px; }
+ #lcDesk #subPane .subCost { line-height:1.35; }
+ #lcDesk #subPane #subOptions { padding:9px; }
+}
 #lcDesk summary { cursor:pointer; color:#a3dfe1; margin-top:9px; }
 #lcDesk #pilotHelp { border-top:1px solid #35404c; margin:12px 0; }
 #lcDesk a, #lcDesk #localMsg { color:#98dce3; }
@@ -7414,7 +7435,7 @@ body:has(#firstMix:not([hidden])) .tourTarget {
      <select id="lcDirection" aria-label="Direction musicale" title="Direction des prochaines phrases"><option value="story">Récit</option><option value="deep">Espace</option><option value="peak">Pression</option></select>
      <select id="lcLength" title="Longueur d’un titre en mesures" aria-label="Longueur d’un titre"><option value="64">64 mes.</option><option value="128" selected>128 mes.</option><option value="256">256 mes.</option></select>
      <button id="lcFocus" title="Agrandir le code et la partition" aria-label="Vue scène du code"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M12 3v14M5 8l2 2-2 2M8 12h2"/></svg><span>Scène</span></button>
-     <button id="lcAgent" title="Autonome, IA locale ou Claude" aria-label="Options de l’agent"><i data-i="spark"></i><span>Agent</span></button>
+     <button id="lcAgent" title="Autonome, IA locale, abonnements ou Claude API" aria-label="Options de l’agent"><i data-i="spark"></i><span>Agent</span></button>
     </div>
     <form id="aiLive" hidden autocomplete="off">
      <label for="aiHint" id="aiLabel">Consigne IA</label>
@@ -7914,7 +7935,8 @@ body:has(#firstMix:not([hidden])) .tourTarget {
    <div id="pilotTabs" role="group" aria-label="Configurer la direction artistique">
      <button id="pilotAuto" aria-pressed="true">Autonome</button>
      <button id="pilotLocal" aria-pressed="false">IA locale</button>
-     <button id="pilotCloud" aria-pressed="false">Claude</button>
+     <button id="pilotSub" aria-pressed="false">Abonnements</button>
+     <button id="pilotCloud" aria-pressed="false">Claude API</button>
    </div>
    <div id="autoPane">
     <p>Tripudium compose, varie et mixe dans le navigateur, sans modèle externe. Lance l’autopilote dans la niche de ton choix.</p>
@@ -7928,6 +7950,32 @@ body:has(#firstMix:not([hidden])) .tourTarget {
      <details><summary>Installer le relais local</summary>
      <p>Avec Ollama, un modèle de conversation et Node.js 22 ou plus récent, <a href="./src/ollama.cjs" download="ollama.cjs">télécharge le relais</a> puis exécute <code>node ollama.cjs</code> dans son dossier. Garde la fenêtre ouverte pendant le set.</p></details>
    </div>
+    <div id="subPane" hidden>
+     <p id="subIntro">Choisis Codex avec ton compte ChatGPT ou Claude Code avec ton compte Claude. Connecte-toi d’abord dans le client officiel de cet ordinateur.</p>
+     <div class="lcForm">
+      <button id="subConnect" class="go">Connecter mes agents</button>
+      <span id="subLinked" hidden></span><button id="subOff" hidden>Déconnecter</button>
+     </div>
+     <p id="subMsg" role="status">Autorise cet onglet dans la fenêtre locale. La connexion seule ne demande aucune musique.</p>
+     <div id="subOptions" hidden>
+      <div class="lcForm">
+       <label>Agent<select id="subAccount"><option value="codex">ChatGPT · Codex</option><option value="claude">Claude Code</option></select></label>
+       <label>Modèle<select id="subModel"></select></label>
+      </div>
+      <label>Intervention<select id="subMode">
+       <option value="ask">À la demande · 1 plan par envoi</option>
+       <option value="live">En continu · gestes et variations</option>
+       <option value="themes">En continu · gestes, thèmes et transitions</option>
+      </select></label>
+      <p id="subHelp"></p>
+      <div class="lcForm"><button id="subStart" class="go">Activer les consignes</button><span id="subCount"></span></div>
+     </div>
+     <p class="subCost">Tes consignes et le contexte musical partent au fournisseur choisi. Les demandes utilisent ton forfait ou tes crédits. Aucune bascule vers une clé API.</p>
+     <details><summary>Installer ou relancer le relais sur ce poste</summary>
+      <p>Avec Node.js 22+ et un client officiel récent connecté avec ton compte, <a href="./src/abonnements.cjs" download="abonnements.cjs">télécharge abonnements.cjs</a> et lance <code>node abonnements.cjs</code> dans son dossier. Laisse le terminal ouvert.</p>
+      <p>Pour te connecter, utilise <code>codex login</code> avec ChatGPT ou <code>claude auth login</code> dans le terminal. Autorise la fenêtre et l’accès au réseau local pour Tripudium. <a href="https://github.com/decarvalhoe/tripudium/blob/main/docs/composition.md#agents-par-abonnement" target="_blank" rel="noopener">Aide</a></p>
+     </details>
+    </div>
    <div id="cloudPane" hidden>
      <p>Claude peut écrire les thèmes des prochains titres et, en continu, diriger les variations du set. Chaque demande peut être facturée par Anthropic.</p>
      <p>En direction continue, tu peux envoyer une consigne depuis Composition. Elle part chez Anthropic avec le plan suivant. En continu, elle guide aussi les prochains thèmes.</p>
@@ -7940,7 +7988,7 @@ body:has(#firstMix:not([hidden])) .tourTarget {
    </div>
    <details id="pilotHelp"><summary>Jeu à deux et confidentialité</summary>
      <p>Ctrl + Entrée garde tes lignes. Le bouton − retire une voix. Donne ta raison dans Mémoire, maintenant ou plus tard. Tes mouvements de mix restent prioritaires. Hors du code, M reprend la main et arrête les demandes. Maj + M relance en autonome.</p>
-     <p>L’IA reçoit les paramètres musicaux, les catégories de refus et, pour les thèmes, un motif généré. L’audio, les fichiers, le code édité et les notes personnelles restent sur le poste. La clé Claude reste dans le pont.</p>
+     <p>L’IA reçoit les paramètres musicaux, tes consignes, les catégories de refus et, pour les thèmes, un motif généré. L’audio, les fichiers, le code édité et tes notes de refus ne font pas partie de la demande. Les abonnements utilisent la connexion des clients officiels de cet ordinateur.</p>
    </details>
    <div id="lcManualActions"><button id="lcSoundsAlt">Sons</button><button id="takeAgent">Prises de code</button><button id="lcSnapshot">Exporter la phrase</button><button id="lcDeskStop" hidden>Quitter le set continu</button></div>
    <div class="actions"><button data-close>Retour au code</button></div>
@@ -39423,7 +39471,223 @@ const liveLab = (() => {
     discovering = false,
     connecting = false,
     lastRefusal;
-  const nameOf = p => (p?.kind === 'local' ? 'Ollama' : p?.kind === 'cloud' ? 'Claude' : 'Autonome');
+  // An access grant lives in this tab only. A fresh pairing needs a click
+  // on the loopback companion and never starts a model turn by itself.
+  const subOrigin = 'http://127.0.0.1:17855';
+  let subAccess = null,
+    pairing = false;
+  const byPlan = p => p?.kind === 'sub';
+  const onDemand = p => byPlan(p) && p.mode === 'ask';
+  const subscriptionName = p => (p.client === 'codex' ? 'ChatGPT · Codex' : 'Claude Code');
+  function postSubscription(path, session, payload, signal) {
+    return localPost(path, session, payload, signal, subOrigin + '/');
+  }
+  function askCompanion() {
+    return new Promise((resolve, reject) => {
+      const popup = window.open(subOrigin + '/autoriser', '_blank', 'popup,width=520,height=570');
+      if (!popup) return reject(Error('Autorise les fenêtres de Tripudium puis réessaie.'));
+      let ready = false;
+      const listen = e => {
+        if (e.origin !== subOrigin || e.source !== popup) return;
+        if (e.data === 'tripudium-ready') {
+          ready = true;
+          popup.postMessage('tripudium-ask', subOrigin);
+          return;
+        }
+        if (ready && e.data?.type === 'tripudium-grant' && /^[a-f0-9]{48}$/.test(e.data.value)) {
+          finish();
+          resolve(e.data.value);
+        }
+      };
+      const finish = () => {
+        removeEventListener('message', listen);
+        clearInterval(tick);
+      };
+      const then = Date.now();
+      const tick = setInterval(() => {
+        if (popup.closed || Date.now() - then > (ready ? 91000 : 6500)) {
+          finish();
+          if (!popup.closed) popup.close();
+          reject(
+            Error(
+              ready
+                ? 'Autorisation annulée ou expirée.'
+                : 'Lance le relais abonnements.cjs sur cet ordinateur, puis réessaie.'
+            )
+          );
+        }
+      }, 300);
+      addEventListener('message', listen);
+    });
+  }
+  const account = () => subAccess?.choices.find(a => a.client === $('subAccount').value);
+  function subModels() {
+    const models = account()?.models || [];
+    const menu = $('subModel');
+    menu.replaceChildren(...models.map(m => new Option(m.id, m.id)));
+    menu.value = (models.find(m => m.preferred) || models[0])?.id || '';
+    cloudButtons();
+  }
+  function paintSubscription(run, state) {
+    const own = byPlan(state) ? state : null;
+    const kind = $('subMode').value;
+    const linked = !!subAccess;
+    $('subConnect').disabled = pairing;
+    $('subIntro').hidden = $('subMsg').hidden = $('subConnect').hidden = linked;
+    $('subLinked').hidden = !linked;
+    $('subOff').hidden = !linked;
+    $('subOptions').hidden = !linked;
+    if (!linked) return;
+    const same = own && own.client === $('subAccount').value && own.model === $('subModel').value && own.mode === kind;
+    $('subStart').disabled =
+      (!run && !studies[$('lcStyle').value]) ||
+      !account()?.models.some(m => m.id === $('subModel').value) ||
+      (same && !own.error);
+    put(
+      'subStart',
+      same
+        ? own.error
+          ? 'Réactiver'
+          : 'Sélection active'
+        : kind === 'ask'
+          ? 'Activer les consignes'
+          : run?.active
+            ? 'Activer en continu'
+            : 'Préparer l’autopilote'
+    );
+    put(
+      'subHelp',
+      kind === 'ask'
+        ? 'En jeu, envoie une consigne dans Composition. Chaque envoi demande trois phrases de huit mesures.'
+        : 'Un plan toutes les 16 mesures environ, sans plafond dans Tripudium.' +
+            (kind === 'themes'
+              ? ' L’agent écrit aussi les accords et le motif des prochains titres et propose leur transition.'
+              : '')
+    );
+    const count = run?.flow.subCalls || 0;
+    put(
+      'subCount',
+      count
+        ? count +
+            (count === 1 ? ' demande' : ' demandes') +
+            ' sur abonnement' +
+            (own?.lastDelay ? ' · ' + own.lastDelay : '')
+        : ''
+    );
+  }
+  async function linkSubscriptions() {
+    if (pairing || subAccess) return;
+    pairing = true;
+    put('subMsg', 'Confirme l’accès dans la fenêtre locale…');
+    cloudButtons();
+    try {
+      let grant;
+      try {
+        grant = await askCompanion();
+      } catch (e) {
+        put('subMsg', e.message);
+        return;
+      }
+      put('subMsg', 'Vérification des connexions et des modèles disponibles…');
+      const result = await postSubscription('pair', grant, {}, AbortSignal.timeout(27000));
+      const choices = result.choices.filter(a => ['codex', 'claude'].includes(a.client) && a.models.length > 0);
+      if (!choices.length) {
+        put(
+          'subMsg',
+          'Aucun client connecté par abonnement. Vérifie codex login ou claude auth login, puis réessaie.'
+        );
+        return;
+      }
+      subAccess = { session: result.session, choices };
+      const menu = $('subAccount');
+      for (const o of menu.options) o.disabled = !choices.some(a => a.client === o.value);
+      menu.value = choices[0].client;
+      $('subMode').value = 'ask';
+      subModels();
+      const available = choices.map(a => subscriptionName(a)).join(' et ');
+      put('subLinked', available + ' · onglet autorisé');
+    } catch {
+      put('subMsg', 'Connexion impossible. Vérifie le relais et autorise le réseau local dans ton navigateur.');
+    } finally {
+      pairing = false;
+      cloudButtons();
+    }
+  }
+  function unlinkSubscriptions() {
+    const last = subAccess;
+    if (byPlan(active()?.flow.pilot || armed)) autonomous();
+    subAccess = null;
+    $('subModel').replaceChildren();
+    put('subMsg', 'Déconnecté. Aucun nouvel appel sur abonnement.');
+    if (last) postSubscription('close', last.session, {}, AbortSignal.timeout(3500)).catch(() => {});
+    showPane('sub');
+  }
+  function bindSubscriptions() {
+    $('pilotSub').onclick = () => showPane('sub');
+    $('subConnect').onclick = linkSubscriptions;
+    $('subOff').onclick = unlinkSubscriptions;
+    $('subAccount').onchange = subModels;
+    $('subMode').onchange = $('subModel').onchange = cloudButtons;
+    $('subStart').onclick = () => {
+      const run = active();
+      if (!subAccess || $('subStart').disabled) return;
+      const next = {
+        kind: 'sub',
+        client: $('subAccount').value,
+        model: $('subModel').value,
+        mode: $('subMode').value,
+        session: subAccess.session,
+        hints: true
+      };
+      armed = null;
+      if (run?.active) {
+        detach(run);
+        replan(run);
+        pilot(run, next);
+      } else armed = next;
+      $('lcLimit').value = '1';
+      put('lcCloudMsg', '');
+      render(true);
+      cloudButtons();
+      if (run?.active && onDemand(next)) {
+        $('lcDesk').close();
+        $('aiHint').focus();
+      }
+    };
+  }
+  async function subscriptionTurn(f, p, action, data, signal) {
+    f.subCalls = (f.subCalls || 0) + 1;
+    const started = performance.now();
+    const answer = await postSubscription(action, p.session, { client: p.client, model: p.model, ...data }, signal);
+    p.lastDelay = ((performance.now() - started) / 1000).toFixed(1).replace('.', ',') + ' s';
+    return answer;
+  }
+  async function subscriptionTheme(f, p, outline, niche, transitions, signal) {
+    const { style, bpm, energy, root, mode, chords, hook } = outline;
+    const answer = await subscriptionTurn(
+      f,
+      p,
+      'theme',
+      {
+        style,
+        niche,
+        bpm,
+        energy,
+        root,
+        mode,
+        chords,
+        hook,
+        transitions,
+        intent: f.intent,
+        refusals: duo.refusals(style).tags,
+        ...(p.hint?.sticky ? { hint: p.hint.text } : {})
+      },
+      signal
+    );
+    return { text: JSON.stringify({ ...outline, chords: answer.chords, hook: answer.hook, blend: answer.blend }) };
+  }
+
+  const nameOf = p => byPlan(p) ? subscriptionName(p) : (p?.kind === 'local' ? 'Ollama' : p?.kind === 'cloud' ? 'Claude API' : 'Autonome');
   const nowPilot = run => run?.flow.pilot;
   function pilotLabel(f) {
     const p = f?.pilot;
@@ -39475,21 +39739,22 @@ const liveLab = (() => {
     }
     const cloud = p.kind === 'cloud',
       supported = cloud || p.hints;
-    const to = cloud ? 'Claude · facturable' : 'Ollama';
+    const to = byPlan(p) ? (p.client === 'codex' ? 'Codex' : 'Claude Code') + ' · abo' : cloud ? 'Claude · facturable' : 'Ollama';
+    $('aiScope').options[1].disabled = onDemand(p);
     const state = !supported
       ? 'Actualise le relais Ollama'
-      : p.note || (p.hint ? 'En attente' : '3 phrases de 8 mesures');
-    const msg = p.hint && p.error ? 'En attente · ' + p.error : state;
+      : p.note || (p.hint ? 'En attente' : onDemand(p) ? 'À la demande · 1 plan' : '3 phrases de 8 mesures');
+    const msg = byPlan(p) && p.error ? p.error : p.hint && p.error ? 'En attente · ' + p.error : state;
     $('aiReport').dataset.via = to;
     put('aiLabel', to);
-    put('aiReport', msg);
+    put('aiReport', byPlan(p) && !p.error && p.job ? 'Plan en préparation…' : msg);
     $('aiReport').title = [p.hint?.text, msg, p.preview].filter(Boolean).join(' · ');
     input.disabled = $('aiScope').disabled = $('aiSend').disabled = !supported;
     input.placeholder = !supported
       ? 'Installe le dernier relais dans Agent → IA locale'
       : p.hint?.text || 'Garde la basse, espace les accords…';
     input.title = to + ' · ' + p.model + ' · 240 caractères max. Tu peux remplacer la consigne en cours.';
-    $('aiSend').title = cloud ? 'Nouvelle demande facturable à Claude' : 'Envoyer sur ce poste';
+    $('aiSend').title = byPlan(p) ? 'Envoi sur abonnement · ' + subscriptionName(p) : cloud ? 'Nouvelle demande facturable à Claude' : 'Envoyer sur ce poste';
     $('aiClear').disabled = !(p.hint || p.hasHint || input.value);
   }
   function resumeBrief(run, p) {
@@ -39513,7 +39778,8 @@ const liveLab = (() => {
       briefView(p);
       return;
     }
-    p.hint = clear ? null : { text, sticky: $('aiScope').value === 'stay' };
+    p.hint = clear ? null : { text, sticky: !onDemand(p) && $('aiScope').value === 'stay' };
+    if (onDemand(p)) p.requested = !clear;
     p.hasHint = !clear;
     p.preview = '';
     p.note = clear ? 'Consigne retirée' : p.job || run.flow.remote ? 'En attente du modèle…' : 'Préparation…';
@@ -39579,8 +39845,8 @@ const liveLab = (() => {
     };
     return { slots, music };
   }
-  async function localPost(path, session, data, signal) {
-    const res = await fetch(relay + path, {
+  async function localPost(path, session, data, signal, base = relay) {
+    const res = await fetch(base + path, {
       method: 'POST',
       credentials: 'omit',
       cache: 'no-store',
@@ -39668,7 +39934,7 @@ const liveLab = (() => {
       misses: 0,
       error: '',
       heard: '',
-      needTheme: config.kind === 'cloud'
+      needTheme: config.kind === 'cloud' || (byPlan(config) && config.mode === 'themes')
     });
     queueMicrotask(() => conduct(run, p));
     return p;
@@ -39676,6 +39942,16 @@ const liveLab = (() => {
   const current = (run, p) => run === active() && run.active && run.flow.pilot === p;
   function retry(p, e) {
     p.misses++;
+    if (byPlan(p)) {
+      p.error = e.status === 403 || e.status === 409 ? 'Reconnecte ton abonnement.'
+        : e.status === 429 ? 'Limite de l’abonnement atteinte.'
+        : e.status === 423 ? 'Client occupé · réessaie.'
+        : e.status === 422 ? 'Proposition hors cadre.'
+        : 'Client indisponible · réessaie.';
+      // Never spend more subscription allowance retrying a failed turn.
+      p.retry = Infinity;
+      return;
+    }
     p.error =
       e.status === 403 || e.status === 409
         ? 'Reconnecte le modèle.'
@@ -39717,7 +39993,8 @@ const liveLab = (() => {
     if (!p || !current(run, p) || !playing || p.job || run.flow.remote || Date.now() < p.retry) return;
     const f = run.flow,
       local = p.kind === 'local';
-    if (!local && Date.now() - f.connected > 7 * 3600000) {
+    if (onDemand(p) && !p.requested) return;
+    if (p.kind === 'cloud' && Date.now() - f.connected > 7 * 3600000) {
       // A long set may outlive the bridge session. Refresh only the chosen model.
       const controller = (p.job = new AbortController());
       try {
@@ -39745,13 +40022,16 @@ const liveLab = (() => {
     if (ctx) {
       const generation = p.generation;
       const ctrl = (p.job = new AbortController()),
-        signal = AbortSignal.any([ctrl.signal, AbortSignal.timeout(local ? 98000 : 65000)]);
+        signal = AbortSignal.any([ctrl.signal, AbortSignal.timeout(local || byPlan(p) ? 98000 : 65000)]);
       f.revision++;
       if ($('lcDesk').open) cloudButtons();
       try {
-        const result = local
-          ? await localPost('direct', p.session, { model: p.model, ...ctx.music }, signal)
-          : await claudePlan(f, ctx.music, signal);
+        if (onDemand(p)) p.requested = false;
+        const result = byPlan(p)
+          ? await subscriptionTurn(f, p, 'plan', ctx.music, signal)
+          : local
+            ? await localPost('direct', p.session, { model: p.model, ...ctx.music }, signal)
+            : await claudePlan(f, ctx.music, signal);
         if (!current(run, p) || signal.aborted || ctrl !== p.job) return;
         if (generation !== p.generation) return;
         const steps = result.moves;
@@ -39787,9 +40067,9 @@ const liveLab = (() => {
         p.misses = 0;
         if (p.hint) {
           p.preview = [...p.plan.values()].map(s => 'Mes. ' + (s.bar + 1) + ' · ' + verbs[s.move]).join(' → ');
-          p.note = first == null ? 'Reportée au plan suivant' :
+          p.note = first == null ? onDemand(p) ? 'Plan écarté · renvoie une consigne' : 'Reportée au plan suivant' :
             (p.hint.sticky ? 'En continu' : 'Plan reçu') + ' · mes. ' + (first + 1) + ' · ' + verbs[p.plan.get(first).move];
-          if (!p.hint.sticky && first != null) p.hint = null;
+          if (!p.hint.sticky && (first != null || onDemand(p))) p.hint = null;
         }
         p.last = skipped ? 'Propositions tardives ou écartées · ' + skipped : '';
         replan(run);
@@ -39818,7 +40098,7 @@ const liveLab = (() => {
       p.note = p.preview = '';
     }
     if (t.director) p.heard = (t.director === t.type ? verbs[t.type] : 'Adaptation autonome') + ' · mes. ' + (bar + 1);
-    if (!t.age && p.kind === 'cloud') p.needTheme = true;
+    if (!t.age && (p.kind === 'cloud' || (byPlan(p) && p.mode === 'themes'))) p.needTheme = true;
     queueMicrotask(() => conduct(run, p));
   }
   function nextOrder(run) {
@@ -39844,10 +40124,11 @@ const liveLab = (() => {
         item,
         item.start,
         { move: 'theme', key: keyForTheme(item.recipe) },
-        'Thème Claude · accords ' + item.recipe.chords.join(' ') + ' · motif ' + item.recipe.hook.map(n => n ?? '–').join(' ')
+        'Thème ' + (item.directorName || 'Claude') + ' · accords ' + item.recipe.chords.join(' ') + ' · motif ' + item.recipe.hook.map(n => n ?? '–').join(' ')
       );
       item.external = false;
       delete item.beforeTheme;
+      delete item.directorName;
       changeTheme(run, item, recipe, subject, blend);
       run.flow.message = 'Thème écarté · partition initiale rétablie';
     } else {
@@ -39869,6 +40150,7 @@ const liveLab = (() => {
     for (const [name, id] of [
       ['auto', 'pilotAuto'],
       ['local', 'pilotLocal'],
+      ['sub', 'pilotSub'],
       ['cloud', 'pilotCloud']
     ]) {
       $(name + 'Pane').hidden = key !== name;
@@ -39883,11 +40165,12 @@ const liveLab = (() => {
     const state = p || armed,
       q = nextOrder(run),
       theme = nextTheme(run);
+    paintSubscription(run, state);
     const mem = duo.refusals(f?.style || $('lcStyle').value);
     put('pilotFeedback', (temporaryStudio ? 'Session temporaire' : 'Cette niche') + ' · ' + mem.count + ' refus');
     put(
       'pilotName',
-      state ? nameOf(state) + ' · ' + state.model : finite ? 'Claude · ' + f.model : run && !run.active ? 'Manuel' : 'Autonome'
+      state ? nameOf(state) + ' · ' + state.model : finite ? 'Claude API · ' + f.model : run && !run.active ? 'Manuel' : 'Autonome'
     );
     const detail = armed
       ? 'Prêt · lance l’autopilote pour démarrer.'
@@ -39897,9 +40180,9 @@ const liveLab = (() => {
               ? p.error + ' Relais autonome.'
               : p.job
                 ? 'Préparation des phrases…'
-                : p.plan.size
-                  ? 'Direction continue'
-                  : 'Relais autonome',
+                : onDemand(p)
+                  ? p.plan.size ? 'Plan en cours · aucune relance automatique' : 'Prêt · écris ta consigne dans Composition'
+                  : p.plan.size ? 'Direction continue' : 'Relais autonome',
             p.heard,
             p.last,
             f.message
@@ -39910,12 +40193,12 @@ const liveLab = (() => {
           (finite ? 'Thèmes à la demande' : run?.active ? 'Composition et mix dans le navigateur' : 'Aucune requête en cours');
     put(
       'pilotStatus',
-      detail + (f?.billed ? ' · ' + f.billed + (f.billed === 1 ? ' demande' : ' demandes') + ' Claude sur ce set' : '')
+      detail + (f?.billed ? ' · ' + f.billed + (f.billed === 1 ? ' demande' : ' demandes') + ' Claude API sur ce set' : '')
     );
     $('pilotNext').hidden = !q;
     if (q) put('pilotPreview', 'Mes. ' + (q.bar + 1) + ' · ' + verbs[q.move] + ' / ' + motions[q.brief]);
     $('pilotTheme').hidden = !theme;
-    if (theme) put('pilotHead', 'Titre ' + pad(theme.serial + 1) + ' · thème Claude · ' + blends[theme.blend]);
+    if (theme) put('pilotHead', 'Titre ' + pad(theme.serial + 1) + ' · thème ' + (theme.directorName || 'Claude') + ' · ' + blends[theme.blend]);
     $('lcDisable').hidden = !state && !finite;
     $('localList').disabled = discovering;
     $('localModel').disabled = !localSession;
@@ -39927,6 +40210,7 @@ const liveLab = (() => {
   }
   function initPilot() {
     bindBrief();
+    bindSubscriptions();
     $('pilotAuto').onclick = autonomous;
     $('pilotLocal').onclick = () => showPane('local');
     $('pilotCloud').onclick = () => showPane('cloud');
@@ -40014,13 +40298,15 @@ const liveLab = (() => {
   }
   async function requestTheme(run) {
     const f = run.flow;
-    const continuous = f.pilot?.kind === 'cloud';
+    const sub = byPlan(f.pilot) && f.pilot.mode === 'themes' ? f.pilot : null;
+    const director = sub ? subscriptionName(sub) : 'Claude';
+    const continuous = f.pilot?.kind === 'cloud' || !!sub;
     const generation = f.pilot?.generation;
-    if ((!f.requests && !continuous) || f.remote || !run.active || run !== showRun || !f.model) return;
+    if ((!f.requests && !continuous) || f.remote || !run.active || run !== showRun || (!sub && !f.model)) return;
     const item = run.entries.find(e => e.start - nextBar >= 16 && !e.external && !duo.protected(e) && !e.instruments && e.serial >= (f.remoteFrom || 0));
     if (!item) return;
     const abort = (f.remote = new AbortController()),
-      timeout = setTimeout(() => abort.abort(), 65000);
+      timeout = setTimeout(() => abort.abort(), sub ? 98000 : 65000);
     f.remoteFrom = item.serial + 1;
     const r = item.recipe;
     const spec = studies[f.style];
@@ -40049,13 +40335,15 @@ const liveLab = (() => {
       '. Développe le thème en conservant son identité rythmique. Propose des accords et une mélodie distincts. Renvoie uniquement un objet JSON conforme à cet exemple, même style, gamme, tempo et longueur. chords = 4 degrés entiers de 0 à 6, hook = 8 degrés entiers de -4 à 12 ou null, au moins deux notes. ' +
       JSON.stringify(continuous ? { ...outline, blend: item.blend } : outline);
     if (!continuous) f.requests--;
-    f.billed = (f.billed || 0) + 1;
-    f.message = 'Claude · proposition en cours';
+    if (!sub) f.billed = (f.billed || 0) + 1;
+    f.message = director + ' · proposition en cours';
     if ($('lcDesk').open) cloudButtons();
     try {
-      const response = await (
-        await modelDesk.call('score', { model: f.model, prompt, kind: 'track', live: continuous }, f.session, abort.signal, f.bridge)
-      ).json();
+      const response = sub
+        ? await subscriptionTheme(f, sub, outline, spec.label, transitions, abort.signal)
+        : await (
+            await modelDesk.call('score', { model: f.model, prompt, kind: 'track', live: continuous }, f.session, abort.signal, f.bridge)
+          ).json();
       if (!run.active || showRun !== run || abort.signal.aborted || f.remote !== abort) return;
       if (continuous && generation !== f.pilot?.generation) {
         f.message = 'Consigne modifiée · thème conservé';
@@ -40083,13 +40371,14 @@ const liveLab = (() => {
       }
       item.beforeTheme = { recipe: r, subject: item.subject.slice(), blend: item.blend };
       item.external = true;
+      item.directorName = director;
       changeTheme(run, item, recipe, recipe.hook, blend);
-      f.message = 'Claude · thème du titre ' + pad(item.serial + 1) + ' confirmé';
+      f.message = director + ' · thème du titre ' + pad(item.serial + 1) + ' confirmé';
       f.revision++;
     } catch (error) {
       if (f.remote === abort) {
-        f.message = error.message === 'Thème refusé' ? 'Thème déjà refusé · partition conservée' : 'Claude indisponible ou hors cadre · partition conservée';
-        if (continuous && error.status && f.pilot) retry(f.pilot, error);
+        f.message = error.message === 'Thème refusé' ? 'Thème déjà refusé · partition conservée' : director + ' indisponible ou hors cadre · partition conservée';
+        if (continuous && (sub || error.status) && f.pilot) retry(f.pilot, error);
         f.requests = 0;
       }
     } finally {
@@ -40229,7 +40518,7 @@ const liveLab = (() => {
     lastDeck = D.P;
     if ($('lcDesk').open) cloudButtons();
     $('lcAgent').toggleAttribute('data-pilot', !!(f?.pilot || f?.remote || f?.requests || armed));
-    $('lcAgent').title = f?.pilot ? nameOf(f.pilot) + ' · ' + f.pilot.model : 'Autonome, IA locale ou Claude';
+    $('lcAgent').title = f?.pilot ? nameOf(f.pilot) + ' · ' + f.pilot.model : 'Autonome, IA locale, abonnements ou Claude API';
     briefView(f?.pilot);
     $('editor').toggleAttribute('data-lc', !!run);
     $('editor').toggleAttribute('data-writing', state);
