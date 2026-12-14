@@ -18,8 +18,11 @@ const html = path.join(__dirname, '..', 'index.html');
     const context = await browser.newContext({ viewport: { width: 1440, height: 840 }, serviceWorkers: 'block' });
     const errors = [];
     context.on('request', req => {
-      if (req.method() !== 'GET' || !req.url().startsWith(home))
-        errors.push('Unexpected request ' + new URL(req.url()).hostname);
+      const url = new URL(req.url());
+      // Chrome reports the in-memory audio clock worker as a script on a real HTTPS page.
+      const localScript = url.protocol === 'blob:' && url.origin === new URL(home).origin && req.resourceType() === 'script';
+      if (req.method() !== 'GET' || (!req.url().startsWith(home) && !localScript))
+        errors.push('Unexpected request ' + url.protocol + ' ' + url.hostname);
     });
     context.on('page', page => page.on('pageerror', err => errors.push(err.message)));
     if (!process.argv.includes('--online'))
@@ -53,6 +56,12 @@ const html = path.join(__dirname, '..', 'index.html');
     await p.click('#shareStudio');
     assert.equal(await p.inputValue('#shareUrl'), home);
     await p.click('#shareCopy');
+    const [image] = await Promise.all([p.waitForEvent('download'), p.click('#sharePng')]);
+    assert.equal(image.suggestedFilename(), 'Tripudium-Studio.png');
+    const png = fs.readFileSync(await image.path());
+    assert.equal(png.toString('hex', 0, 8), '89504e470d0a1a0a');
+    assert.equal(png.readUInt32BE(16), png.readUInt32BE(20));
+    assert.ok(png.readUInt32BE(16) >= 720);
     assert.equal(await p.locator('#shareOffline a').evaluate(a => a.href), home + 'index.html');
     assert.equal(await p.getAttribute('#shareOffline a', 'download'), 'Tripudium.html');
     // Chrome's download manager bypasses route interception. Only contact Pages in online mode.
