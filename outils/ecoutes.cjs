@@ -1,5 +1,5 @@
 // node outils/ecoutes.cjs avant-apres avant.wav apres.wav sortie.mp3 [--mesures 136,232,328] [--longueur 16] [--lufs -16]
-// node outils/ecoutes.cjs titres set.wav sortie.mp3 [--longueur 20] [--lufs -16]
+// node outils/ecoutes.cjs titres set.wav sortie.mp3 [--longueur 20] [--depuis 56] [--lufs -16]
 // node outils/ecoutes.cjs set set.wav sortie.mp3 [--lufs -16]
 // Fabrique les écoutes avec ffmpeg. Chaque extrait est ramené au même niveau intégré avant
 // d'être monté : un avant/après ne se juge qu'à volume égal. Le rapport JSON du rendu donne
@@ -12,7 +12,7 @@ const fs = require('node:fs'),
 const { readWav, loudness, peaks } = require('./mesure.cjs');
 
 const args = process.argv.slice(2),
-  opt = { mesures: null, longueur: null, lufs: -16 },
+  opt = { mesures: null, longueur: null, depuis: 56, lufs: -16 },
   rest = [];
 for (let i = 0; i < args.length; i++) {
   const m = /^--(\w+)$/.exec(args[i]);
@@ -84,8 +84,8 @@ if (mode === 'avant-apres') {
     gap = silence(0.6),
     parts = [];
   for (const t of meta.titres) {
-    // Le cœur du titre : après son entrée, avant le relais suivant.
-    const from = t.debut + 56;
+    // Le cœur du titre : après son entrée, avant le relais suivant. --depuis choisit la mesure de départ.
+    const from = t.debut + Number(opt.depuis);
     if (from + bars > meta.mesures) continue;
     const x = cut(set, meta, from, bars, w);
     parts.push(x.file, gap);

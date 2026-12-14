@@ -158,12 +158,13 @@ async function main() {
       );
       const bars = await p.evaluate(() => recipeFromControls().length);
       assert.ok([64, 128, 256].includes(bars));
-      // A București title may rest a strip for its whole length. Read that from the score itself.
+      // A București or peak-time title may rest a strip for its whole length: its intention says
+      // which. Read that from the score itself.
       const silent = await p.evaluate(() => {
         const song = arrangement(recipeFromControls());
         return song.programs[0].v.map((_, i) => !song.programs.some(P => [0, 1, 2, 3, 4, 5, 6, 7].some(b => cyc(P.v[i], P, b).length)));
       });
-      assert.ok(silent.filter(Boolean).length <= (style === 'roDub' ? 3 : 0), style + ' silent strips');
+      assert.ok(silent.filter(Boolean).length <= (style === 'roDub' || style === 'peakTek' ? 3 : 0), style + ' silent strips');
       checkMidi(midi, bars, style, silent);
     }
     await p.selectOption('#songDemo', 'garage');

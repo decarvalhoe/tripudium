@@ -1,0 +1,19 @@
+{
+ "mode": "set",
+ "cible": -16,
+ "extraits": [
+  {
+   "mesures": 480,
+   "titres": [
+    "0 · Voltage",
+    "112 · Pressure Door",
+    "224 · Siren Light",
+    "336 · Impact Zone",
+    "448 · Main Floor"
+   ],
+   "lufs": -14.43,
+   "gain": -1.57,
+   "short": false
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "mode": "titres",
+ "cible": -16,
+ "extraits": [
+  {
+   "titre": "Voltage",
+   "graine": 900802,
+   "intention": "Rumble sombre · rumble qui gonfle · charley contretemps · sirène · souffle · grand volume sombre",
+   "mesure": 72,
+   "lufs": -16.5,
+   "gain": 0.5,
+   "short": false
+  },
+  {
+   "titre": "Pressure Door",
+   "graine": 763417,
+   "intention": "Peaux de grande salle · basse à contretemps · charley doubles croches · sans thème · retour des kicks · cabine sèche",
+   "mesure": 184,
+   "lufs": -15.16,
+   "gain": -0.84,
+   "short": false
+  },
+  {
+   "titre": "Siren Light",
+   "graine": 949444,
+   "intention": "Roulement de grande salle · rumble qui gonfle · charley doubles croches · voix · roulement · plaque dense",
+   "mesure": 296,
+   "lufs": -14.33,
+   "gain": -1.67,
+   "short": false
+  },
+  {
+   "titre": "Impact Zone",
+   "graine": 849860,
+   "intention": "Rave 90 · basse à contretemps · charley galop · accords · souffle · plaque dense",
+   "mesure": 408,
+   "lufs": -13.63,
+   "gain": -2.37,
+   "short": false
+  }
+ ]
+}

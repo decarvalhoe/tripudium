@@ -2,6 +2,8 @@
 
 Le moteur de București reste celui de la branche de direction artistique au commit 60b1bfb. L’intégration regroupe son écoute préalable, le double éditeur collaboratif et une extension des méthodes de composition aux 44 autres niches. Le relevé historique de București reste dans docs/rominimal.md. Ses limites sur la couverture des autres niches décrivent l’état avant cette intégration.
 
+Depuis, la techno peak time a reçu à son tour une intention par titre et un auteur à elle, réglés sur 330 disques mesurés : voir docs/peaktime.md. Ce qui suit décrit les 43 autres niches.
+
 ## Ce qui varie
 
 - Chaque auteur de niche garde sa grille, ses tonalités, sa forme et ses techniques caractéristiques. Chaque profil de stageCraft ajoute un accent en doubles croches, deux couples d’instruments, deux espaces possibles et une texture. Les palettes sont partagées par familles. Le tirage de l’intention reste stable par titre.
@@ -18,7 +20,7 @@ Le contrôle a été répété sur les mêmes 135 départs après modification. 
 
 ## Prochaine niche
 
-Dans le dépôt, ajoute un profil au nouvel auteur, conserve ses techniques dédiées et contrôle son rendu. Avec Chrome et playwright-core, `node tests/atelier.cjs` vérifie les 45 niches en un navigateur. Il contrôle 720 phrases, la stabilité des graines, les intentions et un passage par niche. `--audio` ajoute une section par niche. Pour approfondir un écart, limite `node outils/ecoute.cjs --niches deepTek --titres 3` à la famille concernée. Un exemple de rendu complet est `node outils/rendu.cjs sortie.wav --niche forestPsy --graine 18437 --duree 64 --mesures 72`.
+Dans le dépôt, ajoute un profil au nouvel auteur, conserve ses techniques dédiées et contrôle son rendu. Pour approfondir une niche comme București ou peak time, pars de disques mesurés avec `node outils/disques.cjs` quand il y en a : la méthode est dans docs/peaktime.md. Avec Chrome et playwright-core, `node tests/atelier.cjs` vérifie les 45 niches en un navigateur. Il contrôle 720 phrases, la stabilité des graines, les intentions et un passage par niche. `--audio` ajoute une section par niche. Pour approfondir un écart, limite `node outils/ecoute.cjs --niches deepTek --titres 3` à la famille concernée. Un exemple de rendu complet est `node outils/rendu.cjs sortie.wav --niche forestPsy --graine 18437 --duree 64 --mesures 72`.
 
 ## Vérification rapide de la diversité
 
