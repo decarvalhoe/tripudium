@@ -22,15 +22,17 @@ Le navigateur peut mémoriser l’accès au dossier dans son stockage local. **R
 
 ## Set hybride en direct
 
-[Préparer un set hybride](https://decarvalhoe.github.io/tripudium/?hybride=1) ou ouvrir **Banques → Set hybride**. La sélection et le mix s’exécutent sur cet appareil. Claude est facultatif.
+[Préparer un set hybride](https://decarvalhoe.github.io/tripudium/?hybride=1) avec **Mix auto** sur grand écran ou **Banques → Set hybride** sur toutes les surfaces. La sélection et le mix s’exécutent sur cet appareil. Claude est facultatif.
+
+Le [guide du mix automatique](docs/mix-automatique.md) présente les pratiques de DJs étudiées, les sept gestes disponibles, leurs conditions de déclenchement et les limites de l’analyse. Pour découvrir les techniques de mix entre disques, choisis un set de 15 min ou plus.
 
 1. Ajoute une ou plusieurs banques. Choisis **Toutes les banques**, **Banque choisie** ou **Favoris**, puis **Analyser tout** à l’arrêt. Tu peux interrompre et reprendre le calcul. L’analyse décode un fichier à la fois, jusqu’à 12 minutes et 128 Mio. Les formats dépendent du navigateur.
-2. Choisis une durée, un parcours d’énergie, une alternance et une couleur pour les créations. Laisse le tempo vide pour favoriser les disques proches du même BPM. **Plan de Set live** reprend les motifs et styles du plan préparé dans le studio, y compris un plan proposé par Claude. Tripudium ajuste la tonalité au disque voisin.
-3. **Préparer le set** affiche l’ordre, les points de départ, les vitesses et les transitions. Vérifie la durée calculée. **Essai · 1 min** enchaîne une création, un disque et une création sur 32 mesures. Les formats de 15 à 120 minutes utilisent des extraits et des phrases de 8 mesures. Un même enregistrement est retenu une seule fois. Si la sélection est trop étroite, les créations occupent les places libres.
-4. **Lancer en auto** remplace les deux programmes à l’arrêt. Le prochain fichier est décodé à l’avance. Le moteur prépare aussi une composition de secours si ce fichier manque ou arrive en retard. Les platines partagent l’horloge Web Audio, le transfert des basses, le filtre, le crossfader et le fondu final. **Retour au mix** laisse la lecture active.
+2. Ouvre **Gérer les titres** pour corriger le style, la tonalité, les repères ou la grille, exclure des disques et en placer en tête de file. **Même style** est sélectionné par défaut. **Styles voisins** autorise des familles compatibles. Choisis une durée, un parcours d’énergie, une alternance et une couleur pour les créations. Laisse le tempo vide pour favoriser les disques proches du même BPM. **Plan de Set live** reprend les motifs et styles du plan préparé dans le studio, y compris un plan proposé par Claude. Tripudium ajuste la tonalité au disque voisin.
+3. **Préparer le set** affiche l’ordre, les points de départ, les vitesses et les transitions. Vérifie la durée calculée. **Essai · 1 min** enchaîne une création, un disque et une création sur 32 mesures. Les formats de 15 à 120 minutes utilisent des extraits et des phrases de 8 mesures. Un même enregistrement est retenu une seule fois. Si la sélection est étroite, les créations peuvent s’allonger et la durée finale peut être plus courte.
+4. **Lancer en auto** remplace les deux programmes à l’arrêt. Le prochain fichier est décodé à l’avance. Le moteur prépare aussi une composition de secours si ce fichier manque ou arrive en retard. Les platines partagent l’horloge Web Audio. L’agent pilote les trois bandes d’EQ, le filtre, le crossfader, les boucles, l’écho et le fondu final. **Retour au mix** laisse la lecture active. Avec un routage casque configuré, **CUE** écoute les huit premières mesures du disque préparé. Clique sur **Set** pour voir les transitions ou **Changer** pour remplacer un disque au moins seize mesures avant son entrée.
 5. **M** ou **BEAT SYNC** rend les faders au DJ. Le fichier continue jusqu’à son terme si tu le laisses jouer. **Maj + M** ou **Maj + BEAT SYNC** relance la suite sur la prochaine phrase, en partant de la platine dominante. Les commandes restent locales, même en cas de coupure Internet.
 
-Le tempo, la grille, l’énergie et la tonalité sont des estimations. Le calage utilise une variation de vitesse jusqu’à ±6 % qui change aussi la hauteur. Pour les introductions libres ou les tempos fluctuants, contrôle le résultat au casque et ajuste le BPM ou le repère dans **Banques**, puis prépare le set à nouveau.
+Le style, le tempo, la grille, l’énergie et la tonalité peuvent être estimés. Le calage utilise une variation de vitesse jusqu’à ±4 % qui change aussi la hauteur. Pour les introductions libres ou les tempos fluctuants, contrôle le résultat au casque et ajuste le BPM ou le repère dans **Gérer les titres**, puis prépare le set à nouveau. Les corrections sont locales au navigateur. Les anciens index sont relus et les nouvelles mesures sont calculées lors de l’analyse.
 
 Les mesures restent en cache local dans la limite du stockage du navigateur. **Exporter** dans **Set hybride** produit un index de mesures et d’empreintes audio sans les noms ni les fichiers. Pour le réutiliser, ajoute les mêmes fichiers, clique sur **Importer l’analyse** puis **Analyser tout**. Garde cet index privé. Le JSON de session ne contient ni ces empreintes ni les disques du set.
 
@@ -60,7 +62,7 @@ node src/claude.cjs "/chemin/prive/cle-anthropic.txt" "/musique" "/chemin/prive/
 
 [Set hybride sur ce PC](http://127.0.0.1:17848/?hybride=1) retrouve les fichiers correspondant à l’index. Seule cette version locale peut lire les morceaux rattachés au pont. La version en ligne demande une sélection dans le navigateur. Aucun fichier, chemin ni index de banque n’est transmis à Claude.
 
-Les tests `node tests/claude.cjs` et `node tests/hybride.cjs` utilisent Chrome et `playwright-core`. Ils emploient une API simulée et des sons synthétiques, sans clé réelle ni frais.
+Les tests `node tests/claude.cjs`, `node tests/hybride.cjs` et `node tests/djing.cjs` utilisent Chrome et `playwright-core`. Ils emploient une API simulée et des sons synthétiques, sans clé réelle ni frais.
 
 ## Direction artistique
 

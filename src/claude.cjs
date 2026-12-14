@@ -5,9 +5,7 @@ const fs = require('node:fs'),
   http = require('node:http');
 const { randomBytes, createHash } = require('node:crypto');
 const { client, credentials } = require('./anthropic.cjs');
-const site = 'https://decarvalhoe.github.io',
-  port = 17848,
-  origin = 'http://127.0.0.1:' + port;
+const site = 'https://decarvalhoe.github.io';
 function error(status) {
   return Object.assign(new Error(), { status });
 }
@@ -77,7 +75,9 @@ function scenarioFormat() {
   });
   return { format: { type: 'json_schema', schema } };
 }
-function serve({ filename, workspace, root, indexPath }) {
+function serve({ filename, workspace, root, indexPath, port = 17848 }) {
+  if (port !== 17848 && port !== 17849) throw error(400);
+  const origin = 'http://127.0.0.1:' + port;
   const claude = client(credentials(filename), workspace);
   const nonce = randomBytes(24).toString('hex');
   const html = fs.readFileSync(path.resolve(__dirname, '../index.html'), 'utf8');
