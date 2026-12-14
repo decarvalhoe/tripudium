@@ -40,7 +40,8 @@ const assert = require('node:assert/strict');
           ok(d.portrait && SPACES[d.portrait.space], style + ' room');
           designs.add(d.portrait.figure);
           groups.add(d.cast.join(','));
-          for (const [lane, k] of ['kick', 'clap', 'hat', 'bass', 'keys', 'lead', 'pad', 'rim'].entries())
+          // Peak time declares the cymbals it really plays on its seventh strip.
+          for (const [lane, k] of ['kick', 'clap', 'hat', 'bass', 'keys', 'lead', d.pk ? 'open' : 'pad', 'rim'].entries())
             ok(
               d.cast[lane] === '-' || studioTones.options(k).includes(d.cast[lane]),
               style + ' cast ' + k + ' ' + d.cast[lane]

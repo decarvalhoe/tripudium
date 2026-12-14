@@ -572,4 +572,4 @@ function main() {
   }
 }
 if (require.main === module) main();
-module.exports = { readWav, analyse, compare, loudness, peaks, kWeight, fft };
+module.exports = { readWav, analyse, compare, loudness, peaks, kWeight, fft, biquad, pass, twice, BANDS };

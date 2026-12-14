@@ -5,8 +5,8 @@
     {
       "style": "peakTek",
       "seed": 989945,
-      "root": "d#",
-      "mode": "phrygian",
+      "root": "g",
+      "mode": "minor",
       "energy": 3,
       "blend": "long",
       "feel": 13,
@@ -16,8 +16,8 @@
     {
       "style": "peakTek",
       "seed": 908316,
-      "root": "d#",
-      "mode": "phrygian",
+      "root": "a",
+      "mode": "minor",
       "energy": 3,
       "blend": "long",
       "feel": 18,
@@ -27,8 +27,8 @@
     {
       "style": "peakTek",
       "seed": 500066,
-      "root": "a#",
-      "mode": "phrygian",
+      "root": "g",
+      "mode": "minor",
       "energy": 3,
       "blend": "long",
       "feel": 15,

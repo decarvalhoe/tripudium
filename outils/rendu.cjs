@@ -88,7 +88,9 @@ async function main() {
               distribution: orchestration.design(e.recipe.style, e.recipe.seed).cast,
               intention: e.recipe.style === 'roDub' && typeof roCraft !== 'undefined'
                 ? roCraft.describe(e.recipe.seed)
-                : typeof stageCraft !== 'undefined' && stageCraft.profiles[e.recipe.style]
+                : typeof peakCraft !== 'undefined' && peakCraft.owns(e.recipe.style)
+                  ? peakCraft.describe(e.recipe.seed)
+                  : typeof stageCraft !== 'undefined' && stageCraft.profiles[e.recipe.style]
                   ? stageCraft.describe(orchestration.design(e.recipe.style, e.recipe.seed).portrait)
                   : null
             });

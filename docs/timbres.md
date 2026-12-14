@@ -30,13 +30,15 @@ La commande `sound` est facultative. La supprimer restaure la synthèse de la vo
 
 | Famille de piste | Sons disponibles |
 | --- | --- |
-| Kick | `round` rond, `knock` sec, `thud` feutré, `soft` doux, `tight` court, `deep` profond |
-| Basse | `rubber` élastique, `muted` étouffée, `pulse` pulsée, `pure` sub tenu, `analog` analogique, `tide` dub, `knot` FM, `gravel` granuleuse |
+| Kick | `round` rond, `knock` sec, `thud` feutré, `soft` doux, `tight` court, `deep` profond, `slam` de crête, `ram` long saturé |
+| Basse | `rubber` élastique, `muted` étouffée, `pulse` pulsée, `pure` sub tenu, `analog` analogique, `tide` dub, `knot` FM, `gravel` granuleuse, `surge` rumble montant, `growl` saturée |
 | Percussions enregistrées | `claps` groupe, `solo` mains, `skin` caisse claire, `brush` charleston fermé, `loose` ouvert, `seed` petit shaker, `sand` grand shaker, `cabasa`, `cajon`, `bongo`, `tumba` congas, `tek` darbouka, `log` tambour à fente, `clave` claves |
-| Percussions de synthèse | `tick` clic, `pop` bulle, `drip` goutte, `block` woodblock, `tok` bois grave, `tin` métal, `clink` verre, `flick` doigts, `grit` shaker, `stick` baguette, `palm` clap feutré, `dull` tom étouffé, `hiss` charleston analogique, `dust` poussière |
+| Percussions de synthèse | `tick` clic, `pop` bulle, `drip` goutte, `block` woodblock, `tok` bois grave, `tin` métal, `clink` verre, `flick` doigts, `grit` shaker, `stick` baguette, `palm` clap feutré, `dull` tom étouffé, `hiss` charleston analogique, `dust` poussière, `chick` charley de machine, `sizzle` charley ouvert, `ride`, `crash`, `crack` caisse claire de machine, `whoosh` souffle montant |
 | Claviers enregistrés | `piano` piano à queue Kawai, `upright` piano droit Knight, `ep` piano FM et `clavi` Clavisynth du TX81Z |
 | Lames et cordes | `vibes` vibraphone, `marimba`, `bala` balafon, `kalimba`, `zither` đàn tranh, `harp` harpe |
-| Synthèse mélodique | `velvet` orgue, `halo` cordes, `glass` attaque FM, `smoke` nappe, `bleep` bip modulaire, `tube` résonateur, `drum` peau accordée, `wurl` piano à anches, `vox` voix de synthèse, `cloud` nuage de grains, `wind` souffle accordé, `pizz` corde pincée |
+| Synthèse mélodique | `velvet` orgue, `halo` cordes, `glass` attaque FM, `smoke` nappe, `bleep` bip modulaire, `tube` résonateur, `drum` peau accordée, `wurl` piano à anches, `vox` voix de synthèse, `cloud` nuage de grains, `wind` souffle accordé, `pizz` corde pincée, `jab` stab FM, `blade` scies empilées, `alarm` sirène |
+
+Les treize derniers instruments de ces lignes viennent de la [niche peak time](peaktime.md#le-son). `surge` gonfle vers la fin de la note selon `swell`, `whoosh` monte sur la durée de la note et `alarm` parcourt la distance donnée par `bend`.
 
 Les percussions de synthèse acceptent `vary` : chaque frappe change un peu de hauteur, de durée, de brillance et de place. Les basses `pure`, `analog`, `tide`, `knot` et `gravel` glissent avec `bend`. [La salle, la matière de fond, la chaleur et la dérive](rominimal.md#dans-le-langage) s’écrivent en tête de programme.
 

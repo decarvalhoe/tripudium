@@ -1,7 +1,8 @@
-// node outils/calibre.cjs sortie.wav [--niche roDub] [--graine 31] [--titres 12] [--page index.html]
+// node outils/calibre.cjs sortie.wav [--niche roDub] [--graine 31] [--titres 12] [--phrases 4,6,10,12] [--page index.html]
 // Banc de mix : les sections pleines de nombreux titres, l'une après l'autre sur une seule
 // platine et à travers le master, sans relais. Trente-deux mesures par titre, dont les seize
-// dernières sont mesurées par « node outils/mesure.cjs sortie.wav --titres ». Il sert à régler
+// dernières sont mesurées par « node outils/mesure.cjs sortie.wav --titres ». --phrases choisit les
+// quatre phrases de huit mesures jouées, comptées depuis le début d'un titre de 128 mesures. Il sert à régler
 // l'équilibre d'une niche sur beaucoup de cas sans rendre un set entier.
 'use strict';
 const { chromium } = require('playwright-core');
@@ -11,7 +12,7 @@ const path = require('node:path'),
 
 async function main() {
   const argv = process.argv.slice(2),
-    o = { niche: 'roDub', graine: 31, titres: 12, page: null },
+    o = { niche: 'roDub', graine: 31, titres: 12, phrases: '4,6,10,12', page: null },
     rest = [];
   for (let i = 0; i < argv.length; i++) {
     const m = /^--(\w+)$/.exec(argv[i]);
@@ -73,10 +74,10 @@ async function main() {
           pistes: e.tilt ?? null,
           audition: memo.get(e)?.audition ?? null,
           empreinte: memo.get(e)?.print ?? null,
-          intention: typeof roCraft !== 'undefined' && r.style === 'roDub' ? roCraft.describe(r.seed) : null
+          intention: typeof roCraft !== 'undefined' && r.style === 'roDub' ? roCraft.describe(r.seed) : typeof peakCraft !== 'undefined' && peakCraft.owns(r.style) ? peakCraft.describe(r.seed) : null
         });
         // Empreinte, Échos, Retour, Entrelacs : les quatre sections où le titre est complet.
-        for (const [k, phrase] of [4, 6, 10, 12].entries()) {
+        for (const [k, phrase] of o.phrases.split(',').map(Number).entries()) {
           const data = writeSetPhrase({ ...e, start: 0, serial: n }, phrase * 8),
             P = data.P,
             at = start + (n * each + k * 8) * bar;
