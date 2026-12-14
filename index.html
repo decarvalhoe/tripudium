@@ -6596,6 +6596,312 @@ html[data-da] #liveState strong::after {
 #studioDlg #clPanel .row{margin:10px 0 6px}
 #studioDlg #clPanel .clHead strong{color:#ffc19c}
 
+/* Live code and the eight-bar score share a resizable module. */
+#editor {
+  --edge: #2b343f;
+  --ice: #87e2e5;
+  --sub: #a0b0c0;
+}
+#lcControls, #lcPhraseBar, .lcPick, .lcHead, .lcScoreHead, #lcCues, .lcForm, #lcManualActions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+#lcControls {
+  flex: none;
+  min-width: 0;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--edge);
+  background: #161b22;
+}
+#lcControls :is(button,select), #lcPanel button {
+  height: 29px;
+  font-size: 12px;
+  padding: 0 10px;
+  border-radius: 5px;
+}
+#lcControls select {
+  min-width: 0;
+  text-overflow: ellipsis;
+  font-weight: 500;
+  padding-right: 3px;
+  border-color: #35414d;
+  background-color: #1e2630;
+}
+#lcControls select:disabled {
+  opacity: 1;
+  color: #c3d2de;
+  border-color: #2d3641;
+}
+.lcPick {
+  min-width: 0;
+  flex: 1;
+  gap: 10px;
+}
+.lcPick span,.lcKicker,.lcScoreHead,#lcNotice,#lcSpeed,#lcScale,#lcPhraseBar,#lcDelta {
+  font: 11px/1.35 var(--mono);
+  color: var(--sub);
+  font-variant-numeric: tabular-nums;
+}
+.lcPick span,.lcKicker {
+  text-transform: uppercase;
+  color: var(--ice);
+  font-weight: 600;
+  letter-spacing: .12em;
+}
+#lcStyle { width: 100%; }
+#lcDirection { flex: 0 0 93px; }
+#lcLength { flex: 0 0 91px; }
+#lcControls button { flex: none; }
+#lcWork {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+#lcSource > .editor {
+  --fs: calc(clamp(13px, 1.08vw, 19px) * var(--zoom));
+  --lh: 1.53;
+  --top: .94em;
+  flex: 1;
+  min-width: 0;
+  background: linear-gradient(90deg, #151b22 3.04em, #1f2832 3.04em, #10151b calc(3.04em + 1px));
+  font-size: var(--fs);
+}
+#lcWork #gutter { color: #748593; }
+#lcWork #hl { color: #ebf0f5; }
+#lcWork #hl b.g { color: #afc1d1; }
+#lcWork #hl .m { color: #8a9cac; }
+#lcWork #hl .p { color: #b9d7f9; }
+#lcWork #hl i { color: #667786; }
+#lcPhraseBar {
+  min-height: 28px;
+  padding: 0 13px;
+  gap: 10px;
+  border-top: 1px solid var(--edge);
+  background: #161d25;
+}
+#lcIndicator {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #6a7b90;
+}
+#editor[data-writing] #lcIndicator { background: var(--a); box-shadow: 0 0 8px #c0fa5366; }
+#lcStatus {
+  max-width: 51%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #d2e2f2;
+}
+#lcBeats { display: flex; gap: 2px; flex: 1; height: 7px; align-items: stretch; }
+#lcBeats i { flex: 1; background: #303a46; border-radius: 1px; }
+#lcBeats i:nth-child(4n+1) { margin-left: 3px; background: #495969; }
+#lcBeats i[data-hit=past] { background: #548e99; }
+#lcBeats i[data-hit=now] { background: var(--a); }
+#lcCount { color: var(--ice); flex: none; }
+#lcPanel {
+  display: none;
+  flex: 0 0 clamp(332px, 28%, 480px);
+  flex-direction: column;
+  isolation: isolate;
+  border-left: 1px solid var(--edge);
+  background: #121820;
+  padding: 15px 17px 10px;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+#lcCues[hidden],#lcDesk [hidden] { display: none !important; }
+@container module (min-width: 910px) and (min-height: 420px) {
+  #lcPanel { display: flex; }
+}
+.lcHead,.lcScoreHead { justify-content: space-between; }
+.lcHead { min-height: 41px; }
+#lcName {
+  font-size: clamp(16px,1.25vw,20px);
+  color: #eef6ff;
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 4px 0 0;
+  letter-spacing: -.02em;
+}
+#lcSpeed {
+  border: 1px solid #36434f;
+  padding: 5px 8px;
+  flex: none;
+  color: #dfebf4;
+  border-radius: 4px;
+}
+#lcSound {
+  flex: 1 1 162px;
+  position: relative;
+  min-height: 98px;
+  margin: 10px 0 0;
+  border: 1px solid #25333e;
+  background: #0e141b;
+  border-radius: 7px;
+  overflow: hidden;
+}
+#lcOrbit {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+}
+#lcScale { position: absolute; left: 10px; bottom: 10px; color: #cfdeeb; }
+#lcPanel #lcRipple, #lcPanel #lcFollow {
+  height: 24px;
+  padding: 0 9px;
+  font-size: 11px;
+}
+#lcRipple { position: absolute; right: 8px; bottom: 8px; }
+#lcPanel button[aria-pressed=true] { color: var(--ice); background: #173033; border-color: #345652; }
+.lcScoreHead { flex: none; padding: 10px 0 7px; color: #ccdeed; }
+#lcVoices {
+  flex: 1.1 1 172px;
+  display: grid;
+  min-height: 136px;
+  grid-template-columns: 62px minmax(0,1fr);
+  grid-template-rows: minmax(0,1fr);
+  overflow: hidden;
+  background: #0d131b;
+  border: 1px solid #24303a;
+  border-radius: 5px;
+}
+#lcKeys { display: grid; grid-template-columns: minmax(0,1fr); }
+#lcPanel #lcKeys button {
+  font: 11px/1 var(--mono);
+  color: var(--voice);
+  border: 0;
+  border-left: 2px solid transparent;
+  border-bottom: 1px solid #1b2530;
+  background: #171e27;
+  border-radius: 0;
+  padding: 0 0 0 7px;
+  width: 100%;
+  min-height: 0;
+  height: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+  text-align: left;
+}
+#lcPanel #lcKeys button[data-rewritten] { border-left-color: var(--voice); }
+#lcPanel #lcKeys button:hover, #lcPanel #lcKeys button.hot { background: #2e3c47; }
+#lcNotes { width: 100%; height: 100%; display: block; }
+#lcInsight { padding: 13px 0 10px; }
+#lcIntent { font-size: 14px; letter-spacing: -.01em; font-weight: 600; color: #e1edf9; }
+#lcWhy { font-size: 12px; line-height: 1.44; margin: 4px 0 0; color: #b0bfce; }
+#lcDelta { margin-top: 5px; color: var(--ice); }
+#lcDelta:empty,#lcNotice:empty { display: none; }
+#lcCues { flex: none; }
+#lcCues button { flex: 1; }
+#lcNotice { font-size: 10px; text-align: center; padding-top: 7px; }
+#lcDesk { width: min(530px,96vw); }
+#lcDesk .body { padding: 18px; }
+#lcDesk h3 { font-size: 16px; margin: 0; color: #f4f8fb; }
+#lcDesk p { line-height: 1.5; color: #bac5d2; margin: 8px 0 13px; }
+#lcDesk .lcCloud { margin-top: 20px; border-top: 1px solid #35404c; padding-top: 15px; }
+#lcDesk .lcForm,#lcManualActions { flex-wrap: wrap; margin-top: 9px; }
+#lcDesk select { flex: 1; min-width: 130px; }
+#lcDesk #lcCloudMsg { font-size: 12px; color: #98dce3; }
+@container module (max-height: 580px) {
+  #lcPanel { padding: 9px 12px; }
+  #lcSound { flex-basis: 80px; min-height: 72px; }
+  #lcVoices { flex-basis: 127px; min-height: 110px; }
+  #lcInsight { padding: 8px 0; }
+  #lcNotice { display: none; }
+}
+@container module (max-width: 710px) {
+  #lcControls { padding: 5px 9px; gap: 5px; }
+  #lcControls :is(button,select) { padding-left: 7px; }
+  #lcControls button { padding-right: 7px; }
+  #lcControls .lcPick { gap: 6px; }
+  #lcSource > .editor { --fs: calc(13px * var(--zoom)); }
+}
+@container module (max-width: 615px) {
+  #lcControls span { display: none; }
+  #lcControls { padding: 5px 6px; }
+  #lcControls #lcLength { flex-basis: 82px; }
+  #lcControls #lcDirection { flex-basis: 82px; }
+}
+@container module (max-width: 440px) {
+  #lcControls { gap: 3px; }
+  #lcControls :is(button,select) { font-size: 11px; padding: 0 3px; height: 27px; }
+  #lcControls #lcDirection,#lcControls #lcLength { flex-basis: 69px; }
+  #lcControls button { width: 26px; }
+  #lcPhraseBar { gap: 5px; padding: 0 7px; }
+  #lcBeats i:nth-child(4n+1) { margin-left: 1px; }
+  #lcBeats { gap: 1px; }
+  #editor[data-writing] .head button#auto::after { content: "Manuel"; }
+}
+@container module (max-height: 300px) {
+  #lcPhraseBar { display: none; }
+  #lcControls { padding-block: 3px; }
+}
+#lcSource { display: flex; flex-direction: column; min-height: 0; min-width: 0; flex: 1; }
+#lcPatch {
+  flex: none;
+  border-top: 1px solid #284044;
+  padding: 8px 16px 9px;
+  background: linear-gradient(100deg,#14262a,#131c24 72%);
+}
+#lcPatch > div {
+  display: flex;
+  gap: 18px;
+  font: 11px/1.3 var(--mono);
+  color: var(--sub);
+}
+#lcTarget { color: var(--ice); flex: none; }
+#lcAction { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#lcChange {
+  display: block;
+  margin-top: 5px;
+  height: 18px;
+  font: 13px/18px var(--mono);
+  color: #e4f1ff;
+  white-space: pre;
+  overflow: hidden;
+}
+#lcChange::after { content: ''; display: inline-block; width: 6px; height: 13px; vertical-align: middle; margin-left: 2px; background: #9ad4bd; }
+#lcSwitch { height: 22px; padding: 0 8px; border-radius: 4px; font-size: 11px; }
+@container module (max-width: 909px) {
+  #lcWork[data-score] #lcPanel { display: flex; flex: 1; }
+  #lcWork[data-score] #lcSource { position: absolute; inset: 0; visibility: hidden; }
+}
+@container module (min-width: 910px) and (min-height: 420px) {
+  #lcSwitch { display: none; }
+}
+@container module (max-height: 419px) {
+  #lcWork[data-score] #lcPanel { display: flex; flex: 1; }
+  #lcWork[data-score] #lcSource { position: absolute; inset: 0; visibility: hidden; }
+  #lcPatch { display: none; }
+}
+@container module (max-width: 440px) {
+  #editor .head button#auto::after { display: inline; background: none; width: auto; height: auto; }
+  #editor[data-lc]:not([data-writing]) .head button#auto::after { content: "Suite"; }
+  #lcStatus { max-width: 37%; }
+  #lcPatch { padding: 6px 9px; }
+  #lcPatch > div { gap: 8px; font-size: 10px; }
+  #lcChange { font-size: 11px; }
+}
+@container module (min-width: 910px) and (max-height: 649px) {
+  #lcPanel { padding: 9px 12px; }
+  #lcInsight { padding: 8px 0; }
+  #lcSound { min-height: 77px; flex-basis: 114px; margin-top: 6px; }
+  #lcVoices { min-height: 113px; flex-basis: 142px; }
+  #lcName { font-size: 16px; }
+  #lcNotice { padding-top: 4px; }
+}
+#editor:not([data-lc]) .head #auto[aria-pressed=false] {
+  border-color: #47605b;
+  color: #a4efdd;
+  background: #1a302e;
+}
 </style>
 </head>
 <body>
@@ -6717,6 +7023,15 @@ html[data-da] #liveState strong::after {
       </div>
       <button id="run" class="tint" title="Évaluer le code · Ctrl+Entrée">Évaluer<kbd>Ctrl ↵</kbd></button>
     </div>
+    <div id="lcControls" aria-label="Autopilote de code">
+     <div class="lcPick"><span>Niche</span><select id="lcStyle" aria-label="Niche de l’autopilote"></select></div>
+     <select id="lcDirection" aria-label="Direction musicale" title="Direction des prochaines phrases"><option value="story">Récit</option><option value="deep">Espace</option><option value="peak">Pression</option></select>
+     <select id="lcLength" title="Longueur d’un titre en mesures" aria-label="Longueur d’un titre"><option value="64">64 mes.</option><option value="128" selected>128 mes.</option><option value="256">256 mes.</option></select>
+     <button id="lcFocus" title="Agrandir le code et la partition" aria-label="Vue scène du code"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M12 3v14M5 8l2 2-2 2M8 12h2"/></svg><span>Scène</span></button>
+     <button id="lcAgent" title="Options de l’agent et thèmes par Claude" aria-label="Options de l’agent"><i data-i="spark"></i><span>Agent</span></button>
+    </div>
+    <div id="lcWork">
+     <div id="lcSource">
     <div class="editor">
       <canvas id="codeFx" aria-hidden="true"></canvas>
       <pre id="gutter" aria-hidden="true"></pre><pre id="hl" aria-hidden="true"></pre>
@@ -6746,6 +7061,28 @@ html[data-da] #liveState strong::after {
         <h3>Jouer</h3>
         <div class="row"><button id="scratchGo" title="Page vide et décompte de neuf minutes">From Scratch · 9 min</button><button id="clipOpen">Clip vidéo</button></div>
       </div>
+    </div>
+      <div id="lcPatch" hidden>
+        <div><span id="lcTarget"></span><span id="lcAction"></span></div>
+        <code id="lcChange"></code>
+      </div>
+     </div>
+    <aside id="lcPanel" aria-label="Partition du code live">
+      <div class="lcHead"><div><div class="lcKicker" id="lcMode">AGENT LOCAL</div><h3 id="lcName"></h3></div><div id="lcSpeed"></div></div>
+      <div id="lcSound"><canvas id="lcOrbit" aria-label="Ondes des voix sur la mesure"></canvas><div id="lcScale"></div><button id="lcRipple" title="Afficher les ondes sur le code en projection" aria-pressed="false">Ripple</button></div>
+      <div class="lcScoreHead"><span id="lcPhrase">Voix</span><button id="lcFollow" aria-pressed="true" title="Suivre la ligne réécrite">Suivre</button></div>
+      <div id="lcVoices"><div id="lcKeys"></div><canvas id="lcNotes" aria-label="Huit mesures de la partition"></canvas></div>
+      <div id="lcInsight"><div id="lcIntent"></div><p id="lcWhy"></p><div id="lcDelta"></div></div>
+      <div id="lcCues">
+       <button data-lc="rest" title="Alléger la prochaine phrase">Aérer</button>
+       <button data-lc="memory" title="Réintroduire le thème">Rappel</button>
+       <button data-lc="drums" title="Réécrire les percussions">Relance</button>
+      </div>
+      <div id="lcNotice"></div>
+    </aside>
+    </div>
+    <div id="lcPhraseBar">
+      <span id="lcIndicator"></span><span id="lcStatus" role="status"></span><div id="lcBeats" aria-hidden="true"></div><span id="lcCount"></span><button id="lcSwitch" aria-pressed="false">Partition</button>
     </div>
     <div class="bottomLine">
       <span id="state"></span><button id="cancel" hidden>Annuler</button>
@@ -7045,6 +7382,21 @@ html[data-da] #liveState strong::after {
   <pre id="craftCode" tabindex="0" aria-label="Ligne sélectionnée"></pre>
   <div id="craftList"></div>
   <div class="actions"><p id="craftMsg" role="status"></p><button id="craftUndo" disabled>Retirer le dernier ajout</button><button data-close>Fermer</button><button id="craftRun" class="go">Évaluer</button></div>
+ </div>
+</dialog>
+<dialog id="lcDesk" data-title="Agent de code live">
+ <div class="body">
+   <h3 id="lcDeskName">Set continu</h3><p id="lcThesis"></p>
+   <p>L’agent local compose un set sans fin. Il prépare les phrases de huit mesures, réécrit les voix et mixe les deux platines. Clique dans le code ou appuie sur M pour reprendre la main. Sors du champ de saisie puis utilise Maj + M pour relancer le set.</p>
+   <div id="lcManualActions"><button id="lcSnapshot">Exporter la phrase</button><button id="lcDeskStop" hidden>Quitter le set continu</button></div>
+   <div class="lcCloud">
+     <h3>Claude · optionnel</h3><p>Demande un thème pour un prochain titre. Chaque proposition utilise un appel API facturable. Seuls les réglages musicaux et le motif généré sont transmis. La lecture continue en local si la réponse tarde.</p>
+     <div class="lcForm"><button id="lcConnect">Voir les modèles</button><select id="lcModel" aria-label="Modèle Claude"><option>Non connecté</option></select></div>
+     <div class="lcForm"><select id="lcLimit" aria-label="Limite des appels Claude"><option value="1">1 appel</option><option value="4">4 appels max.</option><option value="8">8 appels max.</option></select>
+     <button id="lcEnable" class="go" disabled>Demander à Claude</button><button id="lcDisable" hidden>Rester en local</button></div>
+     <p role="status" id="lcCloudMsg"></p>
+   </div>
+   <div class="actions"><button data-close>Retour au code</button></div>
  </div>
 </dialog>
 <dialog id="codeDesk" data-title="Code live">
@@ -7440,8 +7792,8 @@ const VIS = ['flux', 'orbite', 'tunnel', 'kaleido', 'ondes', 'moire', 'damier', 
 const TITLES = ['Flux', 'Orbite', 'Tunnel', 'Prisme', 'Ondes', 'Moiré', 'Damier', 'Noir', 'Code'];
 const SHOWN = VIS.filter(v => v !== 'noir');
 // Ways to draw the running code over a picture. The number is the branch in the shader.
-const TEXTS = { net: 1, neon: 2, onde: 3, glitch: 4, pluie: 5, tunnel: 6, miroir: 7, zoom: 8, pochoir: 9 };
-const TEXT_NAMES = { net: 'Net', neon: 'Néon', onde: 'Onde', glitch: 'Glitch', pluie: 'Pluie', tunnel: 'Tunnel', miroir: 'Miroir', zoom: 'Zoom', pochoir: 'Pochoir' };
+const TEXTS = { net: 1, neon: 2, onde: 3, glitch: 4, pluie: 5, tunnel: 6, miroir: 7, zoom: 8, pochoir: 9, ripple: 10 };
+const TEXT_NAMES = { net: 'Net', neon: 'Néon', onde: 'Onde', glitch: 'Glitch', pluie: 'Pluie', tunnel: 'Tunnel', miroir: 'Miroir', zoom: 'Zoom', pochoir: 'Pochoir', ripple: 'Ripple' };
 const PAL = {
   lime: ['#cbff4b', '#2ae6aa'],
   glacier: ['#71ebff', '#3b80ff'],
@@ -11137,7 +11489,7 @@ function syncEditor(force = false) {
   ta.hidden = !!i;
   tb.hidden = !i;
   if (!dirtyB && tb.value !== (queuedB || deckB).code) tb.value = (queuedB || deckB).code;
-  $('auto').hidden = !!i;
+  $('auto').hidden = !!i && $('lcStyle').value === 'classic' && !showRun?.flow;
   editTarget.options[0].text = 'Mix · ' + names[i];
   $('editor').dataset.side = i;
   paint();
@@ -12715,13 +13067,6 @@ $('cancel').onclick = () => {
   hand();
   cancel();
 };
-$('auto').onclick = () => {
-  if (auto) hand();
-  else {
-    setAuto(true);
-    say('Autopilote activé');
-  }
-};
 $('run').onclick = () => {
   closeHelp();
   closeKnob();
@@ -13634,6 +13979,27 @@ vec3 paintCode(vec2 st,vec3 c){
   float z=1.+k*2.6+.25*kick*k;
   q=(st-.5)/z+mix(vec2(.5),page.zw,min(1.,k*1.4));
  }
+ if(s==10){
+  // Expand from the actual glyphs struck by the sequencer. Keep letter edges stable.
+  vec2 aspect=vec2(ratio,1.),drift=vec2(0.);
+  float rings=0.,shine=0.;
+  for(int n=0;n<6;n++){
+   vec4 h=hits[n];if(h.w<.003)break;
+   vec2 origin=vec2(.5*(h.x+h.z),h.y+page.x*.5);
+   vec2 d=(st-origin)*aspect;
+   float l=max(length(d),.0001),age=-log(clamp(h.w,.003,1.))*.13;
+   float r=l-.43*age,edge=1.-smoothstep(.001,.007,abs(r));
+   float halo=1.-smoothstep(.0,.052,abs(r));
+   float power=clamp(1.-1.32*age,0.,1.);
+   rings+=power*(edge+.22*halo);
+   shine+=power*halo*halo;
+   drift+=power*halo*d/l*sin(r*95.);
+  }
+  float veil=.5+.5*cos(15.*length((st-.5)*aspect)-t*.8);
+  c=c*(1.-k*.19)+mix(colB,colA,veil)*k*(.028*veil+.52*min(rings,1.5));
+  c+=mix(colA,vec3(1.),.6)*k*.115*min(shine,2.);
+  q+=clamp(drift,vec2(-1.),vec2(1.))*k*.002/aspect;
+ }
  vec3 i=ink(q);
  if(s==4)i=vec3(ink(q+o).r,i.g,ink(q-o).b);
  float g=body(i),h=lit(q);
@@ -13780,6 +14146,10 @@ function codeState(now) {
   if (codeLook.style !== 'auto') {
     style = TEXTS[codeLook.style] ?? 0;
     amount = codeLook.amount;
+  }
+  if (codeLook.style === 'auto' && showRun?.flow && isDirecting() && P.liveInfo && !calm) {
+    style = TEXTS.ripple;
+    amount = 0.55;
   }
   if (!codeHeard()) style = 0;
   hitData.fill(0);
@@ -14158,6 +14528,7 @@ function frame(now) {
     daUI.relay(now);
     drawMeter();
     drawRepl();
+    liveLab.frameView(now);
     clipFrame(now);
     studioFrame();
     consoleFrame();
@@ -15423,7 +15794,7 @@ function flxMessage(status, key, n) {
 }
 function saveStudio() {
   return {
-    showList: showRun?.hybrid ? showList : (showRun?.list ?? showList),
+    showList: showRun?.hybrid || showRun?.flow ? showList : (showRun?.list ?? showList),
     showPrefs: {
       brief: artDirection.policy.brief,
       image: daImage.control.linked,
@@ -22778,6 +23149,7 @@ function endMeasure(run) {
   return run.entries.at(-1).start + (run.entries.at(-1).playBars ?? run.list.length);
 }
 function extendSet(run, bar) {
+  if (run.flow) return liveLab.extend(run, bar);
   if (!run.repeat || bar < endMeasure(run) - (overlap(run.list.tracks[0]) === 32 ? 40 : 32)) return;
   const tail = run.entries.at(-1);
   const start = endMeasure(run) - overlap(run.list.tracks[0]);
@@ -22902,10 +23274,10 @@ function planSetBar(run, c) {
   extendSet(run, c);
   const { item, out, blending, next } = locateSet(run, c);
   if (!item || c >= endMeasure(run)) return pair;
-  pair[item.side] = writeSetPhrase(item, c);
-  if (artDirection.policy.brief !== 'source' && !blending)
+  pair[item.side] = run.flow ? liveLab.score(run, item, c, blending) : writeSetPhrase(item, c);
+  if (!run.flow && artDirection.policy.brief !== 'source' && !blending)
     pair[item.side] = artDirection.direct(run, item, c, pair[item.side]);
-  if (blending && out) pair[out.side] = writeSetPhrase(out, c);
+  if (blending && out) pair[out.side] = run.flow ? liveLab.score(run, out, c, true) : writeSetPhrase(out, c);
   if (run.hybrid) hybrid.orchestrate(pair, item, out, c, blending);
   if (blending && item.blend === 'dub') dubExchange(pair, item, c);
   if (blending && item.blend === 'reply') replyExchange(pair, item, c);
@@ -22916,6 +23288,7 @@ function planSetBar(run, c) {
   if (blending && item.blend === 'dubplate') nyExchange(pair, item, c);
   if (blending && item.blend === 'tape') tapeExchange(pair, item, c);
   if (blending) themeExchange(pair, item, c);
+  if (run.flow) liveLab.commitPhrase(run, item, c, pair[item.side]);
   // A silent deck can be cued before the handoff. Its intro restarts on the actual downbeat.
   if (!blending && next && (c === next.start - 8 || c === item.start + item.span || c === run.join?.until)) {
     const ready = writeSetPhrase(next, next.start);
@@ -23065,6 +23438,7 @@ function mixFrame(run, bar) {
 // An edit may move the next downbeat by up to eight measures. Keep everything
 // already queued for playback intact, including any transition in progress.
 function canRevise(index) {
+  if (showRun?.flow) return false;
   if (showRun?.hybrid) return false;
   if (!showRun) return true;
   if (!isDirecting()) return false;
@@ -23108,6 +23482,10 @@ function cueEnergy(delta) {
   const { item: future } = locateSet(showRun, at);
   if (future !== item) return studioNote('Le prochain titre a déjà sa propre énergie.');
   item.energyTarget = clamp((item.energyTarget ?? item.recipe.energy) + delta, 1, 5);
+  if (showRun.flow) {
+    liveLab.clear(showRun);
+    liveLab.prepare(showRun, at);
+  }
   studioNote(
     'Énergie ' + item.energyTarget + ' / 5 dès la mesure ' + (at + 1) + ' · titre ' + (item.index + 1) + '.'
   );
@@ -23178,6 +23556,7 @@ function takeControl(reason = 'Manuel') {
   if (!isDirecting()) return false;
   const run = showRun;
   run.active = false;
+  if (run.flow) liveLab.dispose(run);
   if (run.hybrid) { hybrid.releaseFX(); hybrid.stopLoop(); hybrid.stopCue(); crates.unplan(); applySound(); }
   retractSetChanges();
   const { item, next } = locateSet(run, agentPosition());
@@ -23194,10 +23573,12 @@ function takeControl(reason = 'Manuel') {
 }
 function stopSet() {
   if (!showRun) return;
-  const { tailSide, tailGain, hybrid: wasHybrid } = showRun;
+  const { tailSide, tailGain, hybrid: wasHybrid, flow } = showRun;
+  if (flow) liveLab.dispose(showRun);
   if (wasHybrid) { hybrid.stopLoop(); hybrid.stopCue(); }
   showRun = null;
   if (wasHybrid) { hybrid.releaseFX(); drawSetList(); }
+  if (flow) drawSetList();
   if (tailSide != null) consoleMix[tailSide].level = tailGain ?? 1;
   pickup.clear();
   updateSetView(true);
@@ -23206,6 +23587,7 @@ function stopSet() {
 function startSet() {
   try {
     if (starting || isDirecting()) return;
+    if (showRun?.flow) return liveLab.launch();
     if (playing && showRun?.hybrid) return hybrid.resume(showRun);
     if (crates.inUse()) throw Error('Repasse les platines sur Code dans Banques ou arrête la lecture avant de lancer le set.');
     if (ta.value !== live.code || dirtyB || pend || queuedB || auto || marks.some(m => m.change || m.changeB))
@@ -23290,10 +23672,15 @@ function requestSetNext() {
   }
   for (const e of run.entries.slice(index + 1)) e.start -= shift;
   if (run.hybrid) hybrid.advanceTransition(run,item,next);
+  if (run.flow) {
+    liveLab.clear(run);
+    liveLab.prepare(run, start);
+  }
   updateSetView(true);
   studioNote('Prochain titre avancé à la mesure ' + (start + 1) + '.');
 }
 function replaceUpcoming(list) {
+  if (showRun?.flow) throw Error('Quitte le set continu dans Code live → Agent avant de remplacer le plan.');
   const run = showRun;
   if (!isDirecting()) throw Error('Le set est en pause.');
   const { item, next, index } = locateSet(run, agentPosition());
@@ -23428,6 +23815,7 @@ function localSet() {
   );
 }
 function loadSetList(data) {
+  if (showRun?.flow) throw Error('Quitte le set continu dans Code live → Agent avant de remplacer le plan.');
   if (showRun?.hybrid) throw Error('Arrête le set hybride avant de remplacer le plan.');
   const list = checkSetPlan(data);
   if (isDirecting()) return replaceUpcoming(list);
@@ -23452,7 +23840,7 @@ function chooseSetValue(options, selected, label, apply) {
   return el;
 }
 function drawSetList() {
-  const list = showRun?.hybrid ? showRun.list : showList;
+  const list = showRun?.hybrid || showRun?.flow ? showRun.list : showList;
   $('setCount').value = list.tracks.length;
   $('setTempo').value = list.bpm;
   $('setLength').value = list.length;
@@ -23601,7 +23989,8 @@ function followSet(run, bar, { item, next, out, blending }, end, held) {
   putText('liveMode', mode);
   putText(
     'liveNumber',
-    pad((item?.index ?? info?.index ?? next?.index ?? 0) + 1) + ' / ' + pad(run.list.tracks.length)
+    run.flow ? pad((item?.serial ?? next?.serial ?? run.entries[info?.index]?.serial ?? 0) + 1) + ' / ∞' :
+      pad((item?.index ?? info?.index ?? next?.index ?? 0) + 1) + ' / ' + pad(run.list.tracks.length)
   );
   const count = (finish, start) => {
     progress = clamp((bar - start) / Math.max(1, finish - start), 0, 1);
@@ -23692,7 +24081,7 @@ function updateSetView(full = false) {
   const end = active ? run.hybrid ? endMeasure(run) : lastThisRound.start + list.length : setBars(list);
   const idx = item?.index ?? (held ? run.resumeIndex : (next?.index ?? 0)),
     title = run?.hybrid ? hybrid.title(run.entries.find(e => e.index === idx)) : titleOf(list.tracks[idx]);
-  const tag = pad(idx + 1) + ' / ' + pad(count);
+  const tag = run?.flow ? pad(run.entries[idx].serial + 1) + ' / ∞' : pad(idx + 1) + ' / ' + pad(count);
   if (deskReady) followSet(run, bar, location, end, held);
 
   $('setTake').hidden = !run;
@@ -23702,7 +24091,7 @@ function updateSetView(full = false) {
   $('setTake').title = active
     ? 'Reprendre les deux platines sans arrêter la lecture · M'
     : 'Poursuivre sur la platine dominante · ⇧ M';
-  putText('setLink', active ? 'Set ' + pad(idx + 1) : 'Set live');
+  putText('setLink', active && run?.flow ? 'Set ∞' : active ? 'Set ' + pad(idx + 1) : 'Set live');
   const linkTitle = active ? tag + ' · ' + title + (blending ? ' · transition' : '') : 'Composer et mixer un set';
   if ($('setLink').title !== linkTitle) $('setLink').title = linkTitle;
   if (!full && (!$('studioDlg').open || pageStudio !== 'set')) return;
@@ -23733,7 +24122,7 @@ function updateSetView(full = false) {
       ? tag + ' · ' + title + (item ? ' · ' + showSection(item.side) : '')
       : count + ' titres · ' + list.bpm + ' BPM';
   $('setTime').textContent =
-    (active ? (run.repeat ? 'Cycle · ' : 'Reste · ') : '') + setClock(Math.max(0, end - bar), list.bpm);
+    run?.flow ? 'Set continu · ∞' : (active ? (run.repeat ? 'Cycle · ' : 'Reste · ') : '') + setClock(Math.max(0, end - bar), list.bpm);
   const side = item?.side ?? 0;
   $('setNow').textContent = held
     ? run.reason
@@ -23761,8 +24150,8 @@ function updateSetView(full = false) {
     for (const el of document.querySelectorAll('#setTop input,#setTop select,#setTop button')) el.disabled = frozen;
     $('readSet').disabled = frozen;
     $('loopSet').disabled = frozen;
-    $('forgetSet').hidden = !held || !!run?.hybrid;
-    $('setAgent').disabled = !!held;
+    $('forgetSet').hidden = !held || !!run?.hybrid || !!run?.flow;
+    $('setAgent').disabled = !!held || !!run?.flow;
     $('setHelp').textContent = active
       ? 'BEAT SYNC ou touche M · le son continue.'
       : held
@@ -26719,7 +27108,7 @@ function contourWalk(ctx) {
     // Preserve the first subject of a contiguous family across keys and loops, never across genres.
     let a = index;
     while (a > 0 && tracks[a - 1].style === r.style) a--;
-    const original = setRecipe(run.list, tracks[a], 0);
+    const original = item.subject ? { hook: item.subject } : setRecipe(run.list, tracks[a], 0);
     const hooks = original.hook.filter(x => x !== null);
     // Keep interval direction and recurrence but choose the degrees of the local scale.
     const fingerprint = Array.from({ length: 4 }, (_, j) => {
@@ -26732,7 +27121,7 @@ function contourWalk(ctx) {
     const reprise = Math.min(6 * width, frontier - 1);
     const e = item.energyTarget ?? r.energy,
       t = briefs[brief].tilt,
-      role = index - a;
+      role = item.role ?? (index - a);
     const arc = who.contour[part],
       energy = cap(e + t + (arc - 1), 1, 5);
     const salt0 = r.seed + round * 731 + role * 223;
@@ -27191,6 +27580,15 @@ function contourWalk(ctx) {
     const stats = scan(data.P, ctx.age);
     const pressure = stats.sum > 204 ? -1 : stats.sum < 104 ? 1 : 0;
     const pool = choices(ctx, pressure);
+    const cue = run.flow?.directive;
+    if (cue && bar >= cue.at && ctx.q + 1 < ctx.frontier) {
+      const requests = {
+        memory: ['memory', 'Faire revenir le thème à la demande du DJ.'],
+        rest: ['breath', 'Retirer des attaques à la demande du DJ.'],
+        drums: ['lift', 'Relancer le rythme à la demande du DJ.']
+      };
+      if (requests[cue.kind]) pool.unshift(requests[cue.kind]);
+    }
     for (const [kind, why] of pool) {
       if (kind === 'rest' || kind === 'end') return preserve(kind, why);
       // In a full score the theme loses its ornament, then some notes, before it gives up.
@@ -27345,7 +27743,7 @@ const daImage = (() => {
     return { mode, pal, role: k, scene: TITLES[VIS.indexOf(mode)], detail: s[5] };
   }
   function active() {
-    return control.linked && artDirection.policy.brief !== 'source' && isDirecting();
+    return control.linked && (artDirection.policy.brief !== 'source' || !!showRun?.flow) && isDirecting();
   }
   function select(run, focus, bar, side, blending) {
     if (!active()) return false;
@@ -29579,7 +29977,7 @@ const crates = (() => {
 })();
 
 const modelDesk = (() => {
-  const local = ['http://127.0.0.1:17848', 'http://127.0.0.1:17849'].includes(location.origin);
+  const local = ['http://127.0.0.1:17848', 'http://127.0.0.1:17849', 'http://127.0.0.1:17850'].includes(location.origin);
   const base = local ? location.origin : 'http://127.0.0.1:17848';
   let session = '',
     busy = false;
@@ -32361,6 +32759,1187 @@ const hybrid = (() => {
     stopCue
   };
 })();
+// Live coding agent. One room, one clock, two decks. Keep only the previous
+// title and three future titles. The score is Tripudium text, never JavaScript.
+const liveLab = (() => {
+  const cfgKey = 'tripudium.live-lab.1';
+  const active = () => (showRun?.flow ? showRun : null);
+  const option = (id, expected, fallback) => (expected.includes($(id).value) ? $(id).value : fallback);
+  const intention = () => option('lcDirection', ['story', 'deep', 'peak'], 'story');
+  const motions = { story: 'Récit', deep: 'Espace', peak: 'Pression' };
+  const verbs = {
+    drums: 'Réponse rythmique',
+    bass: 'Variation de basse',
+    chords: 'Nouvel accord',
+    hook: 'Réponse du motif',
+    memory: 'Retour du thème',
+    rest: 'Respiration',
+    keep: 'Motif conservé'
+  };
+  const fallback = 'roDub';
+  const randomSeed = () => 1 + Math.floor(Math.random() * 999998);
+  const salt = (seed, pos, offset = 0) =>
+    1 + seeded((seed ^ Math.imul(pos + 1, 0x45d9f3b) ^ Math.imul(offset + 17, 0x27d4eb2d)) >>> 0)(999998);
+  function targetLevel(f, j) {
+    const wave =
+      f.intent === 'deep'
+        ? [2, 2, 3, 2, 3, 3, 2, 1]
+        : f.intent === 'peak'
+          ? [3, 4, 5, 4, 3, 4, 5, 3]
+          : [2, 3, 3, 4, 3, 4, 5, 3];
+    const cycle = Math.floor(j / 8),
+      i = j % 8;
+    const n = wave[i] + (cycle && i > 0 && i < 7 ? seeded(salt(f.seed, cycle, i))(3) - 1 : 0);
+    return clamp(n, 1, 5);
+  }
+  function append(run) {
+    const f = run.flow,
+      serial = f.nextSerial++,
+      style = f.style,
+      spec = studies[style];
+    const list = run.list,
+      tracks = list.tracks,
+      last = run.entries.at(-1);
+    // A new proposal for each title. Its rhythm, harmony and melody have
+    // independent seeds. Adjacent pieces inhabit nearby tonal centres.
+    const seed = salt(f.seed, serial),
+      roll = seeded(seed);
+    const t = spec.plan(8, seed, f.intent === 'peak' ? 'peak' : 'wave')[serial % 8];
+    const prior = last?.recipe;
+    const index = tracks.length;
+    const goal = targetLevel(f, serial);
+    t.energy = prior ? clamp(goal, prior.energy - 1, prior.energy + 1) : goal;
+    const home = pc(prior?.root ?? t.root);
+    const step = serial === 0 || serial % 3 === 1 ? 0 : rollOf(roll, [0, 5, 7, 7, 5]);
+    t.root = keysList[(home + step) % 12];
+    const pool = spec.titles.length;
+    for (let n = 0; n < pool && f.names.includes(titleOf(t)); n++) t.seed = (t.seed % 999999) + 1;
+    f.names.push(titleOf(t));
+    if (f.names.length > Math.min(5, pool - 1)) f.names.shift();
+    if (prior) {
+      if (last.span + overlap(t) > list.length - 24) t.blend = 'swap';
+    }
+    const span = last || run.join ? overlap(t) : 0;
+    const recipe = setRecipe(list, t);
+    const turn = serial % 4;
+    if (!f.subject || turn === 0) f.subject = recipe.hook.slice();
+    if (turn === 2) {
+      recipe.hook = f.subject.map((v, i) =>
+        v === null ? null : clamp(v + (i >= 4 ? rollOf(roll, [-1, 1, 2]) : 0), -4, 12)
+      );
+    }
+    t.hook = recipe.hook.slice();
+    t.chords = recipe.chords.slice();
+    const e = {
+      index,
+      round: 0,
+      start: last ? last.start + list.length - span : (run.join?.until ?? 0),
+      side: last ? 1 - last.side : run.join ? 1 - run.join.side : 0,
+      span,
+      blend: t.blend,
+      recipe,
+      serial,
+      subject: f.subject.slice(),
+      role: turn,
+      external: false
+    };
+    tracks.push(t);
+    run.entries.push(e);
+    return e;
+  }
+  function create(style, length, seed, intent, bpm = studies[style]?.bpm, join = null) {
+    if (!Object.hasOwn(studies, style) || ![64, 128, 256].includes(length) || !Object.hasOwn(motions, intent))
+      throw Error('Choisis une niche et une durée de titre.');
+    const flow = {
+      style,
+      seed,
+      intent,
+      nextSerial: 0,
+      names: [],
+      subject: null,
+      history: [],
+      cache: new Map(),
+      directive: null,
+      message: '',
+      epoch: 0,
+      revision: 0,
+      job: 0,
+      requests: 0
+    };
+    const run = {
+      flow,
+      list: { tracks: [], bpm, length },
+      entries: [],
+      join,
+      repeat: true,
+      active: true,
+      tailSide: null,
+      lastPaint: -1
+    };
+    for (let i = 0; i < 4; i++) append(run);
+    checkSetPlan(run.list);
+    return run;
+  }
+  function extend(run, c) {
+    const { flow: f, entries } = run;
+    let changed = false;
+    while (entries[2] && entries[2].start <= c) {
+      entries.shift();
+      run.list.tracks.shift();
+      for (let i = 0; i < entries.length; i++) entries[i].index = i;
+      changed = true;
+    }
+    while (entries.length < 4) append(run);
+    if (changed && showRun === run) {
+      queueMicrotask(() => {
+        if (showRun === run) drawSetList();
+      });
+    }
+  }
+  function structural(e, bar, gesture) {
+    const r = structuredClone(e.recipe),
+      q = (bar - e.start) / 8;
+    const lane = { drums: 0, bass: 1, chords: 2, hook: 3 }[gesture];
+    if (lane != null) {
+      r.lanes = [0, 1, 2, 3].map(i => (i === lane ? salt(r.seed, q, lane) : familySeed(r, i)));
+      if (lane === 2) {
+        const a = progression(r);
+        r.chords = [r.chords[0], a[1], a[2], a[3]];
+      }
+      if (lane === 3) {
+        const response = writeHook(r);
+        const a = r.hook.find(x => x != null),
+          i = response.findIndex(x => x != null);
+        if (i !== -1) response[i] = a;
+        r.hook = response;
+      }
+    }
+    if (gesture === 'memory') r.hook = e.subject.slice();
+    const energy = e.energyTarget ?? r.energy;
+    return { ...e, recipe: r, energyTarget: gesture === 'rest' ? Math.max(1, energy - 1) : energy };
+  }
+  const summary = (data, age) => {
+    const { stats, totals, sum } = artDirection.scan(data.P, age);
+    const voices = data.P.v.map(v => ({ name: v.name, family: FAMILY(v.kind), ...stats[v.name] }));
+    return { totals, sum, voices, print: voices.map(v => v.hash).join('.') };
+  };
+  function choose(run, e, bar, blending) {
+    const f = run.flow,
+      age = bar - e.start,
+      part = phraseAt(e.recipe, age / 8).part;
+    const base = writeSetPhrase(e, bar);
+    const past = f.history.at(-1);
+    // Keep the last successful idea for its answer within the section. Release
+    // the variation on a change of section, a cue or the start of the handoff.
+    const keep =
+      !blending && past?.serial === e.serial && past.part === part && past.bar + 8 === bar && past.carry;
+    let canvas = e;
+    if (keep) {
+      const r = structuredClone(e.recipe);
+      r.lanes = keep.lanes.slice();
+      if (keep.chords) r.chords = keep.chords.slice();
+      if (keep.hook) r.hook = keep.hook.slice();
+      canvas = { ...e, recipe: r };
+    }
+    const prior = f.history.findLast(p => p.serial === e.serial);
+    const raw = summary(base, age);
+    const mean = f.history.slice(-5).reduce((v, p) => v + p.sum, 0) / Math.max(1, Math.min(f.history.length, 5));
+    const pressure = mean > 0 && raw.sum > mean * 1.33;
+    const cue = f.directive && bar >= f.directive.at ? f.directive.kind : null;
+    const brief = cue === 'rest' ? 'deep' : cue === 'drums' ? 'peak' : cue === 'memory' ? 'story' : f.intent;
+    const pool = blending
+      ? ['keep']
+      : cue
+        ? [cue, 'keep', 'hook']
+        : part === 0
+          ? ['keep', 'drums']
+          : part === 4 || (pressure && f.intent === 'deep')
+            ? ['rest', 'chords', 'keep']
+            : part === 1
+              ? ['drums', 'bass', 'keep']
+              : part === 2
+                ? ['hook', 'memory', 'keep']
+                : part === 3
+                  ? ['chords', 'drums', 'hook']
+                  : part === 5
+                    ? ['memory', 'bass', 'drums']
+                    : part === 6
+                      ? ['drums', 'hook', 'memory']
+                      : ['rest', 'keep'];
+    const accents = seeded(salt(e.recipe.seed, age / 8, part));
+    let best;
+    for (const type of pool) {
+      try {
+        const draft = type === 'keep' ? e : structural(cue ? e : canvas, bar, type);
+        const next = type === 'keep' ? base : writeSetPhrase(draft, bar);
+        next.agentEntry = e;
+        const v = blending ? next : artDirection.direct(run, e, bar, { ...next, P: { ...next.P } }, brief);
+        const stat = summary(v, age);
+        if (
+          v.P.bpm !== run.list.bpm ||
+          v.P.v.length !== 8 ||
+          stat.totals.some((n, i) => n > Math.max(78, raw.totals[i] + 8) || (n === 0 && raw.totals[i] > 0))
+        )
+          continue;
+        const different = stat.voices.filter((x, i) => x.hash !== raw.voices[i]?.hash).map(v => v.name);
+        const changed = stat.voices.filter((x, i) => prior && x.hash !== prior.voices[i]?.hash).map(v => v.name);
+        const density = raw.sum * (brief === 'peak' ? 1.055 : brief === 'deep' ? 0.91 : 1);
+        const cost =
+          (Math.abs(stat.sum - density) / Math.max(40, density)) * 4 +
+          (f.history.slice(-12).some(p => p.print === stat.print) ? 5 : 0) +
+          (past?.type === type ? 0.42 : 0) +
+          (prior && !changed.length ? 1.3 : 0) +
+          (type === 'keep' || !different.length ? 0.5 : 0) +
+          (type === cue ? -3 : pool.indexOf(type) * 0.09) +
+          accents(100) * 0.002 +
+          (keep && past.type === type ? 0.65 : 0) +
+          (prior && changed.length >= 7 && prior.part === part ? 0.65 : 0);
+        if (!best || cost < best.cost) {
+          const r = draft.recipe;
+          const carry =
+            !keep && different.length && ['drums', 'bass', 'chords', 'hook'].includes(type) && r.lanes
+              ? {
+                  lanes: r.lanes.slice(),
+                  chords: type === 'chords' ? r.chords.slice() : null,
+                  hook: type === 'hook' ? r.hook.slice() : null
+                }
+              : null;
+          best = { v, stat, type, cost, different, changed, carry };
+        }
+      } catch {}
+    }
+    const { v, stat, type, different, changed } = best || {
+      v: base,
+      stat: raw,
+      type: 'keep',
+      different: [],
+      changed: []
+    };
+    const label = blending
+      ? 'Relais A/B'
+      : v.trace?.changed?.length
+        ? v.trace.title
+        : type === 'keep' || !different.length
+          ? sectionLabel(e.recipe, part)
+          : verbs[type];
+    const decisions = {
+      drums: 'Déplacer les accents secondaires en gardant la pulsation.',
+      bass: 'Essayer une autre ligne grave sur la même grille.',
+      chords: 'Garder le premier accord, puis changer la progression.',
+      hook: 'Repartir de la première note et modifier la réponse.',
+      memory: 'Réintroduire le thème du cycle dans la tonalité actuelle.',
+      rest: 'Alléger l’arrangement avant la prochaine entrée.'
+    };
+    const why = blending
+      ? 'Le rythme de la transition reste prioritaire.'
+      : v.trace?.changed?.length
+        ? v.trace.why
+        : different.length && decisions[type]
+          ? decisions[type]
+          : studies[e.recipe.style].sections[part];
+    v.agentEntry = e;
+    v.P.liveInfo = {
+      ...stat,
+      carry: best?.carry,
+      serial: e.serial,
+      age,
+      bar,
+      type,
+      part,
+      changed,
+      different,
+      label,
+      why,
+      brief,
+      used: cue && !blending ? cue : null
+    };
+    return v;
+  }
+  const planKey = (e, c, fade) => [e.serial, c, e.start, e.energyTarget || 0, Number(fade)].join('/');
+  function score(run, e, c, fade) {
+    const f = run.flow,
+      key = planKey(e, c, fade);
+    let data = f.cache.get(key);
+    if (!data) {
+      try {
+        data = choose(run, e, c, fade);
+      } catch {
+        data = writeSetPhrase(e, c);
+      }
+    }
+    f.cache.delete(key);
+    return data;
+  }
+  // Prepare on the main event loop well before the following eight-bar cue.
+  // Do not keep a draft alive through a manual handoff or an edited timeline.
+  function clear(run) {
+    const f = run.flow;
+    f.epoch++;
+    f.cache.clear();
+    f.scheduled = null;
+    clearTimeout(f.job);
+  }
+  function prepare(run, c) {
+    const f = run.flow;
+    if (!run.active || c < 0 || f.scheduled === c) return;
+    const { item, blending, out } = locateSet(run, c);
+    if (!item) return;
+    f.scheduled = c;
+    const version = f.epoch;
+    f.job = setTimeout(() => {
+      if (run !== showRun || !run.active || version !== f.epoch || c < nextBar) return;
+      for (const e of [item, ...(blending && out ? [out] : [])]) {
+        try {
+          f.cache.set(planKey(e, c, blending), choose(run, e, c, blending));
+        } catch {}
+      }
+      if (f.cache.size > 6) f.cache.clear();
+      f.revision++;
+    }, 55);
+  }
+  function commitPhrase(run, e, bar, data) {
+    const f = run.flow,
+      t = data.P.liveInfo;
+    if (!t) return;
+    if (t.used && t.used === f.directive?.kind) f.directive = null;
+    f.history.push(t);
+    if (f.history.length > 24) f.history.shift();
+    f.revision++;
+    if (showRun === run) {
+      prepare(run, bar + 8);
+      if (!t.age && f.requests) queueMicrotask(() => requestTheme(run));
+    }
+  }
+  function steer(kind) {
+    const run = active();
+    if (!run?.active) return;
+    const f = run.flow;
+    let at = Math.ceil(nextBar / 8) * 8;
+    if (run.join) at = Math.max(at, run.join.until);
+    for (let n = 0; n < 10 && locateSet(run, at).blending; n++) at += 8;
+    f.directive = { kind, at };
+    clear(run);
+    prepare(run, Math.max(Math.ceil(nextBar / 8) * 8, run.join?.until || 0));
+    f.revision++;
+    say(verbs[kind] + ' · mesure ' + (at + 1));
+    render(true);
+  }
+  function dispose(run) {
+    if (!run?.flow) return;
+    clear(run);
+    cancelCloud(run);
+    run.flow.directive = null;
+    run.flow.revision++;
+  }
+  // The direct scene link may audition a fresh phrase before the first
+  // downbeat. Never load over a restored programme, draft or active deck.
+  let opening = null;
+  function previewOpening(first = false) {
+    const style = $('lcStyle').value;
+    if (
+      !Object.hasOwn(studies, style) ||
+      playing ||
+      starting ||
+      showRun ||
+      auto ||
+      pend ||
+      dirtyB ||
+      queuedB ||
+      ta.value !== live.code ||
+      editorSide ||
+      crates.inUse()
+    )
+      return;
+    if (!first && opening?.P !== live.P) return;
+    const run = create(style, +$('lcLength').value, randomSeed(), intention());
+    const entry = run.entries[0],
+      data = layout(score(run, entry, 0, false));
+    delete data.agentEntry;
+    commit(data);
+    opening = { run, P: live.P };
+    refreshStudio();
+    syncEditor(true);
+    render(true);
+    say('Aperçu · Autopilote pour lancer le set');
+  }
+  function launch() {
+    const existing = active();
+    if (existing?.active) {
+      takeControl('Code live');
+      return;
+    }
+    if (starting || scratch.on || scratch.replay) throw Error('Termine le décompte ou le démarrage en cours.');
+    if (showRun && !existing)
+      throw Error('Un autre set occupe les platines. Arrête son transport avant de choisir une niche.');
+    if (crates.inUse()) throw Error('Repasse les platines en mode Code avant le départ.');
+    if (ta.value !== live.code || dirtyB || pend || queuedB || auto || marks.some(m => m.change || m.changeB))
+      throw Error('Évalue le brouillon et attends les changements en file.');
+    let join = null;
+    if (playing) {
+      const time = agentPosition(),
+        side = masterSide(),
+        until = Math.ceil(Math.max(time + 2, nextBar) / 8) * 8;
+      join = { time, side, until, cross, low: consoleMix.map(d => d.low), filter: consoleMix.map(d => d.filter) };
+    }
+    const style = $('lcStyle').value;
+    if (!Object.hasOwn(studies, style)) throw Error('Choisis une niche.');
+    const bpm = playing ? live.P.bpm : studies[style].bpm;
+    if (!Number.isInteger(bpm) || bpm < 70 || bpm > 220)
+      throw Error('Le tempo doit être un entier entre 70 et 220 BPM.');
+    if (Math.abs(bpm / studies[style].bpm - 1) > 0.09)
+      throw Error('Tempo éloigné de la niche. Arrête puis relance pour partir à ' + studies[style].bpm + ' BPM.');
+    const primed =
+      !playing &&
+      opening?.P === live.P &&
+      opening.run.flow.style === style &&
+      opening.run.list.length === +$('lcLength').value &&
+      opening.run.flow.intent === intention();
+    const run =
+      existing ||
+      (primed ? opening.run : create(style, +$('lcLength').value, randomSeed(), intention(), bpm, join));
+    opening = null;
+    if (existing && !join) throw Error('Attends le démarrage du transport.');
+    if (existing) {
+      // Continue the dominant phrase or cue the next fresh
+      // title on the other side. Re-index only the bounded working list.
+      const resume = resumeSource(run);
+      join.continuing = !!resume.continue;
+      const first = Math.max(0, resume.index);
+      run.entries = run.entries.slice(first);
+      run.list.tracks = run.list.tracks.slice(first);
+      run.join = join;
+      run.list.bpm = bpm;
+      run.active = true;
+      clear(run);
+      while (run.entries.length < 4) append(run);
+      for (const [i, e] of run.entries.entries()) {
+        e.index = i;
+        e.side = (join.side + (join.continuing ? 0 : 1) + i) % 2;
+        e.recipe.bpm = bpm;
+        e.span = !i && join.continuing ? 0 : overlap(e);
+        e.start = i ? run.entries[i - 1].start + run.list.length - e.span : join.until - (resume.offset || 0);
+      }
+    }
+    endAudition();
+    scores = [null, null];
+    pickup.clear();
+    flxStrip.fill(null);
+    editTarget.value = 'auto';
+    ta.blur();
+    tb.blur();
+    showRun = run;
+    if (!playing) {
+      cross = 0;
+      consoleMix[0] = { ...newDeck(true), cue: consoleMix[0].cue };
+      consoleMix[1].on = false;
+      play();
+    } else prepare(run, join.until);
+    drawSetList();
+    refreshStudio();
+    syncEditor(true);
+    updateSetView(true);
+    render(true);
+    say(
+      join
+        ? 'Relais du code à la mesure ' + (join.until + 1)
+        : 'Set continu · clique dans le code pour le reprendre.'
+    );
+  }
+  function toggleAgent() {
+    try {
+      if (auto) return hand();
+      if ($('lcStyle').value === 'classic' && !showRun) {
+        if (editB()) throw Error('Le mode libre agit sur A.');
+        if (ta.value !== live.code || pend) throw Error('Évalue le brouillon avant le départ.');
+        setAuto(true);
+        if (!playing && !starting) play();
+        return;
+      }
+      launch();
+    } catch (e) {
+      say(e.message, true);
+      putText('lcStatus', e.message);
+    }
+  }
+  // Claude proposes a future theme only. The audio clock never awaits a network
+  // operation. No source text, filenames, controls or library data leave here.
+  let cloud = null;
+  function cancelCloud(run) {
+    const f = run.flow;
+    f.requests = 0;
+    f.remote?.abort();
+    f.remote = null;
+    f.message = '';
+  }
+  async function connect() {
+    const menu = $('lcModel');
+    $('lcConnect').disabled = true;
+    $('lcEnable').disabled = true;
+    cloud = null;
+    putText('lcCloudMsg', 'Recherche des modèles…');
+    try {
+      const { models, session } = await (await modelDesk.call('models', {}, 'models')).json();
+      const options = models.filter(m => /^claude-[\w.-]+$/.test(m.id));
+      if (!session || !options.length) throw Error('Aucun modèle disponible.');
+      menu.replaceChildren(...options.map(m => new Option(m.label, m.id)));
+      menu.value =
+        options.find(m => m.id === $('clModel').value)?.id ||
+        options.find(m => m.id.includes('haiku'))?.id ||
+        options[0].id;
+      cloud = { session };
+      $('lcEnable').disabled = !active()?.active;
+      putText(
+        'lcCloudMsg',
+        active()?.active
+          ? 'Prêt · choisis le nombre maximal de propositions.'
+          : 'Démarre le set avant de demander un thème.'
+      );
+    } catch (e) {
+      putText('lcCloudMsg', e.message);
+    } finally {
+      $('lcConnect').disabled = false;
+    }
+  }
+  async function requestTheme(run) {
+    const f = run.flow;
+    if (!f.requests || f.remote || !run.active || run !== showRun || !f.model) return;
+    const item = run.entries.find(e => e.start - nextBar >= 16 && !e.external && e.serial >= (f.remoteFrom || 0));
+    if (!item) return;
+    const abort = (f.remote = new AbortController()),
+      timeout = setTimeout(() => abort.abort(), 65000);
+    f.remoteFrom = item.serial + 1;
+    const r = item.recipe;
+    const spec = studies[f.style];
+    const outline = {
+      style: f.style,
+      seed: r.seed,
+      bpm: run.list.bpm,
+      root: r.root,
+      mode: r.mode,
+      energy: r.energy,
+      chords: r.chords,
+      hook: r.hook,
+      length: r.length
+    };
+    const prompt =
+      'Compose une partition originale pour Tripudium. ' +
+      spec.label +
+      '. ' +
+      spec.prompt +
+      ' Direction ' +
+      motions[f.intent] +
+      '. Développe le thème en conservant son identité rythmique. Propose des accords et une mélodie distincts. Renvoie uniquement un objet JSON conforme à cet exemple, même style, gamme, tempo et longueur. chords = 4 degrés entiers de 0 à 6, hook = 8 degrés entiers de -4 à 12 ou null, au moins deux notes. ' +
+      JSON.stringify(outline);
+    f.requests--;
+    f.message = 'Claude · proposition en cours';
+    if ($('lcDesk').open) cloudButtons();
+    try {
+      const response = await (
+        await modelDesk.call('score', { model: f.model, prompt, kind: 'track' }, f.session, abort.signal)
+      ).json();
+      if (!run.active || showRun !== run || abort.signal.aborted || f.remote !== abort) return;
+      const proposal = parseScore(response.text);
+      if (item.start - nextBar < 16 || !run.entries.includes(item)) throw Error('Réponse tardive');
+      if (
+        ['style', 'bpm', 'root', 'mode', 'length'].some(k => proposal[k] !== outline[k]) ||
+        !proposal.chords.every(n => n >= 0 && n <= 6) ||
+        !proposal.hook.every(n => n === null || (n >= -4 && n <= 12)) ||
+        JSON.stringify([r.chords, r.hook]) === JSON.stringify([proposal.chords, proposal.hook])
+      )
+        throw Error('Thème non conforme');
+      const recipe = checkRecipe({ ...r, hook: proposal.hook, chords: proposal.chords });
+      for (let q = 0; q < recipe.length / 8; q++) {
+        const P = compile(phraseCode(recipe, q));
+        if (P.v.length !== 8 || P.bpm !== run.list.bpm) throw Error('Partition invalide');
+      }
+      item.recipe = recipe;
+      item.external = true;
+      item.subject = recipe.hook.slice();
+      // Let the next phrases answer the commissioned motif until a new cycle begins.
+      for (const e of run.entries) {
+        if (e.serial <= item.serial) continue;
+        if (e.role === 0 || e.external) break;
+        e.subject = recipe.hook.slice();
+      }
+      if (Math.floor((f.nextSerial - 1) / 4) === Math.floor(item.serial / 4)) f.subject = recipe.hook.slice();
+      Object.assign(run.list.tracks[item.index], { hook: recipe.hook.slice(), chords: recipe.chords.slice() });
+      f.message = 'Claude · thème du titre ' + pad(item.serial + 1) + ' confirmé';
+      f.revision++;
+    } catch {
+      if (f.remote === abort) {
+        f.message = 'Claude indisponible ou hors cadre · agent local';
+        f.requests = 0;
+      }
+    } finally {
+      clearTimeout(timeout);
+      if (f.remote === abort) f.remote = null;
+      if (showRun === run) {
+        render(true);
+        if ($('lcDesk').open) cloudButtons();
+      }
+    }
+  }
+
+  let preview;
+  function showPanel(on) {
+    $('lcWork').toggleAttribute('data-score', on);
+    pressed('lcSwitch', on);
+    put('lcSwitch', on ? 'Code' : 'Partition');
+  }
+  // Show a real line of the already-compiled score being queued, without
+  // writing into the editable text before the scheduled downbeat.
+  function stageDraft(v, D) {
+    if (preview?.v === v && preview?.P === D.P) return;
+    preview = null;
+    const tag = v?.P?.liveInfo;
+    if (!tag) {
+      $('lcPatch').hidden = true;
+      return;
+    }
+    const plain = s => s.replace(/[\s|]+/g, ' ').trim();
+    const voices = v.P.v.filter(x => plain(D.P.v.find(y => y.name === x.name)?.raw || '') !== plain(x.raw));
+    const choices = voices.filter(x => tag.different.includes(x.name));
+    const lines = (choices.length ? choices : voices).map(x => plain(x.raw));
+    if (!lines.length) {
+      $('lcPatch').hidden = true;
+      return;
+    }
+    $('lcPatch').hidden = false;
+    put('lcTarget', '↳ ' + names[v.agentEntry.side] + ' · MES. ' + pad(tag.bar + 1, 3));
+    put('lcAction', tag.label);
+    preview = { v, P: D.P, lines, at: performance.now(), text: '' };
+  }
+  function drawDraft(now) {
+    if (!preview || !$('lcPatch').offsetWidth) return;
+    const { lines, at } = preview,
+      box = $('lcChange');
+    const tick = calm ? 0 : Math.max(0, (now - at) / 1000);
+    const span = Math.min(5, (8 * 240) / preview.v.P.bpm / Math.min(4, lines.length));
+    const i = Math.min(lines.length - 1, Math.floor(tick / span));
+    const line = lines[i],
+      progress = calm ? 1 : clamp((tick / span - i) * 1.28, 0, 1);
+    const n = Math.ceil(1 + line.length * progress),
+      text = line.slice(0, n);
+    if (preview.text === text) return;
+    preview.text = text;
+    put('lcChange', text);
+    box.title = line;
+    box.scrollLeft = calm ? 0 : box.scrollWidth;
+  }
+
+  let ready = false,
+    follow = true,
+    lastUI = '',
+    lastDeck = null,
+    lastBlock = null,
+    lastBeat = -1,
+    lastScroll = 0;
+  const put = (id, val) => {
+    const node = $(id);
+    if (node.textContent !== val) node.textContent = val;
+  };
+  function jump(name, manual = false) {
+    const block = rows.find(r => r.voice && r.name === name);
+    if (!block) return;
+    const area = editorSide ? tb : ta;
+    if (!manual && (area === document.activeElement || area.value !== editedDeck().code)) return;
+    const y = metrics.top + block.line * metrics.lh;
+    const aim = Math.max(0, y - area.clientHeight * 0.19);
+    if (manual || y < area.scrollTop + metrics.lh || y > area.scrollTop + area.clientHeight - metrics.lh * 3) {
+      area.scrollTo({ top: aim, left: 0, behavior: manual || calm ? 'instant' : 'smooth' });
+    }
+    const ln = rows.indexOf(block),
+      node = hl.querySelectorAll('.l')[ln];
+    if (node && !calm)
+      node.animate([{ background: '#88eed432' }, { background: 'transparent' }], { duration: 1800 });
+  }
+  function updateVoiceButtons(D, t) {
+    const box = $('lcKeys'),
+      v = D.P.v.slice(0, 16);
+    box.replaceChildren();
+    box.style.gridTemplateRows = 'repeat(' + Math.max(1, v.length) + ',minmax(0,1fr))';
+    for (const [i, k] of v.entries()) {
+      const b = document.createElement('button');
+      b.textContent = k.name;
+      b.title = 'Aller à ' + k.name;
+      b.style.setProperty('--voice', FAMILY_COLOR[FAMILY(k.kind)]);
+      b.toggleAttribute('data-rewritten', !!t?.changed?.includes(k.name));
+      b.onclick = () => {
+        lastScroll = performance.now() + 7000;
+        showPanel(false);
+        jump(k.name, true);
+      };
+      box.append(b);
+    }
+    lastBlock = null;
+  }
+  function render(force = false) {
+    if (!ready || !live) return;
+    const run = active(),
+      f = run?.flow,
+      D = editedDeck() || live,
+      tag = D.P.liveInfo;
+    const spec = studies[f?.style ?? $('lcStyle').value];
+    const state = !!run?.active,
+      style = f?.style ?? $('lcStyle').value;
+    const key = [
+      style,
+      !!run,
+      state,
+      playing,
+      auto,
+      editorSide,
+      tag?.serial,
+      tag?.bar,
+      f?.revision,
+      f?.message,
+      codeLook.style,
+      enlarged,
+      !!showRun
+    ].join('/');
+    if (!force && key === lastUI && lastDeck === D.P) return;
+    lastUI = key;
+    const changed = D.P !== lastDeck;
+    lastDeck = D.P;
+    $('editor').toggleAttribute('data-lc', !!run);
+    $('editor').toggleAttribute('data-writing', state);
+    $('auto').hidden = !!editorSide && !spec && !run;
+    pressed('auto', state || auto);
+    put('auto', state ? 'Manuel' : run ? 'Relancer' : auto ? 'Manuel' : 'Autopilote');
+    $('auto').title = state
+      ? 'Figer la phrase et rendre les platines · M'
+      : run
+        ? 'Reprendre sur la platine libre · Maj + M'
+        : 'Composer et mixer en continu dans la niche choisie';
+    $('auto').setAttribute(
+      'aria-label',
+      state ? 'Reprendre la main' : run ? 'Relancer l’autopilote' : 'Autopilote'
+    );
+    $('lcStyle').disabled = $('lcLength').disabled = !!run || auto;
+    $('lcDirection').disabled = !spec;
+    $('lcFocus').querySelector('span').textContent = enlarged === 'editor' ? 'Réduire' : 'Scène';
+    $('lcFocus').title = enlarged === 'editor' ? 'Retour à la surface' : 'Agrandir le code et la partition';
+    pressed('lcFocus', enlarged === 'editor');
+    pressed('lcRipple', codeLook.style === 'ripple' || (codeLook.style === 'auto' && state && !calm));
+    const name = spec?.label || 'Variation libre';
+    put(
+      'lcMode',
+      state
+        ? (D.origin?.external ? 'THÈME CLAUDE' : 'AGENT LOCAL') +
+            '   /   ' +
+            names[editorSide] +
+            '   ·   ' +
+            pad((tag?.serial ?? 0) + 1)
+        : run
+          ? 'MANUEL   /   ' + names[editorSide]
+          : spec
+            ? 'AUTOPILOTE   /   ' + names[editorSide]
+            : 'CODE   /   ' + names[editorSide]
+    );
+    put('lcName', name);
+    const target = run?.list.bpm ?? (playing ? live.P.bpm : (spec?.bpm ?? live.P.bpm));
+    put('lcSpeed', (target !== D.P.bpm ? 'Cible · ' : '') + target + ' BPM');
+    put('lcScale', keysList[D.P.root]?.toUpperCase() + '  ' + scaleName(D.P));
+    const activeInfo = state && run.entries.includes(D.origin) ? tag : null;
+    const sentence = activeInfo
+      ? activeInfo.label
+      : state
+        ? 'Relais en préparation'
+        : run
+          ? 'Manuel · Maj + M pour reprendre'
+          : spec
+            ? 'Autopilote · ' + spec.bpm + ' BPM'
+            : 'Variation du code A';
+    put('lcStatus', sentence);
+    $('lcStatus').title = activeInfo?.why || name;
+    put(
+      'lcPhrase',
+      activeInfo && D.origin?.recipe
+        ? sectionLabel(D.origin.recipe, activeInfo.part) +
+            ' · ' +
+            (activeInfo.age / 8 + 1) +
+            ' / ' +
+            D.origin.recipe.length / 8
+        : 'Partition · 8 mesures'
+    );
+    const queued = state
+      ? [...f.cache.values()].find(v => v.agentEntry?.side === editorSide) || [...f.cache.values()][0]
+      : null;
+    const nextCode = queued?.P?.liveInfo;
+    stageDraft(queued, D);
+    put(
+      'lcIntent',
+      activeInfo
+        ? activeInfo.label
+        : state
+          ? 'Relais en préparation'
+          : run
+            ? 'Main au DJ'
+            : spec
+              ? 'Set continu'
+              : 'Variation libre'
+    );
+    put(
+      'lcWhy',
+      activeInfo?.why ||
+        (state
+          ? 'Le son reste sur la platine dominante jusqu’au prochain relais.'
+          : run
+            ? 'Les phrases restent en boucle. Maj + M relance la suite.'
+            : spec
+              ? artDirection.portraits[style]?.thesis || spec.note
+              : 'L’autopilote historique réécrit le programme de A.')
+    );
+    const changes = activeInfo?.changed ?? [];
+    put(
+      'lcDelta',
+      f?.directive
+        ? verbs[f.directive.kind] + ' · mes. ' + (f.directive.at + 1)
+        : nextCode
+          ? 'Ensuite · ' + nextCode.label
+          : changes.length
+            ? 'Réécrit · ' + changes.join('  ')
+            : ''
+    );
+    put('lcNotice', f?.message || (state ? 'M · manuel   /   Maj + M · relance' : ''));
+    $('lcCues').hidden = !state;
+    for (const b of $('lcCues').children)
+      b.setAttribute('aria-pressed', String(f?.directive?.kind === b.dataset.lc));
+    if (changed || force) {
+      updateVoiceButtons(D, tag);
+      if (state && follow && performance.now() > lastScroll && tag && changed && editorVisible()) {
+        const v =
+          tag.different[0] ||
+          changes.find(n => D.P.v.findIndex(v => v.name === n) >= 4) ||
+          changes[0] ||
+          D.P.v[0]?.name;
+        requestAnimationFrame(() => {
+          if (run === active() && run.active && D.P === editedDeck()?.P && follow) jump(v);
+        });
+      }
+    }
+  }
+  function context2d(canvas) {
+    const w = canvas.clientWidth,
+      h = canvas.clientHeight,
+      px = Math.min(2, devicePixelRatio);
+    if (!w || !h) return;
+    if (canvas.width !== Math.round(w * px) || canvas.height !== Math.round(h * px)) {
+      canvas.width = Math.round(w * px);
+      canvas.height = Math.round(h * px);
+    }
+    const g = canvas.getContext('2d');
+    g.setTransform(px, 0, 0, px, 0, 0);
+    g.clearRect(0, 0, w, h);
+    return { g, w, h };
+  }
+  // A score view built from the very same resolved events as the instrument.
+  function plot(D, pos) {
+    const box = context2d($('lcNotes'));
+    if (!box) return;
+    const { g, w, h } = box,
+      P = D.P,
+      voices = P.v.slice(0, 16),
+      height = h / Math.max(1, voices.length);
+    const start = Math.floor(pos / 8) * 8,
+      slot = w / 8;
+    if (!lastBlock || lastBlock.P !== P || lastBlock.start !== start) {
+      const lines = voices.map(v => {
+        const steps = Array.from({ length: 8 }, (_, k) => rollNotes(v, P, start + k).E);
+        let lo = 128,
+          hi = 0;
+        for (const bar of steps)
+          for (const n of bar) {
+            lo = Math.min(lo, n.n);
+            hi = Math.max(hi, n.n);
+          }
+        return { steps, lo, span: Math.max(1, hi - lo) };
+      });
+      lastBlock = { P, start, lines };
+    }
+    for (let j = 0; j < 8; j++) {
+      if (j % 2 === 0) {
+        g.fillStyle = '#c9def907';
+        g.fillRect(slot * j, 0, slot, h);
+      }
+      g.fillStyle = j % 4 ? '#ffffff11' : '#ffffff26';
+      g.fillRect(slot * j, 0, 1, h);
+    }
+    const local = pos - start;
+    if (playing) {
+      g.fillStyle = '#b1f6e90c';
+      g.fillRect(Math.floor(local) * slot, 0, slot, h);
+    }
+    for (const [i, v] of voices.entries()) {
+      const { steps, lo, span } = lastBlock.lines[i];
+      const y = i * height,
+        b = Math.max(1, height - 9);
+      g.fillStyle = '#c4d6ec10';
+      g.fillRect(0, y + height - 1, w, 1);
+      g.fillStyle = FAMILY_COLOR[FAMILY(v.kind)];
+      const audibleVoice = !v.mute && audible(v.name, P, editorSide ? deckB.mix : mix);
+      const glow = playing
+        ? Math.exp(-(performance.now() - (voiceGlow.get(editorSide + v.name) ?? -1e9)) / 200)
+        : 0;
+      if (glow > 0.01) {
+        g.globalAlpha = 0.1 * glow;
+        g.fillRect(0, y, w, height);
+      }
+      $('lcKeys').children[i]?.classList.toggle('hot', glow > 0.38 && audibleVoice);
+      for (const [j, notes] of steps.entries()) {
+        for (const e of notes) {
+          const t = j + e.b,
+            ny = y + height * 0.5 + (span <= 1 ? 0 : (0.5 - (e.n - lo) / span) * b);
+          const on = playing && local >= t && local < t + Math.min(0.2, e.d);
+          g.globalAlpha = audibleVoice ? (on ? 1 : clamp(0.83 * (e.v ?? 1), 0.33, 0.85)) : 0.17;
+          g.fillRect(t * slot, ny - 1.6, clamp(e.d * slot - 0.7, 1.35, slot * 0.76), on ? 4.4 : 3.2);
+        }
+      }
+      g.globalAlpha = 1;
+    }
+    if (playing) {
+      g.fillStyle = '#ebffff';
+      g.fillRect(local * slot, 0, 1.5, h);
+    }
+  }
+  // Each family draws its own orbit. Accents expand the wave; silent
+  // instruments cannot drive the picture. Reduced motion keeps a still score.
+  function orbit(D, now, pos) {
+    const box = context2d($('lcOrbit'));
+    if (!box) return;
+    const { g, w, h } = box,
+      t = calm || !playing ? 0 : now * 0.00058;
+    const voices = D.P.v;
+    const amp = [0, 0, 0, 0];
+    if (t)
+      for (const v of voices) {
+        if (v.mute || !audible(v.name, D.P, editorSide ? deckB.mix : mix)) continue;
+        const ch = Object.keys(FAMILY_COLOR).indexOf(FAMILY(v.kind));
+        amp[ch] = Math.max(amp[ch], Math.exp(-(now - (voiceGlow.get(editorSide + v.name) ?? -1e9)) / 290));
+      }
+    const cx = w * 0.5,
+      cy = h * 0.51,
+      r = Math.min(h * 0.39, w * 0.25);
+    const fog = g.createRadialGradient(cx, cy, 0, cx, cy, r * 1.85);
+    fog.addColorStop(0, '#112928');
+    fog.addColorStop(0.5, '#0a21289a');
+    fog.addColorStop(1, '#0f141b00');
+    g.fillStyle = fog;
+    g.fillRect(0, 0, w, h);
+    g.lineWidth = 1;
+    for (let i = -8; i <= 8; i++) {
+      const a = cy + i * 13;
+      for (let j = -21; j <= 21; j++) {
+        g.fillStyle = '#cce7fe28';
+        g.fillRect(cx + j * 13, a, 1, 1);
+      }
+    }
+    g.globalCompositeOperation = 'lighter';
+    for (let j = 0; j < 26; j++) {
+      const k = j / 25,
+        family = j % 4,
+        s = amp[family],
+        phase = k * 3.6;
+      g.beginPath();
+      for (let i = 0; i <= 128; i++) {
+        const a = (i * Math.PI) / 64,
+          l = 1 + 0.12 * Math.sin(3 * a + t + phase) + 0.045 * Math.sin(7 * a - t * 2 + phase * 2) + s * 0.13;
+        const rr = r * l * (0.63 + 0.49 * k);
+        const x = rr * Math.cos(a),
+          y = rr * 0.64 * Math.sin(a) + Math.sin(2 * a - t + phase) * r * 0.14;
+        const p = cx + 1.42 * x + 0.23 * y,
+          q = cy + y - 0.17 * x;
+        if (i) g.lineTo(p, q);
+        else g.moveTo(p, q);
+      }
+      g.strokeStyle = family < 2 ? '#52e3fe' : '#c4fa83';
+      g.globalAlpha = 0.12 + k * 0.25 + 0.23 * s;
+      g.stroke();
+    }
+    g.globalCompositeOperation = 'source-over';
+    g.globalAlpha = 1;
+    g.font = '600 ' + clamp(Math.round(h * 0.13), 12, 25) + 'px Consolas,monospace';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.fillStyle = '#e7fff7';
+    g.fillText(pad(Math.floor(pos % 8) + 1) + '·' + (1 + Math.floor((pos % 1) * 4)), cx, cy);
+  }
+  let lastPaintTime = 0,
+    lastUITime = 0;
+  function frameView(now) {
+    if (!ready || !editorVisible() || !live) return;
+    const beat = playing ? Math.floor(atBeat) : 0;
+    if (beat !== lastBeat) {
+      lastBeat = beat;
+      for (const [i, b] of [...$('lcBeats').children].entries())
+        b.dataset.hit = !playing ? '' : i < beat % 32 ? 'past' : i === beat % 32 ? 'now' : '';
+      put('lcCount', playing ? pad(1 + Math.floor((beat % 32) / 4)) + ' / 08' : '8 mes.');
+    }
+    const D = editedDeck();
+    if (!D?.P) return;
+    if (lastDeck !== D.P || now - lastUITime > 110) {
+      lastUITime = now;
+      render();
+    }
+    if (now - lastPaintTime < (playing && !calm ? 40 : 180)) return;
+    lastPaintTime = now;
+    drawDraft(now);
+    if (!$('lcPanel').clientWidth) return;
+    const pos = playing ? Math.max(0, atBeat / 4 - (D.P.offset || 0)) : 0;
+    plot(D, pos);
+    orbit(D, now, pos);
+  }
+
+  function remember() {
+    try {
+      localStorage.setItem(
+        cfgKey,
+        JSON.stringify({ style: $('lcStyle').value, length: +$('lcLength').value, intent: intention() })
+      );
+    } catch {}
+  }
+  function cloudButtons() {
+    const run = active(),
+      f = run?.flow,
+      pending = !!(f?.remote || f?.requests);
+    $('lcDisable').hidden = !pending;
+    $('lcEnable').disabled = !cloud || !run?.active || pending;
+    $('lcConnect').disabled = pending;
+    $('lcModel').disabled = !cloud || pending;
+    $('lcLimit').disabled = pending;
+    if (f?.message) put('lcCloudMsg', f.message + (f.requests ? ' · ' + f.requests + ' appel(s) restant(s)' : ''));
+    else if (!run?.active) put('lcCloudMsg', 'Démarre le set pour inviter Claude.');
+    else if (cloud) put('lcCloudMsg', 'Prêt · choisis le nombre maximal de propositions.');
+  }
+  function init() {
+    const style = $('lcStyle'),
+      dir = $('lcDirection'),
+      len = $('lcLength');
+    fillGrouped(
+      style,
+      Object.entries(studies).map(([id, s]) => [id, s.label])
+    );
+    style.add(new Option('Libre · code A', 'classic'));
+    const query = new URLSearchParams(location.search).get('live');
+    let cfg = {};
+    try {
+      cfg = JSON.parse(localStorage.getItem(cfgKey)) || {};
+    } catch {}
+    style.value = Object.hasOwn(studies, query)
+      ? query
+      : Object.hasOwn(studies, cfg.style) || cfg.style === 'classic'
+        ? cfg.style
+        : fallback;
+    if ([64, 128, 256].includes(cfg.length)) len.value = String(cfg.length);
+    if (Object.hasOwn(motions, cfg.intent)) dir.value = cfg.intent;
+    for (let i = 0; i < 32; i++) $('lcBeats').append(document.createElement('i'));
+    for (const a of [ta, tb])
+      a.addEventListener('wheel', () => (lastScroll = performance.now() + 8000), { passive: true });
+    style.onchange = len.onchange = () => {
+      remember();
+      previewOpening();
+      render(true);
+    };
+    for (const a of [ta, tb])
+      a.addEventListener('focus', () => {
+        opening = null;
+      });
+    dir.onchange = () => {
+      remember();
+      const run = active();
+      if (!run) previewOpening();
+      if (run) {
+        run.flow.intent = intention();
+        clear(run);
+        if (run.active) prepare(run, Math.max(Math.ceil(nextBar / 8) * 8, run.join?.until || 0));
+      }
+      render(true);
+    };
+    $('lcSwitch').onclick = () => showPanel(!$('lcWork').hasAttribute('data-score'));
+    $('auto').onclick = toggleAgent;
+    $('lcFocus').onclick = () => {
+      maximize('editor');
+      render(true);
+    };
+    $('lcRipple').onclick = () => {
+      const on = codeLook.style === 'ripple' || (codeLook.style === 'auto' && active()?.active && !calm);
+      codeLook.style = on ? 'non' : 'ripple';
+      showRepl();
+      saveSoon();
+      render(true);
+    };
+    $('lcFollow').onclick = () => {
+      follow = !follow;
+      lastScroll = 0;
+      pressed('lcFollow', follow);
+      if (follow) jump(editedDeck()?.P.liveInfo?.different[0], true);
+    };
+    for (const b of $('lcCues').children) b.onclick = () => steer(b.dataset.lc);
+    $('lcAgent').onclick = () => {
+      const spec = studies[style.value];
+      put('lcDeskName', spec?.label || 'Variation libre');
+      put('lcThesis', artDirection.portraits[style.value]?.thesis || spec?.note || 'Variation du programme de A.');
+      $('lcDeskStop').hidden = !active();
+      cloudButtons();
+      $('lcDesk').showModal();
+    };
+    $('lcDeskStop').onclick = () => {
+      if (active()) {
+        takeControl('Fin du set continu');
+        stopSet();
+      }
+      $('lcDesk').close();
+      render(true);
+    };
+    $('lcSnapshot').onclick = () => {
+      const deck = editedDeck();
+      if (deck?.code)
+        download(
+          new Blob([deck.code], { type: 'text/plain;charset=utf-8' }),
+          'Tripudium-' + names[editorSide] + '-' + stamp() + '.txt'
+        );
+    };
+    $('lcConnect').onclick = async () => {
+      await connect();
+      if (cloud) cloudButtons();
+    };
+    $('lcEnable').onclick = () => {
+      const run = active(),
+        f = run?.flow;
+      if (!cloud || !run?.active || f.remote || f.requests) return;
+      f.model = $('lcModel').value;
+      f.session = cloud.session;
+      f.requests = +option('lcLimit', ['1', '4', '8'], '1');
+      requestTheme(run);
+      cloudButtons();
+    };
+    $('lcDisable').onclick = () => {
+      if (active()) cancelCloud(active());
+      put('lcCloudMsg', 'Agent local');
+      cloudButtons();
+      render(true);
+    };
+    ready = true;
+    if (
+      (query === '1' || Object.hasOwn(studies, query)) &&
+      !demoStyle &&
+      !document.querySelector('dialog[open]')
+    ) {
+      const i = boards.items.findIndex(b => b.rows.some(r => r.cells.some(c => c.id === 'editor')));
+      if (i !== -1) {
+        let fresh = false;
+        try {
+          fresh = canSave && !localStorage.getItem(SESSION_KEY);
+        } catch {}
+        switchBoard(i);
+        maximize('editor');
+        if (fresh) previewOpening(true);
+      }
+    }
+    render(true);
+  }
+  return { init, frameView, create, extend, score, commitPhrase, steer, dispose, launch, clear, prepare };
+})();
 
 boot();
 crates.init();
@@ -32368,4 +33947,5 @@ crates.init();
 daUI.init(daShowcase);
 hybrid.init();
 modelDesk.init();
+liveLab.init();
 </script></body></html>

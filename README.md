@@ -6,6 +6,17 @@ Le *tripudium* était une danse rituelle romaine où l’on frappait le sol du p
 
 Tripudium réunit un instrument de live coding et une régie VJ dans un seul fichier `index.html`. Le son est synthétisé avec Web Audio et les images sont calculées avec WebGL2. Le set fonctionne hors ligne, sans compilation. Pour transmettre les visuels directement à une autre application, utilise le [pont Windows](#envoi-direct-vers-resolume-et-obs).
 
+## Code live en continu
+
+[Ouvrir la scène de code](https://decarvalhoe.github.io/tripudium/?live=roDub), choisir une niche puis cliquer sur **Autopilote**. Le moteur local compose sur huit voix et assure les transitions entre A et B. Il garde un thème sur plusieurs titres, évalue les événements de chaque proposition et prépare le nouveau code avant le prochain départ. La lecture n’a pas de fin programmée.
+
+- Choisis **Récit**, **Espace** ou **Pression** et une durée de 64, 128 ou 256 mesures par titre. **Rappel**, **Aérer** et **Relance** dirigent la prochaine phrase disponible hors transition.
+- **Scène** juxtapose le code, les ondes et la partition. Sur petit écran, **Partition** permet d’alterner les vues. Clique sur une voix pour retrouver sa ligne.
+- **M**, un clic dans le code ou **BEAT SYNC** sur la FLX4 suspend l’agent en gardant le son. Hors du champ de saisie, **Maj + M** reprend le relais. **Agent → Quitter le set continu** libère les réglages.
+- L’option **Agent → Voir les modèles** utilise le pont Claude. Le DJ demande explicitement 1, 4 ou 8 propositions au maximum. Aucun appel payant au démarrage.
+
+[Guide du set continu et des commandes de scène](docs/composition.md#jouer-un-set-continu)
+
 ## Banques de morceaux locaux
 
 [Ouvrir les banques](https://decarvalhoe.github.io/tripudium/?banques=1) ou cliquer sur **Banques** dans la barre des surfaces (icône dossier sur petit écran, **Alt + L**). Le lecteur utilise les platines A et B et leurs sorties habituelles. Sur chaque platine on choisit un morceau stéréo ou le code live. Les banques de huit tranches de synthèse restent disponibles en mode Code.
@@ -324,7 +335,7 @@ Les six emplacements contiennent des arrangements modifiables. Le numéro de sc�
 
 - **Code live** conserve un brouillon par platine. **Mix** suit la platine dominante et garde la cible stable pendant la saisie. Choisis **A** ou **B** pour fixer la destination. **Évaluer** vérifie le code avant de le transmettre. En lecture, le changement tombe au début du prochain cycle de 1, 2, 4 ou 8 mesures. Un nouvel envoi valide remplace celui en attente. Les toutes dernières millisecondes du cycle sont déjà réservées par le moteur audio.
 - **Variation** prépare une modification dans le brouillon. La flèche de retour rappelle une version précédente. Pour repartir exactement de ce que l’on entend, ouvre le menu puis **Reprendre le code en cours**.
-- **Autopilote** écrit et joue ses variations. Un clic dans le code reprend la main. Les anciens morceaux Acide, Cobalt et Final restent disponibles dans le menu de session.
+- **Autopilote** compose en continu dans la niche choisie. Choisis **Libre · code A** pour varier le programme de A. Un clic dans le code reprend la main. Les anciens morceaux Acide, Cobalt et Final restent disponibles dans le menu de session.
 - **Tempo** se règle avec les boutons − et +, au clavier dans le nombre, ou en cliquant au rythme sur le libellé **BPM** au moins trois fois. Le changement évalue le brouillon en entier.
 - **Mixeur** agit immédiatement. M coupe une piste, S l’isole. Plusieurs solos peuvent coexister. Un double-clic sur un fader remet la piste à 0 dB. Le bouton de réinitialisation rétablit les pistes et laisse le master en place. Une voix préfixée par `_` doit être réactivée dans le code.
 - **Sauvegarder** remplace l’emplacement choisi avec le code, les niveaux des pistes, les mutes, les solos et les paramètres visuels de scène. Le master, la géométrie et les réglages de diffusion sont communs au set. Le menu à trois points d’une scène permet de rétablir son original.
@@ -435,6 +446,7 @@ texte "<net!8 glitch!8>" 0..1/8:up
 | `net` | Texte lisible sur un fond assombri |
 | `neon` | Halo qui respire avec le kick |
 | `onde` | Les lignes ondulent avec le grave et les médiums |
+| `ripple` | Chaque attaque dessine une onde à partir du signe joué |
 | `glitch` | Bandes décalées et couleurs séparées |
 | `pluie` | Les colonnes tombent |
 | `tunnel` | Le code tapisse un tunnel |
@@ -523,6 +535,8 @@ Les anciens sets sont acceptés. Un nouvel import restaure les phrases en boucle
 Les permissions audio et MIDI, les fenêtres publiques, les mires, l’enregistrement et la lecture ne se réactivent pas automatiquement au chargement. Rouvre les sorties et vérifie chaque liaison à la balance.
 
 ## Vérification du moteur
+
+`node tests/continu.cjs` vérifie toutes les niches, la fenêtre glissante du set, le code et ses notes, les passages A/B, l’aperçu avant le premier changement, les commandes MIDI simulées, la reprise du brouillon et les réponses Claude simulées.
 
 `node tests/banques.cjs` vérifie deux lecteurs locaux avec des signaux synthétiques, le fondu, le retour au code, le profil MIDI simulé et la réouverture d’un dossier de test dans Chrome. Aucun accès à une bibliothèque personnelle n’est nécessaire.
 

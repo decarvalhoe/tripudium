@@ -2,6 +2,27 @@
 
 Ce guide réunit les procédés relevés dans la documentation, les bibliothèques et les récits de musiciens autour de Strudel et TidalCycles, et leur équivalent dans Tripudium. Recherche du 13 décembre 2026.
 
+## Jouer un set continu
+
+1. Dans **Composition → Code live**, ouvre **Scène**. [București · deep dub](https://decarvalhoe.github.io/tripudium/?live=roDub) ouvre directement cette vue à 124 BPM. La page reste silencieuse jusqu’à ton départ. Pour retrouver la sélection mémorisée, utilise [la scène sans niche imposée](https://decarvalhoe.github.io/tripudium/?live=1).
+2. Sélectionne la niche, la direction musicale et la durée d’un titre. Essaie **128 mesures** pour laisser respirer les réponses et les transitions. Sauvegarde les programmes que tu veux garder. Au départ à froid, les deux platines vont recevoir des créations. Pendant une lecture de code, le tempo courant est conservé s’il reste à moins de 9 % du tempo de la niche. Termine d’abord un brouillon ou un set hybride en cours.
+3. Clique sur **Autopilote**. Toutes les huit mesures, l’agent compare des versions des voix, mesure les attaques et les hauteurs, évite les répétitions récentes et écarte les versions trop chargées. Le thème peut revenir sur les accords d’un autre titre. Toutes les quatre créations, un nouveau motif prend le relais. Les deux platines suivent les transitions prévues pour le style. Les titres continuent de se renouveler tant que le transport tourne.
+4. La ligne sous l’éditeur montre un extrait du code préparé avec la platine et la mesure d’entrée. La partition à droite suit les huit mesures du programme actif. Un trait de couleur repère une voix modifiée. Clique sur son nom pour atteindre le code. Désactive **Suivre** pour garder ta place. Sur petit écran, passe de **Code** à **Partition** pour voir les mêmes commandes.
+5. Essaie **Espace** pour ménager des silences, **Pression** pour renforcer les relances ou **Récit** pour faire voyager le thème. **Aérer**, **Rappel** et **Relance** demandent une intervention sur la prochaine phrase disponible. Pendant un passage A/B, la transition reste prioritaire. Les commandes **−**, **+** et **Avancer** restent disponibles dans la bande de mix.
+6. Un clic dans le code, **M** hors d’un champ de saisie ou **BEAT SYNC** te rend les deux platines. La lecture continue. Modifie et évalue une voix. Une fois la modification entendue, clique sur **Relancer** ou utilise **Maj + M** hors du champ de saisie. Quand le titre dominant est encore identifié, l’agent continue sur cette platine à la phrase suivante. Sinon, il introduit la suite sur l’autre platine.
+
+**Agent → Exporter la phrase** conserve le code joué par la platine affichée. Le plan JSON exporte la fenêtre courante de quatre titres. Pour garder toutes les nuances d’une interprétation, enregistre la sortie avec **REC**. Pour changer de niche, quitte le set continu dans **Agent** puis sélectionne la suivante. Arrête le transport avant un grand écart de tempo.
+
+### Thèmes proposés par Claude
+
+L’agent local maintient l’horloge et décide du mix. Une fois le pont local lancé et le set en cours, ouvre **Agent → Voir les modèles**, choisis le modèle et le nombre maximal d’appels, puis **Demander à Claude**. Le pont envoie la consigne de niche et la partition générée d’un futur titre. La banque audio, les manuscrits de l’éditeur et les réglages matériels restent sur la machine.
+
+Chaque proposition peut être facturée. Le plafond s’applique à chaque demande du DJ. Le moteur accepte seulement les accords et le motif d’une réponse compatible avec le style, la tonalité, le mode, la durée et le tempo. Il compile toutes les phrases du titre avant de l’intégrer. Une réponse à moins de seize mesures de l’entrée, une partition incorrecte ou une erreur du pont laissent le moteur local poursuivre le set. **Rester en local** ou une reprise manuelle annule les demandes restantes. Une requête déjà envoyée peut être facturée.
+
+### Ripple et la projection
+
+Dans le set continu, **Ripple** projette une onde sur chaque signe joué, selon la palette de la régie. Une préférence explicite dans les réglages VJ reste prioritaire. Utilise **Jamais** pour retirer le code de l’image. Pour écrire l’effet dans une partition, essaie `texte ripple .55`. Le bouton **Ripple** de la partition permet de basculer entre cet effet et la projection sans code. La partition de contrôle reste privée sur l’écran du DJ.
+
 ## Méthode
 
 1. **Prépare des repères.** Beaucoup de live codeurs n’improvisent pas depuis une page vide. Ils gardent un état abouti par morceau et improvisent autour. Les six scènes servent à cela.

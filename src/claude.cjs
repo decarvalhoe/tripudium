@@ -76,7 +76,7 @@ function scenarioFormat() {
   return { format: { type: 'json_schema', schema } };
 }
 function serve({ filename, workspace, root, indexPath, port = 17848 }) {
-  if (port !== 17848 && port !== 17849) throw error(400);
+  if (port !== 17848 && port !== 17849 && port !== 17850) throw error(400);
   const origin = 'http://127.0.0.1:' + port;
   const claude = client(credentials(filename), workspace);
   const nonce = randomBytes(24).toString('hex');
