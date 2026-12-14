@@ -5,7 +5,7 @@ const assert = require('node:assert/strict'),
   { pathToFileURL } = require('node:url');
 
 // Independent SMF decoder for the event types emitted by the arranger.
-function checkMidi(bytes, length, style) {
+function checkMidi(bytes, length, style, silent = []) {
   const b = Buffer.from(bytes);
   assert.equal(b.toString('ascii', 0, 4), 'MThd');
   assert.deepEqual([b.readUInt16BE(8), b.readUInt16BE(10), b.readUInt16BE(12)], [1, 9, 480]);
@@ -63,7 +63,8 @@ function checkMidi(bytes, length, style) {
       if (track === 3) assert.deepEqual([...pitches].sort(), [42, 44], 'sliced hats');
       if (track === 8) assert.deepEqual([...pitches], [46], 'open hat on a separate MIDI note');
     }
-    if (track) assert.ok(notes > 0);
+    // A track holds notes exactly when its strip plays somewhere in the score.
+    if (track) assert.equal(notes > 0, !silent[track - 1], style + ' track ' + track);
     else assert.equal(markers, length / 8);
   }
   assert.equal(cursor, b.length);
@@ -157,7 +158,13 @@ async function main() {
       );
       const bars = await p.evaluate(() => recipeFromControls().length);
       assert.ok([64, 128, 256].includes(bars));
-      checkMidi(midi, bars, style);
+      // A București title may rest a strip for its whole length. Read that from the score itself.
+      const silent = await p.evaluate(() => {
+        const song = arrangement(recipeFromControls());
+        return song.programs[0].v.map((_, i) => !song.programs.some(P => [0, 1, 2, 3, 4, 5, 6, 7].some(b => cyc(P.v[i], P, b).length)));
+      });
+      assert.ok(silent.filter(Boolean).length <= (style === 'roDub' ? 3 : 0), style + ' silent strips');
+      checkMidi(midi, bars, style, silent);
     }
     await p.selectOption('#songDemo', 'garage');
     const before = await p.evaluate(() => recipeFromControls());

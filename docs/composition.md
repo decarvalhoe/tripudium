@@ -11,6 +11,12 @@ Ce guide réunit les procédés relevés dans la documentation, les bibliothèqu
 5. Essaie **Espace** pour ménager des silences, **Pression** pour renforcer les relances ou **Récit** pour faire voyager le thème. **Aérer**, **Rappel** et **Relance** demandent une intervention sur la prochaine phrase disponible. Pendant un passage A/B, la transition reste prioritaire. Les commandes **−**, **+** et **Avancer** restent disponibles dans la bande de mix.
 6. Un clic dans le code, **M** hors d’un champ de saisie ou **BEAT SYNC** te rend les deux platines. La lecture continue. Modifie et évalue une voix. Une fois la modification entendue, clique sur **Relancer** ou utilise **Maj + M** hors du champ de saisie. Quand le titre dominant est encore identifié, l’agent continue sur cette platine à la phrase suivante. Sinon, il introduit la suite sur l’autre platine.
 
+### L’agent écoute les titres avant de les jouer
+
+Dès l’ouverture de la scène, l’agent rend hors ligne quatre mesures de chaque titre à venir, en silence, et en relève une empreinte : timbre, attaques par bande, harmonie. Pour chaque nouveau titre, il écoute aussi jusqu’à cinq autres candidats du même tirage et garde celui qui sonne le plus loin de ce qui vient d’être joué. La liste du set peut donc changer une fois, quelques secondes après l’apparition d’un titre. Le titre suivant, déjà posé sur la platine silencieuse, ne change jamais une fois le set lancé, pas plus qu’un thème commandé à Claude ou un titre à moins de seize mesures de son entrée.
+
+Tout se passe dans la page, sans réseau. Si l’écoute n’a pas fini à temps, le titre choisi sur le papier joue tel quel. Cela vaut pour les 45 niches. À București, la même écoute règle aussi le niveau du titre et la place de chaque piste face au kick : voir [le document de la niche](rominimal.md#niveaux-réglés-par-mesure).
+
 **Agent → Exporter la phrase** conserve le code joué par la platine affichée. Le plan JSON exporte la fenêtre courante de quatre titres. Pour garder toutes les nuances d’une interprétation, enregistre la sortie avec **REC**. Pour changer de niche, quitte le set continu dans **Agent** puis sélectionne la suivante. Arrête le transport avant un grand écart de tempo.
 
 ### Thèmes proposés par Claude
@@ -60,6 +66,14 @@ Dans le set continu, **Ripple** projette une onde sur chaque signe joué, selon 
 | Glisser une 303 | `bend "0 0 7 0"` | En demi-tons, un motif à part |
 | Découper un sample | `hat "0 3 <5 7> 2" chop 8 fit 1` | Après chargement du son dans la tranche. Le motif donne les numéros de tranche |
 | Jouer de l’image | `texte glitch 0..1/8:up` | Le code se déchire jusqu’à la reprise |
+| Changer de salle | `space bois` | `studio`, `bois`, `plaque`, `ressort`, `cave`. En tête de programme |
+| Poser une matière de fond | `grain vinyle .4` | `vinyle`, `bande`, `piece`, `pluie`, `atelier`. Retirer la ligne la coupe net |
+| Réchauffer la batterie | `heat .3` | Une copie saturée du bus batterie |
+| Laisser dériver les oscillateurs | `drift .3` | Le kick reste accordé |
+| Creuser la basse sous le kick | `bass "~ 0 ~ 0" dip .6` | Indépendant du creux commun `duck` |
+| Varier chaque frappe | `rim "x(5,16)" sound tok vary .8` | Hauteur, durée, brillance et place |
+| Faire respirer le placement | `hat "x*16" sway 6` | En millisecondes. Les pistes qui le portent bougent ensemble |
+| Salir comme un vieux sampler | `clap "~ x" crush .3` | La queue du son tombe sur moins de bits |
 | Construire un morceau | `form "<A!8 B!8>"` avec `in B` | 26 sections au plus |
 
 Les transformations s’appliquent dans l’ordre écrit. `off 1/8 2 every 4 rev` inverse aussi la copie. `every 4 rev off 1/8 2` copie la version inversée. `chance`, `arp`, `strum`, `mask` et `in` agissent toujours à la fin. `fast`, `slow` et `late` gardent leur comportement d’origine.
