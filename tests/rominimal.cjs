@@ -292,14 +292,14 @@ async function main() {
       const plan = { bpm: 124, length: 64, tracks: studies.roDub.plan(8, 4321, 'wave').slice(0, 2) },
         entry = setTimeline(plan, 0, 0)[0];
       writeSetPhrase(entry, 0);
-      await hearTitle(entry.recipe);
+      await hearTitle(entry.recipe, null);
       await new Promise(next => setTimeout(next, 0));
       ok(Number.isFinite(entry.heard) && entry.tilt?.length === 8 && writeSetPhrase(entry, 24).mix.kick.db === entry.level, 'written set heard');
       // A title already on air keeps the mix it started with. The listening is already in memory, so
       // its answer arrives before the page draws another frame.
       const air = setTimeline(plan, 0, 0)[1],
         was = [playing, showRun, nextBar];
-      await hearTitle(air.recipe);
+      await hearTitle(air.recipe, null);
       playing = true;
       showRun = { entries: [air] };
       nextBar = air.start + 5;
