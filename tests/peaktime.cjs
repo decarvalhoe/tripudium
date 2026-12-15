@@ -93,6 +93,8 @@ async function main() {
           ok(id.cast[i] === '-' || studioTones.options(kind).includes(id.cast[i]), 'cast ' + kind + ' ' + id.cast[i]);
         ok(SC[id.mode] && SPACES[id.space], 'mode and room');
         ok(id.low !== 'seul' || id.kick === 'ram', 'a long kick stands in for the bass');
+        ok(id.signSound !== 'alarm' && id.skinSound !== 'clink', 'unpitched effects kept for manual use');
+        ok(id.motifSound === '-' || id.motifSound !== id.signSound, 'two different attacks');
         ok(id.motif !== 'none' || id.sign !== 'none', 'one voice between the drums');
         // Something sits between 1.2 and 4.5 kHz: a clap, a snare or an upper percussion.
         const upper = v => TIMBRES[v]?.[1] >= 1200 && TIMBRES[v]?.[1] <= 4500;
@@ -156,6 +158,14 @@ async function main() {
                 const row = L.rows[b],
                   kicks = steps(kick, P, b),
                   low = steps(bass, P, b);
+                const [call, answer] = P.v.slice(4, 6).map(v => cyc(v, P, b));
+                ok(!call.length || !answer.length, 'competing lead and chord ' + r.seed);
+                const root = r.chords[b >> 1], chord = [root, root + 2, root + 4].map(d => scalePitch(P.scale, d) % 12);
+                for (const [i, line] of [call, answer].entries()) for (const note of line) {
+                  const key = midi(note.v, P, P.v[4 + i], 0), interval = (key - P.root) % 12;
+                  ok(key >= 43 && key <= 76 && chord.includes(interval), 'register or chord ' + r.seed + '/' + b + ' ' + key);
+                  if (!id.follow) ok(![1, 6, 11].includes(interval), 'unresolved clash over pedal ' + r.seed);
+                }
                 // No bass without its kick, no kick in a break unless the build brings it back.
                 if (!row.kick && !(id.form.build === 'kicks' && L.build >= 0 && part === 4)) ok(kicks.filter(t => t < 12).length === 0, 'kick in a silence ' + r.seed + ' p' + p + ' b' + b);
                 if (row.kick) ok([0, 4, 8, 12].every(t => kicks.includes(t)), 'four on the floor');
