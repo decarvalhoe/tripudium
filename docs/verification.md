@@ -49,7 +49,8 @@ Le relais de break est couvert par `set.cjs` et `balance.cjs`, y compris lorsque
 | `continu.cjs` | Set continu sur toutes les niches : fenêtre glissante, code et notes, passages A/B, commandes MIDI et réponses de modèle simulées |
 | `rominimal.cjs` | București : langage, salles, matières, intentions, partitions, équilibre, mémoire du set |
 | `peaktime.cjs` | Peak time, instruments, forme, grave, hauteur réelle des notes, alternance des voix, breaks et mix |
-| `timbres.cjs` | Les 77 instruments rendus un par un, répétitions entre titres voisins, changement en lecture, repli sur la synthèse |
+| `identites.cjs` | Distribution de 360 titres, retour du thème, reprise manuelle et séparation des préécoutes live et écrites |
+| `timbres.cjs` | Les 86 instruments rendus un par un, répétitions entre titres voisins, changement en lecture, repli sur la synthèse |
 | `ensemble.cjs` | Les huit pistes de chaque étude rendues séparément, avant effets et master. Une crête suffit à repérer une piste muette |
 | `studies.cjs` | Une étude de ville : démo, isolation de la session, sept largeurs d’écran, parcours long. `node tests/studies.cjs ldnSoul - london.wav london.json` écrit aussi le rendu et le plan |
 | `previews.cjs` | Les plans enregistrés correspondent aux liens d’écoute publics |
@@ -119,6 +120,7 @@ Les outils de `outils/` rendent la musique hors ligne avec le planificateur, les
 | `ecoute.cjs` | Ce que l’agent entend avant de jouer, niche par niche |
 | `disques.cjs` | Mesure des disques de référence sur ton poste, sans rien envoyer. Demande ffmpeg |
 | `timbres.cjs` | Niveau, centre spectral et durée de chaque instrument |
+| `identites.cjs` | Compare les instruments écrits, le rythme, les intervalles et les notes exposées sur [45 niches](identites.md) |
 | `contraste.cjs` | Compare la variété de deux versions de la page |
 | `memoire.cjs` | Confronte la mémoire du set aux distances mesurées |
 

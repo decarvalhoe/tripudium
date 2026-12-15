@@ -21,7 +21,7 @@ Tu écris la musique en code, deux platines la mixent, et le même programme dev
 Le studio s’ouvre dans le navigateur, sans compte ni installation. Il continue de jouer hors ligne.
 
 <p align="center">
-  <b>45 niches</b> de 88 à 212 BPM · <b>77 instruments</b> · <b>2 platines</b> et 16 tranches<br>
+  <b>45 niches</b> de 88 à 212 BPM · <b>86 instruments</b> · <b>2 platines</b> et 16 tranches<br>
   <b>8 générateurs</b> d’images · <b>1 fichier</b> de 4,7 Mo, rien à compiler
 </p>
 
@@ -237,7 +237,8 @@ Les tests demandent Node.js 22 et Chrome. [Vérifier Tripudium](docs/verificatio
 | --- | --- |
 | [Manuel](docs/manuel.md) | Toutes les commandes, surface par surface |
 | [Composer en live coding](docs/composition.md) | Le langage, les techniques, le set continu, les modèles |
-| [Choisir le son d’un titre](docs/timbres.md) | Les 77 instruments et la commande `sound` |
+| [Identité des morceaux](docs/identites.md) | Solistes, réponses, mémoire du thème et relevé par niche |
+| [Choisir le son d’un titre](docs/timbres.md) | Les 86 instruments et la commande `sound` |
 | [Mixer des disques et des créations](docs/mix-automatique.md) | Le set hybride et les gestes de mix automatiques |
 | [Direction mélodique et harmonique](docs/harmonie.md) | Essais par niche, accords, échos, phrasé du thème et vérifications sur 45 styles |
 | [Mixage et master](docs/mix-master.md) | Préécoute, relais de basse, profils Pur, Live et Club, bancs de mesure |
