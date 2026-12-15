@@ -239,6 +239,7 @@ Les tests demandent Node.js 22 et Chrome. [Vérifier Tripudium](docs/verificatio
 | [Composer en live coding](docs/composition.md) | Le langage, les techniques, le set continu, les modèles |
 | [Choisir le son d’un titre](docs/timbres.md) | Les 77 instruments et la commande `sound` |
 | [Mixer des disques et des créations](docs/mix-automatique.md) | Le set hybride et les gestes de mix automatiques |
+| [Direction mélodique et harmonique](docs/harmonie.md) | Essais par niche, accords, échos, phrasé du thème et vérifications sur 45 styles |
 | [Mixage et master](docs/mix-master.md) | Préécoute, relais de basse, profils Pur, Live et Club, bancs de mesure |
 | [București](docs/rominimal.md) · [Peak time](docs/peaktime.md) | Recherche, mesures et limites des deux niches de fond |
 | [Techno et psytrance](docs/techno-psytrance.md) · [Scènes de ville](NICHES.md) | Les règles de chaque niche et leurs sources |

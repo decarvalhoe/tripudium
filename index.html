@@ -22728,6 +22728,274 @@ function drawSteps(roll, pool, n) {
   while (out.length < n && left.length) out.push(left.splice(roll(left.length), 1)[0]);
   return out.sort((a, b) => a - b);
 }
+// Harmonic writing for original, generated parts only. A degree is relative to
+// the current chord. "land" gives the preferred resting points, in order.
+// "reach" is the comfortable jump in semitones, not a hard quantisation limit.
+// "edge" is the weight retained by a modal rub (1 = insist on resolution).
+const harmonicDirector = (() => {
+  const rule = (land, reach, edge, cue) => ({ land, reach, edge, cue });
+  const profiles = {
+    ldnSoul: rule([2, 6, 4, 1], 5, .72, 'La voix rejoint la tierce ou la septième du Rhodes.'),
+    parisCut: rule([2, 4, 6], 5, .85, 'Répondre aux accords coupés par une tierce chantée.'),
+    berlinArc: rule([0, 4, 6], 4, .56, 'Laisser résonner une quinte commune dans le dub.'),
+    bristolRoll: rule([2, 4, 0], 5, .92, 'Ramener le cuivre par degrés conjoints après un saut.'),
+    croydon: rule([4, 0, 3], 7, .73, 'Espacer la cloche au-dessus des deux graves.'),
+    gauteng: rule([2, 4, 1, 6], 5, .85, 'Poser le roseau sur le piano et libérer le grave.'),
+    sanJuan: rule([0, 2, 4], 5, .88, 'Répondre aux cuivres avec une fin de phrase courte.'),
+    vienna: rule([6, 2, 4, 1], 4, .65, 'Lier les couleurs de septième à la voix aérienne.'),
+    detroit: rule([4, 2, 6, 0], 7, .68, 'Garder une note pivot entre la FM et les accords.'),
+    nyDub: rule([2, 6, 4], 5, .78, 'Poser les cuivres sur les anticipations du piano.'),
+    roDub: rule([4, 0, 6], 4, .75, 'Répondre au dub par un court motif de bois.'),
+    acidTek: rule([0, 4], 7, .48, 'Garder la tonique sous les glissés de la 303.'),
+    hardgroove: rule([2, 4, 6], 5, .79, 'Cuivres syncopés sur les tierces et les septièmes.'),
+    hypnotic: rule([4, 0], 3, .68, 'Déplacer une note autour de la quinte tenue.'),
+    minimalTek: rule([0, 2, 4], 4, .84, 'Développer une cellule courte dans un registre étroit.'),
+    peakTek: rule([0, 4, 2], 5, 1, 'Faire alterner le signal et l’accord sur une seule triade.'),
+    melodicTek: rule([2, 4, 0, 6], 5, .94, 'Chanter la tierce, garder les notes communes des nappes.'),
+    schranz: rule([0, 4], 5, .52, 'Conserver les impacts sur la pédale et sa quinte.'),
+    brumTek: rule([3, 4, 0], 4, .54, 'Faire glisser la quarte vers la quinte.'),
+    hardTek: rule([4, 0, 2], 7, .84, 'Ancrer les réponses du lead sur les accords découpés.'),
+    brokenTek: rule([6, 2, 0], 5, .76, 'Laisser la voix suspendue sur le contretemps.'),
+    ebmTek: rule([0, 4], 5, .95, 'Tenir le chant grave à distance des frottements de basse.'),
+    deepTek: rule([2, 6, 4], 4, .75, 'Relier les frappes boisées aux accords de dub.'),
+    neoRave: rule([4, 2, 0], 7, .94, 'Préparer la retombée des sauts de rave sur la triade.'),
+    bleepTek: rule([0, 4, 1], 9, .58, 'Faire revenir le bip aigu au-dessus de la pédale.'),
+    techSoul: rule([6, 2, 1, 4], 5, .73, 'Garder la neuvième en haut des accords de clavier.'),
+    gabberTek: rule([0, 4, 2], 7, .91, 'Un signal franc qui retombe sur la fondamentale.'),
+    goaTrance: rule([0, 2, 4], 6, .46, 'Conserver la seconde orientale en passage vers la tonique.'),
+    fullOn: rule([2, 4, 0], 7, .84, 'Caler la réponse du lead sur le retour de la basse.'),
+    progPsy: rule([4, 2, 0], 4, .81, 'Déplacer le pincé autour des notes communes de la nappe.'),
+    offbeatPsy: rule([0, 2, 4], 5, .86, 'Résoudre la voix entre deux basses à contretemps.'),
+    twilightPsy: rule([4, 0, 2], 6, .51, 'Limiter la tension aux relances de fin de cellule.'),
+    forestPsy: rule([3, 0, 4], 4, .34, 'Laisser les secondes dans l’aigu, espacer les bois.'),
+    darkPsy: rule([0, 3, 4], 5, .4, 'Tenir le bourdon grave, déplacer la tension au-dessus.'),
+    hiTechPsy: rule([0, 4, 2], 7, .54, 'Ramener les éclats rapides sur un axe de quinte.'),
+    psycore: rule([4, 3, 0], 6, .33, 'Écarter les voix serrées du grave sans perdre leur tension.'),
+    zenonPsy: rule([6, 0, 2], 5, .63, 'Faire rebondir le clavinet sur la septième.'),
+    suomiPsy: rule([2, 6, 0], 7, .57, 'Déformer le contour du cuivre puis retrouver la tierce.'),
+    psychill: rule([2, 6, 4, 1], 4, .93, 'Guider le souffle d’une nappe à l’autre par petits pas.'),
+    psyBreaks: rule([0, 2, 4], 6, .66, 'Raccrocher les syncopes du lead au centre tonal.'),
+    nitzhonot: rule([2, 0, 4], 5, .69, 'Appuyer la tierce après les broderies modales.'),
+    tribalPsy: rule([4, 0, 3], 5, .64, 'Répondre aux triolets sur une quinte ouverte.'),
+    rawTrance: rule([0, 4, 2], 6, .72, 'Relier les doubles croches autour d’une note pivot.'),
+    upliftPsy: rule([2, 4, 0], 5, .98, 'Préparer la résolution du chant avant le retour.'),
+    psyTek: rule([0, 4], 4, .59, 'Garder un point fixe contre les cycles décalés.')
+  };
+  const mod = (n, m) => ((n % m) + m) % m;
+  const gap = (n, m) => Math.abs(mod(n - m + 6, 12) - 6);
+  const rub = (n, m) => Math.abs(gap(n, m) - 1) < .4;
+  const pedal = r => r.style === 'peakTek' ? !peakCraft.identity(r.seed).follow :
+    niches[r.style] && !niches[r.style].bass.follow;
+
+  // Work in the actual instrument register. Rotate scale degrees, keep doubled
+  // octaves apart and charge the return to the first chord as well as the way out.
+  function voicings(r, harm) {
+    const scale = SC[r.mode], size = scale.length, profile = profiles[r.style];
+    const base = register0({ kind: harm.name }) + pc(r.root);
+    const pitch = d => base + scalePitch(scale, d);
+    const fixed = pedal(r);
+    let paths;
+    for (const [i, root] of r.chords.entries()) {
+      const tones = harm.tones.map(t => t + root);
+      // Over a static sub, a moving triad can sit a semitone away for two
+      // entire bars. Substitute a common tone in the upper structure. Modal
+      // clusters keep their notes, spread above the low register instead.
+      if (fixed && profile.edge > .5) {
+        for (let j = 0; j < tones.length; j++) {
+          const d = tones[j];
+          if (!rub(pitch(d), base)) continue;
+          const pick = [0, root + 2, root + 4, root + 6, root + 3, 4]
+            .filter(v => !rub(pitch(v), base) && !tones.some(t => mod(t - v, size) === 0))
+            .sort((a, b) => gap(pitch(a), pitch(d)) - gap(pitch(b), pitch(d)))[0];
+          if (pick != null) tones[j] = pick;
+        }
+      }
+      const options = [];
+      for (const bottom of tones) {
+        const start = register(scale, bottom, harm.low - 3 - base);
+        const row = [];
+        for (const d of tones) {
+          let n = start + mod(d - start, size);
+          while (row.includes(n)) n += size;
+          row.push(n);
+        }
+        row.sort((a, b) => a - b);
+        for (const shift of [0, size]) {
+          const degrees = row.map(v => v + shift), notes = degrees.map(pitch);
+          if (notes.at(-1) > 81 && shift) continue;
+          let local = .22 * (notes[0] - harm.low - 3) ** 2;
+          for (let j = 0; j < notes.length; j++) {
+            const n = notes[j];
+            if (j && n - notes[j - 1] <= 2) local += n < 60 ? 22 : 3;
+            if (fixed && rub(n, base)) local += Math.max(0, 65 - n) * 3;
+            if (harm.tones.includes(8) && mod(degrees[j] - root - 8, size) === 0 && j < 2) local += 24;
+          }
+          const effort = other => notes.reduce((s, n, j) => s + (n - other[j]) ** 2, 0);
+          let best;
+          for (const p of paths || [null]) {
+            const cost = local + (p ? p.cost + effort(p.notes) : 0) +
+              (p && i === r.chords.length - 1 ? .75 * effort(p.first) : 0);
+            if (!best || cost < best.cost)
+              best = { notes, cost, first: p?.first ?? notes, rows: [...(p?.rows ?? []), degrees] };
+          }
+          options.push(best);
+        }
+      }
+      paths = options;
+    }
+    return paths.sort((a, b) => a.cost - b.cost)[0].rows;
+  }
+
+  // One path per possible last note. A passing note that resolves by step
+  // costs less than the same note abandoned on an accent. Preserve the
+  // direction of the hook and its repeated notes, including displaced accents.
+  function singer(r, kind, home, backing = []) {
+    const profile = profiles[r.style], scale = SC[r.mode], size = scale.length;
+    const base = register0({ kind }) + pc(r.root), fixed = pedal(r);
+    const peak = r.style === 'peakTek';
+    const low = peak ? (kind === 'acid' ? 43 : 55) : Math.max(41, home - 7);
+    const high = peak ? (kind === 'acid' ? 64 : 76) : Math.min(88, home + 14);
+    const keys = [];
+    for (let d = register(scale, 0, low - base) - size; ; d++) {
+      const n = base + scalePitch(scale, d);
+      if (n > high) break;
+      if (n >= low) keys.push({ n, d });
+    }
+    let last = null, lastBar = -10;
+    return (bar, pairs, gate) => {
+      if (!pairs.length || pairs.some(([, d]) => !Number.isInteger(d))) return pairs;
+      const root = r.chords[bar >> 1];
+      const bass = base + scalePitch(scale, fixed ? 0 : root);
+      let paths = bar - lastBar <= 1 && last ? [last] : [];
+      for (const [i, [t, degree]] of pairs.entries()) {
+        const start = bar + t / 16, end = bar + Math.min(t + gate, pairs[i + 1]?.[0] ?? 16) / 16;
+        const support = backing.filter(y => y.t < end - .012 && y.end > start + .012);
+        const original = base + scalePitch(scale, degree);
+        const closing = i === pairs.length - 1, accent = !i || t % 4 === 0 || closing;
+        const options = [];
+        for (const { n, d } of keys) {
+          const target = profile.land.findIndex(k => mod(d - root - k, size) === 0);
+          if (peak && (target < 0 || (fixed && [1, 6].includes(gap(n, base))))) continue;
+          const shift = Math.abs(n - original), distance = gap(n, original);
+          if (!peak && distance > 4 && shift > 5) continue;
+          const friction = support.some(y => rub(n, y.n)) || (fixed && rub(n, bass));
+          const tense = friction || (target < 0 && rub(n, bass));
+          const weight = closing ? (bar >= 4 ? 3.8 : 2.4) : accent ? 2 : .22;
+          let cost = .38 * distance + .085 * shift + .054 * Math.abs(n - home - 3);
+          cost += weight * (target < 0 ? profile.edge : target * .085);
+          if (friction) cost += profile.edge * (accent || gate >= 3 ? 4.8 : .45);
+          if (support.some(y => Math.abs(y.n - n) < .4)) cost += .75;
+          if (distance && !accent) cost += .55;
+          let best;
+          for (const prior of paths.length ? paths : [null]) {
+            let total = cost;
+            if (prior) {
+              const step = n - prior.n, jump = Math.abs(step);
+              const want = original - prior.original;
+              total += prior.cost + .33 * Math.max(0, jump - profile.reach) ** 2;
+              if (i) {
+                if (step * want < 0) total += 1.45;
+                if (Boolean(step) !== Boolean(want)) total += want ? 1.8 : 2.4;
+                if (prior.tense && (!jump || jump > 3 || tense)) total += profile.edge * 2.1;
+                if (Math.abs(prior.step) > profile.reach && step * prior.step > 0) total += 1.3;
+              }
+            }
+            if (!best || total < best.cost) best = {
+              n, d, tense, original, step: prior ? n - prior.n : 0, cost: total, prior
+            };
+          }
+          options.push(best);
+        }
+        if (!options.length) return pairs;
+        paths = options;
+      }
+      let chosen = paths.reduce((a, b) => b.cost < a.cost ? b : a);
+      last = { ...chosen, cost: 0, prior: null };
+      lastBar = bar;
+      const result = pairs.slice();
+      for (let i = pairs.length - 1; i >= 0; i--, chosen = chosen.prior)
+        result[i] = [pairs[i][0], chosen.d];
+      return result;
+    };
+  }
+
+  // Score the compiled events (including octave, tuning, feel, masks and
+  // changes made by the live language). Do not retain event arrays in history.
+  function listen(P, lines, style, chords) {
+    const profile = profiles[style], peak = style === 'peakTek';
+    if (!profile) return null;
+    const voice = peak ? P.v[5] : P.v.find(v => v.kind === artDirection.portraits[style].voice);
+    const theme = lines[voice?.name] || [], bass = lines[P.v[3].name] || [];
+    const backing = P.v.slice(4).flatMap(v => v === voice ? [] : lines[v.name] || []);
+    let rubs = 0, resolved = 0, jumps = 0, contacts = 0, ties = 0, harmonic = 0;
+    const support = bass.concat(backing);
+    for (const [i, x] of theme.entries()) {
+      const y = theme[i + 1], z = theme[i - 1];
+      const hasNext = y && y.t > x.t && y.t - x.t < .38;
+      const exposed = x.end - x.t >= .12 || Math.abs(x.t * 4 - Math.round(x.t * 4)) < .07;
+      if (z && x.t > z.t && x.t - z.t <= 1 && Math.abs(z.n - x.n) > profile.reach + 2) jumps++;
+      let clash = false, doubled = false, heard = false;
+      for (const q of support) {
+        if (Math.min(q.end, x.end) - Math.max(q.t, x.t) < .035) continue;
+        heard = true;
+        if (Math.abs(q.n - x.n) < .4) doubled = true;
+        if (rub(x.n, q.n)) {
+          const step = hasNext && Math.abs(y.n - x.n);
+          if (step && step <= 3 && !rub(y.n, q.n)) resolved++;
+          else clash = true;
+        }
+      }
+      if (heard) contacts++;
+      if (clash) rubs += exposed ? 1 : .32;
+      if (doubled && exposed) ties++;
+    }
+    for (const x of backing) {
+      if (x.end - x.t >= .125 && bass.some(y => rub(y.n, x.n) &&
+          Math.min(y.end, x.end) - Math.max(y.t, x.t) >= .05)) harmonic++;
+    }
+    return {
+      voice: voice?.name, chords: chords.slice(), count: theme.length, first: theme[0]?.n,
+      last: theme.at(-1)?.n, rubs, resolved, jumps, contacts, ties, harmonic,
+      cost: (profile.edge * 5 * rubs + .8 * ties) / (contacts + 4) +
+        2.4 * jumps / (theme.length + 3) + profile.edge * 2 * harmonic / (backing.length + 4)
+    };
+  }
+  function rank(style, current, before) {
+    if (!current?.count) return current?.cost ?? 0;
+    const leap = Math.abs(current.first - before?.last);
+    const join = Number.isFinite(leap) ? Math.min(1, .11 * Math.max(0, leap - profiles[style].reach)) : 0;
+    return current.cost + join;
+  }
+  function peakFits(r, P, lines, source) {
+    const fixed = pedal(r);
+    for (const i of [4, 5]) {
+      const name = P.v[i].name, allowed = new Set(source[name].map(x => Math.floor(x.t)));
+      for (const { t, n } of lines[name] || []) {
+        const bar = Math.floor(t), d = r.chords[bar >> 1];
+        if (!allowed.has(bar) || n < 43 || n > 76) return false;
+        if (![0, 2, 4].some(k => gap(n, P.root + scalePitch(P.scale, d + k)) < .4)) return false;
+        if (fixed && [1, 6].includes(gap(n, P.root))) return false;
+      }
+    }
+    return true;
+  }
+  // Only the generated chart and the niche brief go to a connected model.
+  // No editor contents or notes from a protected track leave the browser.
+  function acceptable(r, root) {
+    if (r.style !== 'peakTek' || !pedal(r)) return true;
+    return [0, 2, 4].every(k => ![1, 6].includes(gap(scalePitch(SC[r.mode], root + k), 0)));
+  }
+  function guide(r, chords = r.chords) {
+    const p = profiles[r.style];
+    const grid = r.root.toUpperCase() + ' ' + r.mode + ' · degrés ' + chords.join(' ');
+    const bass = pedal(r) ? ' · pédale de tonique' : '';
+    const safe = r.style === 'peakTek' && pedal(r)
+      ? ' · racines admises ' + SC[r.mode].map((_, i) => i).filter(d => acceptable(r, d)).join(' ') : '';
+    return grid + bass + safe + '. ' + p.cue;
+  }
+  return { profiles, voicings, singer, listen, rank, peakFits, guide, acceptable };
+})();
+
 function nicheHarmony(r) {
   const spec = niches[r.style],
     roll = streamFor(r, 2, nicheSalt(r.style));
@@ -22925,6 +23193,7 @@ function nichePhrase(r, part, cycle, pass) {
 
   // Harmony.
   const harm = spec.harm,
+    voicings = r.directed && harmonicDirector.voicings(r, harm),
     stab = [0, 1].map(i =>
       drawSteps(dice(2, 10 + i), [1, 2, 3, 5, 6, 7, 9, 10, 11, 13, 14], Math.max(1, harm.n - (i ? 0 : 1)))
     ),
@@ -22933,7 +23202,7 @@ function nichePhrase(r, part, cycle, pass) {
     const k = quiet ? Math.max(1, level(4, b)) : level(4, b);
     if (!k) return add(4, []);
     const d = absolute(harm.name, r.chords[b >> 1], harm.low),
-      chord = wordChord(harm.tones.map(t => d + t));
+      chord = wordChord(voicings ? voicings[b >> 1] : harm.tones.map(t => d + t));
     if (harm.type === 'pad' || quiet) return add(4, k > 1 || quiet || b % 2 === 0 ? [[0, chord]] : [], quiet && harm.type !== 'pad' ? 6 : 16);
     const steps = harm.type === 'gate' ? nicheBits(gate) : stab[b % 2];
     add(4, steps.filter((t, i) => (k > 1 || i % 2 === 0) && !hush(b, t)).map(t => [t, chord]), harm.type === 'gate' ? 1 : 2);
@@ -22942,6 +23211,7 @@ function nichePhrase(r, part, cycle, pass) {
 
   // Theme. The first half asks, the second half answers on another chord tone.
   const theme = spec.theme,
+    shape = r.directed && harmonicDirector.singer(r, theme.name, theme.low + 4),
     motif = r.hook.flatMap((v, j) => (v === null ? [] : [[j * 2, v]])),
     shown = nicheBits(theme.bars),
     turnTo = rollOf(dice(3, 20), [2, 4, -1, 1]),
@@ -22970,6 +23240,7 @@ function nichePhrase(r, part, cycle, pass) {
     if (peak && pass % 2 && b >= 4 && theme.low < 63) notes = notes.map(([t, v], i) => [t, i % 2 ? v : v + (theme.low < 60 ? S : 0)]);
     notes = stageCraft.answer(notes, voiceIntent, b, pass, part);
     notes = notes.filter(([t]) => !hush(b, t));
+    if (shape) notes = shape(b, notes, theme.gate);
     add(5, notes, theme.gate);
     tones.push(...notes.map(n => n[1]));
     if (theme.slide) {
@@ -23028,15 +23299,25 @@ function nichePhrase(r, part, cycle, pass) {
       return [t, rollOf(lane, [0, 0, 0, 0, 1, 2])];
     });
     const semi = v => scalePitch(scale, v);
+    const bendsByBar = [];
     bars(b => {
       const k = level(7, b),
-        shift = goa ? r.chords[b >> 1] : 0;
+        shift = goa || (r.directed && low.follow) ? r.chords[b >> 1] : 0;
       let notes = k ? cell.filter(([t]) => (k > 1 || strong.includes(t) || !t) && !hush(b, t)) : [];
       if (b === 7 && motion > 2) notes = notes.map(([t, v], i) => (i === notes.length - 1 ? [t, v + (v < S ? S : 0)] : [t, v]));
-      add(7, notes.map(([t, v]) => [t, floor + v + shift]), 1);
+      const row = notes.map(([t, v]) => [t, floor + v + shift]);
+      add(7, row, 1);
+      if (r.directed && line.name === 'acid') {
+        // The previous audible step may have been filtered by the arrangement.
+        // Compute the glide in semitones after transposing each modal cell.
+        const bends = row.map(([t, v], i) => [t, i && glide.includes(t)
+          ? clamp(semi(row[i - 1][1]) - semi(v), -12, 12) : 0]);
+        bendsByBar.push(pattern(bends[0]?.[0] === 0 ? bends : [[0, 0], ...bends], 16));
+      }
     });
     lineGain = '"[' + Array.from({ length: 16 }, (_, t) => ((strong.includes(t) ? 1 : 0.6) * gains[7]).toFixed(3)).join(' ') + ']"';
-    if (line.name === 'acid') {
+    if (bendsByBar.length) extra = ' bend ' + perBar(bendsByBar);
+    else if (line.name === 'acid') {
       const bends = Array.from({ length: 16 }, (_, t) => {
         const i = steps.indexOf(t);
         return i > 0 && glide.includes(t) ? clamp(semi(cell[i - 1][1]) - semi(cell[i][1]), -12, 12) : 0;
@@ -30154,7 +30435,7 @@ function extendSet(run, bar) {
 // editable at takeover. Never change a performer's master, monitoring or kit.
 // A title whose first bar has already been scheduled by the set on the decks.
 const titleOnAir = entry => playing && !!showRun?.entries.includes(entry) && nextBar > entry.start;
-function writeSetPhrase(entry, bar) {
+function writeSetPhrase(entry, bar, directed = false) {
   const age = bar - entry.start,
     r = entry.recipe,
     phase = entry.playBars ? hybrid.phrase(entry, age) : age / 8,
@@ -30163,6 +30444,7 @@ function writeSetPhrase(entry, bar) {
   const intensity = (studies[r.style] ? [-1, 0, 0, 0, -1, 0, 1, -1] : [-1, 0, 0, 1, -1, 0, 1, -1])[part];
   const recipe = { ...r, energy: clamp((entry.energyTarget ?? r.energy) + intensity, 1, 5) };
   if (entry.serial != null && !entry.disc) recipe.fixedBand = true;
+  if (directed) recipe.directed = true;
   const code = orchestration.override(phraseCode(recipe, phase), entry.instruments),
     P = compile(code);
   const levels = {};
@@ -34437,38 +34719,52 @@ function contourWalk(ctx) {
     const { r, who, fingerprint: f, role, round } = ctx,
       sc = SC[r.mode],
       pc0 = pc(r.root);
-    const reg = register0({ kind: who.voice }),
-      floor = who.home - reg - pc0;
+    const peak = r.style === 'peakTek', voice = peak ? ctx.signal : who.voice;
+    const home = peak && voice === 'acid' ? 51 : who.home;
+    const reg = register0({ kind: voice }),
+      floor = home - reg - pc0;
+    const backing = Object.entries(ctx.lines).flatMap(([name, line]) => name === voice ? [] : line);
+    const shape = harmonicDirector.singer(r, voice, home, backing);
+    // The signature owns its rests and accents. An acid sequence and a sustained
+    // call must not inherit the same rhythm or gate from a generic portrait.
+    const signal = peak && ctx.lines[voice];
+    const gate = peak ? Math.max(1, ...signal.map(x => Math.round((x.end - x.t) * 16))) : who.gate;
+    const response = r.hook.filter(v => v != null);
     const pickup = role % 2 === 1 || round % 2 === 1;
     const bars = [];
     for (let b = 0; b < 8; b++) {
-      if (who.silence.includes(b)) {
+      const attacks = peak && signal.filter(x => Math.floor(x.t) === b);
+      if (peak ? !attacks.length : who.silence.includes(b)) {
         bars.push('[~]');
         continue;
       }
       const chord = r.chords[b >> 1],
         turn = answer || b >= 4;
-      const full = stepsOf(turn ? who.answer : who.call);
+      const full = peak ? attacks.map(x => Math.min(15, Math.round((x.t - b) * 16))) : stepsOf(turn ? who.answer : who.call);
       // The lean form keeps the first notes and the pickup, so the theme stays recognisable.
-      const grid = lean && full.length > 3 ? [...full.slice(0, 2), full.at(-1)] : full;
+      const grid = !peak && lean && full.length > 3 ? [...full.slice(0, 2), full.at(-1)] : full;
       const target = turn && b >= 4 ? who.turns[1] : 0;
       const anchor = register(sc, chord + target, floor - 3);
       const voiced = grid.map((t, i) => {
         const j = i % 4,
           late = turn && i === grid.length - 1;
-        const offset = late ? (pickup ? who.turns[1] : 0) : turn && i === 1 ? -f[j] : f[j];
+        // Keep the call, but give a new hook an audible answer. Its intervals
+        // come from the candidate itself, even for two titles in the same family.
+        const reply = turn && i && response.length > 1
+          ? cap(response[i % response.length] - response[0], -5, 5) : f[j];
+        const offset = late ? (pickup ? who.turns[1] : 0) : turn && i === 1 ? -reply : reply;
         let d = anchor + offset;
         // Avoid an accidental leap into a different instrument register.
         const pitch = () => reg + pc0 + scalePitch(sc, d);
-        while (pitch() > who.home + 14) d -= sc.length;
-        while (pitch() < who.home - 7) d += sc.length;
+        while (pitch() > home + 14) d -= sc.length;
+        while (pitch() < home - 7) d += sc.length;
         return [t, d];
       });
-      bars.push(pattern(voiced, who.gate));
+      bars.push(pattern(shape(b, voiced, gate), gate));
     }
     return '<' + bars.join(' ') + '>';
   }
-  function rewrite(data, ctx, state, why, form = 0) {
+  function rewrite(data, ctx, state, why, form = 0, answerStep = null) {
     const { who: p, r, energy, brief } = ctx,
       raw = data.code.split('\n'),
       prefix = [],
@@ -34498,6 +34794,8 @@ function contourWalk(ctx) {
     function put(voice, fx, { notes, gain, db = 0, cut } = {}) {
       const v = find(voice);
       let line = raw[v.line];
+      if (answerStep != null && voice === p.voice)
+        fx = fx.replace(/^off (\S+) -?\d+ /, (_, time) => 'off ' + time + ' ' + answerStep + ' ');
       if (!line.startsWith(v.name + ' "')) throw Error('ligne non reconnue');
       if (notes != null) line = line.replace(/"[^"]*"/, () => '"' + notes + '"');
       const param = (key, value) => {
@@ -34545,11 +34843,13 @@ function contourWalk(ctx) {
     if (['motif', 'memory', 'reply'].includes(state)) {
       const reply = state === 'reply',
         motif = subject(ctx, reply, form > 1);
-      const fx = gentle || form ? '' : reply ? p.move : state === 'memory' && ctx.role % 2 === 0 ? p.echo : '';
-      put(p.voice, fx, { notes: motif, gain: p.gain, db: fx ? -1.35 : 0 });
-      if (r.style === 'nyDub' || r.style === 'sanJuan' || (strong && reply)) silence();
-      else if (!reply) close();
-      else if (gentle) close();
+      const peak = r.style === 'peakTek';
+      const fx = peak || gentle || form ? '' : reply ? p.move : state === 'memory' && ctx.role % 2 === 0 ? p.echo : '';
+      put(p.voice, fx, { notes: motif, gain: peak ? null : p.gain, db: fx ? -1.35 : 0 });
+      if (!peak) {
+        if (r.style === 'nyDub' || r.style === 'sanJuan' || (strong && reply)) silence();
+        else if (!reply || gentle) close();
+      }
       tags.add('motif');
     } else if (state === 'leave') {
       put('dub', 'mask "<x x x ~ ~ ~ ~ ~>"');
@@ -34642,7 +34942,8 @@ function contourWalk(ctx) {
   // No waveform analysis on the audio clock. Inspect the committed score at the exact
   // playback offset, including swing, and keep one safe copy of the source phrase.
   function scan(P, age, only = null) {
-    const totals = Array(8).fill(0),
+    const lines = Object.create(null),
+      totals = Array(8).fill(0),
       stats = Object.create(null);
     for (const v of P.v) {
       if (only && !only.includes(v.name)) continue;
@@ -34650,7 +34951,7 @@ function contourWalk(ctx) {
         hash = 0,
         min = 999,
         max = 0;
-      const accents = new Uint8Array(16);
+      const accents = new Uint8Array(16), notes = lines[v.name] = [];
       for (let b = 0; b < 8; b++) {
         const attacks = cyc(v, P, age + b);
         totals[b] += attacks.length;
@@ -34660,6 +34961,9 @@ function contourWalk(ctx) {
             throw Error('événement hors limites');
           accents[Math.round(e.b * 16) % 16]++;
           if (pitch) {
+            const t = b + e.b, pos = age + t;
+            if ((v.p.gain?.(pos) ?? 1) * (e.velocity ?? 1) > 0)
+              notes.push({ t, end: t + e.d, n: pitch + (v.p.tune?.(pos) ?? 0) });
             min = Math.min(min, pitch);
             max = Math.max(max, pitch);
           }
@@ -34675,12 +34979,13 @@ function contourWalk(ctx) {
       }
       stats[v.name] = { count, hash, min, max, grid: accents.map(n => Math.min(8, n)) };
     }
-    return { stats, totals, sum: totals.reduce((a, b) => a + b, 0) };
+    return { stats, lines, totals, sum: totals.reduce((a, b) => a + b, 0) };
   }
-  function accept(before, after, source, age) {
+  function accept(before, after, source, age, r) {
     const t = after.trace,
       delta = scan(after.P, age, t.changed),
       totals = source.totals.slice();
+    if (r.style === 'peakTek' && !harmonicDirector.peakFits(r, after.P, delta.lines, source.lines)) return false;
     if (after.P.bpm !== before.P.bpm || after.P.offset !== before.P.offset || after.P.v.length !== 8)
       throw Error('horloge incompatible');
     if (
@@ -34716,6 +35021,11 @@ function contourWalk(ctx) {
       return false;
     t.before = source.sum;
     t.after = source.sum + delta.sum - prior.sum;
+    if (t.tags.includes('off')) {
+      const audible = { ...source.lines, ...delta.lines };
+      const report = harmonicDirector.listen(after.P, audible, r.style, r.chords);
+      t.replyCost = report.cost + .08 * report.jumps + .1 * report.rubs;
+    }
     return true;
   }
   function qualify(run, item, bar, data, brief, blending) {
@@ -34726,6 +35036,8 @@ function contourWalk(ctx) {
       return preserve('bridge', 'La main reste au DJ.');
     const ctx = context(run, item, bar, brief);
     const stats = scan(data.P, ctx.age);
+    ctx.lines = stats.lines;
+    ctx.signal = data.P.v[5].name;
     const pressure = stats.sum > 204 ? -1 : stats.sum < 104 ? 1 : 0;
     const pool = choices(ctx, pressure);
     const cue = run.flow?.directive;
@@ -34740,10 +35052,26 @@ function contourWalk(ctx) {
     for (const [kind, why] of pool) {
       if (kind === 'rest' || kind === 'end') return preserve(kind, why);
       // In a full score the theme loses its ornament, then some notes, before it gives up.
-      const forms = ['motif', 'memory', 'reply'].includes(kind) ? 3 : 1;
+      const theme = ['motif', 'memory', 'reply'].includes(kind);
+      const peak = ctx.r.style === 'peakTek';
+      if (theme && peak && (!stats.lines[ctx.signal].length || peakCraft.identity(ctx.r.seed).sign === 'accord')) continue;
+      const forms = theme && !peak ? 3 : 1;
       for (let form = 0; form < forms; form++) {
         const modified = rewrite(data, ctx, kind, why, form);
-        if (accept(data, modified, stats, ctx.age)) return modified;
+        if (!accept(data, modified, stats, ctx.age, ctx.r)) continue;
+        // A displaced answer can undo good voice leading. Keep the accent,
+        // compare the original interval with its inversion and a unison echo.
+        let best = modified;
+        if (best.trace.replyCost > .1 && ctx.who.move?.startsWith('off ')) {
+          const step = Number(ctx.who.move.split(' ')[2]);
+          for (const shift of [-step, 0]) {
+            const reply = rewrite(data, ctx, kind, why, form, shift);
+            const price = shift ? .04 : .12;
+            if (accept(data, reply, stats, ctx.age, ctx.r) && reply.trace.replyCost + price < best.trace.replyCost)
+              best = reply;
+          }
+        }
+        return best;
       }
     }
     const { voice, pair, hand } = ctx.who;
@@ -40235,10 +40563,11 @@ const liveLab = (() => {
     const energy = e.energyTarget ?? r.energy;
     return { ...e, recipe: r, energyTarget: gesture === 'rest' ? Math.max(1, energy - 1) : energy };
   }
-  const summary = (data, age) => {
-    const { stats, totals, sum } = artDirection.scan(data.P, age);
+  const summary = (data, age, style, chords) => {
+    const { stats, lines, totals, sum } = artDirection.scan(data.P, age);
+    const harmony = harmonicDirector.listen(data.P, lines, style, chords);
     const voices = data.P.v.map(v => ({ name: v.name, instrument: v.sound ?? v.kind, family: FAMILY(v.kind), ...stats[v.name] }));
-    return { totals, sum, voices, print: voices.map(v => v.hash).join('.') };
+    return { totals, sum, harmony, voices, print: voices.map(v => v.hash).join('.') };
   };
   // A moved snare or transposed melody alone should not win a new title.
   // Compare accent grids at the same section in previous titles, ignoring
@@ -40267,7 +40596,8 @@ const liveLab = (() => {
     const f = run.flow,
       age = bar - e.start,
       part = phraseAt(e.recipe, age / 8).part;
-    const base = writeSetPhrase(e, bar);
+    const directed = !blending && f.intent !== 'source';
+    const base = writeSetPhrase(e, bar, directed);
     const past = f.history.at(-1);
     // Keep the last successful idea for its answer within the section. Release
     // the variation on a change of section, a cue or the start of the handoff.
@@ -40282,7 +40612,7 @@ const liveLab = (() => {
       canvas = { ...e, recipe: r };
     }
     const prior = f.history.findLast(p => p.serial === e.serial);
-    const raw = summary(base, age);
+    const raw = summary(base, age, f.style, e.recipe.chords);
     const references = f.fingerprints.filter(t => t.serial !== e.serial && t.part === part);
     const mean = f.history.slice(-5).reduce((v, p) => v + p.sum, 0) / Math.max(1, Math.min(f.history.length, 5));
     const pressure = mean > 0 && raw.sum > mean * 1.33;
@@ -40316,10 +40646,11 @@ const liveLab = (() => {
       if (blocked.includes(type)) continue;
       try {
         const draft = type === 'keep' ? e : structural(cue ? e : canvas, bar, type);
-        const next = type === 'keep' ? base : writeSetPhrase(draft, bar);
+        const next = type === 'keep' ? base : writeSetPhrase(draft, bar, directed);
         next.agentEntry = e;
-        const v = blending ? next : artDirection.direct(run, e, bar, { ...next, P: { ...next.P } }, brief);
-        const stat = summary(v, age);
+        // The subject must follow this candidate's reharmonisation, not the original entry.
+        const v = blending ? next : artDirection.direct(run, draft, bar, { ...next, P: { ...next.P } }, brief);
+        const stat = summary(v, age, f.style, draft.recipe.chords);
         if (
           v.P.bpm !== run.list.bpm ||
           v.P.v.length !== 8 ||
@@ -40331,6 +40662,7 @@ const liveLab = (() => {
         const density = raw.sum * (brief === 'peak' ? 1.055 : brief === 'deep' ? 0.91 : 1);
         const cost =
           duo.cost(e, v, stat) +
+          (directed ? harmonicDirector.rank(f.style, stat.harmony, prior?.harmony) : 0) +
           (Math.abs(stat.sum - density) / Math.max(40, density)) * 4 +
           (f.history.slice(-12).some(p => p.print === stat.print) ? 5 : 0) +
           (cue || blending ? 0 : familiarity(stat, references)) +
@@ -40451,7 +40783,7 @@ const liveLab = (() => {
     // Evaluate the audible score when the DJ has changed the generated phrase.
     if (t && data.source && data.code !== data.source.code) {
       try {
-        Object.assign(t, summary(data, t.age));
+        Object.assign(t, summary(data, t.age, f.style, t.harmony?.chords || e.recipe.chords));
         t.different = t.different.filter(k => !duo.kept(e.side, k));
         t.changed = t.changed.filter(k => !duo.kept(e.side, k));
       } catch {}
@@ -41014,6 +41346,7 @@ const liveLab = (() => {
       {
         style,
         niche,
+        guide: harmonicDirector.guide(outline),
         bpm,
         energy,
         root,
@@ -41172,6 +41505,7 @@ const liveLab = (() => {
     const music = {
       style: f.style,
       niche: studies[f.style].label,
+      guide: harmonicDirector.guide(e.recipe, t?.serial === e.serial ? t.harmony?.chords : undefined),
       bpm: run.list.bpm,
       energy: e.recipe.energy,
       intent: f.intent,
@@ -41673,6 +42007,7 @@ const liveLab = (() => {
       spec.label +
       '. ' +
       spec.prompt +
+      ' Repères harmoniques du titre. ' + harmonicDirector.guide(r) +
       ' Direction ' +
       motions[f.intent] + constraints +
       '. Développe le thème en conservant son identité rythmique. Propose des accords et une mélodie distincts. Renvoie uniquement un objet JSON conforme à cet exemple, même style, gamme, tempo et longueur. chords = 4 degrés entiers de 0 à 6, hook = 8 degrés entiers de -4 à 12 ou null, au moins deux notes. ' +
@@ -41702,7 +42037,7 @@ const liveLab = (() => {
       if (duo.refusals(f.style).themes.has(keyForTheme(proposal))) throw Error('Thème refusé');
       if (
         ['style', 'bpm', 'root', 'mode', 'length'].some(k => proposal[k] !== outline[k]) ||
-        !proposal.chords.every(n => n >= 0 && n <= 6) ||
+        !proposal.chords.every(n => n >= 0 && n <= 6 && harmonicDirector.acceptable(r, n)) ||
         !proposal.hook.every(n => n === null || (n >= -4 && n <= 12)) ||
         JSON.stringify([r.chords, r.hook]) === JSON.stringify([proposal.chords, proposal.hook])
       )
@@ -41912,6 +42247,11 @@ const liveLab = (() => {
     put('lcSpeed', (target !== D.P.bpm ? 'Cible · ' : '') + target + ' BPM');
     put('lcScale', keysList[D.P.root]?.toUpperCase() + '  ' + scaleName(D.P));
     const activeInfo = state && run.entries.includes(D.origin) ? tag : null;
+    const plan = activeInfo?.harmony;
+    const guided = plan && info && activeInfo.label !== 'Relais A/B';
+    const guide = guided ? harmonicDirector.guide(info, plan.chords) : '';
+    $('lcScale').title = guide;
+    $('lcIntent').title = guide;
     const sentence = activeInfo
       ? activeInfo.label
       : state
@@ -41952,7 +42292,9 @@ const liveLab = (() => {
     );
     put(
       'lcWhy',
-      activeInfo?.why ||
+      (guided && activeInfo.different.length && ['hook', 'memory', 'chords'].includes(activeInfo.type) && plan.count
+        ? harmonicDirector.profiles[info.style].cue
+        : activeInfo?.why) ||
         (state
           ? 'Le son reste sur la platine dominante jusqu’au prochain relais.'
           : run
@@ -42552,7 +42894,8 @@ const liveLab = (() => {
     $('lcAgent').onclick = () => {
       const spec = studies[style.value];
       put('lcDeskName', spec?.label || 'Variation libre');
-      put('lcThesis', artDirection.portraits[style.value]?.thesis || spec?.note || 'Variation du programme de A.');
+      const thesis = artDirection.portraits[style.value]?.thesis || spec?.note || 'Variation du programme de A.';
+      put('lcThesis', [thesis, harmonicDirector.profiles[style.value]?.cue].filter(Boolean).join(' '));
       $('lcDeskStop').hidden = !active();
       const f = active()?.flow;
       showPane(f?.pilot?.kind || armed?.kind || (f?.requests || f?.remote ? 'cloud' : pane));

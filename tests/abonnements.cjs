@@ -204,6 +204,10 @@ async function test() {
       'OK · autorisation, demande unique, direction continue, thème réversible, modèles, refus, quota, M, déconnexion et mobile'
     );
     const original = calls[0].data;
+    assert.match(original.guide, /degrés/);
+    assert.equal(music(original, false).data.guide, original.guide);
+    assert.throws(() => music({ ...original, guide: 'x'.repeat(221) }, false));
+    assert.throws(() => music({ ...original, guide: 'bad\nline' }, false));
     const task = music({ ...original, junk: 'secret', prompt: 'secret' }, false);
     assert.ok(!JSON.stringify(task.data).includes('secret'));
     assert.throws(() => music({ ...original, hint: 'abc\nxyz' }, false));
