@@ -6,6 +6,8 @@ Deuxième niche traitée après [București](rominimal.md), avec la même métho
 
 Aucun réglage de ce document n’a été validé à l’oreille par un humain. Les mesures disent où Tripudium ressemble aux disques et où il s’en écarte encore. Elles ne disent pas qu’un titre est bon.
 
+Pour la version actuelle, voir [Peak Time, timbres et retour du riff](peak-voix.md). Les tableaux historiques ci-dessous décrivent la première étude.
+
 ## En bref
 
 - **Point de départ.** Les titres de la niche sortaient tous du même gabarit : charley sur le seul contretemps, rumble uniforme, clap sur 2 et 4. L’écart de rythme entre deux titres valait 0,04, contre 0,17 entre deux disques.

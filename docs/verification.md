@@ -48,9 +48,10 @@ Le relais de break est couvert par `set.cjs` et `balance.cjs`, y compris lorsque
 | `atelier.cjs` | Les 45 niches en un navigateur : phrases, graines stables, intentions, passages. `--audio` ajoute une section rendue par niche |
 | `continu.cjs` | Set continu sur toutes les niches : fenêtre glissante, code et notes, passages A/B, commandes MIDI et réponses de modèle simulées |
 | `rominimal.cjs` | București : langage, salles, matières, intentions, partitions, équilibre, mémoire du set |
+| `voix-peak.cjs` | Riff, break et retour du kick dans 96 titres en mode continu. Vérifie aussi les glissés acid et la priorité du `bend` manuel |
 | `peaktime.cjs` | Peak time, instruments, forme, grave, hauteur réelle des notes, alternance des voix, breaks et mix |
 | `identites.cjs` | Distribution de 360 titres, retour du thème, reprise manuelle et séparation des préécoutes live et écrites |
-| `timbres.cjs` | Les 86 instruments rendus un par un, répétitions entre titres voisins, changement en lecture, repli sur la synthèse |
+| `timbres.cjs` | Les 92 instruments rendus un par un, répétitions entre titres voisins, changement en lecture, repli sur la synthèse |
 | `ensemble.cjs` | Les huit pistes de chaque étude rendues séparément, avant effets et master. Une crête suffit à repérer une piste muette |
 | `studies.cjs` | Une étude de ville : démo, isolation de la session, sept largeurs d’écran, parcours long. `node tests/studies.cjs ldnSoul - london.wav london.json` écrit aussi le rendu et le plan |
 | `previews.cjs` | Les plans enregistrés correspondent aux liens d’écoute publics |

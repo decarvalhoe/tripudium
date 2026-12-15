@@ -39,9 +39,12 @@ La commande `sound` est facultative. La supprimer restaure la synthèse de la vo
 | Claviers et cordes de synthèse | `feltkeys` piano feutré, `rotor` orgue à cabine rotative, `silk` cordes frottées |
 | Souffle et voix de synthèse | `reedpipe` anche de bois, `flugel` bugle voilé, `husk` voix de gorge |
 | Attaques de synthèse | `cedar` lame de cèdre, `coil` lamelle FM, `fold` impulsion filtrée |
+| Voix de Peak Time | `unison` scies en unisson, `horn` cuivre analogique, `resopick` pincé résonant, `ensemble` cordes en mouvement, `dubstab` accord filtré, `ladder` acid |
 | Synthèse mélodique | `velvet` orgue, `halo` cordes, `glass` attaque FM, `smoke` nappe, `bleep` bip modulaire, `tube` résonateur, `drum` peau accordée, `wurl` piano à anches, `vox` voix de synthèse, `cloud` nuage de grains, `wind` souffle accordé, `pizz` corde pincée, `jab` stab FM, `blade` scies empilées, `alarm` sirène |
 
-Les treize derniers instruments de ces lignes viennent de la [niche peak time](peaktime.md#le-son). `surge` gonfle vers la fin de la note selon `swell`, `whoosh` monte sur la durée de la note et `alarm` parcourt la distance donnée par `bend`.
+Les six nouvelles voix de [Peak Time](peak-voix.md) suivent la durée écrite et la force des accents. Avec `sound ladder`, deux doubles croches consécutives peuvent se lier. Pour détacher les notes, ajouter `bend 0`. Un `bend` écrit à la main prend la priorité.
+
+La première [étude Peak Time](peaktime.md#le-son) a aussi apporté treize instruments. `surge` gonfle vers la fin de la note selon `swell`, `whoosh` monte sur la durée de la note et `alarm` parcourt la distance donnée par `bend`.
 
 Les percussions de synthèse acceptent `vary` : chaque frappe change un peu de hauteur, de durée, de brillance et de place. Les basses `pure`, `analog`, `tide`, `knot` et `gravel` glissent avec `bend`. [La salle, la matière de fond, la chaleur et la dérive](rominimal.md#dans-le-langage) s’écrivent en tête de programme.
 
@@ -63,4 +66,4 @@ Le fichier HTML autonome contient un MP3 stéréo de 2,27 Mo. Il est décodé un
 
 ## Vérification
 
-Avec Node, Chrome et `playwright-core`, lancer `node tests/timbres.cjs`. Le test rend les 86 sons, compare les mesures 49 à 56 de 24 titres de la même niche et contrôle un changement en lecture. `node outils/timbres.cjs` relève le niveau, le centre spectral et la durée de chaque son. Il vérifie aussi le brouillon manuel, les samples personnels et le repli sur la synthèse. Les indicateurs de répétition mesurent le placement des notes et les choix d’instruments. L’équilibre du mix se juge à l’écoute.
+Avec Node, Chrome et `playwright-core`, lancer `node tests/timbres.cjs`. Le test rend les 92 sons, compare les mesures 49 à 56 de 24 titres de la même niche et contrôle un changement en lecture. `node outils/timbres.cjs` relève le niveau, le centre spectral et la durée de chaque son. Il vérifie aussi le brouillon manuel, les samples personnels et le repli sur la synthèse. Les indicateurs de répétition mesurent le placement des notes et les choix d’instruments. L’équilibre du mix se juge à l’écoute.
