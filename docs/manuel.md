@@ -352,7 +352,19 @@ Avec **Relancer l’agent**, **Maj + M** ou **Shift + BEAT SYNC**, la régie ret
 
 ### Master, préécoute et enregistrement
 
-**Master & FX** donne accès à l’EQ, à la largeur stéréo, au sidechain du kick, à la réverbération et à l’écho ping-pong. Le master utilise un coupe-bas à 25 Hz, un recentrage progressif du grave, une compression liée et une saturation douce de fin de chaîne. Le spectre est pris avant le volume général. La corrélation et les crêtes sont mesurées après volume. Les indicateurs affichent les crêtes des échantillons, sans mesure certifiée de crête vraie ou de LUFS.
+Choisis le profil de sortie dans la tranche **Master** ou dans **Studio → Master & FX**. Tu peux le changer pendant le set. Ce réglage suit la session du studio. Il reste disponible pendant la relecture d’une prise en code.
+
+| Profil | Usage | Traitement après l’EQ et la largeur |
+| --- | --- | --- |
+| **Pur** | Conserver les écarts de jeu, alimenter un processeur externe | Gain unitaire, limiteur actif |
+| **Live** | Jouer et improviser | Compression douce, gain de 2,6 dB, limiteur |
+| **Club** | Densifier le programme | Compression plus soutenue, gain de 5,8 dB, limiteur à retour plus rapide sur les attaques isolées |
+
+Le master garde le coupe-bas à 25 Hz et recentre progressivement le grave sous 130 Hz. La réduction est identique à gauche et à droite. Le signal de préécoute des platines rejoint le casque avant le master. Le volume général reste indépendant du profil.
+
+En haut du panneau, lis le niveau des trois dernières secondes, la crête estimée entre les échantillons et la réduction du limiteur, avant le volume général. Si le limiteur reste orange, baisse le gain des platines ou choisis un profil plus doux. Le volume général agit en aval. Sous le spectre, la crête en dBFS et la corrélation sont mesurées après volume. Les indications de niveau servent au mix et ne sont pas certifiées.
+
+Si le navigateur ne peut pas lancer le processeur, **Secours** indique que le compresseur natif et le plafond doux ont pris le relais. Les profils sont alors désactivés. [Mesures, essais et limites](mix-master.md).
 
 Dans **Studio → Sorties**, à l’arrêt, choisis la carte puis applique le routage. Si les périphériques sont masqués, **Autoriser la liste des sorties** lance le sélecteur du navigateur ou demande brièvement le micro pour obtenir la liste. Le flux temporaire est refermé immédiatement. Consulte les [conditions de sélection de sortie dans Chrome](https://developer.chrome.com/blog/audiocontext-setsinkid).
 

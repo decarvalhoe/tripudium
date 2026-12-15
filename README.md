@@ -143,7 +143,9 @@ Une niche est un style avec ses propres règles : tempo, grille, harmonie, forme
 Deux niches ont reçu un travail de fond, avec recherche, mesures et un auteur qui donne une **intention** à chaque titre :
 
 - [**București**](docs/rominimal.md) choisit une sensibilité parmi huit, un geste de basse, une signature, une salle et un événement rare.
-- [**Peak time**](docs/peaktime.md) suit les proportions relevées sur 330 disques du commerce, mesurés en local.
+- [**Peak time**](docs/peaktime.md) part de 330 disques mesurés en local. La [révision de l’écriture](docs/mix-master.md) fait alterner le thème et sa réponse sur les mêmes accords.
+
+Les enregistrements ci-dessous conservent le son de la première étude, avant la révision de Peak Time et du master.
 
 | Écouter un set enregistré | Durée | Fichier |
 | --- | ---: | --- |
@@ -225,8 +227,7 @@ Les tests demandent Node.js 22 et Chrome. [Vérifier Tripudium](docs/verificatio
 
 - **L’oreille.** Les réglages des niches reposent sur des mesures. Aucun n’a encore été validé par une écoute humaine.
 - **La profondeur.** București et peak time ont leur propre travail de fond. Les 43 autres niches partagent des profils et des palettes.
-- **Le niveau des pistes.** Sur ces 43 niches, la correction que l’agent calcule en écoutant un titre n’atteint pas encore le mix.
-- **Le volume final.** Un set peak time sort autour de −14 LUFS, soit environ 7 LU sous les disques mesurés.
+- **Le test en salle.** Les corrections de niveau des 45 niches et les trois profils de master ont été mesurés dans Chrome. Leur comportement sur un long set et une sono de club reste à évaluer.
 - **Le matériel.** Les jogs et les voyants de la DDJ-FLX4 ne sont pas pilotés, et l’horloge MIDI externe n’est pas suivie.
 - **La projection.** Plusieurs sorties partagent une horloge logicielle, sans genlock.
 
@@ -238,6 +239,7 @@ Les tests demandent Node.js 22 et Chrome. [Vérifier Tripudium](docs/verificatio
 | [Composer en live coding](docs/composition.md) | Le langage, les techniques, le set continu, les modèles |
 | [Choisir le son d’un titre](docs/timbres.md) | Les 77 instruments et la commande `sound` |
 | [Mixer des disques et des créations](docs/mix-automatique.md) | Le set hybride et les gestes de mix automatiques |
+| [Mixage et master](docs/mix-master.md) | Préécoute, relais de basse, profils Pur, Live et Club, bancs de mesure |
 | [București](docs/rominimal.md) · [Peak time](docs/peaktime.md) | Recherche, mesures et limites des deux niches de fond |
 | [Techno et psytrance](docs/techno-psytrance.md) · [Scènes de ville](NICHES.md) | Les règles de chaque niche et leurs sources |
 | [Atelier des 45 niches](docs/atelier.md) | La méthode pour en ajouter une |

@@ -1,4 +1,6 @@
-# Techno peak time : une intention par titre, réglée sur 330 disques
+# Techno peak time · première étude sur 330 disques
+
+> Ce compte rendu conserve les mesures de la première version. L’écoute a révélé des problèmes de timbre, d’harmonie et de superposition. La [révision du mix, de la composition et du master](mix-master.md) remplace ces réglages et les anciennes consignes de reprise. Les extraits de cette étude restent des archives.
 
 Deuxième niche traitée après [București](rominimal.md), avec la même méthode et un moyen qui manquait la première fois : des disques de référence. La banque musicale locale contient 330 titres de techno peak time du commerce. Ils ont été mesurés sur place, sans rien envoyer ni copier dans le dépôt, et tout ce qui suit est réglé sur eux.
 
