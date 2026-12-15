@@ -63,16 +63,18 @@ function context(body) {
         array(c[2], 7, (v) => moves.includes(v))
     ) && cues.length === 3
   );
-  const { hint } = body;
+  const { hint, guide } = body;
+  if (guide !== undefined)
+    check(typeof guide === 'string' && guide.trim() && guide.length <= 220 && !/[\x00-\x1f\x7f]|sk-ant-|sk-proj-|Bearer\s+\S{12}/i.test(guide));
   if (hint !== undefined)
     check(typeof hint === 'string' && hint.trim() && hint.length <= 240 && !/[\x00-\x1f\x7f]|sk-ant-|Bearer\s+\S{12}/i.test(hint));
-  return { style, niche, bpm, energy, intent, section, recent, density, refusals, pinned, cues, hint };
+  return { style, niche, guide, bpm, energy, intent, section, recent, density, refusals, pinned, cues, hint };
 }
 const system =
   'You direct an evolving live DJ set. Plan exactly three upcoming 8-bar phrases in order. ' +
   'Each cues entry is [section index from intro to outro, energy 1..5, forbidden moves]. Transitions are handled separately. ' +
   'Use one move and one brief per phrase. drums = rhythmic response, bass = bass variation, chords = harmony, hook = melodic response, memory = reprise, rest = thin out, keep = sustain. ' +
-  'deep creates space, story develops, peak increases pressure. Respect the niche and preferred intent. Give tension a release. Vary recent moves. ' +
+  'deep creates space, story develops, peak increases pressure. Respect the niche and preferred intent. Use guide (key, zero-based chord degrees and melodic character) as musical data. Give tension a release. Vary recent moves. ' +
   'Respect DJ refusals [voice or move, reason] and pinned voices. No other fields. Return JSON only.';
 const liveDirection =
   ' The DJ gave a live musical direction in hint. Follow it in order, one step per cue, overriding intent and variety. ' +

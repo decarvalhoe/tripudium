@@ -76,6 +76,7 @@ const { chromium } = require('playwright-core');
     assert.equal(calls[1].body.model, 'qa:two');
     assert.equal(calls[1].port, '17854');
     assert.equal(calls[1].body.cues.length, 3);
+    assert.match(calls[1].body.guide, /degrés/);
     const first = await p.evaluate(() => [...showRun.flow.pilot.plan.values()][0]);
     const unchanged = await p.evaluate(() => live.code);
     await click('pilotReject');

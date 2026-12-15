@@ -110,8 +110,12 @@ const { createServer } = require('../src/ollama.cjs');
     assert.equal(res.status, 200);
     assert.deepEqual(res.body, { moves: Array(3).fill({ move: 'hook', brief: 'story' }) });
     assert.ok(!('hint' in JSON.parse(requests.at(-1).data.messages[1].content)));
+    const guide = 'D minor · degrés 0 2 5 0. Résoudre le bois sur la quinte.';
+    for (const badGuide of ['x'.repeat(221), 'abc\nxyz', 0, ['invalid'], 'sk-ant-exemple'])
+      assert.equal((await post('direct', { ...ctx, guide: badGuide }, session)).status, 400);
     const hint = 'Garde la basse, espace les accords';
-    assert.equal((await post('direct', { ...ctx, hint }, session)).status, 200);
+    assert.equal((await post('direct', { ...ctx, hint, guide }, session)).status, 200);
+    assert.equal(JSON.parse(requests.at(-1).data.messages[1].content).guide, guide);
     assert.equal(JSON.parse(requests.at(-1).data.messages[1].content).hint, hint);
     for (const invalid of ['X'.repeat(241), ' ', 'test\n', ['test'], 3, 'sk-ant-exemple']) {
       assert.equal((await post('direct', { ...ctx, hint: invalid }, session)).status, 400);
