@@ -1,6 +1,6 @@
 # Mixer des disques et des créations avec Tripudium
 
-[Ouvrir Mix auto](https://decarvalhoe.github.io/tripudium/?hybride=1) · [Retour au manuel](../README.md)
+[Ouvrir Mix auto](https://decarvalhoe.github.io/tripudium/?hybride=1) · [Retour au manuel](manuel.md)
 
 ## Une première écoute utile
 
