@@ -108,7 +108,7 @@ Le relais écoute uniquement sur `127.0.0.1:17854` et joint Ollama sur `127.0.0.
 
 #### Donner la direction à Claude API
 
-Suis la [procédure du pont Claude](../README.md#claude-dans-le-studio). Le pont par défaut utilise le port 17848 depuis GitHub Pages. Si un ancien lanceur Duo fonctionne sur le même PC, l’option **Pont Tripudium Duo · 17852** permet de le sélectionner.
+Suis la [procédure du pont Claude](manuel.md#claude-dans-le-studio). Le pont par défaut utilise le port 17848 depuis GitHub Pages. Si un ancien lanceur Duo fonctionne sur le même PC, l’option **Pont Tripudium Duo · 17852** permet de le sélectionner.
 
 - **1, 4 ou 8 appels** réservent un nombre maximal de propositions de thème. Un appel au départ, puis au plus un à chaque entrée de titre tant qu’il reste des demandes.
 - **Continu · sans plafond** demande des plans de phrases et des thèmes pendant le set. **Activer Claude sans plafond · facturable** autorise les appels pour cette lecture. Le compteur inclut les tentatives, y compris celles dont la réponse a été écartée. Ce compteur ne mesure pas les dépenses. Chaque requête déjà envoyée peut être facturée, même si tu reprends la main.

@@ -1,6 +1,6 @@
 # București : une intention par titre
 
-[Ouvrir la scène](https://decarvalhoe.github.io/tripudium/?live=roDub) · [Choisir le son d’un titre](timbres.md) · [Retour au manuel](../README.md)
+[Ouvrir la scène](https://decarvalhoe.github.io/tripudium/?live=roDub) · [Choisir le son d’un titre](timbres.md) · [Retour au manuel](manuel.md)
 
 Ce document décrit le chantier « direction artistique » mené sur la niche roumaine le 14 décembre 2026, en deux étapes : ce que la recherche a apporté, ce que l’audit de la version précédente a mesuré, ce qui a changé dans le moteur et ce qui reste à faire. Il sert aussi de passage de relais à l’agent suivant. [Où en est le mandat](#où-en-est-le-mandat) situe ce travail dans la commande d’origine, qui couvre toutes les niches.
 
