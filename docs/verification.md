@@ -29,7 +29,7 @@ done
 
 Trois tests ont besoin d’un argument : `direction.cjs` et `regie.cjs` attendent la page, `extraits.cjs` attend la page et un dossier de sortie. `claude.cjs` occupe le port 17848 : ferme d’abord le pont Claude s’il tourne.
 
-**État au 15 décembre 2026.** `set.cjs` échoue sur `main` au contrôle du relais de break (`break handoff`). Le défaut est antérieur à la niche peak time et reste à corriger. `tutoriel.cjs` échoue par intermittence : le robot règle le gain avant le premier temps du set, et la première phrase de l’agent écrase ce réglage. Relance-le avant de chercher une régression.
+Le relais de break est couvert par `set.cjs` et `balance.cjs`, y compris lorsque les corrections de préécoute s’opposent. Sur les anciennes versions, `tutoriel.cjs` a parfois appliqué le gain avant le premier temps du set. Si ce test échoue, vérifier l’ordre des événements au démarrage.
 
 ## Langage et composition
 
@@ -48,7 +48,7 @@ Trois tests ont besoin d’un argument : `direction.cjs` et `regie.cjs` attenden
 | `atelier.cjs` | Les 45 niches en un navigateur : phrases, graines stables, intentions, passages. `--audio` ajoute une section rendue par niche |
 | `continu.cjs` | Set continu sur toutes les niches : fenêtre glissante, code et notes, passages A/B, commandes MIDI et réponses de modèle simulées |
 | `rominimal.cjs` | București : langage, salles, matières, intentions, partitions, équilibre, mémoire du set |
-| `peaktime.cjs` | Peak time : treize instruments, intentions, note du grave, formes, grave entre les kicks, mix |
+| `peaktime.cjs` | Peak time, instruments, forme, grave, hauteur réelle des notes, alternance des voix, breaks et mix |
 | `timbres.cjs` | Les 77 instruments rendus un par un, répétitions entre titres voisins, changement en lecture, repli sur la synthèse |
 | `ensemble.cjs` | Les huit pistes de chaque étude rendues séparément, avant effets et master. Une crête suffit à repérer une piste muette |
 | `studies.cjs` | Une étude de ville : démo, isolation de la session, sept largeurs d’écran, parcours long. `node tests/studies.cjs ldnSoul - london.wav london.json` écrit aussi le rendu et le plan |
@@ -69,6 +69,8 @@ Trois tests ont besoin d’un argument : `direction.cjs` et `regie.cjs` attenden
 | `set.cjs` | Parcours, fondus, boucles, révisions du plan, retour au manuel par MIDI simulé |
 | `booth.cjs` | Fondu de 32 mesures, reprise avec une FLX4 simulée, brouillons de A et B |
 | `transport.cjs` | Vrai transport, première transition au tempo d’origine, chaque attaque programmée sur les deux platines. Accepte un identifiant de niche |
+| `balance.cjs` | Corrections par titre et par piste, niveaux des relais, continuité du grave |
+| `master.cjs` | Trois profils, crêtes entre les échantillons, délai, stéréo, bascule en lecture, secours |
 | `audio.cjs` | Arrangements, commandes MIDI simulées, compatibilité des sessions, séparation du master et du casque |
 | `direction.cjs` | Direction artistique. `--plein` contrôle les 132 configurations et écrit un rapport |
 | `extraits.cjs` | Régénère les rendus WAV de comparaison |

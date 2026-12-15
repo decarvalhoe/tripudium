@@ -54,6 +54,7 @@ async function main() {
         sr = 48000;
       const x = new OfflineAudioContext(2, Math.ceil(sr * (start + entries.length * each * bar + 3)), sr),
         u = mk(x, o.graine);
+      if (typeof prepareMaster === 'function' && !(await prepareMaster(u))) throw Error('Master indisponible');
       u.vol.gain.value = 0.795;
       syncEcho(u, bpm, 0);
       const titles = [];

@@ -55,6 +55,7 @@ async function main() {
       const x = new OfflineAudioContext(2, Math.ceil(sr * (end + 0.05)), sr);
       x.createMediaStreamDestination = () => x.createGain();
       R = mk(x);
+      if (typeof prepareMaster === 'function' && !(await prepareMaster(R))) throw Error('Master indisponible');
       R.vol.gain.value = 0.795;
       // L'écoute des titres est attendue avant le départ puis avant chaque pas : deux rendus
       // d'une même version choisissent les mêmes titres, quelle que soit la vitesse de la machine.
