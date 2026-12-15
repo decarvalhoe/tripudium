@@ -10030,6 +10030,11 @@ const stageCraft = (() => {
         // Hand off harmonics on a different beat from hats. Native transition EQ still
         // owns the bass and kick. Never undo a cut or raise an authored gain.
         const drums = DR.includes(v.kind);
+        // The breakbeat handoff already ducks the other kit and keeps its tops as a
+        // rhythmic bridge. A second fade would suppress the very hats carrying it.
+        if (item.blend === 'splice' && drums) continue;
+        if (item.blend === 'dubplate' && v.kind === 'clav') continue;
+        if (item.blend === 'piano' && ['hat', 'conga', 'rim'].includes(v.kind)) continue;
         const center = drums ? 1 - pivot : i === 5 ? pivot : clamp(pivot - 0.1, 0.2, 0.8);
         const share = clamp(0.5 + (time - center) * 1.6, 0, 1);
         const fade = incoming ? 1 - share : share;
@@ -29909,14 +29914,12 @@ function writeSetPhrase(entry, bar) {
       entry.heard = null;
       hearTitle(r).then(h => entry.recipe === r && h.heard != null && Object.assign(entry, { heard: h.heard }, titleOnAir(entry) ? null : { level: h.trim, tilt: h.tilt }));
     }
-    // Level heard at the soundcheck of the title, the same for its eight strips, and what
-    // the same listening found of each strip against the others.
-    const checked = (entry.level ?? 0) + (entry.tilt?.[i] ?? 0);
-    a.db += checked;
+    // Niche writers may set absolute levels. Apply the measured balance once, after all
+    // arrangement moves, before the A/B handoff and any protected DJ edits.
     studies[r.style]?.mix?.(a, i, section, age, recipe);
-    // The peak-time mix is written in absolute terms: its soundcheck is added after it.
-    if (peakCraft.owns(r.style)) a.db += checked;
     stageCraft.mix(portrait, a, i, part, section.second);
+    const checked = (entry.level ?? 0) + (entry.tilt?.[i] ?? 0);
+    if (a.db > -60) a.db = clamp(a.db + checked, -60, 6);
     levels[v.name] = a;
   }
   P.offset = entry.start;
@@ -29994,6 +29997,41 @@ function themeExchange(pair, item, bar) {
     }
   });
 }
+// Strip automation is relative to two independently calibrated records. Cap the
+// answering deck against the foreground, never turn up a cut or touch a DJ edit.
+const relayGaps = {
+  reply: { bass: 7, vowel: 11 }, vinyl: { bass: 7 },
+  splice: { kick: 16, snare: 16, clap: 16, bass: 10 },
+  drop: { bass: 17, kick: 17, throat: 10 },
+  piano: { bass: 20, kick: 20, felt: 18 },
+  dubplate: { bass: 22, kick: 22, snare: 22 }, tape: { bass: 16, kick: 16, snare: 16 }
+};
+function balanceRelay(pair, item, bar) {
+  if (!pair[0]?.mix || !pair[1]?.mix || !item.span) return;
+  const front = bar - item.start < item.span / 2 ? 1 - item.side : item.side,
+    leader = pair[front], bed = pair[1 - front], gaps = relayGaps[item.blend];
+  if (gaps) {
+    for (const v of bed.P.v) {
+      const ref = leader.mix[v.name], m = bed.mix[v.name];
+      if (!ref || ref.mute || ref.db <= -60 || !m || v.kind === BLEND_VOICE[item.blend] && !gaps[v.kind]) continue;
+      const gap = gaps[v.kind] ?? (BLEND_VOICE[item.blend] && FAMILY(v.kind) === 'melodie' ? 9 : 0);
+      if (gap) m.db = Math.min(m.db, ref.db - gap);
+    }
+  } else if (item.blend === 'long') {
+    // Only duck a second theme if the first really plays in this phrase.
+    const pitched = v => ['melodie', 'accords'].includes(FAMILY(v.kind));
+    const speaks = leader.P.v.some(v => {
+      if (!pitched(v) || v.mute || !audible(v.name, leader.P, leader.mix)) return false;
+      for (let b = 0; b < 8; b++) if (cyc(v, leader.P, bar - leader.P.offset + b).length) return true;
+      return false;
+    });
+    if (speaks) for (const v of bed.P.v) if (pitched(v)) {
+      const m = bed.mix[v.name];
+      m.db -= leader.P.root === bed.P.root && leader.P.scale.join() === bed.P.scale.join() ? 4 : 9;
+    }
+  }
+  for (const data of pair) for (const m of Object.values(data.mix)) m.db = clamp(m.db, -60, 6);
+}
 function planSetBar(run, c) {
   const pair = [null, null];
   if (c % 8) return run.flow ? duo.apply(run, c, pair) : pair;
@@ -30014,7 +30052,10 @@ function planSetBar(run, c) {
   if (blending && item.blend === 'dubplate') nyExchange(pair, item, c);
   if (blending && item.blend === 'tape') tapeExchange(pair, item, c);
   if (blending) themeExchange(pair, item, c);
-  if (blending && out && !run.hybrid) stageCraft.exchange(pair, item, out, c);
+  if (blending && out && !run.hybrid) {
+    stageCraft.exchange(pair, item, out, c);
+    balanceRelay(pair, item, c);
+  }
   if (run.flow) duo.apply(run, c, pair);
   if (run.flow) liveLab.commitPhrase(run, item, c, pair[item.side]);
   // A silent deck can be cued before the handoff. Its intro restarts on the actual downbeat.
@@ -30059,8 +30100,11 @@ function mixFrame(run, bar) {
     fader = i ? progress : 1 - progress;
     // Hand off the low end over one beat around the centre of the blend.
     const exchange = eased((u - 0.5) * 4 * item.span + 0.5);
-    low[i] = -25 * (1 - exchange);
-    low[1 - i] = -25 * exchange;
+    // Interpolate power, not dB. A linear dB ramp put BOTH shelves at -12.5 dB
+    // on the downbeat of long blends, swaps and filter transitions.
+    const angle = exchange * Math.PI / 2;
+    low[i] = Math.max(-30, 20 * Math.log10(Math.sin(angle)));
+    low[1 - i] = Math.max(-30, 20 * Math.log10(Math.cos(angle)));
     if (style === 'dub' || style === 'piano') {
       const x = eased((u - 0.5) * item.span * 2 + 0.5);
       low[i] = Math.max(-28, 20 * Math.log10(Math.sin((x * Math.PI) / 2)));
