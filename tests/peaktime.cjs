@@ -181,6 +181,10 @@ async function main() {
               }
               if (part === 4) {
                 stat.breaks++;
+                ok(['halo', 'smoke'].includes(P.v[4].sound) && P.v[4].sound !== P.v[5].sound, 'break response timbre');
+                for (let b = 0; b < 8; b++) {
+                  ok(cyc(P.v[4], P, b).length || cyc(P.v[5], P, b).length, 'empty bar in main break ' + r.seed);
+                }
                 ok(L.rows.every(row => !row.bass && !row.kick), 'main break');
                 if (L.build >= 0) {
                   // The last bar before the return is never empty.

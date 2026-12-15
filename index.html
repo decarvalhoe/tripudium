@@ -23126,14 +23126,16 @@ function peakHarmony(r) {
   const id = peakCraft.identity(r.seed),
     roll = streamFor(r, 2, 4409),
     S = SC[r.mode].length;
-  // Two sensibilities walk to the sixth and seventh, as trance does.
-  if (id.follow && r.mode === 'phrygian')
-    return rollOf(roll, [[0, 5, 3, 0], [0, 0, 5, 3], [0, 3, 5, 0]]);
-  if (id.follow)
-    return rollOf(roll, [[0, 0, 5, 6], [0, 5, 6, 0], [0, 0, 5, 4], [0, 5, 0, 6], [0, 0, 0, 5], [0, 0, 6, 5], [0, 3, 5, 6], [0, 5, 3, 6]]).map(d => d % S);
-  // Pedal bass: let the harmony open to iv or VI and resolve back to i.
-  // A second a semitone above the pedal used to last two entire bars.
-  return rollOf(roll, [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 3, 0], [0, 5, 3, 0], [0, 0, 5, 0]]);
+  // A moving bass can support a complete cadence, including bII in Phrygian.
+  // Over a fixed pedal use only chords sharing the tonic, third or fifth.
+  const minor = ['0056', '0560', '0054', '0506', '0005', '0065', '0356', '0536', '0326', '0625'];
+  const phrygian = ['0530', '0053', '0350', '0100', '0510', '0031', '0531', '0231', '0310', '0153'];
+  const held = ['0000', '0000', '0030', '0530', '0050', '0020', '0300', '0500', '0200', '0003', '0005', '0002'];
+  const answer = ['0303', '0505', '0202', '0330', '0550', '0220', '0033', '0055', '0022', '0305', '0503', '0205'];
+  const turn = ['0230', '0320', '0250', '0520', '0350', '0530', '0235', '0325', '0523', '0352', '0532', '0253'];
+  const phrase = id.follow ? (r.mode === 'phrygian' ? phrygian : minor)
+    : rollOf(roll, [held, held, answer, turn]);
+  return Array.from(rollOf(roll, phrase), degree => Number(degree) % S);
 }
 function peakPhrase(r, part, cycle, pass) {
   const spec = niches.peakTek,
@@ -23331,16 +23333,20 @@ function peakPhrase(r, part, cycle, pass) {
 
   // One foreground at a time. Call, answer, then a bar for the rhythm section.
   // Keep the last bar of a build available for an answer or a drum fill.
+  // In the main break a short hit would leave a bar of nearly empty echoes.
+  // Use the rests of the lead for a softer inversion on the same chord.
+  const useStrings = id.signSound === 'smoke' || (id.persona === 'transe' && id.signSound !== 'halo');
+  const padAnswer = quiet ? (useStrings ? 'halo' : 'smoke') : null;
   const here = bars(b => {
     if (!rows[b].sign || id.sign === 'none') return false;
-    if (L.pause.includes(b)) return id.motif === 'none' || b % 2 === 0 || (turn(b) && fill === 'signe');
+    if (L.pause.includes(b)) return (!padAnswer && id.motif === 'none') || b % 2 === 0 || (turn(b) && fill === 'signe');
     if (id.form.density === 'rare') return b === 0 || (peak && b === 4);
     if (['appel', 'rave', 'accord'].includes(id.sign)) return b % 4 === 0 || (peak && b === 6);
     return b % 4 === 0 || (b % 4 === 1 && id.form.density === 'dense') || (b === 6 && (peak || pass % 2));
   });
 
-  // All pitched parts read the same two-bar chord. Invert the harmony by moving
-  // each voice the shortest distance. The lead answers in a compact octave above it.
+  // Both melodic parts read the same two-bar chord. Invert each new chord to minimise
+  // voice movement, then place the answer in a compact register above it.
   const chord = b => r.chords[b >> 1],
     tones = b => [0, 2, 4].map(v => chord(b) + v),
     semisOf = d => scalePitch(scale, d),
@@ -23366,11 +23372,12 @@ function peakPhrase(r, part, cycle, pass) {
   const stabAt = [[2, 6, 10, 14], [2, 6, 10, 13], [2, 6, 11, 14], [2, 7, 10, 14], [3, 6, 10, 14]][fig[12] % 5],
     gate = stepsOf(['036ae', '0258d', '0368b', '0379e', '0358e', '267be'][fig[12] % 6]),
     chordAt = [[0, 6], [3, 10], [0, 6, 11], [2, 8, 14], [0, 3, 10]][fig[13] % 5],
-    long = ['blade', 'halo', 'smoke', 'wind'].includes(id.motifSound),
-    full = ['halo', 'smoke', 'wind'].includes(id.motifSound);
+    motifSound = padAnswer || id.motifSound,
+    long = ['blade', 'halo', 'smoke', 'wind'].includes(motifSound),
+    full = ['halo', 'smoke', 'wind'].includes(motifSound);
   bars(b => {
     const k = rows[b].motif;
-    if (!k || here[b] || id.motif === 'none') return add(4, []);
+    if (!k || here[b] || motifSound === '-') return add(4, []);
     const triad = voicing(b),
       shell = wordChord([triad[0], triad[2]]),
       chordNote = full ? wordChord(triad) : shell,
@@ -23390,9 +23397,11 @@ function peakPhrase(r, part, cycle, pass) {
     add(4, chordAt.filter((_, i) => k > 1 || !i).map((t, i) => [t, i ? shell : chordNote]), 2);
   });
   const paused = L.pause.length === 8;
-  sound(4, 'stab', id.motif === 'none' ? 'gain 0.1' :
-    'sound ' + id.motifSound + ' gain ' + num(PEAK_GAIN.motif * (PEAK_TRIM[id.motifSound] ?? 1)) +
-    (long && (paused || id.motif === 'nappe')
+  sound(4, 'stab', motifSound === '-' ? 'gain 0.1' :
+    'sound ' + motifSound + ' gain ' + num(PEAK_GAIN.motif * (PEAK_TRIM[motifSound] ?? 1)) +
+    (padAnswer
+      ? ' attack .11 decay ' + num(14 * sec / 1.48) + ' width .88 room .22 dip .45'
+      : long && (paused || id.motif === 'nappe')
       ? ' attack .048 decay ' + num(13 * sec) + ' width .76 room .22 dip .74'
       : ' decay ' + ({ contre: 0.13, seq: 0.082, gate: 0.1, accord: 0.19 }[id.motif] ?? 0.17) +
         ' color .42 width .58 room .13 dip .42') +
@@ -30021,7 +30030,9 @@ function balanceRelay(pair, item, bar) {
   if (gaps) {
     for (const v of bed.P.v) {
       const ref = leader.mix[v.name], m = bed.mix[v.name];
-      if (!ref || ref.mute || ref.db <= -60 || !m || v.kind === BLEND_VOICE[item.blend] && !gaps[v.kind]) continue;
+      if (!ref || ref.mute || ref.db <= -60 || !m) continue;
+      // The clavinet is deliberately carried across the dubplate transition.
+      if (item.blend === 'dubplate' && v.kind === 'clav') continue;
       const gap = gaps[v.kind] ?? (BLEND_VOICE[item.blend] && FAMILY(v.kind) === 'melodie' ? 9 : 0);
       if (gap) m.db = Math.min(m.db, ref.db - gap);
     }
