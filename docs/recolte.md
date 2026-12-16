@@ -57,7 +57,7 @@ La banque passe de 92 à 97 sons. Ils sont alignés au même niveau que les autr
 
 ## Ce que l’agent joue
 
-Chaque titre reçoit **une idée** au premier plan et **une fin de break**. Les quinze idées et les quatre fins sont ouvertes aux 53 styles : les 45 niches, București, les dix villes et Peak Time compris, et les huit styles de base.
+Chaque titre reçoit **une idée** au premier plan et **une fin de break**. Les quinze idées et les six fins sont ouvertes aux 53 styles : les 45 niches, București, les dix villes et Peak Time compris, et les huit styles de base.
 
 Le moteur n’applique pas une liste par genre. Il écrit le titre, lit sa partition, puis écarte les idées qu’elle ne peut pas porter. Le souffle demande un silence avant la note. La boucle impaire demande une ligne, pas un accord tenu. Chaque style garde des préférences, qui passent devant les autres dans le tirage. La graine décide du reste.
 
@@ -83,6 +83,8 @@ L’idée suit la forme : une question dans la troisième section, l’énoncé 
 | `lock` | Les voix aiguës se bloquent pendant que le coupe-bas monte | DL037 |
 | `inhale` | La pièce inspire vers chaque accord, puis deux pas restent vides | DL039 |
 | `announce` | L’accord s’annonce de plus en plus fort | DL038 |
+| `late` | Au retour, une voix seule prend le premier temps. Le groupe tombe sur le deuxième | [DJ_Dave](algorave.md#la-forme-de--fail-safe-), Solberg et Dibben |
+| `ladder` | Le couvercle remonte par quatre marches pendant le break | [DJ_Dave](algorave.md#la-forme-de--fail-safe-) |
 
 Au survol du timbre, sous le nom de la niche, le studio affiche l’idée du titre et ses fiches. Dans **Composition → Techniques**, les 53 repères donnent accès aux [fiches et sources](../recherche/base/README.md).
 
@@ -97,6 +99,8 @@ Ces limites viennent des mesures, pas du genre :
 - **Nappe inversée.** Le souffle final ne la coupe pas : elle mène déjà au temps fort.
 - **Recouvrement de deux titres.** Les idées qui touchent au grave attendent la fin du relais.
 - **Peak Time.** Ses proportions sont mesurées sur disques. Une idée y est refusée si l’accord et la signature jouent dans la même mesure, si une note sort de la triade, si la basse entre dans le break ou si le roulement de caisse perd des coups.
+- **Signatures de genre.** Le dembow, le demi-temps et les breaks gardent leur caisse claire. Elle ne se tait jamais une mesure et ne cède pas le premier temps. Peak Time garde son kick sur les quatre temps.
+- **Nappe ou basse tenue au retour.** Un accord long entre un temps plus tard. Si la basse n’a qu’une note dans la mesure, la reprise retardée est refusée.
 - **București.** Ses cinq gestes restent écrits par son propre directeur. Un titre reçoit soit l’un d’eux, soit une idée commune.
 
 ### Instruments et images

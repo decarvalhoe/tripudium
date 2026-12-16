@@ -54,6 +54,7 @@ Le relais de break est couvert par `set.cjs` et `balance.cjs`, y compris lorsque
 | `direction-integree.cjs` | 53 repères reliés à leur fiche, exemples du catalogue, accents, résolutions, consignes et saisie du DJ |
 | `melodie.cjs` | Contours, phrases, tenues, propositions du modèle et conservation des motifs valides |
 | `recolte.cjs` | Écho croisé, pièce, souffle, accord annoncé, sillon et repliement. Chaque idée de l’agent sur chaque partition qui l’accepte, dans les 53 styles, images comparées à la partition pendant la lecture, études 12 à 18, commandes citées par les 180 fiches |
+| `algorave.cjs` | `press`, `brak`, `scram`, `fill`, `dense`, `veil` et `flood` sur les notes et sur le signal. Reprise au deuxième temps, marches de filtre, silences propres à chaque voix et vides de fin de phrase dans 270 titres. Creux sans kick, glissando, hauteur en mouvement, verrous par pas, table de degrés, passage d’un motif à l’autre, quatre couleurs comparées en niveau et en mono. En lecture : état des lignes, absence, usure et fin bégayée. Chaque exemple de [Techniques algorave](algorave.md) est compilé |
 | `gestes.cjs` | Les cinq gestes 07 à 11 : signal, saisie, études et choix du directeur à București |
 | `bucuresti.cjs` | 512 graines de București : registres, réponses, relais et une seule basse à la fois |
 | `voyage.cjs` | Séquences de titres, héritage du motif et refus du DJ |
