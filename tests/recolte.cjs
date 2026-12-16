@@ -240,7 +240,7 @@ async function engine(fiches) {
     check(open.size >= 6, 'Trop peu d’idées ouvertes · ' + style + ' ' + [...open]);
   }
   check(names.every(k => used[k]?.size > 5), 'Idée confinée · ' + names.map(k => k + ' ' + (used[k]?.size ?? 0)));
-  check(names.every(k => carried[k]?.size > 19), 'Idée refusée par trop de styles · ' + names.map(k => k + ' ' + (carried[k]?.size ?? 0)));
+  check(names.every(k => carried[k]?.size > 24), 'Idée refusée par trop de styles · ' + names.map(k => k + ' ' + (carried[k]?.size ?? 0)));
   check(Object.keys(labCraft.endings).every(k => closed[k]?.size > 20), 'Fin de break confinée');
   check(turned > 150 && leaned > 150, 'Contrôles trop rares · ' + turned + ' ' + leaned);
   // București garde ses gestes et en reçoit d'autres.

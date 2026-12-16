@@ -6,8 +6,6 @@ Passe du 16 décembre 2026, à partir de `main` à `3498f27`. Le [catalogue](res
 
 Cette passe relit tout le fonds, y compris les légendes d’origine gardées hors du dépôt. Elles donnent des pas, des hertz et des millisecondes. Ce document dit ce qui se joue maintenant, où, et ce qui reste dehors.
 
-Une seconde passe, le même jour, a retiré les listes par genre. Toutes les idées, les instruments et les images sont ouverts à tous les styles.
-
 ## Le bilan des 180 fiches
 
 | État | Fiches | Sens |
@@ -86,15 +84,15 @@ L’idée suit la forme : une question dans la troisième section, l’énoncé 
 | `inhale` | La pièce inspire vers chaque accord, puis deux pas restent vides | DL039 |
 | `announce` | L’accord s’annonce de plus en plus fort | DL038 |
 
-Au survol du timbre, sous le nom de la niche, le studio affiche l’idée du titre et ses fiches.
+Au survol du timbre, sous le nom de la niche, le studio affiche l’idée du titre et ses fiches. Dans **Composition → Techniques**, les 53 repères donnent accès aux [fiches et sources](../recherche/base/README.md).
 
 ### Ce que le moteur refuse
 
 Ces limites viennent des mesures, pas du genre :
 
-- **Basse tenue.** `pickup` raccourcit les notes. Sur une basse longue, elle retirait de 5 à 13 dB de grave. Elle est maintenant dosée selon la durée réelle des notes, compensée en niveau, et refusée au-delà de 2,3 doubles croches en moyenne.
+- **Basse tenue.** Sur une ligne courte, le réglage de `pickup` tient compte de la durée des notes et compense la perte de niveau. À partir de 2,3 doubles croches en moyenne, la pédale garde son niveau et sa durée. Seules les réponses brèves peuvent recevoir une anticipation, avec au moins six coups répartis sur deux mesures.
 - **Grave trop bas.** `lean` ne descend pas sous 41 Hz, sauf si la ligne y joue déjà.
-- **Voix trop discrète.** `sweep` demande une tenue assez longue et assez forte pour que le filtre s’entende.
+- **Voix trop discrète.** `sweep` demande une tenue assez longue et assez forte pour que le filtre s’entende. Sur les nappes liées, le calcul compte la durée réellement couverte une seule fois, même quand plusieurs notes se superposent.
 - **Ligne dense.** L’envoi de `cross` baisse au-delà de quatre frappes par mesure, sinon les échos s’empilent.
 - **Nappe inversée.** Le souffle final ne la coupe pas : elle mène déjà au temps fort.
 - **Recouvrement de deux titres.** Les idées qui touchent au grave attendent la fin du relais.
@@ -124,9 +122,7 @@ Les numéros des anciennes images ne changent pas, donc les affectations MIDI et
 
 ## Mesures
 
-### Première passe
-
-La référence est `3498f27`, aux mêmes graines.
+Ces mesures historiques comparent la première récolte à `3498f27`. Celles de la version ouverte à tous les styles [viennent plus bas](#ouverture-à-tous-les-styles). L’écriture des thèmes a son propre document, [Écriture mélodique](melodie.md).
 
 | Contrôle | Avant | Après |
 | --- | ---: | ---: |
@@ -160,33 +156,24 @@ En lecture réelle dans Chrome, avec une nouvelle image à l’écran, 78 second
 
 ### Ouverture à tous les styles
 
-La référence est la première passe, `0b12527`, aux mêmes graines.
+La référence est la première récolte, `0b12527`, aux mêmes graines. La version mesurée réunit l’ouverture des idées et l’[écriture mélodique](melodie.md). Les écarts viennent donc des deux.
 
-| Contrôle | Première passe | Ouvert partout |
+| Contrôle | Première récolte | Version intégrée |
 | --- | ---: | ---: |
-| Écart moyen de niveau entre trois titres d’une niche, 45 niches | 0,64 dB | 0,65 dB |
-| Plus grand écart | 1,55 dB | 1,50 dB |
+| Écart moyen de niveau entre trois titres d’une niche, 45 niches | 0,64 dB | 0,63 dB |
+| Plus grand écart | 1,55 dB | 1,42 dB |
 | Couples niche et soliste, 1 080 titres | 261 | 367 |
 | Même soliste deux titres de suite, sur 945 voisinages | 1 | 1 |
-| Même rythme de thème deux titres de suite | 13 | 9 |
-| Frottements sur les notes exposées | 1,46 % | 1,45 % |
+| Frottements sur les notes exposées | 1,46 % | 0,92 % |
+| Même rythme de thème deux titres de suite | 13 | 37 |
 
-Le niveau moyen d’une niche bouge de 0,18 dB au plus. Les quinze idées ont été comparées avec et sans, sur cinq styles chacune : la plus lourde ajoute 0,9 dB au mix, la plupart moins de 0,2 dB.
+La dernière ligne recule. Goa et Raw Trance en portent 34 sur 37 : leurs lignes pivot courent en doubles croches, et deux titres voisins y partagent souvent le même rythme. Les 43 autres niches passent de 13 à 3.
 
-Sur douze titres, une niche fait entendre de 5 à 10 idées différentes. Deux titres voisins portent la même idée dans 6 % des cas et la même fin de break dans 23 % des cas.
+Sur douze titres, une niche fait entendre de 4 à 10 idées différentes. Deux titres voisins portent la même idée dans 6 % des cas et la même fin de break dans 22 % des cas. Dans un set continu, 97 % des phrases qui annoncent une idée la gardent après la direction en direct.
 
-Dans un set continu, 98 % des phrases qui annoncent une idée la font sonner après la direction en direct. Cinq niches jouées dans Chrome, dont Peak Time et București, ont donné 3 041 notes sans retard ni perte, à 60 images par seconde.
+Avant l’écriture mélodique, chaque idée a été comparée avec et sans, sur cinq styles. La plus lourde ajoute 0,9 dB au mix, la plupart moins de 0,2 dB.
 
-Le niveau intégré des sets longs et la perte en mono n’ont pas été remesurés pour cette passe.
-
-| Idée | Nouveaux styles, part des doubles croches entre 260 et 5 200 Hz |
-| --- | --- |
-| `cross` | Croydon 27 %, Goa 35 %, Twilight 69 % |
-| `wheel` | Schranz 32 %, Pulse 47 %, House 75 % |
-| `comet` | Detroit 45 %, Breaks 73 %, Nitzhonot 80 % |
-| `throw` | Gauteng 12 %, Tribal 17 %, Schranz 21 % |
-| `pickup` | Breaks 20 %, Acid 27 %. L’essentiel se passe sous 180 Hz |
-| `three` | 3 à 11 %. L’effet est dans l’aigu, où il atteint 26 à 45 % |
+Cinq niches jouées dans Chrome, dont Peak Time et București, ont donné 3 339 notes. Aucune n’a été perdue, une seule est partie en retard, à 60 images par seconde. Le niveau intégré des sets longs et la perte en mono n’ont pas été remesurés.
 
 ## Ce qui n’est pas repris
 
@@ -208,4 +195,4 @@ node tests/gestes.cjs
 
 `recolte.cjs` contrôle le langage, la montée et l’arrêt du souffle, la place des reflets et des deux têtes d’écho, le repliement, chaque idée sur chaque partition qui l’accepte, dans les 53 styles, la correspondance entre l’image et la partition pendant la lecture, le repli pour un ancien pont, les études 12 à 18 et les commandes citées par les 180 fiches.
 
-Personne n’a encore écouté ces changements en salle. Les premières choses à juger à l’oreille : la fréquence du souffle dans un set long, le sillon fermé avant le retour, l’écho croisé dans les niches rapides, et les idées dans les villes et à București, qui n’en recevaient pas.
+Personne n’a encore écouté ces changements en salle. Les premières choses à juger à l’oreille : la fréquence du souffle dans un set long, le sillon fermé avant le retour, et l’écho croisé dans les niches rapides.

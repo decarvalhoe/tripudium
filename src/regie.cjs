@@ -21,19 +21,21 @@ const scalars = {
   auto: 1,
   black: 1,
   running: 1,
-  mode: 12,
+  mode: 13,
   palette: 7
 };
 const fields = ['T', 'speed', 'light', 'detail', 'fadeT', 'mode', 'prevMode'],
   channels = ['amp', 'colA', 'colB', 'oldA', 'oldB'],
   // Huit voix de la partition, huit nombres chacune, pour les images qui la lisent.
-  LANES = 64;
+  LANES = 64,
+  // One object per note and the speed at which each one ages. Optional.
+  lists = { objs: 128, pace: 32 };
 function validate({ signal: s, view: v }) {
   // Une page d'avant ces images n'envoie pas les voix.
   v.lanes ??= Array(LANES).fill(0);
   if (
     Object.keys(s).length !== Object.keys(scalars).length ||
-    Object.keys(v).length !== fields.length + channels.length + 1
+    Object.keys(v).filter(k => !(k in lists) && k !== 'guard').length !== fields.length + channels.length + 1
   )
     throw Error();
   for (const [k, max] of Object.entries(scalars))
@@ -44,6 +46,10 @@ function validate({ signal: s, view: v }) {
       throw Error(k);
   if (!Array.isArray(v.lanes) || v.lanes.length !== LANES || !v.lanes.every(n => Number.isFinite(n) && Math.abs(n) < 1e6))
     throw Error('lanes');
+  for (const [k, size] of Object.entries(lists))
+    if (k in v && (!Array.isArray(v[k]) || v[k].length !== size || !v[k].every(n => Number.isFinite(n) && Math.abs(n) < 64)))
+      throw Error(k);
+  if ('guard' in v && typeof v.guard !== 'boolean') throw Error('guard');
   if (!s.running || s.mode === 7) s.black = 1;
   return { signal: s, view: v };
 }
@@ -158,8 +164,12 @@ function screen() {
       view.lanes[i + 2] *= Math.exp(-late / 150);
       view.lanes[i + 4] = Math.min(1, score[i + 4] + steps / Math.max(1, score[i + 5]));
     }
+    const objs = view.objs;
+    if (objs && view.pace)
+      view.objs = objs.map((n, i) => (i % 4 === 3 ? Math.min(1, n + late * 0.001 * view.pace[i >> 2]) : n));
     draw(t, Math.round((h * 16) / 9), h);
     view.T = base;
+    view.objs = objs;
     c.style.visibility = 'visible';
   }
   requestAnimationFrame(paint);

@@ -40,7 +40,7 @@ async function main() {
       assert.ok(d.prompt.startsWith('Compose une partition originale pour Tripudium.'));
       const recipe = JSON.parse(d.prompt.slice(d.prompt.lastIndexOf('{')));
       assert.equal(recipe.style, 'roDub');
-      recipe.hook = [0, 1, null, 4, 2, 2, 4, null];
+      recipe.hook = [0, null, 1, 0, null, null, 2, null];
       recipe.chords = [0, 2, 0, 3];
       if (reply === 'wrong') recipe.style = 'house';
       if (reply === 'slow') await new Promise(ok => setTimeout(ok, 650));
@@ -200,14 +200,14 @@ async function main() {
     await p.waitForFunction(
       () => showRun.entries[1].external && showRun.flow.requests === 0 && !showRun.flow.remote
     );
-    // A crowded proposal is brought back to a singable motif, here as in every other style.
-    const [written, expected, judged] = await p.evaluate(() => {
-      const r = showRun.entries[1].recipe, sent = [0, 1, null, 4, 2, 2, 4, null];
-      // An arpeggio may keep six notes; every other manner breathes more.
-      return [r.hook, songCraft.polish({ ...r, hook: sent }).hook, r.hook.filter(d => d !== null).length - (songCraft.bearing(r) === 'run')];
-    });
-    assert.deepEqual(written, expected);
-    assert.ok(judged >= 2 && judged < 6, 'the proposal keeps its silences');
+    // A singable proposal is played as it was sent.
+    assert.deepEqual(await p.evaluate(() => showRun.entries[1].recipe.hook), [0, null, 1, 0, null, null, 2, null]);
+    // A crowded one is thinned, here as in every other style. Only an arpeggio may keep its six notes.
+    assert.ok(await p.evaluate(() => {
+      const r = showRun.entries[1].recipe,
+        notes = songCraft.polish({ ...r, hook: [0, 1, null, 4, 2, 2, 4, null] }).hook.filter(d => d !== null).length;
+      return notes >= 2 && notes < (songCraft.bearing(r) === 'run' ? 7 : 6);
+    }), 'a crowded proposal finds its silences');
     reply = 'wrong';
     await p.click('#lcEnable');
     await p.waitForFunction(() => showRun.flow.message.includes('hors cadre'));

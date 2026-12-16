@@ -51,6 +51,8 @@ Le relais de break est couvert par `set.cjs` et `balance.cjs`, y compris lorsque
 | `voix-peak.cjs` | Riff, break et retour du kick dans 96 titres en mode continu. Vérifie aussi les glissés acid et la priorité du `bend` manuel |
 | `peaktime.cjs` | Peak time, instruments, forme, grave, hauteur réelle des notes, alternance des voix, breaks et mix |
 | `identites.cjs` | Distribution de 360 titres, retour du thème, reprise manuelle et séparation des préécoutes live et écrites |
+| `direction-integree.cjs` | 53 repères reliés à leur fiche, exemples du catalogue, accents, résolutions, consignes et saisie du DJ |
+| `melodie.cjs` | Contours, phrases, tenues, propositions du modèle et conservation des motifs valides |
 | `recolte.cjs` | Écho croisé, pièce, souffle, accord annoncé, sillon et repliement. Chaque idée de l’agent sur chaque partition qui l’accepte, dans les 53 styles, images comparées à la partition pendant la lecture, études 12 à 18, commandes citées par les 180 fiches |
 | `gestes.cjs` | Les cinq gestes 07 à 11 : signal, saisie, études et choix du directeur à București |
 | `bucuresti.cjs` | 512 graines de București : registres, réponses, relais et une seule basse à la fois |
@@ -58,17 +60,21 @@ Le relais de break est couvert par `set.cjs` et `balance.cjs`, y compris lorsque
 | `nuit.cjs` | Rendu long, export par blocs, prise de code et lecteur local |
 | `harmonie.cjs` | Accords, résolutions et place des voix dans le set continu |
 | `ressources.cjs` | Le catalogue de 180 fiches et sa page de recherche |
-| `timbres.cjs` | Les 97 instruments rendus un par un, répétitions entre titres voisins, changement en lecture, repli sur la synthèse |
+| `techno-live.cjs` | [Peak Time et Hypnotic](peak-hypnotic.md), 640 phrases, superpositions, résolutions et reprise du code |
+| `timbres.cjs` | Les 99 instruments rendus un par un, répétitions entre titres voisins, changement en lecture, repli sur la synthèse |
 | `ensemble.cjs` | Les huit pistes de chaque étude rendues séparément, avant effets et master. Une crête suffit à repérer une piste muette |
 | `studies.cjs` | Une étude de ville : démo, isolation de la session, sept largeurs d’écran, parcours long. `node tests/studies.cjs ldnSoul - london.wav london.json` écrit aussi le rendu et le plan |
 | `previews.cjs` | Les plans enregistrés correspondent aux liens d’écoute publics |
-| `sub.cjs` | Croydon : attaques des deux tranches de basse dans douze tonalités, hauteur et séparation |
+| `sub.cjs` | Croydon : attaques des deux tranches de basse dans douze tonalités, hauteur et séparation. La voix de gorge laisse la fondamentale au grave, et une note longue garde la technique écrite sur sa basse |
 | `logdrum.cjs` | Gauteng : entrée du log drum, shakers, durées de frappe, hauteur après le glissé |
 | `dembow.cjs` | San Juan : accents, changements de caisse claire, registre de basse, passage de l’image |
 | `reel.cjs` | Vienne : clavier dans les deux sens, batterie en double temps, hauteur du kick |
 | `motor.cjs` | Detroit : hauteur et fin des impacts graves à 70, 136 et 190 BPM, swing maximal compris |
 | `boogie.cjs` | New York : neuvièmes, anticipations, dialogue clavinet et cuivres, relâchement des cordes |
 | `slices.cjs` | Bristol : découpe de batterie à 106, 166 et 190 BPM, notes fantômes |
+| `accent.cjs` | Accent 303 mesuré sur le rendu : ouverture, fermeture, montée des accents voisins. Cinquillo, kick 2-step et swing house |
+| `objets.cjs` | Image Objets : une forme par note, place limitée à 32, rendu identique |
+| `flashs.cjs` | Flashs de toutes les images et des traitements du texte à 212 BPM, avec et sans la limite. Mesure inspirée du critère WCAG 2.3.1, sans le rouge saturé. Elle ne remplace pas un essai en salle |
 | `echo.cjs` | Berlin : deux lignes de délai à trois tempos, séparation des platines, décroissance |
 
 ## Set, mix et direction
