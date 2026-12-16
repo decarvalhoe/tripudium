@@ -28,10 +28,11 @@ RATES = (24, 25, 30, 50, 60)
 VECTORS = {
     "stretch": 2, "flip": 2, "H": 9, "crop": 4, "edges": 4,
     "colA": 3, "colB": 3, "oldA": 3, "oldB": 3, "amp": 3,
-    "code": 4, "page": 4, "hits": 96,
+    "code": 4, "page": 4, "hits": 96, "objs": 128,
 }
-# A page from before the code became a picture does not send these.
-CODE = {"code": [0, 0, 0, 0], "page": [0.05, 0, 0.5, 0.5], "hits": [0] * 96}
+# A page from before the code or the notes became a picture does not send these.
+# An object whose age is 1 is an empty slot.
+CODE = {"code": [0, 0, 0, 0], "page": [0.05, 0, 0.5, 0.5], "hits": [0] * 96, "objs": [0, 0, 0, 1] * 32}
 SCALARS = {
     "T": (0, 10_000_000), "light": (0, 1), "detail": (0.4, 1.8),
     "fadeT": (0, 1), "gammaV": (1, 3), "ratio": (0.1, 12),
@@ -72,7 +73,7 @@ def validate_frame(frame):
     for key in FLAGS:
         if type(frame.get(key)) is not bool:
             raise ValueError("Indicateur invalide · " + key)
-    for key, end in (("turn", 3), ("mode", 8), ("prevMode", 8)):
+    for key, end in (("turn", 3), ("mode", 9), ("prevMode", 9)):
         if type(frame.get(key)) is not int or not (0 <= frame[key] <= end):
             raise ValueError("Mode invalide.")
     return frame
@@ -194,8 +195,8 @@ class Output:
     def render(self, params, dark=False):
         for k in (*VECTORS, *SCALARS, *FLAGS, "mode", "prevMode", "turn"):
             value = params[k]
-            if k == "hits":
-                value = [tuple(value[i : i + 4]) for i in range(0, 96, 4)]
+            if k in ("hits", "objs"):
+                value = [tuple(value[i : i + 4]) for i in range(0, VECTORS[k], 4)]
             self.program[k].value = value
         if dark:
             self.program["black"].value = True

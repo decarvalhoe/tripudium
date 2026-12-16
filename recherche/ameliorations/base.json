@@ -1,0 +1,2797 @@
+{
+ "version": 1,
+ "date": "2026-12-16",
+ "reference": "index.html modifié localement après e4dc5f8",
+ "ameliorations": [
+  {
+   "id": "V1",
+   "vague": 1,
+   "titre": "Éclairer les lignes qui viennent de changer",
+   "effort": "petit",
+   "etat": "partiel",
+   "pourquoi": "Le public relie le geste au son.",
+   "faire": "À l’application d’un envoi, comparer les lignes à l’ancien code et les éclairer une mesure.",
+   "critere": "Changer une voix sur huit éclaire cette seule voix, à la mesure où elle s’entend.",
+   "code": [
+    "commit",
+    "flashCode"
+   ],
+   "inspire_de": [
+    "Sonic Pi 5",
+    "StrudelMASS"
+   ],
+   "risque": "L’autopilote réécrit souvent : limiter aux voix changées.",
+   "sources": [
+    "https://github.com/sonic-pi-net/sonic-pi/releases/tag/v5.0.0",
+    "https://nime.org/proceedings/2026/nime2026_171.pdf",
+    "https://eprints.whiterose.ac.uk/109223/10/Burland_McLean_FINAL.pdf"
+   ]
+  },
+  {
+   "id": "V2",
+   "vague": 1,
+   "titre": "Garder l’écran éveillé",
+   "effort": "petit",
+   "etat": "absent",
+   "pourquoi": "Une veille peut couper la régie ou une sortie.",
+   "faire": "Demander un verrou d’écran pendant la lecture, le reprendre au retour sur la page, le rendre à l’arrêt.",
+   "critere": "Le verrou existe pendant la lecture et disparaît à l’arrêt. Un refus n’empêche pas de jouer.",
+   "code": [
+    "clockOn",
+    "stop"
+   ],
+   "inspire_de": [
+    "Strudel"
+   ],
+   "risque": "Contexte sécurisé requis. Cas du fichier local à tester.",
+   "sources": [
+    "https://developer.mozilla.org/en-US/docs/Web/API/Screen_Wake_Lock_API",
+    "https://codeberg.org/uzu/strudel/raw/branch/main/CHANGELOG.md"
+   ]
+  },
+  {
+   "id": "V3",
+   "vague": 1,
+   "titre": "Boîte noire du set",
+   "effort": "petit",
+   "etat": "partiel",
+   "pourquoi": "Retrouver un set après une panne, l’archiver, le rejouer.",
+   "faire": "Étendre le journal de From Scratch à tout le set : mesure, envoi, scène, reprise en main. Taille plafonnée, effacement visible.",
+   "critere": "Après une fermeture brutale, le journal contient le dernier envoi appliqué.",
+   "code": [
+    "evaluate",
+    "commit",
+    "scratch"
+   ],
+   "inspire_de": [
+    "Rustel"
+   ],
+   "risque": "Données locales : ne jamais les inclure dans un autre export.",
+   "sources": [
+    "https://github.com/tzfm/rustel/blob/HEAD/docs/sessions.md"
+   ]
+  },
+  {
+   "id": "V4",
+   "vague": 1,
+   "titre": "Sortie « code seul »",
+   "effort": "petit",
+   "etat": "partiel",
+   "pourquoi": "Un écran pour les images, un autre pour le code en gros caractères.",
+   "faire": "Ajouter un réglage par sortie, limité aux voix audibles.",
+   "critere": "Deux sorties ouvertes montrent deux contenus différents.",
+   "code": [
+    "outputState",
+    "codePage"
+   ],
+   "inspire_de": [
+    "P5LIVE",
+    "Burland et McLean"
+   ],
+   "risque": "Une sortie de plus peut réduire la cadence.",
+   "sources": [
+    "https://github.com/ffd8/P5LIVE",
+    "https://eprints.whiterose.ac.uk/109223/10/Burland_McLean_FINAL.pdf",
+    "https://github.com/Algorave/guidelines/blob/HEAD/README_en.md"
+   ]
+  },
+  {
+   "id": "I1",
+   "vague": 2,
+   "titre": "Garde-fou contre les flashs",
+   "effort": "moyen",
+   "etat": "partiel",
+   "pourquoi": "À placer avant toute nouvelle image percussive. À un coup par temps, 188 BPM donne 3,1 impulsions par seconde et 212 BPM en donne 3,5, au-dessus du repère de trois. La luminance et la surface restent à mesurer.",
+   "faire": "Limiter la vitesse de variation de lumière en sortie et prévenir en régie.",
+   "critere": "Une séquence à 212 BPM rendue hors écran reste sous les seuils mesurés.",
+   "code": [
+    "sample",
+    "outputState"
+   ],
+   "inspire_de": [
+    "WCAG 2.2"
+   ],
+   "risque": "Réduit un risque, ne certifie pas une salle ni des stroboscopes externes.",
+   "sources": [
+    "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html"
+   ]
+  },
+  {
+   "id": "I2",
+   "vague": 2,
+   "titre": "Une note, un objet",
+   "effort": "moyen",
+   "etat": "fait",
+   "pourquoi": "C’est l’apport central de HYPE. Nos huit images lisent trois niveaux audio. Seule la couche code reçoit les notes.",
+   "faire": "Ajouter une image « Objets » : chaque note audible crée une forme. La voix choisit la famille, la hauteur la position, la vélocité la taille, l’âge la disparition. Calcul pur à partir des notes, du temps et de la graine.",
+   "critere": "Même code, même mesure et même graine donnent la même image dans l’aperçu, une sortie, le relais et le pont.",
+   "code": [
+    "advance",
+    "flashCode",
+    "design",
+    "createRenderer",
+    "bridge VECTORS"
+   ],
+   "inspire_de": [
+    "HYPE HDrawablePool",
+    "nw_wrld"
+   ],
+   "risque": "Trois chemins de rendu à garder identiques. Ajouter le mode à la fin de VIS : son numéro sert à l’OSC et au MIDI. Le pont refuse aujourd’hui un mode supérieur à 8.",
+   "sources": [
+    "https://github.com/hype/HYPE_Processing",
+    "https://github.com/aagentah/nw_wrld"
+   ],
+   "realise": "visu objets, tests/objets.cjs, 2026-12-16"
+  },
+  {
+   "id": "I3",
+   "vague": 2,
+   "titre": "Dispositions interchangeables",
+   "effort": "moyen",
+   "etat": "absent",
+   "pourquoi": "Changer la disposition renouvelle l’image sans changer la musique.",
+   "faire": "Quatre pour commencer : grille, cercle, spirale, hexagones. Puis empilement et contour de texte.",
+   "critere": "Passer d’une disposition à l’autre conserve le nombre et l’identité des objets.",
+   "code": [
+    "visu",
+    "design"
+   ],
+   "inspire_de": [
+    "HYPE HLayout"
+   ],
+   "risque": "Trop d’options à la fois : quatre bien réglées d’abord.",
+   "sources": [
+    "https://github.com/hype/HYPE_Processing"
+   ]
+  },
+  {
+   "id": "I4",
+   "vague": 2,
+   "titre": "Couleurs par rôle",
+   "effort": "petit",
+   "etat": "partiel",
+   "pourquoi": "Nos palettes ont deux couleurs. HYPE tire dans une réserve pondérée.",
+   "faire": "Quatre ou cinq couleurs avec un poids, et une couleur par famille de voix : kick, basse, harmonie, percussion.",
+   "critere": "Les anciens sets gardent leurs deux couleurs d’origine.",
+   "code": [
+    "PAL",
+    "outputState"
+   ],
+   "inspire_de": [
+    "HYPE HColorPool"
+   ],
+   "risque": "Contraste avec le code à vérifier pour chaque palette.",
+   "sources": [
+    "https://github.com/hype/HYPE_Processing"
+   ]
+  },
+  {
+   "id": "I5",
+   "vague": 2,
+   "titre": "Mouvements qui bouclent sur la phrase",
+   "effort": "petit",
+   "etat": "partiel",
+   "pourquoi": "Un bruit lu le long d’un cercle revient exactement à son départ.",
+   "faire": "Lire les dérives sur un cercle parcouru en 4, 8 ou 16 mesures.",
+   "critere": "La première image de la mesure 1 et celle de la mesure 9 coïncident sur un cycle de huit.",
+   "code": [
+    "design",
+    "phase"
+   ],
+   "inspire_de": [
+    "HYPE HNoiseLoop"
+   ],
+   "risque": "Une boucle courte se remarque : 8 mesures au minimum par défaut.",
+   "sources": [
+    "https://github.com/hype/HYPE_Processing",
+    "https://github.com/hype/HYPE_Processing/blob/master/CHANGELOG.md"
+   ]
+  },
+  {
+   "id": "I6",
+   "vague": 2,
+   "titre": "L’image annonce la section",
+   "effort": "moyen",
+   "etat": "partiel",
+   "pourquoi": "Les outils qui écoutent le son réagissent après coup. Nous connaissons la partition.",
+   "faire": "Préparer l’arrivée d’une section : raréfier les objets quatre mesures avant, déployer au premier temps.",
+   "critere": "Le changement visuel tombe sur le temps prévu, y compris pendant un fondu A vers B.",
+   "code": [
+    "planSetBar",
+    "sceneAt"
+   ],
+   "inspire_de": [
+    "rekordbox lighting",
+    "HYPE HTimer"
+   ],
+   "risque": "Une reprise en main doit annuler l’annonce aussitôt.",
+   "sources": [
+    "https://rekordbox.com/en/plan/",
+    "https://github.com/hype/HYPE_Processing"
+   ]
+  },
+  {
+   "id": "C1",
+   "vague": 3,
+   "titre": "Suivre une horloge MIDI",
+   "effort": "moyen",
+   "etat": "absent",
+   "pourquoi": "Jouer avec une boîte à rythmes ou un autre artiste, sans pont.",
+   "faire": "Recevoir tempo, départ, arrêt et décalage réglable.",
+   "critere": "Dix minutes calé sur une horloge externe sans dérive audible.",
+   "code": [
+    "listenMidi",
+    "schedule"
+   ],
+   "inspire_de": [
+    "Sonic Pi 5"
+   ],
+   "risque": "Gigue : lisser, puis garder le dernier tempo si l’horloge se perd.",
+   "sources": [
+    "https://github.com/sonic-pi-net/sonic-pi/releases/tag/v5.0.0",
+    "https://github.com/tzfm/rustel"
+   ]
+  },
+  {
+   "id": "C2",
+   "vague": 3,
+   "titre": "Lumière depuis la partition",
+   "effort": "moyen",
+   "etat": "absent",
+   "pourquoi": "Huit produits du panel pilotent la lumière. Nous avons les sections à l’avance.",
+   "faire": "Essai avec le relais OSC existant vers QLC+, gratuit. Art-Net seulement si l’essai convainc.",
+   "critere": "Un projecteur simulé dans QLC+ suit section, kick et noir. Couper le relais ne touche pas au son.",
+   "code": [
+    "src/regie.cjs"
+   ],
+   "inspire_de": [
+    "SoundSwitch",
+    "rekordbox",
+    "QLC+"
+   ],
+   "risque": "Stroboscopes : appliquer I1 à la lumière.",
+   "sources": [
+    "https://resolume.com/support/en/dmx",
+    "https://docs.derivative.ca/DMX_Out_CHOP",
+    "https://vidvox.net/",
+    "https://madmapper.com/",
+    "https://www.smode.io/en/product/smode-live",
+    "https://rekordbox.com/en/plan/",
+    "https://virtualdj.com/products/virtualdj/features.html",
+    "https://www.qlcplus.org/",
+    "https://github.com/mcallegari/qlcplus"
+   ]
+  },
+  {
+   "id": "C3",
+   "vague": 3,
+   "titre": "Envoyer notes et horloge MIDI",
+   "effort": "moyen",
+   "etat": "absent",
+   "pourquoi": "Piloter synthés et boîtes à rythmes depuis les motifs.",
+   "faire": "Une sortie et un canal par voix, avec compensation de latence.",
+   "critere": "Arrêt et Échap ne laissent aucune note tenue.",
+   "code": [
+    "schedule",
+    "stop"
+   ],
+   "inspire_de": [
+    "Strudel"
+   ],
+   "risque": "Notes bloquées.",
+   "sources": [
+    "https://strudel.cc/learn/input-output/"
+   ]
+  },
+  {
+   "id": "C4",
+   "vague": 3,
+   "titre": "Ableton Link par le pont",
+   "effort": "grand",
+   "etat": "absent",
+   "pourquoi": "Dix produits du panel l’ont : l’absence la plus nette face au marché.",
+   "faire": "Après C1, dans le pont local seulement.",
+   "critere": "Tempo et phase partagés avec Live ou Resolume.",
+   "code": [
+    "bridge"
+   ],
+   "inspire_de": [
+    "Ableton Link"
+   ],
+   "risque": "Licence GPL ou propriétaire : à trancher avant distribution.",
+   "sources": [
+    "https://github.com/Ableton/link",
+    "https://www.ableton.com/en/link/",
+    "https://resolume.com/support/en/ableton-link",
+    "https://docs.derivative.ca/Ableton_Link_CHOP",
+    "https://docs.madmapper.com/madmapper/6/11.-live-performance-and-control",
+    "https://nestimmersion.ca/nestdrop.php",
+    "https://virtualdj.com/products/virtualdj/features.html",
+    "https://www.soundswitch.com/",
+    "https://lightkeyapp.com/en/specs"
+   ]
+  },
+  {
+   "id": "S1",
+   "vague": 4,
+   "titre": "Isoler la voix fautive",
+   "effort": "moyen",
+   "etat": "partiel",
+   "pourquoi": "Une faute sur une ligne bloque tout l’envoi, même si la lecture continue.",
+   "faire": "Proposer « Envoyer les voix valides », l’ancienne version de la voix fautive continuant.",
+   "critere": "Refus si tempo, gamme, accords ou forme ont changé.",
+   "code": [
+    "compile",
+    "evaluate"
+   ],
+   "inspire_de": [
+    "Strudel",
+    "Rustel"
+   ],
+   "risque": "Mélange de deux versions.",
+   "sources": [
+    "https://codeberg.org/uzu/strudel/raw/branch/main/CHANGELOG.md",
+    "https://github.com/tzfm/rustel"
+   ]
+  },
+  {
+   "id": "S2",
+   "vague": 4,
+   "titre": "Traînées et rétroaction",
+   "effort": "moyen",
+   "etat": "absent",
+   "pourquoi": "La persistance du canevas est une signature de HYPE, Hydra et MilkDrop.",
+   "faire": "Réinjecter l’image précédente, avec zoom et persistance bornés par la partition.",
+   "critere": "Cadence tenue en 1080p avec deux platines, et remise à zéro au noir.",
+   "code": [
+    "createRenderer",
+    "bridge Output"
+   ],
+   "inspire_de": [
+    "HYPE HCanvas",
+    "Hydra",
+    "butterchurn"
+   ],
+   "risque": "Deux tampons par sortie, dans les trois rendus. Faire I2 avant : une traînée sans objet a peu d’intérêt.",
+   "sources": [
+    "https://github.com/hype/HYPE_Processing",
+    "https://github.com/hydra-synth/hydra-synth",
+    "https://github.com/jberg/butterchurn"
+   ]
+  },
+  {
+   "id": "S3",
+   "vague": 4,
+   "titre": "Grille de temps des morceaux locaux",
+   "effort": "moyen",
+   "etat": "partiel",
+   "pourquoi": "Le calage règle la vitesse, pas la phase.",
+   "faire": "Placer le premier temps, aligner B sur A, corriger à la main.",
+   "critere": "Deux titres à tempo fixe restent en phase pendant un fondu de 32 mesures.",
+   "code": [
+    "match",
+    "estimateTempo"
+   ],
+   "inspire_de": [
+    "Serato",
+    "Traktor",
+    "VirtualDJ"
+   ],
+   "risque": "Titres joués à la main : grille variable hors sujet au début.",
+   "sources": [
+    "https://serato.com/dj/pro/downloads",
+    "https://www.soundonsound.com/news/native-instruments-release-traktor-pro-4",
+    "https://virtualdj.com/products/virtualdj/features.html"
+   ]
+  },
+  {
+   "id": "S4",
+   "vague": 4,
+   "titre": "Importer un shader ISF",
+   "effort": "moyen",
+   "etat": "absent",
+   "pourquoi": "Quatre produits du panel lisent ce format.",
+   "faire": "Les générateurs simples d’abord, sans image d’entrée ni passes multiples.",
+   "critere": "Un shader fautif ou trop lent laisse la dernière image valide.",
+   "code": [
+    "createRenderer"
+   ],
+   "inspire_de": [
+    "Synesthesia",
+    "VDMX",
+    "MadMapper"
+   ],
+   "risque": "Licence de chaque shader. Rendu à reproduire dans le pont.",
+   "sources": [
+    "https://synesthesia.live/",
+    "https://vidvox.net/",
+    "https://docs.madmapper.com/madmapper/6/3.-media/writing-custom-glsl-materials",
+    "https://www.smode.io/en/product/smode-live"
+   ]
+  },
+  {
+   "id": "S5",
+   "vague": 4,
+   "titre": "Logo, image ou boucle vidéo en régie",
+   "effort": "moyen",
+   "etat": "absent",
+   "pourquoi": "Les lieux demandent souvent un logo.",
+   "faire": "Commencer par un logo PNG par-dessus le programme.",
+   "critere": "Le logo reste avec une reprise en main et disparaît au noir.",
+   "code": [
+    "createRenderer"
+   ],
+   "inspire_de": [
+    "VDMX",
+    "Synesthesia",
+    "djay"
+   ],
+   "risque": "Poids des médias dans l’export du set.",
+   "sources": [
+    "https://vidvox.net/",
+    "https://madmapper.com/",
+    "https://synesthesia.live/",
+    "https://virtualdj.com/products/virtualdj/features.html",
+    "https://www.algoriddim.com/djay-pro-mac",
+    "https://frctl.art/"
+   ]
+  },
+  {
+   "id": "S6",
+   "vague": 4,
+   "titre": "Agent en mode proposition",
+   "effort": "moyen",
+   "etat": "partiel",
+   "pourquoi": "Voir la différence, préécouter, accepter. Le public sait qui écrit.",
+   "faire": "Rejeter une proposition si le code a changé entre-temps.",
+   "critere": "Aucune proposition ne s’entend sans accord.",
+   "code": [
+    "parseScore"
+   ],
+   "inspire_de": [
+    "StrudelMASS",
+    "Strudel WebMCP"
+   ],
+   "risque": "Charge mentale sur scène : désactivable.",
+   "sources": [
+    "https://github.com/alliecatowo/strudel-webmcp",
+    "https://nime.org/proceedings/2026/nime2026_171.pdf",
+    "https://uzu.lurk.org/t/llm-chat/6084"
+   ]
+  },
+  {
+   "id": "S7",
+   "vague": 4,
+   "titre": "Carte son perdue en plein set",
+   "effort": "moyen",
+   "etat": "partiel",
+   "pourquoi": "Prévenir et proposer une autre sortie.",
+   "faire": "Écouter les changements de périphériques et demander confirmation.",
+   "critere": "Débrancher la carte affiche l’alerte et garde la position.",
+   "code": [
+    "routeAudio"
+   ],
+   "inspire_de": [
+    "Sonic Pi 5"
+   ],
+   "risque": "Façade envoyée au mauvais endroit.",
+   "sources": [
+    "https://github.com/sonic-pi-net/sonic-pi/releases/tag/v5.0.0"
+   ]
+  }
+ ],
+ "ecartes": [
+  {
+   "titre": "Séparation de stems",
+   "raison": "Sept produits l’ont. Nos morceaux générés ont déjà leurs pistes, et un modèle alourdirait le fichier unique."
+  },
+  {
+   "titre": "Génération vidéo par IA",
+   "raison": "Demande un serveur ou un gros GPU. Le pont peut alimenter Daydream Scope, trajet non testé."
+  },
+  {
+   "titre": "Moteur 3D ou graphe de nœuds",
+   "raison": "Terrain de TouchDesigner, Notch et Infinite. three.js casserait la règle sans dépendance."
+  },
+  {
+   "titre": "Timecode et laser",
+   "raison": "Spectacles préparés et opérateurs formés, loin du club et de l’algorave."
+  },
+  {
+   "titre": "Reprendre le code de HYPE",
+   "raison": "Java pour Processing. Les idées se réécrivent, et la licence BSD interdit d’utiliser son nom pour promouvoir un dérivé."
+  }
+ ],
+ "generatifs": [
+  {
+   "nom": "hype/HYPE_Processing",
+   "type": "cadre génératif",
+   "url": "https://github.com/hype/HYPE_Processing",
+   "etoiles": 949,
+   "licence": "BSD-3-Clause",
+   "derniere_activite": "2026-12-11",
+   "lecon": "Réserve d’objets, dispositions, couleurs et comportements séparés. La 2.1.0 permet de lire chaque comportement sans scène globale.",
+   "acces": "lue",
+   "sources": [
+    "https://github.com/hype/HYPE_Processing"
+   ]
+  },
+  {
+   "nom": "hype/HYPE_P5js",
+   "type": "cadre génératif",
+   "url": "https://github.com/hype/HYPE_P5js",
+   "etoiles": 14,
+   "licence": "non détectée",
+   "derniere_activite": "2021-10-04",
+   "lecon": "Dépôt vide : aucun portage web officiel à réutiliser.",
+   "acces": "lue",
+   "sources": [
+    "https://github.com/hype/HYPE_P5js"
+   ]
+  },
+  {
+   "nom": "hype/HYPE_AS3",
+   "type": "cadre génératif",
+   "url": "https://github.com/hype/HYPE_AS3",
+   "etoiles": 124,
+   "licence": "à lire dans le dépôt",
+   "derniere_activite": "2011-10-30",
+   "lecon": "Version Flash d’origine, archive historique.",
+   "acces": "resume",
+   "sources": [
+    "https://github.com/hype/HYPE_AS3"
+   ]
+  },
+  {
+   "nom": "processing/p5.js",
+   "type": "cadre génératif",
+   "url": "https://github.com/processing/p5.js",
+   "etoiles": 24544,
+   "licence": "LGPL-2.1",
+   "derniere_activite": "2026-12-14",
+   "lecon": "Référence web pour l’apprentissage. Trop lourd pour notre règle sans dépendance.",
+   "acces": "resume",
+   "sources": [
+    "https://github.com/processing/p5.js"
+   ]
+  },
+  {
+   "nom": "processing/processing4",
+   "type": "cadre génératif",
+   "url": "https://github.com/processing/processing4",
+   "etoiles": 557,
+   "licence": "à lire dans le dépôt",
+   "derniere_activite": "2026-12-15",
+   "lecon": "Environnement d’accueil de HYPE.",
+   "acces": "resume",
+   "sources": [
+    "https://github.com/processing/processing4"
+   ]
+  },
+  {
+   "nom": "openrndr/openrndr",
+   "type": "cadre génératif",
+   "url": "https://github.com/openrndr/openrndr",
+   "etoiles": 990,
+   "licence": "à lire dans le dépôt",
+   "derniere_activite": "2026-12-13",
+   "lecon": "Même famille que HYPE, en Kotlin.",
+   "acces": "resume",
+   "sources": [
+    "https://github.com/openrndr/openrndr"
+   ]
+  },
+  {
+   "nom": "openframeworks/openFrameworks",
+   "type": "cadre génératif",
+   "url": "https://github.com/openframeworks/openFrameworks",
+   "etoiles": 10481,
+   "licence": "à lire dans le dépôt",
+   "derniere_activite": "2026-12-16",
+   "lecon": "Référence C++ pour installations.",
+   "acces": "resume",
+   "sources": [
+    "https://github.com/openframeworks/openFrameworks"
+   ]
+  },
+  {
+   "nom": "cinder/Cinder",
+   "type": "cadre génératif",
+   "url": "https://github.com/cinder/Cinder",
+   "etoiles": 5553,
+   "licence": "à lire dans le dépôt",
+   "derniere_activite": "2026-12-11",
+   "lecon": "Référence C++ professionnelle.",
+   "acces": "resume",
+   "sources": [
+    "https://github.com/cinder/Cinder"
+   ]
+  },
+  {
+   "nom": "nannou-org/nannou",
+   "type": "cadre génératif",
+   "url": "https://github.com/nannou-org/nannou",
+   "etoiles": 6794,
+   "licence": "non détectée",
+   "derniere_activite": "2026-12-02",
+   "lecon": "Équivalent Rust.",
+   "acces": "resume",
+   "sources": [
+    "https://github.com/nannou-org/nannou"
+   ]
+  },
+  {
+   "nom": "mattdesl/canvas-sketch",
+   "type": "cadre génératif",
+   "url": "https://github.com/mattdesl/canvas-sketch",
+   "etoiles": 5346,
+   "licence": "MIT",
+   "derniere_activite": "2026-06-02",
+   "lecon": "Esquisses web reproductibles, export d’images et de boucles.",
+   "acces": "resume",
+   "sources": [
+    "https://github.com/mattdesl/canvas-sketch"
+   ]
+  },
+  {
+   "nom": "williamngan/pts",
+   "type": "cadre génératif",
+   "url": "https://github.com/williamngan/pts",
+   "etoiles": 5384,
+   "licence": "Apache-2.0",
+   "derniere_activite": "2026-10-28",
+   "lecon": "Points, formes et espaces comme vocabulaire de composition.",
+   "acces": "resume",
+   "sources": [
+    "https://github.com/williamngan/pts"
+   ]
+  },
+  {
+   "nom": "paperjs/paper.js",
+   "type": "cadre génératif",
+   "url": "https://github.com/paperjs/paper.js",
+   "etoiles": 15255,
+   "licence": "à lire dans le dépôt",
+   "derniere_activite": "2026-12-16",
+   "lecon": "Dessin vectoriel et export SVG.",
+   "acces": "resume",
+   "sources": [
+    "https://github.com/paperjs/paper.js"
+   ]
+  },
+  {
+   "nom": "jonobr1/two.js",
+   "type": "cadre génératif",
+   "url": "https://github.com/jonobr1/two.js",
+   "etoiles": 8990,
+   "licence": "MIT",
+   "derniere_activite": "2026-12-15",
+   "lecon": "Dessin 2D indépendant du moteur de rendu.",
+   "acces": "resume",
+   "sources": [
+    "https://github.com/jonobr1/two.js"
+   ]
+  },
+  {
+   "nom": "generative-design/Code-Package-p5.js",
+   "type": "recettes génératives",
+   "url": "https://github.com/generative-design/Code-Package-p5.js",
+   "etoiles": 1027,
+   "licence": "Apache-2.0",
+   "derniere_activite": "2026-12-15",
+   "lecon": "Recettes du livre Generative Design : couleur, forme, texte, image.",
+   "acces": "resume",
+   "sources": [
+    "https://github.com/generative-design/Code-Package-p5.js"
+   ]
+  },
+  {
+   "nom": "acamposuribe/p5.brush",
+   "type": "matière graphique",
+   "url": "https://github.com/acamposuribe/p5.brush",
+   "etoiles": 1607,
+   "licence": "MIT",
+   "derniere_activite": "2026-11-30",
+   "lecon": "Hachures, encres et grain pour sortir du trait néon.",
+   "acces": "resume",
+   "sources": [
+    "https://github.com/acamposuribe/p5.brush"
+   ]
+  },
+  {
+   "nom": "anvaka/fieldplay",
+   "type": "matière graphique",
+   "url": "https://github.com/anvaka/fieldplay",
+   "etoiles": 1334,
+   "licence": "MIT",
+   "derniere_activite": "2026-11-22",
+   "lecon": "Particules guidées par un champ de vecteurs écrit en texte.",
+   "acces": "resume",
+   "sources": [
+    "https://github.com/anvaka/fieldplay"
+   ]
+  },
+  {
+   "nom": "thi-ng/umbrella",
+   "type": "cadre génératif",
+   "url": "https://github.com/thi-ng/umbrella",
+   "etoiles": 3844,
+   "licence": "Apache-2.0",
+   "derniere_activite": "2026-12-16",
+   "lecon": "Petits modules TypeScript indépendants.",
+   "acces": "resume",
+   "sources": [
+    "https://github.com/thi-ng/umbrella"
+   ]
+  },
+  {
+   "nom": "patriciogonzalezvivo/lygia",
+   "type": "bibliothèque de shaders",
+   "url": "https://github.com/patriciogonzalezvivo/lygia",
+   "etoiles": 3584,
+   "licence": "Prosperity 3.0.0",
+   "derniere_activite": "2026-10-24",
+   "lecon": "Fonctions de shaders. Licence Prosperity : usage commercial limité à 30 jours d’essai, ne rien copier.",
+   "acces": "lue",
+   "sources": [
+    "https://github.com/patriciogonzalezvivo/lygia"
+   ]
+  },
+  {
+   "nom": "noisefactorllc/noisemaker",
+   "type": "moteur d’images web",
+   "url": "https://github.com/noisefactorllc/noisemaker",
+   "etoiles": 125,
+   "licence": "MIT",
+   "derniere_activite": "2026-12-16",
+   "lecon": "Plus de 100 effets reliés par un petit langage, en WebGL2 et WebGPU.",
+   "acces": "lue",
+   "sources": [
+    "https://github.com/noisefactorllc/noisemaker"
+   ]
+  },
+  {
+   "nom": "jberg/butterchurn",
+   "type": "visualiseur",
+   "url": "https://github.com/jberg/butterchurn",
+   "etoiles": 2018,
+   "licence": "MIT",
+   "derniere_activite": "2026-04-20",
+   "lecon": "MilkDrop en WebGL2 : la preuve qu’une rétroaction courte suffit à renouveler l’image.",
+   "acces": "lue",
+   "sources": [
+    "https://github.com/jberg/butterchurn"
+   ]
+  },
+  {
+   "nom": "projectM-visualizer/projectm",
+   "type": "visualiseur",
+   "url": "https://github.com/projectM-visualizer/projectm",
+   "etoiles": 4640,
+   "licence": "LGPL-2.1",
+   "derniere_activite": "2026-12-15",
+   "lecon": "MilkDrop natif.",
+   "acces": "resume",
+   "sources": [
+    "https://github.com/projectM-visualizer/projectm"
+   ]
+  },
+  {
+   "nom": "aagentah/nw_wrld",
+   "type": "séquenceur d’images",
+   "url": "https://github.com/aagentah/nw_wrld",
+   "etoiles": 2177,
+   "licence": "GPL-3.0",
+   "derniere_activite": "2026-12-09",
+   "lecon": "Le plus proche de l’idée : un événement déclenche une méthode visuelle. Seize pas, MIDI, OSC, 22 modules de départ. Licence GPL, idées seulement.",
+   "acces": "lue",
+   "sources": [
+    "https://github.com/aagentah/nw_wrld"
+   ]
+  },
+  {
+   "nom": "frank890417/open-audiovisual",
+   "type": "cadre de spectacle web",
+   "url": "https://github.com/frank890417/open-audiovisual",
+   "etoiles": 23,
+   "licence": "MIT",
+   "derniere_activite": "2026-12-05",
+   "lecon": "Les mondes lisent des paramètres et ignorent qui les joue : clavier, MIDI, courbe ou agent.",
+   "acces": "lue",
+   "sources": [
+    "https://github.com/frank890417/open-audiovisual"
+   ]
+  },
+  {
+   "nom": "kevinraymond/fosfora",
+   "type": "moteur VJ",
+   "url": "https://github.com/kevinraymond/fosfora",
+   "etoiles": 101,
+   "licence": "Apache-2.0",
+   "derniere_activite": "2026-12-13",
+   "lecon": "58 effets, huit couches, particules GPU, cues enchaînés, téléphone comme surface.",
+   "acces": "lue",
+   "sources": [
+    "https://github.com/kevinraymond/fosfora"
+   ]
+  },
+  {
+   "nom": "n1m21n/Infinite",
+   "type": "station audiovisuelle",
+   "url": "https://github.com/n1m21n/Infinite",
+   "etoiles": 367,
+   "licence": "à lire dans le dépôt",
+   "derniere_activite": "2026-12-16",
+   "lecon": "Un seul transport pour son et image, 372 nœuds. Commence par 15 exemples jouables.",
+   "acces": "lue",
+   "sources": [
+    "https://github.com/n1m21n/Infinite"
+   ]
+  },
+  {
+   "nom": "tixl3d/tixl",
+   "type": "motion design temps réel",
+   "url": "https://github.com/tixl3d/tixl",
+   "etoiles": 5269,
+   "licence": "MIT",
+   "derniere_activite": "2026-12-15",
+   "lecon": "Graphe et images clés dans le même outil.",
+   "acces": "lue",
+   "sources": [
+    "https://github.com/tixl3d/tixl"
+   ]
+  },
+  {
+   "nom": "gantasmo/theDAW",
+   "type": "studio local",
+   "url": "https://github.com/gantasmo/theDAW",
+   "etoiles": 250,
+   "licence": "MIT",
+   "derniere_activite": "2026-10-06",
+   "lecon": "Production, DJ et VJ réunis. Très large, donc peu comparable en simplicité.",
+   "acces": "lue",
+   "sources": [
+    "https://github.com/gantasmo/theDAW"
+   ]
+  },
+  {
+   "nom": "ossia/score",
+   "type": "séquenceur de spectacle",
+   "url": "https://github.com/ossia/score",
+   "etoiles": 2122,
+   "licence": "à lire dans le dépôt",
+   "derniere_activite": "2026-12-16",
+   "lecon": "Scénarios non linéaires son, image et lumière.",
+   "acces": "resume",
+   "sources": [
+    "https://github.com/ossia/score"
+   ]
+  },
+  {
+   "nom": "Pantani/tdmcp",
+   "type": "agent visuel",
+   "url": "https://github.com/Pantani/tdmcp",
+   "etoiles": 70,
+   "licence": "MIT",
+   "derniere_activite": "2026-12-16",
+   "lecon": "Un agent construit le graphe TouchDesigner.",
+   "acces": "resume",
+   "sources": [
+    "https://github.com/Pantani/tdmcp"
+   ]
+  },
+  {
+   "nom": "imweb-project/ImWeb",
+   "type": "synthèse vidéo web",
+   "url": "https://github.com/imweb-project/ImWeb",
+   "etoiles": 15,
+   "licence": "AGPL-3.0",
+   "derniere_activite": "2026-11-29",
+   "lecon": "Instrument vidéo dans le navigateur.",
+   "acces": "resume",
+   "sources": [
+    "https://github.com/imweb-project/ImWeb"
+   ]
+  }
+ ],
+ "produits": [
+  {
+   "nom": "Resolume Avenue / Arena",
+   "categorie": "VJ et visuels temps réel",
+   "prix": "Avenue 299 EUR, Arena 799 EUR (par ordinateur)",
+   "licence": "Achat avec 12 mois de mises à jour ; la dernière version reçue continue de fonctionner",
+   "version": "7.29.0",
+   "date_version": "2026-11-12",
+   "plateformes": "Windows, macOS 13.4+",
+   "fonctions": [
+    "Ableton Link ; timecode SMPTE et suivi des CDJ par Pro DJ Link (Arena)",
+    "Sortie DMX par Art-Net (Arena seulement)",
+    "Serveurs MCP pour Arena/Avenue et Wire (7.26)",
+    "Suppression de fond et estimation de profondeur (7.28), FFT audio revue (7.29)"
+   ],
+   "ecart_tripudium": "A déjà : sortie Spout/NDI vers Resolume, opacité de couche par OSC, quatre coins et fondu de bords. N’a pas : lecture de clips vidéo, Link, timecode, Art-Net, vision par ordinateur. Se positionner comme source de Resolume, pas comme remplaçant.",
+   "sources": [
+    "https://resolume.com/shop/",
+    "https://resolume.com/download/",
+    "https://resolume.com/blog",
+    "https://resolume.com/support/en/dmx",
+    "https://resolume.com/support/en/smpte",
+    "https://resolume.com/support/en/sync-to-pioneer-dj-players"
+   ],
+   "acces": "lue",
+   "consulte_le": "2026-12-16"
+  },
+  {
+   "nom": "TouchDesigner",
+   "categorie": "VJ et visuels temps réel",
+   "prix": "Commercial 600 USD, Pro 2 200 USD ; Non-Commercial gratuit",
+   "licence": "Clé transférable, mises à jour payantes (Commercial 300 USD/an, Pro 400 USD/an). Version gratuite : usage non rémunéré, 1280 x 1280 maximum",
+   "version": "2025.33550",
+   "date_version": "2026-12-06",
+   "plateformes": "Windows 10/11, macOS 13+",
+   "fonctions": [
+    "Ableton Link en entrée (CHOP)",
+    "DMX, Art-Net et sACN en sortie",
+    "Programmation nodale complète"
+   ],
+   "ecart_tripudium": "A déjà : audio et image dans le même outil, sans installation. N’a pas : graphe nodal, Link, DMX, entrées vidéo dans le programme.",
+   "sources": [
+    "https://derivative.ca/shop",
+    "https://derivative.ca/UserGuide/Licensing",
+    "https://derivative.ca/download",
+    "https://docs.derivative.ca/Ableton_Link_CHOP",
+    "https://docs.derivative.ca/DMX_Out_CHOP"
+   ],
+   "acces": "lue",
+   "consulte_le": "2026-12-16"
+  },
+  {
+   "nom": "Notch",
+   "categorie": "VJ et visuels temps réel",
+   "prix": "Indie 279 USD/an ; VFX 1 399 USD/an ou 139 USD/mois ; RFX 2 589 USD/an ou 315 USD/mois",
+   "licence": "Abonnement ; Indie non commercial ; dongle USB pour RFX ; licences de lecture à part",
+   "version": "2026.2",
+   "date_version": "2026-06 (30/06 selon un extrait du manuel ; page principale non datée)",
+   "plateformes": "Windows",
+   "fonctions": [
+    "Modèles ONNX : fond, segmentation, profondeur",
+    "Shaders HLSL personnels",
+    "Gaussian splats",
+    "Blocs intégrables aux serveurs média (RFX)"
+   ],
+   "ecart_tripudium": "A déjà : shaders et réaction au son, gratuitement. N’a pas : scènes 3D, ONNX, shader utilisateur.",
+   "sources": [
+    "https://www.notch.one/pricing/",
+    "https://www.notch.one/campaign/2026-2-whats-new",
+    "https://manual.notch.one/2026.2/en/docs/whats-new/"
+   ],
+   "acces": "lue",
+   "consulte_le": "2026-12-16"
+  },
+  {
+   "nom": "VDMX6",
+   "categorie": "VJ et visuels temps réel",
+   "prix": "199 USD ; VDMX6 Plus 349 USD",
+   "licence": "Durée de licence non précisée sur la page lue ; démo sans sauvegarde",
+   "version": "6.4 (le téléchargement affichait encore 1.4.0)",
+   "date_version": "2026-12-11",
+   "plateformes": "macOS 13+",
+   "fonctions": [
+    "Shaders ISF/GLSL, couches et films HAP",
+    "MIDI, OSC, DMX et Art-Net",
+    "Timecode LTC/MTC",
+    "Suppression de fond, analyse audio et BPM"
+   ],
+   "ecart_tripudium": "A déjà : MIDI, analyse audio. N’a pas : ISF, films, timecode, DMX, Syphon natif.",
+   "sources": [
+    "https://vidvox.net/",
+    "https://vdmx.vidvox.net/blog/introducing-vdmx-64"
+   ],
+   "acces": "lue",
+   "consulte_le": "2026-12-16"
+  },
+  {
+   "nom": "MadMapper",
+   "categorie": "VJ et visuels temps réel",
+   "prix": "Prix unitaires : non vérifié (absents du texte lu). Lot MadMapper 6 + MadLaser + Mad Projector Control : 807 EUR HT hors promotion, ou 74,90 EUR/mois",
+   "licence": "Location ou achat perpétuel pour la version 6.x, avec un poste de secours",
+   "version": "6.2",
+   "date_version": "non vérifié",
+   "plateformes": "macOS, Windows",
+   "fonctions": [
+    "Mapping sur quads, triangles, cercles et maillages",
+    "Pixel mapping DMX et laser",
+    "Ableton Link, horloge MIDI, OSC",
+    "Tâches, scènes et timeline déclenchées par GO",
+    "Matériaux GLSL fondés sur ISF"
+   ],
+   "ecart_tripudium": "A déjà : quatre sorties, quatre coins, fondu des bords et mires. N’a pas : maillages, masques, surfaces multiples, Link, DMX, laser.",
+   "sources": [
+    "https://madmapper.com/pricing",
+    "https://madmapper.com/",
+    "https://docs.madmapper.com/madmapper/6/11.-live-performance-and-control",
+    "https://docs.madmapper.com/madmapper/6/3.-media/writing-custom-glsl-materials"
+   ],
+   "acces": "lue",
+   "consulte_le": "2026-12-16",
+   "reserve": "Promotion Black Friday encore affichée. La base ISF des matériaux vient d’un extrait de recherche."
+  },
+  {
+   "nom": "Synesthesia",
+   "categorie": "VJ et visuels temps réel",
+   "prix": "Standard 199 USD, Pro 399 USD (la page affiche « $ »)",
+   "licence": "Perpétuelle, synchronisation en ligne tous les 30 jours ; essai avec filigrane",
+   "version": "1.22.6 (dernier journal trouvé)",
+   "date_version": "non vérifié",
+   "plateformes": "macOS, Windows",
+   "fonctions": [
+    "Plus de 100 scènes réactives au son, place de marché",
+    "Import Shadertoy et ISF, éditeur de shaders en direct",
+    "Vidéos, logos et webcam dans les scènes",
+    "Syphon, Spout, NDI et OSC (Pro)"
+   ],
+   "ecart_tripudium": "Concurrent visuel le plus proche. A déjà : réaction au son, MIDI, Spout/NDI, et surtout la musique. N’a pas : import ou édition de shaders, médias, catalogue comparable (8 générateurs).",
+   "sources": [
+    "https://synesthesia.live/pricing",
+    "https://synesthesia.live/",
+    "https://www.synesthesia.live/public-release/changelog/1.22.6.100.html"
+   ],
+   "acces": "lue",
+   "consulte_le": "2026-12-16"
+  },
+  {
+   "nom": "Smode Compose / Live",
+   "categorie": "VJ et visuels temps réel",
+   "prix": "Compose FHD 300 EUR HT/an ; Community gratuit non commercial ; Live sur devis",
+   "licence": "Durée choisie ; dongle ou ordinateur",
+   "version": "non vérifié",
+   "date_version": "non vérifié",
+   "plateformes": "PC (édition Community) ; détail non vérifié",
+   "fonctions": [
+    "Import ISF et Shadertoy (Live)",
+    "Mapping 2D/3D et simulation de scène",
+    "DMX, Art-Net, sACN, LTC/MTC",
+    "Listes de cues et suivi de personnes"
+   ],
+   "ecart_tripudium": "A déjà : génération et diffusion légères. N’a pas : 3D, cues, DMX, timecode.",
+   "sources": [
+    "https://www.smode.io/en/product/smode-compose",
+    "https://www.smode.io/en/product/smode-live"
+   ],
+   "acces": "lue",
+   "consulte_le": "2026-12-16"
+  },
+  {
+   "nom": "HeavyM",
+   "categorie": "VJ et visuels temps réel",
+   "prix": "non vérifié",
+   "licence": "Perpétuelle avec un an de mises à jour, ou location-vente sur 6 mois (extraits)",
+   "version": "non vérifié",
+   "date_version": "non vérifié",
+   "plateformes": "non vérifié",
+   "fonctions": [
+    "Live : une sortie vidéo",
+    "Pro : sorties illimitées et timeline",
+    "Pro+ : export vidéo"
+   ],
+   "ecart_tripudium": "A déjà : jusqu’à quatre sorties. N’a pas : dessin de surfaces, timeline visuelle.",
+   "sources": [
+    "https://www.heavym.net/pricing"
+   ],
+   "acces": "resume",
+   "consulte_le": "2026-12-16",
+   "reserve": "Page fermée aux lectures automatiques (403), non contournée."
+  },
+  {
+   "nom": "Modul8",
+   "categorie": "VJ et visuels temps réel",
+   "prix": "299 EUR HT pour 2 ordinateurs ; éducation 199 EUR HT",
+   "licence": "Durée non précisée sur la page lue",
+   "version": "3 (numéro exact non vérifié)",
+   "date_version": "non vérifié",
+   "plateformes": "macOS 10.9.5 à 26, Rosetta sur Apple silicon",
+   "fonctions": [
+    "Mélange de couches en direct",
+    "Modules communautaires",
+    "Syphon"
+   ],
+   "ecart_tripudium": "A déjà : moteur récent, plusieurs systèmes. N’a pas : mélange de couches de médias, Syphon natif.",
+   "sources": [
+    "https://m8shop.garagecube.com/",
+    "https://garagecube.com/modul8/"
+   ],
+   "acces": "lue",
+   "consulte_le": "2026-12-16"
+  },
+  {
+   "nom": "Millumin",
+   "categorie": "VJ et visuels temps réel",
+   "prix": "Location 29 EUR (7 j), 69 EUR (30 j), 199 EUR (1 an) ; achat dès 399 EUR, HT",
+   "licence": "Location par poste ou achat définitif (versions 1 à 5)",
+   "version": "5 (numéro exact non vérifié)",
+   "date_version": "non vérifié",
+   "plateformes": "macOS 11+",
+   "fonctions": [
+    "Séquenceur et timeline",
+    "Déformation par maillage et masques",
+    "Projecteurs DMX",
+    "Timecode"
+   ],
+   "ecart_tripudium": "A déjà : répartition sur quatre projecteurs. N’a pas : cues, maillage, masques, timecode, DMX.",
+   "sources": [
+    "https://www.millumin.com/v5/pricing.php",
+    "https://www.millumin.com/v5/index.php"
+   ],
+   "acces": "lue",
+   "consulte_le": "2026-12-16"
+  },
+  {
+   "nom": "Magic Music Visuals",
+   "categorie": "VJ et visuels temps réel",
+   "prix": "Extrait de la page d’achat : Studio 44,95 USD, Performer 79,95 USD (1 poste). Page non lue",
+   "licence": "Par nombre d’ordinateurs ; reste non vérifié",
+   "version": "v3 citée dans un extrait",
+   "date_version": "non vérifié",
+   "plateformes": "non vérifié",
+   "fonctions": [
+    "Visuels musicaux en temps réel",
+    "Export de clips",
+    "Fonctions de scène dans Performer"
+   ],
+   "ecart_tripudium": "A déjà : génération musicale, clip vidéo, sortie directe. Écart détaillé non vérifié.",
+   "sources": [
+    "https://magicmusicvisuals.com/purchase",
+    "https://magicmusicvisuals.com/upgrade"
+   ],
+   "acces": "resume",
+   "consulte_le": "2026-12-16",
+   "reserve": "Pages fermées aux lectures automatiques (403), non contournées."
+  },
+  {
+   "nom": "vvvv gamma",
+   "categorie": "VJ et visuels temps réel",
+   "prix": "Éducation 270 EUR (facultatif). Développeur et appareil : non vérifié (montants absents de la page)",
+   "licence": "Gratuit hors usage commercial ; sinon licence annuelle ou mensuelle par développeur",
+   "version": "8.0",
+   "date_version": "non vérifié",
+   "plateformes": "Windows, Windows ARM ; Mac par Parallels",
+   "fonctions": [
+    "Programmation visuelle",
+    "Export d’applications illimité",
+    "Aucune protection ni fonction bridée"
+   ],
+   "ecart_tripudium": "A déjà : prêt à jouer sans développement. N’a pas : graphe nodal, export d’application.",
+   "sources": [
+    "https://vvvv.org/",
+    "https://store.vvvv.org/"
+   ],
+   "acces": "lue",
+   "consulte_le": "2026-12-16"
+  },
+  {
+   "nom": "ZGameEditor",
+   "categorie": "VJ et visuels temps réel",
+   "prix": "Moteur gratuit ; prix de FL Studio non vérifié",
+   "licence": "MIT",
+   "version": "non vérifié",
+   "date_version": "dernier envoi du dépôt 2026-11-10",
+   "plateformes": "moteur : non vérifié ; visualiseur intégré à FL Studio",
+   "fonctions": [
+    "Moteur minimal de création temps réel",
+    "Visualiseur dans le séquenceur FL Studio"
+   ],
+   "ecart_tripudium": "A déjà : partition et image dans le même outil, sorties de scène. N’a pas : rendu vidéo hors temps réel (écart non testé).",
+   "sources": [
+    "https://github.com/VilleKrumlinde/zgameeditor",
+    "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/ZGameEditor%20Visualizer.htm"
+   ],
+   "acces": "resume",
+   "consulte_le": "2026-12-16",
+   "reserve": "Dépôt consulté par l’API GitHub ; manuel FL Studio en extrait."
+  },
+  {
+   "nom": "NestDrop (MilkDrop)",
+   "categorie": "VJ et visuels temps réel",
+   "prix": "Classic gratuit, Midnight 50 USD, Midnight Pro 75 USD",
+   "licence": "Paiement unique",
+   "version": "V2x2",
+   "date_version": "non vérifié",
+   "plateformes": "Windows 7, 10, 11",
+   "fonctions": [
+    "1 900 presets fournis",
+    "Changement automatique sur le temps",
+    "Jusqu’à 4 decks Spout",
+    "Ableton Link, OSC, NDI et ASIO (Pro)"
+   ],
+   "ecart_tripudium": "A déjà : Spout/NDI, réaction au son et musique. N’a pas : catalogue de presets, Link, OSC entrant, plusieurs decks visuels.",
+   "sources": [
+    "https://nestimmersion.ca/nestdrop.php"
+   ],
+   "acces": "lue",
+   "consulte_le": "2026-12-16"
+  },
+  {
+   "nom": "StreamDiffusion",
+   "categorie": "VJ et visuels temps réel",
+   "prix": "Gratuit",
+   "licence": "Apache-2.0",
+   "version": "non vérifié",
+   "date_version": "non vérifié",
+   "plateformes": "Python avec GPU CUDA",
+   "fonctions": [
+    "Diffusion image par image en temps réel",
+    "Environ 94 images/s en img2img SD-turbo sur RTX 4090 (mesure des auteurs)"
+   ],
+   "ecart_tripudium": "A déjà : fonctionnement léger dans le navigateur. N’a pas : transformation IA de l’image.",
+   "sources": [
+    "https://github.com/cumulo-autumn/StreamDiffusion"
+   ],
+   "acces": "lue",
+   "consulte_le": "2026-12-16"
+  },
+  {
+   "nom": "Daydream Scope",
+   "categorie": "VJ et visuels temps réel",
+   "prix": "Code gratuit ; coût du cloud non vérifié",
+   "licence": "CC BY-NC-SA 4.0 (alpha) : pas d’usage commercial. Des extraits annoncent à tort Apache-2.0",
+   "version": "0.2.5",
+   "date_version": "2026-05-15",
+   "plateformes": "GPU local ou cloud ; Spout sous Windows, Syphon sous macOS",
+   "fonctions": [
+    "Vidéo générative interactive (StreamDiffusionV2, LongLive, Krea)",
+    "Spout, Syphon et NDI",
+    "OSC entrant toujours actif",
+    "Synchronisation Ableton Link et horloge MIDI"
+   ],
+   "ecart_tripudium": "Complément naturel : notre Spout/NDI devrait pouvoir y entrer (trajet non testé). N’a pas : IA vidéo, entrée OSC, Link.",
+   "sources": [
+    "https://github.com/daydreamlive/scope",
+    "https://github.com/daydreamlive/scope/releases",
+    "https://github.com/daydreamlive/scope/blob/main/docs/osc.md",
+    "https://github.com/daydreamlive/scope/blob/main/docs/tempo-sync.md"
+   ],
+   "acces": "lue",
+   "consulte_le": "2026-12-16"
+  },
+  {
+   "nom": "FRCTL",
+   "categorie": "VJ et visuels temps réel",
+   "prix": "Gratuit en 1080p ; Creator 12 USD/mois, Pro 29 USD/mois ; à vie 222 USD en précommande",
+   "licence": "Abonnement ou achat à vie",
+   "version": "non vérifié",
+   "date_version": "non vérifié",
+   "plateformes": "Navigateur ; application Windows pour Spout/NDI",
+   "fonctions": [
+    "Visuels réactifs au son dans le navigateur",
+    "Shaders et clips vidéo",
+    "Place de marché de boucles",
+    "Spout/NDI (Pro)"
+   ],
+   "ecart_tripudium": "Concurrent web le plus direct côté image. A déjà : même principe, plus la musique et le hors ligne. N’a pas : clips, place de marché, export 4K.",
+   "sources": [
+    "https://frctl.art/",
+    "https://huntscreens.com/products/frctl"
+   ],
+   "acces": "lue",
+   "consulte_le": "2026-12-16"
+  },
+  {
+   "nom": "Freebeat (VJ IA)",
+   "categorie": "VJ et visuels temps réel",
+   "prix": "non vérifié (500 crédits offerts selon un extrait)",
+   "licence": "non vérifié",
+   "version": "non vérifié",
+   "date_version": "non vérifié",
+   "plateformes": "Navigateur",
+   "fonctions": [
+    "Visuels IA guidés par texte",
+    "Latence annoncée de 3 à 5 secondes",
+    "Export MP4"
+   ],
+   "ecart_tripudium": "A déjà : image calée sur la partition, hors ligne. N’a pas : génération par texte.",
+   "sources": [
+    "https://freebeat.ai/for-djs"
+   ],
+   "acces": "resume",
+   "consulte_le": "2026-12-16",
+   "reserve": "Accès limité (429) ; affirmations du vendeur, vues en extrait."
+  },
+  {
+   "nom": "Ableton Live 12, Push, Note, Link",
+   "categorie": "Musique live et générative",
+   "prix": "Prix courants : Intro 79 CHF, Standard 269 CHF, Suite 569 CHF (remise de 20 % en cours). Push autonome 1 748 CHF (1 669 affiché), Push Connect 879 CHF. Note : non vérifié",
+   "licence": "Live : 1 utilisateur, 2 ordinateurs, ou location-vente de Suite à 23,71 CHF/mois. Link : GPLv2+ ou licence propriétaire",
+   "version": "Live 12.4.17 ; Note 2.1.2 ; Link 5.0b3 (bêta)",
+   "date_version": "Live 2026-12-10 ; Link 2026-11-26 ; Note non datée",
+   "plateformes": "Live : macOS et Windows ; Note : iOS 15+",
+   "fonctions": [
+    "Séparation de stems locale (Suite, 12.3)",
+    "Link Audio : flux audio entre appareils (12.4)",
+    "Link : tempo, phase, départ et arrêt communs",
+    "Note : capture d’idées et envoi vers Live"
+   ],
+   "ecart_tripudium": "A déjà : composition et mix génératifs, export. N’a pas : Link, horloge MIDI, stems, plugins, enregistrement multipiste. Live 13 attendu début 2027.",
+   "sources": [
+    "https://www.ableton.com/en/shop/live/",
+    "https://www.ableton.com/en/release-notes/live-12/",
+    "https://www.ableton.com/en/shop/push/",
+    "https://www.ableton.com/en/link/",
+    "https://github.com/Ableton/link",
+    "https://www.ableton.com/en/note/",
+    "https://www.ableton.com/en/release-notes/note/"
+   ],
+   "acces": "lue",
+   "consulte_le": "2026-12-16",
+   "reserve": "Plateformes de Live non relues sur une page officielle."
+  },
+  {
+   "nom": "Bitwig Studio",
+   "categorie": "Musique live et générative",
+   "prix": "Essentials 99 EUR, Producer 199 EUR, Studio 399 EUR (promotion : 75, 149, 299 EUR jusqu’au 2027-01-07)",
+   "licence": "Achat avec 12 mois de mises à jour",
+   "version": "6.1.10 ; 6.2 en bêta publique",
+   "date_version": "bêta 2026-12-08 ; 6.1.10 non datée",
+   "plateformes": "Windows, macOS 12+, Linux",
+   "fonctions": [
+    "Stems locaux, six au plus (6.2 bêta)",
+    "Modulateurs d’événements (6.2 bêta)",
+    "Presets de pistes (6.2 bêta)"
+   ],
+   "ecart_tripudium": "A déjà : génération par phrases et graines. N’a pas : stems, modulation universelle, plugins.",
+   "sources": [
+    "https://www.bitwig.com/buy/",
+    "https://www.bitwig.com/whats-new/",
+    "https://www.bitwig.com/download/"
+   ],
+   "acces": "lue",
+   "consulte_le": "2026-12-16"
+  },
+  {
+   "nom": "rekordbox",
+   "categorie": "Musique live et générative",
+   "prix": "Gratuit ; Core 12, Creative 18, Professional 36 USD/mois (120, 180, 360 USD/an)",
+   "licence": "Abonnement",
+   "version": "7.3.0",
+   "date_version": "7.3.0 non datée ; 7.2.20 du 2026-11-19",
+   "plateformes": "Windows, macOS",
+   "fonctions": [
+    "Stems (3 ou 4)",
+    "Éclairage DMX calé sur l’analyse de phrases (Creative ou Professional)",
+    "Sortie vidéo",
+    "Bibliothèque commune avec les lecteurs CDJ"
+   ],
+   "ecart_tripudium": "A déjà : deux platines, FLX4, banques locales. N’a pas : grille de temps, stems, éclairage, préparation des clés USB.",
+   "sources": [
+    "https://rekordbox.com/en/plan/",
+    "https://rekordbox.com/en/support/releasenote/",
+    "https://rekordbox.com/en/support/faq/rekordbox7/",
+    "https://rekordbox.com/en/support/faq/lighting-6/"
+   ],
+   "acces": "lue",
+   "consulte_le": "2026-12-16",
+   "reserve": "L’analyse de phrases pour la lumière vient d’extraits de guides officiels."
+  },
+  {
+   "nom": "Serato DJ Pro / Suite",
+   "categorie": "Musique live et générative",
+   "prix": "Pro 11,99 USD/mois ou 299 USD ; Suite 14,99 USD/mois ou 499 USD",
+   "licence": "Abonnement ou achat unique",
+   "version": "5.2.0",
+   "date_version": "non vérifié",
+   "plateformes": "non vérifié",
+   "fonctions": [
+    "Analyse BPM, tonalité, grille et forme d’onde",
+    "Stems (extrait officiel)",
+    "Vidéo dans Suite",
+    "Spotify"
+   ],
+   "ecart_tripudium": "A déjà : estimation du BPM, forme d’onde, repère. N’a pas : grille, tonalité analysée, stems, streaming, plusieurs repères.",
+   "sources": [
+    "https://serato.com/dj/pricing",
+    "https://serato.com/dj/pro/downloads",
+    "https://www.serato.com/dj/pro"
+   ],
+   "acces": "lue",
+   "consulte_le": "2026-12-16"
+  },
+  {
+   "nom": "Traktor Pro 4",
+   "categorie": "Musique live et générative",
+   "prix": "149 USD/EUR à la sortie en 2024 (presse). Prix actuel : non vérifié",
+   "licence": "Achat unique",
+   "version": "non vérifié",
+   "date_version": "sortie 2024-07-18",
+   "plateformes": "Windows 10+, macOS 12+",
+   "fonctions": [
+    "Séparation de stems iZotope RX",
+    "Grilles de temps flexibles",
+    "Pattern Player",
+    "Maximiseur Ozone"
+   ],
+   "ecart_tripudium": "A déjà : percussions génératives. N’a pas : stems, grille flexible.",
+   "sources": [
+    "https://www.soundonsound.com/news/native-instruments-release-traktor-pro-4",
+    "https://www.native-instruments.com/en/products/traktor/dj-software/traktor-pro-4/pricing/"
+   ],
+   "acces": "lue",
+   "consulte_le": "2026-12-16",
+   "reserve": "Boutique officielle en 429 : seul l’article de Sound On Sound a été lu."
+  },
+  {
+   "nom": "djay Pro",
+   "categorie": "Musique live et générative",
+   "prix": "App Store américain : achats PRO à 6,99, 29,99 et 49,99 USD, durées non indiquées. Extraits : 6,99/mois, 49,99/an",
+   "licence": "Abonnement multi-appareils",
+   "version": "djay Pro 6 (Mac) ; 5.6.11 (App Store iOS)",
+   "date_version": "5.6.11 : 10 novembre, année non affichée",
+   "plateformes": "Mac, Windows, iOS, Android, Vision Pro, Meta Quest",
+   "fonctions": [
+    "Stems en temps réel (Neural Mix)",
+    "Automix 2.0 selon les sections du morceau",
+    "Mélange vidéo",
+    "Apple Music et Spotify"
+   ],
+   "ecart_tripudium": "A déjà : fondu de 8 s et relais en fin de titre, sets génératifs dirigés. N’a pas : automix par sections sur fichiers, stems, vidéo, mobile tactile dédié.",
+   "sources": [
+    "https://www.algoriddim.com/djay-pro-mac",
+    "https://www.algoriddim.com/djay-pro",
+    "https://apps.apple.com/us/app/djay-dj-app-ai-mixer/id450527929"
+   ],
+   "acces": "lue",
+   "consulte_le": "2026-12-16"
+  },
+  {
+   "nom": "VirtualDJ",
+   "categorie": "Musique live et générative",
+   "prix": "Home 4 CHF/mois ; Pro 18 CHF/mois ou 196 CHF/an ; Business 97 CHF/mois",
+   "licence": "Abonnement ; licence Infinity sans certaines fonctions IA",
+   "version": "2026, build 9813",
+   "date_version": "2026-12-16",
+   "plateformes": "systèmes de bureau non précisés sur la page ; télécommande iOS/Android",
+   "fonctions": [
+    "Stems en temps réel",
+    "Vidéo et karaoké",
+    "Automix selon structure et temps",
+    "Lumière par OS2L",
+    "Ableton Link"
+   ],
+   "ecart_tripudium": "Produit DJ le plus complet du panel. N’a pas : stems, vidéo, OS2L, Link. A en plus : code live et composition.",
+   "sources": [
+    "https://www.virtualdj.com/buy/index.html",
+    "https://virtualdj.com/products/virtualdj/features.html",
+    "https://virtualdj.com/products/virtualdj/changelog.html"
+   ],
+   "acces": "lue",
+   "consulte_le": "2026-12-16",
+   "reserve": "Un extrait classe la build 9813 en accès anticipé."
+  },
+  {
+   "nom": "Max / RNBO",
+   "categorie": "Musique live et générative",
+   "prix": "Max 388 CHF, ou 12,99 CHF/mois, 117 CHF/an ; RNBO 291 CHF, ou 10 CHF/mois, 98 CHF/an",
+   "licence": "Perpétuelle par version majeure ou abonnement ; RNBO exige Max 8 ou 9",
+   "version": "Max 9.2.2",
+   "date_version": "non affichée ; 9.2 en octobre 2026 selon un extrait",
+   "plateformes": "macOS 11+, Windows 10/11",
+   "fonctions": [
+    "Programmation audio et vidéo (Jitter)",
+    "Navigateur web intégré à Jitter (9.2, extrait)",
+    "HDR et HAP R en lecture"
+   ],
+   "ecart_tripudium": "A déjà : langage textuel immédiat. N’a pas : création d’instruments modulaires, export vers plugin ou matériel.",
+   "sources": [
+    "https://cycling74.com/shop/max",
+    "https://cycling74.com/shop/rnbo",
+    "https://cycling74.com/downloads",
+    "https://cycling74.com/releases/max/9.2.2"
+   ],
+   "acces": "lue",
+   "consulte_le": "2026-12-16"
+  },
+  {
+   "nom": "Endel",
+   "categorie": "Musique live et générative",
+   "prix": "App Store américain : 1 mois à 2,99, 7,49 ou 19,99 USD ; 12 mois à 34,99, 59,99 ou 119,99 ; à vie 124,99 USD",
+   "licence": "Abonnement ou achat à vie",
+   "version": "4.9.7",
+   "date_version": "2026-12-12 environ (« il y a 4 jours »)",
+   "plateformes": "iOS, Android, Watch, TV, Mac, Windows, web",
+   "fonctions": [
+    "Musique générée sur l’appareil en temps réel",
+    "Adaptation à l’heure, la météo, la cadence de marche et le rythme cardiaque",
+    "Scénarios par phases"
+   ],
+   "ecart_tripudium": "A déjà : génération locale bien plus contrôlable et jouable. N’a pas : adaptation à des capteurs. Produit de bien-être, pas de scène.",
+   "sources": [
+    "https://endel.io/",
+    "https://apps.apple.com/app/id1346247457"
+   ],
+   "acces": "lue",
+   "consulte_le": "2026-12-16"
+  },
+  {
+   "nom": "Suno",
+   "categorie": "Musique live et générative",
+   "prix": "Gratuit ; Pro 10, Premier 30, Platinum 120 USD/mois (96, 288, 1 200 USD/an)",
+   "licence": "Abonnement ; droits commerciaux dans les offres payantes",
+   "version": "non vérifié",
+   "date_version": "non vérifié",
+   "plateformes": "Web",
+   "fonctions": [
+    "Morceaux complets par consigne",
+    "Stems (dès Pro)",
+    "Studio avec MIDI (dès Premier)"
+   ],
+   "ecart_tripudium": "A déjà : partition lisible, modifiable et reproductible par graine, hors ligne. N’a pas : voix et timbres réalistes. Peu comparable pour le direct.",
+   "sources": [
+    "https://suno.com/pricing"
+   ],
+   "acces": "lue",
+   "consulte_le": "2026-12-16"
+  },
+  {
+   "nom": "Udio",
+   "categorie": "Musique live et générative",
+   "prix": "non vérifié",
+   "licence": "non vérifié",
+   "version": "non vérifié",
+   "date_version": "non vérifié",
+   "plateformes": "Web",
+   "fonctions": [
+    "Génération de morceaux",
+    "Téléchargement audio, vidéo et stems désactivé (aide du 2026-02-17)"
+   ],
+   "ecart_tripudium": "Peu exploitable sur scène tant que l’export est fermé. Tripudium exporte WAV, JSON et clip.",
+   "sources": [
+    "https://help.udio.com/en/articles/12683565-changes-associated-with-the-universal-music-group-umg-partnership",
+    "https://www.udio.com/pricing"
+   ],
+   "acces": "lue",
+   "consulte_le": "2026-12-16",
+   "reserve": "État postérieur à février 2026 non vérifié."
+  },
+  {
+   "nom": "SoundSwitch",
+   "categorie": "Lumière synchronisée",
+   "prix": "7,99 USD/mois, 79,99 USD/an, 199 USD à vie (promotion : 40 et 100 USD). Micro DMX 39,99 USD, Control One 299,99 USD",
+   "licence": "Abonnement, ou à vie pour la version 2.0",
+   "version": "2.11",
+   "date_version": "non vérifié",
+   "plateformes": "macOS, Windows ; Engine DJ autonome",
+   "fonctions": [
+    "Lumière calée sur Engine DJ, rekordbox, Serato et VirtualDJ",
+    "Ableton Link, horloge et timecode MIDI",
+    "DMX, Philips Hue, Nanoleaf"
+   ],
+   "ecart_tripudium": "A déjà : connaît tempo, phrases et énergie avant de jouer. N’a pas : aucune sortie lumière ni horloge exportée.",
+   "sources": [
+    "https://www.soundswitch.com/"
+   ],
+   "acces": "lue",
+   "consulte_le": "2026-12-16"
+  },
+  {
+   "nom": "rekordbox lighting",
+   "categorie": "Lumière synchronisée",
+   "prix": "Inclus dans Creative (18 USD/mois) et Professional (36 USD/mois) ; interface DMX en plus",
+   "licence": "Abonnement",
+   "version": "voir rekordbox",
+   "date_version": "voir rekordbox",
+   "plateformes": "Windows, macOS",
+   "fonctions": [
+    "Phrases : intro, montée, refrain, pont, couplet, fin",
+    "Ambiance et banque de scènes",
+    "Gradateur, strobe, couleur et lyres"
+   ],
+   "ecart_tripudium": "A déjà : sections connues sans analyse. N’a pas : projecteurs et DMX.",
+   "sources": [
+    "https://rekordbox.com/en/plan/",
+    "https://rekordbox.com/en/support/faq/rekordbox7/",
+    "https://rekordbox.com/en/support/faq/lighting-6/"
+   ],
+   "acces": "lue",
+   "consulte_le": "2026-12-16",
+   "reserve": "Détail des phrases vu en extrait."
+  },
+  {
+   "nom": "Lightkey",
+   "categorie": "Lumière synchronisée",
+   "prix": "non vérifié (montants absents de la page)",
+   "licence": "Licence d’un mois ou d’un an, de 256 à 8 192 canaux ; gratuit jusqu’à 24 canaux",
+   "version": "6.2.1",
+   "date_version": "non vérifié",
+   "plateformes": "macOS 26+",
+   "fonctions": [
+    "DMX, Art-Net, sACN",
+    "Ableton Link, horloge MIDI, OS2L et tap",
+    "Plus de 7 000 profils de projecteurs",
+    "Philips Hue"
+   ],
+   "ecart_tripudium": "A déjà : tap tempo. N’a pas : lumière, profils, Link. Cible utile pour une sortie OS2L ou horloge MIDI.",
+   "sources": [
+    "https://lightkeyapp.com/en/buy",
+    "https://lightkeyapp.com/",
+    "https://lightkeyapp.com/en/specs",
+    "https://lightkeyapp.com/en/releasenotes"
+   ],
+   "acces": "lue",
+   "consulte_le": "2026-12-16"
+  },
+  {
+   "nom": "MaestroDMX",
+   "categorie": "Lumière synchronisée",
+   "prix": "985 EUR TTC chez Thomann France",
+   "licence": "Matériel ; mises à jour logicielles gratuites",
+   "version": "non vérifié",
+   "date_version": "non vérifié",
+   "plateformes": "Boîtier autonome, interface web",
+   "fonctions": [
+    "Lumière automatique sur l’audio, sans analyse préalable",
+    "Un univers DMX, 4 groupes",
+    "Cues par MIDI ou mobile"
+   ],
+   "ecart_tripudium": "A déjà : direction automatique de l’image. N’a pas : équivalent lumière. Réception du master possible par RCA.",
+   "sources": [
+    "https://maestrodmx.com/",
+    "https://www.thomann.fr/limbicmedia_maestrodmx.htm"
+   ],
+   "acces": "lue",
+   "consulte_le": "2026-12-16"
+  },
+  {
+   "nom": "QLC+",
+   "categorie": "Lumière synchronisée",
+   "prix": "Gratuit",
+   "licence": "Apache-2.0",
+   "version": "5.3.1",
+   "date_version": "2026-11-05",
+   "plateformes": "Linux, Windows 10+, macOS 10.12+, Raspberry Pi",
+   "fonctions": [
+    "DMX, Art-Net, sACN, OSC, MIDI, OS2L",
+    "Déclenchement par entrée audio",
+    "Interface web"
+   ],
+   "ecart_tripudium": "N’a pas : lumière. Partenaire gratuit le plus simple pour un essai OSC ou OS2L ; détection de BPM annoncée « bientôt ».",
+   "sources": [
+    "https://www.qlcplus.org/",
+    "https://github.com/mcallegari/qlcplus",
+    "https://github.com/mcallegari/qlcplus/releases"
+   ],
+   "acces": "lue",
+   "consulte_le": "2026-12-16"
+  },
+  {
+   "nom": "Pangolin BEYOND (laser)",
+   "categorie": "Lumière synchronisée",
+   "prix": "non vérifié",
+   "licence": "Location d’un mois ou licence à vie (extraits)",
+   "version": "non vérifié",
+   "date_version": "non vérifié",
+   "plateformes": "non vérifié",
+   "fonctions": [
+    "Ableton Link dans toutes les éditions",
+    "Timecode, sACN et OSC dès Essentials",
+    "DMX et Art-Net"
+   ],
+   "ecart_tripudium": "N’a pas : laser. Priorité basse ; une sortie Link ou OSC suffirait, avec un opérateur formé à la sécurité.",
+   "sources": [
+    "https://pangolin.com/pages/compare-beyond-versions",
+    "https://pangolin.com/products/beyond-license"
+   ],
+   "acces": "lue",
+   "consulte_le": "2026-12-16",
+   "reserve": "Page de prix en 429, non relue. Les prix des revendeurs australiens ne sont pas repris."
+  }
+ ],
+ "standards_absents": [
+  {
+   "fonction": "Synchronisation de tempo externe : Ableton Link",
+   "produits": [
+    "Ableton Live",
+    "Resolume",
+    "TouchDesigner",
+    "MadMapper",
+    "NestDrop Pro",
+    "VirtualDJ",
+    "SoundSwitch",
+    "Lightkey",
+    "Pangolin BEYOND",
+    "Daydream Scope"
+   ],
+   "sources": [
+    "https://www.ableton.com/en/link/",
+    "https://resolume.com/support/en/ableton-link",
+    "https://docs.derivative.ca/Ableton_Link_CHOP",
+    "https://docs.madmapper.com/madmapper/6/11.-live-performance-and-control",
+    "https://nestimmersion.ca/nestdrop.php",
+    "https://virtualdj.com/products/virtualdj/features.html",
+    "https://www.soundswitch.com/",
+    "https://lightkeyapp.com/en/specs"
+   ],
+   "note": "Absence la plus nette. Link est une bibliothèque C++ native : il faudrait passer par le pont local. Licence GPLv2+ ou propriétaire à examiner. L’horloge MIDI par Web MIDI est un premier pas sans pont."
+  },
+  {
+   "fonction": "Pilotage de la lumière (DMX, Art-Net, sACN ou OS2L)",
+   "produits": [
+    "Resolume Arena",
+    "TouchDesigner",
+    "VDMX6",
+    "MadMapper",
+    "Millumin",
+    "Smode Live",
+    "rekordbox",
+    "VirtualDJ (OS2L)"
+   ],
+   "sources": [
+    "https://resolume.com/support/en/dmx",
+    "https://docs.derivative.ca/DMX_Out_CHOP",
+    "https://vidvox.net/",
+    "https://madmapper.com/",
+    "https://www.smode.io/en/product/smode-live",
+    "https://rekordbox.com/en/plan/",
+    "https://virtualdj.com/products/virtualdj/features.html"
+   ],
+   "note": "Le relais émet déjà de l’OSC : QLC+ le reçoit. Art-Net demande une sortie UDP côté pont."
+  },
+  {
+   "fonction": "Lecture de médias vidéo dans la régie",
+   "produits": [
+    "VDMX6",
+    "MadMapper",
+    "Synesthesia",
+    "VirtualDJ",
+    "djay Pro",
+    "FRCTL"
+   ],
+   "sources": [
+    "https://vidvox.net/",
+    "https://madmapper.com/",
+    "https://synesthesia.live/",
+    "https://virtualdj.com/products/virtualdj/features.html",
+    "https://www.algoriddim.com/djay-pro-mac",
+    "https://frctl.art/"
+   ],
+   "note": "La caméra existe dans Clip vidéo, mais aucun fichier vidéo ni logo n’entre dans le programme public."
+  },
+  {
+   "fonction": "Séparation de stems",
+   "produits": [
+    "Ableton Live Suite",
+    "rekordbox",
+    "Traktor Pro 4",
+    "djay Pro",
+    "VirtualDJ",
+    "Serato DJ Pro (extrait)",
+    "Bitwig 6.2 (bêta)"
+   ],
+   "sources": [
+    "https://www.ableton.com/en/release-notes/live-12/",
+    "https://rekordbox.com/en/support/faq/rekordbox7/",
+    "https://www.soundonsound.com/news/native-instruments-release-traktor-pro-4",
+    "https://www.algoriddim.com/djay-pro-mac",
+    "https://virtualdj.com/products/virtualdj/features.html",
+    "https://www.bitwig.com/whats-new/"
+   ],
+   "note": "Ne concerne que les fichiers. Nos morceaux générés ont déjà leurs pistes séparées. Coûteux dans un seul fichier hors ligne."
+  },
+  {
+   "fonction": "Grille de temps et calage en phase des fichiers",
+   "produits": [
+    "Serato DJ Pro",
+    "Traktor Pro 4",
+    "VirtualDJ"
+   ],
+   "sources": [
+    "https://serato.com/dj/pro/downloads",
+    "https://www.soundonsound.com/news/native-instruments-release-traktor-pro-4",
+    "https://virtualdj.com/products/virtualdj/features.html"
+   ],
+   "note": "Tripudium estime le BPM et cale la vitesse ; le README demande d’aligner les temps à l’oreille."
+  },
+  {
+   "fonction": "Import de shaders ISF (et souvent Shadertoy)",
+   "produits": [
+    "Synesthesia",
+    "VDMX6",
+    "MadMapper",
+    "Smode Live"
+   ],
+   "sources": [
+    "https://synesthesia.live/",
+    "https://vidvox.net/",
+    "https://docs.madmapper.com/madmapper/6/3.-media/writing-custom-glsl-materials",
+    "https://www.smode.io/en/product/smode-live"
+   ],
+   "note": "Très proche de notre moteur WebGL2. Vérifier la licence de chaque shader : Shadertoy n’accorde pas d’office un usage commercial (à contrôler)."
+  },
+  {
+   "fonction": "Timecode LTC, MTC ou SMPTE",
+   "produits": [
+    "Resolume Arena",
+    "VDMX6",
+    "Smode Live",
+    "SoundSwitch",
+    "Pangolin BEYOND"
+   ],
+   "sources": [
+    "https://resolume.com/support/en/smpte",
+    "https://vidvox.net/",
+    "https://www.smode.io/en/product/smode-live",
+    "https://www.soundswitch.com/",
+    "https://pangolin.com/pages/compare-beyond-versions"
+   ],
+   "note": "Utile aux spectacles préparés, secondaire en club."
+  },
+  {
+   "fonction": "Cues et timeline de spectacle",
+   "produits": [
+    "MadMapper",
+    "Millumin",
+    "Smode Live"
+   ],
+   "sources": [
+    "https://madmapper.com/",
+    "https://www.millumin.com/v5/index.php",
+    "https://www.smode.io/en/product/smode-live"
+   ],
+   "note": "Le plan de set couvre la musique et le suivi visuel, sans cues vidéo éditables une à une."
+  },
+  {
+   "fonction": "Vision par ordinateur : suppression de fond ou profondeur",
+   "produits": [
+    "Resolume",
+    "VDMX6",
+    "Notch"
+   ],
+   "sources": [
+    "https://resolume.com/blog",
+    "https://vidvox.net/",
+    "https://www.notch.one/campaign/2026-2-whats-new"
+   ],
+   "note": "Tendance 2026. N’a d’intérêt qu’après l’entrée vidéo dans le programme."
+  }
+ ],
+ "marche": [
+  {
+   "indicateur": "Industrie mondiale de la musique électronique, 2025",
+   "valeur": "15,1 milliards USD, +7 %",
+   "fiabilite": "sérieuse, périmètre très large (streaming, festivals, clubs, produits dérivés)",
+   "sources": [
+    "https://www.internationalmusicsummit.com/news/ims-electronic-music-business-report-2025-26"
+   ],
+   "note": "Rapport IMS / MIDiA du 2026-04-21. Ne mesure pas notre marché. L’édition précédente donnait 12,9 milliards pour 2024, la nouvelle 14,2 : série révisée, raison non trouvée."
+  },
+  {
+   "indicateur": "Outils d’IA générative et de séparation de stems, 2025",
+   "valeur": "333 millions USD, +651 % depuis 2023, 63 millions d’utilisateurs mensuels",
+   "fiabilite": "source secondaire du rapport IMS / MIDiA",
+   "sources": [
+    "https://www.beatportal.com/articles/1386171-ims-business-report-2026-global-electronic-music-industry-now-worth-15.1-billion"
+   ]
+  },
+  {
+   "indicateur": "Logiciels DJ, 2025 (cabinets)",
+   "valeur": "de 476 millions à 1,41 milliard USD selon le cabinet",
+   "fiabilite": "douteuse : écart de 1 à 3, méthodes non vues, extraits seulement. À ne pas utiliser dans une décision",
+   "sources": [
+    "https://market.us/report/dj-software-market/",
+    "https://www.globalgrowthinsights.com/market-reports/dj-software-market-103387",
+    "https://www.wiseguyreports.com/reports/dj-software-market"
+   ]
+  },
+  {
+   "indicateur": "Logiciels VJ",
+   "valeur": "aucune source trouvée",
+   "fiabilite": "sans objet",
+   "sources": []
+  }
+ ],
+ "algorave": [
+  {
+   "nom": "Strudel",
+   "type": "langage son, navigateur",
+   "url": "https://codeberg.org/uzu/strudel",
+   "licence": "AGPL-3.0-or-later (npm)",
+   "derniere_activite": "2026-12-15",
+   "version": "@strudel/core 1.3.0, @strudel/web 1.4.0 (2026-12-04)",
+   "ce_qui_est_nouveau": "Dépôt GitHub archivé, développement sur Codeberg. Sur un an : chaînes d’effets, huit FM, LFO et enveloppes libres, tables d’ondes, export WAV hors temps réel, correction de l’horloge après veille (#2140), motif fautif isolé dans stack (#2133), kick goa (#2084). Le journal cite aussi une politique de développement « humane » (#2158) et un AGENTS.md décourageant l’accès des LLM à codeberg.org (#2222). La réception d’horloge MIDI (#2135) est fermée sans fusion.",
+   "idee_pour_tripudium": "Isoler une voix fautive, modulation libre par LFO et chaînes d’effets. Idées seulement.",
+   "deja_present": "partiel : balayages et compile() ligne 8336, mais une seule ligne fausse rejette tout (evaluate, ligne 12434)",
+   "sources": [
+    "https://codeberg.org/uzu/strudel/raw/branch/main/CHANGELOG.md",
+    "https://github.com/tidalcycles/strudel",
+    "https://registry.npmjs.org/@strudel/core"
+   ],
+   "acces": "lue",
+   "etoiles": {
+    "github:tidalcycles/strudel": 3050,
+    "codeberg": 1322
+   }
+  },
+  {
+   "nom": "TidalCycles",
+   "type": "langage son",
+   "url": "https://codeberg.org/uzu/tidal",
+   "licence": "GPL-3.0 (miroir GitHub)",
+   "derniere_activite": "2026-12-06",
+   "version": "1.10.3 (2026-07-02)",
+   "ce_qui_est_nouveau": "GitHub archivé, passage à Codeberg en 1.10.1. 1.10.2 ajoute revv, chunkinto, polymeter et la notation mondo. Aucune étiquette 2.x parmi les huit plus récentes.",
+   "idee_pour_tripudium": "revv (retournement d’une phrase entière) et chunkinto (transformer un sous-motif).",
+   "deja_present": "partiel : rev et chunk documentés ligne 6717",
+   "sources": [
+    "https://codeberg.org/uzu/tidal/raw/branch/main/CHANGELOG.md",
+    "https://github.com/tidalcycles/Tidal"
+   ],
+   "acces": "lue",
+   "etoiles": {
+    "github:tidalcycles/Tidal": 2844,
+    "codeberg": 298
+   }
+  },
+  {
+   "nom": "Sonic Pi",
+   "type": "langage son, bureau",
+   "url": "https://github.com/sonic-pi-net/sonic-pi",
+   "licence": "NOASSERTION (API GitHub, licence à lire dans le dépôt)",
+   "derniere_activite": "2026-12-16",
+   "version": "5.0.0 (2026-08-07)",
+   "ce_qui_est_nouveau": "Moteur SuperSonic, changement de carte son sans arrêt, suivi d’horloge MIDI, Link Audio, manettes, enregistrement vidéo, sortie Syphon/Spout, éclair sur le code évalué, oscilloscope par boucle, thème peu contrasté, accessibilité lecteur d’écran.",
+   "idee_pour_tripudium": "Suivi d’horloge MIDI, changement de carte à chaud, retour visuel d’évaluation et oscilloscope par voix.",
+   "deja_present": "partiel : Spout par le pont, clip vidéo ligne 14143 ; setSinkId seulement à l’arrêt (README), pas d’horloge MIDI",
+   "sources": [
+    "https://github.com/sonic-pi-net/sonic-pi/releases/tag/v5.0.0"
+   ],
+   "acces": "lue",
+   "etoiles": {
+    "github:sonic-pi-net/sonic-pi": 12335
+   }
+  },
+  {
+   "nom": "SuperCollider",
+   "type": "moteur et langage",
+   "url": "https://github.com/supercollider/supercollider",
+   "licence": "GPL-3.0",
+   "derniere_activite": "2026-12-16",
+   "version": "3.14.1 (2025-11-24)",
+   "ce_qui_est_nouveau": "Version corrective. Le dépôt reste actif.",
+   "idee_pour_tripudium": "Rien de prioritaire au-delà de Pdef/Pbindef, déjà étudiés.",
+   "deja_present": "oui : remplacement quantifié, evaluate ligne 12434",
+   "sources": [
+    "https://github.com/supercollider/supercollider/releases/tag/Version-3.14.1"
+   ],
+   "acces": "lue",
+   "etoiles": {
+    "github:supercollider/supercollider": 6886
+   }
+  },
+  {
+   "nom": "Renardo (suite de FoxDot)",
+   "type": "langage son Python",
+   "url": "https://github.com/e-lie/renardo",
+   "licence": "NOASSERTION (API GitHub, licence à lire dans le dépôt)",
+   "derniere_activite": "2026-12-08",
+   "version": "1.0.0a1 (2025-05-28, dernière release GitHub)",
+   "ce_qui_est_nouveau": "Refonte vers 1.0 : client Svelte, REAPER, Ableton Live avec Link, tutoriels.",
+   "idee_pour_tripudium": "Tutoriel interactif par petits blocs jouables.",
+   "deja_present": "partiel : exemples et Techniques ligne 6594",
+   "sources": [
+    "https://github.com/e-lie/renardo"
+   ],
+   "acces": "lue",
+   "etoiles": {
+    "github:e-lie/renardo": 100
+   }
+  },
+  {
+   "nom": "FoxDot",
+   "type": "langage son Python",
+   "url": "https://github.com/Qirky/FoxDot",
+   "licence": "NOASSERTION (API GitHub, licence à lire dans le dépôt)",
+   "derniere_activite": "2025-06-07",
+   "version": "0.8.12 (2021-06-03)",
+   "ce_qui_est_nouveau": "Peu d’activité. Renardo poursuit le travail.",
+   "idee_pour_tripudium": "Aucune.",
+   "deja_present": "non applicable",
+   "sources": [
+    "https://github.com/Qirky/FoxDot"
+   ],
+   "acces": "resume",
+   "etoiles": {
+    "github:Qirky/FoxDot": 1163
+   }
+  },
+  {
+   "nom": "Sardine",
+   "type": "langage son Python",
+   "url": "https://github.com/Bubobubobubobubo/sardine",
+   "licence": "GPL-3.0",
+   "derniere_activite": "2025-05-19",
+   "version": "0.4.0 (2023-07-18)",
+   "ce_qui_est_nouveau": "Dernier commit de la branche principale daté de juillet 2024.",
+   "idee_pour_tripudium": "Aucune nouvelle.",
+   "deja_present": "non applicable",
+   "sources": [
+    "https://github.com/Bubobubobubobubo/sardine"
+   ],
+   "acces": "resume",
+   "etoiles": {
+    "github:Bubobubobubobubo/sardine": 327
+   }
+  },
+  {
+   "nom": "Topos",
+   "type": "langage son, navigateur",
+   "url": "https://github.com/Bubobubobubobubo/topos",
+   "licence": "GPL-3.0",
+   "derniere_activite": "2024-06-21",
+   "version": "non vérifié",
+   "ce_qui_est_nouveau": "Pas d’activité récente sur GitHub. Le site répond.",
+   "idee_pour_tripudium": "Aucune nouvelle.",
+   "deja_present": "non applicable",
+   "sources": [
+    "https://github.com/Bubobubobubobubo/topos",
+    "https://topos.live"
+   ],
+   "acces": "resume",
+   "etoiles": {
+    "github:Bubobubobubobubo/topos": 40
+   }
+  },
+  {
+   "nom": "Glicol",
+   "type": "langage et DSP Rust",
+   "url": "https://github.com/chaosprint/glicol",
+   "licence": "MIT",
+   "derniere_activite": "2026-12-08",
+   "version": "0.12.5 (2022-05-11, release)",
+   "ce_qui_est_nouveau": "Reprise fin 2026 : liaisons natives Node/Bun pour le rendu hors ligne, correction des filtres résonants.",
+   "idee_pour_tripudium": "Référence sous licence permissive pour un moteur dans AudioWorklet.",
+   "deja_present": "partiel : AudioWorklet seulement pour l’envoi NDI, ligne 24665",
+   "sources": [
+    "https://github.com/chaosprint/glicol"
+   ],
+   "acces": "resume",
+   "etoiles": {
+    "github:chaosprint/glicol": 3031
+   }
+  },
+  {
+   "nom": "Gibber",
+   "type": "langage audiovisuel, navigateur",
+   "url": "https://github.com/gibber-cc/gibber",
+   "licence": "MIT",
+   "derniere_activite": "2024-09-17",
+   "version": "non vérifié",
+   "ce_qui_est_nouveau": "Pas de nouveauté relevée.",
+   "idee_pour_tripudium": "Aucune nouvelle.",
+   "deja_present": "non applicable",
+   "sources": [
+    "https://github.com/gibber-cc/gibber"
+   ],
+   "acces": "resume",
+   "etoiles": {
+    "github:gibber-cc/gibber": 977
+   }
+  },
+  {
+   "nom": "Estuary",
+   "type": "plateforme collaborative",
+   "url": "https://github.com/dktr0/estuary",
+   "licence": "GPL-3.0",
+   "derniere_activite": "2026-07-07",
+   "version": "20250428",
+   "ce_qui_est_nouveau": "Activité faible en 2026, surtout un lien d’invitation.",
+   "idee_pour_tripudium": "Séparer les zones d’édition par rôle.",
+   "deja_present": "non : aucun RTCPeerConnection, aucune édition partagée",
+   "sources": [
+    "https://github.com/dktr0/estuary"
+   ],
+   "acces": "resume",
+   "etoiles": {
+    "github:dktr0/estuary": 197
+   }
+  },
+  {
+   "nom": "Punctual",
+   "type": "langage audio et visuel",
+   "url": "https://github.com/dktr0/Punctual",
+   "licence": "GPL-3.0",
+   "derniere_activite": "2026-12-15",
+   "version": "0.5.2.3 (2026-05-21)",
+   "ce_qui_est_nouveau": "API JavaScript pour l’intégration et modes d’affichage. Article sur la version 0.5 à ICLC 2025.",
+   "idee_pour_tripudium": "Écrire explicitement la durée de fondu d’un changement d’image.",
+   "deja_present": "partiel : fondu VJ réglé en temps, pas écrit dans la partition (README, Réglages)",
+   "sources": [
+    "https://github.com/dktr0/Punctual",
+    "https://iclc.toplap.org/2025/catalogue/event/papers-3.html"
+   ],
+   "acces": "lue",
+   "etoiles": {
+    "github:dktr0/Punctual": 103
+   }
+  },
+  {
+   "nom": "Mercury",
+   "type": "langage son",
+   "url": "https://github.com/tmhglnd/mercury",
+   "licence": "GPL-3.0",
+   "derniere_activite": "2026-12-14",
+   "version": "mercury-lang 1.11.5 (npm, 2026-04-29) ; playground 1.8.0 (2025-10-04)",
+   "ce_qui_est_nouveau": "Playground : fondu entre ancienne et nouvelle version du code, éclair sur erreur, réverbération en worklet, scope.",
+   "idee_pour_tripudium": "Fondu bref entre ancienne et nouvelle version d’une même voix à l’évaluation.",
+   "deja_present": "non vérifié : changement quantifié présent (12434), fondu par voix non constaté",
+   "sources": [
+    "https://github.com/tmhglnd/mercury-playground/releases/tag/v1.8.0",
+    "https://registry.npmjs.org/mercury-lang"
+   ],
+   "acces": "lue",
+   "etoiles": {
+    "github:tmhglnd/mercury": 382
+   }
+  },
+  {
+   "nom": "Orca",
+   "type": "séquenceur ésotérique",
+   "url": "https://github.com/hundredrabbits/Orca",
+   "licence": "MIT",
+   "derniere_activite": "2025-11-16",
+   "version": "aucune release relevée",
+   "ce_qui_est_nouveau": "Pas de nouveauté relevée.",
+   "idee_pour_tripudium": "Aucune nouvelle.",
+   "deja_present": "non applicable",
+   "sources": [
+    "https://github.com/hundredrabbits/Orca"
+   ],
+   "acces": "resume",
+   "etoiles": {
+    "github:hundredrabbits/Orca": 5159
+   }
+  },
+  {
+   "nom": "Cmajor",
+   "type": "langage DSP",
+   "url": "https://github.com/cmajor-lang/cmajor",
+   "licence": "NOASSERTION (API GitHub, licence à lire dans le dépôt)",
+   "derniere_activite": "2026-12-15",
+   "version": "1.0.3209 (2026-09-24)",
+   "ce_qui_est_nouveau": "Versions régulières.",
+   "idee_pour_tripudium": "Aucune à court terme.",
+   "deja_present": "non",
+   "sources": [
+    "https://github.com/cmajor-lang/cmajor"
+   ],
+   "acces": "resume",
+   "etoiles": {
+    "github:cmajor-lang/cmajor": 791
+   }
+  },
+  {
+   "nom": "Faust et faustwasm",
+   "type": "langage DSP, WebAssembly",
+   "url": "https://github.com/grame-cncm/faust",
+   "licence": "NOASSERTION (API GitHub, licence à lire dans le dépôt)",
+   "derniere_activite": "2026-12-15",
+   "version": "2.95.5 (2026-11-28)",
+   "ce_qui_est_nouveau": "Versions régulières.",
+   "idee_pour_tripudium": "Compiler à l’avance un module DSP. Licence et taille à étudier.",
+   "deja_present": "non : synthèse en nœuds Web Audio",
+   "sources": [
+    "https://github.com/grame-cncm/faust",
+    "https://github.com/grame-cncm/faustwasm"
+   ],
+   "acces": "resume",
+   "etoiles": {
+    "github:grame-cncm/faust": 3249
+   }
+  },
+  {
+   "nom": "Bacalao",
+   "type": "langage son",
+   "url": null,
+   "licence": "non vérifié",
+   "derniere_activite": "non vérifié",
+   "version": "non vérifié",
+   "ce_qui_est_nouveau": "Dépôt introuvable à l’adresse essayée.",
+   "idee_pour_tripudium": "Aucune.",
+   "deja_present": "non vérifié",
+   "sources": [],
+   "acces": "resume",
+   "etoiles": null
+  },
+  {
+   "nom": "Nudel",
+   "type": "éditeur Strudel partagé",
+   "url": "https://nudel.cc",
+   "licence": "non vérifié",
+   "derniere_activite": "non vérifié",
+   "version": "non vérifié",
+   "ce_qui_est_nouveau": "Le site répond. Le dépôt pastagang décrit « livecoding music on nudel.cc ».",
+   "idee_pour_tripudium": "Salle ouverte à plusieurs.",
+   "deja_present": "non",
+   "sources": [
+    "https://nudel.cc",
+    "https://github.com/philsawa/pastagang"
+   ],
+   "acces": "resume",
+   "etoiles": null
+  },
+  {
+   "nom": "Rustel",
+   "type": "moteur natif Strudel/Tidal",
+   "url": "https://github.com/tzfm/rustel",
+   "licence": "AGPL-3.0",
+   "derniere_activite": "2026-12-16",
+   "version": "0.1.13 (2026-12-03)",
+   "ce_qui_est_nouveau": "Nouveau (septembre 2026). Terminal, VST3, Link, horloge MIDI maître ou esclave, journal horodaté des évaluations rejouable, dernière bonne version préservée, évaluation automatique facultative.",
+   "idee_pour_tripudium": "Boîte noire du set : toujours enregistrer les envois.",
+   "deja_present": "partiel : journal limité à From Scratch (12450, export 11666)",
+   "sources": [
+    "https://github.com/tzfm/rustel",
+    "https://github.com/tzfm/rustel/blob/HEAD/docs/sessions.md"
+   ],
+   "acces": "lue",
+   "etoiles": {
+    "github:tzfm/rustel": 192
+   }
+  },
+  {
+   "nom": "zaltz",
+   "type": "moteur audio WASM",
+   "url": "https://github.com/eliyahuleinkram/zaltz",
+   "licence": "AGPL-3.0",
+   "derniere_activite": "2026-09-27",
+   "version": "non vérifié",
+   "ce_qui_est_nouveau": "Nouveau (juillet 2026). Moteur entier dans le fil audio. L’absence de coupure est une affirmation de l’auteur.",
+   "idee_pour_tripudium": "Protéger le son de la charge du fil principal.",
+   "deja_present": "partiel : horloge en Worker (12149), création des notes sur le fil principal",
+   "sources": [
+    "https://github.com/eliyahuleinkram/zaltz"
+   ],
+   "acces": "lue",
+   "etoiles": {
+    "github:eliyahuleinkram/zaltz": 10
+   }
+  },
+  {
+   "nom": "Hydra",
+   "type": "visuel, navigateur",
+   "url": "https://github.com/hydra-synth/hydra",
+   "licence": "AGPL-3.0",
+   "derniere_activite": "2026-07-16 (hydra-synth)",
+   "version": "hydra-synth 1.4.0 (npm, 2025-09-14)",
+   "ce_qui_est_nouveau": "Corrections GLSL et option de débogage en juillet 2026.",
+   "idee_pour_tripudium": "Rétroaction vidéo bornée.",
+   "deja_present": "non : aucun framebuffer dans index.html, shader en une passe (13274)",
+   "sources": [
+    "https://github.com/hydra-synth/hydra-synth",
+    "https://registry.npmjs.org/hydra-synth"
+   ],
+   "acces": "resume",
+   "etoiles": {
+    "github:hydra-synth/hydra": 2793
+   }
+  },
+  {
+   "nom": "P5LIVE",
+   "type": "environnement VJ collaboratif",
+   "url": "https://github.com/ffd8/P5LIVE",
+   "licence": "AGPL-3.0",
+   "derniere_activite": "2026-12-10",
+   "version": "1.9.1 (2026-12-10)",
+   "ce_qui_est_nouveau": "Mode visuals=0 pour coder à plusieurs sans rendre l’image sur une machine lente. Fenêtres séparées visuel et code.",
+   "idee_pour_tripudium": "Sortie « code seul » et mode sans aperçu GPU.",
+   "deja_present": "partiel : superposition du code (6773), pas de sortie code dédiée",
+   "sources": [
+    "https://github.com/ffd8/P5LIVE/releases/tag/v1.9.1",
+    "https://github.com/ffd8/P5LIVE"
+   ],
+   "acces": "lue",
+   "etoiles": {
+    "github:ffd8/P5LIVE": 291
+   }
+  },
+  {
+   "nom": "cables.gl",
+   "type": "visuel nodal",
+   "url": "https://github.com/cables-gl/cables",
+   "licence": "aucune licence détectée par l’API GitHub",
+   "derniere_activite": "2026-12-16",
+   "version": "non vérifié",
+   "ce_qui_est_nouveau": "Développement quotidien.",
+   "idee_pour_tripudium": "Aucune à court terme.",
+   "deja_present": "non applicable",
+   "sources": [
+    "https://github.com/cables-gl/cables"
+   ],
+   "acces": "resume",
+   "etoiles": {
+    "github:cables-gl/cables": 581
+   }
+  },
+  {
+   "nom": "KodeLife",
+   "type": "éditeur de shaders",
+   "url": "https://hexler.net/kodelife",
+   "licence": "propriétaire, conditions non vérifiées",
+   "derniere_activite": "non vérifié",
+   "version": "1.3.1.220 (fichier proposé)",
+   "ce_qui_est_nouveau": "Aucune date trouvée.",
+   "idee_pour_tripudium": "Dernier shader valide conservé.",
+   "deja_present": "partiel : lecture préservée sur erreur de partition (12434)",
+   "sources": [
+    "https://hexler.net/kodelife"
+   ],
+   "acces": "resume",
+   "etoiles": null
+  },
+  {
+   "nom": "Bonzomatic",
+   "type": "outil Shader Showdown",
+   "url": "https://github.com/Gargaj/Bonzomatic",
+   "licence": "NOASSERTION (API GitHub, licence à lire dans le dépôt)",
+   "derniere_activite": "2025-02-18",
+   "version": "2023-06-15",
+   "ce_qui_est_nouveau": "Aucune version WebGPU trouvée. Règles 2026 du Showdown non trouvées.",
+   "idee_pour_tripudium": "Format court avec décompte.",
+   "deja_present": "oui : From Scratch, ligne 11662",
+   "sources": [
+    "https://github.com/Gargaj/Bonzomatic"
+   ],
+   "acces": "resume",
+   "etoiles": {
+    "github:Gargaj/Bonzomatic": 1514
+   }
+  },
+  {
+   "nom": "The Force",
+   "type": "éditeur de shaders, navigateur",
+   "url": "https://github.com/shawnlawson/The_Force",
+   "licence": "MIT",
+   "derniere_activite": "2024-11-28",
+   "version": "non vérifié",
+   "ce_qui_est_nouveau": "Pas de nouveauté relevée.",
+   "idee_pour_tripudium": "Aucune nouvelle.",
+   "deja_present": "non applicable",
+   "sources": [
+    "https://github.com/shawnlawson/The_Force"
+   ],
+   "acces": "resume",
+   "etoiles": {
+    "github:shawnlawson/The_Force": 295
+   }
+  },
+  {
+   "nom": "LiveCodeLab",
+   "type": "visuel pédagogique",
+   "url": "https://github.com/davidedc/livecodelab",
+   "licence": "MIT",
+   "derniere_activite": "2026-12-01",
+   "version": "2.0.0 (2014)",
+   "ce_qui_est_nouveau": "Activité fin 2026, contenu non examiné.",
+   "idee_pour_tripudium": "Aucune.",
+   "deja_present": "non applicable",
+   "sources": [
+    "https://github.com/davidedc/livecodelab"
+   ],
+   "acces": "resume",
+   "etoiles": {
+    "github:davidedc/livecodelab": 348
+   }
+  },
+  {
+   "nom": "marching.js",
+   "type": "ray marching",
+   "url": "https://github.com/charlieroberts/marching",
+   "licence": "MIT",
+   "derniere_activite": "2026-04-26",
+   "version": "non vérifié",
+   "ce_qui_est_nouveau": "Screamer, langage de ray marching du même auteur, figure à ICLC 2025.",
+   "idee_pour_tripudium": "Quelques formes 3D natives.",
+   "deja_present": "non : huit générateurs, aucun ray marching annoncé dans le README",
+   "sources": [
+    "https://github.com/charlieroberts/marching",
+    "https://iclc.toplap.org/2025/catalogue/event/papers-3.html"
+   ],
+   "acces": "resume",
+   "etoiles": {
+    "github:charlieroberts/marching": 216
+   }
+  },
+  {
+   "nom": "PixiJS et three.js",
+   "type": "bibliothèques graphiques",
+   "url": "https://github.com/mrdoob/three.js",
+   "licence": "MIT",
+   "derniere_activite": "2026-12-16",
+   "version": "three r187 (2026-10-30), Pixi 8.23.0 (2026-11-11)",
+   "ce_qui_est_nouveau": "Versions régulières.",
+   "idee_pour_tripudium": "Aucune : contraire à la règle sans dépendance.",
+   "deja_present": "non applicable",
+   "sources": [
+    "https://github.com/mrdoob/three.js",
+    "https://github.com/pixijs/pixijs"
+   ],
+   "acces": "resume",
+   "etoiles": {
+    "github:mrdoob/three.js": 121352
+   }
+  },
+  {
+   "nom": "compute.toys",
+   "type": "shaders WebGPU",
+   "url": "https://github.com/compute-toys/compute.toys",
+   "licence": "MIT",
+   "derniere_activite": "2026-05-12",
+   "version": "non vérifié",
+   "ce_qui_est_nouveau": "Bac à sable WGSL existant.",
+   "idee_pour_tripudium": "Particules par compute shader, facultatives.",
+   "deja_present": "non : aucun navigator.gpu",
+   "sources": [
+    "https://github.com/compute-toys/compute.toys"
+   ],
+   "acces": "resume",
+   "etoiles": {
+    "github:compute-toys/compute.toys": 198
+   }
+  },
+  {
+   "nom": "Flok",
+   "type": "édition collaborative",
+   "url": "https://codeberg.org/munshkr/flok",
+   "licence": "GPL-3.0",
+   "derniere_activite": "2026-01-27 (npm)",
+   "version": "1.3.1",
+   "ce_qui_est_nouveau": "GitHub archivé, passage à Codeberg.",
+   "idee_pour_tripudium": "Deux auteurs, une zone chacun.",
+   "deja_present": "non",
+   "sources": [
+    "https://github.com/munshkr/flok",
+    "https://registry.npmjs.org/flok-web"
+   ],
+   "acces": "lue",
+   "etoiles": {
+    "github:munshkr/flok": 372
+   }
+  },
+  {
+   "nom": "Troop",
+   "type": "édition collaborative",
+   "url": "https://github.com/Qirky/Troop",
+   "licence": "aucune licence détectée par l’API GitHub",
+   "derniere_activite": "2020-08-19",
+   "version": "0.10.3",
+   "ce_qui_est_nouveau": "Inactif.",
+   "idee_pour_tripudium": "Aucune.",
+   "deja_present": "non applicable",
+   "sources": [
+    "https://github.com/Qirky/Troop"
+   ],
+   "acces": "resume",
+   "etoiles": {
+    "github:Qirky/Troop": 351
+   }
+  },
+  {
+   "nom": "Yjs",
+   "type": "bibliothèque CRDT",
+   "url": "https://github.com/yjs/yjs",
+   "licence": "NOASSERTION (API GitHub, licence à lire dans le dépôt)",
+   "derniere_activite": "2026-12-14",
+   "version": "13.6.33 (2026-09-23)",
+   "ce_qui_est_nouveau": "Maintenu.",
+   "idee_pour_tripudium": "Pour deux zones séparées, un verrou par voix peut suffire sans CRDT.",
+   "deja_present": "non",
+   "sources": [
+    "https://github.com/yjs/yjs"
+   ],
+   "acces": "resume",
+   "etoiles": {
+    "github:yjs/yjs": 23193
+   }
+  },
+  {
+   "nom": "StrudelMASS",
+   "type": "recherche, agents visibles",
+   "url": "https://nime.org/proc/nime2026_171/",
+   "licence": "non vérifiée",
+   "derniere_activite": "juin 2026",
+   "version": "prototype",
+   "ce_qui_est_nouveau": "Agents avec curseur propre, écriture caractère par caractère, zones bornées et CRDT. Les auteurs signalent surcharge mentale, répétitions et densité croissante.",
+   "idee_pour_tripudium": "Montrer qui écrit, borner l’agent et plafonner la densité.",
+   "deja_present": "partiel : autopilote (6589) et plafonds du directeur (carnet), auteur non affiché dans le code",
+   "sources": [
+    "https://nime.org/proceedings/2026/nime2026_171.pdf"
+   ],
+   "acces": "lue",
+   "etoiles": null
+  },
+  {
+   "nom": "live-coding-music-mcp",
+   "type": "serveur MCP pour Strudel",
+   "url": "https://github.com/williamzujkowski/live-coding-music-mcp",
+   "licence": "AGPL-3.0",
+   "derniere_activite": "2026-12-09",
+   "version": "4.1.1 (2026-11-03)",
+   "ce_qui_est_nouveau": "28 outils, sessions nommées, analyse audio, import et export MIDI.",
+   "idee_pour_tripudium": "Outils locaux peu nombreux, en mode proposition.",
+   "deja_present": "partiel : API de chat à la demande (7058), pas de MCP",
+   "sources": [
+    "https://github.com/williamzujkowski/live-coding-music-mcp"
+   ],
+   "acces": "lue",
+   "etoiles": {
+    "github:williamzujkowski/live-coding-music-mcp": 256
+   }
+  },
+  {
+   "nom": "Strudel WebMCP",
+   "type": "agent dans la page",
+   "url": "https://github.com/alliecatowo/strudel-webmcp",
+   "licence": "AGPL-3.0",
+   "derniere_activite": "2026-12-11",
+   "version": "non vérifié",
+   "ce_qui_est_nouveau": "Trois droits : lire, proposer, jouer. Différence visible, préécoute puis acceptation, et rejet si le code a changé entre-temps.",
+   "idee_pour_tripudium": "Même cycle pour les propositions d’agent.",
+   "deja_present": "partiel : Écouter et modifier puis Charger (README), sans différence ligne à ligne",
+   "sources": [
+    "https://github.com/alliecatowo/strudel-webmcp"
+   ],
+   "acces": "lue",
+   "etoiles": {
+    "github:alliecatowo/strudel-webmcp": 1
+   }
+  },
+  {
+   "nom": "DJ Claude",
+   "type": "serveur MCP musical",
+   "url": "https://github.com/p-poss/dj-claude",
+   "licence": "AGPL-3.0",
+   "derniere_activite": "2026-06-02",
+   "version": "non vérifié",
+   "ce_qui_est_nouveau": "Plusieurs agents ajoutent chacun une couche.",
+   "idee_pour_tripudium": "Un rôle par agent. Faible priorité sur scène.",
+   "deja_present": "non",
+   "sources": [
+    "https://github.com/p-poss/dj-claude"
+   ],
+   "acces": "lue",
+   "etoiles": {
+    "github:p-poss/dj-claude": 39
+   }
+  },
+  {
+   "nom": "VibeRave",
+   "type": "Strudel piloté à la voix",
+   "url": "https://github.com/weijt606/VibeRave",
+   "licence": "AGPL-3.0",
+   "derniere_activite": "2026-10-18",
+   "version": "non vérifié",
+   "ce_qui_est_nouveau": "Parler, taper ou cliquer. Fonctionnement local possible.",
+   "idee_pour_tripudium": "Commandes vocales : peu adaptées à une salle bruyante.",
+   "deja_present": "non",
+   "sources": [
+    "https://github.com/weijt606/VibeRave"
+   ],
+   "acces": "lue",
+   "etoiles": {
+    "github:weijt606/VibeRave": 12
+   }
+  },
+  {
+   "nom": "Toaster",
+   "type": "visualiseur qui écrit du Strudel",
+   "url": "https://github.com/StopBanning/toaster",
+   "licence": "MIT",
+   "derniere_activite": "2026-12-16",
+   "version": "0.5.14 (2026-12-11)",
+   "ce_qui_est_nouveau": "Nouveau (octobre 2026). Transcrit en direct kick, basse et accords d’un morceau, sans IA pour l’écoute directe.",
+   "idee_pour_tripudium": "Esquisser un motif rythmique depuis un morceau local.",
+   "deja_present": "partiel : lecteur de morceaux avec BPM (28529), pas de transcription constatée",
+   "sources": [
+    "https://github.com/StopBanning/toaster"
+   ],
+   "acces": "lue",
+   "etoiles": {
+    "github:StopBanning/toaster": 329
+   }
+  },
+  {
+   "nom": "Stave",
+   "type": "studio autour de Strudel",
+   "url": "https://github.com/MrityunjayBhardwaj/Stave",
+   "licence": "AGPL-3.0",
+   "derniere_activite": "2026-12-16",
+   "version": "0.5.0 (2026-10-20)",
+   "ce_qui_est_nouveau": "Chronologie, grille et mixeur qui réécrivent le code. Visuels nourris par les notes.",
+   "idee_pour_tripudium": "Grille cliquable qui modifie le motif.",
+   "deja_present": "partiel : curseurs sur les valeurs et notes affichées (README), pas de grille constatée",
+   "sources": [
+    "https://github.com/MrityunjayBhardwaj/Stave"
+   ],
+   "acces": "lue",
+   "etoiles": {
+    "github:MrityunjayBhardwaj/Stave": 30
+   }
+  },
+  {
+   "nom": "Strudel Flow",
+   "type": "interface nodale",
+   "url": "https://github.com/xyflow/strudel-flow",
+   "licence": "AGPL-3.0",
+   "derniere_activite": "2026-12-14",
+   "version": "non vérifié",
+   "ce_qui_est_nouveau": "Nœuds Strudel et Hydra, conversion vers et depuis le code.",
+   "idee_pour_tripudium": "Aucune : double l’interface existante.",
+   "deja_present": "non applicable",
+   "sources": [
+    "https://github.com/xyflow/strudel-flow"
+   ],
+   "acces": "lue",
+   "etoiles": {
+    "github:xyflow/strudel-flow": 283
+   }
+  },
+  {
+   "nom": "Patchies",
+   "type": "patcher créatif",
+   "url": "https://github.com/heypoom/patchies",
+   "licence": "AGPL-3.0",
+   "derniere_activite": "2026-11-27",
+   "version": "non vérifié",
+   "ce_qui_est_nouveau": "Relie Hydra, GLSL, Strudel, Orca et Csound dans une page.",
+   "idee_pour_tripudium": "Aucune à court terme.",
+   "deja_present": "non applicable",
+   "sources": [
+    "https://github.com/heypoom/patchies"
+   ],
+   "acces": "lue",
+   "etoiles": {
+    "github:heypoom/patchies": 217
+   }
+  },
+  {
+   "nom": "Ableton Link et Link Audio",
+   "type": "synchronisation réseau",
+   "url": "https://github.com/Ableton/link",
+   "licence": "GPL-2.0-or-later (option propriétaire à vérifier)",
+   "derniere_activite": "2026-12-14",
+   "version": "4.1.1 (2026-10-19) ; 5.0b3 (2026-11-26, préversion)",
+   "ce_qui_est_nouveau": "Live 12.4 (2026-05-05) diffuse l’audio sur le réseau local. Sonic Pi 5 le reçoit.",
+   "idee_pour_tripudium": "Link par un pont local facultatif.",
+   "deja_present": "non : README « Tripudium n’émet ni Link ni SMPTE » (carnet)",
+   "sources": [
+    "https://github.com/Ableton/link",
+    "https://www.ableton.com/en/blog/live-12-4-is-out-now/"
+   ],
+   "acces": "lue",
+   "etoiles": {
+    "github:Ableton/link": 1377
+   }
+  },
+  {
+   "nom": "Scripts de Switch Angel",
+   "type": "bibliothèque personnelle",
+   "url": "https://github.com/switchangel/strudel-scripts",
+   "licence": "aucune licence détectée par l’API GitHub",
+   "derniere_activite": "2026-12-09",
+   "version": "non vérifié",
+   "ce_qui_est_nouveau": "Toujours alimenté. Entretien WebExpo (2026-02-04) : façonner ses outils développe le goût.",
+   "idee_pour_tripudium": "Macros nommées par l’artiste.",
+   "deja_present": "non : aucun mot défini par l’utilisateur constaté",
+   "sources": [
+    "https://github.com/switchangel/strudel-scripts",
+    "https://webexpo.net/blog/from-luthier-to-live-coder-how-switch-angel-is-refactoring-music/"
+   ],
+   "acces": "resume",
+   "etoiles": {
+    "github:switchangel/strudel-scripts": 553
+   }
+  },
+  {
+   "nom": "ScrawLink",
+   "type": "partage du code par QR",
+   "url": "https://github.com/atfornes/ScrawLink",
+   "licence": "non vérifiée",
+   "derniere_activite": "2023-04-24",
+   "version": "non vérifié",
+   "ce_qui_est_nouveau": "Présenté à ICLC 2025.",
+   "idee_pour_tripudium": "QR vers la partition de fin de set.",
+   "deja_present": "non : pas de QR",
+   "sources": [
+    "https://github.com/atfornes/ScrawLink",
+    "https://iclc.toplap.org/2025/catalogue/event/papers-6.html"
+   ],
+   "acces": "resume",
+   "etoiles": {
+    "github:atfornes/ScrawLink": 0
+   }
+  },
+  {
+   "nom": "Lignes directrices algorave",
+   "type": "pratique de scène",
+   "url": "https://github.com/Algorave/guidelines/blob/HEAD/README_en.md",
+   "licence": "aucune licence détectée par l’API GitHub",
+   "derniere_activite": "2025-08-24",
+   "version": "sans version",
+   "ce_qui_est_nouveau": "Rendre visible le code ou le procédé, sans obligation de coder en direct. Éviter les têtes d’affiche. Aucune règle sur l’IA dans ce texte.",
+   "idee_pour_tripudium": "Mode public qui montre ce qui change et qui l’écrit.",
+   "deja_present": "partiel : code validé projeté (6773), brouillon gardé en régie",
+   "sources": [
+    "https://github.com/Algorave/guidelines/blob/HEAD/README_en.md"
+   ],
+   "acces": "lue",
+   "etoiles": null
+  },
+  {
+   "nom": "Burland et McLean",
+   "type": "enquête auprès du public",
+   "url": "https://eprints.whiterose.ac.uk/109223/",
+   "licence": "non vérifiée",
+   "derniere_activite": "2016",
+   "version": "article",
+   "ce_qui_est_nouveau": "Ancien mais absent du carnet. 83 réponses. Codes illisibles, incompréhensibles ou décevants souvent signalés.",
+   "idee_pour_tripudium": "Code grand et court, changements mis en évidence.",
+   "deja_present": "partiel : zoom et notes allumées (13566)",
+   "sources": [
+    "https://eprints.whiterose.ac.uk/109223/10/Burland_McLean_FINAL.pdf"
+   ],
+   "acces": "lue",
+   "etoiles": null
+  },
+  {
+   "nom": "ICLC 2025 et 2027",
+   "type": "conférence",
+   "url": "https://iclc.toplap.org/2027/",
+   "licence": "non applicable",
+   "derniere_activite": "2026",
+   "version": "10e édition, 9 au 13 mars 2027, Anvers",
+   "ce_qui_est_nouveau": "Aucune édition 2026 trouvée. L’appel 2027 demande de déclarer un usage substantiel d’IA générative dans articles et résumés de performance.",
+   "idee_pour_tripudium": "Préparer une fiche technique et une mention d’usage d’IA.",
+   "deja_present": "non",
+   "sources": [
+    "https://iclc.toplap.org/2027/",
+    "https://iclc.toplap.org/2027/call.html",
+    "https://iclc.toplap.org/2025/timetable.html"
+   ],
+   "acces": "lue",
+   "etoiles": null
+  },
+  {
+   "nom": "Débats TOPLAP et Uzu sur les LLM",
+   "type": "communauté",
+   "url": "https://uzu.lurk.org/t/llm-chat/6084",
+   "licence": "non applicable",
+   "derniere_activite": "2026-10-25",
+   "version": "fil de discussion",
+   "ce_qui_est_nouveau": "Avis partagés. Alex McLean oppose l’IA commerciale au live coding. D’autres la voient comme une technologie ordinaire.",
+   "idee_pour_tripudium": "Laisser l’artiste afficher clairement la part automatique.",
+   "deja_present": "partiel",
+   "sources": [
+    "https://uzu.lurk.org/t/llm-chat/6084",
+    "https://forum.toplap.org/t/live-coding-and-language-models-speculative-query/2547"
+   ],
+   "acces": "lue",
+   "etoiles": null
+  }
+ ]
+}

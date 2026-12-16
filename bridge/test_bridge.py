@@ -41,9 +41,12 @@ class BridgeTests(unittest.TestCase):
         frame.update({k: False for k in bridge.FLAGS})
         frame.update(mode=0, prevMode=0, turn=0)
         self.assertEqual(len(bridge.validate_frame(dict(frame))["hits"]), 96)
-        self.assertEqual(bridge.validate_frame({**frame, "mode": 8})["mode"], 8)
-        with self.assertRaises(ValueError):
-            bridge.validate_frame({**frame, "hits": [0] * 4})
+        # Every slot for a note is empty, not 32 new kicks.
+        self.assertEqual(bridge.validate_frame(dict(frame))["objs"], [0, 0, 0, 1] * 32)
+        self.assertEqual(bridge.validate_frame({**frame, "mode": 9})["mode"], 9)
+        for invalid in (dict(hits=[0] * 4), dict(objs=[0] * 96), dict(mode=10)):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                bridge.validate_frame({**frame, **invalid})
 
     def test_label_dimensions_and_unpack_limit(self):
         header = struct.pack("!II", 1920, 160)

@@ -99,6 +99,11 @@ const { start } = require('../src/regie.cjs');
     const illuminated = 'getComputedStyle(document.querySelector("canvas")).visibility==="visible"';
     await out.waitForFunction(illuminated);
     await capture(out, 'scene');
+    // Notes cross the relay as objects and are drawn there.
+    await p.evaluate(() => setVisual('objets', 'lime', false));
+    await out.waitForFunction('outputState()?.mode===9&&outputState().objs.some((v,i)=>i%4===3&&v<1)');
+    await out.waitForFunction(illuminated);
+    await capture(out, 'scene-objets');
     assert.ok(
       packets.some(
         t =>

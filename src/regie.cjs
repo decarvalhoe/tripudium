@@ -21,15 +21,17 @@ const scalars = {
   auto: 1,
   black: 1,
   running: 1,
-  mode: 8,
+  mode: 9,
   palette: 7
 };
 const fields = ['T', 'speed', 'light', 'detail', 'fadeT', 'mode', 'prevMode'],
-  channels = ['amp', 'colA', 'colB', 'oldA', 'oldB'];
+  channels = ['amp', 'colA', 'colB', 'oldA', 'oldB'],
+  // One object per note and the speed at which each one ages. Optional.
+  lists = { objs: 128, pace: 32 };
 function validate({ signal: s, view: v }) {
   if (
     Object.keys(s).length !== Object.keys(scalars).length ||
-    Object.keys(v).length !== fields.length + channels.length
+    Object.keys(v).filter(k => !(k in lists)).length !== fields.length + channels.length
   )
     throw Error();
   for (const [k, max] of Object.entries(scalars))
@@ -37,6 +39,9 @@ function validate({ signal: s, view: v }) {
   for (const k of fields) if (!Number.isFinite(v[k]) || Math.abs(v[k]) > 1e8) throw Error(k);
   for (const k of channels)
     if (!Array.isArray(v[k]) || v[k].length !== 3 || !v[k].every(n => Number.isFinite(n) && Math.abs(n) < 64))
+      throw Error(k);
+  for (const [k, size] of Object.entries(lists))
+    if (k in v && (!Array.isArray(v[k]) || v[k].length !== size || !v[k].every(n => Number.isFinite(n) && Math.abs(n) < 64)))
       throw Error(k);
   if (!s.running || s.mode === 7) s.black = 1;
   return { signal: s, view: v };
@@ -136,10 +141,15 @@ function screen() {
       Math.max(18, Math.round(Math.min((innerWidth * 9) / 16, innerHeight) * devicePixelRatio))
     );
     // Between messages, continue the same beat-based phase for at most 100 ms.
-    const base = view.T;
-    view.T = base + Math.max(0, Math.min(t - last, 100)) * 0.001 * view.speed;
+    const base = view.T,
+      objs = view.objs,
+      lead = Math.max(0, Math.min(t - last, 100)) * 0.001;
+    view.T = base + lead * view.speed;
+    if (objs && view.pace)
+      view.objs = objs.map((n, i) => (i % 4 === 3 ? Math.min(1, n + lead * view.pace[i >> 2]) : n));
     draw(t, Math.round((h * 16) / 9), h);
     view.T = base;
+    view.objs = objs;
     c.style.visibility = 'visible';
   }
   requestAnimationFrame(paint);

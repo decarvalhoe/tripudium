@@ -375,7 +375,26 @@ Le bouton **?** décrit les voix, les motifs, les rythmes euclidiens, les notes 
 
 ## Régie VJ
 
-Les huit générateurs sont Flux, Orbite, Tunnel, Prisme, Ondes, Moiré, Damier et Code. Les identifiants dans le code sont `flux`, `orbite`, `tunnel`, `kaleido`, `ondes`, `moire`, `damier` et `code`. La commande `visu noir blanc` charge un fond noir. Le bouton **Noir** masque aussi les mires et le code sur toutes les sorties.
+Les neuf générateurs sont Flux, Orbite, Tunnel, Prisme, Ondes, Moiré, Damier, Code et Objets. Les identifiants dans le code sont `flux`, `orbite`, `tunnel`, `kaleido`, `ondes`, `moire`, `damier`, `code` et `objets`. La commande `visu noir blanc` charge un fond noir. Le bouton **Noir** masque aussi les mires et le code sur toutes les sorties.
+
+### Une note, un objet
+
+`visu objets lime` dessine la partition au lieu de suivre le niveau du son. Chaque note audible crée une forme :
+
+| Note | Forme |
+| --- | --- |
+| Kick | Anneau qui s'ouvre depuis le centre |
+| Basse | Disque rayé, près du centre |
+| Caisse claire, clap, rim | Carré |
+| Autres percussions | Point ou croix, sur le bord |
+| Accords | Grand cercle à lignes |
+| Mélodie | Triangle |
+
+L'image se lit comme une horloge. Le premier temps est en haut et la mesure tourne dans le sens des aiguilles. Pour les voix mélodiques, une note aiguë s'éloigne du centre. La vélocité règle la taille et l'intensité, puis l'objet s'efface. Pendant un fondu, chaque platine compte selon sa position au crossfader. Une voix coupée ne dessine rien.
+
+**Réaction** règle l'intensité des objets et **Détail** la finesse de leurs lignes. Avec un morceau local ou une entrée audio, il n'y a pas de notes : seuls les trois cercles de fond suivent le grave, le médium et l'aigu. L'image affiche 32 objets au plus. Au-delà, le plus effacé disparaît.
+
+Avec le pont Windows, relance-le après la mise à jour. L'ancienne version refuse cette image.
 
 ### Le code comme image
 
@@ -482,7 +501,7 @@ Les permissions audio et MIDI, les fenêtres publiques, les mires, l’enregistr
 
 `node tests/banques.cjs` vérifie deux lecteurs locaux avec des signaux synthétiques, le fondu, le retour au code, le profil MIDI simulé et la réouverture d’un dossier de test dans Chrome. Aucun accès à une bibliothèque personnelle n’est nécessaire.
 
-Les tests de navigateur utilisent Node, Chrome et `playwright-core`. Lance `node tests/publication.cjs` pour vérifier les comparaisons, l’isolation des liens d’écoute, la restauration de la conduite et le retour en manuel. Lance `node tests/direction.cjs index.html audit.json --plein` pour vérifier les 132 configurations et `node tests/extraits.cjs index.html extraits` pour régénérer les 33 rendus WAV.
+Les tests de navigateur utilisent Node, Chrome et `playwright-core`. Lance `node tests/objets.cjs` pour vérifier l'image Objets. Le test mesure aussi les flashs à 212 BPM sur toutes les images. Il ne remplace pas un essai en salle. Lance `node tests/publication.cjs` pour vérifier les comparaisons, l’isolation des liens d’écoute, la restauration de la conduite et le retour en manuel. Lance `node tests/direction.cjs index.html audit.json --plein` pour vérifier les 132 configurations et `node tests/extraits.cjs index.html extraits` pour régénérer les 33 rendus WAV.
 
 Les tests `node tests/regie.cjs` et `node tests/resolume.cjs` utilisent des récepteurs de test locaux. Ils vérifient le relais WebGL, les messages OSC et la perte de liaison. La réception dans les logiciels de scène et la préécoute sur le contrôleur demandent une répétition sur le matériel utilisé.
 
