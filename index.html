@@ -9853,6 +9853,42 @@ function playCraft(id, { x, t, amp, osc, noi, mix, fil, o, dur, hz, V, e, pos, R
       return len;
     }
     case 'vox': {
+      // Le paramètre bend fait entrer la voix par une voyelle plus fermée.
+      // Un seul excitateur, trois résonances mobiles, du souffle à l'attaque.
+      // Les lignes sans inflexion conservent leur voyelle tenue.
+      if (o.bend) {
+        const tone = osc('sawtooth', hz), breath = noi(), air = gainNode(x, 0);
+        const gate = gainNode(x, 0), out = fil('lowpass', clamp(o.cut ?? 3200, 900, 4600), -3);
+        const a = Math.min(len * .26, o.attack ?? .026);
+        const f = color < .25 ? [625, 1130, 2390] : color < .5 ? [465, 880, 2340] :
+          color < .75 ? [462, 1630, 2430] : [343, 895, 2220];
+        const settle = Math.min(len * .47, .089 + .024 * sway(21));
+        glideIn(tone, hz);
+        tone.connect(fil('lowpass', 1650 + 620 * color, -3)).connect(gate);
+        gate.gain.setValueAtTime(0,t);
+        gate.gain.linearRampToValueAtTime(.69,t+a);
+        gate.gain.exponentialRampToValueAtTime(.34,t+len*.89);
+        breath.connect(fil('highpass', 700, -3)).connect(air);
+        air.connect(fil('bandpass', 3160, 1.1)).connect(gainNode(x,.23)).connect(out);
+        air.gain.setValueAtTime(.34,t);
+        air.gain.exponentialRampToValueAtTime(.05,t+settle);
+        air.gain.linearRampToValueAtTime(.12,t+.85*len);
+        for (let j=0;j<3;j++) {
+          const target=f[j]*(1+.045*sway(80+j));
+          const filter=fil('bandpass',[332,1140,2100][j],[5,8,10][j]);
+          filter.frequency.exponentialRampToValueAtTime(target,t+settle);
+          filter.frequency.exponentialRampToValueAtTime([355,958,2075][j],t+len*.92);
+          gate.connect(filter);
+          air.connect(filter);
+          filter.connect(gainNode(x,[2.55,1.65,1.2][j])).connect(out);
+        }
+        out.connect(mix);
+        amp.setValueAtTime(0,t);
+        amp.linearRampToValueAtTime(.42,t+.68*a);
+        amp.linearRampToValueAtTime(.34,t+len*.43);
+        amp.exponentialRampToValueAtTime(.0001,t+len);
+        return len;
+      }
       // An original synthetic voice: a pulse train, breath, and three formants of one vowel.
       const vowel = [
         [730, 1090, 2440],
@@ -10796,7 +10832,10 @@ const orchestration = (() => {
           cost += price * [1, .43, .22, .12][i] * (identity.id || identity.pk ? .45 : 1);
         }
       }
-      if (identity.id) cost += roCraft.cost(identity.id, recent, serial % 4 === 0);
+      if (identity.id) {
+        const arc = f.cast.get(serial)?.arc;
+        cost += roCraft.cost(identity.id, recent, arc ? !arc.index : serial % 4 === 0) - roJourney.affinity(identity.id, arc);
+      }
       else if (identity.pk) cost += peakCraft.cost(identity, recent);
       else
       for (let i = 0; i < recent.length; i++) {
@@ -24952,7 +24991,7 @@ const TIMBRES = {
   reedpipe:[-23.7,782,431,-17.1],flugel:[-24.5,980,441,-14.1],cedar:[-24.4,506,159,-9.8],
   coil:[-23.8,485,324,-13.7],fold:[-25.2,840,239,-8.6],husk:[-24.4,903,361,-15.3],
   piano:[-18.8,449,428,-6.3],upright:[-17.8,454,527,-7.6],ep:[-15.7,353,886,-4.7],clavi:[-15.7,911,605,-5.7],vibes:[-11.5,440,776,-6.1],kalimba:[-18.5,491,465,-2.6],
-  marimba:[-17,447,712,-5.7],zither:[-18.6,550,246,-4.1],bala:[-18.5,543,170,-2.1],harp:[-15.1,552,798,-5.3],claps:[-23.4,2656,66,-1.6],solo:[-26.2,1834,11,0],
+  marimba:[-17,447,712,-5.7],zither:[-18.6,550,246,-4.1],bala:[-18.5,543,170,-2.1],harp:[-15.1,552,798,-5.3],claps:[-23.4,2656,66,-1.6],solo:[-25.8,1792,11,2.4],
   brush:[-24.6,6857,90,-3.5],loose:[-21.1,7247,421,-8.9],seed:[-24.6,12660,23,-2.1],sand:[-24.1,5419,117,-7.2],cabasa:[-26.5,11062,36,-6.3],skin:[-27.7,627,98,-6.8],
   cajon:[-30,233,75,-10.5],bongo:[-25.4,399,140,-4.7],tumba:[-27,182,146,-9.9],tek:[-26.7,760,58,-3.2],log:[-26.9,279,96,-7.9],clave:[-29.1,2008,109,-8.3],
   round:[-19.5,75,206,-3.1],knock:[-19.3,86,159,-1.9],thud:[-20.1,76,175,-3.7],rubber:[-17.4,55,392,-7.4],muted:[-20,60,302,-6.2],pulse:[-17.1,60,392,-5.4],
@@ -24967,6 +25006,62 @@ const TIMBRES = {
   ride:[-22.9,7439,177,-6.7],crash:[-19.8,7993,451,-7.9],crack:[-28.2,3640,29,-3.5],whoosh:[-24.8,1265,129,-6.4],jab:[-23.2,766,180,-14.1],blade:[-23.8,605,257,-7.2],
   alarm:[-23.3,1152,285,-11.6]
 };
+// Une direction à l'échelle de plusieurs disques. Les trajectoires ne sont pas
+// alignées avec les retours du motif. Chaque tirage dépend uniquement du set et
+// du début de la séquence, même si une préécoute arrive en retard.
+const roJourney = (() => {
+  const parts = {
+    entree: ['Entrée en matière', 'reduit micro dub', 'keep', [[2, 2, 3], [2, 3, 3, 3], [2, 2, 3, 3, 4]]],
+    bois: ['Question de bois', 'percu micro elastique', 'drums', [[3, 3, 4], [3, 4, 4, 3, 3], [3, 3, 4, 3]]],
+    courant: ['Basse en mouvement', 'elastique dub percu', 'bass', [[3, 4, 4, 5], [4, 4, 5, 4, 4], [3, 4, 4, 4, 5, 4]]],
+    souffle: ['Suspension', 'dub reduit aquatique', 'rest', [[3, 2, 2], [3, 3, 2, 3], [3, 2, 2, 2, 3]]],
+    chambre: ['Réponse de chambre', 'chambre melodique aquatique', 'chords', [[3, 3, 4, 3], [2, 3, 3], [3, 2, 3, 3, 3]]],
+    detour: ['À contretemps', 'micro percu melodique', 'hook', [[3, 4, 3], [4, 3, 3, 4], [3, 4, 4, 3, 4]]]
+  };
+  const paths = {
+    entree: ['bois', 'chambre', 'detour', 'courant'],
+    bois: ['courant', 'chambre', 'souffle', 'detour'],
+    chambre: ['bois', 'courant', 'detour', 'souffle'],
+    courant: ['souffle', 'detour', 'chambre'],
+    souffle: ['chambre', 'bois', 'detour', 'courant'],
+    detour: ['bois', 'courant', 'souffle', 'chambre']
+  };
+  function next(f, serial, salt) {
+    const last = f.cast.get(serial - 1)?.arc;
+    let name = 'entree', index = 0, shape, from = '';
+    if (last && last.index + 1 < last.size) {
+      ({ name, shape, from } = last);
+      index = last.index + 1;
+    } else {
+      const roll = seeded(salt(f.seed, serial, 209));
+      if (last) {
+        from = last.name;
+        // Éviter l'alternance ABAB, laisser une occasion de revenir au calme.
+        const options = paths[from].filter(x => x !== last.from);
+        name = rollOf(roll, options);
+      }
+      shape = roll(parts[name][3].length);
+    }
+    const [label, , move, shapes] = parts[name], curve = shapes[shape], n = curve[index];
+    const goal = f.intent === 'deep' ? Math.max(1, n - 1) : f.intent === 'peak' ? Math.min(5, n + 1) : n;
+    return { name, label, from, shape, index, size: curve.length, goal, move };
+  }
+  // Une préférence légère. La couleur de la séquence ne doit pas imposer
+  // le même soliste sur trois disques successifs.
+  function affinity(id, arc) {
+    return arc && parts[arc.name][1].split(' ').includes(id.persona) ? (arc.index ? 1.8 : 2.6) : 0;
+  }
+  const caption = arc => arc ? arc.label + ' · ' + (arc.index + 1) + '/' + arc.size : '';
+  function guide(f, entry, chords) {
+    const base = harmonicDirector.guide(entry.recipe, chords);
+    const arc = f.cast.get(entry.serial)?.arc;
+    if (!arc) return base;
+    const detail = ' ' + caption(arc) + '.';
+    return base.length + detail.length <= 220 ? base + detail : base;
+  }
+  return { next, affinity, caption, guide };
+})();
+
 const roCraft = (() => {
   // Huit sensibilités de la scène. "rôle:son,son" tire d'abord le rôle, puis l'instrument qui le sert.
   // Les sources et ce qui en est retenu sont dans docs/rominimal.md.
@@ -25365,8 +25460,14 @@ const roCraft = (() => {
       c += w * (Math.max(0, 7.5 - d) * 3 + (i === 0 && !opening ? Math.max(0, d - 13.5) * 0.7 : 0));
       if (past.persona === id.persona) c += [9, 5, 1.5, 0][i];
       if (past.sign === id.sign && past.lead === id.lead) c += [8, 4, 2, 1][i];
+      if (past.lead === id.lead) c += [7, 2, 1, 0][i];
+      if (past.sign === id.sign && i === 0) c += 2.8;
       if (past.bass === id.bass && past.bassMode === id.bassMode) c += [5, 2, 1, 0][i];
       if (past.kick === id.kick && i === 0) c += 1.2;
+      if (past.hand === id.hand) c += [10, 2.4, 1.2, 0.5][i];
+      if (past.bassMode === id.bassMode && i === 0) c += 1.5;
+      if (past.event === id.event && i === 0) c += 1.4;
+      if (past.evolve === id.evolve && i === 0) c += 1.6;
     }
     return c;
   }
@@ -25387,12 +25488,17 @@ const roCraft = (() => {
     return id.label + '. ' + gestures[id.persona];
   }
   // Le créneau est fixé avant la préécoute pour que le décompte sur B reste fiable.
+  function longConflict(prior, next) {
+    if (!prior || !next || prior.root === next.root) return false;
+    const a = identity(prior.seed), b = identity(next.seed);
+    return a.bassMode === 'tide' || b.bassMode === 'tide' || (a.chordRole === 'swell' && b.chordRole !== 'none');
+  }
   function handoff(prior, next, previous, intent) {
     const a = identity(prior.seed), b = identity(next.seed);
     const stationary = prior.root === next.root;
     const leavingSpace = b.late === 'bass' || b.late === 'signature';
     const busyLow = a.bassMode === 'tide' || b.bassMode === 'tide';
-    const clash = !stationary && (busyLow || (a.chordRole === 'swell' && b.chordRole !== 'none'));
+    const clash = longConflict(prior, next);
     if (clash || (next.energy > prior.energy && next.energy >= 4 && !leavingSpace && intent !== 'deep'))
       return busyLow ? 'swap' : 'filter';
     if (intent === 'deep' || (stationary && leavingSpace) || b.persona === 'dub' || next.energy < prior.energy)
@@ -25428,7 +25534,7 @@ const roCraft = (() => {
       return best;
     });
   }
-  return { identity, describe, distance, cost, personas, FIG, cue, handoff, shells };
+  return { identity, describe, distance, cost, personas, FIG, cue, handoff, longConflict, shells };
 })();
 function roHarmony(r) {
   const id = roCraft.identity(r.seed),
@@ -25511,7 +25617,11 @@ let earBusy = false;
 const earBreath = () =>
   new Promise(next => {
     const c = new MessageChannel();
-    c.port1.onmessage = () => next();
+    c.port1.onmessage = () => {
+      c.port1.close();
+      c.port2.close();
+      next();
+    };
     c.port2.postMessage(0);
   });
 async function earTurn() {
@@ -25661,9 +25771,9 @@ async function earPrint(b, t0, bar) {
     bars = Math.floor((b.duration - t0) / bar),
     grid = [];
   for (const [ch, weight] of [
-    [5, 1],
-    [6, 1],
-    [4, 0.5]
+    [3, 1],
+    [4, 1],
+    [2, 0.5]
   ]) {
     const x = b.getChannelData(ch),
       n = Math.floor(x.length / ms),
@@ -25696,6 +25806,75 @@ async function earPrint(b, t0, bar) {
     grid,
     bands: Array.from({ length: 7 }, (_, i) => 10 * Math.log10(Math.max(power.subarray(T.bands[i], T.bands[i + 1]).reduce((s, v) => s + v, 0) / total, 1e-12)))
   };
+}
+// Deux biquads BS.1770 à 48 kHz, avec le même arrondi entre les étages
+// que les IIR du navigateur. L'analyse a lieu hors du chemin de lecture.
+// Les huit pistes reçoivent leur signal pondéré directement dans le tampon
+// de préécoute. La stéréo brute reste disponible pour l'analyse spectrale.
+function earWeightedPower(samples, write = false) {
+  let x1 = 0, x2 = 0, y1 = 0, y2 = 0, u1 = 0, u2 = 0, v1 = 0, v2 = 0, sum = 0;
+  for (let j = 0; j < samples.length; j++) {
+    const x = samples[j];
+    const y = 1.53512485958697 * x - 2.69169618940638 * x1 + 1.19839281085285 * x2
+      + 1.69065929318241 * y1 - 0.73248077421585 * y2;
+    const u = Math.fround(y);
+    const v = u - 2 * u1 + u2 + 1.99004745483398 * v1 - 0.99007225036621 * v2;
+    x2 = x1; x1 = x; y2 = y1; y1 = y;
+    u2 = u1; u1 = u; v2 = v1; v1 = v;
+    const value = Math.fround(v);
+    if (write) samples[j] = value;
+    sum += value * value;
+  }
+  return sum / samples.length;
+}
+// Deux mesures par groupe, à la triple croche. Replier les deux répétitions
+// du cycle conserve une réponse sur la deuxième mesure. La pondération K est
+// déjà faite sur les départs 5 à 12. Le kick régulier masquerait le reste.
+async function roEnvelope(buffer, t0, bar) {
+  const rate = buffer.sampleRate, shapes = [];
+  for (const group of [[8], [6, 12], [7], [9, 10, 11]]) {
+    const energy = new Float64Array(64);
+    for (const ch of group) {
+      const a = buffer.getChannelData(ch);
+      let lo = Math.round(t0 * rate);
+      for (let i = 0; i < 128; i++) {
+        const hi = Math.min(a.length, Math.round((t0 + (i + 1) * bar / 32) * rate));
+        let sum = 0;
+        for (let j = lo; j < hi; j++) sum += a[j] * a[j];
+        energy[i % 64] += sum;
+        lo = hi;
+      }
+    }
+    const total = energy.reduce((s, x) => s + x, 0);
+    for (const v of energy) shapes.push(total < 1e-12 ? 0 : Math.sqrt(v / total));
+    await earBreath();
+  }
+  return shapes;
+}
+function roEnvelopeDistance(a, b) {
+  const weights = [0.34, 0.24, 0.13, 0.29];
+  let sum = 0, active = 0;
+  for (let i = 0; i < weights.length; i++) {
+    let same = 0, present = false;
+    for (let j = i * 64; j < (i + 1) * 64; j++) {
+      same += a[j] * b[j];
+      if (a[j] || b[j]) present = true;
+    }
+    if (!present) continue;
+    sum += weights[i] * clamp(1 - same, 0, 1);
+    active += weights[i];
+  }
+  return active ? sum / active : 0;
+}
+// Médianes arrondies de 780 paires témoins, puis des 780 premières
+// paires avec enveloppes pour cette dernière mesure. Un timbre très
+// différent ne rachète pas à lui seul des attaques et un phrasé identiques.
+function roAudioDistance(a, b) {
+  const d = earDistance(a, b);
+  const basic = 0.42 * Math.min(1.65, d.timbre / 30) + 0.38 * Math.min(1.65, d.rhythm / 0.27)
+    + 0.2 * Math.min(1.65, d.harmony / 0.19);
+  if (!a.envelope || !b.envelope) return basic;
+  return 0.8 * basic + 0.2 * Math.min(1.65, roEnvelopeDistance(a.envelope, b.envelope) / 0.56);
 }
 // How far two heard titles stand from each other. The key is ignored: two titles a fifth apart
 // with the same intervals count as the same harmony.
@@ -25743,11 +25922,11 @@ function hearTitle(recipe, intent = 'story') {
           r = { ...recipe, energy: 3 },
           P = compile(phraseCode(r, (3 * (r.length ?? 64)) / 64)),
           bar = 240 / P.bpm;
-        // Fifteen channels: the stereo mix, the same weighted for loudness, the mix in three
-        // bands for the attacks, then each of the eight strips weighted alone.
-        const x = new OfflineAudioContext(15, Math.ceil(rate * (bars * bar + 0.2)), rate),
+        // Stereo mix, three bands for the attacks, then eight isolated strips.
+        const x = new OfflineAudioContext(13, Math.ceil(rate * (bars * bar + 0.2)), rate),
           u = mk(x, recipe.seed),
-          out = x.createChannelMerger(15);
+          out = x.createChannelMerger(13);
+        await earBreath();
         x.destination.channelInterpretation = 'discrete';
         out.connect(x.destination);
         u.vol.gain.value = 0;
@@ -25756,13 +25935,6 @@ function hearTitle(recipe, intent = 'story') {
           g.channelCount = n;
           g.channelCountMode = 'explicit';
           return g;
-        };
-        // The two stages of K weighting at 48 kHz.
-        const weighted = from => {
-          const shelf = x.createIIRFilter([1.53512485958697, -2.69169618940638, 1.19839281085285], [1, -1.69065929318241, 0.73248077421585]),
-            low = x.createIIRFilter([1, -2, 1], [1, -1.99004745483398, 0.99007225036621]);
-          from.connect(shelf).connect(low);
-          return low;
         };
         const pair = (from, at) => {
           const split = x.createChannelSplitter(2);
@@ -25775,7 +25947,6 @@ function hearTitle(recipe, intent = 'story') {
         u.lpf.connect(stereo);
         u.lpf.connect(mono);
         pair(stereo, 0);
-        pair(weighted(stereo), 2);
         const filter = (from, type, hz) => {
           let node = from;
           for (let i = 0; i < 2; i++) {
@@ -25788,16 +25959,16 @@ function hearTitle(recipe, intent = 'story') {
           }
           return node;
         };
-        filter(mono, 'lowpass', 150).connect(out, 0, 4);
-        filter(filter(mono, 'highpass', 180), 'lowpass', 2600).connect(out, 0, 5);
-        filter(mono, 'highpass', 3200).connect(out, 0, 6);
+        filter(mono, 'lowpass', 150).connect(out, 0, 2);
+        filter(filter(mono, 'highpass', 180), 'lowpass', 2600).connect(out, 0, 3);
+        filter(mono, 'highpass', 3200).connect(out, 0, 4);
         syncEcho(u, P.bpm, 0);
         setGains(P, {}, 0, true, u);
         for (const [i, v] of P.v.entries()) {
           if (i > 7) break;
           const strip = fixed(1);
           bus(v, u).main.connect(strip);
-          weighted(strip).connect(out, 0, 7 + i);
+          strip.connect(out, 0, 5 + i);
         }
         // One bar at a time: writing the notes of four bars in one go would hold the page too long.
         for (let c = 0; c < bars; c++) {
@@ -25806,16 +25977,17 @@ function hearTitle(recipe, intent = 'story') {
         }
         const b = await x.startRendering();
         await earBreath();
-        const power = ch => {
-          let sum = 0;
-          for (const v of b.getChannelData(ch)) sum += v * v;
-          return sum / b.length;
-        };
-        const heard = -0.691 + 10 * Math.log10(Math.max(power(2) + power(3), 1e-12)),
-          stems = Array.from({ length: 8 }, (_, i) => power(7 + i)),
-          target = EAR_LEVEL[recipe.style];
+        const left = earWeightedPower(b.getChannelData(0));
+        const right = earWeightedPower(b.getChannelData(1));
+        const heard = -0.691 + 10 * Math.log10(Math.max(left + right, 1e-12)),
+          stems = [], target = EAR_LEVEL[recipe.style];
+        for (let i = 5; i < 13; i++) {
+          if (i % 2) await earBreath();
+          stems.push(earWeightedPower(b.getChannelData(i), true));
+        }
         const print = await earPrint(b, t0, bar),
           tilt = recipe.style === 'roDub' ? roTilt(recipe, stems) : stageCraft.tilt(recipe, stems);
+        if (recipe.style === 'roDub') print.envelope = await roEnvelope(b, t0, bar);
         // The level is read as it will be once the strips have moved.
         const before = stems.reduce((sum, v) => sum + v, 0),
           after = tilt ? stems.reduce((sum, v, i) => sum + v * 10 ** (tilt[i] / 10), 0) : before,
@@ -26158,8 +26330,10 @@ function roPhrase(r, part, cycle, pass, probe) {
         });
       } else if (id.sign === 'voix') {
         if ((z + id.phase) % 4 === 1 || (dense && (z + id.phase) % 8 === 6)) {
-          const v = set[turn % set.length];
-          lead.push([leadPlace, high(v)], [leadPlace + 3, high(v + (id.side > 0 ? 1 : -1))]);
+          // Une appoggiature rejoint la note de l'accord. Replier séparément
+          // les syllabes transformerait parfois le pas conjoint en septième.
+          const target = high(set[turn % set.length]);
+          lead.push([leadPlace, target - (id.side > 0 ? 1 : -1)], [leadPlace + 3, target]);
         }
       } else if (id.sign === 'arpege') {
         if ((dense || b % 4 < 2 || suspend) && !(b % 4 === 3 && !peak && !suspend)) {
@@ -26400,16 +26574,17 @@ function roPhrase(r, part, cycle, pass, probe) {
         num(leadDecay * 1.45) +
         '/4 cut ' +
         Math.round((id.persona === 'aquatique' ? 1550 : 2150) + 3100 * open) +
-        (id.sign === 'tambours' ? ' oct -1' : '') +
+        (id.sign === 'tambours' ? ' oct -1' : snd.lead === 'vox' && id.sign === 'voix' ?
+          ' oct -1 bend "-.26 .14 -.18 .09 -.21" color "<.14 .63 .36 .81 .51>"' : '') +
         ' vary .7 width .6 pan ' +
         num(-0.28 * id.side) +
         ' delay ' +
-        num({ ostinato: 0.34, tambours: 0.12, voix: 0.5, arpege: 0.36, phrase: 0.3, reponse: 0.55, motif: 0.42 }[id.sign]) +
+        num({ ostinato: 0.34, tambours: 0.12, voix: 0.33, arpege: 0.36, phrase: 0.3, reponse: 0.55, motif: 0.42 }[id.sign]) +
         ' room ' +
         num(0.5 * wet) +
         ' sway ' +
         (2 + id.lag.hand) +
-        (id.sign === 'voix' ? crush : '')
+        (id.sign === 'voix' && snd.lead !== 'vox' ? crush : '')
     ],
     [
       'haze',
@@ -32100,6 +32275,11 @@ function drawSetList() {
         track.root.toUpperCase() +
         ' ' +
         (track.mode ?? styles[track.style].mode);
+      const memory = showRun?.flow?.cast?.get(showRun.entries[index]?.serial);
+      if (memory?.arc) {
+        visual.title += '\n' + roJourney.caption(memory.arc);
+        if (memory.audition) visual.title += ' · ' + memory.audition.heard + ' propositions écoutées';
+      }
       visual.style.flexGrow = list.length - (index ? overlap(track) : 0);
     };
     paint();
@@ -41197,12 +41377,15 @@ const liveLab = (() => {
       roll = seeded(seed);
     const t = spec.plan(8, seed, f.intent === 'peak' ? 'peak' : 'wave')[serial % 8],
       drawn = t.seed,
-      choice = orchestration.select(f, t, salt);
-    f.cast.set(serial, { identity: choice.identity, name: choice.title });
-    f.cast.delete(serial - 9);
+      arc = style === 'roDub' ? roJourney.next(f, serial, salt) : null;
+    const note = { arc };
+    f.cast.set(serial, note);
+    const choice = orchestration.select(f, t, salt);
+    Object.assign(note, { identity: choice.identity, name: choice.title });
+    f.cast.delete(serial - (arc ? 36 : 9));
     const prior = last?.recipe;
     const index = tracks.length;
-    const goal = targetLevel(f, serial);
+    const goal = arc?.goal ?? targetLevel(f, serial);
     t.energy = prior ? clamp(goal, prior.energy - 1, prior.energy + 1) : goal;
     const home = pc(prior?.root ?? t.root);
     const step = serial === 0 || serial % 3 === 1 ? 0 : rollOf(roll, [0, 5, 7, 7, 5]);
@@ -41297,6 +41480,40 @@ const liveLab = (() => {
     }
     return { t, recipe };
   }
+  // Un thème accepté ou retiré peut arriver après la préécoute. Réécouter
+  // cette partition, sans relancer le concours ni remplacer le choix du DJ.
+  function refreshHearing(run, e) {
+    const h = hearing.get(e);
+    if (!h?.done || run.flow.style !== 'roDub') return;
+    const recipe = e.recipe;
+    const current = () => run.active && !run.flow.abandoned && run.entries.includes(e) && e.recipe === recipe && !e.instruments && !duo.protected(e);
+    const line = hearing.get(run) ?? Promise.resolve();
+    h.done = line.then(async () => {
+      if (!current()) return;
+      const result = await hearTitle(recipe, run.flow.intent);
+      if (current()) settle(run, e, result);
+    }).catch(() => {});
+    hearing.set(run, h.done);
+  }
+  function passSubject(run, item, subject) {
+    const f = run.flow;
+    item.subject = subject.slice();
+    for (const e of run.entries) {
+      if (e.serial <= item.serial) continue;
+      if (e.role === 0 || e.external) break;
+      if (f.style === 'roDub' && !replaceable(run, e)) continue;
+      e.subject = subject.slice();
+      if (f.style !== 'roDub' || e.role !== 2) continue;
+      // Conserver le rythme et les silences du troisième titre. Seules les
+      // deux notes citées suivent la nouvelle source, y compris après un veto.
+      const hook = candidate(run, e, e.recipe.seed).recipe.hook;
+      if (hook.join() === e.recipe.hook.join()) continue;
+      e.recipe = { ...e.recipe, hook };
+      run.list.tracks[e.index].hook = hook.slice();
+      refreshHearing(run, e);
+    }
+    if (Math.floor((f.nextSerial - 1) / 4) === Math.floor(item.serial / 4)) f.subject = subject.slice();
+  }
   function recast(run, e, pick, made) {
     const f = run.flow,
       note = f.cast.get(e.serial);
@@ -41306,17 +41523,8 @@ const liveLab = (() => {
       name = f.names.indexOf(note.name);
     if (at >= 0) f.arrangements[at] = pick.identity;
     if (name >= 0) f.names[name] = pick.title;
-    f.cast.set(e.serial, { identity: pick.identity, name: pick.title });
-    if (e.role === 0) {
-      // The first title of a cycle gives its subject to the three that follow.
-      e.subject = made.recipe.hook.slice();
-      for (const next of run.entries) {
-        if (next.serial <= e.serial) continue;
-        if (next.role === 0 || next.external) break;
-        next.subject = e.subject.slice();
-      }
-      if (Math.floor((f.nextSerial - 1) / 4) === Math.floor(e.serial / 4)) f.subject = e.subject.slice();
-    }
+    Object.assign(note, { identity: pick.identity, name: pick.title });
+    if (e.role === 0) passSubject(run, e, made.recipe.hook);
     f.revision++;
     if (showRun === run)
       queueMicrotask(() => {
@@ -41325,13 +41533,25 @@ const liveLab = (() => {
   }
   // The set memory by ear. The title drawn from intentions is heard first; then the best
   // candidates of the same draw are heard too, and each is compared with the titles that
-  // precede it: timbre, attacks and harmony as rendered, not as written. The one standing
-  // furthest from what was just played takes the place, if the title is still far enough ahead.
+  // precede it. In București also check for a close relative further back in the set.
+  // Only a title still far enough ahead can change.
   // Learn how much air this particular set normally leaves. A dark style is its own reference.
   function airFloor(past) {
     if (past.length < 2) return null;
     const bands = past.map(({ print: { bands: b } }) => [b[4], 10 * Math.log10(10 ** (b[5] / 10) + 10 ** (b[6] / 10))]);
     return [0, 1].map(i => bands.map(b => b[i]).sort((a, b) => a - b)[(bands.length - 1) >> 1] - 4);
+  }
+  // La mémoire longue intervient si un seul disque est très proche, même si les
+  // quatre voisins immédiats sont différents. Aucun audio n'est conservé.
+  function recognition(f, serial, print) {
+    if (f.style !== 'roDub') return null;
+    let closest = null;
+    for (const [n, entry] of f.cast) {
+      if (n >= serial || !entry.print) continue;
+      const distance = roAudioDistance(print, entry.print);
+      if (!closest || distance < closest.distance) closest = { serial: n, distance };
+    }
+    return closest;
   }
   async function auditionTitle(run, e) {
     if (run.flow.abandoned) return;
@@ -41348,8 +41568,19 @@ const liveLab = (() => {
       ranked = orchestration.rank(f, { ...run.list.tracks[e.index], seed: hearing.get(e).drawn }, salt, past.map(p => p.identity).reverse(), names, e.serial);
     // Only candidates the intentions accept are heard: the ear chooses among them, it does not
     // bring back a neighbour of the same family that the memory had set aside.
+    // Les recouvrements sont déjà calés. Ne pas réintroduire une basse
+    // tenue en conflit de tonique à l'entrée ou à la sortie du remplaçant.
+    const compatible = c => {
+      if (!note.arc || c.seed === first.seed) return true;
+      const prev = run.entries[e.index - 1], next = run.entries[e.index + 1];
+      const proposal = { root: first.root, seed: c.seed };
+      return !(e.span > 8 && roCraft.longConflict(prev?.recipe, proposal)) &&
+        !(next?.span > 8 && roCraft.longConflict(proposal, next.recipe));
+    };
+    const accepted = ranked.filter(compatible);
+    if (!accepted.length) return;
     const limit = f.style === 'roDub' ? AUDITION.heard : 4,
-      pool = ranked.filter(c => c.cost <= ranked[0].cost + AUDITION.margin).slice(0, limit),
+      pool = accepted.filter(c => c.cost <= accepted[0].cost + AUDITION.margin).slice(0, limit),
       own = ranked.find(c => c.seed === first.seed);
     if (own && !pool.includes(own)) pool[pool.length - 1] = own;
     const tried = [];
@@ -41373,7 +41604,7 @@ const liveLab = (() => {
         b = h.print.bands,
         top = 10 * Math.log10(10 ** (b[5] / 10) + 10 ** (b[6] / 10)),
         hollow = floor ? Math.min(12, 1.5 * (Math.max(0, floor[0] - b[4]) + Math.max(0, floor[1] - top))) : 0;
-      tried.push({ c, made, h, far: far.map(v => v / all), hollow });
+      tried.push({ c, made, h, far: far.map(v => v / all), hollow, closest: recognition(f, e.serial, h.print) });
     }
     if (tried.length < 2) return;
     // Each measure counts against its own average over the candidates, so that no unit rules.
@@ -41383,13 +41614,24 @@ const liveLab = (() => {
     for (const x of tried) {
       x.far = AUDITION.weight.reduce((s, w, k) => s + (w * x.far[k]) / mean[k], 0) / total;
       x.cost = x.c.cost + x.hollow - AUDITION.gain * (x.far - 1);
+      if (x.closest) {
+        // Une respiration garde un air de famille. Les grands écarts restent
+        // possibles à l'entrée d'une séquence, sans primer sur le choix musical.
+        const cap = note.arc.index ? 1.22 : 1.34;
+        const reward = (Math.min(cap, x.far) - 1) * 16;
+        const deja = Math.max(0, 0.71 - x.closest.distance) * 34;
+        x.cost = x.c.cost + x.hollow + deja - reward;
+      }
       if (!best || x.cost < best.cost) best = x;
     }
     const kept = tried.find(x => x.c === own);
     note.audition = { heard: tried.length, far: +best.far.toFixed(3), before: kept ? +kept.far.toFixed(3) : null, hollow: [kept ? +kept.hollow.toFixed(1) : null, +best.hollow.toFixed(1)], changed: best.c !== own };
+    if (best.closest) {
+      note.audition.nearest = { serial: best.closest.serial, distance: +best.closest.distance.toFixed(3) };
+      note.audition.beforeNearest = kept ? +kept.closest.distance.toFixed(3) : null;
+    }
     if (best.c === own) return;
     recast(run, e, best.c, best.made);
-    f.cast.get(e.serial).audition = note.audition;
     settle(run, e, best.h);
   }
   function listen(run, e) {
@@ -41575,6 +41817,7 @@ const liveLab = (() => {
                     : part === 6
                       ? ['drums', 'hook', 'memory']
                       : ['rest', 'keep'];
+    const accent = !cue && !blending && directed && !order ? f.cast.get(e.serial)?.arc?.move : null;
     const accents = seeded(salt(e.recipe.seed, age / 8, part));
     const blocked = blending || manual ? [] : duo.refusals(f.style).blocked(part);
     let best;
@@ -41610,6 +41853,7 @@ const liveLab = (() => {
           (prior && !changed.length ? 1.3 : 0) +
           (type === 'keep' || !different.length ? 0.5 : 0) +
           (type === cue ? -3 : pool.indexOf(type) * 0.09) +
+          (type === accent && past?.type !== type ? -0.44 : 0) +
           accents(100) * 0.002 +
           (keep && past.type === type ? 0.65 : 0) +
           (prior && changed.length >= 7 && prior.part === part ? 0.65 : 0);
@@ -42277,7 +42521,7 @@ const liveLab = (() => {
     p.lastDelay = ((performance.now() - started) / 1000).toFixed(1).replace('.', ',') + ' s';
     return answer;
   }
-  async function subscriptionTheme(f, p, outline, niche, transitions, signal) {
+  async function subscriptionTheme(f, p, outline, niche, transitions, signal, guide) {
     const { style, bpm, energy, root, mode, chords, hook } = outline;
     const answer = await subscriptionTurn(
       f,
@@ -42286,7 +42530,7 @@ const liveLab = (() => {
       {
         style,
         niche,
-        guide: harmonicDirector.guide(outline),
+        guide,
         bpm,
         energy,
         root,
@@ -42316,16 +42560,10 @@ const liveLab = (() => {
     return (h >>> 0).toString(16).padStart(8, '0');
   };
   function changeTheme(run, item, recipe, subject, blend) {
-    const f = run.flow;
     item.recipe = recipe;
     item.blend = blend;
-    item.subject = subject.slice();
-    for (const e of run.entries) {
-      if (e.serial <= item.serial) continue;
-      if (e.role === 0 || e.external) break;
-      e.subject = subject.slice();
-    }
-    if (Math.floor((f.nextSerial - 1) / 4) === Math.floor(item.serial / 4)) f.subject = subject.slice();
+    refreshHearing(run, item);
+    passSubject(run, item, subject);
     Object.assign(run.list.tracks[item.index], { hook: recipe.hook.slice(), chords: recipe.chords.slice(), blend });
     replan(run);
   }
@@ -42445,7 +42683,7 @@ const liveLab = (() => {
     const music = {
       style: f.style,
       niche: studies[f.style].label,
-      guide: harmonicDirector.guide(e.recipe, t?.serial === e.serial ? t.harmony?.chords : undefined),
+      guide: roJourney.guide(f, e, t?.serial === e.serial ? t.harmony?.chords : undefined),
       bpm: run.list.bpm,
       energy: e.recipe.energy,
       intent: f.intent,
@@ -42942,12 +43180,13 @@ const liveLab = (() => {
     const constraints = ' Refus du DJ pour cette niche [voix ou geste, raison] à respecter : ' + JSON.stringify(duo.refusals(f.style).tags) +
       (continuous && f.pilot.hint?.sticky ? '. Intention musicale du DJ à respecter dans ce cadre ' + JSON.stringify(f.pilot.hint.text) : '') +
       (continuous ? '. Choisis aussi la transition « blend » parmi ' + transitions.join(', ') + '.' : '');
+    const guide = roJourney.guide(f, item);
     const prompt =
       'Compose une partition originale pour Tripudium. ' +
       spec.label +
       '. ' +
       spec.prompt +
-      ' Repères harmoniques du titre. ' + harmonicDirector.guide(r) +
+      ' Repères harmoniques du titre. ' + guide +
       ' Direction ' +
       motions[f.intent] + constraints +
       '. Développe le thème en conservant son identité rythmique. Propose des accords et une mélodie distincts. Renvoie uniquement un objet JSON conforme à cet exemple, même style, gamme, tempo et longueur. chords = 4 degrés entiers de 0 à 6, hook = 8 degrés entiers de -4 à 12 ou null, au moins deux notes. ' +
@@ -42958,7 +43197,7 @@ const liveLab = (() => {
     if ($('lcDesk').open) cloudButtons();
     try {
       const response = sub
-        ? await subscriptionTheme(f, sub, outline, spec.label, transitions, abort.signal)
+        ? await subscriptionTheme(f, sub, outline, spec.label, transitions, abort.signal, guide)
         : await (
             await modelDesk.call('score', { model: f.model, prompt, kind: 'track', live: continuous }, f.session, abort.signal, f.bridge)
           ).json();
@@ -43189,8 +43428,10 @@ const liveLab = (() => {
     const sings = part && Array.from({ length: 8 }, (_, i) => i).some(i => cyc(part, D.P, tag.age + i).length);
     const line = sings && f?.intent !== 'source' ? studioTones.label(part, editorSide) + ' ' + titleArt.approaches[choice.band.line] : '';
     const detail = choice?.pk ? peakCraft.describe(info.seed) : choice?.portrait ? stageCraft.describe(choice.portrait) : flavor ? roCraft.describe(info.seed) : '';
-    put('lcTones', [line || flavor, band].filter(Boolean).join(' · '));
-    $('lcTones').title = [line && 'Intention du titre · ' + line, detail, band].filter(Boolean).join('\n');
+    const memo = state && run.entries.includes(D.origin) ? f.cast.get(D.origin.serial) : null;
+    const sequence = roJourney.caption(memo?.arc);
+    put('lcTones', [line || flavor, sequence || band].filter(Boolean).join(' · '));
+    $('lcTones').title = [sequence, line && 'Intention du titre · ' + line, detail, band].filter(Boolean).join('\n');
     const target = run?.list.bpm ?? (playing ? live.P.bpm : (spec?.bpm ?? live.P.bpm));
     put('lcSpeed', (target !== D.P.bpm ? 'Cible · ' : '') + target + ' BPM');
     put('lcScale', keysList[D.P.root]?.toUpperCase() + '  ' + scaleName(D.P));
@@ -43210,7 +43451,7 @@ const liveLab = (() => {
             ? 'Autopilote · ' + spec.bpm + ' BPM'
             : 'Variation du code A';
     put('lcStatus', sentence);
-    $('lcStatus').title = activeInfo?.why || name;
+    $('lcStatus').title = [sequence, activeInfo?.why || name].filter(Boolean).join(' · ');
     put(
       'lcPhrase',
       activeInfo && D.origin?.recipe

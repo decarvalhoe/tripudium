@@ -1,4 +1,6 @@
-// node outils/mesure.cjs rendu.wav [autre.wav …] [--json mesures.json] [--titres]
+// node outils/mesure.cjs rendu.wav [autre.wav …] [--json mesures.json] [--titres] [--long]
+// --long conserve les octets WAV et décode par tranches. Le spectre et le groove
+// restent dans les fiches par titre. Le bilan inclut les recouvrements.
 // Mesures objectives d'un rendu : loudness BS.1770, crête vraie, dynamique, équilibre
 // spectral, stéréo et mono, stabilité du grave, empreinte rythmique, timbre et harmonie.
 // Avec --titres, le rapport JSON du rendu (même nom, .json) découpe le set en titres et
@@ -8,7 +10,7 @@ const fs = require('node:fs'),
   path = require('node:path');
 
 /* ---------- lecture ---------- */
-function readWav(file) {
+function readWav(file, byPart = false) {
   const b = fs.readFileSync(file);
   if (b.toString('latin1', 0, 4) !== 'RIFF' || b.toString('latin1', 8, 12) !== 'WAVE') throw Error('WAV attendu : ' + file);
   let at = 12,
@@ -34,19 +36,23 @@ function readWav(file) {
   const float = fmt.tag === 3 || (fmt.tag === 65534 && fmt.bits === 32 && b.readUInt16LE(at - 8 - 16 + 24 + 8) === 3);
   const bytes = fmt.bits / 8,
     n = Math.floor(data.length / bytes / fmt.ch);
-  const ch = Array.from({ length: fmt.ch }, () => new Float32Array(n));
-  for (let i = 0, p = 0; i < n; i++)
-    for (let c = 0; c < fmt.ch; c++, p += bytes)
-      ch[c][i] =
-        bytes === 2
-          ? data.readInt16LE(p) / 32768
-          : bytes === 3
-            ? data.readIntLE(p, 3) / 8388608
-            : float
-              ? data.readFloatLE(p)
-              : data.readInt32LE(p) / 2147483648;
-  if (ch.length === 1) ch.push(ch[0]);
-  return { sr: fmt.sr, ch: ch.slice(0, 2), n };
+  const read = (from, to) => {
+    if (!Number.isInteger(from) || !Number.isInteger(to) || from < 0 || to > n || from > to) throw Error('Plage PCM invalide');
+    const ch = Array.from({ length: fmt.ch }, () => new Float32Array(to-from));
+    for (let i = 0, p = from * fmt.ch * bytes; i < to-from; i++)
+      for (let c = 0; c < fmt.ch; c++, p += bytes)
+        ch[c][i] =
+          bytes === 2
+            ? data.readInt16LE(p) / 32768
+            : bytes === 3
+              ? data.readIntLE(p, 3) / 8388608
+              : float
+                ? data.readFloatLE(p)
+                : data.readInt32LE(p) / 2147483648;
+    if (ch.length === 1) ch.push(ch[0]);
+    return ch.slice(0,2);
+  };
+  return byPart ? {sr:fmt.sr, n, read} : { sr: fmt.sr, ch: read(0,n), n };
 }
 
 /* ---------- filtres ---------- */
@@ -112,6 +118,10 @@ function loudness(ch, sr) {
       ms[j] += s / hop;
     }
   }
+  return levelWindows(ms);
+}
+function levelWindows(ms) {
+  const blocks=ms.length;
   const windowed = n => {
     const out = [];
     let s = 0;
@@ -139,8 +149,8 @@ function loudness(ch, sr) {
   const pct = p => range[Math.min(range.length - 1, Math.max(0, Math.round(p * (range.length - 1))))];
   return {
     integrated,
-    shortMax: short.length ? Math.max(...short.map(lufs)) : -Infinity,
-    momentaryMax: momentary.length ? Math.max(...momentary.map(lufs)) : -Infinity,
+    shortMax: short.length ? short.reduce((m,x)=>Math.max(m,lufs(x)), -Infinity) : -Infinity,
+    momentaryMax: momentary.length ? momentary.reduce((m,x)=>Math.max(m,lufs(x)), -Infinity) : -Infinity,
     lra: range.length > 1 ? pct(0.95) - pct(0.1) : 0,
     short: short.map(lufs)
   };
@@ -510,6 +520,69 @@ function compare(a, b) {
   };
 }
 
+// Conserver seulement les blocs d'énergie et les sommes du programme entier.
+// Une seconde en amont pour rétablir l'état des filtres à chaque lecture.
+// Les spectres, le groove et les distances restent calculés titre par titre.
+function programme(wav, bpm, t0, label, info) {
+  const { n, sr } = wav, hop = Math.round(sr / 10), block = hop * 300;
+  const levels = [], lows = [], bar = 240 / bpm;
+  let left=0, right=0, cross=0, midLow=0, sideLow=0, peak=0, tp=0;
+  let silence=0, maxSilence=0, jumps=0, beforeL=0, beforeR=0;
+  for (let pos=0;pos<n;pos+=block) {
+    const pre=Math.min(pos,sr), count=Math.min(block,n-pos);
+    const channels=wav.read(pos-pre,Math.min(n,pos+count+TP_TAPS));
+    const [l,r]=channels, kl=kWeight(l,sr), kr=kWeight(r,sr);
+    const mid=new Float32Array(l.length), side=new Float32Array(l.length);
+    for(let j=0;j<l.length;j++) {
+      mid[j]=(l[j]+r[j])*0.5;
+      side[j]=(l[j]-r[j])*0.5;
+    }
+    const low=twice(twice(mid,pass('high',30,sr)),pass('low',120,sr));
+    const width=twice(side,pass('low',120,sr));
+    const p=peaks(channels.map(ch=>ch.subarray(Math.max(0,pre-TP_TAPS))));
+    peak=Math.max(peak,p.sample);
+    tp=Math.max(tp,p.truePeak);
+    let power=0;
+    for(let j=pre;j<pre+count;j++) {
+      const i=pos+j-pre, a=l[j], b=r[j];
+      if(!Number.isFinite(a+b)) throw Error('PCM non fini');
+      left+=a*a; right+=b*b; cross+=a*b;
+      midLow+=low[j]*low[j]; sideLow+=width[j]*width[j];
+      if(i>0 && (Math.abs(a-beforeL)>.55 || Math.abs(b-beforeR)>.55)) jumps++;
+      beforeL=a; beforeR=b;
+      silence=i>=sr && i<n-sr && Math.abs(a)<.0003 && Math.abs(b)<.0003?silence+1:0;
+      maxSilence=Math.max(maxSilence,silence);
+      power+=kl[j]*kl[j]+kr[j]*kr[j];
+      if((i+1)%hop===0) {levels.push(power/hop);power=0;}
+      const k=Math.floor((i/sr-t0)/bar);
+      if(k>=0) lows[k]=(lows[k]||0)+low[j]*low[j]/(bar*sr);
+    }
+  }
+  const L=levelWindows(levels);
+  const rms=Math.sqrt((left+right)/(2*n));
+  const around=(start,end)=> {
+    const a=Math.max(0,Math.round((t0+bar*start)*sr/hop));
+    const b=Math.min(levels.length,Math.round((t0+bar*end)*sr/hop));
+    const values=levels.slice(a,b);
+    return values.length?round(-.691+db(values.reduce((s,x)=>s+x,0)/values.length),2):null;
+  };
+  const relais=[];
+  for (const title of (info.titres??[])) {
+    const at=title.debut, end=at+title.recouvrement;
+    if(!title.recouvrement || end+8>info.mesures) continue;
+    const a=around(at-8,at), b=around(at,end), c=around(end,end+8);
+    const low=lows.slice(at,end).map(db);
+    relais.push({serie:title.serie,debut:at,duree:title.recouvrement,avant:a,pendant:b,apres:c,
+      ecart:round(b-(a+c)*.5,2),graveMin:round(Math.min(...low),2),graveMax:round(Math.max(...low),2)});
+  }
+  return {extrait:label,secondes:round(n/sr,2),lufs:round(L.integrated,2),lufsCourtMax:round(L.shortMax,2),
+    lufsMomentMax:round(L.momentaryMax,2),lra:round(L.lra,2),creteEchantillon:round(amp(peak),2),
+    creteVraie:round(amp(tp),2),rms:round(amp(rms),2),facteurCrete:round(amp(peak)-amp(rms),2),
+    plr:round(amp(tp)-L.integrated,2),correlation:round(cross/Math.sqrt(Math.max(1e-20,left*right)),4),
+    perteMono:round(db((left+right+2*cross)/Math.max(1e-20,2*(left+right))),2),
+    graveLateral:round(db(sideLow/Math.max(1e-20,midLow)),1),sauts:jumps,silenceMax:round(maxSilence/sr,4),relais};
+}
+
 function main() {
   const args = process.argv.slice(2),
     files = [],
@@ -517,18 +590,19 @@ function main() {
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--json') opt.json = args[++i];
     else if (args[i] === '--titres') opt.titres = true;
+    else if (args[i] === '--long') opt.long = true;
     else files.push(args[i]);
   }
-  if (!files.length) throw Error('Usage : node outils/mesure.cjs rendu.wav [autre.wav …] [--json mesures.json] [--titres]');
+  if (!files.length) throw Error('Usage : node outils/mesure.cjs rendu.wav [autre.wav …] [--json mesures.json] [--titres] [--long]');
   const result = [];
   for (const file of files) {
-    const wav = readWav(file);
+    const wav = readWav(file, opt.long);
     const side = file.replace(/\.wav$/i, '.json');
     const info = fs.existsSync(side) ? JSON.parse(fs.readFileSync(side, 'utf8')) : {};
     const bpm = info.bpm ?? 124,
       t0 = info.seconde0 ?? 0,
       bar = 240 / bpm;
-    const whole = analyse(wav.ch, wav.sr, bpm, t0, path.basename(file));
+    const whole = opt.long ? programme(wav,bpm,t0,path.basename(file),info) : analyse(wav.ch, wav.sr, bpm, t0, path.basename(file));
     const entry = { fichier: path.basename(file), bpm, ensemble: whole, titres: [] };
     if (opt.titres && info.titres?.length) {
       // Cœur de chaque titre : après son recouvrement d'entrée, avant celui du suivant.
@@ -539,7 +613,7 @@ function main() {
         if (to - from < 16) continue;
         const a = Math.round((t0 + from * bar) * wav.sr),
           b = Math.min(wav.n, Math.round((t0 + to * bar) * wav.sr));
-        const part = analyse([wav.ch[0].subarray(a, b), wav.ch[1].subarray(a, b)], wav.sr, bpm, 0, t.titre + ' · ' + t.graine);
+        const part = analyse(opt.long ? wav.read(a,b) : wav.ch.map(c=>c.subarray(a,b)), wav.sr, bpm, 0, t.titre + ' · ' + t.graine);
         entry.titres.push({ ...t, mesures: [from, to], ...part });
       }
       const pairs = [];
@@ -559,9 +633,9 @@ function main() {
   ];
   for (const e of result) {
     console.log('\n' + e.fichier + ' · ' + e.ensemble.secondes + ' s');
-    console.log(keys.map(k => k + ' ' + e.ensemble[k]).join(' · '));
-    console.log('bandes ' + BANDS.map(([n]) => n + ' ' + e.ensemble.bandes[n]).join(' · '));
-    console.log('largeurs ' + BANDS.map(([n]) => n + ' ' + e.ensemble.largeurs[n]).join(' · '));
+    console.log(keys.filter(k=>k in e.ensemble).map(k => k + ' ' + e.ensemble[k]).join(' · '));
+    if (e.ensemble.bandes) console.log('bandes ' + BANDS.map(([n]) => n + ' ' + e.ensemble.bandes[n]).join(' · '));
+    if (e.ensemble.largeurs) console.log('largeurs ' + BANDS.map(([n]) => n + ' ' + e.ensemble.largeurs[n]).join(' · '));
     for (const t of e.titres)
       console.log(
         '  ' + t.extrait.padEnd(18) + ' LUFS ' + t.lufs + ' · crête ' + t.creteVraie + ' · PLR ' + t.plr + ' · pente ' + t.pente +

@@ -42,7 +42,7 @@ async function main() {
       }
       check(filters.size>1,'filtre statique');
       const families = new Set(), gestures = new Set();
-      let shells = 0, replies = 0, drums = 0, failures = 0, maxGuide=0;
+      let shells = 0, replies = 0, drums = 0, syllables = 0, failures = 0, maxGuide=0;
       for(let seed=1;seed<=512;seed++){
         const id = roCraft.identity(seed);
         const recipe = setRecipe({bpm:124,length:128},{style:'roDub',seed,root:keysList[seed%12],energy:4,mode:id.mode,swing:id.swing});
@@ -57,6 +57,17 @@ async function main() {
           const notes=row.map(d=>48+pc(recipe.root)+scalePitch(SC[recipe.mode],d));
           check(notes[0]>=51 && notes[2]<=73 && notes[1]-notes[0]>=3 && notes[2]-notes[1]>=2,'accord serré '+seed);
           shells++;
+        }
+        if(id.sign==='voix' && id.lead==='vox') {
+          const P=compile(phraseCode(recipe,6)), lane=P.v[5];
+          for(let k=0;k<8;k++) {
+            const sung=cyc(lane,P,k);
+            if(sung.length!==2) continue;
+            const [a,b]=sung.map(h=>midi(h.v,P,lane,Math.round(lane.p.oct(k+h.b))));
+            check(Math.abs(b-a)<=3 && b!==a,'saut de registre vocal '+seed+' '+a+'/'+b);
+            check(sung.every(h=>Math.abs(lane.p.bend(k+h.b))<.32),'inflexion excessive');
+            syllables++;
+          }
         }
         if(!['reponse','tambours'].includes(id.sign)) continue;
         const P=compile(phraseCode(recipe,6));
@@ -91,7 +102,8 @@ async function main() {
       }
       check(misses.length===0 && counts['10']===counts['01'], 'relais de basse '+JSON.stringify(misses));
       check(['dub','long','filter','swap'].every(k=>all['128/'+k]) && !all['64/dub'], 'durées');
-      return {shells,failures,replies,drums,maxGuide,all,counts};
+      check(syllables>10,'paires vocales insuffisantes');
+      return {shells,failures,replies,drums,syllables,maxGuide,all,counts};
     });
     assert.deepEqual(errors, []);
     console.log(JSON.stringify(result));

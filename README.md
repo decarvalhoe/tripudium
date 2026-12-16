@@ -244,6 +244,7 @@ Les tests demandent Node.js 22 et Chrome. [Vérifier Tripudium](docs/verificatio
 | [Mixage et master](docs/mix-master.md) | Préécoute, relais de basse, profils Pur, Live et Club, bancs de mesure |
 | [București](docs/rominimal.md) · [Peak time](docs/peaktime.md) | Recherche, mesures et limites des deux niches de fond |
 | [Techno et psytrance](docs/techno-psytrance.md) · [Scènes de ville](NICHES.md) | Les règles de chaque niche et leurs sources |
+| [Nuit à Bucarest](docs/nuit-bucuresti.md) | Séquences du set, comparaison à l’écoute, relais, mesure du temps réel et reprise manuelle |
 | [Bibliothèque du live](docs/atelier-bucuresti.md) | Deconstruct Lab, techniques de production, sources et banc d’écoute pour Bucarest |
 | [Atelier des 45 niches](docs/atelier.md) | La méthode pour en ajouter une |
 | [Vérifier Tripudium](docs/verification.md) | Les tests et les outils de mesure |

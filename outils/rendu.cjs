@@ -34,10 +34,14 @@ async function main() {
     const page = await browser.newPage({ viewport: { width: 1366, height: 768 } }),
       errors = [];
     page.on('pageerror', e => errors.push(e.message));
+    await page.route(/^https?:/, r => r.abort());
+    page.on('console', msg => { if (msg.text().startsWith('Rendu · ')) console.log(msg.text()); });
     page.setDefaultTimeout(30000);
     await page.goto(pathToFileURL(page0).href);
     await page.evaluate(() => studioTones.ready);
-    const dest = page.waitForEvent('download', { timeout: 3600000 });
+    const dest = page.waitForEvent('download', { timeout: 0 });
+    // Un échec de la page rejette également la promesse de téléchargement.
+    dest.catch(() => {});
     const started = Date.now();
     const report = await page.evaluate(async o => {
       // Même graine pour le bruit et la réponse de salle : deux rendus d'une même version sont identiques.
@@ -73,7 +77,8 @@ async function main() {
               balance: +e.level.toFixed(2),
               pistes: e.tilt?.map(v => +v.toFixed(2)) ?? null,
               audition: memo?.audition ?? null,
-              empreinte: memo?.print ?? null
+              empreinte: memo?.print ?? null,
+              sequence: memo?.arc ?? null
             });
           if (!titles.has(e.serial))
             titles.set(e.serial, {
@@ -101,6 +106,7 @@ async function main() {
       const steps = Math.ceil(end / 0.09);
       let done;
       for (let i = 0; i < steps; i++) {
+        if (i && i % 4000 === 0) console.log('Rendu · ' + Math.round(100 * i / steps) + ' %');
         schedule();
         await heard();
         note();
@@ -119,7 +125,26 @@ async function main() {
         if (!Number.isFinite(v)) throw Error('PCM invalide');
         if (v > peak) peak = v;
       }
-      download(pcmWave(buf), 'rendu.wav');
+      // Par tranches pour une session de plusieurs heures. Un seul contexte, sans
+      // redémarrer les effets, le master ni la phase aux limites de fichiers.
+      const frames = 120 * sr;
+      if (buf.length > frames) {
+        if (buf.length * 4 + 36 >= 2 ** 32) throw Error('Fichier trop long pour RIFF');
+        const parts = [];
+        for (let start = 0; start < buf.length; start += frames) {
+          const length = Math.min(frames, buf.length - start);
+          const part = pcmWave({ length, sampleRate: sr, getChannelData: i => buf.getChannelData(i).subarray(start, start + length) });
+          if (!start) {
+            const header = await part.slice(0, 44).arrayBuffer();
+            const view = new DataView(header);
+            view.setUint32(4, 36 + buf.length * 4, true);
+            view.setUint32(40, buf.length * 4, true);
+            parts.push(header);
+          }
+          parts.push(part.slice(44));
+        }
+        download(new Blob(parts, { type: 'audio/wav' }), 'rendu.wav');
+      } else download(pcmWave(buf), 'rendu.wav');
       return {
         niche: o.niche,
         graine: o.graine,

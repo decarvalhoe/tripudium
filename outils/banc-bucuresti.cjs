@@ -1,4 +1,4 @@
-// node outils/banc-bucuresti.cjs dossier [index.html] [--extraits]
+// node outils/banc-bucuresti.cjs dossier [index.html] [--extraits] [--lemn]
 // Chrome hors ligne. Le plan ne déclenche pas d’audition. Chaque extrait l’attend explicitement.
 'use strict';
 const fs = require('node:fs');
@@ -60,11 +60,22 @@ function inspect() {
     oddHatMs: stats(lags), planningMs: stats(steps), phrases: steps.length, titles };
 }
 
-async function excerpt(seed) {
+async function excerpt({seed, lemn}) {
   const roll = seeded(seed);
   Math.random = () => roll(16777216) / 16777216;
   const run = liveLab.create('roDub', 128, seed, 'story'), entry = run.entries[0];
-  await entry.check;
+  if(lemn) {
+    // Isoler la même phrase vocale même si le directeur choisit un autre
+    // sixième disque. Le premier emplacement n'entre pas dans le concours.
+    const r=entry.recipe;
+    Object.assign(r,{seed,root:'e',mode:'phrygian',swing:roCraft.identity(seed).swing,energy:3,
+      hook:[6,null,null,null,8,null,null,null],chords:[0,0,3,3]});
+    entry.subject=[0,null,null,-1,null,null,null,1];
+    const h=await hearTitle(r,'story');
+    if(!h.print) throw Error('Préécoute de Lemn indisponible');
+    entry.level=h.trim;
+    entry.tilt=h.tilt;
+  } else await entry.check;
   const r = entry.recipe, rate = 44100, bar = 240 / r.bpm, t0 = .04;
   const x = new OfflineAudioContext(2, Math.ceil(rate * (8 * bar + .42)), rate);
   const u = mk(x, r.seed);
@@ -118,8 +129,8 @@ function normalise(raw, info) {
 }
 
 async function main() {
-  const [dir, pageFile] = process.argv.slice(2).filter(arg=>arg !== '--extraits');
-  if (!dir) throw Error('node outils/banc-bucuresti.cjs dossier [index.html] [--extraits]');
+  const [dir, pageFile] = process.argv.slice(2).filter(arg=>!['--extraits','--lemn'].includes(arg));
+  if (!dir) throw Error('node outils/banc-bucuresti.cjs dossier [index.html] [--extraits] [--lemn]');
   fs.mkdirSync(dir,{recursive:true});
   const write = (name, value) => fs.writeFileSync(path.join(dir,name),JSON.stringify(value,null,2)+'\n');
   const browser = await chromium.launch({channel:'chrome',headless:true,args:['--mute-audio','--enable-unsafe-swiftshader']});
@@ -134,9 +145,11 @@ async function main() {
     write('analyse.json',data);
     const { titles, ...summary } = data;
     console.log(JSON.stringify(summary));
-    if (process.argv.includes('--extraits')) for (const seed of cases) {
+    const wanted=process.argv.includes('--extraits')?cases.slice():[];
+    if(process.argv.includes('--lemn')) wanted.push(959141);
+    for (const seed of wanted) {
       const [dl, info] = await Promise.all([
-        page.waitForEvent('download',{timeout:150000}), page.evaluate(excerpt,seed)
+        page.waitForEvent('download',{timeout:150000}), page.evaluate(excerpt,{seed,lemn:seed===959141})
       ]);
       const wav = normalise(fs.readFileSync(await dl.path()),info);
       fs.writeFileSync(path.join(dir,seed+'.wav'),wav);
