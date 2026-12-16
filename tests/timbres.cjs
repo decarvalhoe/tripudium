@@ -42,6 +42,10 @@ async function main() {
       ok(!compile(orchestration.override(edit, { dub2: '' })).v[0].sound, 'original');
       const names = Object.keys(studioTones.names),
         rate = 48000;
+      for (const id of ['cuivre', 'ceramique']) {
+        ok(names.includes(id) && studioTones.options('ping').includes(id), 'instrument ' + id);
+        ok(TIMBRES[id]?.length === 4 && TIMBRES[id].every(Number.isFinite), 'profil ' + id);
+      }
       const ctx = new OfflineAudioContext(2, rate * names.length, rate),
         u = mk(ctx, 2048);
       u.vol.gain.value = 0.75;
@@ -81,7 +85,7 @@ async function main() {
     });
     console.log(audio);
     assert.equal(audio.samples, 24);
-    assert.equal(audio.sounds, 97);
+    assert.equal(audio.sounds, 99);
     // A transposed chord or a change of velocity does not count as a new rhythm.
     const variety = await p.evaluate(() => {
       const run = liveLab.create('roDub', 128, 18437, 'story'),
