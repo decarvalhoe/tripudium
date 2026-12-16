@@ -45,7 +45,10 @@ class BridgeTests(unittest.TestCase):
         # Every slot for a note is empty, not 32 new kicks.
         self.assertEqual(bridge.validate_frame(dict(frame))["objs"], [0, 0, 0, 1] * 32)
         self.assertEqual(bridge.validate_frame({**frame, "mode": 13})["mode"], 13)
-        for wrong in (dict(hits=[0] * 4), dict(lanes=[0] * 4), dict(objs=[0] * 96), dict(mode=14)):
+        # An older page does not mention the flash guard: it is on.
+        older = {k: v for k, v in frame.items() if k != "guard"}
+        self.assertIs(bridge.validate_frame(older)["guard"], True)
+        for wrong in (dict(guard=1), dict(hits=[0] * 4), dict(lanes=[0] * 4), dict(objs=[0] * 96), dict(mode=14)):
             with self.subTest(wrong=wrong), self.assertRaises(ValueError):
                 bridge.validate_frame({**frame, **wrong})
 

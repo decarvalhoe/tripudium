@@ -7848,6 +7848,8 @@ body:has(#firstMix:not([hidden])) .tourTarget {
    <div class="row"><button id="inputStart">Activer l’entrée</button><meter id="inputLevel" min="0" max="1" value="0" aria-label="Niveau de l’entrée"></meter></div>
    <p id="inputState" role="status">Source actuelle · synthétiseur interne</p>
   </details>
+  <label>Limiter les flashs<input type="checkbox" id="flashGuard" checked></label>
+  <p>Floute les zones qui scintillent plus vite que le rythme. Réduit un risque pour les personnes photosensibles, sans le supprimer.</p>
   <div class="actions"><button id="soft">Mouvement réduit</button><button id="normal">Par défaut</button><button class="go" data-close>Terminé</button></div>
  </div>
 </dialog>
@@ -21062,6 +21064,9 @@ uniform vec4 hits[24];
 uniform vec4 lanes[16];
 // One object per note: family + strength, place in the bar, pitch, age. An age of 1 is an empty slot.
 uniform vec4 objs[32];
+// The frame already shown, with the flicker of each pixel in its alpha. Guard is on/off and seconds elapsed.
+uniform sampler2D before;
+uniform vec2 guard;
 #define TAU 6.2831853
 float peg(float mask,float k){return mod(floor(mask/exp2(k)+.0005),2.);}
 mat2 rot(float t){float s=sin(t),c=cos(t);return mat2(c,-s,s,c);}
@@ -21477,6 +21482,25 @@ vec3 paintCode(vec2 st,vec3 c){
  c+=colA*h*(.26+.9*g)*fade;
  return c;
 }
+const vec3 LUMA=vec3(.2126,.7152,.0722);
+vec3 linear(vec3 c){return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(.04045,c));}
+vec3 encode(vec3 c){return mix(c*12.92,1.055*pow(max(c,0.),vec3(1./2.4))-.055,step(.0031308,c));}
+// Motion blur where the picture flickers, and nowhere else. Each pixel measures how far its luminance
+// travels, over about a third of a second. A kick at 130 BPM travels little and stays sharp. Lines that sweep
+// past several times a second travel a lot: they melt into their own average, so they no longer flash.
+// Alpha packs that travel and the last luminance asked for into 24 exact bits.
+vec4 steady(vec3 c){
+ if(guard.x<.5)return vec4(c,1.);
+ vec4 old=texelFetch(before,ivec2(gl_FragCoord.xy),0);
+ vec3 now=linear(c);
+ float L=dot(now,LUMA),travel=0.;
+ if(old.a>1.){
+  travel=floor(old.a/4096.)/1023.*exp(-guard.y/.35)+abs(L-mod(old.a,4096.)/4094.)*.25;
+  float blur=.2*smoothstep(.4,1.6,travel*4.);
+  if(blur>.001)c=encode(mix(linear(old.rgb),now,1.-exp(-guard.y/blur)));
+ }
+ return vec4(c,2.+floor(L*4092.+.5)+4096.*floor(min(travel,1.)*1023.+.5));
+}
 void main(){
  frag=vec4(0.,0.,0.,1.);
  if(black)return;
@@ -21502,7 +21526,7 @@ void main(){
  vec4 pos=vec4(loc,1.-loc);
  vec4 m=mix(vec4(1.),smoothstep(vec4(0.),max(edges,vec4(.00001)),pos),step(vec4(.0001),edges));
  c=clamp(c,0.,1.)*pow(m.x*m.y*m.z*m.w,1./gammaV);
- frag=vec4(c,1.);
+ frag=steady(c);
 }`;
 const VERT = `#version 300 es
 out vec2 uv;
@@ -21780,6 +21804,11 @@ function codeState(now) {
 }
 const codeFocus = { x: 0.5, y: 0.5, t: 0 };
 let codeLook = { style: 'auto', amount: 0.6 };
+let flashGuard = true;
+$('flashGuard').onchange = e => {
+  flashGuard = e.target.checked;
+  saveSoon();
+};
 function labelTexture(id, grid, ratio) {
   const el = document.createElement('canvas');
   el.width = 1920;
@@ -21979,6 +22008,7 @@ function outputState(now, grid, monitorId, thumb = null, override = null) {
     lanes: !READS_SCORE.has(S.mode) && (thumb || !READS_SCORE.has(prior.mode)) ? noLanes : thumb ? scoreLanes.still(132.2) : scoreLanes.read(now),
     objs: noteData(thumb ? NOTE_STILL : notesOn, now),
     black: !thumb && !override && blackout,
+    guard: !thumb && !grid && !sharedGrid && flashGuard,
     T: thumb?.t ?? phase,
     light: thumb ? 1 : fx.light,
     detail: thumb ? 0.74 : fx.detail,
@@ -22014,11 +22044,18 @@ function createRenderer(cv, id = '') {
     loc = {},
     cacheKey = '',
     textureKey = '',
-    tex;
+    tex,
+    // Two float frames, read and written in turn by the flash guard.
+    past = null,
+    pastAt = 0,
+    floats;
   const uniform = k => (loc[k] ??= gl.getUniformLocation(pr, k));
   function setup() {
     loc = {};
     cacheKey = textureKey = '';
+    past = null;
+    // Without float targets the picture is drawn as it is.
+    floats = gl.getExtension('EXT_color_buffer_float');
     pr = gl.createProgram();
     for (const [type, src] of [
       [gl.VERTEX_SHADER, VERT],
@@ -22042,6 +22079,27 @@ function createRenderer(cv, id = '') {
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
   }
   setup();
+  function frames(w, h) {
+    if (past?.w === w && past.h === h) return past;
+    past?.both.forEach(f => (gl.deleteTexture(f.tex), gl.deleteFramebuffer(f.fbo)));
+    gl.activeTexture(gl.TEXTURE1);
+    const both = [0, 1].map(() => {
+      const t = gl.createTexture(),
+        fbo = gl.createFramebuffer();
+      gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA32F, w, h);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+      gl.clearColor(0, 0, 0, 1);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      return { tex: t, fbo };
+    });
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    return (past = { w, h, both, i: 0 });
+  }
   cv.addEventListener('webglcontextlost', e => {
     e.preventDefault();
     say('Sortie ' + (id || 'aperçu') + ' · contexte vidéo perdu', true);
@@ -22097,7 +22155,24 @@ function createRenderer(cv, id = '') {
     gl.uniform4fv(uniform('lanes[0]'), state.lanes);
     if (state.objs) gl.uniform4fv(uniform('objs[0]'), state.objs);
     for (const k of ['amp', 'colA', 'colB', 'oldA', 'oldB']) gl.uniform3fv(uniform(k), state[k]);
+    gl.uniform1i(uniform('before'), 1);
+    const steady = !!state.guard && !!floats;
+    gl.uniform2f(uniform('guard'), steady ? 1 : 0, Math.min(0.1, Math.max(0, (now - pastAt) / 1000)));
+    pastAt = now;
+    if (!steady) return gl.drawArrays(gl.TRIANGLES, 0, 3);
+    const F = frames(cv.width, cv.height),
+      from = F.both[F.i],
+      to = F.both[(F.i ^= 1)];
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, from.tex);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, to.fbo);
+    if (w !== F.w || h !== F.h) gl.clear(gl.COLOR_BUFFER_BIT);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.bindFramebuffer(gl.READ_FRAMEBUFFER, to.fbo);
+    gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, null);
+    gl.blitFramebuffer(0, 0, F.w, F.h, 0, 0, F.w, F.h, gl.COLOR_BUFFER_BIT, gl.NEAREST);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   };
 }
 // Lightweight monitor for machines without WebGL2. Never send uncalibrated video to an output.
@@ -23680,6 +23755,7 @@ function snapshot() {
     rate,
     overlay,
     codeLook: { ...codeLook },
+    flashGuard,
     repl: { ...repl },
     aspect,
     outputs,
@@ -23797,6 +23873,7 @@ function validate(s) {
   }
   assert(s.bindings && typeof s.bindings === 'object' && !Array.isArray(s.bindings), 'MIDI');
   for (const [k, v] of Object.entries(s.bindings)) assert(/^\d+\/(Note|CC)\/\d+$/.test(k) && actions.has(v), 'MIDI');
+  if (s.flashGuard !== undefined) assert(typeof s.flashGuard === 'boolean', 'limite des flashs');
   if (s.codeLook !== undefined)
     assert(s.codeLook && ['auto', 'non', ...Object.keys(TEXTS)].includes(s.codeLook.style) && num(s.codeLook.amount, 0, 1), 'code à l’image');
   if (s.repl !== undefined) assert(checkRepl(s.repl), 'affichage du code');
@@ -23819,6 +23896,8 @@ function restore(s) {
   rate = s.rate;
   overlay = s.overlay;
   codeLook = { style: 'auto', amount: 0.6, ...s.codeLook };
+  // A session from before the guard gets it.
+  $('flashGuard').checked = flashGuard = s.flashGuard ?? true;
   repl = { ...REPL, ...s.repl };
   aspect = s.aspect;
   outputs = s.outputs;

@@ -556,6 +556,7 @@ Le second nombre règle l’intensité, fixe ou balayée. **Réglages VJ → Tra
 - Le **cadenas** maintient le visuel et ses paramètres pendant les changements de scène. Les commandes VJ manuelles restent disponibles.
 - **Réglages** ajuste la durée du fondu en temps musicaux, la vitesse, le détail, la luminosité, la réaction au son et la cadence maximale. L’option d’affichage du code projette le programme validé, limité aux 48 premières lignes. Le brouillon reste en régie.
 - Pour accompagner un autre musicien, ouvre **Réglages → Réagir à une source audio externe**. Sélectionne l’entrée de l’interface et autorise-la. Le signal pilote les visuels sans être renvoyé aux enceintes ni à REC. Pour arrêter cette analyse, clique sur **Déconnecter** ou **Entrée VJ ×**. Le tempo de référence reste celui de Tripudium.
+- **Limiter les flashs** est actif par défaut dans **Réglages**. Les zones qui scintillent plus vite que le rythme deviennent un flou de mouvement, et les images calmes restent nettes. La limite s'applique à la page, au relais et au pont Windows. Elle réduit un risque pour les personnes photosensibles, sans le supprimer : elle ne couvre ni les projecteurs et stroboscopes de la salle, ni les effets ajoutés dans un autre logiciel. Relance le pont après la mise à jour.
 - Certains motifs sont très contrastés. Pour une image plus calme, sélectionne **Mouvement réduit**. Vérifie la luminosité et les changements de scène sur le dispositif réel avant l’ouverture au public.
 
 ## Installer la diffusion

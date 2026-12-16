@@ -100,7 +100,7 @@
    "vague": 2,
    "titre": "Garde-fou contre les flashs",
    "effort": "moyen",
-   "etat": "partiel",
+   "etat": "fait",
    "pourquoi": "À placer avant toute nouvelle image percussive. À un coup par temps, 188 BPM donne 3,1 impulsions par seconde et 212 BPM en donne 3,5, au-dessus du repère de trois. La luminance et la surface restent à mesurer.",
    "faire": "Limiter la vitesse de variation de lumière en sortie et prévenir en régie.",
    "critere": "Une séquence à 212 BPM rendue hors écran reste sous les seuils mesurés.",
@@ -114,7 +114,8 @@
    "risque": "Réduit un risque, ne certifie pas une salle ni des stroboscopes externes.",
    "sources": [
     "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html"
-   ]
+   ],
+   "realise": "flou de mouvement par pixel (steady), réglage Limiter les flashs, tests/flashs.cjs, 2026-12-16"
   },
   {
    "id": "I2",

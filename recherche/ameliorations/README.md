@@ -43,7 +43,7 @@ Effort : petit = un endroit de `index.html` ; moyen = plusieurs, ou plusieurs re
 
 | N° | Amélioration | Effort | Aujourd'hui |
 | --- | --- | --- | --- |
-| I1 | Garde-fou contre les flashs, avant les nouvelles images | moyen | partiel, mesuré pour Objets |
+| I1 | Garde-fou contre les flashs, avant les nouvelles images | moyen | fait, `tests/flashs.cjs` |
 | I2 | **Une note, un objet** | moyen | fait, `visu objets` |
 | I3 | Dispositions : grille, cercle, spirale, hexagones | moyen | absent |
 | I4 | Couleurs par rôle musical | petit | partiel, deux couleurs |
@@ -80,7 +80,9 @@ Trois chemins dessinent l'image : la page et ses sorties, le relais `src/regie.c
 - le nouveau mode s'ajoute à la fin de `VIS`, car le numéro d'une scène sert au shader, à l'OSC et au MIDI ;
 - le pont valide ses données et refuse un mode inconnu : page et pont changent ensemble.
 
-C'est en place depuis le 16 décembre 2026. `tests/objets.cjs` mesure les flashs à 212 BPM, avec toutes les voix et un niveau audio simulé. La mesure donne la part du tiers d'écran le plus touché qui dépasse trois flashs par seconde, pour un repère à 25 % : Objets 5 % au plus, Flux 53 %, Ondes 30 %, Orbite 27 %, les autres sous 14 %. Les images existantes n'ont été mesurées qu'avec la palette blanche. Leurs lignes fines bougent vite et la mesure peut surestimer l'effet réel, mais Flux est à traiter en premier dans I1.
+C'est en place depuis le 16 décembre 2026.
+
+La limite des flashs (I1) l'est aussi. `tests/flashs.cjs` mesure toutes les images à 212 BPM, avec toutes les voix et un niveau audio simulé. La mesure donne la part du tiers d'écran le plus touché qui dépasse trois flashs par seconde, pour un repère à 25 %. En palette blanche, Flux passe de 67 à 6 %, Phare de 48 à 16 %, Rebond de 47 à 7 %, Ondes de 33 à 5 %, Tunnel de 31 à 11 % et Orbite de 28 à 2 %. Le traitement de texte `zoom` est le plus proche du repère, à 21 %. La cause était surtout le défilement des lignes fines, plus que le kick. Le rouge saturé n'est pas mesuré.
 
 Les traînées (S2) demandent une mémoire d'image dans les trois rendus. Elles viennent donc après.
 

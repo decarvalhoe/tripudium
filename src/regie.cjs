@@ -35,7 +35,7 @@ function validate({ signal: s, view: v }) {
   v.lanes ??= Array(LANES).fill(0);
   if (
     Object.keys(s).length !== Object.keys(scalars).length ||
-    Object.keys(v).filter(k => !(k in lists)).length !== fields.length + channels.length + 1
+    Object.keys(v).filter(k => !(k in lists) && k !== 'guard').length !== fields.length + channels.length + 1
   )
     throw Error();
   for (const [k, max] of Object.entries(scalars))
@@ -49,6 +49,7 @@ function validate({ signal: s, view: v }) {
   for (const [k, size] of Object.entries(lists))
     if (k in v && (!Array.isArray(v[k]) || v[k].length !== size || !v[k].every(n => Number.isFinite(n) && Math.abs(n) < 64)))
       throw Error(k);
+  if ('guard' in v && typeof v.guard !== 'boolean') throw Error('guard');
   if (!s.running || s.mode === 7) s.black = 1;
   return { signal: s, view: v };
 }

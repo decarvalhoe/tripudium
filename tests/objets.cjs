@@ -1,4 +1,4 @@
-// One note, one object: families, eviction, pure rendering, flashes. node tests/objets.cjs [index.html] [captures]
+// One note, one object: families, eviction, pure rendering. Flashes are measured in flashs.cjs. node tests/objets.cjs [index.html] [captures]
 const { chromium } = require('playwright-core'),
   assert = require('node:assert/strict');
 const { pathToFileURL } = require('node:url'),
@@ -77,6 +77,8 @@ const { pathToFileURL } = require('node:url'),
       vis.mode = prior.mode = 'objets';
       fadeMs = 0;
       energy.kick = energy.bass = energy.mid = energy.high = 0;
+      // The guard remembers the frame before. The picture itself does not.
+      flashGuard = false;
       const P = compile('bpm 120\nscale a minor\nkick "x"\nbass "~ 0"\nlead "~ ~ 4 ~"'),
         fill = at => {
           notesOn = P.v.map(V => {
@@ -98,69 +100,6 @@ const { pathToFileURL } = require('node:url'),
     });
     assert.equal(pure[0], 0, 'no memory between frames');
     assert(pure[1] > 0.3 && pure[2] > 0.3, 'objects are visible ' + pure);
-    // Flashes at 212 BPM, worst voices together. Relative luminance, opposing changes of 10 % with the
-    // darker side under 0.8. The area counts signs that flash together, within a tenth of a second, over any
-    // third of the screen: a quarter at most beyond three a second (WCAG 2.3.1).
-    const flashes = await page.evaluate(() => {
-      const W = 320, H = 180, fps = 30, cv = document.createElement('canvas'), draw = createRenderer(cv, ''),
-        g = new OffscreenCanvas(W, H).getContext('2d', { willReadFrequently: true }),
-        lin = v => ((v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
-      const P = compile('bpm 212\nscale f locrian\nkick "x*4"\nsnare "~ x ~ x"\nhat "x*16"\nbass "0*8"\nstab "[0,2,4]*2"\nlead "0 4 7 9 4 7 2 5"');
-      const all = score(P, 4);
-      const worst = {};
-      for (const [mode, pal] of [...Object.keys(PAL).map(p => ['objets', p]), ...SHOWN.filter(v => v !== 'objets').map(v => [v, 'blanc'])]) {
-        vis.mode = prior.mode = mode;
-        vis.pal = prior.pal = pal;
-        const frames = [];
-        for (let i = 0; i < 3 * fps; i++) {
-          const s = i / fps;
-          notesOn = placed(P, all, s);
-          energy.kick = Math.exp(-8 * (s % (60 / P.bpm)));
-          energy.bass = energy.mid = energy.high = 0.6;
-          phase = s;
-          draw(s * 1000, W, H, plain);
-          g.drawImage(cv, 0, 0);
-          const d = g.getImageData(0, 0, W, H).data;
-          frames.push(Float32Array.from({ length: W * H }, (_, k) => 0.2126 * lin(d[k * 4]) + 0.7152 * lin(d[k * 4 + 1]) + 0.0722 * lin(d[k * 4 + 2])));
-        }
-        // together[i]: pixels past three flashes a second that turn the same way around frame i.
-        const together = [1, -1].map(() => frames.map(() => new Uint8Array(W * H)));
-        for (let k = 0; k < W * H; k++) {
-          let lo = frames[0][k], hi = lo, dir = 0;
-          const turns = [];
-          const turn = (i, way) => {
-            turns.push(i);
-            // Seven turns are more than three pairs.
-            if (turns.length > 6 && i - turns.at(-7) <= fps)
-              for (let j = Math.max(0, i - 2); j <= i; j++) together[way][j][k] = 1;
-          };
-          frames.forEach((f, i) => {
-            const v = f[k];
-            if (dir >= 0 && v > hi) hi = v;
-            if (dir <= 0 && v < lo) lo = v;
-            if (dir >= 0 && hi - v >= 0.1 && v < 0.8) { turn(i, 0); dir = -1; lo = v; }
-            else if (dir <= 0 && v - lo >= 0.1 && lo < 0.8) { turn(i, 1); dir = 1; hi = v; }
-          });
-        }
-        let top = 0;
-        const w = Math.floor(W / 3), h = H / 3;
-        for (const set of together) for (const bad of set) {
-          if (!bad.some(Boolean)) continue;
-          for (let y = 0; y + h <= H; y += 15) for (let x = 0; x + w <= W; x += 18) {
-            let n = 0;
-            for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) n += bad[(y + j) * W + x + i];
-            top = Math.max(top, n / (w * h));
-          }
-        }
-        worst[mode + ' ' + pal] = +top.toFixed(3);
-      }
-      notesOn = [];
-      vis.pal = prior.pal = 'lime';
-      vis.mode = prior.mode = 'objets';
-      return worst;
-    });
-    console.log('Flashs à 212 BPM, part du tiers d’écran le plus touché', flashes);
-    assert(Object.entries(flashes).every(([k, v]) => !k.startsWith('objets') || v < 0.25), 'flash area');
     // Live: the score sends its notes, and Stop clears them.
     await page.evaluate(() => {
       switchBoard(1);
@@ -196,7 +135,7 @@ const { pathToFileURL } = require('node:url'),
     await page.evaluate(() => stop());
     assert.equal(await page.evaluate(() => notesOn.length), 0, 'stop clears the picture');
     assert.deepEqual(errors, []);
-    console.log('OK · familles, éviction, image sans mémoire, flashs, jeu et arrêt.');
+    console.log('OK · familles, éviction, image sans mémoire, jeu et arrêt.');
   } finally {
     await chrome.close();
   }
