@@ -51,7 +51,7 @@ Le relais de break est couvert par `set.cjs` et `balance.cjs`, y compris lorsque
 | `voix-peak.cjs` | Riff, break et retour du kick dans 96 titres en mode continu. Vérifie aussi les glissés acid et la priorité du `bend` manuel |
 | `peaktime.cjs` | Peak time, instruments, forme, grave, hauteur réelle des notes, alternance des voix, breaks et mix |
 | `identites.cjs` | Distribution de 360 titres, retour du thème, reprise manuelle et séparation des préécoutes live et écrites |
-| `recolte.cjs` | Écho croisé, pièce, souffle, accord annoncé, sillon et repliement. Idées de l’agent sur 44 niches, images comparées à la partition pendant la lecture, études 12 à 18, commandes citées par les 180 fiches |
+| `recolte.cjs` | Écho croisé, pièce, souffle, accord annoncé, sillon et repliement. Chaque idée de l’agent sur chaque partition qui l’accepte, dans les 53 styles, images comparées à la partition pendant la lecture, études 12 à 18, commandes citées par les 180 fiches |
 | `gestes.cjs` | Les cinq gestes 07 à 11 : signal, saisie, études et choix du directeur à București |
 | `bucuresti.cjs` | 512 graines de București : registres, réponses, relais et une seule basse à la fois |
 | `voyage.cjs` | Séquences de titres, héritage du motif et refus du DJ |

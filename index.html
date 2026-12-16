@@ -10452,6 +10452,8 @@ const stageCraft = (() => {
     if (front === 1 || front === 2) cast[5] = pair[1];
     if (color(2)) cast[6] = pick(air, color);
     cast[7] = pick(hand, color);
+    // FM steel visits the hand percussion of every palette, without moving the draws above.
+    if (!seeded(hash ^ 0x3c6ef)(7)) cast[7] = 'steel';
     const portrait = {
       figure,
       focus,
@@ -10610,27 +10612,27 @@ const stageCraft = (() => {
   }
   return { profiles, design, pulse, answer, breathe, dress, voice, cost, tilt, mix, exchange, describe };
 })();
-// One idea per title, drawn from the workshop library (docs/ressources-musicales.json). Each niche
-// lists what its groove can carry, then the endings its break allows. Shape ideas change the notes
-// in nichePhrase, the others add one control to a strip. București writes its own gestures.
+// One idea per title, drawn from the workshop library (docs/ressources-musicales.json). Every idea is
+// open to every style. A style only states what it prefers. Each idea then reads the phrase and says
+// whether these strips can carry it: an odd line needs a line, a late pickup needs a free gap.
 const labCraft = (() => {
-  // Name for the DJ, usual strip, control and amount at full depth, cards of the library.
+  // Name for the DJ, cards of the library, and whether the idea touches the low end.
   const ideas = {
-    comet: ['cellule impaire sous un filtre qui ne tombe jamais au même endroit', 7, null, 'DL074 DL076 DL077 DL080'],
-    odd: ['ligne acide sur neuf, onze ou treize pas', 7, null, 'DL085 DL088 DL091'],
-    wheel: ['accord sur une roue de sept, onze ou treize pas', 4, null, 'DL075 DL087'],
-    pair: ['deux accords sur la même racine, une seule voix bouge', 4, null, 'DL003 DL046 DL051'],
-    lean: ['basse qui penche vers la couleur du mode', 3, null, 'DL034 DL044 DL045 DL047'],
-    three: ['charley accentué tous les trois pas', 2, null, 'DL024 DL029'],
-    cross: ['écho croisé 3/16 et 5/16', 7, ['cross', 0.7], 'DL071 DL072'],
-    bloom: ['pièce qui s’ouvre après l’accord', 4, ['bloom', 0.72], 'DL060'],
-    inhale: ['souffle avant l’accord', 4, ['inhale', 1], 'DL039'],
-    sweep: ['deux filtres déphasés sur huit mesures', 4, ['sweep', 1], 'DL067'],
-    shuttle: ['charley 60/40', 2, ['shuttle', 0.8], 'DL068'],
-    pickup: ['basse articulée entre les kicks', 3, ['pickup', 1], 'DL061 DL070'],
-    dubsend: ['six échos sombres sur la frappe', 1, ['dubsend', 0.9], 'DL069'],
-    throw: ['dernière frappe lancée dans l’écho, une mesure sur deux', 6, ['cross', 1], 'DL031 DL035 DL036'],
-    preecho: ['accord annoncé par son écho', 4, ['preecho', 0.5], 'DL038']
+    comet: ['cellule impaire sous un filtre qui ne tombe jamais au même endroit', 'DL074 DL076 DL077 DL080'],
+    odd: ['ligne sur neuf, onze ou treize pas', 'DL085 DL088 DL091'],
+    wheel: ['accord sur une roue de sept, onze ou treize pas', 'DL075 DL087'],
+    pair: ['deux accords sur la même racine, une seule voix bouge', 'DL003 DL046 DL051'],
+    lean: ['basse qui penche vers la couleur du mode', 'DL034 DL044 DL045 DL047', true],
+    three: ['accents tous les trois pas', 'DL024 DL029'],
+    cross: ['écho croisé 3/16 et 5/16', 'DL071 DL072'],
+    bloom: ['pièce qui s’ouvre après l’accord', 'DL060'],
+    inhale: ['souffle avant l’accord', 'DL039'],
+    sweep: ['deux filtres déphasés sur huit mesures', 'DL067'],
+    shuttle: ['charley 60/40', 'DL068'],
+    pickup: ['basse articulée entre les kicks', 'DL061 DL070', true],
+    dubsend: ['six échos sombres sur la frappe', 'DL069'],
+    throw: ['dernière frappe lancée dans l’écho, une mesure sur deux', 'DL031 DL035 DL036'],
+    preecho: ['accord annoncé par son écho', 'DL038']
   };
   const endings = {
     floor: ['le grave revient deux mesures avant le kick', 'DL013'],
@@ -10638,7 +10640,11 @@ const labCraft = (() => {
     inhale: ['inspiration, puis deux pas de silence', 'DL039'],
     announce: ['l’accord s’annonce de plus en plus fort', 'DL038']
   };
+  // Preferences, ideas then endings. "@" names the strip to try first.
   const book = {
+    house: 'bloom wheel throw|inhale lock', pulse: 'comet three bloom|floor lock', acid: 'odd three comet|lock floor',
+    breaks: 'throw cross|inhale lock', garage: 'bloom preecho cross@5|inhale announce', liquid: 'bloom cross@5|inhale',
+    afro: 'cross@5 throw wheel|inhale', dusk: 'inhale bloom cross@5|announce inhale', roDub: '|inhale announce',
     ldnSoul: 'bloom preecho@5 inhale@5|inhale announce@5', parisCut: 'bloom@6 cross@5|inhale@6',
     berlinArc: 'inhale preecho bloom@5|announce inhale', bristolRoll: 'bloom cross@5|inhale',
     croydon: 'cross@5 throw@7|inhale@6 announce@5', gauteng: 'bloom cross@5|inhale@6',
@@ -10660,98 +10666,580 @@ const labCraft = (() => {
     psyBreaks: 'odd bloom preecho throw|inhale', nitzhonot: 'pair throw|inhale', tribalPsy: 'cross@5 dubsend throw|inhale',
     rawTrance: 'odd pair throw|inhale floor', upliftPsy: 'pair throw bloom|inhale', psyTek: 'comet cross sweep throw|floor inhale lock'
   };
-  const seat = (word, table) => {
-    const [name, strip] = word.split('@');
-    return { name, strip: strip ? +strip : (table[name]?.[1] | 0) || 4 };
-  };
+  // Every name of a table once, the preferred ones more likely to come first. The draw has a stream of
+  // its own: choosing an idea never moves the instruments, the form or the theme of a title.
+  function shuffled(roll, table, text, weight) {
+    const liked = new Map(text.split(' ').filter(Boolean).map(w => w.split('@'))),
+      left = Object.keys(table).map(name => ({ name, strip: liked.get(name) ? +liked.get(name) : null, w: liked.has(name) ? weight : 1 }));
+    const out = [];
+    while (left.length) {
+      let at = roll(left.reduce((s, x) => s + x.w, 0)),
+        i = 0;
+      while (at >= left[i].w) at -= left[i++].w;
+      out.push(...left.splice(i, 1));
+    }
+    return out;
+  }
+  const drawn = new Map();
   function identity(style, seed) {
     if (!Object.hasOwn(book, style)) return null;
-    // A stream of its own: choosing an idea never moves the instruments or the notes of a title.
+    const key = style + '/' + seed;
+    if (drawn.has(key)) return drawn.get(key);
     const hash = Math.imul(seed ^ nicheSalt(style) ^ 0x2f6d1, 0x85ebca6b),
       roll = seeded(hash ^ (hash >>> 15)),
-      [first, last] = book[style].split('|').map(s => s.split(' '));
-    return { idea: seat(first[roll(first.length)], ideas), ending: seat(last[roll(last.length)], {}), n: roll(5040) };
+      // București keeps its own gesture in the draw, with the weight of a strong preference.
+      own = style === 'roDub' ? roCraft.focus(roCraft.identity(seed)) : '',
+      [first, last] = book[style].split('|');
+    const id = {
+      n: roll(5040),
+      ideas: shuffled(roll, ideas, first || own, first ? 3 : 11),
+      endings: shuffled(roll, endings, last, 2),
+      own
+    };
+    if (drawn.size > 900) drawn.clear();
+    drawn.set(key, id);
+    return id;
   }
-  // A question, a full statement, the break, a dry return, a fuller answer.
-  function stage(r, part, pass) {
-    const id = (r.variation ?? 3) > 1 && part > 1 && part < 7 ? identity(r.style, r.seed) : null;
-    if (!id) return null;
-    const last = pass === Math.max(1, (r.length ?? 64) / 64) - 1;
-    const depth = part === 2 ? 0.55 : part === 3 ? 1 : part === 4 ? 0 : part === 5 ? (pass ? 0.6 : 0) : 0.85;
-    return { n: id.n, depth, strip: id.idea.strip, idea: depth ? id.idea.name : null, ending: part === 4 && last ? id.ending.name : null, at: id.ending.strip };
-  }
-  const digits = v => String(+v.toFixed(3));
-  function decorate(code, r, part, pass) {
-    const s = stage(r, part, pass);
-    if (!s || !(s.idea || s.ending)) return code;
-    const rows = code.split('\n'),
-      voices = rows.flatMap((l, i) => (/^_?[a-z]+\d*\s+"/.test(l) && !GLOBALS.includes(keyOf(l)) ? [i] : []));
-    const kind = i => keyOf(rows[voices[i]]).replace(/\d+$/, ''),
-      has = (i, key) => new RegExp(' ' + key + ' ').test(rows[voices[i]].replace(/"[^"]*"/g, '""')),
-      // The attacks of the phrase as it will be played: ideas settle on what is really written.
-      start = (part * Math.max(1, (r.length ?? 64) / 64) + pass) * 8,
-      P = compile(code),
-      hits = i => Array.from({ length: 8 }, (_, b) => [...new Set(cyc(P.v[i], P, start + b).filter(e => e.v !== 'o').map(e => Math.min(15, Math.round(e.b * 16))))].sort((x, y) => x - y)),
-      plays = i => hits(i).some(b => b.length),
-      // A breath needs six sixteenths of silence before the note.
-      waits = i => hits(i).flatMap((b, n) => b.map(t => n * 16 + t)).some((t, n, all) => n && t - all[n - 1] > 6),
-      put = (i, text, key = text.split(' ')[0]) => {
-        if (voices[i] != null && !has(i, key)) rows[voices[i]] += ' ' + text;
-      };
-    if (s.idea && ideas[s.idea][2]) {
-      const [key, full] = ideas[s.idea][2];
-      const amount = digits(full * s.depth);
-      // An open hat is not thrown: the clap answers in its place. Elsewhere the next playing strip does.
-      const spare = { throw: [1, 7, 6], dubsend: [7, 6, 4], sweep: [6, 4] }[s.idea] ?? (s.strip < 4 ? [] : [5, 4, 7, 6]);
-      const i = [s.strip, ...spare].find(n => voices[n] != null && plays(n) && !(s.idea === 'throw' && ['open', 'hat'].includes(kind(n))) &&
-        (key === 'preecho' ? SY.includes(kind(n)) || n !== s.strip : liveGestures.applyTo(kind(n), key)) && (key !== 'inhale' || waits(n)) &&
-        (s.idea !== 'throw' || hits(n).some((b, j) => j % 2 && b.length)));
-      if (i == null) return code;
-      if (key === 'preecho') put(i, 'preecho 2 3/16 ' + digits(0.36 + 0.16 * s.depth));
-      else {
-        // Only the last stroke of every second bar leaves for the echo, wherever it falls.
-        const last = b => (b.length ? '[' + [b.at(-1) && '0@' + b.at(-1), amount, 15 - b.at(-1) && '0@' + (15 - b.at(-1))].filter(Boolean).join(' ') + ']' : '0');
-        put(i, key + ' ' + (s.idea === 'throw' ? '"<' + hits(i).map((b, j) => (j % 2 ? last(b) : '0')).join(' ') + '>"' : amount));
-        // The two moving filters replace the slow one, otherwise they have nothing left to open.
-        if (key === 'sweep') rows[voices[i]] = rows[voices[i]].replace(/ cut \d+\.\.\d+\/\d+(?::\w+)?/, ' cut 3800');
-        // The new return replaces part of the old one. Two echoes of the same size only blur.
-        if (key === 'cross' || key === 'dubsend' || key === 'bloom')
-          rows[voices[i]] = rows[voices[i]].replace(key === 'bloom' ? / room (\d*\.?\d+)(?= |$)/ : / delay (\d*\.?\d+)(?= |$)/, (m, v) =>
-            s.idea === 'throw' ? m : m.replace(v, digits(v * 0.4)));
+
+  /* ---------- Reading a phrase ---------- */
+  const digits = v => String(+v.toFixed(3)),
+    median = list => list.toSorted((a, b) => a - b)[list.length >> 1] ?? 0,
+    LOW = ['kick', 'bass', 'throat', 'riser'],
+    degree = v => /^-?\d{1,3}$/.test(v);
+  // Top-level items of "<a b c>", so that one bar can change and the others keep their spelling.
+  function items(raw) {
+    if (raw[0] !== '<' || raw.at(-1) !== '>') return null;
+    const out = [];
+    let depth = 0,
+      from = 1;
+    for (let i = 1; i < raw.length - 1; i++) {
+      if ('[<{('.includes(raw[i])) depth++;
+      if (']>})'.includes(raw[i])) depth--;
+      if (raw[i] === ' ' && !depth) {
+        if (i > from) out.push(raw.slice(from, i));
+        from = i + 1;
       }
     }
-    if (s.ending === 'announce') put(s.at, 'preecho 3 3/16 .64');
-    const mouth = s.ending === 'inhale' ? [s.at, 4, 6, 5].find(n => voices[n] != null && liveGestures.applyTo(kind(n), 'inhale') && waits(n)) : null;
-    if (mouth != null) put(mouth, 'inhale "<.4!4 .55 .7 .85 1>"');
-    if (s.ending === 'lock')
-      for (const i of [2, 5, 6, 7]) {
-        if (kind(i) === 'riser' || / (?:every 8|sound whoosh) /.test(rows[voices[i]])) continue;
-        // The last bar closes on itself while the low cut climbs. The chord underneath holds the room.
-        put(i, 'every 8 lock', 'lock');
-        put(i, 'hpf "<40!7 [40 220 560 1300]>"');
+    if (from < raw.length - 1) out.push(raw.slice(from, -1));
+    return out.length === 8 ? out : null;
+  }
+  // One written bar back to text. Notes struck together become a chord.
+  function bar(events) {
+    const at = new Map();
+    for (const e of events) {
+      const t = Math.round(e.s),
+        g = at.get(t) ?? { v: [], d: 1 };
+      g.v.push(e.v);
+      g.d = Math.max(g.d, Math.round(e.d));
+      at.set(t, g);
+    }
+    const list = [...at].sort((a, b) => a[0] - b[0]);
+    return pattern(list.map(([t, g]) => [t, g.v.length > 1 ? '[' + g.v.join(',') + ']' : g.v[0]]), list.map(([, g]) => g.d));
+  }
+  const lazy = (o, key, make) =>
+    Object.defineProperty(o, key, {
+      configurable: true,
+      get() {
+        const value = make();
+        Object.defineProperty(o, key, { value });
+        return value;
       }
-    return rows.join('\n');
+    });
+  function read(code, r, part, pass) {
+    const rows = code.split('\n'),
+      at = rows.flatMap((l, i) => (/^_?[a-z]+\d*\s+"/.test(l) && !GLOBALS.includes(keyOf(l)) ? [i] : [])),
+      P = compile(code),
+      start = (part * Math.max(1, (r.length ?? 64) / 64) + pass) * 8;
+    const strips = P.v.map((v, i) => {
+      const x = { i, v, kind: v.kind, low: LOW.includes(v.kind), has: key => !!v.p[key] };
+      Object.defineProperty(x, 'line', { get: () => rows[at[i]], set: t => (rows[at[i]] = t) });
+      // Written: steps before swing and transformations. Heard: the attacks that will really sound.
+      lazy(x, 'written', () => Array.from({ length: 8 }, (_, b) => ask(v.n, start + b, v.seed).map(e => ({ s: e.b * 16, d: e.d * 16, v: e.v }))));
+      lazy(x, 'heard', () =>
+        Array.from({ length: 8 }, (_, b) => {
+          const groups = new Map();
+          for (const e of v.mute ? [] : cyc(v, P, start + b)) {
+            const t = Math.min(15, Math.round(e.b * 16)),
+              g = groups.get(t) ?? { t, b: e.b, d: e.d * 16, n: [], soft: true };
+            if (SY.includes(v.kind)) g.n.push(midi(e.v, P, v, Math.round(v.p.oct?.(start + b + e.b) ?? 0)));
+            if (e.v !== 'o') g.soft = false;
+            groups.set(t, g);
+          }
+          return [...groups.values()].sort((a, z) => a.t - z.t);
+        })
+      );
+      lazy(x, 'all', () => x.heard.flatMap((g, b) => g.map(e => ({ ...e, bar: b, at: b * 16 + e.t }))));
+      lazy(x, 'on', () => x.heard.filter(g => g.length).length);
+      lazy(x, 'density', () => (x.on ? x.all.length / x.on : 0));
+      lazy(x, 'span', () => median(x.all.map(e => e.d)));
+      lazy(x, 'poly', () => Math.max(0, ...x.all.map(e => e.n.length)));
+      lazy(x, 'square', () => x.written.every(g => g.every(e => Math.abs(e.s - Math.round(e.s)) < 0.02)));
+      // A single thirty-second at the end of a phrase does not turn a hat into a triplet figure.
+      lazy(x, 'steady', () => {
+        const list = x.written.flat();
+        return list.filter(e => Math.abs(e.s - Math.round(e.s)) < 0.02).length >= 0.88 * list.length;
+      });
+      lazy(x, 'rewound', () => x.heard.some((g, b) => g.some(e => v.p.rewind?.(start + b + e.t / 16) > 0)));
+      // A line in twelve eighths: every stroke sits on a triplet, and some sit nowhere else.
+      lazy(x, 'triplet', () => {
+        const list = x.written.flat(),
+          on = (s, size) => Math.abs(s / size - Math.round(s / size)) < 0.02;
+        return list.length > 0 && list.every(e => on(e.s, 4 / 3)) && list.some(e => !on(e.s, 1));
+      });
+      // A line the language still transforms keeps its text: only its settings may change.
+      lazy(x, 'plain', () => x.square && x.written.every(g => g.every(e => degree(e.v))) && !v.steps.length && !v.follow && !v.arp && !v.add && !v.loop && !/ (?:slow|fast) /.test(x.line));
+      return x;
+    });
+    const tail = x => /^(\S+\s+"[^"]*")(.*)$/.exec(x.line);
+    const set = (x, key, value) => {
+      const [, head, rest] = tail(x),
+        re = new RegExp(' ' + key + ' (?:"[^"]*"|\\S+)'),
+        text = ' ' + key + ' ' + value;
+      x.line = head + (re.test(rest) ? rest.replace(re, () => text) : rest + text);
+    };
+    return {
+      r, part, pass, start, P, strips, set,
+      mean(x, key, b) {
+        const list = (x.heard[b] ?? []).map(e => x.v.p[key]?.(start + b + e.b) ?? 1);
+        return list.length ? list.reduce((s, v) => s + v, 0) / list.length : (x.v.p[key]?.(start + b) ?? 1);
+      },
+      first(order, test) {
+        const seen = [...new Set([...order, ...strips.keys()])].filter(i => i != null && strips[i]?.on && !strips[i].rewound);
+        return strips[seen.find(i => test(strips[i]))];
+      },
+      add: (x, text) => (x.line += ' ' + text),
+      bars: x => items(x.v.raw) ?? (x.square ? x.written.map(bar) : null),
+      write(x, notes) {
+        const [, head, rest] = tail(x);
+        x.line = head.slice(0, head.indexOf('"') + 1) + (Array.isArray(notes) ? '<' + notes.join(' ') + '>' : notes) + '"' + rest;
+      },
+      text: () => rows.join('\n')
+    };
   }
-  // One root, two shapes: only the third climbs to the fourth.
-  function turn(notes, root, size) {
-    if (size < 7) return notes;
-    const i = notes.findIndex(d => Number.isInteger(d) && (((d - root - 2) % size) + size) % size === 0 && !notes.includes(d + 1));
-    return i < 0 ? notes : notes.map((d, j) => (j === i ? d + 1 : d));
-  }
-  const tint = { phrygian: 1, locrian: 1, hijaz: 1, dorian: -2, minor: -1, harmonic: -1 };
+  const slots = style => titleArt.book[style]?.slots ?? [4, 5, 6];
   const gcd = (a, b) => (b ? gcd(b, a % b) : a);
   // A filter whose period in bars shares no factor with the length of the loop.
   const period = (n, steps) => {
     const free = [5, 6, 7, 9].filter(k => gcd(k, steps) === 1);
     return free[n % free.length];
   };
-  const wheels = [[7, [0, 4]], [13, [0, 5, 8]], [11, [0, 4, 7]]];
-  function describe(style, seed) {
-    const id = identity(style, seed);
-    return id ? ideas[id.idea.name][0] + ' (' + ideas[id.idea.name][3] + ') · fin de break : ' + endings[id.ending.name][0] + ' (' + endings[id.ending.name][1] + ')' : '';
+  const wheels = [[7, [0, 4, 2]], [13, [0, 5, 8]], [11, [0, 4, 7]]];
+  // The degree that names each mode, reached from the note the bass holds.
+  const tint = { phrygian: 1, locrian: 1, hijaz: 1, dorian: -2, minor: -1, harmonic: -1, mixolydian: -1, melodic: -1 };
+  const DARK = ['phrygian', 'locrian', 'hijaz'];
+  // Another pitched strip sounding a semitone away while this note lasts.
+  const rubs = (c, x, b, t, d, n) =>
+    c.strips.some(y => y !== x && SY.includes(y.kind) &&
+      [b - 1, b].some(k => (y.heard[k] ?? []).some(e => {
+        const s = e.t + (k - b) * 16;
+        return s < t + d && s + e.d > t && e.n.some(m => [1, 11].includes((((m - n) % 12) + 12) % 12));
+      })));
+  const pitch = (c, x, v) => midi(String(v), c.P, x.v, 0);
+  // The pickup cuts its notes short. How many sixteenths the bass really sounds, envelope included:
+  // a held line would lose ten decibels of low end, a short one loses two.
+  const held = (c, x) => {
+    const step = 15 / c.P.bpm,
+      size = (e, key, or) => x.v.p[key]?.(c.start + e.bar + e.b) ?? or;
+    return x.all.map(e => Math.min(size(e, 'decay', 0.54), e.d * step * size(e, 'gate', 0.89)) / step);
+  };
+  const average = list => list.reduce((a, b) => a + b, 0) / list.length;
+  // What the accents and the shorter notes take away, given back to the gain of the strip.
+  function refund(c, x, f) {
+    const size = held(c, x),
+      left = x.all.map((e, i) => {
+        const at = e.t % 4,
+          accent = at === 1 ? 0.26 : at === 2 ? [1, 0.57, 0.76, 0.91][e.t >> 2] : 0.82;
+        return (1 + f * (accent - 1)) ** 2 * (size[i] + f * (Math.min(e.d, at === 1 ? 0.405 : 0.75) - size[i]));
+      });
+    const k = Math.min(1.6, Math.sqrt(average(size) / average(left))),
+      old = / gain (\d*\.?\d+|"[^"]+")/.exec(x.line);
+    c.set(x, 'gain', old ? old[1].replace(/\d*\.\d+|^\d+$/g, v => digits(Math.min(1.5, v * k))) : digits(Math.min(1.5, k)));
   }
-  const price = (a, b) => (a && b ? (a.idea.name === b.idea.name ? 5 : 0) + (a.ending.name === b.ending.name ? 1 : 0) : 0);
-  return { ideas, endings, book, identity, stage, decorate, turn, tint, period, wheels, describe, price };
+  // A breath needs six sixteenths of silence before the note.
+  const waits = x => x.all.filter((e, n, all) => n && e.at - all[n - 1].at > 6).length;
+  // A new return replaces part of the old one. Two echoes of the same size only blur.
+  function soften(c, x, key) {
+    const old = x.v.p[key]?.(c.start);
+    if (old && new RegExp(' ' + key + ' \\d*\\.?\\d+(?= |$)').test(x.line)) c.set(x, key, digits(old * 0.4));
+  }
+  const sounding = (key, x) => liveGestures.applyTo(x.kind, key) && !x.has(key) && !['hat', 'open'].includes(x.kind);
+  const loopable = x => !x.low && SY.includes(x.kind) && x.poly === 1 && x.plain && !x.has('slice');
+  // The loop of a line, with the settings written step by step that belong to its notes.
+  function looped(c, x, size, cell, from) {
+    const lowest = b => Math.min(...x.written[b].map(e => +e.v)),
+      shift = b => lowest(b) - lowest(from),
+      at = new Map(cell.map(e => [Math.round(e.s), e])),
+      on = x.heard.map((g, b) => g.length && x.written[b].length),
+      steps = Array.from({ length: size }, (_, t) => t);
+    if (on.every(Boolean) && x.written.every((_, b) => !shift(b))) c.write(x, '{' + steps.map(t => at.get(t)?.v ?? '~').join(' ') + '}%16');
+    else
+      c.write(x, x.written.map((_, b) => !on[b] ? '[~]' : bar(Array.from({ length: 16 }, (_, t) => {
+        const e = at.get(((c.start + b) * 16 + t) % size);
+        return e && { s: t, d: 1, v: String(+e.v + shift(b)) };
+      }).filter(Boolean))));
+    for (const key of ['gain', 'bend']) {
+      const p = x.v.p[key];
+      if (!p) continue;
+      const list = steps.map(t => (at.has(t) && !(key === 'bend' && !t) ? p(c.start + from + t / 16) : key === 'bend' ? 0 : 0.6));
+      if (new Set(list.filter((_, t) => at.has(t)).map(digits)).size > 1) c.set(x, key, '"{' + list.map(digits).join(' ') + '}%16"');
+    }
+  }
+
+  /* ---------- What each idea needs, then what it writes ---------- */
+  // Every entry returns null when the phrase cannot carry it, or a function of the depth.
+  const play = {
+    three(c, s) {
+      const x = c.first([s.strip, 2, 7, 6], x => DR.includes(x.kind) && !['kick', 'snare', 'clap', 'riser'].includes(x.kind) &&
+        !x.has('slice') && !x.has('shuttle') && (x.steady || x.triplet) && x.on >= 4 && x.density >= 6);
+      if (!x) return null;
+      // Three accents across the sixteenths; four across the triplets, where three would be the beat itself.
+      const accents = x.triplet ? [1, 0.4, 0.6, 0.5] : [1, 0.4, 0.57],
+        size = x.triplet ? 12 : x.all.filter(e => e.t % 2).length / x.on >= 1.5 ? 16 : 8,
+        list = x.all.map(e => (x.v.p.gain?.(c.start + e.bar + e.t / 16) ?? 1) ** 2),
+        // Same energy as before, dealt out differently.
+        level = Math.sqrt(list.reduce((a, b) => a + b, 0) / list.length / (accents.reduce((a, b) => a + b * b, 0) / accents.length));
+      return () => c.set(x, 'gain', '"{' + accents.map(v => digits(Math.min(1.5, v * level))).join(' ') + '}%' + size + '"');
+    },
+    shuttle(c, s) {
+      const x = c.first([s.strip, 2], x => x.kind === 'hat' && !x.has('slice') && !x.has('shuttle') && x.steady && x.all.filter(e => e.t % 2).length >= 12);
+      return x ? depth => c.set(x, 'shuttle', digits(0.8 * depth)) : null;
+    },
+    pickup(c, s) {
+      const x = c.first([s.strip, 3], x => x.kind === 'bass' && !['psy', 'rumble', 'slice', 'pickup', 'sub'].some(x.has) && !/ sound (?:surge|tide) /.test(x.line) &&
+        x.on >= 4 && x.density <= 7 && x.span <= 4 && x.all.filter(e => e.t % 4 === 1 || e.t % 4 === 2).length >= 6 && average(held(c, x)) < 2.3);
+      if (!x) return null;
+      const part = Math.min(1, (1.2 / average(held(c, x))) ** 1.6);
+      return depth => (refund(c, x, depth * part), c.set(x, 'pickup', digits(depth * part)));
+    },
+    lean(c, s) {
+      const step = tint[c.r.mode],
+        x = step && c.first([s.strip, 3], x => x.kind === 'bass' && x.plain && !x.has('bend') && x.on >= 4 && c.bars(x));
+      if (!x) return null;
+      // Below 41 Hz most rooms lose the note. The line never goes lower than it already does down there.
+      const list = c.bars(x),
+        floor = Math.min(28, ...x.written.flat().map(e => pitch(c, x, e.v)));
+      let moved = 0;
+      for (let b = 1; b < 8; b += 2) {
+        const w = x.written[b];
+        if (!x.heard[b].length || w.length < 2) continue;
+        // The last pair of sixteenths on one note, otherwise the last note of the bar.
+        let k = w.length - 1;
+        while (k > 0 && !(Math.round(w[k].s - w[k - 1].s) === 1 && w[k].v === w[k - 1].v && w[k].s >= 5)) k--;
+        const who = k > 0 ? [k - 1, k] : w.at(-1).s >= 9 ? [w.length - 1] : [];
+        if (!who.length || who.some(i => pitch(c, x, +w[i].v + step) < floor) || (!DARK.includes(c.r.mode) && who.some(i => rubs(c, x, b, w[i].s, w[i].d, pitch(c, x, +w[i].v + step))))) continue;
+        list[b] = bar(w.map((e, i) => (who.includes(i) ? { ...e, v: String(+e.v + step) } : e)));
+        moved++;
+      }
+      return moved > 1 ? () => c.write(x, list) : null;
+    },
+    pair(c, s) {
+      const size = SC[c.r.mode].length;
+      if (size < 7) return null;
+      const turned = x => {
+        const list = c.bars(x);
+        let n = 0;
+        for (let b = 1; list && b < 8; b += 2) {
+          const w = x.written[b],
+            root = c.r.chords[b >> 1],
+            with_ = e => w.filter(z => Math.round(z.s) === Math.round(e.s));
+          if (!x.heard[b].length || !x.heard[b - 1].length) continue;
+          const thirds = w.filter(e => (((+e.v - root - 2) % size) + size) % size === 0 && with_(e).length > 2 && !with_(e).some(z => +z.v === +e.v + 1));
+          if (!thirds.length || thirds.some(e => rubs(c, x, b, e.s, e.d, pitch(c, x, +e.v + 1)))) continue;
+          list[b] = bar(w.map(e => (thirds.includes(e) ? { ...e, v: String(+e.v + 1) } : e)));
+          n++;
+        }
+        return n > 1 ? list : null;
+      };
+      const [bed, solo, answer] = slots(c.r.style);
+      let list;
+      const x = c.first([s.strip, bed, answer, solo, 6], x => !x.low && x.poly > 2 && x.plain && (list = turned(x)));
+      return x ? () => c.write(x, list) : null;
+    },
+    wheel(c, s) {
+      const [bed, solo, answer] = slots(c.r.style);
+      const x = c.first([s.strip, bed, answer, solo], x => !x.low && x.poly > 1 && x.plain && !x.has('bend') && !x.has('slice') && x.span <= 5 &&
+        x.on >= 3 && x.density <= 6 && !(c.r.style === 'nyDub' && x.kind === 'tine'));
+      if (!x) return null;
+      const [size, teeth] = wheels[s.n % 3],
+        some = teeth.slice(0, clamp(Math.round((x.density * size) / 16), 1, 3)),
+        long = clamp(Math.round(x.span), 1, 3);
+      // Its place comes from the bar of the title: it drifts through a dry phrase and comes home
+      // after seven, eleven or thirteen bars. A bar that rested still rests.
+      return () => c.write(x, x.written.map((w, b) => {
+        if (!x.heard[b].length) return '[~]';
+        const chords = new Map();
+        for (const e of w) chords.set(Math.round(e.s), [...(chords.get(Math.round(e.s)) ?? []), e.v]);
+        const full = [...chords.values()].sort((a, z) => z.length - a.length)[0];
+        return bar(Array.from({ length: 16 }, (_, t) => t).filter(t => some.includes(((c.start + b) * 16 + t) % size)).flatMap(t => full.map(v => ({ s: t, d: long, v }))));
+      }));
+    },
+    odd(c, s) {
+      const size = [9, 11, 13][s.n % 3],
+        [, solo, answer] = slots(c.r.style),
+        order = [s.strip, ...c.strips.filter(x => x.kind === 'acid').map(x => x.i), 7, answer, solo];
+      let from, cell;
+      const x = c.first(order, x => {
+        if (!loopable(x) || x.density < 6) return false;
+        from = x.heard.findIndex(g => g.length);
+        cell = x.written[from].filter(e => e.s < size);
+        return cell.length >= 3;
+      });
+      if (x) return () => looped(c, x, size, cell, from);
+      // An arpeggio or a walking line keeps every note. Its accents turn on the odd wheel instead.
+      const y = c.first(order, x => !x.low && SY.includes(x.kind) && x.poly === 1 && x.density >= 8 && x.on >= 4 && !x.has('slice'));
+      if (!y) return null;
+      const strong = { 9: [0, 3, 5], 11: [0, 3, 6, 8], 13: [0, 3, 5, 8, 10] }[size],
+        list = Array.from({ length: size }, (_, t) => (strong.includes(t) ? 1 : 0.42)),
+        level = c.mean(y, 'gain', y.heard.findIndex(g => g.length)) / Math.sqrt(list.reduce((a, v) => a + v * v, 0) / size);
+      return () => c.set(y, 'gain', '"{' + list.map(v => digits(Math.min(1.5, v * level))).join(' ') + '}%16"');
+    },
+    comet(c, s) {
+      const [, solo, answer] = slots(c.r.style),
+        order = [s.strip, 7, answer, solo];
+      const orbit = (x, size) => {
+        const list = x.all.map(e => x.v.p.cut?.(c.start + e.bar + e.t / 16) ?? 1600);
+        let lo = Math.min(...list),
+          hi = Math.max(...list);
+        if (hi < lo * 2.2) [lo, hi] = [Math.max(220, lo * 0.5), Math.min(9000, hi * 1.9)];
+        c.set(x, 'cut', Math.round(lo) + '..' + Math.round(hi) + '/' + period(s.n, size) + ':sin');
+      };
+      const turns = x => {
+        const n = /^\{([^{}<>[\]]+)\}%16$/.exec(x.v.raw)?.[1].trim().split(/\s+/).length;
+        return n && 16 % n ? n : 0;
+      };
+      const x = c.first(order, x => !x.low && SY.includes(x.kind) && turns(x));
+      if (x) return () => orbit(x, turns(x));
+      const size = [5, 7, 9][s.n % 3];
+      let from, cell;
+      const y = c.first(order, x => {
+        if (!loopable(x) || x.density < 2 || x.density > 12 || x.span > 4) return false;
+        from = x.heard.findIndex(g => g.length);
+        cell = x.written[from].filter(e => e.s < size);
+        return cell.length >= 2;
+      });
+      return y ? () => (orbit(y, size), looped(c, y, size, cell, from)) : null;
+    },
+    cross(c, s) {
+      const [bed, solo, answer] = slots(c.r.style);
+      const x = c.first([s.strip, 7, solo, answer, bed, 1], x => sounding('cross', x) && x.on >= 2 && x.density <= 9);
+      // Crossed returns pile up on a busy line: four strokes a bar is the full send.
+      return x ? depth => (soften(c, x, 'delay'), c.set(x, 'cross', digits(0.7 * depth * Math.min(1, Math.sqrt(4 / x.density))))) : null;
+    },
+    bloom(c, s) {
+      const [bed, solo, answer] = slots(c.r.style);
+      const x = c.first([s.strip, bed, answer, solo, 7], x => sounding('bloom', x) && x.on >= 3 && x.density <= 7 && x.span <= 8);
+      return x ? depth => (soften(c, x, 'room'), c.set(x, 'bloom', digits(0.72 * depth))) : null;
+    },
+    inhale(c, s) {
+      const [bed, solo, answer] = slots(c.r.style);
+      const x = c.first([s.strip, bed, solo, answer], x => SY.includes(x.kind) && sounding('inhale', x) && waits(x) >= 3);
+      return x ? depth => c.set(x, 'inhale', digits(depth)) : null;
+    },
+    sweep(c, s) {
+      // The longest and loudest line shows a moving filter best.
+      const weight = x => x.span * x.on * c.mean(x, 'gain', x.heard.findIndex(g => g.length));
+      const x = c.first([s.strip, ...c.strips.filter(x => x.on).toSorted((a, b) => weight(b) - weight(a)).map(x => x.i)], x => liveGestures.applyTo(x.kind, 'sweep') && !x.has('sweep') && x.on >= 4 && x.span >= 6 && weight(x) > 10.5);
+      if (!x) return null;
+      return depth => {
+        // The two moving filters replace the slow one, otherwise they have nothing left to open.
+        if ((x.v.p.cut?.(c.start) ?? 9000) < 3800) c.set(x, 'cut', 3800);
+        c.set(x, 'sweep', digits(depth));
+      };
+    },
+    dubsend(c, s) {
+      const [bed, solo, answer] = slots(c.r.style);
+      const x = c.first([s.strip, 1, 7, answer, solo, bed], x => sounding('dubsend', x) && x.on >= 2 && x.density <= 4);
+      return x ? depth => (soften(c, x, 'delay'), c.set(x, 'dubsend', digits(0.9 * depth))) : null;
+    },
+    throw(c, s) {
+      const last = x => x.heard.map((g, b) => (b % 2 ? g.findLast(e => !e.soft)?.t : undefined));
+      // The backbeat or the end of the sung line first: a quiet tom has no echo to give.
+      const x = c.first([s.strip, ...(s.n % 2 ? [1, 5] : [5, 1]), 7, 6], x => sounding('cross', x) && x.density <= 9 && last(x).filter(t => t != null).length > 1);
+      // Only the last stroke of every second bar leaves for the echo, wherever it falls.
+      // The window is centred on the step: a swung or triplet stroke stays inside.
+      const open = (t, depth) => {
+        const from = Math.max(0, 2 * t - 1),
+          size = t === 15 ? 3 : t ? 2 : 1,
+          after = 32 - from - size;
+        return '[' + [from && '0@' + from, digits(depth) + '@' + size, after && '0@' + after].filter(Boolean).join(' ') + ']';
+      };
+      return x ? depth => c.set(x, 'cross', '"<' + last(x).map(t => (t == null ? '0' : open(t, depth))).join(' ') + '>"') : null;
+    },
+    preecho(c, s) {
+      const [bed, solo, answer] = slots(c.r.style);
+      const x = c.first([s.strip, bed, solo, answer], x => !x.low && SY.includes(x.kind) && !x.v.steps.length && !x.v.arp && x.on >= 2 && x.density <= 4 && x.span <= 8);
+      return x ? depth => c.add(x, 'preecho 2 3/16 ' + digits(0.36 + 0.16 * depth)) : null;
+    }
+  };
+  const close = {
+    floor(c, s) {
+      const kick = c.strips.find(x => x.kind === 'kick'),
+        bass = c.strips.find(x => x.kind === 'bass'),
+        beats = kick && c.bars(kick),
+        notes = bass && c.bars(bass);
+      // The break must have let the low end go, otherwise nothing comes back.
+      if (s.root == null || !beats || !notes || kick.has('undertow') || kick.has('slice') || bass.heard.slice(0, 6).filter(g => g.length).length > 2) return null;
+      return () => {
+        beats[6] = beats[7] = '[~]';
+        for (const b of [6, 7]) if (bass.heard[b].length < 2) notes[b] = bar([2, 6, 10, 14].map(t => ({ s: t, d: 2, v: String(s.root) })));
+        const full = Math.max(...Array.from({ length: 8 }, (_, b) => c.mean(bass, 'gain', b)));
+        c.write(kick, beats);
+        c.write(bass, notes);
+        c.set(bass, 'gain', '"<' + [1, 1, 1, 1, 1, 1, 0.34, 0.82].map(v => digits(v * full)).join(' ') + '>"');
+      };
+    },
+    lock(c) {
+      // The bar closes on itself while the low cut climbs. The held chord underneath keeps the room.
+      const list = c.strips.filter(x => !x.low && x.span < 10 && !/ sound whoosh /.test(x.line) && x.v.steps.length < 4 &&
+        !x.v.steps.some(k => k.k === 'every' && k.n === 8) && x.heard[7].some(e => e.t < 8));
+      if (list.length < 2) return null;
+      return () => list.forEach(x => {
+        const base = Math.max(40, Math.round(x.v.p.hpf?.(c.start) ?? 40));
+        c.add(x, 'every 8 lock');
+        c.set(x, 'hpf', '"<' + base + '!7 [' + [40, 220, 560, 1300].map(v => Math.max(base, v)).join(' ') + ']>"');
+      });
+    },
+    inhale(c, s) {
+      const [bed, solo, answer] = slots(c.r.style),
+        x = c.first([s.strip, bed, answer, solo, 6, 5], x => SY.includes(x.kind) && sounding('inhale', x) && waits(x) > 0);
+      // A reversed swell already leads to the downbeat. Cutting it there would waste both gestures.
+      if (!x || c.strips.some(y => y.rewound)) return null;
+      return () => {
+        c.set(x, 'inhale', '"<.4!4 .55 .7 .85 1>"');
+        // Then the last two steps stay empty for everyone.
+        const tail = '[x x x x x x x ~]';
+        for (const y of c.strips) {
+          if (!y.heard[7].some(e => e.t > 13)) continue;
+          const m = / mask "<((?:[x~] ){7})x>"/.exec(y.line);
+          if (m) y.line = y.line.replace(m[0], ' mask "<' + m[1] + tail + '>"');
+          else if (!/ mask /.test(y.line)) c.add(y, 'mask "<x!7 ' + tail + '>"');
+        }
+      };
+    },
+    announce(c, s) {
+      const [bed, solo, answer] = slots(c.r.style),
+        x = c.first([s.strip, bed, solo, answer], x => !x.low && SY.includes(x.kind) && !x.v.steps.length && !x.v.arp && x.all.length >= 2 && x.density <= 4 && x.span <= 8);
+      return x ? () => c.add(x, 'preecho 3 3/16 .64') : null;
+    }
+  };
+
+  // Peak Time has a written contract, measured on records: its chord and its signature take turns, both
+  // stay on the triad, and the bass never enters a break. An idea that breaks it is refused.
+  function keeps(r, c, text) {
+    if (r.style !== 'peakTek') return true;
+    const P = compile(text);
+    return Array.from({ length: 8 }, (_, b) => b).every(b => {
+      const [low, call, answer] = [3, 4, 5].map(i => cyc(P.v[i], P, c.start + b)),
+        chord = [0, 2, 4].map(k => scalePitch(P.scale, r.chords[b >> 1] + k) % 12);
+      if ((call.length && answer.length) || (low.length && !c.strips[3].heard[b].length)) return false;
+      // A snare roll runs to the end of the build.
+      const roll = cyc(c.P.v[1], c.P, c.start + b).length;
+      if (roll > 20 && cyc(P.v[1], P, c.start + b).length < roll) return false;
+      return [call, answer].every((line, i) => line.every(e => {
+        const key = midi(e.v, P, P.v[4 + i], 0);
+        return key >= 43 && key <= 76 && chord.includes((key - P.root) % 12);
+      }));
+    });
+  }
+
+  /* ---------- One choice per title, made on its own score ---------- */
+  const chosen = new Map(),
+    titles = new Map();
+  function choose(r) {
+    if (typeof r.lab === 'string') return { n: 0, root: null, idea: { name: r.lab, strip: null }, ending: null, own: r.style === 'roDub' };
+    const id = r.lab === false ? null : identity(r.style, r.seed);
+    if (!id) return null;
+    const key = [r.style, r.seed, r.root, r.mode, r.bpm, r.length ?? 64].join('/');
+    if (chosen.has(key)) return chosen.get(key);
+    // The title as its author writes it, without the variations of the moment, so that a rehearsal,
+    // an export and the set on air always meet the same idea.
+    const probe = { style: r.style, seed: r.seed, bpm: r.bpm, root: r.root, mode: r.mode, length: r.length ?? 64, energy: 3, variation: 3, lab: false };
+    for (const k of ['feel', 'swing']) if (r[k] != null) probe[k] = r[k];
+    probe.chords = progression(probe);
+    probe.hook = writeHook(probe);
+    probe.directed = true;
+    const passes = Math.max(1, probe.length / 64),
+      phrase = (part, pass) => {
+        const code = scoreCode(probe, part, 0, pass),
+          open = () => read(code, probe, part, pass);
+        return Object.assign(open(), { open });
+      },
+      full = phrase(3, 0),
+      // A theme may rest during one statement. The idea must be heard in two out of three.
+      heard = [full, phrase(2, 0), phrase(6, 0)],
+      rest = phrase(4, passes - 1),
+      tally = new Map();
+    for (const e of full.strips.find(x => x.kind === 'bass')?.written.flat() ?? []) if (degree(e.v)) tally.set(+e.v, (tally.get(+e.v) ?? 0) + 1);
+    const root = [...tally].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
+    const can = (table, c, w) => {
+      try {
+        const s = { n: id.n, strip: w.strip, root };
+        if (r.style !== 'peakTek') return !!table[w.name](c, s);
+        const draft = c.open(),
+          write = table[w.name](draft, s);
+        write?.(1);
+        return !!write && keeps(probe, draft, draft.text());
+      } catch {
+        return false;
+      }
+    };
+    // București writes its own gestures into the notes. The others belong to every style.
+    const own = w => r.style === 'roDub' && Object.hasOwn(liveGestures.names, w.name);
+    const idea = id.ideas.find(w => (own(w) ? w.name === id.own : heard.filter(c => can(play, c, w)).length > 1)) ?? null,
+      // The room of the kick already has a plan for the end of its break.
+      ending = rest.strips.some(x => x.has('undertow')) ? null : (id.endings.find(w => can(close, rest, w)) ?? null);
+    const out = { n: id.n, root, idea, ending, own: !!idea && own(idea) };
+    if (chosen.size > 240) chosen.clear();
+    chosen.set(key, out);
+    if (titles.size > 900) titles.clear();
+    titles.set(r.style + '/' + r.seed, out);
+    return out;
+  }
+  // A question, a full statement, the break, a dry return, a fuller answer.
+  function stage(r, part, pass) {
+    if ((r.variation ?? 3) < 2 || part < 2 || part > 6 || (r.relay && r.style === 'roDub')) return null;
+    const t = choose(r);
+    if (!t) return null;
+    const last = pass === Math.max(1, (r.length ?? 64) / 64) - 1,
+      depth = part === 2 ? 0.55 : part === 3 ? 1 : part === 4 ? 0 : part === 5 ? (pass ? 0.6 : 0) : 0.85,
+      // While two titles overlap, the low end belongs to the handoff.
+      idea = depth && t.idea && !(r.relay && ideas[t.idea.name]?.[2]) ? t.idea : null,
+      ending = part === 4 && last && t.ending && !(r.relay && t.ending.name === 'floor') ? t.ending : null;
+    return { n: t.n, root: t.root, depth, own: t.own, idea: idea?.name ?? null, strip: idea?.strip ?? null, ending: ending?.name ?? null, at: ending?.strip ?? null };
+  }
+  function decorate(code, r, part, pass) {
+    const s = stage(r, part, pass);
+    if (!s || !((s.idea && !s.own) || s.ending)) return code;
+    try {
+      const c = read(code, r, part, pass);
+      if (s.idea && !s.own) play[s.idea](c, s)?.(s.depth);
+      if (s.ending) close[s.ending](c, { ...s, strip: s.at })?.();
+      const text = c.text();
+      if (text !== code) compile(text);
+      if (!keeps(r, c, text)) return code;
+      return text;
+    } catch {
+      // An idea is never worth a phrase.
+      return code;
+    }
+  }
+  function describe(r) {
+    const t = choose(r),
+      name = (table, w) => w && table[w.name] && table[w.name][0] + ' (' + table[w.name][1] + ')';
+    return t ? [name(ideas, t.idea), t.ending && 'fin de break : ' + name(endings, t.ending)].filter(Boolean).join(' · ') : '';
+  }
+  // What a title is known to play, or its first wish while it has not been written yet.
+  function words(style, seed) {
+    const t = titles.get(style + '/' + seed),
+      id = identity(style, seed);
+    return id && { idea: t ? t.idea?.name : id.ideas[0].name, ending: t ? t.ending?.name : id.endings[0].name };
+  }
+  function price(style, a, b) {
+    const x = a && words(style, a),
+      y = b && words(style, b);
+    return x && y ? (x.idea && x.idea === y.idea ? 5 : 0) + (x.ending && x.ending === y.ending ? 2 : 0) : 0;
+  }
+  return { ideas, endings, book, identity, choose, stage, decorate, read, play, close, period, wheels, tint, describe, price };
 })();
 // A title owns its ensemble, accent pattern and register. The seeds for
 // individual edits must never accidentally replace the instruments on stage.
@@ -10839,6 +11327,12 @@ const titleArt = (() => {
         seats[6] = (style === 'schranz' ? ['dull', 'block', '-'] : ['tumba', 'bongo', 'tek', '-'])[rng(style === 'schranz' ? 3 : 4)];
         seats[7] = (style === 'tribalPsy' ? ['log', 'palm', 'tok'] : ['tin', 'stick', 'clink'])[rng(3)];
       }
+      // The four tuned instruments of the workshop may sit in for the soloist of any style, one title
+      // in five. A stream of their own: the rest of the ensemble keeps its draw.
+      const guest = seeded(Math.imul(seed ^ nicheSalt(style), 0x2545f491) ^ 0x77a1),
+        long = p.lines.some(l => ['sigh', 'space', 'arch'].includes(l)),
+        pool = ['plate', 'lpg', long ? 'pipes' : 'swarm'].filter(x => !Object.values(seats).includes(x));
+      if (!guest(5)) seats[solo] = pool[guest(pool.length)];
       if (style === 'vienna') seats[6] = ['-', 'pizz', 'clavi'][rng(3)];
       // FM and circular patterns are part of the original texture in Detroit.
       if (style === 'detroit') seats[7] = '-';
@@ -10873,7 +11367,7 @@ const titleArt = (() => {
   function rhythm(band, grid, r, bar, turn, voice) {
     if (!band || r.style === 'peakTek' || !grid.length) return grid;
     const on = r.hook.flatMap((x, i) => x == null ? [] : [2 * i]);
-    const long = ['silk', 'wind', 'reedpipe', 'flugel', 'vox', 'cloud'].includes(voice);
+    const long = ['silk', 'wind', 'reedpipe', 'flugel', 'vox', 'cloud', 'pipes'].includes(voice);
     const space = long && grid.length < 6 ? 2 : 1;
     const positions = [];
     for (const [i, t] of grid.entries()) {
@@ -11023,7 +11517,7 @@ const orchestration = (() => {
       const own = identity.id || identity.pk ? identity.cast : null;
       identity.band = titleArt.score(style, seed, own);
     }
-    identity.lab = labCraft.identity(style, seed);
+    identity.seed = seed;
     return identity;
   }
   function originalBand(style, seed) {
@@ -11132,7 +11626,7 @@ const orchestration = (() => {
       const identity = design(f.style, seed);
       const { cast, groove, form } = identity;
       let cost = names.includes(title) ? 80 : 0;
-      for (let i = 0; i < recent.length; i++) cost += labCraft.price(identity.lab, recent[recent.length - 1 - i].lab) * [1, 0.5, 0.25, 0.1][i];
+      for (let i = 0; i < recent.length; i++) cost += labCraft.price(f.style, seed, recent[recent.length - 1 - i].seed) * [1, 0.5, 0.25, 0.1][i];
       // A chapter of four titles: its first one may stand further from what came before.
       if (identity.band) {
         for (let i = 0; i < recent.length; i++) {
@@ -13379,10 +13873,11 @@ tine "<[0 ~ ~ 2 ~ ~ 4 ~ ~ 1 ~ 2 ~ ~ 3 ~] [0 ~ ~ 2 ~ ~ 4 ~ ~ 1 ~ 2 ~ ~ ~ -1]>" so
       text.split('\n').filter(l=>!/ hocket 2\//.test(l)).join('\n').replace(/ hocket \d\/\d/g,'') :
     key==='lock' ? text.replace(/ every \d+ lock/g,'') :
     text.replace(new RegExp(' '+key+' '+(spelling[key] ?? '(?:"[^"]+"|[0-9.]+\\b)'),'g'),'');
-  function score({seed,age,code}) {
+  function score({seed,age,code,key}) {
     if (code) return code;
     const id=roCraft.identity(seed);
     const recipe=setRecipe({length:128,bpm:124},{style:'roDub',seed,root:'a',energy:3,mode:id.mode,swing:id.swing});
+    recipe.lab=key;
     return phraseCode(recipe,age/8);
   }
   const applyTo = (voice,key) => allowed[key] ? allowed[key].includes(voice) :
@@ -24685,9 +25180,8 @@ function nichePhrase(r, part, cycle, pass) {
     peak = part === 6,
     quiet = part === 4;
   const fill = motion > 1 && !last && !quiet ? rollOf(dice(0, 41 + pos + cycle * 97), spec.kick.fills) : 'none';
-  const lab = labCraft.stage(r, part, pass);
   // The last sixteenth before a return stays empty for everyone.
-  const hush = (b, t) => ((rise || lab?.ending === 'inhale') && b === 7 && t >= 14) || (fill === 'stop' && b === 7 && t >= 12);
+  const hush = (b, t) => (rise && b === 7 && t >= 14) || (fill === 'stop' && b === 7 && t >= 12);
   const bars = n => Array.from({ length: 8 }, (_, b) => n(b));
   const sweep = (text, lane, offset) => {
     if (!text) return '';
@@ -24702,8 +25196,7 @@ function nichePhrase(r, part, cycle, pass) {
   // Kick. Tuned to the title, its tail expressed in sixteenths so it clears the bass at any tempo.
   const beats = bars(b => {
     const k = level(0, b);
-    // DL013. The floor first: the low end comes back alone, two bars before the kick.
-    if (!k || (lab?.ending === 'floor' && b > 5)) return [];
+    if (!k) return [];
     let steps = nicheBits(spec.kick.masks[b % spec.kick.masks.length]);
     if (rise && b === 7) steps = steps.filter(t => t < 8);
     const out = steps.filter(t => !hush(b, t)).map(t => [t, 'x']);
@@ -24758,9 +25251,7 @@ function nichePhrase(r, part, cycle, pass) {
     if (k > 1 && b % 4 === 3 && motion > 2) out.push([15, '[x x]']);
     add(2, out.filter(([t]) => !hush(b, t)));
   });
-  // DL029. Sixteen strokes, an accent on every third: a wheel of three inside the bar of four.
-  const wheel3 = lab?.idea === 'three' && !spec.hat.triplet && [0.9, 0.4, 0.56].map(v => v * Math.max(...beat));
-  sound(2, 'hat', [wheel3 ? '"{' + wheel3.map(v => v.toFixed(3)).join(' ') + '}%16"' : '"[' + beat.map(v => v.toFixed(3)).join(' ') + ']*4"', spec.hat.fx]);
+  sound(2, 'hat', ['"[' + beat.map(v => v.toFixed(3)).join(' ') + ']*4"', spec.hat.fx]);
 
   // Bass. Families follow the kick; everything between two kicks belongs to it.
   const low = spec.bass,
@@ -24789,15 +25280,11 @@ function nichePhrase(r, part, cycle, pass) {
     run = rollOf(jump, [[0, 0], [S, 0], [1, 0], [0, 1], [S, S], [S - 1, S]]),
     triple = rollOf(jump, ['[~ 0 ~]', '[~ 0 0 0]', '[~ 0 [0 0]]', '[~ [0 0] 0]', '[~ ~ 0]']),
     tripleAt = jump(4);
-  // DL034, DL045. One pair of sixteenths leans on the note that names the mode, then comes home.
-  const lean = lab?.idea === 'lean' && (four === 'offbeat' ? [[14], 4] : [[[6, 7], [10, 11], [14, 15]][lab.n % 3], labCraft.tint[mode] ?? 0]);
   const cells = bars(b => {
-    const k = level(3, b),
-      back = lab?.ending === 'floor' && b > 5;
-    if (!k && !back) return [];
+    const k = level(3, b);
+    if (!k) return [];
     const chord = low.follow ? r.chords[b >> 1] : 0,
       d = absolute('bass', chord, low.floor);
-    if (back) return [2, 6, 10, 14].map(t => [t, d]);
     let out;
     if (k === 1) out = [2, 6, 10, 14].map(t => [t, d]);
     else if (riff)
@@ -24816,7 +25303,6 @@ function nichePhrase(r, part, cycle, pass) {
       if (four === 'roll' && b === 3 && motion > 1) out = out.filter(([t]) => t !== 15);
       if (four === 'roll' && b === 7 && motion > 1) out = out.map(([t, v]) => (t > 13 ? [t, v + run[t - 14]] : [t, v]));
       if (low.climb && peak && b % 4 === 2) out = out.map(([t, v]) => (t > 8 && t < 12 ? [t, v + S] : [t, v]));
-      if (lean && b % 2) out = out.map(([t, v]) => (lean[0].includes(t) && Number.isInteger(v) ? [t, v + lean[1]] : [t, v]));
     }
     if (fill === 'cut' && b === 7 && four === 'rumble') out = out.filter(([t]) => t < 12);
     if (rise && b > 5) out = out.filter(([t]) => b === 6 && t < 8);
@@ -24825,8 +25311,7 @@ function nichePhrase(r, part, cycle, pass) {
   cells.forEach(pairs => add(3, pairs, four === 'triplet' ? 4 : four === 'sub' ? 5 : four === 'rumble' || grid ? 1 : 2));
   const force = low.type === 'ebm' ? '"[1 .62 .8 .7]*4"' : null;
   sound(3, 'bass', [
-    lab?.ending === 'floor' ? perBar([1, 1, 1, 1, 1, 1, 0.34, 0.82].map(v => (v * gains[3]).toFixed(3)))
-      : force ? force.replace(/[\d.]+(?=[ \]])/g, v => (v * gains[3]).toFixed(3)) : gains[3],
+    force ? force.replace(/[\d.]+(?=[ \]])/g, v => (v * gains[3]).toFixed(3)) : gains[3],
     low.fx + sweep(low.sweep, 1, 60)
   ]);
 
@@ -24838,20 +25323,15 @@ function nichePhrase(r, part, cycle, pass) {
       drawSteps(dice(2, 10 + i), [1, 2, 3, 5, 6, 7, 9, 10, 11, 13, 14], Math.max(1, harm.n - (i ? 0 : 1)))
     ),
     gate = rollOf(dice(2, 14), ['0236 8abe', '0235 68ad', '0346 8bce', '0236 79ce', '0356 8ade', '2367 abef']);
-  // DL075, DL087. The stab turns on its own wheel. Its place comes from the bar of the title, so it
-  // keeps drifting through a dry phrase and comes home after seven, eleven or thirteen bars.
-  const [size, teeth] = labCraft.wheels[(lab?.n ?? 0) % 3],
-    wheel = lab?.idea === 'wheel' && (b => Array.from({ length: 16 }, (_, t) => t).filter(t => teeth.includes(((pos * 8 + b) * 16 + t) % size)));
   bars(b => {
     const k = quiet ? Math.max(1, level(4, b)) : level(4, b);
     if (!k) return add(4, []);
     const d = absolute(harm.name, r.chords[b >> 1], harm.low),
-      written = voicings ? voicings[b >> 1] : harm.tones.map(t => d + t),
-      notes = lab?.idea === 'pair' && b % 2 ? labCraft.turn(written, r.chords[b >> 1], S) : written,
+      notes = voicings ? voicings[b >> 1] : harm.tones.map(t => d + t),
       chord = wordChord(notes),
       sustained = harm.type === 'pad' || quiet,
       steps = sustained ? (k > 1 || quiet || b % 2 === 0 ? [0] : [])
-        : (harm.type === 'gate' ? nicheBits(gate) : wheel ? wheel(b) : stab[b % 2])
+        : (harm.type === 'gate' ? nicheBits(gate) : stab[b % 2])
             .filter((t, i) => (k > 1 || i % 2 === 0) && !hush(b, t)),
       length = sustained ? (harm.type === 'pad' ? 16 : 6) : (harm.type === 'gate' ? 1 : 2);
     if (voicings) for (const [i, step] of steps.entries()) {
@@ -24928,8 +25408,7 @@ function nichePhrase(r, part, cycle, pass) {
     lane = dice(3, 40),
     floor = line.low ? absolute(line.name, 0, line.low) : 0;
   let lineGain = gains[7],
-    extra = '',
-    orbit = line.sweep;
+    extra = '';
   if (line.type === 'perc') raw(7, rollOf(dice(3, 41), line.notes));
   else if (line.type === 'arp') {
     const n = rollOf(lane, line.arp);
@@ -24941,8 +25420,6 @@ function nichePhrase(r, part, cycle, pass) {
     const cell = Array.from({ length: n }, (_, i) => (!i || lane(100) < line.fill * 100 ? floor + rollOf(lane, line.pool) : '~'));
     if (cell.filter(v => v !== '~').length < 2) cell[n >> 1] = floor + line.pool.find(Boolean);
     raw(7, '{' + cell.join(' ') + '}%16');
-    // DL074. Fifteen steps under five bars take seventy-five bars to come home.
-    if (lab?.idea === 'comet') orbit = [...(line.sweep ?? [620, 3100]).slice(0, 2), labCraft.period(lab.n, n)];
   } else if (line.type === 'walk') {
     raw(7, line.hits);
     extra = ' walk ' + floor + '..' + (floor + line.range) + ' loop ' + line.loop + ' seed ' + (1 + lane(9000));
@@ -24964,18 +25441,7 @@ function nichePhrase(r, part, cycle, pass) {
     });
     const semi = v => scalePitch(scale, v);
     const bendsByBar = [];
-    // DL085. The line refuses the bar: nine, eleven or thirteen steps, with their own accents and slides.
-    const loop = lab?.idea === 'odd' && !goa && [9, 11, 13][lab.n % 3];
-    if (loop) {
-      const own = cell.filter(([t]) => t < loop),
-        at = new Map(own);
-      raw(7, '{' + Array.from({ length: loop }, (_, t) => (at.has(t) ? floor + at.get(t) : '~')).join(' ') + '}%16');
-      lineGain = '"{' + Array.from({ length: loop }, (_, t) => ((strong.includes(t) ? 1 : 0.6) * gains[7]).toFixed(3)).join(' ') + '}%16"';
-      extra = ' bend "{' + Array.from({ length: loop }, (_, t) => {
-        const i = own.findIndex(([s]) => s === t);
-        return i > 0 && glide.includes(t) ? clamp(semi(own[i - 1][1]) - semi(own[i][1]), -12, 12) : 0;
-      }).join(' ') + '}%16"' + form(7);
-    } else bars(b => {
+    bars(b => {
       const k = level(7, b),
         shift = goa || (r.directed && low.follow) ? r.chords[b >> 1] : 0;
       let notes = k ? cell.filter(([t]) => (k > 1 || strong.includes(t) || !t) && !hush(b, t)) : [];
@@ -24990,9 +25456,9 @@ function nichePhrase(r, part, cycle, pass) {
         bendsByBar.push(pattern(bends[0]?.[0] === 0 ? bends : [[0, 0], ...bends], 16));
       }
     });
-    if (!loop) lineGain = '"[' + Array.from({ length: 16 }, (_, t) => ((strong.includes(t) ? 1 : 0.6) * gains[7]).toFixed(3)).join(' ') + ']"';
+    lineGain = '"[' + Array.from({ length: 16 }, (_, t) => ((strong.includes(t) ? 1 : 0.6) * gains[7]).toFixed(3)).join(' ') + ']"';
     if (bendsByBar.length) extra = ' bend ' + perBar(bendsByBar);
-    else if (!loop && line.name === 'acid') {
+    else if (line.name === 'acid') {
       const bends = Array.from({ length: 16 }, (_, t) => {
         const i = steps.indexOf(t);
         return i > 0 && glide.includes(t) ? clamp(semi(cell[i - 1][1]) - semi(cell[i][1]), -12, 12) : 0;
@@ -25000,7 +25466,7 @@ function nichePhrase(r, part, cycle, pass) {
       extra = ' bend "[' + bends.join(' ') + ']"';
     }
   }
-  sound(7, line.name, [lineGain, extra + ' ' + line.fx + sweep(orbit, 3, 62) + (['acid', 'goa'].includes(line.type) ? '' : form(7))]);
+  sound(7, line.name, [lineGain, extra + ' ' + line.fx + sweep(line.sweep, 3, 62) + (['acid', 'goa'].includes(line.type) ? '' : form(7))]);
   return finish(voices);
 }
 function nicheMix(m, i, { part }, age, r) {
@@ -25362,6 +25828,10 @@ const peakCraft = (() => {
       : name === 'acide' || name === 'transe' ? 'pure'
       : name === 'tribal' || name === 'outil' ? 'tide' : 'analog';
     if (motif === 'none' && sign === 'none') [motif, motifSound] = ['seq', fig[0] % 2 ? 'resopick' : 'coil'];
+    // One signature in seven is lent to an instrument of the workshop, at the trim of its measured energy.
+    const guest = seeded(Math.imul(seed ^ 0x5d3a1, 0x2545f491));
+    if (!guest(7) && sign !== 'none' && sign !== 'acide')
+      signSound = ['pince', 'arp', 'reponse'].includes(sign) ? (guest(2) ? 'plate' : 'lpg') : 'swarm';
     // Give the two parts different attacks, especially when the synth is already layered.
     if (signSound !== '-' && motifSound === signSound)
       motifSound = motif === 'nappe' ? 'smoke' : signSound === 'dubstab' ? 'resopick' : 'dubstab';
@@ -25873,7 +26343,7 @@ function peakPhrase(r, part, cycle, pass) {
 // Gains for the revised, alternating arrangement. See docs/mix-master.md for the listening tests.
 const PEAK_GAIN = { kick: 0.86, back: 0.62, roll: 0.41, hat: 0.70, levee: 0.98, contre: 0.92, roule: 0.88, court: 0.94, motif: 0.49, sign: 0.54, acid: 0.48, top: 0.29, riser: 0.44, skin: 0.41 },
   PEAK_TRIM = { unison: 1.33, horn: 1.38, resopick: 1.37, dubstab: 1.14, ensemble: 1.04, ladder: 1.13,
-    fold: 1.22, coil: 1.17, cedar: 1.35, husk: 1.19,
+    fold: 1.22, coil: 1.17, cedar: 1.35, husk: 1.19, plate: 1.22, lpg: 1.25, swarm: 1.3,
     claps: 0.58, palm: 0.78, crack: 0.85, blade: 0.82, jab: 0.7, glass: 0.62, stick: 0.63, tok: 0.68, block: 0.7, ride: 0.78, halo: 0.93 };
 function peakMix(m, i, { part }, age, r) {
   // Written in absolute terms: the soundcheck of the title is added after it.
@@ -26417,6 +26887,10 @@ const roCraft = (() => {
       const own = [...new Set(p.hand.split(' ').flatMap(group => group.split(':')[1].split(',')))].filter(upper);
       id.hand = own[id.fig[7] % own.length] ?? id.hand;
     }
+    // One title in seven invites an instrument of the workshop, chosen for the role it has to play.
+    const guest = seeded(stirSeed(seed ^ 0x2b1f3));
+    if (!guest(7) && id.sign !== 'voix' && id.sign !== 'tambours') id.lead = ['phrase', 'reponse'].includes(id.sign) ? 'pipes' : guest(2) ? 'plate' : 'lpg';
+    if (!guest(8) && id.backRole !== 'none') id.hand = 'steel';
     // A repeated hit should not accidentally double the same oscillator.
     if (id.chord !== '-' && id.chord === id.lead) {
       if (id.sign === 'voix') id.chord = 'clavi';
@@ -26516,7 +26990,8 @@ const roCraft = (() => {
       out.undertow=id.persona==='chambre' ? .42:.6;
       return out;
     }
-    const key=focus(id);
+    // The draw of the title may prefer another idea of the library: see labCraft.
+    const lab=labCraft.choose(r), key=lab?.own && lab.idea.name!=='undertow' ? lab.idea.name : '';
     if (!key || (part===4 && id.brk!=='none') || (part===5 && pass===length/64-1)) return out;
     // A question, a complete statement, a dry gap, a different answer.
     const depth=part===2 ? .49:part===3 ? .94:part===4 ? .65:part===5 ? .53:.79;
@@ -31497,7 +31972,10 @@ function leadLine(r, section, b, degree) {
   return notes;
 }
 function scoreCode(r, part = 1, round = 0, second = 0) {
-  if (studies[r.style]) return labCraft.decorate(orchestration.assign(r, studies[r.style].write(r, part, round, second), part), r, part, second);
+  return labCraft.decorate(writtenCode(r, part, round, second), r, part, second);
+}
+function writtenCode(r, part, round, second) {
+  if (studies[r.style]) return orchestration.assign(r, studies[r.style].write(r, part, round, second), part);
   const { style, energy } = r,
     spec = styles[style],
     g = grooves[style],
@@ -32577,6 +33055,7 @@ function setTimeline(list, start, side, first = 0, round = 0, join = false) {
     const item = list.tracks[index],
       span = entries.length || join ? overlap(item) : 0;
     if (entries.length) start += list.length - span;
+    if (entries.length) entries.at(-1).exitSpan = span;
     entries.push({ index, round, side, start, span, blend: item.blend, recipe: setRecipe(list, item, round) });
     side = 1 - side;
   }
@@ -32623,6 +33102,8 @@ function writeSetPhrase(entry, bar, directed = false) {
     recipe.roOut = entry.roOut;
   }
   if (directed) recipe.directed = true;
+  // While two titles overlap, ideas leave the low end to the handoff. A note for this phrase only.
+  if (!entry.playBars && (age < (entry.span ?? 0) || age + 8 > (r.length ?? 64) - (entry.exitSpan ?? 0))) recipe.relay = true;
   const code = orchestration.override(phraseCode(recipe, phase), entry.instruments),
     P = compile(code);
   const levels = {};
@@ -37449,11 +37930,22 @@ const daImage = (() => {
   const musical = new Set(['motif', 'memory', 'reply']);
   const thin = new Set(['leave', 'breath', 'veil', 'space', 'clip', 'end']);
   const high = new Set(['turn', 'dust', 'lift', 'pulse', 'roll', 'holes', 'drift']);
-  function cueFor(id, kind, part = 1) {
+  // The house scene of a style stays. Two titles out of three lend the breath or the lift to a picture
+  // the style does not own, most often one that reads the score.
+  function scenes(id, seed) {
+    const list = looks[id].slice(0, 3);
+    if (seed == null) return list;
+    const roll = seeded(Math.imul(seed ^ nicheSalt(id), 0x5bd1e995) ^ 0x4d2c),
+      others = SHOWN.filter(v => v !== 'code' && !list.includes(v)),
+      pool = roll(4) ? others.filter(v => READS_SCORE.has(v)) : others;
+    if (roll(3) && pool.length) list[1 + roll(2)] = pool[roll(pool.length)];
+    return list;
+  }
+  function cueFor(id, kind, part = 1, seed = null) {
     const s = looks[id];
     if (!s) return null;
     let k = musical.has(kind) ? 1 : thin.has(kind) || part === 4 ? 2 : high.has(kind) || part === 6 ? 3 : 0;
-    const mode = s[k === 2 ? 1 : k === 3 ? 2 : 0],
+    const mode = scenes(id, seed)[k === 2 ? 1 : k === 3 ? 2 : 0],
       pal = k === 0 || k === 2 || (k === 3 && part === 6) ? s[4] : s[3];
     return { mode, pal, role: k, scene: TITLES[VIS.indexOf(mode)], detail: s[5] };
   }
@@ -37469,7 +37961,7 @@ const daImage = (() => {
     if (last === deck.P && previousFocus === focus) return true;
     const style = focus.recipe.style,
       part = phraseAt(focus.recipe, Math.floor(Math.max(0, bar - focus.start) / 8)).part;
-    const picture = cueFor(style, deck.P.art?.state, part);
+    const picture = cueFor(style, deck.P.art?.state, part, focus.recipe.seed);
     last = deck.P;
     previousFocus = focus;
     run.visual = focus;
@@ -37500,7 +37992,7 @@ const daImage = (() => {
       now = R?.x?.currentTime ?? 0;
     const playhead =
       playing && mark ? mark.c + clamp((now - (R.x.outputLatency || 0) - mark.t) / mark.dur, 0, 1) : 0;
-    const picture = entry ? cueFor(id, trace?.state, phraseAt(entry.recipe, Math.floor(age / 8)).part) : null;
+    const picture = entry ? cueFor(id, trace?.state, phraseAt(entry.recipe, Math.floor(age / 8)).part, entry.recipe.seed) : null;
     const auto = Number(
       !!(active() && playing && !locked && !control.manual && !blackout && !cue && !wallGrid)
     );
@@ -37524,7 +38016,7 @@ const daImage = (() => {
       palette: Object.keys(PAL).indexOf(vis.pal)
     };
   }
-  return { cueFor, select, take, control, setLink, packet, active };
+  return { cueFor, scenes, select, take, control, setLink, packet, active };
 })();
 const daUI = (() => {
   const D = artDirection,
@@ -37598,7 +38090,7 @@ const daUI = (() => {
   }
   function screen(row) {
     const p = row.result.P,
-      v = V.cueFor(row.item.recipe.style, row.trace.state, phraseAt(row.item.recipe, row.age / 8).part);
+      v = V.cueFor(row.item.recipe.style, row.trace.state, phraseAt(row.item.recipe, row.age / 8).part, row.item.recipe.seed);
     visual =
       $('daVideo').value === 'on' && $('daBrief').value !== 'source' && !row.mixed && v
         ? v
@@ -37877,7 +38369,7 @@ const daUI = (() => {
           image:
             p.mixed || $('daVideo').value !== 'on' || $('daBrief').value === 'source'
               ? null
-              : V.cueFor(id, t.state, phraseAt(p.item.recipe, k).part)
+              : V.cueFor(id, t.state, phraseAt(p.item.recipe, k).part, p.item.recipe.seed)
         };
       })
     );
@@ -42554,6 +43046,7 @@ const liveLab = (() => {
       if (last.span + overlap(t) > list.length - 24) t.blend = 'swap';
     }
     const span = last || run.join ? overlap(t) : 0;
+    if (last) last.exitSpan = span;
     if (style === 'roDub' && last) last.roOut = span;
     const recipe = setRecipe(list, t);
     const turn = serial % 4;
@@ -44583,13 +45076,14 @@ const liveLab = (() => {
     const part = tag && choice?.band && D.P.v[choice.band.solo];
     const sings = part && Array.from({ length: 8 }, (_, i) => i).some(i => cyc(part, D.P, tag.age + i).length);
     const line = sings && f?.intent !== 'source' ? studioTones.label(part, editorSide) + ' ' + titleArt.approaches[choice.band.line] : '';
-    const detail = choice?.pk ? peakCraft.describe(info.seed) : choice?.portrait ? stageCraft.describe(choice.portrait) + '\nAtelier · ' + labCraft.describe(info.style, info.seed) : flavor ? roCraft.describe(info.seed) : '';
+    const detail = choice?.pk ? peakCraft.describe(info.seed) : choice?.portrait ? stageCraft.describe(choice.portrait) : flavor ? roCraft.describe(info.seed) : '';
+    const atelier = info && labCraft.describe(info);
     const memo = state && run.entries.includes(D.origin) ? f.cast.get(D.origin.serial) : null;
     const sequence = roJourney.caption(memo?.arc);
     if(liveStudy) $('studyCompare').hidden=!!showRun || isDirecting() || codeTakes.playing;
     put('lcTones', [line || flavor, sequence || band].filter(Boolean).join(' · '));
     const gestures = Object.entries(liveGestures.labels).filter(([key]) => D.P.v.some(v => v.p[key] && liveGestures.applyTo(v.kind,key)));
-    $('lcTones').title = [sequence, line && 'Intention du titre · ' + line, detail, band, gestures.map(([key,label])=>label+' · '+key).join('\n')].filter(Boolean).join('\n');
+    $('lcTones').title = [sequence, line && 'Intention du titre · ' + line, detail, atelier && 'Atelier · ' + atelier, band, gestures.map(([key,label])=>label+' · '+key).join('\n')].filter(Boolean).join('\n');
     const target = run?.list.bpm ?? (playing ? live.P.bpm : (spec?.bpm ?? live.P.bpm));
     put('lcSpeed', (target !== D.P.bpm ? 'Cible · ' : '') + target + ' BPM');
     put('lcScale', keysList[D.P.root]?.toUpperCase() + '  ' + scaleName(D.P));
