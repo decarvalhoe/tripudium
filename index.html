@@ -7686,7 +7686,7 @@ body:has(#firstMix:not([hidden])) .tourTarget {
   <p>Une ligne qui commence par | continue la voix du dessus. Alt+Maj+F range le code, Ctrl+/ met une voix en commentaire, Alt+↑ ou ↓ la déplace, Tab complète un mot. Un clic sur une valeur ouvre son curseur.</p>
   <h3>Motifs</h3><dl><dt>x ~ x o</dt><dd>coup, silence, coup, coup doux</dd><dt>0 2 4 / a2 c3</dt><dd>degrés de la gamme, ou notes</dd><dt>[a b]</dt><dd>groupe dans un seul temps</dd><dt>[0,2,4]</dt><dd>accord</dd><dt>&lt;a b&gt;</dt><dd>un élément différent par mesure</dd><dt>x*4 &nbsp; x/2</dt><dd>accélérer, ralentir</dd><dt>x!3 &nbsp; x@3</dt><dd>répéter, allonger</dd><dt>x(3,8) &nbsp; x(3,8,2)</dt><dd>rythme euclidien, avec rotation. x(-3,8) joue ses silences, x(&lt;3 5&gt;,8) alterne</dd><dt>x? &nbsp; x?.2</dt><dd>absent une fois sur deux, ou une fois sur cinq</dd><dt>[a | b]</dt><dd>choix au hasard à chaque mesure</dd><dt>0..7</dt><dd>suite de degrés</dd><dt>a _ b</dt><dd>prolonger la note précédente</dd><dt>{a b c}%4</dt><dd>boucle de 3 pas jouée sur une grille de 4</dd><dt>Am7 F^7</dt><dd>accord nommé, en majuscule. La basse joue la fondamentale</dd></dl>
 <h3>Set live</h3><p>Choisis un parcours, le nombre de titres et leur durée. Lancer le set compose puis mixe les deux platines. En lecture, Prendre le relais utilise le tempo de A. La touche M, Manuel, BEAT SYNC sur la FLX4 ou un mouvement de tranche fige les phrases au mix actuel. Maj + M ou Shift + BEAT SYNC rend le mix à l’agent. Il poursuit le titre dominant à la prochaine phrase puis prépare le suivant. Le casque et le master restent libres. Aucun appel réseau sans demande explicite dans Agent.</p><h3>Studio audio</h3><p>Les deux platines de Mix live sont synchronisées. Studio ouvre les réglages audio. B suit le tempo de A. Charge B puis déplace le fondu vers la droite. Choisis Pan, Coupe-bas, Écho ou Réverb. pour les potentiomètres d’une banque. Clique sur un nom pour ouvrir la tranche. Les réglages fins se font en glissant avec Maj. Double-clique pour réinitialiser un réglage. Dans Composer, choisis un exemple puis écoute une section de huit mesures à l’arrêt. Les cadenas gardent des parties lors du prochain tirage. Tu peux modifier les accords et les degrés du motif. L’évolution automatique développe 64, 128 ou 256 mesures. Les exports WAV et MIDI commencent à l’intro. Manuel fige le morceau en cours.</p><h3>Voix</h3><p>kick snare clap hat open rim tom cow riser conga acid bass lead fm stab pad keys pluck tine wood prism dub haze vowel chank satin oxide wire mutehorn throat chime felt reed brass ping reel aerial cipher zap clav. Ajoute un chiffre pour doubler une voix, comme fm2.</p>
-<h3>Réglages</h3><dl><dt>gain pan cut reso dist delay room decay hpf oct tune width attack punch</dt><dd>un nombre, un balayage 300..2000/8 (sur 8 mesures), rand, ou un motif "&lt;400 900&gt;". Ajoute :up, :down, :tri, :sq, :walk ou :rand pour changer la forme du balayage</dd><dt>bass psy .9 &nbsp; bass rumble .7</dt><dd>basse psytrance en notes courtes, ou traîne grave entre les kicks</dd><dt>lead hoover .8 &nbsp; fm squelch .8</dt><dd>hoover à chute de hauteur, ou balayage résonant alterné</dd><dt>acid bend 5</dt><dd>glisser depuis cinq demi-tons au-dessus. Accepte un motif pas à pas</dd><dt>cross .4 &nbsp; bloom .5 &nbsp; inhale .6</dt><dd>écho croisé 3/16 et 5/16, pièce qui s’ouvre après la note, réverbération inversée qui s’arrête sur l’attaque</dd><dt>pli .4</dt><dd>onde repliée, harmoniques impaires</dd><dt>chop 8 &nbsp; fit 1</dt><dd>sample chargé : jouer sa tranche 0 à 7 selon le numéro écrit, et le caler sur une mesure</dd><dt>fast 2, slow 2, late .25</dt><dd>temps de la ligne</dd><dt>chance .7</dt><dd>probabilité de chaque note</dd></dl>
+<h3>Réglages</h3><dl><dt>gain pan cut reso dist delay room decay hpf oct tune width attack punch</dt><dd>un nombre, un balayage 300..2000/8 (sur 8 mesures), rand, ou un motif "&lt;400 900&gt;". Ajoute :up, :down, :tri, :sq, :walk ou :rand pour changer la forme du balayage</dd><dt>bass psy .9 &nbsp; bass rumble .7</dt><dd>basse psytrance en notes courtes, ou traîne grave entre les kicks</dd><dt>lead hoover .8 &nbsp; fm squelch .8</dt><dd>hoover à chute de hauteur, ou balayage résonant alterné</dd><dt>acid accent &quot;1 0 0 1&quot;</dt><dd>accent 303 : la note s’ouvre davantage et se referme plus vite. Des accents rapprochés montent de plus en plus haut</dd><dt>acid bend 5</dt><dd>glisser depuis cinq demi-tons au-dessus. Accepte un motif pas à pas</dd><dt>cross .4 &nbsp; bloom .5 &nbsp; inhale .6</dt><dd>écho croisé 3/16 et 5/16, pièce qui s’ouvre après la note, réverbération inversée qui s’arrête sur l’attaque</dd><dt>pli .4</dt><dd>onde repliée, harmoniques impaires</dd><dt>chop 8 &nbsp; fit 1</dt><dd>sample chargé : jouer sa tranche 0 à 7 selon le numéro écrit, et le caler sur une mesure</dd><dt>fast 2, slow 2, late .25</dt><dd>temps de la ligne</dd><dt>chance .7</dt><dd>probabilité de chaque note</dd></dl>
 <h3>Transformations</h3><p>Elles s’appliquent dans l’ordre écrit. Les effets possibles sont rev, fast, ply, mute, roll, stut, half, shift, up, down, thin et lock.</p><dl><dt>every 4 rev</dt><dd>un effet toutes les quatre mesures</dd><dt>chunk 4 ply</dt><dd>un effet sur un quart de la mesure, qui avance à chaque mesure</dd><dt>sometimes ply</dt><dd>au hasard. often et rarely sont plus ou moins fréquents</dd><dt>jux rev</dt><dd>original à gauche, transformé à droite</dd><dt>off 1/8 2 .6</dt><dd>copie décalée d’une croche, deux degrés plus haut, à 60 %</dd><dt>echo 3 1/8 .6</dt><dd>trois répétitions qui s’éteignent</dd><dt>preecho 3 3/16 .6</dt><dd>trois répétitions avant la note, de plus en plus fortes</dd><dt>every 8 lock</dt><dd>sillon fermé : la mesure se bloque sur une boucle de plus en plus courte</dd><dt>hocket 1/2</dt><dd>garder une attaque sur deux, l’autre part va sur une autre voix avec hocket 2/2</dd><dt>iter 4</dt><dd>décaler le départ d’un quart à chaque mesure</dd><dt>struct "x(5,8)"</dt><dd>donner ce rythme aux notes du motif</dd><dt>walk 0..7 &nbsp; alea 0..7</dt><dd>remplacer les notes par une ligne sinueuse, ou par des degrés au hasard</dd><dt>loop 4 12</dt><dd>répéter quatre mesures à partir de la treizième, hasard compris</dd><dt>seed 3</dt><dd>un autre tirage, toujours reproductible</dd></dl>
 <h3>Harmonie et forme</h3><dl><dt>chords "&lt;0 5 2 6&gt;"</dt><dd>progression commune, en degrés ou en accords nommés. Une ligne à part</dd><dt>follow</dt><dd>suivre la progression. x joue l’accord, 0 1 2 ses notes</dd><dt>arp updown 16</dt><dd>arpéger par doubles croches. up, down, alea, ou des rangs "0 2 1 3"</dd><dt>strum .4</dt><dd>égrener l’accord</dd><dt>add "&lt;0 2&gt;"</dt><dd>transposer le motif en degrés</dd><dt>form "&lt;A!8 B!8&gt;"</dt><dd>sections du morceau. Une ligne à part</dd><dt>in AB</dt><dd>jouer seulement dans ces sections</dd><dt>mask "&lt;x!7 ~&gt;"</dt><dd>couper la voix une mesure sur huit</dd></dl>
 <h3>Global</h3><dl><dt>bpm 134</dt><dd>tempo, de 40 à 240</dd><dt>scale a phrygian</dt><dd>minor, major, dorian, phrygian, harmonic, penta, lydian, mixolydian, locrian, melodic, hijaz, pentamaj, blues, hirajoshi, tons, chroma</dd><dt>seed 12</dt><dd>changer tous les tirages au hasard du morceau</dd><dt>swing .3 &nbsp; duck .7</dt><dd>swing, et creux des synthés sous le kick</dd><dt>feel .15</dt><dd>jeu humain commun à toutes les voix</dd><dt>texte glitch .6</dt><dd>le code dans l’image : net, neon, onde, glitch, pluie, tunnel, miroir, zoom ou pochoir. Intensité fixe ou balayée, 0..1/8:up</dd><dt>visu "&lt;tunnel!8 code!8&gt;" rouge</dt><dd>une image par mesure. texte accepte aussi un motif</dd><dt>visu tunnel rouge</dt><dd>flux, orbite, tunnel, kaleido, ondes, moire, damier, code ou noir. Palettes disponibles en lime, bleu, rose, rouge, jaune, blanc, ambre et glacier</dd></dl>
@@ -8109,7 +8109,7 @@ body:has(#firstMix:not([hidden])) .tourTarget {
      <h3>Interprétation</h3>
      <label>Énergie<input id="driveGen" type="range" min="1" max="5" value="3"><output id="energyRead"></output></label>
      <label>Variations<input id="motionGen" type="range" min="1" max="5" value="3"><output id="motionRead"></output></label>
-     <label>Swing<input id="swingGen" type="range" min="0" max="65" value="36"><output id="swingRead"></output></label>
+     <label>Swing<input id="swingGen" type="range" min="0" max="65" value="44"><output id="swingRead"></output></label>
      <label>Toucher<input id="feelGen" type="range" min="0" max="100" value="54"><output id="feelRead"></output></label>
      <div class="familyHead"><strong>Réécrire</strong><span>Garder</span></div>
      <div id="families"></div>
@@ -9178,7 +9178,14 @@ const clubVoices = {
   dubstab:    [.26, .004, .34, .064, .46],
   ladder:     [.16, .002, .49, .022, .38]
 };
-function playClubVoice(id, { x, t, amp, osc, mix, fil, o, dur, hz, pos, velocity, color, sway, glideIn }) {
+// The accent of a 303 charges a capacitor: the closer the previous accents, the higher the next one climbs.
+function accentOf(V, o, pos) {
+  const press = clamp(o.accent ?? 0, 0, 1);
+  let charge = 0;
+  if (press) for (let i = 1; i < 4; i++) if (pos >= i / 16) charge += V.p.accent(pos - i / 16) * 0.5 ** i;
+  return { press, lift: 1 + press * (1 + 1.1 * charge) };
+}
+function playClubVoice(id, { x, t, amp, osc, mix, fil, o, dur, hz, pos, velocity, color, sway, glideIn, push = 0 }) {
   const [normal, onset, held, release, level] = clubVoices[id];
   const body = clamp(Math.min(o.decay ?? normal, dur * (o.gate ?? .93)), .029, 4);
   const attack = clamp(o.attack ?? onset, .0012, body * .4);
@@ -9188,7 +9195,7 @@ function playClubVoice(id, { x, t, amp, osc, mix, fil, o, dur, hz, pos, velocity
   const width = clamp(o.width ?? .67, 0, 1);
   // A written accent opens the filter as well as changing the output level.
   const touch = clamp(((o.gain ?? .6) - .6) * .72, -.25, .16);
-  const strength = clamp(velocity * (1 + touch + .1 * sway(6)), .48, 1.25);
+  const strength = clamp(velocity * (1 + touch + push + .1 * sway(6)), .48, 1.25);
   const group = gainNode(x, 1);
   const twin = (i, wave, det, pan, volume, multiple = 1, drop = 0) => {
     const f = hz * multiple;
@@ -9733,7 +9740,7 @@ function playCraft(id, { x, t, amp, osc, noi, mix, fil, o, dur, hz, V, e, pos, R
     }
   }
   if (Object.hasOwn(clubVoices, id))
-    return playClubVoice(id, { x, t, amp, osc, mix, fil, o, dur, hz, pos, velocity, color, sway, glideIn });
+    return playClubVoice(id, { x, t, amp, osc, mix, fil, o, dur, hz, pos, velocity, color, sway, glideIn, push: id === 'ladder' ? .16 * (accentOf(V, o, pos).lift - 1) : 0 });
   // Tuned voices. Their length follows the written decay, not the size of an object.
   tail = 1;
   const len = clamp(o.decay ?? 0.3, 0.03, 4);
@@ -11209,7 +11216,7 @@ const orchestration = (() => {
   return { design, assign, rank, select, override };
 })();
 const NUM =
-    'gain pan cut reso dist delay room decay hpf oct tune width attack punch feel color swell gate pocket organ pick phase slice upright sub bend rate shell beads logdrum caja rasp bajo coro rewind brush boom motor snap thumb psy rumble hoover squelch chop fit dip sway vary crush pickup dubsend shuttle sweep undertow cross bloom inhale pli'.split(
+    'gain pan cut reso dist delay room decay hpf oct tune width attack punch feel color swell gate pocket organ pick phase slice upright sub bend rate shell beads logdrum caja rasp bajo coro rewind brush boom motor snap thumb psy rumble hoover squelch chop fit dip sway vary crush pickup dubsend shuttle sweep undertow cross bloom inhale pli accent'.split(
       ' '
     ),
   LIM = {
@@ -11272,6 +11279,7 @@ const NUM =
     bloom: [0, 1],
     inhale: [0, 1],
     pli: [0, 1],
+    accent: [0, 1],
     texte: [0, 1]
   };
 const SC = {
@@ -11748,7 +11756,7 @@ const shortNumber = t =>
   /^-?\d*\.?\d+$/.test(t) ? t.replace(/^(-?)0+(?=\.\d)/, '$1').replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '') || '0' : t;
 // Sound first, then space. Transformations stay in the order they were written.
 const SETTINGS =
-  'sound gain psy rumble hoover squelch decay attack gate punch tune oct bend color vary width cut reso pli dist crush hpf swell dip room delay pan feel pocket sway pickup dubsend shuttle sweep undertow cross bloom inhale'.split(' ');
+  'sound gain accent psy rumble hoover squelch decay attack gate punch tune oct bend color vary width cut reso pli dist crush hpf swell dip room delay pan feel pocket sway pickup dubsend shuttle sweep undertow cross bloom inhale'.split(' ');
 const ARITY = { hocket: 1, every: 2, chunk: 2, sometimes: 1, often: 1, rarely: 1, jux: 1, iter: 1, struct: 1, walk: 1, alea: 1, seed: 1, in: 1, mask: 1, add: 1, strum: 1, fast: 1, slow: 1, late: 1, chance: 1 };
 function settings(tk) {
   const sound = [],
@@ -15399,7 +15407,8 @@ function hit(R, P, V, e, t, bar, pos, track) {
         const acid = K === 'acid',
           bass = K === 'bass',
           pad = K === 'pad';
-        const f = fil('lowpass', 1000, o.reso ?? (acid ? 10 : 0)),
+        const { press, lift } = acid ? accentOf(V, o, pos) : { press: 0, lift: 1 };
+        const f = fil('lowpass', 1000, (o.reso ?? (acid ? 10 : 0)) * (1 + 0.15 * press)),
           C = o.cut ?? { acid: 730, bass: 470, lead: 2700, stab: 1800, pad: 1530 }[K],
           cut = v => clamp(v, 45, x.sampleRate * 0.45);
         const set = {
@@ -15482,9 +15491,9 @@ function hit(R, P, V, e, t, bar, pos, track) {
               : (o.decay ??
                 { acid: Math.min(0.4, dur * 1.5), bass: Math.min(0.62, dur * 1.48), lead: 0.35, stab: 0.31 }[K]);
           const a = Math.min(o.attack ?? 0.003, d * 0.4);
-          f.frequency.setValueAtTime(cut(C * (acid ? 3.65 : 2.25)), t);
-          f.frequency.exponentialRampToValueAtTime(cut(C * (acid ? 0.59 : 0.76)), t + d * 0.62);
-          const pk = { acid: 0.36, bass: 0.47, lead: 0.27, stab: 0.225 }[K];
+          f.frequency.setValueAtTime(cut(C * (acid ? 3.65 * lift : 2.25)), t);
+          f.frequency.exponentialRampToValueAtTime(cut(C * (acid ? 0.59 : 0.76)), t + d * 0.62 * (1 - 0.3 * press));
+          const pk = { acid: 0.36 * (1 + 0.1 * press), bass: 0.47, lead: 0.27, stab: 0.225 }[K];
           amp.setValueAtTime(0, t);
           amp.linearRampToValueAtTime(pk, t + a);
           amp.exponentialRampToValueAtTime(pk * (bass ? 0.71 : 0.41), t + d * 0.5);
@@ -17273,7 +17282,7 @@ const WORDS = {
   gain: ['niveau', 'gain .8'], pan: ['gauche −1, droite 1', 'pan -.3'], cut: ['filtre, en hertz', 'cut 300..3000/8:tri'], reso: ['résonance du filtre', 'reso 12'],
   dist: ['saturation', 'dist .3'], delay: ['envoi d’écho', 'delay .35'], room: ['réverbération', 'room .3'], decay: ['longueur du son', 'decay .2'], hpf: ['coupe-bas', 'hpf 180'],
   oct: ['octave', 'oct 1'], tune: ['accord en demi-tons', 'tune 2'], width: ['largeur stéréo', 'width .6'], attack: ['attaque', 'attack .02'], punch: ['impact du kick', 'punch .8'],
-  feel: ['jeu humain', 'feel .2'], color: ['timbre', 'color .5'], gate: ['durée des notes', 'gate .8'], bend: ['glissé, en demi-tons', 'bend "0 0 7 0"'],
+  feel: ['jeu humain', 'feel .2'], color: ['timbre', 'color .5'], gate: ['durée des notes', 'gate .8'], bend: ['glissé, en demi-tons', 'bend "0 0 7 0"'], accent: ['accent 303, filtre et niveau', 'accent "1 0 0 1"', 'acid'],
   dip: ['creux propre à la piste sous le kick', 'dip .5'], sway: ['retard qui respire, en millisecondes', 'sway 6'], vary: ['frappes jamais identiques', 'vary .6'], crush: ['grain de vieux sampler', 'crush .3'],
   psy: ['basse psytrance, notes courtes', 'psy .9', 'bass'], rumble: ['traîne grave entre les kicks', 'rumble .6', 'bass'], hoover: ['hoover rave', 'hoover .8', 'lead'], squelch: ['balayage résonant', 'squelch .7', 'fm'],
   boom: ['longue queue grave', 'boom .6', 'kick'], slice: ['batterie jouée en tranches', 'slice 1', 'kick snare hat'],
@@ -19313,6 +19322,8 @@ const CRAFT = [
   ['any', 'Petits accidents', 'Double un coup sur quatre environ. Le tirage reste le même à chaque lecture.', 'rarely ply'],
   ['any', 'Motif qui glisse', 'Commence un temps plus loin à chaque mesure et revient au bout de quatre.', 'iter 4'],
   ['any', 'Rythme emprunté', 'Garde les notes et leur donne cinq attaques sur huit.', 'struct "x(5,8)"'],
+  ['any', 'Cinquillo', 'Le rythme caribéen x.xx.xx. demande deux croches de décalage.', 'struct "x(5,8,2)"'],
+  ['acid', 'Accent 303', 'Trois notes ouvrent le filtre et se referment vite. Les deux dernières, voisines, montent plus haut.', 'accent "[1 0 0 0 0 0 1 1]"'],
   ['Mélodie'],
   ['syn', 'Canon', 'Une croche plus tard, la même phrase répond une tierce plus haut.', 'off 1/8 2 .55'],
   ['syn', 'Écho pointé', 'Trois répétitions en croches pointées. Laisse des silences dans le motif.', 'echo 3 3/16 .55'],
@@ -22888,7 +22899,7 @@ const styles = {
   house: {
     label: 'Deep house',
     bpm: 124,
-    swing: 0.36,
+    swing: 0.44,
     mode: 'dorian',
     root: 'a',
     chords: [
@@ -23048,7 +23059,7 @@ const grooves = {
     broken: true
   },
   garage: {
-    kick: ['069', '079e', '06b', '059', '03a'],
+    kick: ['069', '079e', '06b', '0a', '03a'],
     bass: ['1369e', '16be', '036ae', '279e', '069d', '25ae'],
     comp: ['136b', '269', '16be', '359e', '36a'],
     top: ['26b', '29e', '36a'],
@@ -24928,6 +24939,7 @@ function nichePhrase(r, part, cycle, pass) {
     lane = dice(3, 40),
     floor = line.low ? absolute(line.name, 0, line.low) : 0;
   let lineGain = gains[7],
+    lineAccent = '',
     extra = '',
     orbit = line.sweep;
   if (line.type === 'perc') raw(7, rollOf(dice(3, 41), line.notes));
@@ -24971,6 +24983,7 @@ function nichePhrase(r, part, cycle, pass) {
         at = new Map(own);
       raw(7, '{' + Array.from({ length: loop }, (_, t) => (at.has(t) ? floor + at.get(t) : '~')).join(' ') + '}%16');
       lineGain = '"{' + Array.from({ length: loop }, (_, t) => ((strong.includes(t) ? 1 : 0.6) * gains[7]).toFixed(3)).join(' ') + '}%16"';
+      if (line.name === 'acid') lineAccent = ' accent "{' + Array.from({ length: loop }, (_, t) => +strong.includes(t)).join(' ') + '}%16"';
       extra = ' bend "{' + Array.from({ length: loop }, (_, t) => {
         const i = own.findIndex(([s]) => s === t);
         return i > 0 && glide.includes(t) ? clamp(semi(own[i - 1][1]) - semi(own[i][1]), -12, 12) : 0;
@@ -24991,6 +25004,7 @@ function nichePhrase(r, part, cycle, pass) {
       }
     });
     if (!loop) lineGain = '"[' + Array.from({ length: 16 }, (_, t) => ((strong.includes(t) ? 1 : 0.6) * gains[7]).toFixed(3)).join(' ') + ']"';
+    if (!loop && line.name === 'acid') lineAccent = ' accent "[' + Array.from({ length: 16 }, (_, t) => +strong.includes(t)).join(' ') + ']"';
     if (bendsByBar.length) extra = ' bend ' + perBar(bendsByBar);
     else if (!loop && line.name === 'acid') {
       const bends = Array.from({ length: 16 }, (_, t) => {
@@ -25000,7 +25014,7 @@ function nichePhrase(r, part, cycle, pass) {
       extra = ' bend "[' + bends.join(' ') + ']"';
     }
   }
-  sound(7, line.name, [lineGain, extra + ' ' + line.fx + sweep(orbit, 3, 62) + (['acid', 'goa'].includes(line.type) ? '' : form(7))]);
+  sound(7, line.name, [lineGain, lineAccent + extra + ' ' + line.fx + sweep(orbit, 3, 62) + (['acid', 'goa'].includes(line.type) ? '' : form(7))]);
   return finish(voices);
 }
 function nicheMix(m, i, { part }, age, r) {
@@ -31588,6 +31602,8 @@ function scoreCode(r, part = 1, round = 0, second = 0) {
             : 0.1;
   const compGain = g.keys === 'tine' ? (quiet ? 0.77 : 0.69) : g.keys === 'keys' ? 0.72 : acid ? 0.35 : 0.43;
   const topGain = afro ? 0.56 : (0.22 + energy * 0.035).toFixed(2);
+  const pressed = acid ? stepsOf(rollOf(streamFor(r, 3, 91), ['36be', '27ad', '369c', '67e', '2adf'])) : [],
+    accent303 = '"[' + Array.from({ length: 16 }, (_, n) => +pressed.includes(n)).join(' ') + ']"';
   const leadOpts = {
     pluck: 'gain .85 decay .97 width .67 cut ' + glow * 2 + ' delay .36 room .33',
     wood: 'gain .87 decay ' + (afro ? '.42' : '.91') + ' cut ' + (glow + 1900) + ' delay .32 room .4',
@@ -31600,7 +31616,7 @@ function scoreCode(r, part = 1, round = 0, second = 0) {
       ' cut ' +
       Math.floor(glow * 0.83) +
       ' width .79 delay .4 room .52',
-    acid: 'gain .78 cut 330..' + Math.floor(glow * 0.58) + '/8 delay .32 room .24 reso 10 dist .18'
+    acid: 'gain .78 cut 330..' + Math.floor(glow * 0.58) + '/8 delay .32 room .24 reso 10 dist .18 accent ' + accent303
   };
   return orchestration.assign(r, [
     '// ' + spec.label + ' · ' + parts[part] + ['', ' II', ' III', ' IV'][second] + ' · ' + r.seed,

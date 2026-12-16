@@ -69,6 +69,7 @@ Le relais de break est couvert par `set.cjs` et `balance.cjs`, y compris lorsque
 | `motor.cjs` | Detroit : hauteur et fin des impacts graves à 70, 136 et 190 BPM, swing maximal compris |
 | `boogie.cjs` | New York : neuvièmes, anticipations, dialogue clavinet et cuivres, relâchement des cordes |
 | `slices.cjs` | Bristol : découpe de batterie à 106, 166 et 190 BPM, notes fantômes |
+| `accent.cjs` | Accent 303 mesuré sur le rendu : ouverture, fermeture, montée des accents voisins. Cinquillo, kick 2-step et swing house |
 | `echo.cjs` | Berlin : deux lignes de délai à trois tempos, séparation des platines, décroissance |
 
 ## Set, mix et direction
