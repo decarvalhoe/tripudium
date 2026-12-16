@@ -21,7 +21,7 @@ Tu écris la musique en code, deux platines la mixent, et le même programme dev
 Le studio s’ouvre dans le navigateur, sans compte ni installation. Il continue de jouer hors ligne.
 
 <p align="center">
-  <b>45 niches</b> de 88 à 212 BPM · <b>97 instruments</b> · <b>2 platines</b> et 16 tranches<br>
+  <b>45 niches</b> de 88 à 212 BPM · <b>99 instruments</b> · <b>2 platines</b> et 16 tranches<br>
   <b>12 générateurs</b> d’images · <b>1 fichier</b> de 4,8 Mo, rien à compiler
 </p>
 
@@ -238,7 +238,7 @@ Les tests demandent Node.js 22 et Chrome. [Vérifier Tripudium](docs/verificatio
 | [Manuel](docs/manuel.md) | Toutes les commandes, surface par surface |
 | [Composer en live coding](docs/composition.md) | Le langage, les techniques, le set continu, les modèles |
 | [Identité des morceaux](docs/identites.md) | Solistes, réponses, mémoire du thème et relevé par niche |
-| [Choisir le son d’un titre](docs/timbres.md) | Les 97 instruments et la commande `sound` |
+| [Choisir le son d’un titre](docs/timbres.md) | Les 99 instruments et la commande `sound` |
 | [Ce que le catalogue a donné](docs/recolte.md) | Douze études à ouvrir, les idées de l’agent et le sort des 180 fiches |
 | [Mixer des disques et des créations](docs/mix-automatique.md) | Le set hybride et les gestes de mix automatiques |
 | [Bibliothèque de composition](recherche/base/README.md) | 53 repères dans Composition → Techniques, 1 481 conseils, 403 écoutes référencées et 794 exemples de code |
@@ -246,6 +246,7 @@ Les tests demandent Node.js 22 et Chrome. [Vérifier Tripudium](docs/verificatio
 | [Direction mélodique et harmonique](docs/harmonie.md) | Essais par niche, accords, échos, phrasé du thème et vérifications sur 45 styles |
 | [Mixage et master](docs/mix-master.md) | Préécoute, relais de basse, profils Pur, Live et Club, bancs de mesure |
 | [București](docs/rominimal.md) · [Peak time](docs/peaktime.md) | Recherche, mesures et limites des deux niches de fond |
+| [Peak Time et Hypnotic](docs/peak-hypnotic.md) | Faire respirer la nappe, accorder le tom et laisser les attaques au ping |
 | [Techno et psytrance](docs/techno-psytrance.md) · [Scènes de ville](NICHES.md) | Les règles de chaque niche et leurs sources |
 | [Nuit à Bucarest](docs/nuit-bucuresti.md) | Séquences du set, comparaison à l’écoute, relais, mesure du temps réel et reprise manuelle |
 | [Cinq études modifiables](docs/gestes-du-live.md) | Basse, écho, charley, accord et pièce du kick dans Composition → Techniques. Comparaison A/B et décisions du directeur de București |
