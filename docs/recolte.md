@@ -6,6 +6,8 @@ Passe du 16 décembre 2026, à partir de `main` à `3498f27`. Le [catalogue](res
 
 Cette passe relit tout le fonds, y compris les légendes d’origine gardées hors du dépôt. Elles donnent des pas, des hertz et des millisecondes. Ce document dit ce qui se joue maintenant, où, et ce qui reste dehors.
 
+Une seconde passe, le même jour, a retiré les listes par genre. Toutes les idées, les instruments et les images sont ouverts à tous les styles.
+
 ## Le bilan des 180 fiches
 
 | État | Fiches | Sens |
@@ -57,21 +59,25 @@ La banque passe de 92 à 97 sons. Ils sont alignés au même niveau que les autr
 
 ## Ce que l’agent joue
 
-Chaque titre reçoit **une idée** au premier plan et **une fin de break**. La graine les choisit dans une liste propre à la niche. Le choix n’utilise aucun tirage du compositeur : la forme, la grille d’accords et le thème du titre ne bougent pas quand une idée change. Dans treize niches, les nouveaux instruments entrent dans les ensembles. Une graine d’avant peut donc y changer de soliste. Les prises enregistrées gardent leur code.
+Chaque titre reçoit **une idée** au premier plan et **une fin de break**. Les quinze idées et les quatre fins sont ouvertes aux 53 styles : les 45 niches, București, les dix villes et Peak Time compris, et les huit styles de base.
+
+Le moteur n’applique pas une liste par genre. Il écrit le titre, lit sa partition, puis écarte les idées qu’elle ne peut pas porter. Le souffle demande un silence avant la note. La boucle impaire demande une ligne, pas un accord tenu. Chaque style garde des préférences, qui passent devant les autres dans le tirage. La graine décide du reste.
+
+Le choix n’utilise aucun tirage du compositeur : la forme, la grille d’accords et le thème du titre ne bougent pas quand une idée change. Les prises enregistrées gardent leur code.
 
 L’idée suit la forme : une question dans la troisième section, l’énoncé complet dans la quatrième, rien au retour du break, puis une réponse plus fournie. Elle se tait dans les entrées, les sorties et le réglage sobre. Deux titres voisins qui portent la même idée coûtent des points au moment de choisir le suivant.
 
 | Idée | Ce qui change | Fiches |
 | --- | --- | --- |
 | `comet` | Boucle impaire sous un filtre dont la période n’a aucun facteur commun avec elle | DL074, DL076, DL077, DL080 |
-| `odd` | La ligne acide passe à neuf, onze ou treize pas, avec ses accents et ses glissés | DL085, DL088, DL091 |
+| `odd` | Une ligne de seize pas passe à neuf, onze ou treize pas, avec ses accents et ses glissés | DL085, DL088, DL091 |
 | `wheel` | L’accord tourne sur sept, onze ou treize pas et dérive pendant tout le titre | DL075, DL087 |
 | `pair` | Deux accords sur la même racine. Seule la tierce monte à la quarte | DL003, DL046, DL051 |
 | `lean` | Deux doubles croches de basse penchent vers la note qui nomme le mode | DL034, DL044, DL045, DL047 |
-| `three` | Seize charleys, un accent tous les trois | DL024, DL029 |
-| `throw` | La dernière frappe d’une mesure sur deux part dans l’écho croisé | DL031, DL035, DL036 |
+| `three` | Un accent tous les trois pas sur le charley ou la percussion. Sur des triolets, un accent toutes les quatre notes | DL024, DL029 |
+| `throw` | La dernière frappe d’une mesure sur deux part dans l’écho croisé. La caisse ou la fin du thème passent en premier | DL031, DL035, DL036 |
 | `cross`, `bloom`, `inhale`, `preecho` | Les retours ci-dessus, sur l’accord ou la voix qui répond | DL071, DL060, DL039, DL038 |
-| `sweep`, `shuttle`, `pickup`, `dubsend` | Les gestes de București, ouverts aux niches qui les supportent | DL067 à DL070 |
+| `sweep`, `shuttle`, `pickup`, `dubsend` | Les gestes de București, ouverts à toutes les partitions qui les supportent | DL067 à DL070 |
 
 | Fin de break | Ce qui change | Fiche |
 | --- | --- | --- |
@@ -80,7 +86,26 @@ L’idée suit la forme : une question dans la troisième section, l’énoncé 
 | `inhale` | La pièce inspire vers chaque accord, puis deux pas restent vides | DL039 |
 | `announce` | L’accord s’annonce de plus en plus fort | DL038 |
 
-Au survol du timbre, sous le nom de la niche, le studio affiche l’idée du titre et ses fiches. București garde son propre directeur. Peak Time garde ses proportions mesurées sur disques et ne reçoit que des retours, jamais de notes.
+Au survol du timbre, sous le nom de la niche, le studio affiche l’idée du titre et ses fiches.
+
+### Ce que le moteur refuse
+
+Ces limites viennent des mesures, pas du genre :
+
+- **Basse tenue.** `pickup` raccourcit les notes. Sur une basse longue, elle retirait de 5 à 13 dB de grave. Elle est maintenant dosée selon la durée réelle des notes, compensée en niveau, et refusée au-delà de 2,3 doubles croches en moyenne.
+- **Grave trop bas.** `lean` ne descend pas sous 41 Hz, sauf si la ligne y joue déjà.
+- **Voix trop discrète.** `sweep` demande une tenue assez longue et assez forte pour que le filtre s’entende.
+- **Ligne dense.** L’envoi de `cross` baisse au-delà de quatre frappes par mesure, sinon les échos s’empilent.
+- **Nappe inversée.** Le souffle final ne la coupe pas : elle mène déjà au temps fort.
+- **Recouvrement de deux titres.** Les idées qui touchent au grave attendent la fin du relais.
+- **Peak Time.** Ses proportions sont mesurées sur disques. Une idée y est refusée si l’accord et la signature jouent dans la même mesure, si une note sort de la triade, si la basse entre dans le break ou si le roulement de caisse perd des coups.
+- **București.** Ses cinq gestes restent écrits par son propre directeur. Un titre reçoit soit l’un d’eux, soit une idée commune.
+
+### Instruments et images
+
+Les instruments de l’atelier peuvent remplacer le soliste ou une percussion dans toutes les niches, avec un tirage à part qui ne déplace pas le reste de l’ensemble. Sur 120 titres par niche, 30 % des titres en font entendre au moins un. Peak Time n’en reçoit que rarement, dans sa signature. Une graine d’avant peut donc changer de soliste.
+
+Pour l’image, la scène principale d’une niche ne change pas. Deux titres sur trois prêtent la respiration ou la montée à une autre image, le plus souvent une de celles qui lisent la partition.
 
 ## Ce que l’image montre
 
@@ -98,6 +123,8 @@ Sans lecture en cours, ces images suivent un motif de démonstration. Avec une e
 Les numéros des anciennes images ne changent pas, donc les affectations MIDI et OSC non plus. Les nouvelles occupent les places 9 à 12. Vers Spout et NDI, il faut le pont de cette version. Un pont plus ancien reçoit Ondes à la place.
 
 ## Mesures
+
+### Première passe
 
 La référence est `3498f27`, aux mêmes graines.
 
@@ -131,6 +158,36 @@ En lecture réelle dans Chrome, avec une nouvelle image à l’écran, 78 second
 
 `throw` et `inhale` restent discrets dans les niches denses. Le chiffre dit qu’un changement ressort du mix, pas qu’il plaît.
 
+### Ouverture à tous les styles
+
+La référence est la première passe, `0b12527`, aux mêmes graines.
+
+| Contrôle | Première passe | Ouvert partout |
+| --- | ---: | ---: |
+| Écart moyen de niveau entre trois titres d’une niche, 45 niches | 0,64 dB | 0,65 dB |
+| Plus grand écart | 1,55 dB | 1,50 dB |
+| Couples niche et soliste, 1 080 titres | 261 | 367 |
+| Même soliste deux titres de suite, sur 945 voisinages | 1 | 1 |
+| Même rythme de thème deux titres de suite | 13 | 9 |
+| Frottements sur les notes exposées | 1,46 % | 1,45 % |
+
+Le niveau moyen d’une niche bouge de 0,18 dB au plus. Les quinze idées ont été comparées avec et sans, sur cinq styles chacune : la plus lourde ajoute 0,9 dB au mix, la plupart moins de 0,2 dB.
+
+Sur douze titres, une niche fait entendre de 5 à 10 idées différentes. Deux titres voisins portent la même idée dans 6 % des cas et la même fin de break dans 23 % des cas.
+
+Dans un set continu, 98 % des phrases qui annoncent une idée la font sonner après la direction en direct. Cinq niches jouées dans Chrome, dont Peak Time et București, ont donné 3 041 notes sans retard ni perte, à 60 images par seconde.
+
+Le niveau intégré des sets longs et la perte en mono n’ont pas été remesurés pour cette passe.
+
+| Idée | Nouveaux styles, part des doubles croches entre 260 et 5 200 Hz |
+| --- | --- |
+| `cross` | Croydon 27 %, Goa 35 %, Twilight 69 % |
+| `wheel` | Schranz 32 %, Pulse 47 %, House 75 % |
+| `comet` | Detroit 45 %, Breaks 73 %, Nitzhonot 80 % |
+| `throw` | Gauteng 12 %, Tribal 17 %, Schranz 21 % |
+| `pickup` | Breaks 20 %, Acid 27 %. L’essentiel se passe sous 180 Hz |
+| `three` | 3 à 11 %. L’effet est dans l’aigu, où il atteint 26 à 45 % |
+
 ## Ce qui n’est pas repris
 
 - **La hauteur qui baisse à chaque écho** (DL022). Il faudrait des lignes de retard instables, alors que l’écho du studio est calé sur la platine.
@@ -149,6 +206,6 @@ node tests/ressources.cjs
 node tests/gestes.cjs
 ```
 
-`recolte.cjs` contrôle le langage, la montée et l’arrêt du souffle, la place des reflets et des deux têtes d’écho, le repliement, les idées sur 44 niches, la correspondance entre l’image et la partition pendant la lecture, le repli pour un ancien pont, les études 12 à 18 et les commandes citées par les 180 fiches.
+`recolte.cjs` contrôle le langage, la montée et l’arrêt du souffle, la place des reflets et des deux têtes d’écho, le repliement, chaque idée sur chaque partition qui l’accepte, dans les 53 styles, la correspondance entre l’image et la partition pendant la lecture, le repli pour un ancien pont, les études 12 à 18 et les commandes citées par les 180 fiches.
 
-Personne n’a encore écouté ces changements en salle. Les premières choses à juger à l’oreille : la fréquence du souffle dans un set long, le sillon fermé avant le retour, et l’écho croisé dans les niches rapides.
+Personne n’a encore écouté ces changements en salle. Les premières choses à juger à l’oreille : la fréquence du souffle dans un set long, le sillon fermé avant le retour, l’écho croisé dans les niches rapides, et les idées dans les villes et à București, qui n’en recevaient pas.
