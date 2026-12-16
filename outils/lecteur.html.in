@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';media-src 'self' file: data: blob:;base-uri 'none'"
+    />
+    <title>Nuit à Bucarest · Tripudium</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #101213;
+        color: #f6f2e8;
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+        --accent: #eaff9a;
+        --blue: #b8ccff;
+        --line: #3b4043;
+        --soft: #b1b6b7;
+      }
+      main {
+        max-width: 1130px;
+        margin: auto;
+        padding: 26px 32px 48px;
+      }
+      a {
+        color: var(--blue);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 4px;
+      }
+      a:hover {
+        color: #fff;
+      }
+      header,
+      .row,
+      .end {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      header {
+        padding-bottom: 19px;
+        border-bottom: 1px solid var(--line);
+      }
+      .brand,
+      .micro,
+      time,
+      .tag,
+      .k {
+        font:
+          12px/1.5 ui-monospace,
+          'Cascadia Mono',
+          monospace;
+        letter-spacing: 0.065em;
+      }
+      .brand {
+        letter-spacing: 0.22em;
+        font-weight: 700;
+        color: var(--accent);
+        font-size: 14px;
+      }
+      .dot {
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        background: var(--accent);
+        margin-right: 10px;
+        border-radius: 50%;
+      }
+      .micro,
+      .tag {
+        color: var(--soft);
+      }
+      .lead {
+        color: #c2c6c5;
+        max-width: 640px;
+        font-size: 16px;
+        margin: 0 0 26px;
+      }
+      h1 {
+        font-size: clamp(40px, 6.7vw, 80px);
+        font-weight: 550;
+        letter-spacing: -0.065em;
+        line-height: 1.03;
+        margin: 34px 0 17px;
+      }
+      h2 {
+        margin: 0;
+        font-size: 23px;
+        letter-spacing: -0.025em;
+        font-weight: 550;
+      }
+      strong {
+        font-weight: 600;
+      }
+      button,
+      .go {
+        font: inherit;
+        color: inherit;
+        background: #242729;
+        border: 1px solid #42474a;
+        border-radius: 6px;
+        padding: 10px 14px;
+        cursor: pointer;
+        text-align: left;
+      }
+      button:hover,
+      .go:hover {
+        border-color: #bac5c4;
+        color: white;
+      }
+      .go {
+        background: var(--accent);
+        color: #101512;
+        border-color: var(--accent);
+      }
+      .go {
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+      }
+      .go:hover {
+        background: #fff;
+        color: #1a1d1e;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      select:focus-visible,
+      input:focus-visible {
+        outline: 3px solid var(--blue);
+        outline-offset: 3px;
+      }
+      section {
+        border-top: 1px solid var(--line);
+        padding: 24px 0 29px;
+      }
+      .panel {
+        padding: 20px 22px;
+        background: #1b1e20;
+        border: 1px solid #34393b;
+        border-radius: 12px;
+        margin-top: 19px;
+      }
+      #desc {
+        min-height: 1.6em;
+        margin: 13px 0;
+        color: #c7cccb;
+      }
+      audio {
+        display: block;
+        width: 100%;
+        height: 44px;
+        margin: 16px 0;
+        color-scheme: dark;
+      }
+      #timeline {
+        display: flex;
+        align-items: stretch;
+        height: 62px;
+        gap: 3px;
+        margin: 12px 0 0;
+      }
+      #timeline button {
+        display: flex;
+        align-items: flex-end;
+        border: 0;
+        padding: 0;
+        background: #2a2e30;
+        min-width: 1px;
+        border-radius: 3px;
+        overflow: hidden;
+      }
+      #timeline i {
+        width: 100%;
+        display: block;
+        background: #627089;
+        border-radius: 2px;
+      }
+      #timeline button:nth-child(even) i {
+        background: #8496b6;
+      }
+      #timeline button.on i,
+      #timeline button:hover i {
+        background: var(--accent);
+      }
+      #songs {
+        max-height: 280px;
+        overflow: auto;
+        margin: 12px -5px 0;
+        scrollbar-color: #52595b #232628;
+      }
+      #songs button {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 80px minmax(104px, 0.7fr) minmax(145px, 1fr) minmax(140px, 1fr) 82px;
+        align-items: center;
+        gap: 8px;
+        background: transparent;
+        border: none;
+        border-top: 1px solid var(--line);
+        border-radius: 0;
+        padding: 9px 6px;
+      }
+      #songs button.on,
+      #songs button:hover {
+        background: #282e32;
+        color: var(--accent);
+      }
+      .tag {
+        letter-spacing: 0.02em;
+      }
+      #songs button time {
+        color: var(--blue);
+      }
+      #songs button.on time,
+      .k {
+        color: var(--accent);
+      }
+      p {
+        margin: 10px 0;
+      }
+      .faint {
+        color: var(--soft);
+        font-size: 14px;
+      }
+      .takebar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: space-between;
+        align-items: baseline;
+        margin: 19px 0 2px;
+        border-top: 1px solid var(--line);
+        padding-top: 16px;
+      }
+      .takebar strong {
+        color: var(--accent);
+      }
+      .takebar a {
+        font-size: 14px;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        padding-top: 21px;
+      }
+      .end {
+        justify-content: flex-start;
+      }
+      .end a {
+        font-size: 14px;
+      }
+      @media (max-width: 690px) {
+        main {
+          padding: 18px 15px 28px;
+        }
+        .panel {
+          padding: 13px;
+        }
+        #songs button {
+          grid-template-columns: 65px 1fr 1.25fr;
+          gap: 5px;
+          font-size: 14px;
+        }
+        #songs button span:nth-child(n + 4) {
+          display: none;
+        }
+        .tag {
+          font-size: 11px;
+        }
+        #timeline {
+          gap: 2px;
+        }
+        .row {
+          gap: 10px;
+        }
+        #timeline i {
+          height: 80%;
+        }
+      }
+      .regie {
+        display: grid;
+        grid-template-columns: 1fr minmax(120px, 2fr) 1fr;
+        gap: 16px;
+        align-items: center;
+        padding: 4px 0 3px;
+        font-variant-numeric: tabular-nums;
+      }
+      .deckSide {
+        color: var(--blue);
+        font-weight: 600;
+        font-size: 17px;
+      }
+      .deckSide.right {
+        color: var(--accent);
+        text-align: right;
+      }
+      .regie small {
+        display: block;
+        color: #c7cccb;
+        margin-top: 4px;
+        font:
+          12px/1.4 ui-monospace,
+          monospace;
+      }
+      .regie .idle small,
+      .regie .idle span {
+        color: var(--soft);
+        opacity: 0.78;
+      }
+      .mixbox {
+        text-align: center;
+      }
+      .track {
+        position: relative;
+        margin: 11px 6px 13px;
+        height: 3px;
+        background: linear-gradient(90deg, var(--blue), #596774 44%, #596774 56%, var(--accent));
+        border-radius: 10px;
+      }
+      .track:before {
+        content: '';
+        position: absolute;
+        left: 50%;
+        width: 1px;
+        top: -4px;
+        bottom: -4px;
+        background: #a2aeb4;
+      }
+      #handle {
+        display: block;
+        position: absolute;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        height: 18px;
+        width: 13px;
+        border-radius: 3px;
+        background: #e8ebe8;
+        box-shadow: 0 0 0 2px #15181a;
+      }
+      #skip {
+        border-top: 1px solid var(--line);
+        margin: 13px 0 14px;
+        padding-top: 11px;
+      }
+      #skip button {
+        font-size: 13px;
+        padding: 7px 11px;
+      }
+      #skip button:disabled {
+        cursor: default;
+        opacity: 0.45;
+      }
+      #meter {
+        font-size: 12px;
+      }
+      #phrase {
+        font-size: 12px;
+      }
+      @media (max-width: 690px) {
+        .regie {
+          grid-template-columns: 1fr minmax(95px, 1.2fr) 1fr;
+          gap: 6px;
+        }
+        .regie small,
+        #phrase {
+          font-size: 10px;
+        }
+        .deckSide {
+          font-size: 13px;
+        }
+        #meter {
+          display: none;
+        }
+        #skip button {
+          font-size: 12px;
+          padding: 7px 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand"><i class="dot"></i>TRIPUDIUM</div>
+        <a class="go" id="studio">Ouvrir le code live ↗</a>
+      </header>
+      <h1>Nuit à Bucarest</h1>
+      <p class="lead">
+        Deux platines, huit voix par morceau. Explore les relais et conserve les partitions que tu veux retravailler en
+        code live.
+      </p>
+      <section>
+        <div class="row">
+          <h2>Le set</h2>
+          <span class="micro"><span id="infos"></span></span>
+        </div>
+        <div class="panel">
+          <p id="desc"></p>
+          <div class="row"><strong id="current"></strong><span class="k" id="arc"></span></div>
+          <div id="timeline" aria-label="Intensité prévue de chaque titre"></div>
+          <audio id="deck" controls preload="metadata"></audio>
+          <div class="regie" aria-label="Régie enregistrée dans la partition">
+            <div class="deckSide"><span id="platA">A</span><small id="lowA"></small></div>
+            <div class="mixbox">
+              <div class="track"><i id="handle"></i></div>
+              <small id="phrase"></small>
+            </div>
+            <div class="deckSide right"><span id="platB">B</span><small id="lowB"></small></div>
+          </div>
+          <div class="row" id="skip">
+            <button id="prevMix">↶ Rejouer le relais</button>
+            <span id="meter" class="tag"></span>
+            <button id="nextMix">Relais suivant →</button>
+          </div>
+          <div class="row">
+            <span class="faint"
+              >Les commandes de relais reprennent deux mesures avant l’entrée. La régie suit la partition.</span
+            ><a id="audioFile" download>Télécharger le mix</a>
+          </div>
+          <div id="songs"></div>
+          <div class="takebar">
+            <strong>Reprendre la musique</strong>
+            <div class="end"><a id="takeSong" download></a><a id="takeShow" download></a></div>
+          </div>
+          <p class="faint">
+            Dans le studio, ouvre <b>Prises de code</b>, puis <b>Importer une prise</b>. Sélectionne le fichier .tripu,
+            choisis un départ et clique sur <b>Rejouer</b>. Pour improviser, retourne dans Prises de code et choisis
+            <b>Reprendre la main</b>.
+          </p>
+        </div>
+      </section>
+      <footer>
+        <p class="faint">
+          La régie reproduit les commandes enregistrées dans la prise de code. Les indicateurs du grave montrent
+          l’égalisation de chaque platine. Ouvrir le code live rappelle le point de départ. Pour conserver la même suite
+          de morceaux, importer la prise.
+        </p>
+      </footer>
+    </main>
+    <script>
+      const { selected, mixSteps, studio, audio, prises } = __MODEL__;
+      const id = (s) => document.getElementById(s),
+        deck = id('deck');
+      function fmt(sec) {
+        const n = Math.floor(sec);
+        return [
+          Math.floor(n / 3600) || '',
+          String(Math.floor(n / 60) % 60).padStart(2, '0'),
+          String(n % 60).padStart(2, '0')
+        ]
+          .filter(Boolean)
+          .join(':');
+      }
+      let current = -1;
+
+      let lastStep = -1,
+        nextCue = 0,
+        lastCue = 0;
+      function mixer() {
+        const bar = Math.max(0, ((deck.currentTime - selected.seconde0) * selected.bpm) / 240);
+        const step = Math.min(selected.mesures * 32 - 1, Math.floor(bar * 32));
+        if (step === lastStep) return;
+        lastStep = step;
+        showPosition();
+        let a = 0,
+          b = mixSteps.length;
+        while (a + 1 < b) {
+          const c = (a + b) >> 1;
+          if (mixSteps[c][0] <= step) a = c;
+          else b = c;
+        }
+        const [, cross, lowA, lowB] = mixSteps[a];
+        const list = selected.titres,
+          i = Math.max(
+            0,
+            list.findLastIndex((t) => t.debut <= bar)
+          ),
+          song = list[i];
+        const pos = Math.floor(bar) - song.debut,
+          left = song.recouvrement - pos,
+          overlap = i > 0 && left > 0;
+        const sides = [null, null];
+        sides[song.platine] = song;
+        if (overlap) sides[1 - song.platine] = list[i - 1];
+        for (const [side, letter] of ['A', 'B'].entries()) {
+          const d = sides[side],
+            label = id('plat' + letter),
+            db = side ? lowB : lowA;
+          label.textContent = letter + '　' + (d ? d.titre : '—');
+          label.parentElement.classList.toggle('idle', !d);
+          id('low' + letter).textContent = d
+            ? 'Bas ' + (db === 0 ? '0' : db.toFixed(1).replace('-', '−').replace('.', ',')) + ' dB'
+            : 'En attente';
+        }
+        id('handle').style.left = cross * 100 + '%';
+        id('phrase').textContent = overlap
+          ? 'Relais ' + (pos + 1) + ' / ' + song.recouvrement
+          : 'Mesure ' + (pos + 1) + ' du titre';
+        id('meter').textContent =
+          'RÉGIE　·　' + String(Math.floor(bar) + 1).padStart(4, '0') + ' / ' + selected.mesures;
+        lastCue = i;
+        nextCue = i + 1;
+        id('prevMix').textContent = i ? '↶ Rejouer le relais' : '↶ Au début';
+        id('nextMix').disabled = nextCue >= list.length;
+      }
+      function cue(i) {
+        const title = selected.titres[i];
+        if (!title) return;
+        deck.currentTime = Math.max(0, title.seconde - (240 / selected.bpm) * 2);
+        deck.play().catch(() => (id('desc').textContent = 'Garde le fichier audio à côté du lecteur.'));
+        showPosition();
+        mixer();
+      }
+      id('prevMix').onclick = () => cue(lastCue);
+      id('nextMix').onclick = () => cue(nextCue);
+      deck.addEventListener('seeked', mixer);
+      deck.addEventListener('pause', mixer);
+      setInterval(() => {
+        if (!deck.paused) mixer();
+      }, 60);
+      function showPosition() {
+        const i = Math.max(
+          0,
+          selected.titres.findLastIndex((t) => t.seconde <= deck.currentTime + 0.01)
+        );
+        if (i === current) return;
+        current = i;
+        const t = selected.titres[i],
+          song = id('takeSong');
+        song.hidden = !t.fichier;
+        if (t.fichier) {
+          song.href = prises + '/' + encodeURIComponent(t.fichier);
+          song.textContent = 'Partition · ' + t.titre;
+        } else {
+          song.removeAttribute('href');
+          song.textContent = '';
+        }
+        id('current').textContent =
+          String(i + 1).padStart(2, '0') + '　' + t.titre + '　·　' + t.intention.split(' · ')[0];
+        id('arc').textContent = t.sequence.label + '　' + (t.sequence.index + 1) + '/' + t.sequence.size;
+        for (const k of ['songs', 'timeline'])
+          [...id(k).children].forEach((b, j) => {
+            b.classList.toggle('on', j === i);
+            b.setAttribute('aria-current', String(j === i));
+          });
+      }
+      function playlist() {
+        id('infos').textContent = selected.bpm + ' BPM　 /　 4 ⁄ 4　 /　 GRAINE ' + selected.graine;
+        id('studio').href = studio;
+        id('studio').hidden = !studio;
+        id('takeShow').href = prises + '/Tripudium-Nuit.tripu';
+        id('takeShow').textContent = 'Partition intégrale';
+        deck.src = audio;
+        id('audioFile').href = deck.src;
+        id('desc').textContent =
+          fmt(Math.round(selected.secondes)) +
+          '　·　' +
+          selected.titres.length +
+          ' entrées　·　' +
+          selected.mesures +
+          ' mesures';
+        id('songs').scrollTop = 0;
+        id('songs').replaceChildren();
+        id('timeline').replaceChildren();
+        selected.titres.forEach((t, i) => {
+          const btn = document.createElement('button'),
+            bar = document.createElement('button'),
+            tone = t.intention.split(' · ');
+          const line = [
+            fmt(Math.round(t.seconde)),
+            String(i + 1).padStart(2, '0') + '　' + t.titre,
+            tone[0],
+            tone[2],
+            t.recouvrement ? t.recouvrement + ' mes.' : 'Entrée'
+          ];
+          line.forEach((v, j) => {
+            const el = document.createElement(j === 0 ? 'time' : j === 1 ? 'strong' : 'span');
+            el.textContent = v;
+            if (j > 1) el.className = 'tag';
+            btn.append(el);
+          });
+          bar.title = btn.title = t.titre + ' · ' + t.intention + ' · ' + t.sequence.label + ' · graine ' + t.graine;
+          bar.setAttribute('aria-label', t.titre + ' à ' + line[0] + ', intensité ' + t.energie + '/5');
+          const level = document.createElement('i');
+          level.style.height = 13 + t.energie * 16 + '%';
+          bar.append(level);
+          bar.style.flex = String((selected.titres[i + 1]?.seconde || selected.secondes) - t.seconde);
+          btn.onclick = bar.onclick = () => {
+            deck.currentTime = t.seconde;
+            deck.play().catch(() => (id('desc').textContent = 'Garde le fichier audio à côté du lecteur.'));
+            showPosition();
+          };
+          id('songs').append(btn);
+          id('timeline').append(bar);
+        });
+        showPosition();
+        lastStep = -1;
+        mixer();
+      }
+      deck.ontimeupdate = showPosition;
+      playlist();
+    </script>
+  </body>
+</html>

@@ -28,6 +28,7 @@ async function main() {
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     page.setDefaultTimeout(60000);
+    await page.route(/^https?:/, r => r.abort());
     await page.goto(pathToFileURL(page0).href);
     await page.evaluate(() => studioTones.ready);
     const dest = page.waitForEvent('download', { timeout: 600000 });
@@ -67,6 +68,19 @@ async function main() {
         out.push({ id, nom: studioTones.names[id] ?? studioTones.originals[lane], piste: lane, enregistre: studioTones.has(id) });
       }
       const b = await ctx.startRendering();
+      // Garder la crête flottante réelle et assez de marge pour le WAV de
+      // contrôle, qui plafonnerait à 0 dBFS avant la mesure des frappes.
+      const l = b.getChannelData(0), r = b.getChannelData(1);
+      for (const [i, row] of out.entries()) {
+        let peak = 0;
+        for (let j = i * slot * rate; j < (i + 1) * slot * rate; j++) {
+          peak = Math.max(peak, Math.abs(l[j]), Math.abs(r[j]));
+          l[j] *= 0.5;
+          r[j] *= 0.5;
+        }
+        if (!Number.isFinite(peak) || peak >= 2) throw Error('Hors plage de mesure · ' + row.id);
+        row.crete = +(20 * Math.log10(Math.max(1e-7, peak))).toFixed(1);
+      }
       download(pcmWave(b), 'banc.wav');
       return out;
     });
@@ -78,6 +92,7 @@ async function main() {
   const w = readWav(wav),
     sr = w.sr,
     slot = 3 * sr;
+  for (const ch of w.ch) for (let j = 0; j < ch.length; j++) ch[j] *= 65536 / 32767;
   const db = v => 10 * Math.log10(Math.max(v, 1e-14));
   const kl = kWeight(w.ch[0], sr),
     kr = kWeight(w.ch[1], sr);
@@ -85,14 +100,11 @@ async function main() {
     const a = i * slot,
       first = a + Math.round(0.05 * sr),
       span = Math.round(0.9 * sr);
-    let peak = 0;
     const energy = [];
     for (let n = 0; n < 3; n++) {
       let e = 0;
       for (let j = first + n * span; j < first + (n + 1) * span; j++) {
         e += kl[j] * kl[j] + kr[j] * kr[j];
-        const v = Math.max(Math.abs(w.ch[0][j]), Math.abs(w.ch[1][j]));
-        if (v > peak) peak = v;
       }
       energy.push(db(e / sr));
     }
@@ -129,7 +141,6 @@ async function main() {
       side += (w.ch[0][j] - w.ch[1][j]) ** 2;
     }
     Object.assign(s, {
-      crete: +(20 * Math.log10(Math.max(peak, 1e-7))).toFixed(1),
       energie: +(energy.reduce((x, y) => x + y, 0) / 3).toFixed(1),
       ecart: +(Math.max(...energy) - Math.min(...energy)).toFixed(1),
       centre: Math.round(num / Math.max(den, 1e-20)),

@@ -6,6 +6,8 @@
 
 Ce document décrit le chantier « direction artistique » mené sur la niche roumaine le 14 décembre 2026, en deux étapes : ce que la recherche a apporté, ce que l’audit de la version précédente a mesuré, ce qui a changé dans le moteur et ce qui reste à faire. Il sert aussi de passage de relais à l’agent suivant. [Où en est le mandat](#où-en-est-le-mandat) situe ce travail dans la commande d’origine, qui couvre toutes les niches.
 
+> **Mise à jour** — [Bibliothèque du live et mesures de Bucarest](atelier-bucuresti.md). Les résultats qui suivent documentent la première passe. Les relais du mode continu peuvent désormais durer 8, 16 ou 32 mesures.
+
 ## En bref
 
 - Chaque titre roumain part d’une **intention** tirée de sa graine : une sensibilité parmi huit, une humeur, une palette, un geste de basse, une signature, une salle, une matière de fond, une stratégie d’évolution et un événement rare.

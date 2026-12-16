@@ -139,11 +139,20 @@ const { chromium } = require('playwright-core');
     await click('lcConnect');
     await p.selectOption('#lcLimit', 'live');
     const before = await p.evaluate(() => JSON.stringify(showRun.entries[1].recipe));
+    const quoteMatches = () => p.evaluate(() => {
+      const target = showRun.entries[2], entry = showRun.entries[1];
+      const notes = h => h.filter(v=>v!=null).slice(0,2);
+      const reference = notes(entry.subject).slice(0,notes(target.recipe.hook).length);
+      return target.role===2 && reference.length>0 && notes(target.recipe.hook).join()===reference.join() &&
+        target.recipe.hook.join()===showRun.list.tracks[target.index].hook.join();
+    });
     await click('lcEnable');
     await p.waitForFunction(() => showRun.entries[1].external);
     assert.equal(await p.evaluate(() => showRun.flow.pilot.kind), 'cloud');
+    assert.equal(await quoteMatches(), true, 'réponse au thème retenu');
     await click('pilotNoTheme');
     assert.equal(await p.evaluate(() => JSON.stringify(showRun.entries[1].recipe)), before);
+    assert.equal(await quoteMatches(), true, 'rappel restauré après le veto');
     assert.equal(await p.evaluate(() => duo.refusals('roDub').count), 2);
     await click('lcDisable');
     await click('pilotCloud');
