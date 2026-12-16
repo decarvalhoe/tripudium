@@ -237,6 +237,7 @@ Les tests demandent Node.js 22 et Chrome. [Vérifier Tripudium](docs/verificatio
 | --- | --- |
 | [Manuel](docs/manuel.md) | Toutes les commandes, surface par surface |
 | [Composer en live coding](docs/composition.md) | Le langage, les techniques, le set continu, les modèles |
+| [Techniques algorave](docs/algorave.md) | Les gestes de DJ_Dave et des autres live codeurs, leur code ici, ce qui reste à faire |
 | [Identité des morceaux](docs/identites.md) | Solistes, réponses, mémoire du thème et relevé par niche |
 | [Choisir le son d’un titre](docs/timbres.md) | Les 99 instruments et la commande `sound` |
 | [Ce que le catalogue a donné](docs/recolte.md) | Douze études à ouvrir, les idées de l’agent et le sort des 180 fiches |
@@ -258,6 +259,7 @@ Les tests demandent Node.js 22 et Chrome. [Vérifier Tripudium](docs/verificatio
 
 - Instruments enregistrés : [Versilian Community Sample Library](https://github.com/sgossner/VCSL), sous CC0. Le [relevé des prises](docs/timbres-sources.json) donne leur provenance.
 - QR codes : [uqr](https://github.com/unjs/uqr), sous licence MIT.
+- Plusieurs gestes viennent de [live codeurs](docs/algorave.md), dont DJ_Dave, Switch Angel, Kindohm, Renick Bell et Glossing. Aucun de leur code, aucune de leurs mélodies et aucun de leurs sons n’est inclus.
 - La notation doit beaucoup à [TidalCycles](https://tidalcycles.org/) et [Strudel](https://strudel.cc/). Aucun de leur code n’est inclus.
 - NDI® est une marque déposée de Vizrt NDI AB. Tripudium n’est affilié ni à Vizrt, ni à Pioneer DJ, ni à Resolume.
 

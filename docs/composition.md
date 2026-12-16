@@ -150,6 +150,19 @@ Pendant la lecture, **Ripple** montre jusqu’à six voix récemment entendues, 
 | Remplir un motif troué | `echo 3 3/16 .55` | Notes répétées. `delay` agit sur le son |
 | Annoncer un accord | `preecho 3 3/16 .6` | Les répétitions viennent avant la note, de plus en plus fortes |
 | Bloquer le sillon avant un retour | `every 8 lock` | La mesure tourne sur une demie, un quart, un huitième, un seizième |
+| Vider ou remplir un rythme sans le changer | `dense .2..0.9/16:up` | À 0.5, la ligne est comme écrite. Chaque niveau contient le précédent |
+| Hacher une note tenue | `struct "x?.35*16" fill .7 loop 2 8` | `fill` tient la note sur 70 % du vide qui la suit. Le dernier nombre change de tirage |
+| Ouvrir une section par marches | `veil "<500!4 1000!4 2500!4 5000!4>"` | Passe-bas de toute la voix, percussions comprises |
+| Noyer une voix | `flood "<0!6 .6 1>"` | La pièce monte, puis le son direct part |
+| Creuser une voix sans kick | `pump "x*4" .8` | Sur n’importe quel rythme. Utile pendant un break |
+| Glisser d’un accord à l’autre | `glide .15` | Chaque note part de la hauteur la plus proche |
+| Plier une note tenue | `pitch "0 ~ 3 0" .1 .3` | En demi-tons, avec les temps de montée et de descente |
+| Régler chaque pas | `pas "1 .5:steel ~ .7::.4"` | Force, instrument, pièce |
+| Passer d’un motif à un autre | `morph "x(5,8)" 0..1/16:up` | Coup par coup, sans saut |
+| Suivre une table de degrés | `markov "0>2\|4 2>4\|0 4>0"` | La phrase recommence toutes les quatre mesures |
+| Sortir et revenir | `away 4` | Compté depuis l’envoi. Le mot s’efface ensuite |
+| Finir en bégayant | `stall 4`, sur une ligne à part | Boucles de plus en plus courtes, puis le silence |
+| Déplacer une mesure | `every 2 brak`, `sometimes scram`, `every 4 press` | Faux break, mesure rebattue sauf le premier temps, coups poussés d’une demi-place |
 | Partager une phrase entre deux voix | `hocket 1/2`, puis `hocket 2/2` | Même motif sur les deux lignes |
 | Réserver les attaques au thème | `avoid ping` | La voix laisse libre chaque double croche où le ping attaque. Fonctionne aussi avec `ping2`. [Exemple](peak-hypnotic.md) |
 | Accorder un tom | `tune -5 snap .48` | La chute vers la note cible dure au plus 18 ms. Sans `snap`, le tom garde sa descente de 80 ms. |
@@ -264,4 +277,5 @@ Ces outils ne se branchent pas sur Tripudium.
 - Édition à plusieurs.
 - Modulation audio à haute vitesse et chaînes d’effets libres.
 - Gammes microtonales.
+- Échange de notes entre deux platines, à la façon de `clutch`. [Le reste de la liste](algorave.md#le-set-et-ses-transitions)
 - Lecture directe d’un programme Strudel ou Tidal. Les deux langages diffèrent.

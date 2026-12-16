@@ -461,6 +461,7 @@ lead "<[4 0 6 0 6 0 0 0]!4
 **Évaluer** range le code : réglages généraux en haut, noms et motifs alignés, lignes coupées à la largeur du panneau, répétitions raccourcies. Les notes ne changent pas. Les phrases du set et de l’autopilote arrivent déjà rangées.
 
 - Chaque voix montre ses notes à droite du texte, avec la tête de lecture. La barre de gauche s’allume quand elle joue.
+- La marque à gauche dit où en est la voix. Barre pleine : elle joue. Tirets : elle attend sa mesure. Cadre vide : modifiée, pas envoyée. Flèche : elle vient de changer. Deux bouts : muette. « 32 mes. » signale une voix qui répète la même chose depuis 32 mesures.
 - Les couleurs des noms distinguent rythme, basse, accords et mélodie.
 - Clique sur une valeur pour ouvrir son curseur. Pour un balayage, il règle le départ, l’arrivée, la durée et la forme. Si le code est synchronisé, le son suit aussitôt. Sinon, la valeur part à la prochaine évaluation.
 - La liste de mots s’ouvre pendant la saisie, avec leur rôle.
@@ -494,6 +495,8 @@ lead   "x(7,16)" walk 0..9 loop 4 off 3/16 2 .5 gain .45 in B
 Les tirages au hasard dépendent du texte et de la mesure. Un motif avec `?`, `chance` ou `sometimes` se rejoue à l’identique, dans l’aperçu comme dans l’audio. `seed` en propose un autre et `loop` garde les mesures réussies. Seul le réglage `rand`, par exemple `pan rand`, change à chaque lecture.
 
 Le panneau contient aussi douze études à ouvrir sur les deux platines : [cinq gestes](gestes-du-live.md), puis [sept procédés](recolte.md#ce-que-tu-peux-écrire) avec l’écho croisé, la réverbération inversée, l’accord annoncé et le sillon fermé.
+
+Le groupe **Algorave** reprend dix gestes de live codeurs : reprise au deuxième temps, couvercle par marches, densité au curseur, porte de trance. Leur origine est dans [Techniques algorave](algorave.md).
 
 Le guide [Composer en live coding](composition.md) détaille les techniques, les sources et leurs limites.
 
