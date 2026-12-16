@@ -1,0 +1,3367 @@
+{
+ "sources": [
+  {
+   "url": "https://psytranceguide.com",
+   "titre": "Psytrance Guide",
+   "auteur": "",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://dmt-fm.com/psytrance-ultimate-guide-to-subgenre/",
+   "titre": "Psytrance Guide To Subgenre (DMT FM)",
+   "auteur": "",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.psytranceconnection.com/genres/",
+   "titre": "Psytrance genres explained",
+   "auteur": "",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.myloops.net/producing-goa-trance-melodies-and-sequences",
+   "titre": "Producing Goa Trance Melodies and Sequences",
+   "auteur": "Myloops",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.myloops.net/how-to-make-a-psytrance-rolling-bassline",
+   "titre": "How to Make a Psytrance Rolling Bassline",
+   "auteur": "Myloops",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.myloops.net/how-to-make-psytrance-kick-and-bass-work-together",
+   "titre": "Psytrance Kick and Bass: A Frequency-by-Frequency Lock-In Guide",
+   "auteur": "Myloops",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.myloops.net/designing-psytrance-bass-sounds-in-serum",
+   "titre": "Psytrance Bass in Serum",
+   "auteur": "Myloops",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.myloops.net/designing-psytrance-bass-sounds-in-spire",
+   "titre": "Designing a Rolling Psytrance Bass in Spire",
+   "auteur": "Myloops",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.myloops.net/arranging-a-psytrance-track-from-start-to-finish",
+   "titre": "Arranging a Psytrance Track From Start to Finish",
+   "auteur": "Myloops",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.psytrance-blueprint.com/tutorials/better-psytrance-arrangement/",
+   "titre": "Better psytrance arrangement",
+   "auteur": "Psytrance Blueprint",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.bonedo.de/artikel/psytrance-produzieren-workshop-1-kick-bass-percussion/",
+   "titre": "Psytrance produzieren Workshop #1: Kick, Bass, Percussion",
+   "auteur": "Pascal Blunk",
+   "type": "article",
+   "langue": "de",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.bonedo.de/artikel/psytrance-produzieren-2-synths-melodien-und-sounddesign",
+   "titre": "Psytrance produzieren #2: Synths, Melodien und Sounddesign",
+   "auteur": "Bonedo",
+   "type": "article",
+   "langue": "de",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.bonedo.de/?p=1899360",
+   "titre": "Psytrance produzieren #3: Psy FX und Atmosphären",
+   "auteur": "Bonedo",
+   "type": "article",
+   "langue": "de",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.bonedo.de/?p=1930567",
+   "titre": "Crashkurs Psytrance produzieren #4: Vocals, Arrangement, Mixing",
+   "auteur": "Bonedo",
+   "type": "article",
+   "langue": "de",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.kvraudio.com/forum/viewtopic.php?p=3272796",
+   "titre": "How do I make fullon/goa/psy bass sounds?",
+   "auteur": "KVR Audio",
+   "type": "forum",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.kvraudio.com/forum/viewtopic.php?t=457378",
+   "titre": "Psytrance basslines",
+   "auteur": "KVR Audio",
+   "type": "forum",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.kvraudio.com/forum/viewtopic.php?t=522638",
+   "titre": "How to make this Psy Trance Bass (Astrix, Sahara)",
+   "auteur": "KVR Audio",
+   "type": "forum",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.kvraudio.com/forum/viewtopic.php?p=9113406",
+   "titre": "Eat Static, Production Techniques?",
+   "auteur": "KVR Audio",
+   "type": "forum",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.kvraudio.com/forum/viewtopic.php?t=587626",
+   "titre": "Production techniques/workflow for late-90s progressive trance",
+   "auteur": "KVR Audio",
+   "type": "forum",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/news/juno-reactor-bible-of-dreams",
+   "titre": "Juno Reactor's Ben Watkins on the 1997 Goa trance classic Bible of Dreams",
+   "auteur": "MusicRadar",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.melodigging.com/genre/goa-trance",
+   "titre": "Goa trance (Melodigging)",
+   "auteur": "",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.melodigging.com/genre/nitzhonot",
+   "titre": "Nitzhonot (Melodigging)",
+   "auteur": "",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Nitzhonot",
+   "titre": "Nitzhonot (Wikipédia)",
+   "auteur": "",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Eyal_Barkan",
+   "titre": "Eyal Barkan (Wikipédia)",
+   "auteur": "",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.psymusic.co.uk/forum/threads/how-to-make-nitzhonot-lead-sounds.52640/",
+   "titre": "How to make Nitzhonot lead sounds?",
+   "auteur": "psymusic.co.uk",
+   "type": "forum",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.psynews.org/forums/topic/71002-how-to-nitzho-kick/",
+   "titre": "How to - Nitzho Kick ?",
+   "auteur": "Psynews",
+   "type": "forum",
+   "langue": "en",
+   "acces": "resume"
+  },
+  {
+   "url": "https://www.melodigging.com/genre/full-on",
+   "titre": "Full-on (Melodigging)",
+   "auteur": "",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.melodigging.com/genre/progressive-psytrance",
+   "titre": "Progressive psytrance (Melodigging)",
+   "auteur": "",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://undergroundedm.beehiiv.com/p/underground-edm-6",
+   "titre": "Underground EDM #6, entretien avec Anekko",
+   "auteur": "",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://idmmag.com/tech/tutorials/create-astrix-style-rhythmic-squelch-sounds/",
+   "titre": "Create Astrix Style Rhythmic Squelch Sounds",
+   "auteur": "Dash Glitch",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://dsokolovskiy.com/blog/all/psytrance-bassline-synthesis/",
+   "titre": "Psytrance bassline synthesis",
+   "auteur": "Daniel Lesden (Sokolovskiy)",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://dsokolovskiy.com/blog/all/psytrance-bassline-equalization/",
+   "titre": "Psytrance bassline equalization",
+   "auteur": "Daniel Lesden (Sokolovskiy)",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://dsokolovskiy.com/blog/all/how-to-fit-kick-and-bass-together/",
+   "titre": "How to fit kick and bass together",
+   "auteur": "Daniel Lesden (Sokolovskiy)",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://dsokolovskiy.com/blog/page-12/",
+   "titre": "Daniel Sokolovskiy’s Blog, page 12 (dont retour sur MKZ, Vibrations)",
+   "auteur": "Daniel Lesden (Sokolovskiy)",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://waldorfmusic.com/?p=198245",
+   "titre": "Piet Kämpfer: Protonica and Deep Roots in Trance",
+   "auteur": "Waldorf",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://trancentral.tv/?p=21756",
+   "titre": "Progressive Nation, interview with Liquid Soul & Ace Ventura",
+   "auteur": "Trancentral",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.nanomusic.net/?p=720",
+   "titre": "Entretien avec Ace Ventura (Nano Records)",
+   "auteur": "",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.adam-audio.com/blog/interview-with-hugo-venegas-interactive-noise/",
+   "titre": "Interview with Hugo Venegas [Interactive Noise]",
+   "auteur": "ADAM Audio",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://beat.com.au/neelix",
+   "titre": "Neelix (Beat)",
+   "auteur": "",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://goout.net/en/neelix/pztxoxf/",
+   "titre": "Neelix (GoOut)",
+   "auteur": "",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.insomniac.com/?p=41135",
+   "titre": "Liquid Soul on Taking the Psy Sound to the Trance Massive",
+   "auteur": "Insomniac",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://weraveyou.com/tech/plugins-gear-used-by-vini-vici-the-essential-vol-1-catalog/",
+   "titre": "Plugins & Gear used by Vini Vici",
+   "auteur": "We Rave You",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://weraveyou.com/2020/09/interview-vini-vici-discuss-upcoming-remix-album-and-highlights-of-2020/",
+   "titre": "Vini Vici discuss upcoming remix album and highlights of 2020",
+   "auteur": "We Rave You",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.edmcanada.com/blog/tag/Open+Up",
+   "titre": "Simon Patterson on his influence on trance",
+   "auteur": "EDM Canada",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5222838",
+   "titre": "Harmonic structure and enjoyment of uplifting trance (Frontiers in Psychology, 2017)",
+   "auteur": "Agres, Herremans, Bigo, Conklin",
+   "type": "etude",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://trancetools.com/guides/how-to-make-uplifting-trance/",
+   "titre": "How to Make Uplifting Trance, Step by Step",
+   "auteur": "",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://timbr.music/blog/trance-vs-psytrance",
+   "titre": "Trance vs Psytrance: What Actually Separates Them",
+   "auteur": "TIMBR",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.veena.studio/make/trance-music",
+   "titre": "How to Make Trance Music: 192 Bars Built for One Drop",
+   "auteur": "Veena Studio (page promotionnelle)",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Uplifting_trance",
+   "titre": "Uplifting trance (Wikipédia)",
+   "auteur": "",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.native-instruments.com/blogs/blog/trance-music",
+   "titre": "How to make trance music",
+   "auteur": "Arthur Kody",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/synth-secrets/sylenth-supersaw",
+   "titre": "Sylenth Supersaw (Synth Secrets)",
+   "auteur": "Attack Magazine",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.edmprod.com/interview-with-monoverse/",
+   "titre": "Interview with Monoverse",
+   "auteur": "EDMProd",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.edmtunes.com/2025/07/interview-matty-ralph/",
+   "titre": "Interview: Matty Ralph",
+   "auteur": "EDMTunes",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://metalmagazine.eu/en/post/kiki",
+   "titre": "KI/KI (Metal Magazine)",
+   "auteur": "",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://ra.co/podcast/933",
+   "titre": "RA.933 KI/KI",
+   "auteur": "",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://visionsoftrance.blogspot.com/2025/02/dj187-ten-questions-with-exclusive.html",
+   "titre": "DJ187 (Ten Questions with...)",
+   "auteur": "Visions of Trance",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/news/paramida-interview",
+   "titre": "Paramida: \"Don’t overproduce it. The charm is in the rawness\"",
+   "auteur": "MusicRadar",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.native-instruments.com/blogs/blog/acid-house",
+   "titre": "Acid house (Native Instruments)",
+   "auteur": "",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/tuition/tech/how-to-make-a-303-style-acid-bassline-in-ableton-live-218788",
+   "titre": "How to make a 303-style acid bassline in Ableton Live",
+   "auteur": "Computer Music",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/tuition/tech/26-trance-tips-34006",
+   "titre": "26 trance tips",
+   "auteur": "MusicRadar",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/beat-dissected/dana-montana-inspired-techno/",
+   "titre": "Dana Montana-inspired techno (Beat Dissected)",
+   "auteur": "Attack Magazine",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://magneticmag.com/2026/11/paul-van-dyk-the-essence-of-acid-interview/",
+   "titre": "Paul van Dyk, The Essence of Acid",
+   "auteur": "Magnetic Magazine",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://psychedelicisland.com/en/articles/how-to-create-the-perfect-bassline-for-psytrance",
+   "titre": "How to build a rolling psytrance bassline",
+   "auteur": "",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://monosounds.studio/psytrance-bass-serum-2/",
+   "titre": "Psytrance Bass in Serum 2: The Rolling Triplet",
+   "auteur": "Monosounds",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://feelyoursound.com/articles/psytrance-basslines",
+   "titre": "Psytrance basslines (Sundog)",
+   "auteur": "",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  }
+ ],
+ "conseils": [
+  {
+   "niches": [
+    "goaTrance"
+   ],
+   "axe": "melodie",
+   "conseil": "Écris la première séquence en remplissant les 16 pas avec la tonique, puis change seulement 4 à 6 pas, en priorité vers la seconde bémol et la quinte. Monte ensuite 2 ou 3 notes d’une octave.",
+   "parametres": {
+    "pas": "16",
+    "notes_changees": "4-6",
+    "octaves": "2-3"
+   },
+   "pourquoi": "La tonique répétée sert de bourdon et les rares écarts deviennent la mélodie.",
+   "tripudium": "lead \"0 0 1 0 0 0 4 0 0 7 0 0 1 0 4 0\" decay .16 reso 6",
+   "sources": [
+    "https://www.myloops.net/producing-goa-trance-melodies-and-sequences"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "goaTrance"
+   ],
+   "axe": "melodie",
+   "conseil": "Pose 3 ou 4 accents forts hors du temps, par exemple aux pas 3, 7, 11 et 14, sur un fond à vélocité 60.",
+   "parametres": {
+    "velocite_fond": "60",
+    "velocite_accent": "110-127",
+    "pas_comptes_de": "1"
+   },
+   "pourquoi": "La vélocité ouvre aussi le filtre. L’accent change donc le timbre autant que le volume.",
+   "tripudium": "lead \"0 0 1 0 0 0 4 0 0 0 1 0 0 4 0 0\" gain \"[.28 .28 .6 .28 .28 .28 .6 .28 .28 .28 .6 .28 .28 .6 .28 .28]\"",
+   "sources": [
+    "https://www.myloops.net/producing-goa-trance-melodies-and-sequences"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "goaTrance"
+   ],
+   "axe": "melodie",
+   "conseil": "Joue les notes ordinaires à 25 % de leur pas et tiens les notes accentuées à 90 ou 100 %.",
+   "parametres": {
+    "gate": "25 %",
+    "gate_accent": "90-100 %"
+   },
+   "pourquoi": "Le contraste court et long donne le relief que la quantification retire.",
+   "sources": [
+    "https://www.myloops.net/producing-goa-trance-melodies-and-sequences"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "goaTrance"
+   ],
+   "axe": "synthese",
+   "conseil": "Pour la séquence principale, prends une ou deux scies à peine désaccordées, un passe-bas 24 dB et une résonance dans le tiers supérieur sans auto-oscillation. Enveloppe de filtre à attaque 0, déclin 150 à 300 ms, soutien 0.",
+   "parametres": {
+    "decay_filtre": "150-300 ms",
+    "release_ampli": "50 ms",
+    "glide": "60-100 ms",
+    "voix": "mono legato"
+   },
+   "sources": [
+    "https://www.myloops.net/producing-goa-trance-melodies-and-sequences"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "goaTrance"
+   ],
+   "axe": "melodie",
+   "conseil": "Tire la contre-séquence de la première. Transpose-la une quinte plus bas, supprime la moitié des notes au hasard et décale le reste d’une double croche. Place-la à 20 ou 30 % du centre.",
+   "parametres": {
+    "transposition": "quinte inférieure",
+    "notes_supprimees": "50 %",
+    "decalage": "1/16",
+    "pan": "20-30 %"
+   },
+   "pourquoi": "Elle parle dans les silences de la première et descend quand celle-ci monte.",
+   "tripudium": "acid \"~ 4 ~ ~ 4 ~ 5 ~ ~ 4 ~ 1 ~ ~ 4 ~\" pan -.25 reso 14",
+   "sources": [
+    "https://www.myloops.net/producing-goa-trance-melodies-and-sequences"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "goaTrance"
+   ],
+   "axe": "harmonie",
+   "conseil": "Accentue la seconde bémol au pas 7 ou 15 et résous-la sur la tonique au pas 8 ou au premier temps suivant. Dans la montée la plus tendue, tiens-la deux mesures en bourdon, puis coupe-la au retour de la basse.",
+   "parametres": {
+    "tension": "pas 7 ou 15",
+    "bourdon": "2 mesures"
+   },
+   "pourquoi": "La tension vient du demi-ton et de sa résolution, sans changement d’accord.",
+   "tripudium": "reel \"<~!14 1!2>\" gain .25 width .8",
+   "sources": [
+    "https://www.myloops.net/producing-goa-trance-melodies-and-sequences"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "goaTrance"
+   ],
+   "axe": "harmonie",
+   "conseil": "Ne te limite pas au phrygien dominant. Le phrygien, le mineur hongrois et la double harmonique font aussi partie de la palette. Pars de la ou de mi.",
+   "parametres": {
+    "hongrois": "0 2 3 6 7 8 11",
+    "double_harmonique": "0 1 4 5 7 8 11",
+    "toniques": "la, mi"
+   },
+   "pourquoi": "La septième majeure de la double harmonique change la couleur de la ligne sans toucher au rythme.",
+   "sources": [
+    "https://www.myloops.net/producing-goa-trance-melodies-and-sequences"
+   ],
+   "nature": "pratique",
+   "moteur": "Ajouter deux gammes au moteur : double harmonique [0,1,4,5,7,8,11] et hongroise [0,2,3,6,7,8,11]."
+  },
+  {
+   "niches": [
+    "goaTrance"
+   ],
+   "axe": "harmonie",
+   "conseil": "Change rarement d’accord. Fais avancer le morceau par les motifs, les contre-chants et les filtres, en phrygien, dorien ou mineur harmonique.",
+   "tripudium": "chords \"<0!16 1!16>\"",
+   "sources": [
+    "https://www.melodigging.com/genre/goa-trance"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "goaTrance"
+   ],
+   "axe": "synthese",
+   "conseil": "Fais monter lentement le filtre sur 16 mesures, redescends-le en 2, puis recommence. Augmente la résonance seulement dans la seconde moitié du bloc.",
+   "parametres": {
+    "montee": "16 mesures",
+    "descente": "2 mesures",
+    "resonance": "mesures 9-16"
+   },
+   "pourquoi": "La descente rapide fait office de ponctuation sans break.",
+   "tripudium": "lead \"0 0 1 0\" cut \"<900 1100 1300 1500 1700 1900 2200 2500 2800 3100 3400 3700 4100 4600 2600 1200>\"",
+   "sources": [
+    "https://www.myloops.net/producing-goa-trance-melodies-and-sequences"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "goaTrance"
+   ],
+   "axe": "synthese",
+   "conseil": "Raccourcis le déclin de l’enveloppe dans les sections tendues et allonge-le dans les sections du matin.",
+   "tripudium": "lead \"0 0 1 0 4 0 0 7\" decay \"<.1!16 .24!16>\"",
+   "sources": [
+    "https://www.myloops.net/producing-goa-trance-melodies-and-sequences"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "goaTrance"
+   ],
+   "axe": "melodie",
+   "conseil": "Ajoute un arpège une octave au-dessus avec 6 à 8 notes de la gamme. Pas 1, 5, 9 et 13 certains, les autres entre 40 et 80 % de probabilité, plus 3 ou 4 notes repères qui reviennent toutes les 4 ou 8 mesures.",
+   "parametres": {
+    "certitude": "pas 1 5 9 13",
+    "probabilite": "40-80 %",
+    "boucle": "32 mesures"
+   },
+   "pourquoi": "Le hasard varie le détail et les notes repères évitent l’impression de tirage au sort.",
+   "tripudium": "pluck \"0 4?.5 7?.4 1?.6 0 5?.5 4?.6 8?.4\" oct 1 seed 4 loop 8",
+   "sources": [
+    "https://www.myloops.net/producing-goa-trance-melodies-and-sequences"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "goaTrance"
+   ],
+   "axe": "basse",
+   "conseil": "Fais jouer par la basse, sur le dernier pas de la mesure, la note que la séquence attaquera au premier pas suivant. Le reste tient la tonique, avec quelques sauts vers la septième mineure, la quinte, la seconde bémol ou la quarte.",
+   "parametres": {
+    "decay": "100-150 ms",
+    "glide": "20 ms",
+    "resonance": "20 %",
+    "ducking": "2-3 dB sur 80 ms"
+   },
+   "pourquoi": "L’anticipation relie les deux lignes au passage de la barre.",
+   "sources": [
+    "https://www.myloops.net/producing-goa-trance-melodies-and-sequences"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "goaTrance"
+   ],
+   "axe": "basse",
+   "conseil": "Garde peu de pompage. Une basse Goa peut rouler ou bourdonner en doubles croches, ou former un ostinato légèrement syncopé.",
+   "parametres": {
+    "ducking": "2-3 dB"
+   },
+   "tripudium": "duck .12",
+   "sources": [
+    "https://www.melodigging.com/genre/goa-trance",
+    "https://www.myloops.net/producing-goa-trance-melodies-and-sequences"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "goaTrance"
+   ],
+   "axe": "arrangement",
+   "conseil": "Sur huit minutes, commence par une minute de kick, basse et bourdon. Séquence à 1:00, contre-séquence à 2:00, arpège à 3:00, coupure de 30 secondes à 4:30, retour varié à 5:00, puis retrait élément par élément dès 6:30.",
+   "parametres": {
+    "duree": "8 min",
+    "break": "30 s",
+    "blocs": "16 ou 32 mesures"
+   },
+   "pourquoi": "La plus forte densité arrive avant la coupure.",
+   "sources": [
+    "https://www.myloops.net/producing-goa-trance-melodies-and-sequences"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "goaTrance"
+   ],
+   "axe": "transition",
+   "conseil": "Évite le roulement de caisse claire. Marque plutôt un changement toutes les 8 mesures avec un pic de filtre, une cymbale inversée, un silence bref ou un saut de résonance.",
+   "parametres": {
+    "changement": "8 mesures"
+   },
+   "sources": [
+    "https://www.myloops.net/producing-goa-trance-melodies-and-sequences"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "goaTrance"
+   ],
+   "axe": "arrangement",
+   "conseil": "Prévois une à trois coupures et des sommets de plus en plus hauts, menés par les filtres et les enveloppes.",
+   "parametres": {
+    "coupures": "1-3",
+    "duree": "8-12 min"
+   },
+   "pourquoi": "Cette synthèse admet plus de coupures que le plan Myloops, qui en pose une seule de 30 secondes.",
+   "sources": [
+    "https://www.melodigging.com/genre/goa-trance"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "goaTrance"
+   ],
+   "axe": "espace",
+   "conseil": "Envoie une seule note du thème, toutes les 4 ou 8 mesures, dans un écho en croche pointée très réinjecté et filtré vers l’aigu.",
+   "parametres": {
+    "delay": "1/8 pointée",
+    "frequence": "4 ou 8 mesures"
+   },
+   "pourquoi": "La répétition devient un événement au lieu d’un brouillard continu.",
+   "tripudium": "lead2 \"<~!7 [~ ~ ~ 4]>\" echo 5 3/16 .7 hpf 900",
+   "sources": [
+    "https://www.myloops.net/producing-goa-trance-melodies-and-sequences"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "goaTrance"
+   ],
+   "axe": "mixage",
+   "conseil": "Coupe le bas à 200 Hz sur la séquence principale, 300 Hz sur la contre-séquence et 500 Hz sur l’arpège. Sépare-les au centre, à 25 % à gauche et à 25 % à droite. Si c’est trop plein, baisse les deux dernières de 2 dB avant d’égaliser.",
+   "parametres": {
+    "hpf": "200 / 300 / 500 Hz",
+    "pan": "0 / -25 % / +25 %"
+   },
+   "tripudium": "lead \"0 1 4 1\" hpf 200\nacid \"0 1 4 1\" hpf 300 pan -.25\npluck \"0 1 4 1\" hpf 500 pan .25",
+   "sources": [
+    "https://www.myloops.net/producing-goa-trance-melodies-and-sequences"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "goaTrance"
+   ],
+   "axe": "kick",
+   "conseil": "Garde un kick propre au style. Un kick Goa ne convient pas à la progressive, et un kick full-on ne convient pas à la dark psy. Attaque, hauteur, corps et longueur diffèrent.",
+   "sources": [
+    "https://dsokolovskiy.com/blog/all/how-to-fit-kick-and-bass-together/"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "goaTrance"
+   ],
+   "axe": "methode",
+   "conseil": "Enregistre longtemps les mouvements de boutons et les arpèges, puis garde les meilleurs passages et monte-les.",
+   "pourquoi": "Le fil cite un entretien où Eat Static utilise l’échantillonneur comme carnet de croquis.",
+   "exemple": "Eat Static, Implant",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?p=9113406"
+   ],
+   "nature": "pratique",
+   "moteur": "Chercher avec alea ou seed, puis figer avec loop 4 12."
+  },
+  {
+   "niches": [
+    "goaTrance"
+   ],
+   "axe": "mixage",
+   "conseil": "Garde le mixage final en partie manuel. Pour Bible of Dreams, Juno Reactor arrangeait dans Cubase, improvisait sur la console et gardait peu d’automation.",
+   "parametres": {
+    "support": "24 pistes"
+   },
+   "pourquoi": "Les variations de niveau deviennent une partie du jeu.",
+   "exemple": "Juno Reactor, Bible of Dreams",
+   "sources": [
+    "https://www.musicradar.com/news/juno-reactor-bible-of-dreams"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "goaTrance"
+   ],
+   "axe": "methode",
+   "conseil": "Teste la séquence seule en boucle pendant 60 secondes. Si elle lasse avant quatre passages, rends-la moins chantante et plus anguleuse.",
+   "parametres": {
+    "test": "60 s"
+   },
+   "sources": [
+    "https://www.myloops.net/producing-goa-trance-melodies-and-sequences"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "nitzhonot"
+   ],
+   "axe": "kick",
+   "conseil": "Place un kick dur et aigu au premier plan. Ce « laserkick » est la signature du style.",
+   "parametres": {
+    "bpm": "145-155"
+   },
+   "pourquoi": "Il distingue immédiatement le style de la Goa, qui garde un kick rond.",
+   "tripudium": "kick \"x*4\" tune 7 punch 1 dist .16",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Nitzhonot",
+    "https://www.melodigging.com/genre/nitzhonot",
+    "https://psytranceguide.com"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "nitzhonot"
+   ],
+   "axe": "rythme",
+   "conseil": "Règle le tempo entre 145 et 155 BPM. Des morceaux montent à 170.",
+   "parametres": {
+    "bpm": "145-155, jusqu’à 170"
+   },
+   "tripudium": "bpm 150",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Nitzhonot"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "nitzhonot"
+   ],
+   "axe": "rythme",
+   "conseil": "Autre repère, 145 à 160 BPM. La limite haute dépend du guide consulté.",
+   "parametres": {
+    "bpm": "145-160"
+   },
+   "sources": [
+    "https://psytranceguide.com",
+    "https://dmt-fm.com/psytrance-ultimate-guide-to-subgenre/"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "nitzhonot"
+   ],
+   "axe": "basse",
+   "conseil": "Sous le kick, garde une basse forte dans le style des débuts. Baisse kick et basse et ajoute des couches pour la variante grecque nitzhogoa.",
+   "parametres": {
+    "debut": "basse forte, forme simple",
+    "nitzhogoa": "kick et basse plus discrets, textures denses"
+   },
+   "pourquoi": "Les deux branches se mixent à l’inverse. Choisir l’une avant de régler les niveaux.",
+   "sources": [
+    "https://www.melodigging.com/genre/nitzhonot"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "nitzhonot"
+   ],
+   "axe": "melodie",
+   "conseil": "Écris une mélodie rapide et mémorisable, répète-la puis développe-la sur le même rythme. Garde une forme directe.",
+   "pourquoi": "Le thème porte le morceau, plus que les effets.",
+   "tripudium": "lead \"0 1 2 1 4 2 1 0\" walk 0..7 loop 4",
+   "sources": [
+    "https://www.melodigging.com/genre/nitzhonot"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "nitzhonot"
+   ],
+   "axe": "harmonie",
+   "conseil": "Pour la variante grecque, essaie le phrygien et une courbe ample et dramatique.",
+   "pourquoi": "Le moteur utilise le phrygien dominant. Le phrygien garde la seconde bémol mais rend la tierce mineure.",
+   "tripudium": "scale e phrygian",
+   "sources": [
+    "https://www.melodigging.com/genre/nitzhonot"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "nitzhonot"
+   ],
+   "axe": "synthese",
+   "conseil": "Cherche un lead cuivré et brillant, proche de la trompette. Un producteur du style l’appelle « karamouza », la trompette en grec.",
+   "pourquoi": "Le timbre évoque une anche ou un cuivre de fête plus qu’une 303.",
+   "exemple": "Agneton",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/how-to-make-nitzhonot-lead-sounds.52640/",
+    "https://www.melodigging.com/genre/nitzhonot"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "nitzhonot"
+   ],
+   "axe": "synthese",
+   "conseil": "Superpose une scie et un carré à une octave d’écart, l’un à −20 cents et l’autre à +20.",
+   "parametres": {
+    "desaccord": "-20 / +20 cents",
+    "intervalle": "octave"
+   },
+   "tripudium": "lead \"0 1 2 1\" tune -.2\nlead2 \"0 1 2 1\" oct 1 tune .2 gain .3",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/how-to-make-nitzhonot-lead-sounds.52640/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "nitzhonot"
+   ],
+   "axe": "synthese",
+   "conseil": "Garde constant l’écart entre les deux oscillateurs, par exemple 48 cents, quand tu déplaces la hauteur globale.",
+   "parametres": {
+    "ecart": "48 cents, soit -24 / +24"
+   },
+   "pourquoi": "Le battement reste le même et le timbre ne change pas avec l’accord.",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/how-to-make-nitzhonot-lead-sounds.52640/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "nitzhonot"
+   ],
+   "axe": "synthese",
+   "conseil": "Pars d’un simple son de cuivre et ajoute un peu de bruit blanc.",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/how-to-make-nitzhonot-lead-sounds.52640/"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "nitzhonot"
+   ],
+   "axe": "synthese",
+   "conseil": "Préfère un passe-bas à 12 dB par octave aux 24 dB pour balayer le lead. Sans unisson, élargis-le avec un chorus de type ensemble.",
+   "parametres": {
+    "pente": "12 dB/oct"
+   },
+   "tripudium": "lead \"0 1 4 1\" cut 2200..8000/16:sin width .6",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/how-to-make-nitzhonot-lead-sounds.52640/"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "nitzhonot"
+   ],
+   "axe": "kick",
+   "conseil": "Fabrique le claquement et le grave séparément, puis superpose-les. Le corps est un sinus avec balayage de hauteur rapide, l’attaque vient d’un charley court ou d’un clic.",
+   "pourquoi": "Méthode générale pour la psytrance, utile ici car le claquement aigu se règle sans déplacer la note grave.",
+   "sources": [
+    "https://www.bonedo.de/artikel/psytrance-produzieren-workshop-1-kick-bass-percussion/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "nitzhonot"
+   ],
+   "axe": "texture",
+   "conseil": "Ajoute de courts échantillons de dessins animés pour évoquer les premiers morceaux.",
+   "pourquoi": "L’humour et l’excès font partie des débuts du style.",
+   "sources": [
+    "https://www.melodigging.com/genre/nitzhonot"
+   ],
+   "nature": "pratique",
+   "moteur": "Garder l’idée sans échantillon : une courte figure de vowel ou fm, une fois toutes les 16 mesures."
+  },
+  {
+   "niches": [
+    "nitzhonot"
+   ],
+   "axe": "methode",
+   "conseil": "Pense la ligne comme un motif de tracker. Beaucoup de ces leads venaient de trackers, populaires chez ces artistes jusque vers 2002.",
+   "pourquoi": "Notes égales, échantillon rejoué à plusieurs hauteurs et répétitions strictes expliquent une partie du caractère.",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/how-to-make-nitzhonot-lead-sounds.52640/"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "fullOn"
+   ],
+   "axe": "basse",
+   "conseil": "Fais jouer à la basse plusieurs hauteurs sur quelques octaves. La ligne devient à la fois rythme et mélodie.",
+   "parametres": {
+    "bpm": "140-148"
+   },
+   "pourquoi": "C’est le critère donné par les deux guides pour séparer le full-on des basses droites.",
+   "tripudium": "bass \"[~ 0 0 0] [~ 0 7 0] [~ 0 0 2] [~ 4 0 7]\" psy .9",
+   "sources": [
+    "https://psytranceguide.com",
+    "https://dmt-fm.com/psytrance-ultimate-guide-to-subgenre/"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "fullOn",
+    "upliftPsy"
+   ],
+   "axe": "basse",
+   "conseil": "Version droite : kick aux pas 1, 5, 9 et 13, basse sur les douze autres, même hauteur, même vélocité et même longueur.",
+   "parametres": {
+    "longueur_midi": "50-75 ms",
+    "bpm": "145",
+    "accent": "aucun"
+   },
+   "pourquoi": "Cette règle contredit les conseils d’accent et la définition mélodique du full-on.",
+   "tripudium": "bass \"[~ 0 0 0]*4\" psy .9",
+   "sources": [
+    "https://www.myloops.net/how-to-make-a-psytrance-rolling-bassline",
+    "https://monosounds.studio/psytrance-bass-serum-2/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "fullOn",
+    "progPsy",
+    "upliftPsy"
+   ],
+   "axe": "groove",
+   "conseil": "Version roulée : baisse la première note après chaque kick et laisse les deux suivantes plus fortes.",
+   "pourquoi": "Le creux sépare le kick de la basse et crée la sensation de roulement.",
+   "tripudium": "bass \"[~ 0 0 0]*4\" psy .9 gain \"[.5 .42 .55 .6]*4\"",
+   "sources": [
+    "https://www.bonedo.de/artikel/psytrance-produzieren-workshop-1-kick-bass-percussion/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "fullOn",
+    "progPsy"
+   ],
+   "axe": "groove",
+   "conseil": "Écris trois vélocités croissantes sur les doubles croches entre les kicks, environ 95, 108 et 120.",
+   "parametres": {
+    "velocites": "95 / 108 / 120",
+    "velocite_vers_filtre": "10 %"
+   },
+   "pourquoi": "Le même éditeur conseille ailleurs des notes identiques. À comparer à l’oreille.",
+   "tripudium": "bass \"[~ 0 0 0]*4\" psy .9 gain \"[.5 .46 .52 .58]*4\"",
+   "sources": [
+    "https://www.myloops.net/designing-psytrance-bass-sounds-in-serum"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "fullOn",
+    "progPsy",
+    "upliftPsy"
+   ],
+   "axe": "basse",
+   "conseil": "Adapte le déclin de la basse au tempo : 90 à 100 ms à 138 BPM, 85 à 95 ms à 145, 70 à 85 ms à partir de 148.",
+   "parametres": {
+    "138": "90-100 ms",
+    "145": "85-95 ms",
+    "148+": "70-85 ms"
+   },
+   "pourquoi": "Une double croche dure 109 ms à 138 BPM et 103 ms à 145.",
+   "sources": [
+    "https://www.myloops.net/designing-psytrance-bass-sounds-in-spire"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "fullOn"
+   ],
+   "axe": "basse",
+   "conseil": "Autre réglage, plus court : déclin de 60 à 90 ms et relâchement de 20 à 40 ms.",
+   "parametres": {
+    "decay": "60-90 ms",
+    "release": "20-40 ms"
+   },
+   "pourquoi": "Les guides du même site vont de 60 à 180 ms selon le synthé.",
+   "sources": [
+    "https://www.myloops.net/how-to-make-psytrance-kick-and-bass-work-together"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "fullOn"
+   ],
+   "axe": "basse",
+   "conseil": "Toutes les 4 ou 8 mesures, change une seule chose : une note à l’octave, le dernier pas muet, ou un passage de 2 mesures sur la quinte ou la tierce mineure après 8 mesures de tonique.",
+   "parametres": {
+    "octave": "1 note sur 12",
+    "silence": "dernier pas, toutes les 4 mesures",
+    "hauteur": "8 + 2 mesures"
+   },
+   "tripudium": "bass \"<[~ 0 0 0]*4!8 [~ 4 4 4]*4!2>\" psy .9",
+   "sources": [
+    "https://www.myloops.net/how-to-make-a-psytrance-rolling-bassline"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "fullOn"
+   ],
+   "axe": "basse",
+   "conseil": "Ouvre davantage la basse full-on que la progressive. Coupure vers le haut de la plage 180 à 260 Hz avec une enveloppe de filtre de 40 ms.",
+   "parametres": {
+    "cutoff": "proche de 260 Hz",
+    "enveloppe": "40 ms",
+    "resonance": "10-15 %"
+   },
+   "pourquoi": "Le claquement vient de l’enveloppe. Au-delà de 40 % de profondeur, le son tourne à l’acid.",
+   "sources": [
+    "https://www.myloops.net/designing-psytrance-bass-sounds-in-serum"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "fullOn"
+   ],
+   "axe": "synthese",
+   "conseil": "Crée un squelch à la manière d’Astrix à partir d’une scie, d’une enveloppe commune pour la hauteur et le filtre, et d’un passe-haut. Écris les notes très bas pour entendre des clics plutôt que des notes.",
+   "parametres": {
+    "registre": "octave basse",
+    "filtre": "passe-haut"
+   },
+   "exemple": "Astrix",
+   "tripudium": "fm \"0*8\" squelch .8 oct -1 hpf 400 decay .06",
+   "sources": [
+    "https://idmmag.com/tech/tutorials/create-astrix-style-rhythmic-squelch-sounds/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "fullOn"
+   ],
+   "axe": "groove",
+   "conseil": "Tire le rythme du squelch de la basse. Duplique sa ligne, garde seulement les toniques et leurs octaves, puis ajoute des notes fantômes plus faibles et plus courtes.",
+   "pourquoi": "Les deux voix se verrouillent sans jouer la même chose.",
+   "sources": [
+    "https://idmmag.com/tech/tutorials/create-astrix-style-rhythmic-squelch-sounds/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "fullOn",
+    "goaTrance"
+   ],
+   "axe": "synthese",
+   "conseil": "Écris une fractale avec une scie dans un passe-bande très résonant, dont la fréquence saute au hasard à chaque double croche.",
+   "parametres": {
+    "modulation": "sample and hold, 1/16"
+   },
+   "tripudium": "fm \"0*16\" cut 400..3600/1:rand reso 14 decay .05",
+   "sources": [
+    "https://www.bonedo.de/artikel/psytrance-produzieren-2-synths-melodien-und-sounddesign"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "fullOn"
+   ],
+   "axe": "harmonie",
+   "conseil": "Fais vivre un motif de 4 à 8 mesures avec des sauts d’octave et un contre-chant, en mineur naturel ou phrygien.",
+   "parametres": {
+    "motif": "4-8 mesures"
+   },
+   "tripudium": "lead \"x(7,16)\" walk 0..7 loop 4 every 8 up",
+   "sources": [
+    "https://www.melodigging.com/genre/full-on"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "fullOn",
+    "upliftPsy"
+   ],
+   "axe": "transition",
+   "conseil": "Pour la montée, enchaîne des croches pendant 2 mesures, des doubles pendant 1, des triples pendant 1, puis laisse une double croche de silence avant le retour.",
+   "parametres": {
+    "croches": "2 mesures",
+    "doubles": "1",
+    "triples": "1",
+    "silence": "1/16"
+   },
+   "sources": [
+    "https://www.myloops.net/arranging-a-psytrance-track-from-start-to-finish"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "fullOn"
+   ],
+   "axe": "arrangement",
+   "conseil": "Découpe le premier retour de 64 mesures en quatre phrases : groove et thème, questions et réponses à gauche et à droite, thème doublé à la quinte ou à l’octave, puis retrait du thème avec balayage de la basse.",
+   "parametres": {
+    "phrases": "4 x 16 mesures",
+    "filtre_basse": "200 → 100 → 200 Hz"
+   },
+   "pourquoi": "La dernière phrase prépare le second break en retirant, pas en ajoutant.",
+   "sources": [
+    "https://www.myloops.net/arranging-a-psytrance-track-from-start-to-finish"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "fullOn",
+    "progPsy"
+   ],
+   "axe": "arrangement",
+   "conseil": "Sépare les phrases de 16 mesures par une pause de quatre temps, avec un trait de synthé ou un remplissage.",
+   "parametres": {
+    "phrase": "16 mesures",
+    "pause": "4 temps"
+   },
+   "tripudium": "kick \"<[x*4]!15 ~>\"",
+   "sources": [
+    "https://www.bonedo.de/?p=1930567"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "fullOn"
+   ],
+   "axe": "texture",
+   "conseil": "Renouvelle régulièrement les lignes de synthé. La progressive fait le contraire et transforme les mêmes.",
+   "pourquoi": "C’est une différence d’arrangement entre deux styles au tempo proche.",
+   "sources": [
+    "https://www.bonedo.de/?p=1899360"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "fullOn"
+   ],
+   "axe": "voix",
+   "conseil": "Utilise une phrase parlée simple avec un message clair, puis déforme fortement sa hauteur. Garde-la pour l’introduction ou le break.",
+   "exemple": "Avalon, Tristan & Vini Vici, Colors",
+   "tripudium": "vowel \"<~!14 [0 ~ 2 ~] ~>\" room .6",
+   "sources": [
+    "https://www.bonedo.de/?p=1930567"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "fullOn"
+   ],
+   "axe": "mixage",
+   "conseil": "Place la basse environ 3 dB sous le kick.",
+   "parametres": {
+    "basse": "-3 dB sous le kick"
+   },
+   "pourquoi": "Méthode d’une productrice de full-on. Daniel Lesden donne 2 à 3 dB.",
+   "sources": [
+    "https://undergroundedm.beehiiv.com/p/underground-edm-6"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "*"
+   ],
+   "axe": "mixage",
+   "conseil": "Pour la psytrance, pose le kick 2 à 3 dB au-dessus de la basse, puis creuse le kick de 1 à 2 dB avec un filtre étroit sur les harmoniques de la basse.",
+   "parametres": {
+    "ecart": "2-3 dB",
+    "creux": "-1 à -2 dB",
+    "exemple_la": "55, 110, 220 Hz"
+   },
+   "sources": [
+    "https://dsokolovskiy.com/blog/all/how-to-fit-kick-and-bass-together/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "fullOn",
+    "progPsy",
+    "offbeatPsy"
+   ],
+   "axe": "mixage",
+   "conseil": "Première répartition du grave : kick de 30 à 90 Hz, basse coupée à 90 Hz avec une pente de 24 dB.",
+   "parametres": {
+    "hpf_basse": "90 Hz, 24 dB/oct"
+   },
+   "pourquoi": "Les fondamentales restent au kick. D’autres guides gardent le grave de la basse.",
+   "tripudium": "bass \"[~ 0 0 0]*4\" psy .9 hpf 90",
+   "sources": [
+    "https://www.myloops.net/how-to-make-psytrance-kick-and-bass-work-together"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "fullOn",
+    "progPsy",
+    "offbeatPsy"
+   ],
+   "axe": "mixage",
+   "conseil": "Seconde répartition : garde le grave de la basse avec un passe-haut vers 28 à 45 Hz et compte sur les enveloppes pour laisser la place au kick.",
+   "parametres": {
+    "hpf_basse": "28-45 Hz"
+   },
+   "pourquoi": "Contredit la coupe à 90 Hz. Le choix dépend de la longueur du kick.",
+   "tripudium": "bass \"[~ 0 0 0]*4\" psy .9 hpf 35",
+   "sources": [
+    "https://www.myloops.net/how-to-make-a-psytrance-rolling-bassline",
+    "https://www.myloops.net/designing-psytrance-bass-sounds-in-serum"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "fullOn"
+   ],
+   "axe": "kick",
+   "conseil": "Coupe les médiums entre 200 et 600 Hz en faisant plonger le volume juste après l’attaque, puis remonter.",
+   "parametres": {
+    "zone": "200-600 Hz"
+   },
+   "pourquoi": "Le son « en bois » disparaît sans égaliseur.",
+   "sources": [
+    "https://www.bonedo.de/artikel/psytrance-produzieren-workshop-1-kick-bass-percussion/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "fullOn"
+   ],
+   "axe": "kick",
+   "conseil": "Vise une fondamentale de 50 à 70 Hz, un corps de 80 à 150 ms et un claquement entre 2 et 5 kHz.",
+   "parametres": {
+    "fondamentale": "50-70 Hz",
+    "corps": "80-150 ms",
+    "clic": "2-5 kHz"
+   },
+   "sources": [
+    "https://www.myloops.net/how-to-make-psytrance-kick-and-bass-work-together"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "fullOn",
+    "progPsy"
+   ],
+   "axe": "mixage",
+   "conseil": "Si la queue du kick recouvre la première note de basse, raccourcis-la ou retarde la basse de 5 à 15 ms.",
+   "parametres": {
+    "retard": "5-15 ms"
+   },
+   "pourquoi": "À 145 BPM, la première basse arrive 103 ms après le kick.",
+   "sources": [
+    "https://www.myloops.net/how-to-make-a-psytrance-rolling-bassline",
+    "https://www.myloops.net/how-to-make-psytrance-kick-and-bass-work-together"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "fullOn",
+    "progPsy",
+    "upliftPsy"
+   ],
+   "axe": "harmonie",
+   "conseil": "Choisis une tonique entre mi et sol. Évite do, do dièse et si. De sol dièse à la dièse, le morceau pousse davantage. De ré à mi, le grave devient plus profond et plus difficile à mixer.",
+   "parametres": {
+    "courantes": "mi, fa, fa#, sol"
+   },
+   "tripudium": "scale f# minor",
+   "sources": [
+    "https://www.psytrance-blueprint.com/tutorials/better-psytrance-arrangement/",
+    "https://feelyoursound.com/articles/psytrance-basslines"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "fullOn",
+    "goaTrance"
+   ],
+   "axe": "mixage",
+   "conseil": "Creuse la basse vers 300 Hz pour réduire la boue. Sur le kick, coupe aussi vers 300 Hz et remonte un peu 1,5 kHz.",
+   "parametres": {
+    "basse": "creux vers 300 Hz",
+    "kick": "creux 300 Hz, bosse 1,5 kHz"
+   },
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?p=3272796"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "fullOn",
+    "goaTrance"
+   ],
+   "axe": "synthese",
+   "conseil": "Garde l’ampli de la basse en soutien complet et donne le claquement au filtre, avec un déclin d’un peu plus de 100 ms à 145 BPM et un soutien moyen.",
+   "parametres": {
+    "decay_filtre": "un peu plus de 100 ms",
+    "resonance": "souvent 0"
+   },
+   "pourquoi": "Autre école que le soutien d’ampli à zéro. La fin de note reste pleine.",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?p=3272796"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "fullOn",
+    "goaTrance"
+   ],
+   "axe": "kick",
+   "conseil": "Essaie un kick accordé une octave sous la basse.",
+   "parametres": {
+    "intervalle": "une octave"
+   },
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?p=3272796"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "offbeatPsy"
+   ],
+   "axe": "basse",
+   "conseil": "Place une seule note de basse, une croche après chaque kick, et laisse-la durer une croche.",
+   "parametres": {
+    "position": "pas 3, 7, 11, 15",
+    "longueur": "1/8",
+    "bpm": "134-140"
+   },
+   "pourquoi": "C’est le trait qui nomme le style. La note remplit l’espace au lieu de piquer.",
+   "tripudium": "bass \"[~ 0]*4\" psy 1 gate 1",
+   "sources": [
+    "https://www.bonedo.de/artikel/psytrance-produzieren-workshop-1-kick-bass-percussion/",
+    "https://psytranceguide.com"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "offbeatPsy"
+   ],
+   "axe": "rythme",
+   "conseil": "Reste entre 134 et 140 BPM.",
+   "parametres": {
+    "bpm": "134-140"
+   },
+   "tripudium": "bpm 138",
+   "sources": [
+    "https://psytranceguide.com",
+    "https://dmt-fm.com/psytrance-ultimate-guide-to-subgenre/",
+    "https://www.psytranceconnection.com/genres/"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "offbeatPsy"
+   ],
+   "axe": "voix",
+   "conseil": "Découpe une phrase parlée avec un gate rythmique ou fais-la pomper sous le kick.",
+   "pourquoi": "La voix traitée est le deuxième marqueur du style après la basse.",
+   "tripudium": "vowel \"0*16\" mask \"<x x ~ x>\" gain \"[.1 .4 .5 .3]*4\"",
+   "sources": [
+    "https://psytranceguide.com",
+    "https://dmt-fm.com/psytrance-ultimate-guide-to-subgenre/"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "offbeatPsy"
+   ],
+   "axe": "basse",
+   "conseil": "Arrondis la basse : notes larges et rondes sous des couches hypnotiques.",
+   "pourquoi": "Un portrait de Neelix décrit ainsi son évolution, loin du claquement full-on.",
+   "exemple": "Neelix",
+   "tripudium": "bass \"[~ 0]*4\" psy .6 decay .2 cut 700",
+   "sources": [
+    "https://beat.com.au/neelix"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "offbeatPsy"
+   ],
+   "axe": "arrangement",
+   "conseil": "Alterne passages moteurs et longues plages calmes et mélodiques, avec des voix récurrentes.",
+   "exemple": "Neelix",
+   "sources": [
+    "https://goout.net/en/neelix/pztxoxf/"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "offbeatPsy"
+   ],
+   "axe": "methode",
+   "conseil": "Donne un rôle précis à chaque son, séquence, mélodie ou voix. Retire ce qui ne sert pas le morceau.",
+   "exemple": "Interactive Noise",
+   "sources": [
+    "https://www.adam-audio.com/blog/interview-with-hugo-venegas-interactive-noise/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "offbeatPsy"
+   ],
+   "axe": "mixage",
+   "conseil": "Travaille autour de −10 dB pour garder de la marge avant le master.",
+   "parametres": {
+    "niveau": "-10 dB"
+   },
+   "sources": [
+    "https://www.adam-audio.com/blog/interview-with-hugo-venegas-interactive-noise/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "offbeatPsy"
+   ],
+   "axe": "melodie",
+   "conseil": "Cherche l’énergie dans un rythme qui raconte quelque chose. Interactive Noise relie sa progressive aux sons techno et minimal.",
+   "tripudium": "fm \"x(7,16)\" walk 0..4 loop 2 decay .08",
+   "sources": [
+    "https://www.adam-audio.com/blog/interview-with-hugo-venegas-interactive-noise/"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "offbeatPsy",
+    "progPsy"
+   ],
+   "axe": "percussion",
+   "conseil": "Remplace le charley ouvert par un charley fermé dans les passages calmes, puis remets l’ouvert entre les kicks quand l’énergie remonte.",
+   "tripudium": "form \"<A!8 B!8>\"\nhat \"[~ x]*4\" decay .05 in A\nopen \"[~ x]*4\" decay .13 in B",
+   "sources": [
+    "https://www.bonedo.de/artikel/psytrance-produzieren-workshop-1-kick-bass-percussion/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "offbeatPsy",
+    "progPsy"
+   ],
+   "axe": "arrangement",
+   "conseil": "Au début d’un retour, enlève toute la percussion, puis ajoute le charley fermé, la caisse claire et enfin le charley ouvert.",
+   "pourquoi": "Le kick et la basse suffisent au départ et chaque entrée relance l’énergie.",
+   "sources": [
+    "https://www.bonedo.de/?p=1930567"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "offbeatPsy",
+    "progPsy",
+    "fullOn"
+   ],
+   "axe": "arrangement",
+   "conseil": "N’utilise pas le charley ouvert plus de 64 mesures sans remise à zéro. Reviens quelques mesures au kick et à la basse seuls.",
+   "parametres": {
+    "limite": "64 mesures"
+   },
+   "tripudium": "open \"[~ x]*4\" mask \"<x!60 ~!4>\"",
+   "sources": [
+    "https://www.psytrance-blueprint.com/tutorials/better-psytrance-arrangement/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "offbeatPsy",
+    "progPsy"
+   ],
+   "axe": "voix",
+   "conseil": "Découpe une voix longue et atmosphérique avec un gate rythmique.",
+   "pourquoi": "Une nappe vocale devient un rythme sans ajouter de percussion.",
+   "tripudium": "vowel \"[0,2]*16\" gain \"[.45 .1 .35 .45]*4\" room .4",
+   "sources": [
+    "https://www.bonedo.de/?p=1930567"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "offbeatPsy"
+   ],
+   "axe": "texture",
+   "conseil": "Construis les accords hachés avec une scie à l’unisson, ou un second oscillateur sept demi-tons au-dessus du premier. Associe-les à des coups de FM courts et des plucks.",
+   "parametres": {
+    "intervalle": "+7 demi-tons"
+   },
+   "pourquoi": "Le bonedo appelle cet appui rythmique un « grid ».",
+   "tripudium": "stab \"[0,4] ~ ~ [0,4] ~ ~ [0,4] ~\" decay .1",
+   "sources": [
+    "https://www.bonedo.de/artikel/psytrance-produzieren-2-synths-melodien-und-sounddesign"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "progPsy"
+   ],
+   "axe": "arrangement",
+   "conseil": "Garde les mêmes lignes et transforme-les. Évite de changer souvent de synthé.",
+   "pourquoi": "La tension vient de la modulation. Le full-on renouvelle davantage ses lignes.",
+   "tripudium": "fm \"x(6,16)\" walk 0..4 loop 2 cut 420..2200/32:tri",
+   "sources": [
+    "https://www.bonedo.de/?p=1899360"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "progPsy"
+   ],
+   "axe": "synthese",
+   "conseil": "Automatise filtres, effets et profondeur de modulation sur 8 à 32 mesures.",
+   "parametres": {
+    "cycle": "8-32 mesures"
+   },
+   "tripudium": "chords \"<0 5 2 6>\"\npad \"x\" follow cut 600..2200/32:tri",
+   "sources": [
+    "https://www.melodigging.com/genre/progressive-psytrance"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "progPsy"
+   ],
+   "axe": "basse",
+   "conseil": "Ferme la basse davantage que pour le full-on, vers le bas de la plage 180 à 260 Hz.",
+   "parametres": {
+    "cutoff": "proche de 180 Hz"
+   },
+   "pourquoi": "La ligne devient plus sombre et se fond sous le groove.",
+   "sources": [
+    "https://www.myloops.net/designing-psytrance-bass-sounds-in-serum"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "progPsy"
+   ],
+   "axe": "basse",
+   "conseil": "Essaie la boucle tonique, tierce mineure, tonique, quinte pour une basse plus mélodique.",
+   "parametres": {
+    "degres": "1 b3 1 5"
+   },
+   "tripudium": "bass \"<[~ 0 0 0]*4 [~ 2 2 2]*4 [~ 0 0 0]*4 [~ 4 4 4]*4>\" psy .7",
+   "sources": [
+    "https://www.myloops.net/designing-psytrance-bass-sounds-in-spire"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "progPsy",
+    "goaTrance",
+    "rawTrance"
+   ],
+   "axe": "basse",
+   "conseil": "Retire une des trois notes entre les kicks pour passer du roulement au galop.",
+   "pourquoi": "Un seul silence change l’allure sans changer le son. La source ne l’attribue à aucun style.",
+   "tripudium": "bass \"[~ ~ 0 0]*4\" psy .7",
+   "sources": [
+    "https://psychedelicisland.com/en/articles/how-to-create-the-perfect-bassline-for-psytrance"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "progPsy"
+   ],
+   "axe": "groove",
+   "conseil": "Varie légèrement les trois vélocités, ou déplace le filtre sur plusieurs mesures.",
+   "sources": [
+    "https://psychedelicisland.com/en/articles/how-to-create-the-perfect-bassline-for-psytrance"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "progPsy"
+   ],
+   "axe": "harmonie",
+   "conseil": "Reste autour d’un centre mineur, éolien ou dorien, avec de petits motifs qui se transforment. Évite les grands changements d’accords.",
+   "parametres": {
+    "toniques": "fa#, mi, ré"
+   },
+   "tripudium": "scale f# dorian",
+   "sources": [
+    "https://www.melodigging.com/genre/progressive-psytrance"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "progPsy"
+   ],
+   "axe": "rythme",
+   "conseil": "Choisis 130 à 138 BPM. Un autre guide va jusqu’à 140.",
+   "parametres": {
+    "bpm": "130-138, ou 140"
+   },
+   "tripudium": "bpm 136",
+   "sources": [
+    "https://www.melodigging.com/genre/progressive-psytrance",
+    "https://psytranceguide.com"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "progPsy"
+   ],
+   "axe": "harmonie",
+   "conseil": "Pour une séquence proche de la Goa, essaie le phrygien et une FM très modulée.",
+   "exemple": "Protonica",
+   "tripudium": "scale f phrygian\nfm \"0 0 1 0 4 0 2 1\" squelch .6",
+   "sources": [
+    "https://waldorfmusic.com/?p=198245"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "progPsy"
+   ],
+   "axe": "methode",
+   "conseil": "Construis dans cet ordre : batterie et basse, puis percussions et effets de groove, leads et séquences, enfin nappes et voix.",
+   "pourquoi": "Pour Piet Kämpfer, un kick et une basse réussis font la moitié du travail.",
+   "exemple": "Protonica",
+   "sources": [
+    "https://waldorfmusic.com/?p=198245"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "progPsy"
+   ],
+   "axe": "texture",
+   "conseil": "Utilise peu d’éléments, mais développe chacun longtemps. Empile des sons simples plutôt qu’un seul son compliqué.",
+   "exemple": "Protonica",
+   "sources": [
+    "https://waldorfmusic.com/?p=198245"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "progPsy"
+   ],
+   "axe": "arrangement",
+   "conseil": "Commence par 16 mesures de kick et basse. Fais entrer le charley fermé vers la mesure 17, la caisse claire vers la 33, puis le charley ouvert.",
+   "parametres": {
+    "charley": "17",
+    "caisse_claire": "33"
+   },
+   "tripudium": "form \"<A!16 B!16 C!32>\"",
+   "sources": [
+    "https://www.psytrance-blueprint.com/tutorials/better-psytrance-arrangement/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "progPsy"
+   ],
+   "axe": "transition",
+   "conseil": "Annonce une entrée une ou deux mesures avant avec un écho, une réverbération ou un balayage du futur élément.",
+   "parametres": {
+    "avance": "1-2 mesures"
+   },
+   "tripudium": "pluck \"<~!14 x!2>\" room .7 delay .5",
+   "sources": [
+    "https://www.psytrance-blueprint.com/tutorials/better-psytrance-arrangement/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "progPsy"
+   ],
+   "axe": "arrangement",
+   "conseil": "Coupe le lead pour tester la section. Si elle fonctionne mieux sans lui, laisse-le coupé.",
+   "sources": [
+    "https://www.psytrance-blueprint.com/tutorials/better-psytrance-arrangement/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "progPsy"
+   ],
+   "axe": "arrangement",
+   "conseil": "Place un ou deux breaks principaux, puis reviens à un groove concentré plutôt qu’à un sommet maximal.",
+   "parametres": {
+    "breaks": "1-2"
+   },
+   "sources": [
+    "https://www.melodigging.com/genre/progressive-psytrance"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "progPsy"
+   ],
+   "axe": "harmonie",
+   "conseil": "Méfie-toi des formules pop. Ace Ventura reproche à beaucoup de sorties dites progressives de perdre leur caractère psychédélique.",
+   "exemple": "Atmos, Klein aber Doctor",
+   "sources": [
+    "https://trancentral.tv/?p=21756"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "progPsy",
+    "fullOn",
+    "upliftPsy"
+   ],
+   "axe": "arrangement",
+   "conseil": "Garde des blocs de 16 mesures. Des longueurs de 8 ou 20 mesures compliquent le mix.",
+   "parametres": {
+    "bloc": "16 mesures"
+   },
+   "sources": [
+    "https://dsokolovskiy.com/blog/page-12/"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "upliftPsy"
+   ],
+   "axe": "methode",
+   "conseil": "Vise le croisement entre psytrance et trance : basse psy, longs breaks uplifting et riffs acides au sommet, entre 138 et 140 BPM.",
+   "parametres": {
+    "bpm": "138-140"
+   },
+   "pourquoi": "Définition la plus directe trouvée. Le guide l’appelle aussi psy tech-trance.",
+   "tripudium": "bpm 139",
+   "sources": [
+    "https://dmt-fm.com/psytrance-ultimate-guide-to-subgenre/"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "upliftPsy"
+   ],
+   "axe": "melodie",
+   "conseil": "Réserve une ligne acide au dernier retour, en plus du thème.",
+   "pourquoi": "Le riff acide marque le sommet. Entendu trop tôt, il ne distingue plus la fin.",
+   "tripudium": "form \"<A!32 B!32 C!32>\"\nacid \"x(9,16)\" walk 0..7 loop 2 cut 300..2600/16:up reso 13 in C",
+   "sources": [
+    "https://dmt-fm.com/psytrance-ultimate-guide-to-subgenre/"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "upliftPsy"
+   ],
+   "axe": "arrangement",
+   "conseil": "Prends un break long sans kick, centré sur les accords. La psytrance garde des breaks courts et texturaux.",
+   "parametres": {
+    "uplifting": "90 s ou plus"
+   },
+   "pourquoi": "La longueur du break fait basculer le morceau du côté trance.",
+   "sources": [
+    "https://timbr.music/blog/trance-vs-psytrance"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "upliftPsy"
+   ],
+   "axe": "arrangement",
+   "conseil": "Compte 32 mesures de break, puis une montée avec roulements et souffles avant le retour.",
+   "parametres": {
+    "break": "32 mesures",
+    "montee": "16 mesures selon Veena"
+   },
+   "tripudium": "form \"<A!32 B!32 C!32 D!16 E!32>\"",
+   "sources": [
+    "https://trancetools.com/guides/how-to-make-uplifting-trance/",
+    "https://www.veena.studio/make/trance-music"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "upliftPsy"
+   ],
+   "axe": "arrangement",
+   "conseil": "Le break peut aller jusqu’à 64 mesures et se placer vers les deux tiers du morceau.",
+   "parametres": {
+    "maximum": "64 mesures",
+    "position": "environ 2/3"
+   },
+   "pourquoi": "Repère général pour la psytrance.",
+   "sources": [
+    "https://www.bonedo.de/?p=1930567"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "upliftPsy"
+   ],
+   "axe": "harmonie",
+   "conseil": "Donne deux mesures à chaque accord et pense en phrases de huit accords. Varie la seconde moitié au lieu de répéter le même accord.",
+   "parametres": {
+    "phrase": "16 mesures, 8 accords",
+    "mieux_notes": "ABCD-BCDB 4,38 et AABB-AABB 4,33",
+    "moins_notes": "AABB-BBAA 3,45 et AABB-AAAA 3,53"
+   },
+   "pourquoi": "Dans cette expérience avec 20 auditeurs, plus d’accords différents dans la seconde moitié allait avec de meilleures notes. L’échelle va de 1 à 7.",
+   "tripudium": "chords \"<0!2 5!2 2!2 6!2 5!2 2!2 6!2 5!2>\"",
+   "sources": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5222838"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "upliftPsy"
+   ],
+   "axe": "harmonie",
+   "conseil": "La répétition exacte fonctionne aussi. Garde une boucle AABB identique si le thème est fort, mais ne finis pas sur un seul accord tenu.",
+   "parametres": {
+    "AABB-AABB": "4,33 / 7",
+    "AABB-AAAA": "3,53 / 7"
+   },
+   "tripudium": "chords \"<0!4 5!4>\"",
+   "sources": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5222838"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "upliftPsy"
+   ],
+   "axe": "harmonie",
+   "conseil": "Base la progression sur i, VI, III, VII. En la mineur : la mineur, fa, do, sol, un accord par mesure.",
+   "parametres": {
+    "degres": "0 5 2 6",
+    "rythme": "1 accord par mesure"
+   },
+   "pourquoi": "Autre rythme harmonique que l’étude, qui tient chaque accord deux mesures.",
+   "tripudium": "chords \"<0 5 2 6>\"",
+   "sources": [
+    "https://trancetools.com/guides/how-to-make-uplifting-trance/",
+    "https://www.veena.studio/make/trance-music"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "upliftPsy"
+   ],
+   "axe": "harmonie",
+   "conseil": "Reprends dans le thème final les accords du break et de la montée.",
+   "pourquoi": "Les auteurs jugent que cette suite est souvent la même dans les trois sections.",
+   "sources": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5222838"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "upliftPsy"
+   ],
+   "axe": "basse",
+   "conseil": "Fais suivre la fondamentale de l’accord à la basse, même quand elle roule en trois doubles croches.",
+   "pourquoi": "Synthèse entre la basse uplifting qui suit l’accord et le motif roulant décrit pour la trance.",
+   "tripudium": "chords \"<0 5 2 6>\"\nbass \"[~ x x x]*4\" follow psy .75",
+   "sources": [
+    "https://trancetools.com/guides/how-to-make-uplifting-trance/",
+    "https://www.veena.studio/make/trance-music"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "upliftPsy"
+   ],
+   "axe": "basse",
+   "conseil": "Superpose un sub sinus, un médium filtré et saturé, puis une couche haute de scies. Donne une chute de hauteur rapide aux deux couches supérieures.",
+   "parametres": {
+    "couches": "3"
+   },
+   "tripudium": "chords \"<0 5 2 6>\"\nbass2 \"[~ x x x]*4\" follow cut 120\nbass \"[~ x x x]*4\" follow psy .75 hpf 90",
+   "sources": [
+    "https://www.edmprod.com/interview-with-monoverse/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "upliftPsy"
+   ],
+   "axe": "synthese",
+   "conseil": "Construis le thème avec au moins sept scies désaccordées et larges, plus une couche à l’octave. Coupe 6 à 9 dB sous 250 Hz.",
+   "parametres": {
+    "voix": "7 ou plus",
+    "coupe": "-6 à -9 dB sous 250 Hz"
+   },
+   "tripudium": "chords \"<0 5 2 6>\"\nlead \"0 2 4 2\" follow width .8 hpf 250",
+   "sources": [
+    "https://trancetools.com/guides/how-to-make-uplifting-trance/",
+    "https://www.veena.studio/make/trance-music"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "upliftPsy"
+   ],
+   "axe": "synthese",
+   "conseil": "Joue des accords avec la supersaw. Deux scies séparées d’une octave, un grave deux octaves plus bas et huit voix par oscillateur donnent la largeur.",
+   "parametres": {
+    "voix": "8 par oscillateur",
+    "octaves": "0, +1, -2"
+   },
+   "tripudium": "chords \"<0 5 2 6>\"\nsatin \"x\" follow width 1 cut 1400..5200/32:up",
+   "sources": [
+    "https://www.attackmagazine.com/technique/synth-secrets/sylenth-supersaw"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "upliftPsy"
+   ],
+   "axe": "espace",
+   "conseil": "Utilise une réverbération de 5,2 s dans le break et de 2,8 s au retour, avec un écho en croche pointée.",
+   "parametres": {
+    "break": "5,2 s",
+    "retour": "2,8 s",
+    "echo": "326 ms à 138 BPM"
+   },
+   "pourquoi": "Le lead se rapproche quand le kick revient. Page promotionnelle, valeurs à vérifier à l’oreille.",
+   "tripudium": "chords \"<0 5 2 6>\"\nlead \"0 2 4 2\" follow room \"<.65!32 .35!32>\" delay .34",
+   "sources": [
+    "https://www.veena.studio/make/trance-music"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "upliftPsy"
+   ],
+   "axe": "harmonie",
+   "conseil": "Découpe un accord tenu en doubles croches avec un gate, pendant que les cordes et les chœurs passent devant l’arpège.",
+   "parametres": {
+    "gate": "1/16"
+   },
+   "tripudium": "chords \"<0 5 2 6>\"\nsatin \"[0,2,4]*16\" follow gain \"[.4 .1 .35 .4]*4\"",
+   "sources": [
+    "https://trancetools.com/guides/how-to-make-uplifting-trance/",
+    "https://en.wikipedia.org/wiki/Uplifting_trance"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "upliftPsy"
+   ],
+   "axe": "voix",
+   "conseil": "Ajoute un chant ethnique dans le break, puis fais entrer la basse psy au retour.",
+   "parametres": {
+    "bpm": "138 pour Great Spirit"
+   },
+   "pourquoi": "Ce croisement a rendu Vini Vici très visible sur les scènes trance vers 2016.",
+   "exemple": "Armin van Buuren & Vini Vici feat. Hilight Tribe, Great Spirit",
+   "tripudium": "vowel \"<0 ~ 2 1>\" room .7 color .5",
+   "sources": [
+    "https://www.bonedo.de/?p=1930567",
+    "https://timbr.music/blog/trance-vs-psytrance"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "upliftPsy"
+   ],
+   "axe": "methode",
+   "conseil": "N’ajoute la couche psy que si elle est aussi soignée qu’un morceau psy. Simon Patterson cherche une production plus propre et plus serrée que celle de la trance full-on.",
+   "pourquoi": "Il trouve aussi ce son plus gros en club et craint la formule trop répétée.",
+   "exemple": "Simon Patterson",
+   "sources": [
+    "https://www.edmcanada.com/blog/tag/Open+Up"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "upliftPsy"
+   ],
+   "axe": "melodie",
+   "conseil": "Raconte une histoire avec une mélodie accrocheuse et une forte ligne de basse, sans tomber dans le sirupeux.",
+   "pourquoi": "Liquid Soul cherche à marier l’émotion de l’uplifting et la profondeur psychédélique.",
+   "exemple": "Liquid Soul",
+   "sources": [
+    "https://www.insomniac.com/?p=41135"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "upliftPsy"
+   ],
+   "axe": "methode",
+   "conseil": "Décide du concept avant d’ouvrir le séquenceur. Vini Vici en discute au téléphone, puis chacun produit dans Logic.",
+   "exemple": "Vini Vici",
+   "sources": [
+    "https://weraveyou.com/2020/09/interview-vini-vici-discuss-upcoming-remix-album-and-highlights-of-2020/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "upliftPsy"
+   ],
+   "axe": "melodie",
+   "conseil": "Après une montée, déplace le riff de trois ou cinq demi-tons.",
+   "parametres": {
+    "transposition": "+3 ou +5 demi-tons"
+   },
+   "pourquoi": "La modulation relance un thème déjà connu.",
+   "sources": [
+    "https://www.musicradar.com/tuition/tech/26-trance-tips-34006"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "upliftPsy",
+    "nitzhonot"
+   ],
+   "axe": "harmonie",
+   "conseil": "Ne confonds pas deux usages du mot. Au début des années 2000, « uplifting trance » désigne aussi la scène grecque issue du nitzhonot.",
+   "pourquoi": "Cette branche garde le kick aigu et les mélodies orientales. La niche Uplifting psy vise le croisement avec la trance.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Nitzhonot"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "upliftPsy",
+    "offbeatPsy"
+   ],
+   "axe": "basse",
+   "conseil": "Avec une basse à contretemps, enlève quelques notes pour créer du rebond.",
+   "parametres": {
+    "bpm": "140",
+    "tonalite": "fa# mineur"
+   },
+   "tripudium": "bass \"[~ 0]*4\" psy .7 mask \"<x!3 [x x x ~]>\"",
+   "sources": [
+    "https://www.native-instruments.com/blogs/blog/trance-music"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "rawTrance"
+   ],
+   "axe": "methode",
+   "conseil": "Garde les sons classiques de 303 et 909, un grain d’époque et une finition moins polie que la psytrance moderne.",
+   "parametres": {
+    "bpm": "130-160"
+   },
+   "tripudium": "bpm 144",
+   "sources": [
+    "https://psytranceguide.com"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "rawTrance"
+   ],
+   "axe": "arrangement",
+   "conseil": "Retire des couches. Matty Ralph construit un titre avec une seule basse médium, un sub et un kick, puis met l’accent sur les accords et le thème.",
+   "parametres": {
+    "basse": "1 médium + 1 sub"
+   },
+   "pourquoi": "Il se réfère aux productions simples de la fin des années 1990.",
+   "exemple": "Matty Ralph, IDGAF",
+   "sources": [
+    "https://www.edmtunes.com/2025/07/interview-matty-ralph/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "rawTrance"
+   ],
+   "axe": "synthese",
+   "conseil": "Double une scie une octave plus bas et égalise les deux couches pour éviter les annulations.",
+   "exemple": "Matty Ralph, IDGAF",
+   "tripudium": "lead \"0 2 4 2\"\nlead2 \"0 2 4 2\" oct -1 gain .25 hpf 200",
+   "sources": [
+    "https://www.edmtunes.com/2025/07/interview-matty-ralph/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "rawTrance"
+   ],
+   "axe": "melodie",
+   "conseil": "Écris six ou sept mélodies d’affilée et choisis la meilleure le lendemain.",
+   "sources": [
+    "https://www.edmtunes.com/2025/07/interview-matty-ralph/"
+   ],
+   "nature": "pratique",
+   "moteur": "Changer seed sept fois, garder chaque essai, puis figer le meilleur avec loop."
+  },
+  {
+   "niches": [
+    "rawTrance"
+   ],
+   "axe": "basse",
+   "conseil": "Fais aller la basse de la fondamentale à la quinte et répète ces deux notes sur huit mesures sous les accords.",
+   "parametres": {
+    "boucle": "8 mesures"
+   },
+   "exemple": "Matty Ralph, Dreaming",
+   "tripudium": "bass \"<[~ 0]*4!4 [~ 4]*4!4>\" cut 600",
+   "sources": [
+    "https://www.edmtunes.com/2025/07/interview-matty-ralph/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "rawTrance"
+   ],
+   "axe": "melodie",
+   "conseil": "Écris le thème en question, réponse, puis troisième variation.",
+   "exemple": "Matty Ralph, Dreaming",
+   "sources": [
+    "https://www.edmtunes.com/2025/07/interview-matty-ralph/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "rawTrance"
+   ],
+   "axe": "rythme",
+   "conseil": "Essaie 145 à 147 BPM. Matty Ralph y situe un titre de club, au-dessus des 138 à 140 de la trance classique.",
+   "parametres": {
+    "bpm": "145-147"
+   },
+   "exemple": "Matty Ralph, 1999",
+   "tripudium": "bpm 146",
+   "sources": [
+    "https://www.edmtunes.com/2025/07/interview-matty-ralph/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "rawTrance"
+   ],
+   "axe": "basse",
+   "conseil": "Écris une mesure de doubles croches régulières. Fais chevaucher deux notes seulement là où tu veux un glissé.",
+   "parametres": {
+    "grille": "1/16"
+   },
+   "tripudium": "acid \"0 0 3 0 0 7 0 2\" bend \"0 0 3 0 0 7 0 0\" reso 13",
+   "sources": [
+    "https://www.musicradar.com/tuition/tech/how-to-make-a-303-style-acid-bassline-in-ableton-live-218788"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "rawTrance"
+   ],
+   "axe": "synthese",
+   "conseil": "Pour une 303 logicielle, pars d’une enveloppe à fond, d’un déclin à 36 % et d’une résonance à 70 %. Balaye ensuite la coupure.",
+   "parametres": {
+    "env": "100 %",
+    "decay": "36 %",
+    "resonance": "70 %"
+   },
+   "tripudium": "acid \"x(11,16)\" walk 0..7 loop 2 reso 14 decay .12 cut 260..2200/32:tri",
+   "sources": [
+    "https://www.musicradar.com/tuition/tech/how-to-make-a-303-style-acid-bassline-in-ableton-live-218788"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "rawTrance"
+   ],
+   "axe": "synthese",
+   "conseil": "Superpose deux 303 sur la même partie, une en scie et une en carré, avec un léger désaccord.",
+   "tripudium": "acid \"0 0 3 0 0 7 0 2\" pan -.15\nacid2 \"0 0 3 0 0 7 0 2\" tune .08 pan .15 gain .25",
+   "sources": [
+    "https://www.musicradar.com/tuition/tech/how-to-make-a-303-style-acid-bassline-in-ableton-live-218788"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "rawTrance"
+   ],
+   "axe": "percussion",
+   "conseil": "Programme une 909 avec le kick sur chaque temps, le charley fermé sur les deux premières doubles croches de chaque temps, la ride entre les temps et le clap sur 2 et 4.",
+   "parametres": {
+    "velocite_charley": "88",
+    "velocite_ride": "85"
+   },
+   "pourquoi": "Programmation d’un tutoriel acid house, transposable au kit 909 de la raw trance.",
+   "tripudium": "kick \"x*4\"\nhat \"[x x ~ ~]*4\" gain .35\nopen \"[~ x]*4\" gain .3\nclap \"~ x ~ x\"",
+   "sources": [
+    "https://www.native-instruments.com/blogs/blog/acid-house"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "rawTrance"
+   ],
+   "axe": "kick",
+   "conseil": "Superpose un kick 909 grave et un second plus aigu, le second 3 dB plus fort. À 147 BPM, garde la grille droite.",
+   "parametres": {
+    "bpm": "147",
+    "swing": "50 %",
+    "grave": "-12 dB",
+    "aigu": "-9 dB"
+   },
+   "pourquoi": "Exemple techno et trance inspiré des années 1990.",
+   "tripudium": "swing 0",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/dana-montana-inspired-techno/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "rawTrance"
+   ],
+   "axe": "mixage",
+   "conseil": "Réduis l’aigu et la largeur stéréo, ajoute un peu de saturation de bande et recule l’écho et la réverbération. Traite chaque voix, pas tout le mix.",
+   "pourquoi": "Un son numérique clair et large trahit vite une production récente.",
+   "tripudium": "lead \"0 2 4 2\" cut 5200 width .3 room .15",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?t=587626"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "rawTrance"
+   ],
+   "axe": "mixage",
+   "conseil": "Envoie chaque synthé en mono dans un chorus, un flanger ou un phaser. Réserve la vraie stéréo aux cas utiles.",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?t=587626"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "rawTrance"
+   ],
+   "axe": "kick",
+   "conseil": "Retiens le grave du kick. Il paraît vite trop gros pour une trance de la fin des années 1990.",
+   "tripudium": "kick \"x*4\" hpf 40 decay .18",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?t=587626"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "rawTrance"
+   ],
+   "axe": "arrangement",
+   "conseil": "Prévois une section avec kick et basse seuls, assez solide pour tenir sans le reste.",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?t=587626"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "rawTrance"
+   ],
+   "axe": "arrangement",
+   "conseil": "Ouvre avec un kick et une basse secs au lieu d’une longue nappe.",
+   "tripudium": "form \"<A!16 B!16>\"",
+   "sources": [
+    "https://www.musicradar.com/tuition/tech/26-trance-tips-34006"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "rawTrance"
+   ],
+   "axe": "methode",
+   "conseil": "Joue plusieurs 303 synchronisées et change les réglages à la main pendant la prise.",
+   "parametres": {
+    "tb303": "4"
+   },
+   "pourquoi": "La variation vient du geste et non d’une nouvelle suite de notes.",
+   "exemple": "Paul van Dyk, The Essence of Acid",
+   "sources": [
+    "https://magneticmag.com/2026/11/paul-van-dyk-the-essence-of-acid-interview/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "rawTrance"
+   ],
+   "axe": "transition",
+   "conseil": "Inverse un charley ou un morceau de break juste avant une nouvelle section.",
+   "exemple": "Paramida",
+   "sources": [
+    "https://www.musicradar.com/news/paramida-interview"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "rawTrance"
+   ],
+   "axe": "methode",
+   "conseil": "Teste une version provisoire en set avant de figer l’arrangement. KI/KI a joué la maquette d’un titre acid environ un an avant sa sortie.",
+   "exemple": "KI/KI, 5 Mins Of Acid",
+   "sources": [
+    "https://metalmagazine.eu/en/post/kiki"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "rawTrance",
+    "goaTrance"
+   ],
+   "axe": "synthese",
+   "conseil": "Ajoute du grain d’échantillonneur aux sons de 909 et de 303 pour retrouver le caractère des années 1990.",
+   "pourquoi": "Un participant attribue aux Akai et E-mu une texture plus rugueuse et moins dure dans l’aigu.",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?p=9113406"
+   ],
+   "nature": "avis"
+  }
+ ],
+ "ecoutes": [
+  {
+   "niches": [
+    "goaTrance"
+   ],
+   "artiste": "Hallucinogen",
+   "titre": "LSD",
+   "ecouter": "Repérer les motifs courts et ce que le filtre change entre deux répétitions.",
+   "sources": [
+    "https://www.melodigging.com/genre/goa-trance"
+   ]
+  },
+  {
+   "niches": [
+    "goaTrance"
+   ],
+   "artiste": "Astral Projection",
+   "titre": "Dancing Galaxy",
+   "annee": 1997,
+   "ecouter": "Compter les séquences superposées et noter laquelle porte le thème.",
+   "sources": [
+    "https://www.melodigging.com/genre/goa-trance"
+   ]
+  },
+  {
+   "niches": [
+    "goaTrance"
+   ],
+   "artiste": "Etnica",
+   "titre": "Tell Me Why",
+   "ecouter": "Suivre les réponses entre les séquences et les rares changements de fondamentale.",
+   "sources": [
+    "https://www.melodigging.com/genre/goa-trance"
+   ]
+  },
+  {
+   "niches": [
+    "goaTrance"
+   ],
+   "artiste": "Juno Reactor",
+   "titre": "Komit",
+   "annee": 1997,
+   "ecouter": "Écouter la longue introduction qui mène au crescendo décrit par Ben Watkins.",
+   "sources": [
+    "https://www.musicradar.com/news/juno-reactor-bible-of-dreams"
+   ]
+  },
+  {
+   "niches": [
+    "goaTrance"
+   ],
+   "artiste": "Juno Reactor",
+   "titre": "Conga Fury",
+   "annee": 1997,
+   "ecouter": "Séparer les congas de Mabi Thobejane de la séquence électronique.",
+   "sources": [
+    "https://www.musicradar.com/news/juno-reactor-bible-of-dreams"
+   ]
+  },
+  {
+   "niches": [
+    "goaTrance"
+   ],
+   "artiste": "Filteria",
+   "titre": "Ultimator!",
+   "ecouter": "Comparer sa densité à celle des titres des années 1990.",
+   "sources": [
+    "https://psytranceguide.com"
+   ]
+  },
+  {
+   "niches": [
+    "nitzhonot"
+   ],
+   "artiste": "Eyal Barkan",
+   "titre": "Good Morning Israel",
+   "annee": 1998,
+   "ecouter": "Isoler le kick aigu et vérifier ce que fait la basse entre deux coups.",
+   "sources": [
+    "https://www.melodigging.com/genre/nitzhonot",
+    "https://en.wikipedia.org/wiki/Eyal_Barkan"
+   ]
+  },
+  {
+   "niches": [
+    "nitzhonot"
+   ],
+   "artiste": "Holymen",
+   "titre": "The Last Universe",
+   "ecouter": "Suivre le thème et ses répétitions sur le rythme droit.",
+   "sources": [
+    "https://www.melodigging.com/genre/nitzhonot"
+   ]
+  },
+  {
+   "niches": [
+    "nitzhonot"
+   ],
+   "artiste": "Cyan",
+   "titre": "A New Galaxy",
+   "ecouter": "Écouter le timbre du lead et les intervalles orientaux.",
+   "sources": [
+    "https://psytranceguide.com"
+   ]
+  },
+  {
+   "niches": [
+    "nitzhonot",
+    "goaTrance"
+   ],
+   "artiste": "Agneton",
+   "titre": "Back To Hyperion",
+   "ecouter": "Comparer la place du kick et des couches avec le nitzhonot des débuts.",
+   "sources": [
+    "https://www.melodigging.com/genre/nitzhonot",
+    "https://www.melodigging.com/genre/goa-trance"
+   ]
+  },
+  {
+   "niches": [
+    "nitzhonot"
+   ],
+   "artiste": "Goalien",
+   "titre": "Psychedelic Dilemma",
+   "ecouter": "Repérer les couches ajoutées de la variante nitzhogoa.",
+   "sources": [
+    "https://psytranceguide.com",
+    "https://www.melodigging.com/genre/nitzhonot"
+   ]
+  },
+  {
+   "niches": [
+    "fullOn"
+   ],
+   "artiste": "Astrix",
+   "titre": "Sahara",
+   "ecouter": "Étudier l’attaque et la longueur de la basse, sujet du fil KVR.",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?t=522638"
+   ]
+  },
+  {
+   "niches": [
+    "fullOn"
+   ],
+   "artiste": "Killerwatts & Vini Vici",
+   "titre": "Colors",
+   "ecouter": "Écouter le traitement de la phrase parlée. Bonedo crédite Avalon, Tristan et Vini Vici.",
+   "sources": [
+    "https://www.melodigging.com/genre/full-on",
+    "https://www.bonedo.de/?p=1930567"
+   ]
+  },
+  {
+   "niches": [
+    "fullOn"
+   ],
+   "artiste": "Electro Sun & System Nipel",
+   "titre": "We Can Dance",
+   "ecouter": "Noter les hauteurs et les octaves de la basse.",
+   "sources": [
+    "https://psytranceguide.com"
+   ]
+  },
+  {
+   "niches": [
+    "fullOn"
+   ],
+   "artiste": "DigiCult",
+   "titre": "Cosmic Company",
+   "ecouter": "Suivre le dialogue entre basse et leads.",
+   "sources": [
+    "https://psytranceguide.com"
+   ]
+  },
+  {
+   "niches": [
+    "fullOn"
+   ],
+   "artiste": "Earthspace & Menog",
+   "titre": "Portion of Ourselves",
+   "ecouter": "Situer la voix parlée dans la forme.",
+   "sources": [
+    "https://www.bonedo.de/?p=1930567"
+   ]
+  },
+  {
+   "niches": [
+    "offbeatPsy"
+   ],
+   "artiste": "Interactive Noise",
+   "titre": "Temptation",
+   "ecouter": "Vérifier la note unique entre les kicks et sa durée.",
+   "sources": [
+    "https://psytranceguide.com"
+   ]
+  },
+  {
+   "niches": [
+    "offbeatPsy"
+   ],
+   "artiste": "Vaishiyas",
+   "titre": "Axon & John",
+   "ecouter": "Écouter la place des voix et du silence autour de la basse.",
+   "sources": [
+    "https://psytranceguide.com"
+   ]
+  },
+  {
+   "niches": [
+    "offbeatPsy"
+   ],
+   "artiste": "Symphonix",
+   "titre": "Hit And Run (Ticon Remix)",
+   "ecouter": "Comparer le rebond de la basse avec une ligne roulante.",
+   "sources": [
+    "https://psytranceguide.com"
+   ]
+  },
+  {
+   "niches": [
+    "offbeatPsy"
+   ],
+   "artiste": "DJ Fabio & Moon",
+   "titre": "Emotionally Unplugged",
+   "ecouter": "Repérer les passages mélodiques et le retour du rythme.",
+   "sources": [
+    "https://psytranceguide.com"
+   ]
+  },
+  {
+   "niches": [
+    "offbeatPsy"
+   ],
+   "artiste": "Neelix & Interactive Noise",
+   "titre": "Hello",
+   "annee": 2020,
+   "ecouter": "Chercher le rôle de chaque voix, selon la méthode de Hugo Venegas.",
+   "sources": [
+    "https://www.adam-audio.com/blog/interview-with-hugo-venegas-interactive-noise/"
+   ]
+  },
+  {
+   "niches": [
+    "progPsy"
+   ],
+   "artiste": "Atmos",
+   "titre": "Klein aber Doctor",
+   "ecouter": "Référence citée par Ace Ventura. Suivre ce qui évolue sans nouveau motif.",
+   "sources": [
+    "https://trancentral.tv/?p=21756"
+   ]
+  },
+  {
+   "niches": [
+    "progPsy"
+   ],
+   "artiste": "FREq",
+   "titre": "Short Life Again",
+   "ecouter": "Autre référence d’Ace Ventura. Noter la durée des transformations.",
+   "sources": [
+    "https://trancentral.tv/?p=21756"
+   ]
+  },
+  {
+   "niches": [
+    "progPsy"
+   ],
+   "artiste": "Vibrasphere",
+   "titre": "Floating Free",
+   "ecouter": "Référence de Liquid Soul. Observer l’entrée des nappes autour du groove.",
+   "sources": [
+    "https://trancentral.tv/?p=21756"
+   ]
+  },
+  {
+   "niches": [
+    "progPsy"
+   ],
+   "artiste": "Ticon",
+   "titre": "You Can Have My Fraggies",
+   "ecouter": "Écouter comment la percussion renouvelle la boucle.",
+   "sources": [
+    "https://psytranceguide.com"
+   ]
+  },
+  {
+   "niches": [
+    "progPsy"
+   ],
+   "artiste": "Vibrasphere",
+   "titre": "Manzanilla",
+   "annee": 2003,
+   "ecouter": "Comparer avec une progressive plus récente.",
+   "sources": [
+    "https://www.melodigging.com/genre/progressive-psytrance"
+   ]
+  },
+  {
+   "niches": [
+    "upliftPsy"
+   ],
+   "artiste": "Armin van Buuren & Vini Vici feat. Hilight Tribe",
+   "titre": "Great Spirit",
+   "annee": 2016,
+   "ecouter": "Comparer le break autour du chant et la basse roulante du retour.",
+   "sources": [
+    "https://timbr.music/blog/trance-vs-psytrance",
+    "https://weraveyou.com/tech/plugins-gear-used-by-vini-vici-the-essential-vol-1-catalog/"
+   ]
+  },
+  {
+   "niches": [
+    "upliftPsy"
+   ],
+   "artiste": "Vini Vici & Liquid Soul",
+   "titre": "Universe Inside Me",
+   "ecouter": "Suivre le thème du break jusqu’au retour.",
+   "sources": [
+    "https://www.insomniac.com/?p=41135",
+    "https://weraveyou.com/tech/plugins-gear-used-by-vini-vici-the-essential-vol-1-catalog/"
+   ]
+  },
+  {
+   "niches": [
+    "upliftPsy"
+   ],
+   "artiste": "Liquid Soul & Alex M.O.R.P.H.",
+   "titre": "The Journey",
+   "ecouter": "Repérer ce qui vient de la trance et ce qui vient de la psy.",
+   "sources": [
+    "https://www.insomniac.com/?p=41135"
+   ]
+  },
+  {
+   "niches": [
+    "upliftPsy"
+   ],
+   "artiste": "Paul van Dyk & Jordan Suckley",
+   "titre": "City of Sound (Liquid Soul Remix)",
+   "ecouter": "Écouter le traitement psy d’un morceau venu de la trance.",
+   "sources": [
+    "https://www.insomniac.com/?p=41135"
+   ]
+  },
+  {
+   "niches": [
+    "upliftPsy"
+   ],
+   "artiste": "Simon Patterson",
+   "titre": "Drop The Bass",
+   "ecouter": "Titre uplifting à 140 BPM selon son auteur. Écouter l’emploi des échantillons.",
+   "sources": [
+    "https://www.edmcanada.com/blog/tag/Open+Up"
+   ]
+  },
+  {
+   "niches": [
+    "rawTrance"
+   ],
+   "artiste": "KI/KI",
+   "titre": "5 Mins Of Acid",
+   "ecouter": "Suivre l’évolution de la ligne acide. Le titre a été testé en set avant sa sortie.",
+   "sources": [
+    "https://metalmagazine.eu/en/post/kiki"
+   ]
+  },
+  {
+   "niches": [
+    "rawTrance"
+   ],
+   "artiste": "Aeryeen",
+   "titre": "Earendel",
+   "ecouter": "Comparer le grain et la largeur avec une psytrance moderne.",
+   "sources": [
+    "https://psytranceguide.com"
+   ]
+  },
+  {
+   "niches": [
+    "rawTrance"
+   ],
+   "artiste": "Omformer",
+   "titre": "Transmedium Travel",
+   "ecouter": "Compter les couches et chercher la 909.",
+   "sources": [
+    "https://psytranceguide.com"
+   ]
+  },
+  {
+   "niches": [
+    "rawTrance"
+   ],
+   "artiste": "Alan Backdrop",
+   "titre": "Nootropic",
+   "ecouter": "Écouter la durée de la boucle et la place du filtre.",
+   "sources": [
+    "https://psytranceguide.com"
+   ]
+  },
+  {
+   "niches": [
+    "rawTrance"
+   ],
+   "artiste": "Matty Ralph",
+   "titre": "Dreaming",
+   "annee": 2023,
+   "ecouter": "Repérer la basse entre fondamentale et quinte, puis la question et la réponse.",
+   "sources": [
+    "https://www.edmtunes.com/2025/07/interview-matty-ralph/"
+   ]
+  }
+ ],
+ "materiel": [
+  {
+   "niches": [
+    "fullOn",
+    "*"
+   ],
+   "nom": "Surge",
+   "type": "synthe",
+   "gratuit": true,
+   "usage": "Basse psy à une scie, enveloppes rapides et phase relancée.",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?t=522638"
+   ]
+  },
+  {
+   "niches": [
+    "fullOn",
+    "progPsy"
+   ],
+   "nom": "Dune CM",
+   "type": "synthe",
+   "gratuit": true,
+   "usage": "Basse psy, cité comme synthé gratuit sur KVR.",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?t=457378"
+   ]
+  },
+  {
+   "niches": [
+    "rawTrance"
+   ],
+   "nom": "RRS EQ560",
+   "type": "plugin",
+   "gratuit": true,
+   "usage": "Égalisation de basse dans un son trance fin des années 1990.",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?t=587626"
+   ]
+  },
+  {
+   "niches": [
+    "goaTrance"
+   ],
+   "nom": "Korg Mono/Poly et MS-20",
+   "type": "synthe",
+   "usage": "Synthés de l’époque Bible of Dreams. Le Mono/Poly est le préféré de Ben Watkins.",
+   "sources": [
+    "https://www.musicradar.com/news/juno-reactor-bible-of-dreams"
+   ]
+  },
+  {
+   "niches": [
+    "goaTrance"
+   ],
+   "nom": "Roland MC-202 et TB-303",
+   "type": "synthe",
+   "usage": "Séquences de Juno Reactor sur le même album.",
+   "sources": [
+    "https://www.musicradar.com/news/juno-reactor-bible-of-dreams"
+   ]
+  },
+  {
+   "niches": [
+    "goaTrance"
+   ],
+   "nom": "Akai S3200, Roland S330 et W30",
+   "type": "synthe",
+   "usage": "Échantillonneurs de la liste de matériel d’Eat Static, pour croquis et grain.",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?p=9113406"
+   ]
+  },
+  {
+   "niches": [
+    "goaTrance",
+    "rawTrance"
+   ],
+   "nom": "D16 Phoscyon 2 et Drumazon 2",
+   "type": "plugin",
+   "gratuit": false,
+   "usage": "Équivalents logiciels proposés pour la 303 et la 909.",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?p=9113406"
+   ]
+  },
+  {
+   "niches": [
+    "goaTrance"
+   ],
+   "nom": "TAL-Sampler et D16 Decimort",
+   "type": "plugin",
+   "gratuit": false,
+   "usage": "Recréer la couleur des anciens échantillonneurs.",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?p=9113406"
+   ]
+  },
+  {
+   "niches": [
+    "nitzhonot"
+   ],
+   "nom": "Vanguard",
+   "type": "plugin",
+   "gratuit": false,
+   "usage": "Leads nitzhonot, recommandé par Agneton avec la banque Arksun.",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/how-to-make-nitzhonot-lead-sounds.52640/"
+   ]
+  },
+  {
+   "niches": [
+    "nitzhonot",
+    "fullOn"
+   ],
+   "nom": "BazzISM",
+   "type": "plugin",
+   "gratuit": false,
+   "usage": "Kicks synthétiques. Un message Psynews juge le kick nitzho facile à y fabriquer.",
+   "sources": [
+    "https://www.psynews.org/forums/topic/71002-how-to-nitzho-kick/",
+    "https://www.kvraudio.com/forum/viewtopic.php?t=457378"
+   ]
+  },
+  {
+   "niches": [
+    "fullOn"
+   ],
+   "nom": "Xfer Serum",
+   "type": "plugin",
+   "gratuit": false,
+   "usage": "Squelch et fractales, avec l’oscillateur Chaos comme source aléatoire.",
+   "sources": [
+    "https://idmmag.com/tech/tutorials/create-astrix-style-rhythmic-squelch-sounds/",
+    "https://www.bonedo.de/artikel/psytrance-produzieren-2-synths-melodien-und-sounddesign"
+   ]
+  },
+  {
+   "niches": [
+    "fullOn"
+   ],
+   "nom": "Voxengo SPAN",
+   "type": "plugin",
+   "usage": "Comparer l’équilibre des fréquences à un morceau de référence.",
+   "sources": [
+    "https://www.bonedo.de/?p=1930567"
+   ]
+  },
+  {
+   "niches": [
+    "fullOn",
+    "progPsy"
+   ],
+   "nom": "Voxengo Correlometer",
+   "type": "plugin",
+   "usage": "Trouver les annulations en mono par bande.",
+   "sources": [
+    "https://www.bonedo.de/?p=1930567"
+   ]
+  },
+  {
+   "niches": [
+    "progPsy"
+   ],
+   "nom": "Audiorealism Bassline, NI Massive et Access Virus TI",
+   "type": "synthe",
+   "gratuit": false,
+   "usage": "Trois outils dont Ace Ventura disait ne pas pouvoir se passer en 2013.",
+   "sources": [
+    "https://www.nanomusic.net/?p=720"
+   ]
+  },
+  {
+   "niches": [
+    "progPsy"
+   ],
+   "nom": "Waldorf Iridium",
+   "type": "synthe",
+   "gratuit": false,
+   "usage": "Création des sons de Protonica, surtout en FM.",
+   "sources": [
+    "https://waldorfmusic.com/?p=198245"
+   ]
+  },
+  {
+   "niches": [
+    "offbeatPsy"
+   ],
+   "nom": "Roland System 100 et Nord Drum 2",
+   "type": "synthe",
+   "gratuit": false,
+   "usage": "Matériel cité par Interactive Noise.",
+   "sources": [
+    "https://www.adam-audio.com/blog/interview-with-hugo-venegas-interactive-noise/"
+   ]
+  },
+  {
+   "niches": [
+    "upliftPsy"
+   ],
+   "nom": "Parawave RAPID",
+   "type": "plugin",
+   "gratuit": false,
+   "usage": "Synthé préféré de Vini Vici dans cet article.",
+   "sources": [
+    "https://weraveyou.com/tech/plugins-gear-used-by-vini-vici-the-essential-vol-1-catalog/"
+   ]
+  },
+  {
+   "niches": [
+    "upliftPsy"
+   ],
+   "nom": "TAL-BassLine 101",
+   "type": "plugin",
+   "gratuit": false,
+   "usage": "SH-101 logicielle utilisée par Vini Vici.",
+   "sources": [
+    "https://weraveyou.com/tech/plugins-gear-used-by-vini-vici-the-essential-vol-1-catalog/"
+   ]
+  },
+  {
+   "niches": [
+    "upliftPsy"
+   ],
+   "nom": "iZotope VocalSynth",
+   "type": "plugin",
+   "gratuit": false,
+   "usage": "Vocodeur de référence de Vini Vici.",
+   "sources": [
+    "https://weraveyou.com/tech/plugins-gear-used-by-vini-vici-the-essential-vol-1-catalog/"
+   ]
+  },
+  {
+   "niches": [
+    "upliftPsy"
+   ],
+   "nom": "LennarDigital Sylenth1",
+   "type": "plugin",
+   "gratuit": false,
+   "usage": "Patch supersaw détaillé par Attack.",
+   "sources": [
+    "https://www.attackmagazine.com/technique/synth-secrets/sylenth-supersaw"
+   ]
+  },
+  {
+   "niches": [
+    "rawTrance"
+   ],
+   "nom": "Roland TB-303 et TR-909",
+   "type": "boite",
+   "usage": "Sons de base de la raw trance.",
+   "sources": [
+    "https://psytranceguide.com"
+   ]
+  },
+  {
+   "niches": [
+    "rawTrance"
+   ],
+   "nom": "Roland XV-5080, JV-1080 et SH-101 (Roland Cloud)",
+   "type": "plugin",
+   "gratuit": false,
+   "usage": "Basses et nappes trance de la fin des années 1990.",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?t=587626"
+   ]
+  }
+ ],
+ "createurs": [
+  {
+   "niches": [
+    "fullOn",
+    "progPsy"
+   ],
+   "nom": "Daniel Lesden (Daniel Sokolovskiy)",
+   "plateforme": "site",
+   "url": "https://dsokolovskiy.com/blog/page-12/",
+   "apport": "Synthèse, égalisation et arrangement psytrance avec exemples chiffrés.",
+   "sources": [
+    "https://dsokolovskiy.com/blog/page-12/",
+    "https://dsokolovskiy.com/blog/all/psytrance-bassline-synthesis/",
+    "https://dsokolovskiy.com/blog/all/psytrance-bassline-equalization/"
+   ]
+  },
+  {
+   "niches": [
+    "fullOn"
+   ],
+   "nom": "Dash Glitch",
+   "plateforme": "site",
+   "url": "https://idmmag.com/tech/tutorials/create-astrix-style-rhythmic-squelch-sounds/",
+   "apport": "Squelch à la manière d’Astrix. Ses vidéos de basse sont aussi conseillées sur KVR.",
+   "sources": [
+    "https://idmmag.com/tech/tutorials/create-astrix-style-rhythmic-squelch-sounds/",
+    "https://www.kvraudio.com/forum/viewtopic.php?t=587626"
+   ]
+  },
+  {
+   "niches": [
+    "fullOn",
+    "progPsy",
+    "offbeatPsy"
+   ],
+   "nom": "Pascal Blunk (Bonedo)",
+   "plateforme": "site",
+   "url": "https://www.bonedo.de/artikel/psytrance-produzieren-workshop-1-kick-bass-percussion/",
+   "apport": "Cours en allemand sur le kick, la basse et la percussion, suivi de trois épisodes Bonedo.",
+   "sources": [
+    "https://www.bonedo.de/artikel/psytrance-produzieren-workshop-1-kick-bass-percussion/",
+    "https://www.bonedo.de/artikel/psytrance-produzieren-2-synths-melodien-und-sounddesign",
+    "https://www.bonedo.de/?p=1899360",
+    "https://www.bonedo.de/?p=1930567"
+   ]
+  },
+  {
+   "niches": [
+    "goaTrance",
+    "fullOn",
+    "progPsy"
+   ],
+   "nom": "Myloops",
+   "plateforme": "site",
+   "url": "https://www.myloops.net/producing-goa-trance-melodies-and-sequences",
+   "apport": "Guides détaillés de séquence Goa, basse et arrangement. Éditeur de produits, valeurs parfois contradictoires.",
+   "sources": [
+    "https://www.myloops.net/producing-goa-trance-melodies-and-sequences",
+    "https://www.myloops.net/how-to-make-a-psytrance-rolling-bassline",
+    "https://www.myloops.net/arranging-a-psytrance-track-from-start-to-finish"
+   ]
+  },
+  {
+   "niches": [
+    "progPsy"
+   ],
+   "nom": "Piet Kämpfer (Protonica, Kämpfer Audio)",
+   "plateforme": "site",
+   "url": "https://waldorfmusic.com/?p=198245",
+   "apport": "Méthode, phrygien et FM expliqués par un artiste de la niche.",
+   "sources": [
+    "https://waldorfmusic.com/?p=198245"
+   ]
+  },
+  {
+   "niches": [
+    "rawTrance"
+   ],
+   "nom": "KI/KI",
+   "plateforme": "site",
+   "url": "https://ra.co/podcast/933",
+   "apport": "Mix techno, trance et acid, et label slash.",
+   "sources": [
+    "https://ra.co/podcast/933",
+    "https://metalmagazine.eu/en/post/kiki"
+   ]
+  },
+  {
+   "niches": [
+    "rawTrance"
+   ],
+   "nom": "Visions of Trance",
+   "plateforme": "site",
+   "url": "https://visionsoftrance.blogspot.com/2025/02/dj187-ten-questions-with-exclusive.html",
+   "apport": "Entretiens avec des producteurs de hard trance. DJ187 y parle de ses CD d’échantillons des années 1990.",
+   "sources": [
+    "https://visionsoftrance.blogspot.com/2025/02/dj187-ten-questions-with-exclusive.html"
+   ]
+  }
+ ]
+}

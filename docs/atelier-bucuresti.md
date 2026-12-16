@@ -21,6 +21,14 @@ node tests/ressources.cjs
 
 La page autonome permet de croiser des thèmes, de filtrer les sources et de rechercher une fiche par artiste, mot ou identifiant. La consultation ne fait aucun appel réseau. Un clic sur une source ouvre le site correspondant. Les textes originaux et les médias du pack restent hors du dépôt. Pour chaque nouvelle notice, conserver l’URL directe, préciser si la page décrit un produit ou un cours et séparer les faits de l’essai proposé.
 
+## Profils à collecter
+
+Profils à récupérer pour enrichir le catalogue de Tripudium lors d’une prochaine collecte.
+
+| Profil | Statut | Ajouté le |
+| --- | --- | --- |
+| [@synthesisbuddy](https://www.instagram.com/synthesisbuddy/) | À fetch | 2026-12-16 |
+
 ## Ce que l’agent utilise
 
 L’agent local applique les règles musicales ci-dessous sans charger le catalogue en concert. Le guide envoyé aux modèles facultatifs inclut une direction choisie parmi les huit sensibilités de la niche. Les 220 caractères disponibles privilégient le contexte harmonique, le geste du morceau et, quand il reste de la place, le timbre de la voix et de son accompagnement. Les légendes, les textes des guides et les fichiers personnels ne sont jamais injectés dans les requêtes par cette fonction. Aucun modèle n’a été réentraîné.

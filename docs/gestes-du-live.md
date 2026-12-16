@@ -52,6 +52,8 @@ Le kick et le retour de référence ont tous deux leur maximum spectral près de
 
 ## Quand le directeur renonce
 
+Cette partie décrit București, où les gestes sont écrits dans les notes. Les autres styles peuvent aussi les recevoir, avec [leurs propres limites](recolte.md#ce-que-le-moteur-refuse).
+
 Un titre peut garder son jeu initial, poser une question, développer une seule idée, laisser une phrase sèche puis revenir à une intensité différente. L’instrumentation, le motif et les silences déterminent l’éligibilité. Les cinq gestes automatiques sont écartés dans les recouvrements du set continu et dans les zones de transition repérées du mix hybride. Les queues déjà déclenchées restent naturelles. Lors de la préécoute, répéter le même geste que le titre précédent coûte 2,5 points aux candidats compatibles. La continuité harmonique et l’échange du grave passent avant ce critère.
 
 Le directeur local écrit les décisions dans le code, qui reste enregistrable en Prises. Les agents facultatifs reçoivent une indication musicale courte, limitée par la place disponible après l’harmonie. Il n’y a ni entraînement de modèle ni envoi de l’archive.

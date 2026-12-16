@@ -134,14 +134,17 @@ async function main() {
             check(code === phraseCode(structuredClone(r), k), 'seed reproducibility');
             check(song.programs[k].v.map(v => v.name).join() === names, 'inconsistent mixer channels');
           }
+          // A held note fills the bars after its attack.
+          let held = 0;
           for (let c = 0; c < song.length; c++) {
             let notes = 0;
             visitMeasure(song, c, (p, v, e) => {
               const pitch = midi(e.v, p, v, 0);
               check(pitch > 0 && pitch <= 127 && e.b >= 0 && e.b < 1 && e.d > 0 && e.velocity > 0, 'invalid note');
               notes++;
+              held = Math.max(held, c + e.b + e.d);
             });
-            check(notes > 0, 'silent bar ' + c);
+            check(notes > 0 || held > c + 0.01, 'silent bar ' + c);
             bars++;
           }
         }

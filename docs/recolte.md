@@ -57,21 +57,25 @@ La banque passe de 92 à 97 sons. Ils sont alignés au même niveau que les autr
 
 ## Ce que l’agent joue
 
-Chaque titre reçoit **une idée** au premier plan et **une fin de break**. La graine les choisit dans une liste propre à la niche. Le choix n’utilise aucun tirage du compositeur : la forme, la grille d’accords et le thème du titre ne bougent pas quand une idée change. Dans treize niches, les nouveaux instruments entrent dans les ensembles. Une graine d’avant peut donc y changer de soliste. Les prises enregistrées gardent leur code.
+Chaque titre reçoit **une idée** au premier plan et **une fin de break**. Les quinze idées et les quatre fins sont ouvertes aux 53 styles : les 45 niches, București, les dix villes et Peak Time compris, et les huit styles de base.
+
+Le moteur n’applique pas une liste par genre. Il écrit le titre, lit sa partition, puis écarte les idées qu’elle ne peut pas porter. Le souffle demande un silence avant la note. La boucle impaire demande une ligne, pas un accord tenu. Chaque style garde des préférences, qui passent devant les autres dans le tirage. La graine décide du reste.
+
+Le choix n’utilise aucun tirage du compositeur : la forme, la grille d’accords et le thème du titre ne bougent pas quand une idée change. Les prises enregistrées gardent leur code.
 
 L’idée suit la forme : une question dans la troisième section, l’énoncé complet dans la quatrième, rien au retour du break, puis une réponse plus fournie. Elle se tait dans les entrées, les sorties et le réglage sobre. Deux titres voisins qui portent la même idée coûtent des points au moment de choisir le suivant.
 
 | Idée | Ce qui change | Fiches |
 | --- | --- | --- |
 | `comet` | Boucle impaire sous un filtre dont la période n’a aucun facteur commun avec elle | DL074, DL076, DL077, DL080 |
-| `odd` | La ligne acide passe à neuf, onze ou treize pas, avec ses accents et ses glissés | DL085, DL088, DL091 |
+| `odd` | Une ligne de seize pas passe à neuf, onze ou treize pas, avec ses accents et ses glissés | DL085, DL088, DL091 |
 | `wheel` | L’accord tourne sur sept, onze ou treize pas et dérive pendant tout le titre | DL075, DL087 |
 | `pair` | Deux accords sur la même racine. Seule la tierce monte à la quarte | DL003, DL046, DL051 |
 | `lean` | Deux doubles croches de basse penchent vers la note qui nomme le mode | DL034, DL044, DL045, DL047 |
-| `three` | Seize charleys, un accent tous les trois | DL024, DL029 |
-| `throw` | La dernière frappe d’une mesure sur deux part dans l’écho croisé | DL031, DL035, DL036 |
+| `three` | Un accent tous les trois pas sur le charley ou la percussion. Sur des triolets, un accent toutes les quatre notes | DL024, DL029 |
+| `throw` | La dernière frappe d’une mesure sur deux part dans l’écho croisé. La caisse ou la fin du thème passent en premier | DL031, DL035, DL036 |
 | `cross`, `bloom`, `inhale`, `preecho` | Les retours ci-dessus, sur l’accord ou la voix qui répond | DL071, DL060, DL039, DL038 |
-| `sweep`, `shuttle`, `pickup`, `dubsend` | Les gestes de București, ouverts aux niches qui les supportent | DL067 à DL070 |
+| `sweep`, `shuttle`, `pickup`, `dubsend` | Les gestes de București, ouverts à toutes les partitions qui les supportent | DL067 à DL070 |
 
 | Fin de break | Ce qui change | Fiche |
 | --- | --- | --- |
@@ -80,7 +84,26 @@ L’idée suit la forme : une question dans la troisième section, l’énoncé 
 | `inhale` | La pièce inspire vers chaque accord, puis deux pas restent vides | DL039 |
 | `announce` | L’accord s’annonce de plus en plus fort | DL038 |
 
-Au survol du timbre, sous le nom de la niche, le studio affiche l’idée du titre et ses fiches. București garde son propre directeur. Peak Time garde ses proportions mesurées sur disques et ne reçoit que des retours, jamais de notes.
+Au survol du timbre, sous le nom de la niche, le studio affiche l’idée du titre et ses fiches. Dans **Composition → Techniques**, les 53 repères donnent accès aux [fiches et sources](../recherche/base/README.md).
+
+### Ce que le moteur refuse
+
+Ces limites viennent des mesures, pas du genre :
+
+- **Basse tenue.** Sur une ligne courte, le réglage de `pickup` tient compte de la durée des notes et compense la perte de niveau. À partir de 2,3 doubles croches en moyenne, la pédale garde son niveau et sa durée. Seules les réponses brèves peuvent recevoir une anticipation, avec au moins six coups répartis sur deux mesures.
+- **Grave trop bas.** `lean` ne descend pas sous 41 Hz, sauf si la ligne y joue déjà.
+- **Voix trop discrète.** `sweep` demande une tenue assez longue et assez forte pour que le filtre s’entende. Sur les nappes liées, le calcul compte la durée réellement couverte une seule fois, même quand plusieurs notes se superposent.
+- **Ligne dense.** L’envoi de `cross` baisse au-delà de quatre frappes par mesure, sinon les échos s’empilent.
+- **Nappe inversée.** Le souffle final ne la coupe pas : elle mène déjà au temps fort.
+- **Recouvrement de deux titres.** Les idées qui touchent au grave attendent la fin du relais.
+- **Peak Time.** Ses proportions sont mesurées sur disques. Une idée y est refusée si l’accord et la signature jouent dans la même mesure, si une note sort de la triade, si la basse entre dans le break ou si le roulement de caisse perd des coups.
+- **București.** Ses cinq gestes restent écrits par son propre directeur. Un titre reçoit soit l’un d’eux, soit une idée commune.
+
+### Instruments et images
+
+Les instruments de l’atelier peuvent remplacer le soliste ou une percussion dans toutes les niches, avec un tirage à part qui ne déplace pas le reste de l’ensemble. Sur 120 titres par niche, 30 % des titres en font entendre au moins un. Peak Time n’en reçoit que rarement, dans sa signature. Une graine d’avant peut donc changer de soliste.
+
+Pour l’image, la scène principale d’une niche ne change pas. Deux titres sur trois prêtent la respiration ou la montée à une autre image, le plus souvent une de celles qui lisent la partition.
 
 ## Ce que l’image montre
 
@@ -99,7 +122,7 @@ Les numéros des anciennes images ne changent pas, donc les affectations MIDI et
 
 ## Mesures
 
-La référence est `3498f27`, aux mêmes graines.
+Ces mesures historiques comparent la première récolte à `3498f27`. Les mesures de la version intégrée figurent dans [Écriture mélodique](melodie.md).
 
 | Contrôle | Avant | Après |
 | --- | ---: | ---: |
@@ -149,6 +172,6 @@ node tests/ressources.cjs
 node tests/gestes.cjs
 ```
 
-`recolte.cjs` contrôle le langage, la montée et l’arrêt du souffle, la place des reflets et des deux têtes d’écho, le repliement, les idées sur 44 niches, la correspondance entre l’image et la partition pendant la lecture, le repli pour un ancien pont, les études 12 à 18 et les commandes citées par les 180 fiches.
+`recolte.cjs` contrôle le langage, la montée et l’arrêt du souffle, la place des reflets et des deux têtes d’écho, le repliement, chaque idée sur chaque partition qui l’accepte, dans les 53 styles, la correspondance entre l’image et la partition pendant la lecture, le repli pour un ancien pont, les études 12 à 18 et les commandes citées par les 180 fiches.
 
 Personne n’a encore écouté ces changements en salle. Les premières choses à juger à l’oreille : la fréquence du souffle dans un set long, le sillon fermé avant le retour, et l’écho croisé dans les niches rapides.
