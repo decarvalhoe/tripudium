@@ -28,15 +28,17 @@ RATES = (24, 25, 30, 50, 60)
 VECTORS = {
     "stretch": 2, "flip": 2, "H": 9, "crop": 4, "edges": 4,
     "colA": 3, "colB": 3, "oldA": 3, "oldB": 3, "amp": 3,
-    "code": 4, "page": 4, "hits": 96, "lanes": 64,
+    "code": 4, "page": 4, "hits": 96, "lanes": 64, "objs": 128,
 }
 # A page from before the code became a picture, or before the pictures read the score, omits these.
-CODE = {"code": [0, 0, 0, 0], "page": [0.05, 0, 0.5, 0.5], "hits": [0] * 96, "lanes": [0] * 64}
+# An object whose age is 1 is an empty slot.
+CODE = {"code": [0, 0, 0, 0], "page": [0.05, 0, 0.5, 0.5], "hits": [0] * 96, "lanes": [0] * 64, "objs": [0, 0, 0, 1] * 32,
+        "guard": True}
 SCALARS = {
     "T": (0, 10_000_000), "light": (0, 1), "detail": (0.4, 1.8),
     "fadeT": (0, 1), "gammaV": (1, 3), "ratio": (0.1, 12),
 }
-FLAGS = ("caption", "grid", "sharedGrid", "black")
+FLAGS = ("caption", "grid", "sharedGrid", "black", "guard")
 
 
 def config(x):
@@ -72,7 +74,7 @@ def validate_frame(frame):
     for key in FLAGS:
         if type(frame.get(key)) is not bool:
             raise ValueError("Indicateur invalide · " + key)
-    for key, end in (("turn", 3), ("mode", 12), ("prevMode", 12)):
+    for key, end in (("turn", 3), ("mode", 13), ("prevMode", 13)):
         if type(frame.get(key)) is not int or not (0 <= frame[key] <= end):
             raise ValueError("Mode invalide.")
     return frame
@@ -143,6 +145,18 @@ class Output:
         self.labels = ctx.texture((1, 1), 4, bytes(4))
         stack.callback(lambda: self.labels.release())
         self.program["labels"].value = 0
+        # Two float frames, read and written in turn by the flash guard of the shader.
+        self.past = []
+        for _ in range(2):
+            texture = ctx.texture(self.size, 4, dtype="f4")
+            stack.callback(texture.release)
+            texture.filter = (moderngl.NEAREST, moderngl.NEAREST)
+            frame = ctx.framebuffer([texture])
+            stack.callback(frame.release)
+            frame.clear(0, 0, 0, 1)
+            self.past.append((texture, frame))
+        self.program["before"].value = 1
+        self.shown = time.monotonic()
         if spout:
             from SpoutGL import SpoutReceiver, SpoutSender
 
@@ -193,15 +207,32 @@ class Output:
 
     def render(self, params, dark=False):
         for k in (*VECTORS, *SCALARS, *FLAGS, "mode", "prevMode", "turn"):
+            if k == "guard":
+                continue
             value = params[k]
-            if k in ("hits", "lanes"):
+            if k in ("hits", "lanes", "objs"):
                 value = [tuple(value[i : i + 4]) for i in range(0, len(value), 4)]
             self.program[k].value = value
         if dark:
             self.program["black"].value = True
         self.labels.use(0)
-        self.fbo.use()
-        self.triangle.render(vertices=3)
+        now = time.monotonic()
+        steady = params["guard"] and not (params["grid"] or params["sharedGrid"])
+        self.program["guard"].value = (float(steady), min(0.1, now - self.shown))
+        self.shown = now
+        if steady:
+            self.past.reverse()
+            self.past[1][0].use(1)
+            self.past[0][1].use()
+            self.triangle.render(vertices=3)
+            self.ctx.copy_framebuffer(self.fbo, self.past[0][1])
+            # The float alpha is the memory of the guard. Receivers expect an opaque picture.
+            self.fbo.color_mask = (False, False, False, True)
+            self.fbo.clear(0, 0, 0, 1)
+            self.fbo.color_mask = (True, True, True, True)
+        else:
+            self.fbo.use()
+            self.triangle.render(vertices=3)
         if self.spout:
             # GL_TEXTURE_2D. The output is already rendered top-down.
             if not self.spout.sendTexture(self.texture.glo, 0x0DE1, *self.size, False, self.fbo.glo):

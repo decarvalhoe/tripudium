@@ -7707,7 +7707,7 @@ body:has(#firstMix:not([hidden])) .tourTarget {
 <h3>Réglages</h3><dl><dt>gain pan cut reso dist delay room decay hpf oct tune width attack punch</dt><dd>un nombre, un balayage 300..2000/8 (sur 8 mesures), rand, ou un motif "&lt;400 900&gt;". Ajoute :up, :down, :tri, :sq, :walk ou :rand pour changer la forme du balayage</dd><dt>bass psy .9 &nbsp; bass rumble .7</dt><dd>basse psytrance en notes courtes, ou traîne grave entre les kicks</dd><dt>lead hoover .8 &nbsp; fm squelch .8</dt><dd>hoover à chute de hauteur, ou balayage résonant alterné</dd><dt>acid accent &quot;1 0 0 1&quot;</dt><dd>accent 303 : la note s’ouvre davantage et se referme plus vite. Des accents rapprochés montent de plus en plus haut</dd><dt>pad hold 1 &nbsp; pluck hold .4</dt><dd>tenir la note aussi longtemps qu’elle est écrite, au niveau choisi. Nappes, cordes, voix, leads et basses tiennent d’elles-mêmes une note longue sans decay. hold 0 rend l’extinction naturelle</dd><dt>acid bend 5</dt><dd>glisser depuis cinq demi-tons au-dessus. Accepte un motif pas à pas</dd><dt>cross .4 &nbsp; bloom .5 &nbsp; inhale .6</dt><dd>écho croisé 3/16 et 5/16, pièce qui s’ouvre après la note, réverbération inversée qui s’arrête sur l’attaque</dd><dt>pli .4</dt><dd>onde repliée, harmoniques impaires</dd><dt>chop 8 &nbsp; fit 1</dt><dd>sample chargé : jouer sa tranche 0 à 7 selon le numéro écrit, et le caler sur une mesure</dd><dt>fast 2, slow 2, late .25</dt><dd>temps de la ligne</dd><dt>chance .7</dt><dd>probabilité de chaque note</dd></dl>
 <h3>Transformations</h3><p>Elles s’appliquent dans l’ordre écrit. Les effets possibles sont rev, fast, ply, mute, roll, stut, half, shift, up, down, thin et lock.</p><dl><dt>every 4 rev</dt><dd>un effet toutes les quatre mesures</dd><dt>chunk 4 ply</dt><dd>un effet sur un quart de la mesure, qui avance à chaque mesure</dd><dt>sometimes ply</dt><dd>au hasard. often et rarely sont plus ou moins fréquents</dd><dt>jux rev</dt><dd>original à gauche, transformé à droite</dd><dt>off 1/8 2 .6</dt><dd>copie décalée d’une croche, deux degrés plus haut, à 60 %</dd><dt>echo 3 1/8 .6</dt><dd>trois répétitions qui s’éteignent</dd><dt>preecho 3 3/16 .6</dt><dd>trois répétitions avant la note, de plus en plus fortes</dd><dt>every 8 lock</dt><dd>sillon fermé : la mesure se bloque sur une boucle de plus en plus courte</dd><dt>avoid ping</dt><dd>laisser la double croche libre quand la voix ping attaque. Couper ou retirer ping dans le code libère ces pas.</dd><dt>hocket 1/2</dt><dd>garder une attaque sur deux, l’autre part va sur une autre voix avec hocket 2/2</dd><dt>iter 4</dt><dd>décaler le départ d’un quart à chaque mesure</dd><dt>struct "x(5,8)"</dt><dd>donner ce rythme aux notes du motif</dd><dt>walk 0..7 &nbsp; alea 0..7</dt><dd>remplacer les notes par une ligne sinueuse, ou par des degrés au hasard</dd><dt>loop 4 12</dt><dd>répéter quatre mesures à partir de la treizième, hasard compris</dd><dt>seed 3</dt><dd>un autre tirage, toujours reproductible</dd></dl>
 <h3>Harmonie et forme</h3><dl><dt>chords "&lt;0 5 2 6&gt;"</dt><dd>progression commune, en degrés ou en accords nommés. Une ligne à part</dd><dt>follow</dt><dd>suivre la progression. x joue l’accord, 0 1 2 ses notes</dd><dt>arp updown 16</dt><dd>arpéger par doubles croches. up, down, alea, ou des rangs "0 2 1 3"</dd><dt>strum .4</dt><dd>égrener l’accord</dd><dt>add "&lt;0 2&gt;"</dt><dd>transposer le motif en degrés</dd><dt>form "&lt;A!8 B!8&gt;"</dt><dd>sections du morceau. Une ligne à part</dd><dt>in AB</dt><dd>jouer seulement dans ces sections</dd><dt>mask "&lt;x!7 ~&gt;"</dt><dd>couper la voix une mesure sur huit</dd></dl>
-<h3>Global</h3><dl><dt>bpm 134</dt><dd>tempo, de 40 à 240</dd><dt>scale a phrygian</dt><dd>minor, major, dorian, phrygian, harmonic, penta, lydian, mixolydian, locrian, melodic, hijaz, pentamaj, blues, hirajoshi, tons, chroma</dd><dt>seed 12</dt><dd>changer tous les tirages au hasard du morceau</dd><dt>swing .3 &nbsp; duck .7</dt><dd>swing, et creux des synthés sous le kick</dd><dt>feel .15</dt><dd>jeu humain commun à toutes les voix</dd><dt>texte glitch .6</dt><dd>le code dans l’image : net, neon, onde, glitch, pluie, tunnel, miroir, zoom ou pochoir. Intensité fixe ou balayée, 0..1/8:up</dd><dt>visu "&lt;tunnel!8 code!8&gt;" rouge</dt><dd>une image par mesure. texte accepte aussi un motif</dd><dt>visu tunnel rouge</dt><dd>flux, orbite, tunnel, kaleido, ondes, moire, damier, code ou noir. Palettes disponibles en lime, bleu, rose, rouge, jaune, blanc, ambre et glacier</dd></dl>
+<h3>Global</h3><dl><dt>bpm 134</dt><dd>tempo, de 40 à 240</dd><dt>scale a phrygian</dt><dd>minor, major, dorian, phrygian, harmonic, penta, lydian, mixolydian, locrian, melodic, hijaz, pentamaj, blues, hirajoshi, tons, chroma</dd><dt>seed 12</dt><dd>changer tous les tirages au hasard du morceau</dd><dt>swing .3 &nbsp; duck .7</dt><dd>swing, et creux des synthés sous le kick</dd><dt>feel .15</dt><dd>jeu humain commun à toutes les voix</dd><dt>texte glitch .6</dt><dd>le code dans l’image : net, neon, onde, glitch, pluie, tunnel, miroir, zoom ou pochoir. Intensité fixe ou balayée, 0..1/8:up</dd><dt>visu "&lt;tunnel!8 code!8&gt;" rouge</dt><dd>une image par mesure. texte accepte aussi un motif</dd><dt>visu tunnel rouge</dt><dd>flux, orbite, tunnel, kaleido, ondes, moire, damier, code, objets ou noir. Palettes disponibles en lime, bleu, rose, rouge, jaune, blanc, ambre et glacier</dd></dl>
 
   <div class="actions"><button class="go" data-close>Retour au live</button></div>
  </div>
@@ -7848,6 +7848,8 @@ body:has(#firstMix:not([hidden])) .tourTarget {
    <div class="row"><button id="inputStart">Activer l’entrée</button><meter id="inputLevel" min="0" max="1" value="0" aria-label="Niveau de l’entrée"></meter></div>
    <p id="inputState" role="status">Source actuelle · synthétiseur interne</p>
   </details>
+  <label>Limiter les flashs<input type="checkbox" id="flashGuard" checked></label>
+  <p>Floute les zones qui scintillent plus vite que le rythme. Réduit un risque pour les personnes photosensibles, sans le supprimer.</p>
   <div class="actions"><button id="soft">Mouvement réduit</button><button id="normal">Par défaut</button><button class="go" data-close>Terminé</button></div>
  </div>
 </dialog>
@@ -8508,8 +8510,8 @@ function download(blob, name) {
 }
 const stamp = () => new Date().toISOString().slice(0, 19).replace(/[T:]/g, '-');
 // Order matters: the number of a scene is its shader, its OSC value and its MIDI action.
-const VIS = ['flux', 'orbite', 'tunnel', 'kaleido', 'ondes', 'moire', 'damier', 'noir', 'code', 'rebond', 'horloge', 'phare', 'plaque'];
-const TITLES = ['Flux', 'Orbite', 'Tunnel', 'Prisme', 'Ondes', 'Moiré', 'Damier', 'Noir', 'Code', 'Rebond', 'Horloge', 'Phare', 'Plaque'];
+const VIS = ['flux', 'orbite', 'tunnel', 'kaleido', 'ondes', 'moire', 'damier', 'noir', 'code', 'rebond', 'horloge', 'phare', 'plaque', 'objets'];
+const TITLES = ['Flux', 'Orbite', 'Tunnel', 'Prisme', 'Ondes', 'Moiré', 'Damier', 'Noir', 'Code', 'Rebond', 'Horloge', 'Phare', 'Plaque', 'Objets'];
 const SHOWN = VIS.filter(v => v !== 'noir');
 // Ways to draw the running code over a picture. The number is the branch in the shader.
 const TEXTS = { net: 1, neon: 2, onde: 3, glitch: 4, pluie: 5, tunnel: 6, miroir: 7, zoom: 8, pochoir: 9, ripple: 10 };
@@ -19643,12 +19645,15 @@ function advance(now) {
           ?.animate(...lightOf('#75dfff'));
       if (V.kind === 'kick' && audible(V.name, deckB.P, deckB.mix) && consoleMix[1].on && cross > 0) energy.kick = 1;
       voiceGlow.set('1' + V.name, performance.now());
+      if (consoleMix[1].on && cross > 0 && audible(V.name, deckB.P, deckB.mix))
+        addNote(V, e, deckB.P, now - t, Math.sin((cross * Math.PI) / 2));
       if (onAir() === deckB && audible(V.name, deckB.P, deckB.mix)) flashCode(V, e);
       continue;
     }
     if (now - t > 0.18 || !consoleMix[0].on || cross >= 1 || !audible(V.name, live.P, mix)) continue;
     if (V.kind === 'kick') energy.kick = 1;
     voiceGlow.set('0' + V.name, performance.now());
+    addNote(V, e, live.P, now - t, Math.cos((cross * Math.PI) / 2));
     if (onAir() === live) flashCode(V, e);
     if (!calm && editorVisible() && V.raw === duo.maps[0].lines[V.line])
       duo.maps[0].spans.get(V.line + '|' + e.col)?.animate(...lightOf(repl.match ? PAL[vis.pal][0] : '#bcfa55'));
@@ -19795,6 +19800,7 @@ function stop(panic = false) {
   plan = mark = null;
   marks = [];
   events = [];
+  notesOn = [];
   for (const i of [0, 1]) {
     const s = scores[i];
     if (s) {
@@ -21061,6 +21067,11 @@ uniform vec4 hits[24];
 // What the score plays, strip by strip: sixteen steps around the playhead as bits, place in the bar,
 // flash, presence; then progress between two attacks, their distance in steps, pitch, colour.
 uniform vec4 lanes[16];
+// One object per note: family + strength, place in the bar, pitch, age. An age of 1 is an empty slot.
+uniform vec4 objs[32];
+// The frame already shown, with the flicker of each pixel in its alpha. Guard is on/off and seconds elapsed.
+uniform sampler2D before;
+uniform vec2 guard;
 #define TAU 6.2831853
 float peg(float mask,float k){return mod(floor(mask/exp2(k)+.0005),2.);}
 mat2 rot(float t){float s=sin(t),c=cos(t);return mat2(c,-s,s,c);}
@@ -21272,6 +21283,55 @@ vec3 design(vec2 p,int m,vec3 A,vec3 B){
   float edge=abs(max(abs(p.x)/min(ratio,1.35),abs(p.y))-.97);
   c+=B*.25*(1.-smoothstep(.0,.012,edge));
   c+=A*(lanes[8].z+lanes[10].z)*.10*exp(-abs(abs(f)-.5)*9.);
+ }else if(m==13){
+  // The bar is a clock face, from the top and clockwise. Low notes sit near the centre.
+  vec2 fit=vec2(clamp(ratio,.5,1.5),1.);
+  vec2 q=p/fit;
+  float l=length(q),px=max(fwidth(p.y),.0005);
+  // Three tracks follow the sound itself, so a record or a live input is never a blank screen.
+  for(int i=0;i<3;i++){
+   float k=float(i),e=i==0?bass:i==1?mid:hi;
+   float d=abs(l-(.33+.28*k)-.012*e*sin(atan(q.y,q.x)*(5.+4.*k)+t));
+   c+=mix(B,A,k*.5)*(.07+.30*e)*(1.-smoothstep(.0015,.0015+2.*px,d));
+   c+=mix(B,A,k*.5)*.05*e*exp(-d*22.);
+  }
+  for(int i=0;i<32;i++){
+   vec4 o=objs[i];
+   if(o.w>=1.)continue;
+   int f=int(o.x);
+   float v=fract(o.x),a=o.w,out_=pow(1.-a,1.5),pop=1.-.35*exp(-a*14.);
+   float ang=TAU*o.y,s=.5+.5*v,n=hash(vec2(o.y*61.,o.z*37.+float(f)));
+   vec2 dir=vec2(sin(ang),cos(ang));
+   if(f==0){
+    // The kick opens a thin ring: a moving edge, never a full-screen flash.
+    float go=1.-pow(1.-a,2.);
+    // Its wake is a soft glow and not more rings, which would multiply the flashes on one spot.
+    float d=l-.06-.94*go;
+    c+=A*v*out_*(.8*(1.-smoothstep(.003,.005+2.*px,abs(d)))+.16*exp(-abs(d)*(d<0.?5.:26.)));
+    continue;
+   }
+   float far=f==1?.24+.20*o.z:f==2?.61:f==3?.80+.14*o.z:f==4?.36+.42*o.z:.34+.56*o.z;
+   float size=(f==1?.135:f==2?.115:f==3?.036:f==4?.215:.078)*s*pop;
+   vec2 w=p-dir*far*fit;
+   vec3 dye=f==1?B:f==2?mix(A,vec3(1.),.45):f==3?mix(B,vec3(1.),.35):f==4?mix(A,B,.35+.4*n):A;
+   // A spoke ties the object to the centre. It shows the place of the note in the bar.
+   float along=dot(q,dir),side=abs(q.x*dir.y-q.y*dir.x);
+   if(f!=3&&along>.05&&along<far)c+=dye*v*out_*.30*(along/far)*(1.-smoothstep(.0012,.0012+2.*px,side));
+   if(dot(w,w)>size*size*25.)continue;
+   w*=rot(n*TAU+(f==2?.5*a:.12*t));
+   float g=length(w),d,in_,line;
+   if(f==2)d=abs(w.x)+abs(w.y)-size;
+   else if(f==3)d=n>.5?g-size:max(min(abs(w.x),abs(w.y))-size*.28,max(abs(w.x),abs(w.y))-size*1.3);
+   else if(f==5)d=max(dot(w,vec2(.866,.5)),max(dot(w,vec2(-.866,.5)),-w.y))-size*.62;
+   else d=g-size;
+   in_=1.-smoothstep(-px,px,d);
+   line=1.-smoothstep(.003,.003+2.*px,abs(d));
+   float fill=f==1?.30+.55*step(.5,fract(w.y/size*(2.5*detail)+.25)):f==4?.10+.5*(1.-smoothstep(.10,.22,abs(fract(g/size*3.*detail-a)-.5))):f==2?.16:.85;
+   // Two echoes of the outline leave the object while it fades.
+   for(int j=1;j<3;j++)line+=(.6-.2*float(j))*(1.-smoothstep(.0015,.0015+2.*px,abs(d-size*float(j)*(.25+1.5*a))));
+   c+=dye*v*out_*(in_*fill+line*.9+.10*exp(-max(d,0.)/size*3.)*(1.-smoothstep(size*1.5,size*2.9,g)));
+  }
+  c+=mix(A,B,.6)*dust(p)*(.12+.3*hi);
  }else{
   vec2 q=p*rot(.16*t)*(2.2+.24*bass)*detail;
   q+=.65*sin(q.yx*1.52+t*.71);
@@ -21427,6 +21487,25 @@ vec3 paintCode(vec2 st,vec3 c){
  c+=colA*h*(.26+.9*g)*fade;
  return c;
 }
+const vec3 LUMA=vec3(.2126,.7152,.0722);
+vec3 linear(vec3 c){return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(.04045,c));}
+vec3 encode(vec3 c){return mix(c*12.92,1.055*pow(max(c,0.),vec3(1./2.4))-.055,step(.0031308,c));}
+// Motion blur where the picture flickers, and nowhere else. Each pixel measures how far its luminance
+// travels, over about a third of a second. A kick at 130 BPM travels little and stays sharp. Lines that sweep
+// past several times a second travel a lot: they melt into their own average, so they no longer flash.
+// Alpha packs that travel and the last luminance asked for into 24 exact bits.
+vec4 steady(vec3 c){
+ if(guard.x<.5)return vec4(c,1.);
+ vec4 old=texelFetch(before,ivec2(gl_FragCoord.xy),0);
+ vec3 now=linear(c);
+ float L=dot(now,LUMA),travel=0.;
+ if(old.a>1.){
+  travel=floor(old.a/4096.)/1023.*exp(-guard.y/.35)+abs(L-mod(old.a,4096.)/4094.)*.25;
+  float blur=.2*smoothstep(.4,1.6,travel*4.);
+  if(blur>.001)c=encode(mix(linear(old.rgb),now,1.-exp(-guard.y/blur)));
+ }
+ return vec4(c,2.+floor(L*4092.+.5)+4096.*floor(min(travel,1.)*1023.+.5));
+}
 void main(){
  frag=vec4(0.,0.,0.,1.);
  if(black)return;
@@ -21452,7 +21531,7 @@ void main(){
  vec4 pos=vec4(loc,1.-loc);
  vec4 m=mix(vec4(1.),smoothstep(vec4(0.),max(edges,vec4(.00001)),pos),step(vec4(.0001),edges));
  c=clamp(c,0.,1.)*pow(m.x*m.y*m.z*m.w,1./gammaV);
- frag=vec4(c,1.);
+ frag=steady(c);
 }`;
 const VERT = `#version 300 es
 out vec2 uv;
@@ -21624,6 +21703,57 @@ function flashCode(V, e) {
   codeHits.unshift({ row, col, n: String(e.v).length, t: performance.now() });
   if (codeHits.length > 24) codeHits.pop();
 }
+/* A note is an object. The picture is a pure function of the notes that still live, the phase and
+   the palette, so every renderer draws the same one without keeping an earlier frame. */
+const NOTE_MAX = 32,
+  // Beats an object stays when its note is shorter: kick, bass, snare, other drums, chords, melody.
+  NOTE_LIFE = [2, 3, 3, 2, 6, 4];
+let notesOn = [];
+function noteFamily(kind) {
+  if (kind === 'kick') return 0;
+  const k = FAMILY(kind);
+  if (k === 'rythme') return ['snare', 'clap', 'rim'].includes(kind) ? 2 : 3;
+  return { basse: 1, accords: 4, melodie: 5 }[k];
+}
+function addNote(V, e, P, late, level) {
+  const now = performance.now(),
+    family = noteFamily(V.kind),
+    pitch = SY.includes(V.kind) ? clamp((midi(e.v, P, V, 0) - 24) / 66, 0, 1) : ((V.seed >>> 0) % 97) / 97;
+  if (!(level > 0.02) || !Number.isFinite(pitch)) return;
+  notesOn = notesOn.filter(n => noteAge(n, now) < 1);
+  // The most faded object leaves first, so a dense hat never cuts a pad short.
+  if (notesOn.length >= NOTE_MAX)
+    notesOn.splice(notesOn.reduce((a, n, i) => (noteAge(n, now) > noteAge(notesOn[a], now) ? i : a), 0), 1);
+  notesOn.push({
+    family,
+    pitch,
+    at: clamp(e.b, 0, 0.999),
+    level: clamp((e.velocity ?? 1) * level, 0, 1),
+    born: now - Math.max(0, late) * 1000,
+    pace: (live ?? { P }).P.bpm / 60 / clamp((e.d || 0) * 4, NOTE_LIFE[family], 8)
+  });
+}
+// From 0 at the attack to 1 when the object is gone.
+const noteAge = (n, now) => clamp(((now - n.born) / 1000) * n.pace, 0, 1);
+const round3 = v => Math.round(v * 1e3) / 1e3;
+function noteData(list, now) {
+  const out = Array(NOTE_MAX * 4).fill(0);
+  for (let i = 0; i < NOTE_MAX; i++) {
+    const n = list[i];
+    // Family and strength share a number: 4.5 is a chord at half strength.
+    if (n)
+      out.splice(i * 4, 4, n.family + round3(0.99 * n.level * (0.4 + 0.6 * fx.react)), round3(n.at), round3(n.pitch), round3(n.age ?? noteAge(n, now)));
+    else out[i * 4 + 3] = 1;
+  }
+  return out;
+}
+const notePace = () => Array.from({ length: NOTE_MAX }, (_, i) => round3(notesOn[i]?.pace ?? 0));
+// A still for the thumbnails.
+const NOTE_STILL = [
+  [0, 0, 0, 0.35], [1, 0.12, 0.2, 0.2], [1, 0.62, 0.3, 0.4], [2, 0.25, 0.5, 0.2], [2, 0.75, 0.5, 0.3],
+  [3, 0.06, 0.5, 0.2], [3, 0.31, 0.5, 0.2], [3, 0.56, 0.5, 0.2], [3, 0.81, 0.5, 0.2], [4, 0.4, 0.5, 0.2],
+  [4, 0.9, 0.6, 0.4], [5, 0.19, 0.7, 0.1], [5, 0.5, 0.8, 0.3], [5, 0.69, 0.65, 0.2]
+].map(([family, at, pitch, age]) => ({ family, at, pitch, age, level: 1 }));
 // What the score, the operator or the picture asks for, in that order of weakness.
 const onAir = () => (cross >= 0.5 && consoleMix[1].on ? deckB : live);
 // A deck that plays a record has a silent score: nothing of it belongs in the picture.
@@ -21679,6 +21809,11 @@ function codeState(now) {
 }
 const codeFocus = { x: 0.5, y: 0.5, t: 0 };
 let codeLook = { style: 'auto', amount: 0.6 };
+let flashGuard = true;
+$('flashGuard').onchange = e => {
+  flashGuard = e.target.checked;
+  saveSoon();
+};
 function labelTexture(id, grid, ratio) {
   const el = document.createElement('canvas');
   el.width = 1920;
@@ -21876,7 +22011,9 @@ function outputState(now, grid, monitorId, thumb = null, override = null) {
     caption: !!text && text.code[0] > 0 && (!!monitorId || !override || override.mode === 'code'),
     ...(text ?? { code: [0, 0, 0, 0], page: [0.05, 0, 0.5, 0.5], hits: noHits }),
     lanes: !READS_SCORE.has(S.mode) && (thumb || !READS_SCORE.has(prior.mode)) ? noLanes : thumb ? scoreLanes.still(132.2) : scoreLanes.read(now),
+    objs: noteData(thumb ? NOTE_STILL : notesOn, now),
     black: !thumb && !override && blackout,
+    guard: !thumb && !grid && !sharedGrid && flashGuard,
     T: thumb?.t ?? phase,
     light: thumb ? 1 : fx.light,
     detail: thumb ? 0.74 : fx.detail,
@@ -21912,11 +22049,18 @@ function createRenderer(cv, id = '') {
     loc = {},
     cacheKey = '',
     textureKey = '',
-    tex;
+    tex,
+    // Two float frames, read and written in turn by the flash guard.
+    past = null,
+    pastAt = 0,
+    floats;
   const uniform = k => (loc[k] ??= gl.getUniformLocation(pr, k));
   function setup() {
     loc = {};
     cacheKey = textureKey = '';
+    past = null;
+    // Without float targets the picture is drawn as it is.
+    floats = gl.getExtension('EXT_color_buffer_float');
     pr = gl.createProgram();
     for (const [type, src] of [
       [gl.VERTEX_SHADER, VERT],
@@ -21940,6 +22084,27 @@ function createRenderer(cv, id = '') {
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
   }
   setup();
+  function frames(w, h) {
+    if (past?.w === w && past.h === h) return past;
+    past?.both.forEach(f => (gl.deleteTexture(f.tex), gl.deleteFramebuffer(f.fbo)));
+    gl.activeTexture(gl.TEXTURE1);
+    const both = [0, 1].map(() => {
+      const t = gl.createTexture(),
+        fbo = gl.createFramebuffer();
+      gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA32F, w, h);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+      gl.clearColor(0, 0, 0, 1);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      return { tex: t, fbo };
+    });
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    return (past = { w, h, both, i: 0 });
+  }
   cv.addEventListener('webglcontextlost', e => {
     e.preventDefault();
     say('Sortie ' + (id || 'aperçu') + ' · contexte vidéo perdu', true);
@@ -21993,8 +22158,26 @@ function createRenderer(cv, id = '') {
     gl.uniform4fv(uniform('page'), state.page ?? [0.05, 0, 0.5, 0.5]);
     if (state.hits) gl.uniform4fv(uniform('hits[0]'), state.hits);
     gl.uniform4fv(uniform('lanes[0]'), state.lanes);
+    if (state.objs) gl.uniform4fv(uniform('objs[0]'), state.objs);
     for (const k of ['amp', 'colA', 'colB', 'oldA', 'oldB']) gl.uniform3fv(uniform(k), state[k]);
+    gl.uniform1i(uniform('before'), 1);
+    const steady = !!state.guard && !!floats;
+    gl.uniform2f(uniform('guard'), steady ? 1 : 0, Math.min(0.1, Math.max(0, (now - pastAt) / 1000)));
+    pastAt = now;
+    if (!steady) return gl.drawArrays(gl.TRIANGLES, 0, 3);
+    const F = frames(cv.width, cv.height),
+      from = F.both[F.i],
+      to = F.both[(F.i ^= 1)];
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, from.tex);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, to.fbo);
+    if (w !== F.w || h !== F.h) gl.clear(gl.COLOR_BUFFER_BIT);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.bindFramebuffer(gl.READ_FRAMEBUFFER, to.fbo);
+    gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, null);
+    gl.blitFramebuffer(0, 0, F.w, F.h, 0, 0, F.w, F.h, gl.COLOR_BUFFER_BIT, gl.NEAREST);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   };
 }
 // Lightweight monitor for machines without WebGL2. Never send uncalibrated video to an output.
@@ -22039,7 +22222,7 @@ function initVisual() {
     glFailed = true;
     say('WebGL2 indisponible · aperçu simplifié, projection désactivée.', true);
   }
-  const colors = ['lime', 'glacier', 'ambre', 'rose', 'bleu', 'jaune', 'rouge', 'lime', 'rose', 'ambre', 'glacier', 'jaune'];
+  const colors = ['lime', 'glacier', 'ambre', 'rose', 'bleu', 'jaune', 'rouge', 'lime', 'rose', 'ambre', 'glacier', 'jaune', 'glacier'];
   SHOWN.forEach((mode, i) => {
     const b = document.createElement('button'),
       thumb = document.createElement('canvas');
@@ -23577,6 +23760,7 @@ function snapshot() {
     rate,
     overlay,
     codeLook: { ...codeLook },
+    flashGuard,
     repl: { ...repl },
     aspect,
     outputs,
@@ -23694,6 +23878,7 @@ function validate(s) {
   }
   assert(s.bindings && typeof s.bindings === 'object' && !Array.isArray(s.bindings), 'MIDI');
   for (const [k, v] of Object.entries(s.bindings)) assert(/^\d+\/(Note|CC)\/\d+$/.test(k) && actions.has(v), 'MIDI');
+  if (s.flashGuard !== undefined) assert(typeof s.flashGuard === 'boolean', 'limite des flashs');
   if (s.codeLook !== undefined)
     assert(s.codeLook && ['auto', 'non', ...Object.keys(TEXTS)].includes(s.codeLook.style) && num(s.codeLook.amount, 0, 1), 'code à l’image');
   if (s.repl !== undefined) assert(checkRepl(s.repl), 'affichage du code');
@@ -23716,6 +23901,8 @@ function restore(s) {
   rate = s.rate;
   overlay = s.overlay;
   codeLook = { style: 'auto', amount: 0.6, ...s.codeLook };
+  // A session from before the guard gets it.
+  $('flashGuard').checked = flashGuard = s.flashGuard ?? true;
   repl = { ...REPL, ...s.repl };
   aspect = s.aspect;
   outputs = s.outputs;
@@ -39636,7 +39823,9 @@ function relay(now) {
   const view = outputState(now, false, '');
   view.speed = signal.running ? (fx.speed * signal.bpm * Math.PI) / 480 : 0;
   // The relayed stage has no text texture: the code scene keeps its falling signs there.
+  // Objects keep moving between two messages.
   for (const k of ['grid', 'sharedGrid', 'caption', 'black', 'code', 'page', 'hits']) delete view[k];
+  view.pace = notePace();
   const ctrl = new AbortController(),
     timeout = setTimeout(() => ctrl.abort(), 700);
   fetch(endpoint, {

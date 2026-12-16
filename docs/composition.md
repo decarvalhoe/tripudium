@@ -221,6 +221,7 @@ Les tendances relevées en décembre 2026, et leur place ici :
 
 | Tendance | Dans Tripudium |
 | --- | --- |
+| Une forme par note, la mesure en horloge | `visu objets` |
 | Code plein cadre, notes allumées en direct | `visu code`, `texte` et l’éditeur graphique |
 | Curseurs dans le code | Clic sur une valeur |
 | Clip vertical, caméra en haut et code en dessous | **Affichage du code → Clip vidéo** |

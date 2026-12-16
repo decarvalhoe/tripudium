@@ -506,6 +506,25 @@ Quatre autres [lisent la partition](recolte.md#ce-que-limage-montre) de la plati
 
  La commande `visu noir blanc` charge un fond noir. Le bouton **Noir** masque aussi les mires et le code sur toutes les sorties.
 
+### Une note, un objet
+
+`visu objets lime` dessine la partition au lieu de suivre le niveau du son. Chaque note audible crée une forme :
+
+| Note | Forme |
+| --- | --- |
+| Kick | Anneau qui s'ouvre depuis le centre |
+| Basse | Disque rayé, près du centre |
+| Caisse claire, clap, rim | Carré |
+| Autres percussions | Point ou croix, sur le bord |
+| Accords | Grand cercle à lignes |
+| Mélodie | Triangle |
+
+L'image se lit comme une horloge. Le premier temps est en haut et la mesure tourne dans le sens des aiguilles. Pour les voix mélodiques, une note aiguë s'éloigne du centre. La vélocité règle la taille et l'intensité, puis l'objet s'efface. Pendant un fondu, chaque platine compte selon sa position au crossfader. Une voix coupée ne dessine rien.
+
+**Réaction** règle l'intensité des objets et **Détail** la finesse de leurs lignes. Avec un morceau local ou une entrée audio, il n'y a pas de notes : seuls les trois cercles de fond suivent le grave, le médium et l'aigu. L'image affiche 32 objets au plus. Au-delà, le plus effacé disparaît.
+
+Avec le pont Windows, relance-le après la mise à jour. L'ancienne version refuse cette image.
+
 ### Le code comme image
 
 Le programme en cours peut entrer dans le visuel. Chaque note jouée y allume son propre signe. La partition décide quand et comment :
@@ -537,6 +556,7 @@ Le second nombre règle l’intensité, fixe ou balayée. **Réglages VJ → Tra
 - Le **cadenas** maintient le visuel et ses paramètres pendant les changements de scène. Les commandes VJ manuelles restent disponibles.
 - **Réglages** ajuste la durée du fondu en temps musicaux, la vitesse, le détail, la luminosité, la réaction au son et la cadence maximale. L’option d’affichage du code projette le programme validé, limité aux 48 premières lignes. Le brouillon reste en régie.
 - Pour accompagner un autre musicien, ouvre **Réglages → Réagir à une source audio externe**. Sélectionne l’entrée de l’interface et autorise-la. Le signal pilote les visuels sans être renvoyé aux enceintes ni à REC. Pour arrêter cette analyse, clique sur **Déconnecter** ou **Entrée VJ ×**. Le tempo de référence reste celui de Tripudium.
+- **Limiter les flashs** est actif par défaut dans **Réglages**. Les zones qui scintillent plus vite que le rythme deviennent un flou de mouvement, et les images calmes restent nettes. La limite s'applique à la page, au relais et au pont Windows. Elle réduit un risque pour les personnes photosensibles, sans le supprimer : elle ne couvre ni les projecteurs et stroboscopes de la salle, ni les effets ajoutés dans un autre logiciel. Relance le pont après la mise à jour.
 - Certains motifs sont très contrastés. Pour une image plus calme, sélectionne **Mouvement réduit**. Vérifie la luminosité et les changements de scène sur le dispositif réel avant l’ouverture au public.
 
 ## Installer la diffusion
