@@ -57,7 +57,7 @@ Le partage ne joint ni code personnel, ni fichiers audio, ni mémoire DJ, ni cl�
 
 [Guide du set continu et des commandes de scène](composition.md#jouer-un-set-continu) · [Instruments et commande `sound`](timbres.md) · [București : une intention par titre](rominimal.md) · [Peak time : réglé sur 330 disques](peaktime.md)
 
-La banque intégrée réunit 162 prises de la [Versilian Community Sample Library](https://github.com/sgossner/VCSL) sous CC0. Les prises, regroupées en 24 sons, se combinent avec 53 timbres de synthèse et les voix d’origine.
+La banque intégrée réunit 162 prises de la [Versilian Community Sample Library](https://github.com/sgossner/VCSL) sous CC0. Les prises, regroupées en 24 sons, se combinent avec 73 timbres de synthèse et les voix d’origine.
 
 Dans **București**, chaque titre part d’une intention : une sensibilité de la scène parmi huit, un geste de basse, une signature, une salle, une matière de fond et un événement rare. Survole la ligne des sons pour la lire. Le [document de la niche](rominimal.md) réunit la recherche, les mesures et les réglages `space`, `grain`, `heat`, `drift`, `dip`, `sway`, `vary` et `crush`. Avant de jouer un titre, l’agent en écoute quatre mesures hors ligne : il règle son niveau et la place de chaque piste, et choisit parmi plusieurs candidats celui qui sonne le plus loin des titres précédents. Ce choix à l’oreille vaut pour toutes les niches.
 
@@ -492,13 +492,19 @@ lead   "x(7,16)" walk 0..9 loop 4 off 3/16 2 .5 gain .45 in B
 
 Les tirages au hasard dépendent du texte et de la mesure. Un motif avec `?`, `chance` ou `sometimes` se rejoue à l’identique, dans l’aperçu comme dans l’audio. `seed` en propose un autre et `loop` garde les mesures réussies. Seul le réglage `rand`, par exemple `pan rand`, change à chaque lecture.
 
+Le panneau contient aussi douze études à ouvrir sur les deux platines : [cinq gestes](gestes-du-live.md), puis [sept procédés](recolte.md#ce-que-tu-peux-écrire) avec l’écho croisé, la réverbération inversée, l’accord annoncé et le sillon fermé.
+
 Le guide [Composer en live coding](composition.md) détaille les techniques, les sources et leurs limites.
 
 Le bouton **?** décrit les voix, les motifs, les rythmes euclidiens, les notes et les effets. Le moteur vérifie les branches alternatives et limite chaque platine à 24 voix, 256 événements par motif et 512 notes par mesure, avant probabilités. Pour les changements lourds, teste le passage le plus dense sur la machine du concert.
 
 ## Régie VJ
 
-Les huit générateurs sont Flux, Orbite, Tunnel, Prisme, Ondes, Moiré, Damier et Code. Les identifiants dans le code sont `flux`, `orbite`, `tunnel`, `kaleido`, `ondes`, `moire`, `damier` et `code`. La commande `visu noir blanc` charge un fond noir. Le bouton **Noir** masque aussi les mires et le code sur toutes les sorties.
+Huit générateurs réagissent au son : Flux, Orbite, Tunnel, Prisme, Ondes, Moiré, Damier et Code. Leurs identifiants dans le code sont `flux`, `orbite`, `tunnel`, `kaleido`, `ondes`, `moire`, `damier` et `code`.
+
+Quatre autres [lisent la partition](recolte.md#ce-que-limage-montre) de la platine que la salle entend : `rebond`, `horloge`, `phare` et `plaque`. Une voix coupée disparaît de l’image. Pour les envoyer vers Spout ou NDI, mets aussi le pont à jour.
+
+ La commande `visu noir blanc` charge un fond noir. Le bouton **Noir** masque aussi les mires et le code sur toutes les sorties.
 
 ### Le code comme image
 

@@ -28,7 +28,9 @@ function reader(db, caption) {
   const list = db.fiches;
   const sources = new Set(list.map(r=>r.source));
   const selected = new Set();
-  const texts = new Map(list.map(r=>[r.id, normal([r.id,r.titre,r.type,r.source,r.piste,r.mesure,...r.tags,caption[r.id]].join(' '))]));
+  const states = {jouee:'Jouée depuis le 16 décembre',presente:'Déjà dans le moteur',repere:'Repère de lecture',ecartee:'Écartée'};
+  for(const [key,label] of Object.entries(states)) $('state').add(new Option(label+' · '+list.filter(r=>r.emploi.etat===key).length,key));
+  const texts = new Map(list.map(r=>[r.id, normal([r.id,r.titre,r.type,r.source,r.piste,r.mesure,r.emploi.note,...(r.emploi.par||[]),...r.tags,caption[r.id]].join(' '))]));
   const priv = !!Object.keys(caption).length;
   $('kind').textContent = priv ? 'Édition privée · légendes incluses' : 'Édition de travail · notices seules';
   $('count').textContent = list.length+' fiches';
@@ -61,7 +63,11 @@ function reader(db, caption) {
     node.append(header,title);
     if(r.mesure) node.append(el('b',r.bpm+' BPM · '+r.mesures+' mesures · '+r.attaques+' attaques MIDI'),el('p',r.mesure,'measure'));
     if(r.type==='programme') node.append(el('b','Programme public du cours'));
-    node.append(el('p',r.piste),el('small',r.tags.join('  ·  ')));
+    node.append(el('p',r.piste));
+    const use = el('p',states[r.emploi.etat],'use '+r.emploi.etat);
+    for(const word of r.emploi.par||[]) use.append(' ',el('code',word));
+    if(r.emploi.note) use.append(el('span',r.emploi.note));
+    node.append(use,el('small',r.tags.join('  ·  ')));
     const link = el('a',r.publication?'Voir la publication liée ↗':'Ouvrir la source ↗');
     link.href = r.url;
     link.target='_blank';
@@ -85,6 +91,7 @@ function reader(db, caption) {
     const words = normal($('q').value.trim()).split(/\s+/);
     const out = list.filter(r=> (!$('source').value||r.source===$('source').value) &&
       (!$('scope').value||category(r)===$('scope').value) &&
+      (!$('state').value||r.emploi.etat===$('state').value) &&
       [...selected].every(k=>r.tags.includes(k)) && words.every(w=>texts.get(r.id).includes(w)));
     out.sort((a,b)=>rank(a)-rank(b));
     $('result').textContent=out.length+' / '+list.length;
@@ -92,14 +99,14 @@ function reader(db, caption) {
     if(!out.length) $('cards').append(el('p','Aucune fiche. Retire un thème ou efface les filtres.'));
   }
   function reset() {
-    $('source').value=$('q').value=$('scope').value='';
+    $('source').value=$('q').value=$('scope').value=$('state').value='';
     selected.clear();
     for(const b of $('tags').children) b.setAttribute('aria-pressed',false);
     show();
   }
   $('reset').onclick=reset;
   $('q').oninput=show;
-  $('source').onchange=$('scope').onchange=show;
+  $('source').onchange=$('scope').onchange=$('state').onchange=show;
   if(location.hash && texts.has(location.hash.slice(1))) $('q').value=location.hash.slice(1);
   show();
 }
@@ -137,12 +144,19 @@ a,summary{color:#a8def0;text-underline-offset:4px}
 a{display:block;margin-top:16px;font-size:15px}
 .raw{white-space:pre-wrap;font-size:15px;color:#cdd3d0;padding:12px 0}
 .measure{color:#bfcdc7}
+.use{border-left:3px solid #566862;padding-left:12px;font-size:15px;color:#cdd3d0}
+.use.jouee{border-color:#bbe989}
+.use.presente{border-color:#8acbdd}
+.use.ecartee{border-color:#d99a6c}
+.use code{color:#13201c;background:#bbe989;border-radius:4px;padding:1px 6px;font-size:13px}
+.use span{display:block}
 </style>
 <header><strong>Tripudium / Bucarest</strong><span id="kind"></span><span id="count"></span></header>
 <h1>Bibliothèque du live</h1>
 <p id="about"></p>
 <div class="tools"><input type="search" id="q" placeholder="Rechercher un artiste, une technique…" aria-label="Rechercher">
 <select id="scope" aria-label="Famille"><option value="">Tout le fonds</option><option value="pack">Leçons mesurées</option><option value="scene">Scène et entretiens</option><option value="tech">Ateliers et documentation</option><option value="instagram">Instagram</option><option value="others">Programmes et autres pistes</option></select>
+<select id="state" aria-label="Ce que la fiche est devenue"><option value="">Tous les états</option></select>
 <select id="source" aria-label="Source"><option value="">Toutes les sources</option></select>
 <button id="reset">Effacer</button><span id="result" role="status"></span></div>
 <div id="tags" role="group" aria-label="Thèmes à combiner"></div><main id="cards"></main>

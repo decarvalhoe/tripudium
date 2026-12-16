@@ -148,6 +148,13 @@ Pendant la lecture, **Ripple** montre jusqu’à six voix récemment entendues, 
 | Chercher autre chose | `seed 4` | Tirage différent, reproductible |
 | Faire se répondre une phrase | `off 1/8 2 .5` | Copie décalée, deux degrés plus haut |
 | Remplir un motif troué | `echo 3 3/16 .55` | Notes répétées. `delay` agit sur le son |
+| Annoncer un accord | `preecho 3 3/16 .6` | Les répétitions viennent avant la note, de plus en plus fortes |
+| Bloquer le sillon avant un retour | `every 8 lock` | La mesure tourne sur une demie, un quart, un huitième, un seizième |
+| Partager une phrase entre deux voix | `hocket 1/2`, puis `hocket 2/2` | Même motif sur les deux lignes |
+| Creuser un écho en stéréo | `cross .45` | 3/16 à gauche, 5/16 à droite. Laisser des trous dans le motif |
+| Ouvrir la pièce après la note | `bloom .6` | L’attaque reste sèche |
+| Inspirer avant un accord | `inhale .7` | Demande six doubles croches de silence avant la note |
+| Replier une onde | `pli .1..0.8/9:tri` | Ajoute des harmoniques impaires |
 | Boucles de longueurs différentes | `"{0 2 4}%4"` | Trois pas sur une grille de quatre |
 | Imbriquer deux percussions | `"x(5,16)"` et `"x(-5,16)"` | La seconde joue les silences de la première |
 | Rythmer une nappe | `struct "x(5,8)"` | Les notes restent, les attaques changent |
@@ -164,6 +171,7 @@ Pendant la lecture, **Ripple** montre jusqu’à six voix récemment entendues, 
 | Glisser une 303 | `bend "0 0 7 0"` | En demi-tons, un motif à part |
 | Découper un sample | `hat "0 3 <5 7> 2" chop 8 fit 1` | Après chargement du son dans la tranche. Le motif donne les numéros de tranche |
 | Jouer de l’image | `texte glitch 0..1/8:up` | Le code se déchire jusqu’à la reprise |
+| Montrer le rythme | `visu horloge ambre` | `rebond`, `horloge`, `phare` et `plaque` [lisent la partition](recolte.md#ce-que-limage-montre) |
 | Changer de salle | `space bois` | `studio`, `bois`, `plaque`, `ressort`, `cave`. En tête de programme |
 | Poser une matière de fond | `grain vinyle .4` | `vinyle`, `bande`, `piece`, `pluie`, `atelier`. Retirer la ligne la coupe net |
 | Réchauffer la batterie | `heat .3` | Une copie saturée du bus batterie |

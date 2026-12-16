@@ -51,7 +51,14 @@ Le relais de break est couvert par `set.cjs` et `balance.cjs`, y compris lorsque
 | `voix-peak.cjs` | Riff, break et retour du kick dans 96 titres en mode continu. Vérifie aussi les glissés acid et la priorité du `bend` manuel |
 | `peaktime.cjs` | Peak time, instruments, forme, grave, hauteur réelle des notes, alternance des voix, breaks et mix |
 | `identites.cjs` | Distribution de 360 titres, retour du thème, reprise manuelle et séparation des préécoutes live et écrites |
-| `timbres.cjs` | Les 92 instruments rendus un par un, répétitions entre titres voisins, changement en lecture, repli sur la synthèse |
+| `recolte.cjs` | Écho croisé, pièce, souffle, accord annoncé, sillon et repliement. Idées de l’agent sur 44 niches, images comparées à la partition pendant la lecture, études 12 à 18, commandes citées par les 180 fiches |
+| `gestes.cjs` | Les cinq gestes 07 à 11 : signal, saisie, études et choix du directeur à București |
+| `bucuresti.cjs` | 512 graines de București : registres, réponses, relais et une seule basse à la fois |
+| `voyage.cjs` | Séquences de titres, héritage du motif et refus du DJ |
+| `nuit.cjs` | Rendu long, export par blocs, prise de code et lecteur local |
+| `harmonie.cjs` | Accords, résolutions et place des voix dans le set continu |
+| `ressources.cjs` | Le catalogue de 180 fiches et sa page de recherche |
+| `timbres.cjs` | Les 97 instruments rendus un par un, répétitions entre titres voisins, changement en lecture, repli sur la synthèse |
 | `ensemble.cjs` | Les huit pistes de chaque étude rendues séparément, avant effets et master. Une crête suffit à repérer une piste muette |
 | `studies.cjs` | Une étude de ville : démo, isolation de la session, sept largeurs d’écran, parcours long. `node tests/studies.cjs ldnSoul - london.wav london.json` écrit aussi le rendu et le plan |
 | `previews.cjs` | Les plans enregistrés correspondent aux liens d’écoute publics |
@@ -124,6 +131,16 @@ Les outils de `outils/` rendent la musique hors ligne avec le planificateur, les
 | `identites.cjs` | Compare les instruments écrits, le rythme, les intervalles et les notes exposées sur [45 niches](identites.md) |
 | `contraste.cjs` | Compare la variété de deux versions de la page |
 | `memoire.cjs` | Confronte la mémoire du set aux distances mesurées |
+| `controle-mix.cjs` | Niveau, crête et largeur d’une section par graine, dans toutes les niches |
+| `ressources.cjs` | Page autonome du catalogue, avec ce que chaque fiche est devenue |
+| `gestes.cjs`, `ecoutes-gestes.cjs` | Comparaisons A/B des cinq gestes et lecteur d’écoute |
+| `harmonie.cjs` | Sauts et frottements dans le set continu, par niche |
+| `profils.cjs` | Les trois profils de master sur dix titres |
+| `banc-bucuresti.cjs`, `voyage.cjs` | Variété des titres de București et de leurs séquences |
+| `partition.cjs`, `lecteur.cjs` | Prises de code d’un long rendu et lecteur local |
+| `grave.cjs`, `attaques.cjs` | Relation entre kick et basse, sauts du signal |
+| `scene.cjs` | Notes perdues et régularité du planificateur en lecture |
+| `analyse-lecons.py` | Mesure d’un pack MIDI et WAV gardé hors du dépôt |
 
 ## Ce que les tests ne disent pas
 

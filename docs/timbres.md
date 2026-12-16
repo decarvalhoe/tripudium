@@ -39,10 +39,13 @@ La commande `sound` est facultative. La supprimer restaure la synthèse de la vo
 | Claviers et cordes de synthèse | `feltkeys` piano feutré, `rotor` orgue à cabine rotative, `silk` cordes frottées |
 | Souffle et voix de synthèse | `reedpipe` anche de bois, `flugel` bugle voilé, `husk` voix de gorge |
 | Attaques de synthèse | `cedar` lame de cèdre, `coil` lamelle FM, `fold` impulsion filtrée |
+| Matières vibrantes | `plate` plaque vibrante, `lpg` frappe optique, `swarm` essaim de phases, `pipes` tuyaux bouchés, et `steel` acier FM côté percussions |
 | Voix de Peak Time | `unison` scies en unisson, `horn` cuivre analogique, `resopick` pincé résonant, `ensemble` cordes en mouvement, `dubstab` accord filtré, `ladder` acid |
 | Synthèse mélodique | `velvet` orgue, `halo` cordes, `glass` attaque FM, `smoke` nappe, `bleep` bip modulaire, `tube` résonateur, `drum` peau accordée, `wurl` piano à anches, `vox` voix de synthèse, `cloud` nuage de grains, `wind` souffle accordé, `pizz` corde pincée, `jab` stab FM, `blade` scies empilées, `alarm` sirène |
 
 Les six nouvelles voix de [Peak Time](peak-voix.md) suivent la durée écrite et la force des accents. Avec `sound ladder`, deux doubles croches consécutives peuvent se lier. Pour détacher les notes, ajouter `bend 0`. Un `bend` écrit à la main prend la priorité.
+
+Les [matières vibrantes](recolte.md#cinq-instruments-de-plus) viennent du catalogue de fiches. `color` déplace le point de choc de `plate`, règle la brillance de `lpg` et de `steel`, et ouvre la bouche de `swarm`.
 
 La première [étude Peak Time](peaktime.md#le-son) a aussi apporté treize instruments. `surge` gonfle vers la fin de la note selon `swell`, `whoosh` monte sur la durée de la note et `alarm` parcourt la distance donnée par `bend`.
 
@@ -66,4 +69,4 @@ Le fichier HTML autonome contient un MP3 stéréo de 2,27 Mo. Il est décodé un
 
 ## Vérification
 
-Avec Node, Chrome et `playwright-core`, lancer `node tests/timbres.cjs`. Le test rend les 92 sons, compare les mesures 49 à 56 de 24 titres de la même niche et contrôle un changement en lecture. `node outils/timbres.cjs` relève le niveau, le centre spectral et la durée de chaque son. Il vérifie aussi le brouillon manuel, les samples personnels et le repli sur la synthèse. Les indicateurs de répétition mesurent le placement des notes et les choix d’instruments. L’équilibre du mix se juge à l’écoute.
+Avec Node, Chrome et `playwright-core`, lancer `node tests/timbres.cjs`. Le test rend les 97 sons, compare les mesures 49 à 56 de 24 titres de la même niche et contrôle un changement en lecture. `node outils/timbres.cjs` relève le niveau, le centre spectral et la durée de chaque son. Il vérifie aussi le brouillon manuel, les samples personnels et le repli sur la synthèse. Les indicateurs de répétition mesurent le placement des notes et les choix d’instruments. L’équilibre du mix se juge à l’écoute.
