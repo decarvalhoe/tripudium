@@ -95,7 +95,7 @@ async function excerpt({seed, lemn}) {
   return { seed, rate, recipe: r, title: titleOf(r), code, mix, n };
 }
 
-function normalise(raw, info) {
+function normalise(raw, info, target = -18) {
   const { n, rate } = info;
   if (raw.byteLength !== n*8) throw Error('Extrait incomplet');
   const samples = new Float32Array(raw.buffer, raw.byteOffset, n*2);
@@ -106,11 +106,11 @@ function normalise(raw, info) {
     channel[n-1-i] *= i / (ramp-1);
   }
   info.originalLufs = loudness(ch,rate).integrated;
-  const g = 10 ** ((-18-info.originalLufs)/20);
+  const g = 10 ** ((target-info.originalLufs)/20);
   for (let i=0; i<samples.length; i++) samples[i] *= g;
   info.lufs = loudness(ch,rate).integrated;
   info.dBTP = 20 * Math.log10(peaks(ch).truePeak);
-  if (!(Math.abs(info.lufs+18)<.1 && info.dBTP < -1)) throw Error('Niveau hors limites');
+  if (!(Math.abs(info.lufs-target)<.1 && info.dBTP < -1)) throw Error('Niveau hors limites · '+info.lufs.toFixed(2)+' LUFS · '+info.dBTP.toFixed(2)+' dBTP');
   const out = Buffer.alloc(44+4*n);
   out.write('RIFF',0);
   out.writeUInt32LE(36+n*4,4);
@@ -161,4 +161,5 @@ async function main() {
     await browser.close();
   }
 }
-main().catch(err=>{console.error(err);process.exitCode=1});
+if (require.main === module) main().catch(err=>{console.error(err);process.exitCode=1});
+module.exports = { normalise };
