@@ -72,7 +72,7 @@ async function studio() {
     const pulse = x.createBufferSource();
     pulse.buffer = x.createBuffer(1, 32, rate);
     pulse.buffer.getChannelData(0)[0] = 1;
-    pulse.connect(bus(p.v[0], u).fx);
+    pulse.connect(bus(p.v[0], u).fx.dubsend);
     pulse.start(0.05);
     syncEcho(u, 120, 2.53);
     check(
@@ -243,7 +243,7 @@ async function main() {
       await p.click('#craftUndo');
       assert.equal(await p.evaluate(() => ta.value), before);
     }
-    const links = await p.locator('#craftList .studies a').evaluateAll(list => list.map(a => a.href));
+    const links = await p.locator('#craftList .studies:not([data-lot]) a').evaluateAll(list => list.map(a => a.href));
     assert.equal(links.length, 5);
     await p.goto(links[0]);
     await p.evaluate(() => localStorage.setItem(SESSION_KEY, 'original'));

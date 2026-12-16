@@ -20,7 +20,7 @@ Le test d’écoute porte sur le moment où le kick revient. On doit pouvoir fre
 | `sound dubstab` | Accord court, filtré et syncopé, avec une ouverture plus marquée sur l’accent. |
 | `sound ladder` | Deux filtres en cascade. Le glissé relie deux attaques de doubles croches voisines dans la même mesure, jusqu’à sept demi-tons. Il est désactivé par un silence, un accord, `oct`, `tune` ou `bend` explicite. |
 
-La commande `sound` reste accessible au DJ. La banque complète compte 92 instruments. Les nouveaux timbres sont synthétisés dans le navigateur. Il faut une version de Tripudium qui les connaît pour relire une partition qui les emploie.
+La commande `sound` reste accessible au DJ. La banque complète comptait alors 92 instruments, elle en compte [97](recolte.md#cinq-instruments-de-plus) depuis le 16 décembre. Les nouveaux timbres sont synthétisés dans le navigateur. Il faut une version de Tripudium qui les connaît pour relire une partition qui les emploie.
 
 ## Refaire la comparaison
 

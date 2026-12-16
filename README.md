@@ -21,8 +21,8 @@ Tu écris la musique en code, deux platines la mixent, et le même programme dev
 Le studio s’ouvre dans le navigateur, sans compte ni installation. Il continue de jouer hors ligne.
 
 <p align="center">
-  <b>45 niches</b> de 88 à 212 BPM · <b>92 instruments</b> · <b>2 platines</b> et 16 tranches<br>
-  <b>8 générateurs</b> d’images · <b>1 fichier</b> de 4,7 Mo, rien à compiler
+  <b>45 niches</b> de 88 à 212 BPM · <b>97 instruments</b> · <b>2 platines</b> et 16 tranches<br>
+  <b>12 générateurs</b> d’images · <b>1 fichier</b> de 4,8 Mo, rien à compiler
 </p>
 
 ![Le studio pendant un fondu : le code des platines A et B côte à côte, les notes qui jouent allumées et la partition à droite](docs/images/studio-composition.webp)
@@ -119,9 +119,9 @@ Les surfaces se composent module par module. Le manuel explique comment [constru
 
 ## Projeter
 
-![Les huit générateurs d’images : flux, orbite, tunnel, kaleido, ondes, moire, damier et code](docs/images/visuels.webp)
+![Les douze générateurs d’images : flux, orbite, tunnel, kaleido, ondes, moire, damier, code, rebond, horloge, phare et plaque](docs/images/visuels.webp)
 
-Les images suivent le kick, le grave et les aigus. Le code peut s’y afficher de dix façons, du texte net au tunnel. Une préparation privée permet de choisir le visuel suivant pendant que le public regarde l’actuel.
+Huit images suivent le kick, le grave et les aigus. Les quatre dernières lisent la partition : la hauteur d’un rebond vient de l’écart entre deux notes, et chaque faisceau du phare est une voix. Le code peut s’y afficher de dix façons, du texte net au tunnel. Une préparation privée permet de choisir le visuel suivant pendant que le public regarde l’actuel.
 
 | Destination | Par où passer |
 | --- | --- |
@@ -208,7 +208,7 @@ L’application entière est dans `index.html` : le langage, le moteur audio, le
 | `bridge/`, `Tripudium.cmd` | Pont Spout et NDI pour Windows |
 | `sets/`, `surfaces/` | Plans de sets et dispositions à importer |
 | `outils/` | Rendu hors ligne, mesures et montage des écoutes |
-| `tests/` | 44 tests, joués dans un vrai Chrome |
+| `tests/` | 55 tests, joués dans un vrai Chrome |
 | `docs/`, `recherche/` | Guides, recherche sourcée, comparaisons et enregistrements |
 
 ## Développer
@@ -238,7 +238,8 @@ Les tests demandent Node.js 22 et Chrome. [Vérifier Tripudium](docs/verificatio
 | [Manuel](docs/manuel.md) | Toutes les commandes, surface par surface |
 | [Composer en live coding](docs/composition.md) | Le langage, les techniques, le set continu, les modèles |
 | [Identité des morceaux](docs/identites.md) | Solistes, réponses, mémoire du thème et relevé par niche |
-| [Choisir le son d’un titre](docs/timbres.md) | Les 92 instruments et la commande `sound` |
+| [Choisir le son d’un titre](docs/timbres.md) | Les 97 instruments et la commande `sound` |
+| [Ce que le catalogue a donné](docs/recolte.md) | Douze études à ouvrir, les idées de l’agent et le sort des 180 fiches |
 | [Mixer des disques et des créations](docs/mix-automatique.md) | Le set hybride et les gestes de mix automatiques |
 | [Direction mélodique et harmonique](docs/harmonie.md) | Essais par niche, accords, échos, phrasé du thème et vérifications sur 45 styles |
 | [Mixage et master](docs/mix-master.md) | Préécoute, relais de basse, profils Pur, Live et Club, bancs de mesure |

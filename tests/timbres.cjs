@@ -81,7 +81,7 @@ async function main() {
     });
     console.log(audio);
     assert.equal(audio.samples, 24);
-    assert.equal(audio.sounds, 92);
+    assert.equal(audio.sounds, 97);
     // A transposed chord or a change of velocity does not count as a new rhythm.
     const variety = await p.evaluate(() => {
       const run = liveLab.create('roDub', 128, 18437, 'story'),
@@ -117,30 +117,34 @@ async function main() {
     assert.ok(variety.casts >= 20 && variety.pairs >= 8 && variety.overlap < 0.38);
     // Prime a title, change the melody in-flight, hold and edit without replacing the playing code.
     await p.click('#lcSounds');
-    await p.selectOption('#soundOf4', 'clavi');
+    // The opening title is drawn at random. Ask for an instrument it does not already play.
+    const other = async (slot, a, b) => ((await p.inputValue('#soundOf' + slot)) === a ? b : a);
+    const first = await other(4, 'clavi', 'marimba');
+    await p.selectOption('#soundOf4', first);
     await p.click('#toneList > div:nth-child(5) button');
     await p.waitForFunction(() => $('toneMsg').textContent.startsWith('Écoute ·'));
     await p.click('#toneApply');
     assert.equal(
       await p.evaluate(() => compile(JSON.parse(JSON.stringify(snapshot())).program).v[4].sound),
-      'clavi'
+      first
     );
     await p.click('#auto');
     await p.waitForFunction(() => playing && nextBar > 0);
     await p.click('#lcSounds');
     assert.equal(await p.isDisabled('#toneList button:first-of-type'), true);
-    await p.selectOption('#soundOf5', 'bala');
+    const second = await other(5, 'bala', 'zither');
+    await p.selectOption('#soundOf5', second);
     await p.click('#toneApply');
-    assert.equal(await p.evaluate(() => live.P.v[5].sound === 'bala'), false);
-    await p.waitForFunction(() => live.P.v[5].sound === 'bala' && live.P.v[4].sound === 'clavi' && showRun.active);
+    assert.equal(await p.evaluate(id => live.P.v[5].sound === id, second), false);
+    await p.waitForFunction(([a, b]) => live.P.v[5].sound === b && live.P.v[4].sound === a && showRun.active, [first, second]);
     await p.click('#auto');
     await p.click('#lcSounds');
     await p.selectOption('#soundOf4', 'harp');
     await p.click('#toneApply');
     assert.ok(
       await p.evaluate(
-        () =>
-          playing && !showRun.active && compile(ta.value).v[4].sound === 'harp' && live.P.v[4].sound === 'clavi'
+        id => playing && !showRun.active && compile(ta.value).v[4].sound === 'harp' && live.P.v[4].sound === id,
+        first
       )
     );
     await p.close();

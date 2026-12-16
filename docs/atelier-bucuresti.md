@@ -4,7 +4,7 @@ Relevé des 15 et 16 décembre 2026. La [première étude](rominimal.md) décrit
 
 ## Retrouver une technique
 
-Le [catalogue lisible par programme](ressources-musicales.json) rassemble **180 fiches**. Un identifiant désigne une fiche, indépendamment de son rang dans les résultats de recherche. Le champ `piste` est une proposition pour Tripudium. Le champ `mesure` rapporte les observations sur les exemples fournis. Les identifiants DL sont internes au relevé, distincts de la numérotation des études de l’auteur.
+Le [catalogue lisible par programme](ressources-musicales.json) rassemble **180 fiches**. Un identifiant désigne une fiche, indépendamment de son rang dans les résultats de recherche. Le champ `piste` est une proposition pour Tripudium. Le champ `mesure` rapporte les observations sur les exemples fournis. Le champ `emploi` dit ce que la fiche est devenue dans le studio. Le [bilan de la récolte](recolte.md) le résume. Les identifiants DL sont internes au relevé, distincts de la numérotation des études de l’auteur.
 
 | Origine | Fiches | Portée |
 | --- | ---: | --- |
@@ -53,7 +53,7 @@ Deux légendes, DL081 et DL091, associent environ 41 Hz à ré1. Avec la4 à 440
 
 Les [pas de Strudel](https://strudel.cc/learn/stepwise/), [boucles asynchrones chez Ableton](https://makingmusic.ableton.com/asynchronous-or-polyrhythmic-loops), [grilles de FlowSwing](https://cycling74.com/packages/flowswing) et [récurrences des Operators](https://www.bitwig.com/userguide/latest/operators/) ont servi à poser quatre questions. Quelle est l’unité du geste, que reste-t-il fixe, quand la phrase revient-elle, quand se tait-elle ? Le module aquatique utilise treize doubles croches et la microhouse quinze pour certains ostinatos. Le retour sur seize pas se fait alors après treize ou quinze mesures. Les autres figures ont leur propre durée. Les décalages sont calculés sur la position du titre sans état d’horloge externe.
 
-Les entrées WEB036 à WEB046 permettent d’approfondir SuperDirt, les motifs de SuperCollider, MSP, Bitwig, le verrouillage par pas du Digitakt et les modules de VCV Rack. La piste VJ regroupe les références du studio, [le spectre de TouchDesigner](https://derivative.ca/UserGuide/Audio_Spectrum_CHOP), [l’animation de paramètres dans Resolume](https://resolume.com/support/en/parameter-animation) et [l’analyse audio de Hydra](https://hydra.ojack.xyz/docs/docs/learning/sequencing-and-interactivity/audio/). Un prochain essai visuel pourrait déclencher l’apparition d’un élément par la présence de sa piste et laisser la bande de fréquences régler sa brillance. Le moteur VJ reste inchangé.
+Les entrées WEB036 à WEB046 permettent d’approfondir SuperDirt, les motifs de SuperCollider, MSP, Bitwig, le verrouillage par pas du Digitakt et les modules de VCV Rack. La piste VJ regroupe les références du studio, [le spectre de TouchDesigner](https://derivative.ca/UserGuide/Audio_Spectrum_CHOP), [l’animation de paramètres dans Resolume](https://resolume.com/support/en/parameter-animation) et [l’analyse audio de Hydra](https://hydra.ojack.xyz/docs/docs/learning/sequencing-and-interactivity/audio/). Cette passe n’a pas touché au moteur VJ. [La suivante](recolte.md#ce-que-limage-montre) fait apparaître chaque élément par la présence de sa piste.
 
 ## Modifications audibles
 

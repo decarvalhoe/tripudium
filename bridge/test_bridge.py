@@ -41,9 +41,11 @@ class BridgeTests(unittest.TestCase):
         frame.update({k: False for k in bridge.FLAGS})
         frame.update(mode=0, prevMode=0, turn=0)
         self.assertEqual(len(bridge.validate_frame(dict(frame))["hits"]), 96)
-        self.assertEqual(bridge.validate_frame({**frame, "mode": 8})["mode"], 8)
-        with self.assertRaises(ValueError):
-            bridge.validate_frame({**frame, "hits": [0] * 4})
+        self.assertEqual(len(bridge.validate_frame(dict(frame))["lanes"]), 64)
+        self.assertEqual(bridge.validate_frame({**frame, "mode": 12})["mode"], 12)
+        for wrong in (dict(hits=[0] * 4), dict(lanes=[0] * 4), dict(mode=13)):
+            with self.subTest(wrong=wrong), self.assertRaises(ValueError):
+                bridge.validate_frame({**frame, **wrong})
 
     def test_label_dimensions_and_unpack_limit(self):
         header = struct.pack("!II", 1920, 160)

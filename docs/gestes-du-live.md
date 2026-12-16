@@ -2,7 +2,7 @@
 
 Dans **Composition → Techniques → Deconstruct Lab**, les liens 07 à 11 ouvrent une session temporaire dans un autre onglet. Clique sur **Jouer**. Les deux platines suivent la même partition. **A · Sans** retire un seul paramètre. **B · Avec** le rétablit. Clique sur le nom du paramètre en haut de l’éditeur pour le sélectionner dans B. Modifie-le, puis clique sur **Évaluer B**. Exporte la session pour la garder.
 
-Pour jouer sur ton propre code, sélectionne une voix dans **Techniques**, clique sur la carte puis évalue la platine. Les cinq paramètres acceptent des valeurs de 0 à 1 et des courbes du langage live. La valeur 0 désactive le geste. Les cartes sont disponibles dans toutes les niches. Le directeur autonome applique les règles d’arrangement ci-dessous dans **București · deep dub**.
+Pour jouer sur ton propre code, sélectionne une voix dans **Techniques**, clique sur la carte puis évalue la platine. Les cinq paramètres acceptent des valeurs de 0 à 1 et des courbes du langage live. La valeur 0 désactive le geste. Les cartes sont disponibles dans toutes les niches. Le directeur autonome applique les règles d’arrangement ci-dessous dans **București · deep dub**. Depuis le 16 décembre, `pickup`, `dubsend`, `shuttle` et `sweep` servent aussi dans d’autres niches, et [sept études de plus](recolte.md) suivent la même méthode.
 
 ## Ce qui a été étudié
 

@@ -1,10 +1,10 @@
 {
-  "version": 1,
+  "version": 2,
   "collecte": "2026-12-15",
   "profil": "https://www.instagram.com/deconstruct_lab/",
   "compteur": 109,
   "visibles": 108,
-  "portee": "Notices originales et idées d’expériences. Les fiches Instagram s’appuient sur les légendes visibles. Les programmes de cours se limitent aux aperçus publics. Les mesures proviennent du pack fourni localement.",
+  "portee": "Notices originales et idées d’expériences. Les fiches Instagram s’appuient sur les légendes visibles. Les programmes de cours se limitent aux aperçus publics. Les mesures proviennent du pack fourni localement. Le champ emploi dit ce que chaque fiche est devenue dans le studio.",
   "fiches": [
     {
       "id": "DL001",
@@ -17,7 +17,16 @@
         "rythme",
         "live"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DguvMhQMdHI/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DguvMhQMdHI/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "comet",
+          "wheel",
+          "odd"
+        ],
+        "note": "Chaque voix garde sa longueur, le point de retour dépend des deux cycles."
+      }
     },
     {
       "id": "DL002",
@@ -30,7 +39,15 @@
         "espace",
         "dub"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgkGOuXO0El/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgkGOuXO0El/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "dip",
+          "room",
+          "delay"
+        ]
+      }
     },
     {
       "id": "DL003",
@@ -42,7 +59,14 @@
         "harmonie",
         "dub"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgDecjCDJ-f/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgDecjCDJ-f/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "pair"
+        ],
+        "note": "Seule la tierce monte à la quarte, la basse ne bouge pas."
+      }
     },
     {
       "id": "DL004",
@@ -55,7 +79,15 @@
         "rythme",
         "harmonie"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/Dg9uuNqugnB/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Dg9uuNqugnB/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "rebond",
+          "lean"
+        ],
+        "note": "La balle suit l’attaque écrite, pas le niveau sonore."
+      }
     },
     {
       "id": "DL005",
@@ -68,7 +100,13 @@
         "rythme",
         "texture"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/Dg7qx2svs3_/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Dg7qx2svs3_/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "rebond"
+        ]
+      }
     },
     {
       "id": "DL006",
@@ -81,7 +119,15 @@
         "séquence",
         "dub"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/Dg7W2VAOZyS/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Dg7W2VAOZyS/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "delay",
+          "cut"
+        ],
+        "note": "Sub sur une note pendant que l’accord change de racine : conduite des voix existante."
+      }
     },
     {
       "id": "DL007",
@@ -94,7 +140,13 @@
         "grave",
         "dub"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/Dg5AKXHulDm/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Dg5AKXHulDm/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "cut"
+        ]
+      }
     },
     {
       "id": "DL008",
@@ -106,7 +158,15 @@
         "espace",
         "dub"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/Dg3HkixMDt1/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Dg3HkixMDt1/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "dip",
+          "room",
+          "delay"
+        ]
+      }
     },
     {
       "id": "DL009",
@@ -118,7 +178,14 @@
         "arrangement",
         "espace"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/Dg1z7kNpznu/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Dg1z7kNpznu/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "three",
+          "floor"
+        ]
+      }
     },
     {
       "id": "DL010",
@@ -131,7 +198,11 @@
         "mix",
         "dub"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgzY1v1OQ6a/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgzY1v1OQ6a/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Écoute sur grand système. Aucun réglage à reprendre."
+      }
     },
     {
       "id": "DL011",
@@ -144,7 +215,15 @@
         "dub",
         "grave"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgwpBnWOKDf/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgwpBnWOKDf/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "dip",
+          "delay",
+          "grain"
+        ]
+      }
     },
     {
       "id": "DL012",
@@ -155,7 +234,11 @@
       "tags": [
         "catalogue"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/Dgr1tNiOsBS/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Dgr1tNiOsBS/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Annonce ou interlude, sans technique décrite."
+      }
     },
     {
       "id": "DL013",
@@ -168,7 +251,16 @@
         "dub",
         "live"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgqE_SYuzYJ/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgqE_SYuzYJ/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "floor",
+          "cross",
+          "throw"
+        ],
+        "note": "Le grave revient deux mesures avant le kick."
+      }
     },
     {
       "id": "DL014",
@@ -180,7 +272,14 @@
         "VJ",
         "séquence"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DghHdCRSRIB/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DghHdCRSRIB/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "odd",
+          "horloge"
+        ]
+      }
     },
     {
       "id": "DL015",
@@ -192,7 +291,14 @@
         "VJ",
         "timbre"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgeKciBvHJS/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgeKciBvHJS/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "phare"
+        ],
+        "note": "Un faisceau par geste audible."
+      }
     },
     {
       "id": "DL016",
@@ -204,7 +310,14 @@
         "timbre",
         "rythme"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgeEVZKukMM/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgeEVZKukMM/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "cut"
+        ],
+        "note": "S’écrit avec trois valeurs de filtre sur douze notes."
+      }
     },
     {
       "id": "DL017",
@@ -216,7 +329,11 @@
         "catalogue",
         "VJ"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgdYpODybl2/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgdYpODybl2/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Annonce ou interlude, sans technique décrite."
+      }
     },
     {
       "id": "DL018",
@@ -228,7 +345,15 @@
         "grave",
         "timbre"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgdGI8vuW2U/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgdGI8vuW2U/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "rumble",
+          "dist",
+          "acid"
+        ]
+      }
     },
     {
       "id": "DL019",
@@ -240,7 +365,14 @@
         "espace",
         "dub"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgcmL2Qu8Ym/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgcmL2Qu8Ym/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "undertow",
+          "delay"
+        ]
+      }
     },
     {
       "id": "DL020",
@@ -252,7 +384,14 @@
         "VJ",
         "espace"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/Dgb7SAMy_Db/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Dgb7SAMy_Db/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "pipes"
+        ],
+        "note": "Deux rangs à sept centièmes, attaque soufflée. L’image du soufflet n’est pas reprise."
+      }
     },
     {
       "id": "DL021",
@@ -263,7 +402,11 @@
       "tags": [
         "catalogue"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgaUPcpJyTv/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgaUPcpJyTv/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Annonce ou interlude, sans technique décrite."
+      }
     },
     {
       "id": "DL022",
@@ -275,7 +418,11 @@
         "VJ",
         "grave"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgZtjR8SNj2/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgZtjR8SNj2/",
+      "emploi": {
+        "etat": "ecartee",
+        "note": "Une hauteur qui baisse à chaque répétition demande des lignes de retard instables. Incompatible avec un écho calé sur la platine."
+      }
     },
     {
       "id": "DL023",
@@ -287,7 +434,13 @@
         "VJ",
         "rythme"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgZfLorsjJt/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgZfLorsjJt/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "horloge"
+        ]
+      }
     },
     {
       "id": "DL024",
@@ -299,7 +452,15 @@
         "VJ",
         "séquence"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgXRXvGOHXp/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgXRXvGOHXp/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "horloge",
+          "three",
+          "comet"
+        ]
+      }
     },
     {
       "id": "DL025",
@@ -311,7 +472,14 @@
         "mix",
         "grave"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgXRB1Ru1V-/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgXRB1Ru1V-/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "crush"
+        ],
+        "note": "Voir les profils de master Pur, Live et Club."
+      }
     },
     {
       "id": "DL026",
@@ -323,7 +491,15 @@
         "grave",
         "espace"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgW0bKquW3K/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgW0bKquW3K/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "undertow",
+          "rumble"
+        ],
+        "note": "Réservé à București et au jeu manuel : les autres niches ont déjà leur basse dans ces intervalles."
+      }
     },
     {
       "id": "DL027",
@@ -335,7 +511,15 @@
         "grave",
         "timbre"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgWeJKcM52c/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgWeJKcM52c/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "punch",
+          "decay",
+          "tune"
+        ]
+      }
     },
     {
       "id": "DL028",
@@ -347,7 +531,13 @@
         "rythme",
         "VJ"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgUezi9Tz-v/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgUezi9Tz-v/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "throw"
+        ]
+      }
     },
     {
       "id": "DL029",
@@ -360,7 +550,14 @@
         "timbre",
         "VJ"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgSAD1DSBiE/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgSAD1DSBiE/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "three",
+          "comet"
+        ]
+      }
     },
     {
       "id": "DL030",
@@ -372,7 +569,14 @@
         "espace",
         "arrangement"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgR53q9MaAc/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgR53q9MaAc/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "throw",
+          "rebond"
+        ]
+      }
     },
     {
       "id": "DL031",
@@ -384,7 +588,14 @@
         "arrangement",
         "espace"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgRjGQpudyV/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgRjGQpudyV/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "throw",
+          "rebond"
+        ]
+      }
     },
     {
       "id": "DL032",
@@ -396,7 +607,11 @@
         "catalogue",
         "VJ"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgQWP16uBtX/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgQWP16uBtX/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Annonce ou interlude, sans technique décrite."
+      }
     },
     {
       "id": "DL033",
@@ -409,7 +624,13 @@
         "live",
         "dub"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgQUURNOzWF/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgQUURNOzWF/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "throw"
+        ]
+      }
     },
     {
       "id": "DL034",
@@ -422,7 +643,13 @@
         "espace",
         "VJ"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgQM1AXu-AV/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgQM1AXu-AV/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "lean"
+        ]
+      }
     },
     {
       "id": "DL035",
@@ -435,7 +662,16 @@
         "rythme",
         "espace"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgP4WPZAOa0/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgP4WPZAOa0/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "rebond",
+          "throw",
+          "pair"
+        ],
+        "note": "La hauteur de l’arche vient de l’écart entre deux attaques."
+      }
     },
     {
       "id": "DL036",
@@ -447,7 +683,14 @@
         "arrangement",
         "VJ"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgO9ViruuNf/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgO9ViruuNf/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "throw",
+          "pair"
+        ]
+      }
     },
     {
       "id": "DL037",
@@ -459,7 +702,14 @@
         "timbre",
         "espace"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgNXbWuu52d/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgNXbWuu52d/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "lock"
+        ],
+        "note": "Le coupe-bas monte pendant que l’accord tient la salle."
+      }
     },
     {
       "id": "DL038",
@@ -471,7 +721,14 @@
         "espace",
         "dub"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgMzq_iOxBX/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgMzq_iOxBX/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "preecho",
+          "announce"
+        ]
+      }
     },
     {
       "id": "DL039",
@@ -483,7 +740,13 @@
         "espace",
         "arrangement"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgMcp3Cu9jU/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgMcp3Cu9jU/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "inhale"
+        ]
+      }
     },
     {
       "id": "DL040",
@@ -495,7 +758,13 @@
         "texture",
         "espace"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgMGpIdOpk_/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgMGpIdOpk_/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "grain"
+        ]
+      }
     },
     {
       "id": "DL041",
@@ -508,7 +777,13 @@
         "harmonie",
         "VJ"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgLQzzVs1y4/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgLQzzVs1y4/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "horloge"
+        ]
+      }
     },
     {
       "id": "DL042",
@@ -520,7 +795,13 @@
         "harmonie",
         "grave"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgKy-BgM5Hh/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgKy-BgM5Hh/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "lean"
+        ]
+      }
     },
     {
       "id": "DL043",
@@ -532,7 +813,11 @@
         "catalogue",
         "VJ"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgKiOKgyC78/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgKiOKgyC78/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Annonce ou interlude, sans technique décrite."
+      }
     },
     {
       "id": "DL044",
@@ -544,7 +829,13 @@
         "harmonie",
         "rythme"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgKexofOA9A/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgKexofOA9A/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "lean"
+        ]
+      }
     },
     {
       "id": "DL045",
@@ -557,7 +848,14 @@
         "grave",
         "dub"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgJw_SIMzMo/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgJw_SIMzMo/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "lean"
+        ],
+        "note": "Sixte dorienne sous la fondamentale."
+      }
     },
     {
       "id": "DL046",
@@ -569,7 +867,14 @@
         "grave",
         "mix"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgJvhTNMe0j/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgJvhTNMe0j/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "pair",
+          "floor"
+        ]
+      }
     },
     {
       "id": "DL047",
@@ -582,7 +887,13 @@
         "rythme",
         "dub"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgITre7jFtd/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgITre7jFtd/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "lean"
+        ]
+      }
     },
     {
       "id": "DL048",
@@ -593,7 +904,11 @@
       "tags": [
         "catalogue"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgH-PtQSsRN/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgH-PtQSsRN/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Annonce ou interlude, sans technique décrite."
+      }
     },
     {
       "id": "DL049",
@@ -604,7 +919,13 @@
       "tags": [
         "arrangement"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgHysOijpqh/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgHysOijpqh/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "form"
+        ]
+      }
     },
     {
       "id": "DL050",
@@ -616,7 +937,13 @@
         "harmonie",
         "grave"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgHRN29CWXa/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgHRN29CWXa/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "lean"
+        ]
+      }
     },
     {
       "id": "DL051",
@@ -629,7 +956,15 @@
         "espace",
         "dub"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgHIx3OD7WL/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgHIx3OD7WL/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "pair",
+          "throw",
+          "cross"
+        ]
+      }
     },
     {
       "id": "DL052",
@@ -641,7 +976,14 @@
         "timbre",
         "séquence"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgHE7mDj_1y/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgHE7mDj_1y/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "bend",
+          "reso"
+        ]
+      }
     },
     {
       "id": "DL053",
@@ -653,7 +995,13 @@
         "harmonie",
         "grave"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgFqvTIibZN/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgFqvTIibZN/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "lean"
+        ]
+      }
     },
     {
       "id": "DL054",
@@ -664,7 +1012,11 @@
       "tags": [
         "catalogue"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgFDA-3iZnz/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgFDA-3iZnz/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Annonce ou interlude, sans technique décrite."
+      }
     },
     {
       "id": "DL055",
@@ -676,7 +1028,14 @@
         "grave",
         "dub"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgE13IGDDiu/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgE13IGDDiu/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "dubsend",
+          "rumble"
+        ]
+      }
     },
     {
       "id": "DL056",
@@ -688,7 +1047,11 @@
         "catalogue",
         "VJ"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgCURxQjuvV/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgCURxQjuvV/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Annonce ou interlude, sans technique décrite."
+      }
     },
     {
       "id": "DL057",
@@ -700,7 +1063,14 @@
         "texture",
         "harmonie"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgB_nmvDH_5/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgB_nmvDH_5/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "room",
+          "cut"
+        ]
+      }
     },
     {
       "id": "DL058",
@@ -712,7 +1082,14 @@
         "grave",
         "rythme"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgBCRqhjGEB/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgBCRqhjGEB/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "inhale"
+        ],
+        "note": "Les deux derniers pas restent vides avant le retour."
+      }
     },
     {
       "id": "DL059",
@@ -724,7 +1101,14 @@
         "grave",
         "mix"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgA_vBCDGXg/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgA_vBCDGXg/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "late",
+          "attack"
+        ]
+      }
     },
     {
       "id": "DL060",
@@ -737,7 +1121,14 @@
         "dub",
         "mix"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgASsi7DhPG/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgASsi7DhPG/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "bloom"
+        ],
+        "note": "Réflexions à 19 et 31 ms, attente de 32 ms, ouverture en 109 ms."
+      }
     },
     {
       "id": "DL061",
@@ -749,7 +1140,14 @@
         "timbre",
         "rythme"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DgAAGjvjlHP/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgAAGjvjlHP/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "pickup"
+        ],
+        "note": "Ouvert à trois niches de plus."
+      }
     },
     {
       "id": "DL062",
@@ -761,7 +1159,14 @@
         "rythme",
         "grave"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/Df_UjyADOTA/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Df_UjyADOTA/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "hocket"
+        ],
+        "note": "Une ligne partagée entre deux instruments."
+      }
     },
     {
       "id": "DL063",
@@ -773,7 +1178,14 @@
         "rythme",
         "grave"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/Df-h_L6jL9W/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Df-h_L6jL9W/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "pickup"
+        ],
+        "note": "Ouvert à trois niches de plus."
+      }
     },
     {
       "id": "DL064",
@@ -785,7 +1197,14 @@
         "rythme",
         "timbre"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/Df-EhxYj1aL/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Df-EhxYj1aL/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "hocket"
+        ],
+        "note": "Une ligne partagée entre deux instruments."
+      }
     },
     {
       "id": "DL065",
@@ -797,7 +1216,15 @@
         "grave",
         "espace"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/Df9nYg2jpqz/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Df9nYg2jpqz/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "undertow",
+          "rumble"
+        ],
+        "note": "Réservé à București et au jeu manuel : les autres niches ont déjà leur basse dans ces intervalles."
+      }
     },
     {
       "id": "DL066",
@@ -811,7 +1238,15 @@
         "mix"
       ],
       "url": "https://www.instagram.com/deconstruct_lab/reel/Df88S9oDHQf/",
-      "lecon": "11"
+      "lecon": "11",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "undertow",
+          "rumble"
+        ],
+        "note": "Réservé à București et au jeu manuel : les autres niches ont déjà leur basse dans ces intervalles."
+      }
     },
     {
       "id": "DL067",
@@ -825,7 +1260,14 @@
         "harmonie"
       ],
       "url": "https://www.instagram.com/deconstruct_lab/reel/Df75E1LCYTu/",
-      "lecon": "10"
+      "lecon": "10",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "sweep"
+        ],
+        "note": "Ouvert à cinq niches de plus."
+      }
     },
     {
       "id": "DL068",
@@ -838,7 +1280,14 @@
         "mix"
       ],
       "url": "https://www.instagram.com/deconstruct_lab/reel/Df7zCPGj6vg/",
-      "lecon": "09"
+      "lecon": "09",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "shuttle"
+        ],
+        "note": "Ouvert à cinq niches de plus."
+      }
     },
     {
       "id": "DL069",
@@ -852,7 +1301,14 @@
         "rythme"
       ],
       "url": "https://www.instagram.com/deconstruct_lab/reel/Df7yci6j0EN/",
-      "lecon": "08"
+      "lecon": "08",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "dubsend"
+        ],
+        "note": "Ouvert à cinq niches de plus."
+      }
     },
     {
       "id": "DL070",
@@ -865,7 +1321,14 @@
         "rythme"
       ],
       "url": "https://www.instagram.com/deconstruct_lab/reel/Df7cckmDK7w/",
-      "lecon": "07"
+      "lecon": "07",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "pickup"
+        ],
+        "note": "Ouvert à trois niches de plus."
+      }
     },
     {
       "id": "DL071",
@@ -877,7 +1340,13 @@
         "séquence",
         "timbre"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/Df6pH3EDDn3/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Df6pH3EDDn3/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "cross"
+        ]
+      }
     },
     {
       "id": "DL072",
@@ -889,7 +1358,13 @@
         "grave",
         "texture"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/Df6aBp6jp1B/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Df6aBp6jp1B/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "cross"
+        ]
+      }
     },
     {
       "id": "DL073",
@@ -901,7 +1376,14 @@
         "grave",
         "mix"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/Df6MihQDHpA/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Df6MihQDHpA/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "dip",
+          "delay"
+        ]
+      }
     },
     {
       "id": "DL074",
@@ -913,7 +1395,13 @@
         "séquence",
         "harmonie"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/Df5z2UqAp4-/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Df5z2UqAp4-/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "comet"
+        ]
+      }
     },
     {
       "id": "DL075",
@@ -925,7 +1413,14 @@
         "séquence",
         "harmonie"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/Df4tkWDDh-T/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Df4tkWDDh-T/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "wheel",
+          "cross"
+        ]
+      }
     },
     {
       "id": "DL076",
@@ -937,7 +1432,15 @@
         "séquence",
         "espace"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/Df4hLfhjPBS/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Df4hLfhjPBS/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "swarm",
+          "comet",
+          "cross"
+        ]
+      }
     },
     {
       "id": "DL077",
@@ -949,7 +1452,15 @@
         "timbre",
         "séquence"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/Df4Ec8OSsYl/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Df4Ec8OSsYl/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "plate",
+          "comet"
+        ],
+        "note": "Dix modes au lieu de seize. La résonance sympathique n’est pas reprise."
+      }
     },
     {
       "id": "DL078",
@@ -961,7 +1472,13 @@
         "timbre",
         "séquence"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/Df3lG93AvFB/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Df3lG93AvFB/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "lpg"
+        ]
+      }
     },
     {
       "id": "DL079",
@@ -972,7 +1489,13 @@
       "tags": [
         "timbre"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/Df2zlX7jle9/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Df2zlX7jle9/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "steel"
+        ]
+      }
     },
     {
       "id": "DL080",
@@ -984,7 +1507,13 @@
         "séquence",
         "harmonie"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/Df2pZZpjjAl/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Df2pZZpjjAl/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "comet"
+        ]
+      }
     },
     {
       "id": "DL081",
@@ -996,7 +1525,11 @@
         "grave",
         "contrôle"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/Df1qxJSDPgS/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Df1qxJSDPgS/",
+      "emploi": {
+        "etat": "ecartee",
+        "note": "Ré1 vaut 36,71 Hz, pas 41,2 Hz. Le reste de l’étude recoupe les fiches DL071 et DL085."
+      }
     },
     {
       "id": "DL082",
@@ -1008,7 +1541,13 @@
         "grave",
         "mix"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/Df1ncYXSxZC/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Df1ncYXSxZC/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "rumble"
+        ]
+      }
     },
     {
       "id": "DL083",
@@ -1020,7 +1559,14 @@
         "grave",
         "séquence"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/Dfz-_Z2jKoZ/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Dfz-_Z2jKoZ/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "odd",
+          "comet"
+        ]
+      }
     },
     {
       "id": "DL084",
@@ -1032,7 +1578,14 @@
         "VJ",
         "timbre"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/Dfz-qekjLZE/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Dfz-qekjLZE/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "pli"
+        ],
+        "note": "Repliement repris. Les deux coupures mobiles ne le sont pas."
+      }
     },
     {
       "id": "DL085",
@@ -1044,7 +1597,13 @@
         "séquence",
         "rythme"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/Dfze59-DmYW/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Dfze59-DmYW/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "odd"
+        ]
+      }
     },
     {
       "id": "DL086",
@@ -1056,7 +1615,15 @@
         "VJ",
         "timbre"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DfzRu3WDMPn/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DfzRu3WDMPn/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "plaque",
+          "plate"
+        ],
+        "note": "Figures de Chladni tirées de deux hauteurs de la partition."
+      }
     },
     {
       "id": "DL087",
@@ -1068,7 +1635,13 @@
         "séquence",
         "rythme"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/Dfyb0FMDM1N/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Dfyb0FMDM1N/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "wheel"
+        ]
+      }
     },
     {
       "id": "DL088",
@@ -1079,7 +1652,13 @@
       "tags": [
         "séquence"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DfySr3MjAjv/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DfySr3MjAjv/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "odd"
+        ]
+      }
     },
     {
       "id": "DL089",
@@ -1091,7 +1670,14 @@
         "harmonie",
         "séquence"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/Dfx7RbajlD1/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Dfx7RbajlD1/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "cut"
+        ],
+        "note": "Carte « Deux horloges presque d’accord »."
+      }
     },
     {
       "id": "DL090",
@@ -1103,7 +1689,14 @@
         "timbre",
         "arrangement"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DfxfWo0D4Ih/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DfxfWo0D4Ih/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "cut"
+        ],
+        "note": "Une seule couleur bouge, sur dix-sept mesures, à București."
+      }
     },
     {
       "id": "DL091",
@@ -1115,7 +1708,14 @@
         "séquence",
         "contrôle"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DfxAYZzjJ1k/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DfxAYZzjJ1k/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "odd",
+          "horloge"
+        ]
+      }
     },
     {
       "id": "DL092",
@@ -1127,7 +1727,14 @@
         "timbre",
         "harmonie"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/Dfwc39VSBL6/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Dfwc39VSBL6/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "cut"
+        ],
+        "note": "Carte « Deux horloges presque d’accord »."
+      }
     },
     {
       "id": "DL093",
@@ -1138,7 +1745,11 @@
       "tags": [
         "VJ"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DfwVTwPDlEh/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DfwVTwPDlEh/",
+      "emploi": {
+        "etat": "ecartee",
+        "note": "Films générés image par image. Le moteur dessine, il ne rejoue pas de séquence filmée."
+      }
     },
     {
       "id": "DL094",
@@ -1149,7 +1760,11 @@
       "tags": [
         "VJ"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/Dfu7O-2jPlA/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Dfu7O-2jPlA/",
+      "emploi": {
+        "etat": "ecartee",
+        "note": "Films générés image par image. Le moteur dessine, il ne rejoue pas de séquence filmée."
+      }
     },
     {
       "id": "DL095",
@@ -1160,7 +1775,11 @@
       "tags": [
         "VJ"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DfRiA5dCb16/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DfRiA5dCb16/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Œuvre audiovisuelle, sans technique décrite."
+      }
     },
     {
       "id": "DL096",
@@ -1171,7 +1790,11 @@
       "tags": [
         "VJ"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/De5tXt_DtkC/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/De5tXt_DtkC/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Œuvre audiovisuelle, sans technique décrite."
+      }
     },
     {
       "id": "DL097",
@@ -1182,7 +1805,11 @@
       "tags": [
         "VJ"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/De4nZYME9JM/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/De4nZYME9JM/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Œuvre audiovisuelle, sans technique décrite."
+      }
     },
     {
       "id": "DL098",
@@ -1193,7 +1820,11 @@
       "tags": [
         "VJ"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/De3-v4Tj3v0/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/De3-v4Tj3v0/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Œuvre audiovisuelle, sans technique décrite."
+      }
     },
     {
       "id": "DL099",
@@ -1204,7 +1835,14 @@
       "tags": [
         "VJ"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/De3Zb7Yj9Zz/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/De3Zb7Yj9Zz/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "visu"
+        ],
+        "note": "La direction visuelle retrouve la même scène au retour du motif."
+      }
     },
     {
       "id": "DL100",
@@ -1215,7 +1853,11 @@
       "tags": [
         "VJ"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/De0iNWPjMIq/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/De0iNWPjMIq/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Œuvre audiovisuelle, sans technique décrite."
+      }
     },
     {
       "id": "DL101",
@@ -1226,7 +1868,14 @@
       "tags": [
         "VJ"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DecF_UFy_jX/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DecF_UFy_jX/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "phare"
+        ],
+        "note": "Un faisceau s’éteint quand sa voix se tait."
+      }
     },
     {
       "id": "DL102",
@@ -1238,7 +1887,11 @@
         "catalogue",
         "VJ"
       ],
-      "url": "https://www.instagram.com/fondazioneaversano/reel/DeQANzsSBF_/"
+      "url": "https://www.instagram.com/fondazioneaversano/reel/DeQANzsSBF_/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Annonce, sans technique décrite."
+      }
     },
     {
       "id": "DL103",
@@ -1250,7 +1903,11 @@
         "catalogue",
         "VJ"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DeOKJbjB8JS/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DeOKJbjB8JS/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Annonce, sans technique décrite."
+      }
     },
     {
       "id": "DL104",
@@ -1262,7 +1919,11 @@
         "catalogue",
         "VJ"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DeOFYKbBrk9/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DeOFYKbBrk9/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Annonce, sans technique décrite."
+      }
     },
     {
       "id": "DL105",
@@ -1273,7 +1934,11 @@
       "tags": [
         "catalogue"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/p/DVNsD1sgVMq/"
+      "url": "https://www.instagram.com/deconstruct_lab/p/DVNsD1sgVMq/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Annonce, sans technique décrite."
+      }
     },
     {
       "id": "DL106",
@@ -1284,7 +1949,11 @@
       "tags": [
         "catalogue"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DUit3tYAVMy/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DUit3tYAVMy/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Annonce, sans technique décrite."
+      }
     },
     {
       "id": "DL107",
@@ -1296,7 +1965,11 @@
         "catalogue"
       ],
       "url": "https://www.instagram.com/deconstruct_lab/p/DUhx0YagQjg/",
-      "texteIdentique": "DL106"
+      "texteIdentique": "DL106",
+      "emploi": {
+        "etat": "repere",
+        "note": "Annonce, sans technique décrite."
+      }
     },
     {
       "id": "DL108",
@@ -1307,7 +1980,11 @@
       "tags": [
         "catalogue"
       ],
-      "url": "https://www.instagram.com/deconstruct_lab/reel/DUH87j4AViW/"
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DUH87j4AViW/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Annonce, sans technique décrite."
+      }
     },
     {
       "id": "LAB07",
@@ -1324,7 +2001,13 @@
       "url": "https://www.instagram.com/deconstruct_lab/reel/Df7cckmDK7w/",
       "bpm": 132,
       "mesures": 50,
-      "attaques": 813
+      "attaques": 813,
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "pickup"
+        ]
+      }
     },
     {
       "id": "LAB08",
@@ -1342,7 +2025,13 @@
       "url": "https://www.instagram.com/deconstruct_lab/reel/Df7yci6j0EN/",
       "bpm": 132,
       "mesures": 50,
-      "attaques": 555
+      "attaques": 555,
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "dubsend"
+        ]
+      }
     },
     {
       "id": "LAB09",
@@ -1359,7 +2048,13 @@
       "url": "https://www.instagram.com/deconstruct_lab/reel/Df7zCPGj6vg/",
       "bpm": 133,
       "mesures": 50,
-      "attaques": 1007
+      "attaques": 1007,
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "shuttle"
+        ]
+      }
     },
     {
       "id": "LAB10",
@@ -1377,7 +2072,13 @@
       "url": "https://www.instagram.com/deconstruct_lab/reel/Df75E1LCYTu/",
       "bpm": 134,
       "mesures": 50,
-      "attaques": 706
+      "attaques": 706,
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "sweep"
+        ]
+      }
     },
     {
       "id": "LAB11",
@@ -1395,7 +2096,15 @@
       "url": "https://www.instagram.com/deconstruct_lab/reel/Df88S9oDHQf/",
       "bpm": 131,
       "mesures": 50,
-      "attaques": 704
+      "attaques": 704,
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "undertow",
+          "rumble"
+        ],
+        "note": "Réservé à București et au jeu manuel : les autres niches ont déjà leur basse dans ces intervalles."
+      }
     },
     {
       "id": "WEB001",
@@ -1408,7 +2117,13 @@
         "texture",
         "sélection"
       ],
-      "url": "https://minimalimprovements.com/posts/track-breakdown-100379829"
+      "url": "https://minimalimprovements.com/posts/track-breakdown-100379829",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "undertow"
+        ]
+      }
     },
     {
       "id": "WEB002",
@@ -1421,7 +2136,11 @@
         "rythme",
         "sélection"
       ],
-      "url": "https://minimalimprovements.com/posts/silat-beksi-bass-130091937"
+      "url": "https://minimalimprovements.com/posts/silat-beksi-bass-130091937",
+      "emploi": {
+        "etat": "presente",
+        "note": "Plusieurs candidats sont écoutés avant de choisir un titre."
+      }
     },
     {
       "id": "WEB003",
@@ -1434,7 +2153,11 @@
         "texture",
         "sélection"
       ],
-      "url": "https://minimalimprovements.com/posts/okain-melodies-113078646"
+      "url": "https://minimalimprovements.com/posts/okain-melodies-113078646",
+      "emploi": {
+        "etat": "presente",
+        "note": "Plusieurs candidats sont écoutés avant de choisir un titre."
+      }
     },
     {
       "id": "WEB004",
@@ -1446,7 +2169,13 @@
         "arrangement",
         "sélection"
       ],
-      "url": "https://minimalimprovements.com/posts/track-breakdown-89966552"
+      "url": "https://minimalimprovements.com/posts/track-breakdown-89966552",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "form"
+        ]
+      }
     },
     {
       "id": "WEB005",
@@ -1458,7 +2187,14 @@
         "rythme",
         "arrangement"
       ],
-      "url": "https://minimalimprovements.com/posts/how-to-make-drum-161413184"
+      "url": "https://minimalimprovements.com/posts/how-to-make-drum-161413184",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "every",
+          "mask"
+        ]
+      }
     },
     {
       "id": "WEB006",
@@ -1470,7 +2206,11 @@
         "harmonie",
         "rythme"
       ],
-      "url": "https://minimalimprovements.com/posts/track-from-1-1-123537524"
+      "url": "https://minimalimprovements.com/posts/track-from-1-1-123537524",
+      "emploi": {
+        "etat": "repere",
+        "note": "Seul le thème de l’épisode est public."
+      }
     },
     {
       "id": "WEB007",
@@ -1482,7 +2222,11 @@
         "grave",
         "timbre"
       ],
-      "url": "https://minimalimprovements.com/posts/track-breakdown-144457414"
+      "url": "https://minimalimprovements.com/posts/track-breakdown-144457414",
+      "emploi": {
+        "etat": "ecartee",
+        "note": "Une cloche échantillonnée sur la basse. Aucun échantillon tiers n’entre dans le projet."
+      }
     },
     {
       "id": "WEB008",
@@ -1493,7 +2237,14 @@
       "tags": [
         "rythme"
       ],
-      "url": "https://www.attackmagazine.com/technique/beat-dissected/minimal-house/"
+      "url": "https://www.attackmagazine.com/technique/beat-dissected/minimal-house/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "vary",
+          "every"
+        ]
+      }
     },
     {
       "id": "WEB009",
@@ -1506,7 +2257,14 @@
         "espace",
         "rythme"
       ],
-      "url": "https://www.attackmagazine.com/technique/beat-dissected/basic-channel-style-dub-techno/"
+      "url": "https://www.attackmagazine.com/technique/beat-dissected/basic-channel-style-dub-techno/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "delay",
+          "dubsend"
+        ]
+      }
     },
     {
       "id": "WEB010",
@@ -1519,7 +2277,13 @@
         "harmonie",
         "dub"
       ],
-      "url": "https://www.ableton.com/en/blog/designing-dub-chords-in-ableton-live-with-el-chooppizza-hotline/"
+      "url": "https://www.ableton.com/en/blog/designing-dub-chords-in-ableton-live-with-el-chooppizza-hotline/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "dubstab"
+        ]
+      }
     },
     {
       "id": "WEB011",
@@ -1531,7 +2295,11 @@
         "mix",
         "rythme"
       ],
-      "url": "https://www.attackmagazine.com/technique/tutorials/mixing-microhouse/"
+      "url": "https://www.attackmagazine.com/technique/tutorials/mixing-microhouse/",
+      "emploi": {
+        "etat": "presente",
+        "note": "Correction de niveau par piste après la préécoute."
+      }
     },
     {
       "id": "WEB012",
@@ -1544,7 +2312,13 @@
         "timbre",
         "dub"
       ],
-      "url": "https://www.attackmagazine.com/technique/synth-secrets/dub-techno-synth-chords/"
+      "url": "https://www.attackmagazine.com/technique/synth-secrets/dub-techno-synth-chords/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "dubstab"
+        ]
+      }
     },
     {
       "id": "WEB013",
@@ -1557,7 +2331,15 @@
         "dub",
         "mix"
       ],
-      "url": "https://www.attackmagazine.com/technique/tutorials/creating-dub-delays-with-standard-plugins/"
+      "url": "https://www.attackmagazine.com/technique/tutorials/creating-dub-delays-with-standard-plugins/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "cross",
+          "delay"
+        ],
+        "note": "Les deux têtes limitent et assombrissent chaque tour. Elles n’étaient ouvertes qu’à Berlin."
+      }
     },
     {
       "id": "WEB014",
@@ -1569,7 +2351,14 @@
         "timbre",
         "rythme"
       ],
-      "url": "https://www.attackmagazine.com/technique/beat-dissected/sub-zero-minimal-techno/"
+      "url": "https://www.attackmagazine.com/technique/beat-dissected/sub-zero-minimal-techno/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "iter",
+          "vary"
+        ]
+      }
     },
     {
       "id": "WEB015",
@@ -1582,7 +2371,14 @@
         "grave",
         "dub"
       ],
-      "url": "https://www.musicradar.com/how-to/dub-techno-percussion"
+      "url": "https://www.musicradar.com/how-to/dub-techno-percussion",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "throw"
+        ],
+        "note": "Le tom répond une mesure sur deux, dans l’écho."
+      }
     },
     {
       "id": "WEB016",
@@ -1594,7 +2390,13 @@
         "rythme",
         "séquence"
       ],
-      "url": "https://www.musicradar.com/how-to/how-to-perfect-your-polyrhythms-in-ableton-live"
+      "url": "https://www.musicradar.com/how-to/how-to-perfect-your-polyrhythms-in-ableton-live",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "three"
+        ]
+      }
     },
     {
       "id": "WEB017",
@@ -1606,7 +2408,11 @@
         "grave",
         "rythme"
       ],
-      "url": "https://learningmusic.ableton.com/make-basslines/play-with-basslines.html"
+      "url": "https://learningmusic.ableton.com/make-basslines/play-with-basslines.html",
+      "emploi": {
+        "etat": "repere",
+        "note": "Banc interactif à pratiquer."
+      }
     },
     {
       "id": "WEB018",
@@ -1617,7 +2423,11 @@
       "tags": [
         "arrangement"
       ],
-      "url": "https://learningmusic.ableton.com/song-structure/song-structure.html"
+      "url": "https://learningmusic.ableton.com/song-structure/song-structure.html",
+      "emploi": {
+        "etat": "repere",
+        "note": "Banc interactif à pratiquer."
+      }
     },
     {
       "id": "WEB019",
@@ -1629,7 +2439,14 @@
         "séquence",
         "arrangement"
       ],
-      "url": "https://makingmusic.ableton.com/asynchronous-or-polyrhythmic-loops"
+      "url": "https://makingmusic.ableton.com/asynchronous-or-polyrhythmic-loops",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "comet",
+          "wheel"
+        ]
+      }
     },
     {
       "id": "WEB020",
@@ -1641,7 +2458,11 @@
         "arrangement",
         "sélection"
       ],
-      "url": "https://www.ableton.com/en/blog/repetition-variation-and-sampling/"
+      "url": "https://www.ableton.com/en/blog/repetition-variation-and-sampling/",
+      "emploi": {
+        "etat": "presente",
+        "note": "Rappel du thème à la demande ou par l’agent."
+      }
     },
     {
       "id": "WEB021",
@@ -1654,7 +2475,13 @@
         "live",
         "arrangement"
       ],
-      "url": "https://xlr8r.com/features/romania-exquisitely-elusive/"
+      "url": "https://xlr8r.com/features/romania-exquisitely-elusive/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "visu"
+        ]
+      }
     },
     {
       "id": "WEB022",
@@ -1666,7 +2493,11 @@
         "live",
         "arrangement"
       ],
-      "url": "https://www.soundwall.it/raresh-qualcosa-di-ma-non-troppo/"
+      "url": "https://www.soundwall.it/raresh-qualcosa-di-ma-non-troppo/",
+      "emploi": {
+        "etat": "presente",
+        "note": "Deux platines et deux éditeurs qui se répondent."
+      }
     },
     {
       "id": "WEB023",
@@ -1679,7 +2510,13 @@
         "timbre",
         "live"
       ],
-      "url": "https://www.fabriclondon.com/posts/in-conversation-petre-inspirescu-speaks"
+      "url": "https://www.fabriclondon.com/posts/in-conversation-petre-inspirescu-speaks",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "inhale"
+        ]
+      }
     },
     {
       "id": "WEB024",
@@ -1691,7 +2528,13 @@
         "espace",
         "texture"
       ],
-      "url": "https://xlr8r.com/features/ricardo-villalobos-sacred-art/"
+      "url": "https://xlr8r.com/features/ricardo-villalobos-sacred-art/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "bloom"
+        ]
+      }
     },
     {
       "id": "WEB025",
@@ -1703,7 +2546,13 @@
         "harmonie",
         "sélection"
       ],
-      "url": "https://www.fabriclondon.com/posts/crate-diggin-our-favourite-tracks-from-baracs-back-catalogue"
+      "url": "https://www.fabriclondon.com/posts/crate-diggin-our-favourite-tracks-from-baracs-back-catalogue",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "scale"
+        ]
+      }
     },
     {
       "id": "WEB026",
@@ -1715,7 +2564,11 @@
         "live",
         "sélection"
       ],
-      "url": "https://xlr8r.com/podcasts/podcast-477-priku/"
+      "url": "https://xlr8r.com/podcasts/podcast-477-priku/",
+      "emploi": {
+        "etat": "repere",
+        "note": "À écouter."
+      }
     },
     {
       "id": "WEB027",
@@ -1727,7 +2580,11 @@
         "live",
         "arrangement"
       ],
-      "url": "https://trommelmusic.com/featured/trommel-on-site/cezar-djing-as-storytelling/"
+      "url": "https://trommelmusic.com/featured/trommel-on-site/cezar-djing-as-storytelling/",
+      "emploi": {
+        "etat": "presente",
+        "note": "Durées de relais et fenêtres sans voix dominante."
+      }
     },
     {
       "id": "WEB028",
@@ -1739,7 +2596,13 @@
         "harmonie",
         "arrangement"
       ],
-      "url": "https://xlr8r.com/features/cristi-cons-a-man-of-two-worlds/"
+      "url": "https://xlr8r.com/features/cristi-cons-a-man-of-two-worlds/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "follow"
+        ]
+      }
     },
     {
       "id": "WEB029",
@@ -1751,7 +2614,16 @@
         "live",
         "espace"
       ],
-      "url": "https://xlr8r.com/features/studio-essentials-vlad-caia/"
+      "url": "https://xlr8r.com/features/studio-essentials-vlad-caia/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "cross",
+          "bloom",
+          "inhale"
+        ],
+        "note": "Les retours se jouent séparément des notes."
+      }
     },
     {
       "id": "WEB030",
@@ -1763,7 +2635,11 @@
         "live",
         "séquence"
       ],
-      "url": "https://www.fabriclondon.com/posts/introducing-sit-cristi-cons-and-vlad-caiai"
+      "url": "https://www.fabriclondon.com/posts/introducing-sit-cristi-cons-and-vlad-caiai",
+      "emploi": {
+        "etat": "presente",
+        "note": "Deux platines et deux éditeurs qui se répondent."
+      }
     },
     {
       "id": "WEB031",
@@ -1775,7 +2651,11 @@
         "timbre",
         "sélection"
       ],
-      "url": "https://trommelmusic.com/music/review-arapu-atipic-lab-001/"
+      "url": "https://trommelmusic.com/music/review-arapu-atipic-lab-001/",
+      "emploi": {
+        "etat": "repere",
+        "note": "À écouter."
+      }
     },
     {
       "id": "WEB032",
@@ -1787,7 +2667,11 @@
         "live",
         "arrangement"
       ],
-      "url": "https://meoko.net/interviews/nu-zau-growing-up-in-bucharest-music-production-and-2014-exclusive-music"
+      "url": "https://meoko.net/interviews/nu-zau-growing-up-in-bucharest-music-production-and-2014-exclusive-music",
+      "emploi": {
+        "etat": "presente",
+        "note": "Durées de relais et fenêtres sans voix dominante."
+      }
     },
     {
       "id": "WEB033",
@@ -1800,7 +2684,13 @@
         "timbre",
         "harmonie"
       ],
-      "url": "https://exclaim.ca/music/article/margaret_dygas-margaret_dygas"
+      "url": "https://exclaim.ca/music/article/margaret_dygas-margaret_dygas",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "piano"
+        ]
+      }
     },
     {
       "id": "WEB034",
@@ -1812,7 +2702,15 @@
         "séquence",
         "live"
       ],
-      "url": "https://strudel.cc/learn/factories/"
+      "url": "https://strudel.cc/learn/factories/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "iter",
+          "fast",
+          "slow"
+        ]
+      }
     },
     {
       "id": "WEB035",
@@ -1824,7 +2722,15 @@
         "séquence",
         "rythme"
       ],
-      "url": "https://strudel.cc/learn/stepwise/"
+      "url": "https://strudel.cc/learn/stepwise/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "iter",
+          "fast",
+          "slow"
+        ]
+      }
     },
     {
       "id": "WEB036",
@@ -1836,7 +2742,13 @@
         "live",
         "timbre"
       ],
-      "url": "https://tidalcycles.org/docs/configuration/adding_synthesizers/"
+      "url": "https://tidalcycles.org/docs/configuration/adding_synthesizers/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "sound"
+        ]
+      }
     },
     {
       "id": "WEB037",
@@ -1848,7 +2760,16 @@
         "espace",
         "live"
       ],
-      "url": "https://tidalcycles.org/docs/configuration/adding_effects/"
+      "url": "https://tidalcycles.org/docs/configuration/adding_effects/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "cross",
+          "bloom",
+          "inhale",
+          "pli"
+        ]
+      }
     },
     {
       "id": "WEB038",
@@ -1860,7 +2781,11 @@
         "séquence",
         "contrôle"
       ],
-      "url": "https://docs.cycling74.com/learn/articles/12_sequencingchapter01/"
+      "url": "https://docs.cycling74.com/learn/articles/12_sequencingchapter01/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Documentation d’un autre logiciel."
+      }
     },
     {
       "id": "WEB039",
@@ -1872,7 +2797,14 @@
         "séquence",
         "live"
       ],
-      "url": "https://doc.sccode.org/Tutorials/A-Practical-Guide/PG_06c_Composition_of_Patterns.html"
+      "url": "https://doc.sccode.org/Tutorials/A-Practical-Guide/PG_06c_Composition_of_Patterns.html",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "add",
+          "struct"
+        ]
+      }
     },
     {
       "id": "WEB040",
@@ -1884,7 +2816,15 @@
         "espace",
         "contrôle"
       ],
-      "url": "https://docs.cycling74.com/legacy/max5/tutorials/msp-tut/mspchapter28.html"
+      "url": "https://docs.cycling74.com/legacy/max5/tutorials/msp-tut/mspchapter28.html",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "cross",
+          "delay"
+        ],
+        "note": "Les deux têtes limitent et assombrissent chaque tour. Elles n’étaient ouvertes qu’à Berlin."
+      }
     },
     {
       "id": "WEB041",
@@ -1896,7 +2836,14 @@
         "rythme",
         "live"
       ],
-      "url": "https://cycling74.com/packages/flowswing"
+      "url": "https://cycling74.com/packages/flowswing",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "shuttle",
+          "pocket"
+        ]
+      }
     },
     {
       "id": "WEB042",
@@ -1908,7 +2855,14 @@
         "rythme",
         "séquence"
       ],
-      "url": "https://www.bitwig.com/userguide/latest/note_fx/"
+      "url": "https://www.bitwig.com/userguide/latest/note_fx/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "gate",
+          "decay"
+        ]
+      }
     },
     {
       "id": "WEB043",
@@ -1920,7 +2874,14 @@
         "séquence",
         "arrangement"
       ],
-      "url": "https://www.bitwig.com/userguide/latest/operators/"
+      "url": "https://www.bitwig.com/userguide/latest/operators/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "every",
+          "mask"
+        ]
+      }
     },
     {
       "id": "WEB044",
@@ -1932,7 +2893,15 @@
         "timbre",
         "rythme"
       ],
-      "url": "https://www.elektron.se/media/2024/09/Digitakt_Quick_Guide_ENG_230308.pdf#page=27"
+      "url": "https://www.elektron.se/media/2024/09/Digitakt_Quick_Guide_ENG_230308.pdf#page=27",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "gain",
+          "cut"
+        ],
+        "note": "Chaque réglage accepte un motif, donc une valeur par pas."
+      }
     },
     {
       "id": "WEB045",
@@ -1944,7 +2913,11 @@
         "séquence",
         "timbre"
       ],
-      "url": "https://community.vcvrack.com/t/proposed-documentation-for-the-vcv-fundamental-seq-3-module/16484"
+      "url": "https://community.vcvrack.com/t/proposed-documentation-for-the-vcv-fundamental-seq-3-module/16484",
+      "emploi": {
+        "etat": "repere",
+        "note": "Documentation d’un autre logiciel."
+      }
     },
     {
       "id": "WEB046",
@@ -1956,7 +2929,11 @@
         "séquence",
         "timbre"
       ],
-      "url": "https://vcvrack.com/Free"
+      "url": "https://vcvrack.com/Free",
+      "emploi": {
+        "etat": "repere",
+        "note": "Documentation d’un autre logiciel."
+      }
     },
     {
       "id": "WEB047",
@@ -1968,7 +2945,11 @@
         "VJ",
         "contrôle"
       ],
-      "url": "https://resolume.com/support/preferences"
+      "url": "https://resolume.com/support/preferences",
+      "emploi": {
+        "etat": "repere",
+        "note": "Réglage du logiciel vidéo externe."
+      }
     },
     {
       "id": "WEB048",
@@ -1980,7 +2961,17 @@
         "VJ",
         "live"
       ],
-      "url": "https://resolume.com/support/en/parameter-animation"
+      "url": "https://resolume.com/support/en/parameter-animation",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "rebond",
+          "horloge",
+          "phare",
+          "plaque"
+        ],
+        "note": "L’image lit la partition. Aucune détection de frappe."
+      }
     },
     {
       "id": "WEB049",
@@ -1992,7 +2983,11 @@
         "VJ",
         "contrôle"
       ],
-      "url": "https://derivative.ca/UserGuide/Audio_Spectrum_CHOP"
+      "url": "https://derivative.ca/UserGuide/Audio_Spectrum_CHOP",
+      "emploi": {
+        "etat": "repere",
+        "note": "Réglage du logiciel vidéo externe."
+      }
     },
     {
       "id": "WEB050",
@@ -2004,7 +2999,17 @@
         "VJ",
         "contrôle"
       ],
-      "url": "https://forum.derivative.ca/t/audio-analysis-not-detecting-kick-snare-and-rhythm/293931"
+      "url": "https://forum.derivative.ca/t/audio-analysis-not-detecting-kick-snare-and-rhythm/293931",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "rebond",
+          "horloge",
+          "phare",
+          "plaque"
+        ],
+        "note": "L’image lit la partition. Aucune détection de frappe."
+      }
     },
     {
       "id": "WEB051",
@@ -2016,7 +3021,13 @@
         "VJ",
         "live"
       ],
-      "url": "https://hydra.ojack.xyz/docs/docs/learning/sequencing-and-interactivity/audio/"
+      "url": "https://hydra.ojack.xyz/docs/docs/learning/sequencing-and-interactivity/audio/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "visu"
+        ]
+      }
     },
     {
       "id": "WEB052",
@@ -2027,7 +3038,11 @@
       "tags": [
         "catalogue"
       ],
-      "url": "https://www.deconstruct-lab.net/record-label"
+      "url": "https://www.deconstruct-lab.net/record-label",
+      "emploi": {
+        "etat": "repere",
+        "note": "Pages du studio."
+      }
     },
     {
       "id": "WEB053",
@@ -2039,7 +3054,11 @@
         "VJ",
         "catalogue"
       ],
-      "url": "https://www.deconstruct-lab.net/work/"
+      "url": "https://www.deconstruct-lab.net/work/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Pages du studio."
+      }
     },
     {
       "id": "WEB054",
@@ -2051,7 +3070,11 @@
         "VJ",
         "sélection"
       ],
-      "url": "https://www.deconstruct-lab.net/studio/"
+      "url": "https://www.deconstruct-lab.net/studio/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Pages du studio."
+      }
     },
     {
       "id": "WEB055",
@@ -2063,7 +3086,11 @@
         "VJ",
         "sélection"
       ],
-      "url": "https://www.deconstruct-lab.net/research/"
+      "url": "https://www.deconstruct-lab.net/research/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Pages du studio."
+      }
     },
     {
       "id": "WEB056",
@@ -2075,7 +3102,13 @@
         "timbre",
         "dub"
       ],
-      "url": "https://www.studiobrootle.com/dub-techno-tutorial-ableton/"
+      "url": "https://www.studiobrootle.com/dub-techno-tutorial-ableton/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "dubstab"
+        ]
+      }
     },
     {
       "id": "WEB057",
@@ -2087,7 +3120,11 @@
         "dub",
         "sélection"
       ],
-      "url": "https://www.studiobrootle.com/dub-techno-production/"
+      "url": "https://www.studiobrootle.com/dub-techno-production/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Sommaire d’ateliers."
+      }
     },
     {
       "id": "WEB058",
@@ -2099,7 +3136,16 @@
         "espace",
         "rythme"
       ],
-      "url": "https://www.studiobrootle.com/valhalla-supermassive-tutorial-with-presets/"
+      "url": "https://www.studiobrootle.com/valhalla-supermassive-tutorial-with-presets/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "bloom",
+          "throw",
+          "cross"
+        ],
+        "note": "Une seule idée au premier plan par titre."
+      }
     },
     {
       "id": "WEB059",
@@ -2111,7 +3157,14 @@
         "grave",
         "contrôle"
       ],
-      "url": "https://www.studiobrootle.com/vcv-rack-techno-rumble-kick/"
+      "url": "https://www.studiobrootle.com/vcv-rack-techno-rumble-kick/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "rumble",
+          "undertow"
+        ]
+      }
     },
     {
       "id": "WEB060",
@@ -2123,7 +3176,13 @@
         "dub",
         "live"
       ],
-      "url": "https://www.studiobrootle.com/dub-techno-tips/"
+      "url": "https://www.studiobrootle.com/dub-techno-tips/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "throw"
+        ]
+      }
     },
     {
       "id": "WEB061",
@@ -2136,7 +3195,15 @@
         "dub",
         "mix"
       ],
-      "url": "https://www.studiobrootle.com/dub-techno-effects-chains/"
+      "url": "https://www.studiobrootle.com/dub-techno-effects-chains/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "cross",
+          "room"
+        ],
+        "note": "L’écho nourrit la salle, l’inverse n’est pas câblé."
+      }
     },
     {
       "id": "WEB062",
@@ -2148,7 +3215,14 @@
         "grave",
         "timbre"
       ],
-      "url": "https://www.studiobrootle.com/how-to-make-a-sampled-techno-rumble-sub-like-shed-head-high/"
+      "url": "https://www.studiobrootle.com/how-to-make-a-sampled-techno-rumble-sub-like-shed-head-high/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "surge",
+          "undertow"
+        ]
+      }
     },
     {
       "id": "WEB063",
@@ -2160,7 +3234,11 @@
         "live",
         "timbre"
       ],
-      "url": "https://www.ableton.com/en/pages/artists/monolake/"
+      "url": "https://www.ableton.com/en/pages/artists/monolake/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Témoignage."
+      }
     },
     {
       "id": "WEB064",
@@ -2172,7 +3250,15 @@
         "dub",
         "espace"
       ],
-      "url": "https://www.ableton.com/en/packs/dub-machines/"
+      "url": "https://www.ableton.com/en/packs/dub-machines/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "cross",
+          "delay"
+        ],
+        "note": "Les deux têtes limitent et assombrissent chaque tour. Elles n’étaient ouvertes qu’à Berlin."
+      }
     },
     {
       "id": "WEB065",
@@ -2184,7 +3270,11 @@
         "texture",
         "live"
       ],
-      "url": "https://www.ableton.com/en/packs/pitchloop89/"
+      "url": "https://www.ableton.com/en/packs/pitchloop89/",
+      "emploi": {
+        "etat": "ecartee",
+        "note": "Copie granulaire de la sortie en direct. Aucun processeur du studio ne capte le son joué pour le relire."
+      }
     },
     {
       "id": "WEB066",
@@ -2196,7 +3286,14 @@
         "rythme",
         "contrôle"
       ],
-      "url": "https://www.musicradar.com/tutorials/music-production-tutorials/midi-drums-program-drum-week"
+      "url": "https://www.musicradar.com/tutorials/music-production-tutorials/midi-drums-program-drum-week",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "shuttle",
+          "pocket"
+        ]
+      }
     },
     {
       "id": "WEB067",
@@ -2208,7 +3305,11 @@
         "live",
         "sélection"
       ],
-      "url": "https://www.musicradar.com/music-tech/record-everything-all-the-time-and-keep-it-all-8-pro-techno-producers-explain-how-they-create-their-tracks"
+      "url": "https://www.musicradar.com/music-tech/record-everything-all-the-time-and-keep-it-all-8-pro-techno-producers-explain-how-they-create-their-tracks",
+      "emploi": {
+        "etat": "presente",
+        "note": "Prises de code rejouables."
+      }
     }
   ]
 }
