@@ -65,7 +65,7 @@ Le relais de break est couvert par `set.cjs` et `balance.cjs`, y compris lorsque
 | `ensemble.cjs` | Les huit pistes de chaque étude rendues séparément, avant effets et master. Une crête suffit à repérer une piste muette |
 | `studies.cjs` | Une étude de ville : démo, isolation de la session, sept largeurs d’écran, parcours long. `node tests/studies.cjs ldnSoul - london.wav london.json` écrit aussi le rendu et le plan |
 | `previews.cjs` | Les plans enregistrés correspondent aux liens d’écoute publics |
-| `sub.cjs` | Croydon : attaques des deux tranches de basse dans douze tonalités, hauteur et séparation |
+| `sub.cjs` | Croydon : attaques des deux tranches de basse dans douze tonalités, hauteur et séparation. La voix de gorge laisse la fondamentale au grave, et une note longue garde la technique écrite sur sa basse |
 | `logdrum.cjs` | Gauteng : entrée du log drum, shakers, durées de frappe, hauteur après le glissé |
 | `dembow.cjs` | San Juan : accents, changements de caisse claire, registre de basse, passage de l’image |
 | `reel.cjs` | Vienne : clavier dans les deux sens, batterie en double temps, hauteur du kick |

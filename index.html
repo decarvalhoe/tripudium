@@ -14486,6 +14486,8 @@ const heldVoice = (() => {
     warm: { wave: saw(18, 1.35), voices: [-3.6, 0, 3.8], air: 0.012, open: 6, shape: [0.35, 0.9] },
     strings: { wave: [1, .54, .43, .21, .18, .12, .16, .085, .078, .04, .05, .035, .04, .022, .021], voices: [-5, 0, 5.5], air: 0.03, open: 9, shape: [0.28, 0.6], vibrato: 4 },
     choir: { wave: saw(16, 1.15), voices: [-5, 0, 6], air: 0.05, open: 8, shape: [0.32, 0.7], vibrato: 7, formants: [[620, 7], [1180, 5], [2700, 3]] },
+    // The growl sits on a sub that owns the fundamental: one voice, in tune, from the second partial up.
+    growl: { wave: [0, ...saw(16, 1.15).slice(1)], voices: [0], air: 0.01, open: 12, shape: [0.03, 0.12], formants: [[620, 7], [1180, 5], [2700, 3]] },
     breath: { wave: [1, .22, .11, .04, .02], voices: [-4, 0, 4], air: 0.16, open: 5, shape: [0.5, 1.1] },
     organ: { wave: [1, .62, .3, .34, .06, .14, 0, .12], voices: [-1.5, 1.5], air: 0, open: 9, shape: [0.02, 0.12], vibrato: 3 },
     reeds: { wave: odd(13, 0.9, 0.12), voices: [0, 3], air: 0.035, open: 8, shape: [0.05, 0.16], vibrato: 8 },
@@ -14503,11 +14505,12 @@ const heldVoice = (() => {
   // their own decay, and only hold when the score says "hold".
   const families = {
     warm: 'smoke halo satin swarm dub tube',
-    strings: 'silk ensemble', choir: 'vox vowel throat husk', breath: 'haze aerial pipes',
+    strings: 'silk ensemble', choir: 'vox vowel husk', breath: 'haze aerial pipes',
     organ: 'velvet rotor', reeds: 'reed reedpipe', horns: 'brass flugel horn mutehorn',
     wall: 'unison blade', line: 'lead', acid: 'acid', sub: 'pure tide', bass: 'bass analog pulse', rough: 'gravel growl surge knot'
   };
   const struck = {
+    growl: 'throat',
     string: 'keys pluck piano upright clavi harp zither clav wood wire reel pizz feltkeys resopick',
     bell: 'fm tine chime ping felt ep vibes kalimba marimba bala glass wurl cedar coil plate lpg bleep drum',
     line: 'stab prism oxide cipher fold dubstab jab alarm ladder chank zap', bass: 'rubber muted'
@@ -14531,13 +14534,15 @@ const heldVoice = (() => {
   const stroke = V => asked.has(idOf(V));
   // Two instruments of one family share a spectrum, not a brightness nor a width.
   const grain = id => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 101, 7) / 101;
+  // A bass written with a technique already has its body and its length. The common one would erase it.
+  const crafted = ['sub', 'motor', 'upright', 'organ', 'bajo', 'thumb', 'psy', 'rumble'];
   // hold 0 refuses, hold above 0 asks, nothing written lets a long note decide.
   function level(V, o, e, dur) {
     if (e.breath || e.shuttle || e.pickup || !SY.includes(V.kind)) return 0;
     // These three already write their own length.
     if (V.kind === 'pad' && (!V.sound || V.sound === 'cloud' || V.sound === 'wind')) return 0;
     if (o.hold != null) return o.hold;
-    if (!own.has(idOf(V)) || o.decay != null || o.swell) return 0;
+    if (!own.has(idOf(V)) || o.decay != null || o.swell || (V.kind === 'bass' && crafted.some(k => o[k]))) return 0;
     return dur * (o.gate ?? 1) >= 1.2 ? 1 : 0;
   }
   function play(amount, { x, t, amp, osc, noi, mix, fil, o, dur, hz, V, e, pos, bar }) {

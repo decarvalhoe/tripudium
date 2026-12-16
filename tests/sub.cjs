@@ -50,7 +50,8 @@ const { pathToFileURL } = require('node:url'),
         }
       }
       const probes = [];
-      for (const root of ['d#', 'f', 'g#']) {
+      // Held on request, the growl must leave the fundamental to the sub as well.
+      for (const [root, hold] of [['d#', ''], ['f', ''], ['g#', ''], ['g#', ' hold 1']]) {
         const sr = 48000,
           x = new OfflineAudioContext(4, sr * 2, sr),
           r = mk(x, 404);
@@ -58,7 +59,7 @@ const { pathToFileURL } = require('node:url'),
         const p = compile(
           'bpm 140\nscale ' +
             root +
-            ' minor\nbass "0" sub 1 gain .67 gate .9\nthroat "0" gain .64 cut 970 rate 1.5 reso 4.2'
+            ' minor\nbass "0" sub 1 gain .67 gate .9\nthroat "0" gain .64 cut 970 rate 1.5 reso 4.2' + hold
         );
         const m = { bass: freshMix(), throat: { ...freshMix(), hp: 110 } };
         setGains(p, m, 0, true, r);
@@ -100,6 +101,25 @@ const { pathToFileURL } = require('node:url'),
         check(err < 0.00001 && aa > 1 && bb > 0.1 && db < -40, 'isolation ' + db + ' dB');
         probes.push({ root, freq, err, db });
       }
+      // A long note keeps the technique written on its bass: no two of them may sound alike.
+      const bodies = {};
+      for (const fx of ['sub', 'motor', 'upright', 'organ', 'bajo', 'thumb', 'rumble']) {
+        const x = new OfflineAudioContext(1, 48000, 24000),
+          r = mk(x, 7),
+          p = compile('bpm 110\nscale f minor\nduck 0\nbass "0" gain .67 gate .95 ' + fx + ' 1');
+        r.vol.gain.value = 0;
+        r.program.connect(x.destination);
+        setGains(p, {}, 0, true, r);
+        hit(r, p, p.v[0], cyc(p.v[0], p, 0)[0], 0.03, 240 / 110, 0, bus(p.v[0], r));
+        bodies[fx] = (await x.startRendering()).getChannelData(0).slice(2400, 26400);
+      }
+      for (const [a, A] of Object.entries(bodies))
+        for (const [b, B] of Object.entries(bodies)) {
+          if (a >= b) continue;
+          let ab = 0, aa = 1e-12, bb = 1e-12;
+          for (let i = 0; i < A.length; i++) { ab += A[i] * B[i]; aa += A[i] ** 2; bb += B[i] ** 2; }
+          check(Math.abs(ab) / Math.sqrt(aa * bb) < 0.98, 'same bass ' + a + ' ' + b);
+        }
       return { strokes, bends, beats, probes };
     });
     assert.ok(report.strokes > 500 && report.bends > 30 && report.beats > 1000);

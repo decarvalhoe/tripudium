@@ -122,7 +122,7 @@ Les numéros des anciennes images ne changent pas, donc les affectations MIDI et
 
 ## Mesures
 
-Ces mesures historiques comparent la première récolte à `3498f27`. Les mesures de la version intégrée figurent dans [Écriture mélodique](melodie.md).
+Ces mesures historiques comparent la première récolte à `3498f27`. Celles de la version ouverte à tous les styles [viennent plus bas](#ouverture-à-tous-les-styles). L’écriture des thèmes a son propre document, [Écriture mélodique](melodie.md).
 
 | Contrôle | Avant | Après |
 | --- | ---: | ---: |
@@ -153,6 +153,27 @@ En lecture réelle dans Chrome, avec une nouvelle image à l’écran, 78 second
 | `lean`, `pair` | 0 à 14 %. Une ou deux notes par phrase, la nuance est voulue |
 
 `throw` et `inhale` restent discrets dans les niches denses. Le chiffre dit qu’un changement ressort du mix, pas qu’il plaît.
+
+### Ouverture à tous les styles
+
+La référence est la première récolte, `0b12527`, aux mêmes graines. La version mesurée réunit l’ouverture des idées et l’[écriture mélodique](melodie.md). Les écarts viennent donc des deux.
+
+| Contrôle | Première récolte | Version intégrée |
+| --- | ---: | ---: |
+| Écart moyen de niveau entre trois titres d’une niche, 45 niches | 0,64 dB | 0,63 dB |
+| Plus grand écart | 1,55 dB | 1,42 dB |
+| Couples niche et soliste, 1 080 titres | 261 | 367 |
+| Même soliste deux titres de suite, sur 945 voisinages | 1 | 1 |
+| Frottements sur les notes exposées | 1,46 % | 0,92 % |
+| Même rythme de thème deux titres de suite | 13 | 37 |
+
+La dernière ligne recule. Goa et Raw Trance en portent 34 sur 37 : leurs lignes pivot courent en doubles croches, et deux titres voisins y partagent souvent le même rythme. Les 43 autres niches passent de 13 à 3.
+
+Sur douze titres, une niche fait entendre de 4 à 10 idées différentes. Deux titres voisins portent la même idée dans 6 % des cas et la même fin de break dans 22 % des cas. Dans un set continu, 97 % des phrases qui annoncent une idée la gardent après la direction en direct.
+
+Avant l’écriture mélodique, chaque idée a été comparée avec et sans, sur cinq styles. La plus lourde ajoute 0,9 dB au mix, la plupart moins de 0,2 dB.
+
+Cinq niches jouées dans Chrome, dont Peak Time et București, ont donné 3 339 notes. Aucune n’a été perdue, une seule est partie en retard, à 60 images par seconde. Le niveau intégré des sets longs et la perte en mono n’ont pas été remesurés.
 
 ## Ce qui n’est pas repris
 
