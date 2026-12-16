@@ -45,7 +45,7 @@ Les quatre premiers changements sont intégrés. Les lignes suivantes restent de
 
 ## Compléter
 
-1. Écrire un fichier dans `lots/` selon `SCHEMA.md`.
+1. Écrire un fichier dans `lots/` selon `SCHEMA.md`. `CONSIGNE.md` contient la consigne de recherche donnée aux agents.
 2. Contrôler et fusionner :
 
 ```bash
