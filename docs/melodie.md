@@ -41,7 +41,7 @@ pad "[0@8, 4@4 5@4, 9@6 8@2]" sound silk slow 8
 pluck "0" slow 4 hold .6
 ```
 
-Les nappes, cordes, orgues, voix, vents, leads et basses tiennent d’eux-mêmes une note longue quand la ligne n’a pas de `decay`. Les sons frappés ou pincés gardent leur extinction et ne tiennent que si `hold` est écrit. `hold 0` rend l’extinction naturelle. Les entrées et les sorties se croisent d’un accord au suivant. Le filtre respire entre 11 et 40 secondes environ, sans suivre la mesure.
+Les nappes, cordes, orgues, voix, vents, leads et basses tiennent d’eux-mêmes une note longue quand la ligne n’a pas de `decay`. Les sons frappés ou pincés gardent leur extinction et ne tiennent que si `hold` est écrit. C’est aussi le cas des basses écrites avec une technique (`sub`, `motor`, `upright`, `organ`, `bajo`, `thumb`, `psy`, `rumble`) et de la voix de gorge `throat`, qui laisse toujours la fondamentale au grave. `hold 0` rend l’extinction naturelle. Les entrées et les sorties se croisent d’un accord au suivant. Le filtre respire entre 11 et 40 secondes environ, sans suivre la mesure.
 
 ## Agents IA
 
