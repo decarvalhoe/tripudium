@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Tripudium — Base de composition</title>
+<style>
+:root{--ink:#141e21;--grey:#526268;--pale:#f4f4ef;--green:#c4fb60;--blue:#135bb4;--night:#101617;--line:#b3bdb9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pale);color:var(--ink);font:16px/1.55 'Segoe UI',Arial,sans-serif}
+header{background:var(--night);color:#fff;padding:26px 0 22px}
+.l{width:min(1080px,92vw);margin:auto}
+h1{font-size:clamp(28px,4vw,46px);line-height:1.05;letter-spacing:-.035em;margin:8px 0}
+header a{color:var(--green)} header p{margin:0;color:#d4dfdf}
+form{position:sticky;top:0;z-index:2;background:var(--pale);border-bottom:1px solid var(--line);padding:12px 0}
+form .l{display:flex;flex-wrap:wrap;gap:10px}
+label{font:600 12px/1.4 Consolas,monospace;color:var(--grey);display:grid;gap:3px;flex:1 1 150px}
+select,input{font:16px 'Segoe UI',Arial,sans-serif;padding:8px;border:1px solid #8b9995;border-radius:5px;background:#fff;color:var(--ink);width:100%}
+:focus-visible{outline:3px solid #fd8b48;outline-offset:2px}
+h2{font-size:24px;letter-spacing:-.02em;margin:34px 0 4px}
+article{padding:15px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+article p{margin:4px 0;max-width:78ch}
+.m{font:600 12px/1.5 Consolas,monospace;color:var(--grey)}
+pre{margin:8px 0;padding:9px 11px;background:var(--night);color:var(--green);border-radius:5px;white-space:pre-wrap;font:14px/1.5 Consolas,monospace}
+.s{font-size:14px;color:var(--grey)} a{color:var(--blue);text-underline-offset:3px}
+button{font:600 15px 'Segoe UI',Arial,sans-serif;padding:10px 16px;margin:22px 0 50px;border:0;border-radius:5px;background:var(--night);color:#fff;cursor:pointer}
+</style>
+</head>
+<body>
+<header><div class="l"><a href="../index.html">Carnet</a><h1>Base de composition</h1><p id="total"></p></div></header>
+<form onsubmit="return false"><div class="l">
+<label>Contenu<select id="liste"><option value="conseils">Conseils</option><option value="ecoutes">Écoutes</option><option value="materiel">Matériel</option><option value="createurs">Créateurs</option><option value="sources">Sources</option></select></label>
+<label>Niche<select id="niche"><option value="">Toutes</option></select></label>
+<label>Axe<select id="axe"><option value="">Tous</option></select></label>
+<label>Recherche<input id="q" type="search" placeholder="rumble, 303, Hz…"></label>
+</div></form>
+<main class="l"><h2 id="compte" aria-live="polite"></h2><div id="vue"></div><button id="plus" hidden>Afficher la suite</button></main>
+<script>
+const B=/*DONNEES*/null, N={"house": "Deep house", "pulse": "Techno mélodique", "acid": "Acid", "breaks": "Breaks", "garage": "UK garage", "liquid": "Liquid DnB", "afro": "Afro house", "dusk": "Downtempo", "ldnSoul": "London · 2-step soul", "parisCut": "Paris · disco filtrée", "berlinArc": "Berlin · dub techno", "bristolRoll": "Bristol · jazz jungle", "croydon": "Croydon · dubstep profond", "gauteng": "Gauteng · private school", "sanJuan": "San Juan · perreo 2004", "vienna": "Vienne · dub downtempo", "detroit": "Detroit · techno bass", "nyDub": "New York · boogie dub", "roDub": "București · deep dub", "acidTek": "Techno · acid", "hardgroove": "Techno · hardgroove", "hypnotic": "Techno · hypnotique", "minimalTek": "Techno · minimale", "peakTek": "Techno · peak time", "melodicTek": "Techno · mélodique", "schranz": "Techno · schranz", "brumTek": "Techno · industrielle", "hardTek": "Techno · hard", "brokenTek": "Techno · broken", "ebmTek": "Techno · EBM", "deepTek": "Techno · deep", "neoRave": "Techno · neo-rave", "bleepTek": "Techno · bleep", "techSoul": "Techno · hi-tech soul", "gabberTek": "Hardcore · gabber", "goaTrance": "Psytrance · Goa", "fullOn": "Psytrance · full-on", "progPsy": "Psytrance · progressive", "offbeatPsy": "Psytrance · offbeat", "twilightPsy": "Psytrance · twilight", "forestPsy": "Psytrance · forest", "darkPsy": "Psytrance · darkpsy", "hiTechPsy": "Psytrance · hi-tech", "psycore": "Psytrance · psycore", "zenonPsy": "Psytrance · zenonesque", "suomiPsy": "Psytrance · suomisaundi", "psychill": "Psytrance · psychill", "psyBreaks": "Psytrance · psybreaks", "nitzhonot": "Psytrance · nitzhonot", "tribalPsy": "Psytrance · tribal", "rawTrance": "Trance · raw", "upliftPsy": "Psytrance · uplifting", "psyTek": "Psytrance · psy-techno"};
+const $=i=>document.getElementById(i), E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const plat=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const ACCES={lue:'page ouverte',partielle:'lecture partielle',resume:'résumé de recherche seulement'};
+const nom=n=>n==='*'?'Tous les styles':N[n]||n;
+const lien=(u,t)=>{const a=E('a','',t);if(/^https?:/.test(u))a.href=u;a.target='_blank';a.rel='noopener noreferrer';return a};
+for(const n in N)$('niche').append(new Option(N[n],n));
+for(const a of [...new Set(B.conseils.map(c=>c.axe))].sort())$('axe').append(new Option(a,a));
+$('total').textContent=`${B.conseils.length} conseils, ${B.ecoutes.length} écoutes, ${B.materiel.length} outils, ${B.createurs.length} créateurs, ${B.sources.length} sources`;
+for(const k in B)for(const e of B[k])Object.defineProperty(e,'texte',{value:plat(JSON.stringify(e)+(e.sources||[]).map(i=>B.sources[i].titre).join(' ')+(e.niches||[]).map(nom).join(' '))});
+function carte(k,e){
+  const a=E('article'),p=(t,c)=>a.append(E('p',c,t));
+  if(k==='sources'){const q=E('p');q.append(lien(e.url,e.titre));a.append(q);p([e.auteur,e.type,e.langue,ACCES[e.acces]].filter(Boolean).join(' · '),'m');return a}
+  p([e.axe,e.type,e.plateforme,...e.niches.map(nom),e.nature].filter(Boolean).join(' · '),'m');
+  if(k==='conseils'){p(e.conseil);if(e.pourquoi)p(e.pourquoi,'s');
+    const r=Object.entries(e.parametres||{});if(r.length)p(r.map(([c,v])=>`${c} : ${typeof v==='object'?JSON.stringify(v):v}`).join(' ; '),'m');
+    if(e.exemple)p('À écouter : '+e.exemple,'s');if(e.tripudium){p('Proposition pour Tripudium','m');a.append(E('pre','',e.tripudium))}if(e.moteur)p('Dans Tripudium : '+e.moteur,'s');if(e.controle)p('À vérifier : '+e.controle,'m')}
+  if(k==='ecoutes'){const s=E('p');s.append(E('strong','',`${e.artiste}, ${e.titre}${e.annee?` (${e.annee})`:''}`));a.append(s);p(e.ecouter)}
+  if(k==='materiel'){const s=E('p');s.append(E('strong','',e.nom));a.append(s);p(e.usage);p([e.gratuit===true?'gratuit':e.gratuit===false?'payant':'',e.licence].filter(Boolean).join(' · '),'m')}
+  if(k==='createurs'){const s=E('p');s.append(lien(e.url,e.nom));a.append(s);p(e.apport)}
+  const s=E('p','s','Sources : ');e.sources.forEach((i,j)=>{if(j)s.append(', ');const o=B.sources[i];s.append(lien(o.url,o.titre));if(o.acces!=='lue')s.append(` (${ACCES[o.acces]})`)});a.append(s);return a}
+const params=new URLSearchParams(location.hash.slice(1));
+let fiche=/^\d+$/.test(params.get('fiche')||'')?Number(params.get('fiche')):-1;
+let res=[],vus=0;
+function suite(){const k=$('liste').value;$('vue').append(...res.slice(vus,vus+60).map(e=>carte(k,e)));vus+=60;$('plus').hidden=vus>=res.length}
+function voir(){const k=$('liste').value,n=$('niche').value,x=$('axe').value,q=plat($('q').value).split(/\s+/).filter(Boolean);
+  $('axe').disabled=k!=='conseils';$('niche').disabled=k==='sources';
+  res=B[k].filter(e=>(!n||k==='sources'||e.niches.includes(n)||e.niches.includes('*'))&&(!x||k!=='conseils'||e.axe===x)&&q.every(m=>e.texte.includes(m)));
+  if(n&&k!=='sources')res.sort((a,b)=>a.niches.includes('*')-b.niches.includes('*'));
+  const pos=k==='conseils'?res.indexOf(B.conseils[fiche]):-1;
+  if(pos>=0)res.unshift(...res.splice(pos,1));
+  $('compte').textContent=res.length+(res.length>1?' résultats':' résultat');$('vue').replaceChildren();vus=0;suite();
+  if(pos>=0){
+    const card=$('vue').firstElementChild;
+    card.prepend(E('strong','','Repère de composition'));
+    card.style.borderColor='#61bfa5';
+  }
+  history.replaceState(null,'','#'+new URLSearchParams({liste:k,niche:n,axe:x,q:$('q').value,...(pos>=0?{fiche}:{})}))}
+for(const k of ['liste','niche','axe','q']){
+  const v=params.get(k),field=$(k);
+  if(v&&(k==='q'||Array.from(field.options).some(o=>o.value===v)))field.value=v;
+}
+for(const i of ['liste','niche','axe','q'])$(i).addEventListener('input',()=>{fiche=-1;voir()});$('plus').onclick=suite;voir();
+</script>
+</body>
+</html>

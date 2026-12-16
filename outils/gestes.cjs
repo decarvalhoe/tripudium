@@ -17,6 +17,8 @@ async function render({ id, key, seed, lane, age, isolated, bypass, expected }) 
     { length: 128, bpm: 124 },
     { style: 'roDub', seed, root: 'a', energy: 3, mode: profile.mode, swing: profile.swing }
   );
+  // The draw of a title may prefer another idea. The study imposes its own.
+  recipe.lab = key;
   const text = phraseCode(recipe, age / 8);
   const code = bypass ? liveGestures.dry(text, key) : text;
   const P = compile(code),

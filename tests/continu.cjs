@@ -40,7 +40,7 @@ async function main() {
       assert.ok(d.prompt.startsWith('Compose une partition originale pour Tripudium.'));
       const recipe = JSON.parse(d.prompt.slice(d.prompt.lastIndexOf('{')));
       assert.equal(recipe.style, 'roDub');
-      recipe.hook = [0, 1, null, 4, 2, 2, 4, null];
+      recipe.hook = [0, null, 1, 0, null, null, 2, null];
       recipe.chords = [0, 2, 0, 3];
       if (reply === 'wrong') recipe.style = 'house';
       if (reply === 'slow') await new Promise(ok => setTimeout(ok, 650));
@@ -200,7 +200,7 @@ async function main() {
     await p.waitForFunction(
       () => showRun.entries[1].external && showRun.flow.requests === 0 && !showRun.flow.remote
     );
-    assert.deepEqual(await p.evaluate(() => showRun.entries[1].recipe.hook), [0, 1, null, 4, 2, 2, 4, null]);
+    assert.deepEqual(await p.evaluate(() => showRun.entries[1].recipe.hook), [0, null, 1, 0, null, null, 2, null]);
     reply = 'wrong';
     await p.click('#lcEnable');
     await p.waitForFunction(() => showRun.flow.message.includes('hors cadre'));

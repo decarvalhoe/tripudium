@@ -1,0 +1,1121 @@
+{
+ "sources": [
+  {
+   "url": "https://www.attackmagazine.com/technique/tutorials/the-theory-of-techno-pads-part-1",
+   "titre": "The Theory Of Techno Pads (Part 1)",
+   "auteur": "Attack Magazine (extrait de The Secrets of Techno Production)",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/synth-secrets/crafting-ambient-techno-pads/",
+   "titre": "Crafting Ambient Techno Pads",
+   "auteur": "Attack Magazine",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/tutorials/the-theory-of-techno-parallel-chord-stabs/",
+   "titre": "The Theory Of Techno Parallel Chord Stabs",
+   "auteur": "Attack Magazine",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/passing-notes/parallel-chords/",
+   "titre": "Passing Notes: Parallel Chords",
+   "auteur": "Attack Magazine",
+   "type": "analyse de morceaux",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/synth-secrets/detuned-pad/",
+   "titre": "Synth Secrets: Detuned Pad",
+   "auteur": "Attack Magazine",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/passing-notes/passing-notes-deep-house-chords/",
+   "titre": "Passing Notes: Deep House Chords",
+   "auteur": "Oliver Curry / Attack Magazine",
+   "type": "theorie appliquee",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/passing-notes/further-deep-house-techno-chords/",
+   "titre": "Passing Notes: Further Deep House & Techno Chords",
+   "auteur": "Attack Magazine",
+   "type": "theorie appliquee",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/?p=85698",
+   "titre": "Kerri Chandler Chords: The Ultimate Guide, Part 2",
+   "auteur": "Attack Magazine",
+   "type": "analyse de morceaux",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/passing-notes/levelling-up-your-chord-stabs/",
+   "titre": "Levelling Up Your Chord Stabs",
+   "auteur": "Attack Magazine",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/passing-notes/contrary-motion/",
+   "titre": "Passing Notes: Contrary Motion",
+   "auteur": "Oliver Curry / Attack Magazine",
+   "type": "theorie appliquee",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/passing-notes/counterpoint/",
+   "titre": "Passing Notes: Counterpoint",
+   "auteur": "Oliver Curry / Attack Magazine",
+   "type": "theorie appliquee",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/synth-secrets/dub-techno-synth-chords/",
+   "titre": "Dub Techno Synth Chords",
+   "auteur": "Attack Magazine",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/beat-dissected/basic-channel-style-dub-techno/",
+   "titre": "Basic Channel-Style Dub Techno",
+   "auteur": "Attack Magazine",
+   "type": "tutoriel",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://www.attackmagazine.com/features/my-studio/lars-huismann-my-studio/",
+   "titre": "Lars Huismann: Instead Of Writing A Melody, I Use Filters",
+   "auteur": "Lars Huismann / Attack Magazine",
+   "type": "entretien",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://www.ableton.com/en/blog/pad-it-out-10-ways-make-distinctive-pad-sounds/",
+   "titre": "Pad It Out: 10 Ways to Make Distinctive Pad Sounds",
+   "auteur": "Richard Veenstra / Ableton",
+   "type": "tutoriel",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://www.ableton.com/en/blog/designing-dub-chords-in-ableton-live-with-el-chooppizza-hotline/",
+   "titre": "Designing Dub Chords in Ableton Live with El Choop/Pizza Hotline",
+   "auteur": "Ableton",
+   "type": "entretien",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.ableton.com/en/blog/aril-brikha-remaking-groove-la-chord-with-live-and-note",
+   "titre": "Aril Brikha: Remaking Groove La Chord",
+   "auteur": "Ableton",
+   "type": "entretien",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://makingmusic.ableton.com/parallel-harmony",
+   "titre": "Parallel Harmony (Making Music)",
+   "auteur": "Ableton (livre Making Music)",
+   "type": "livre en ligne",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/news/ambient-sound-design",
+   "titre": "The ultimate guide to ambient sound design",
+   "auteur": "MusicRadar",
+   "type": "guide",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/how-to/how-to-create-an-ambient-synth-pad-from-scratch",
+   "titre": "Create the perfect synth pad from scratch",
+   "auteur": "Future Music / MusicRadar",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/how-to/how-to-create-evolving-ambient-pads-with-oscillator-stacking",
+   "titre": "How to create evolving ambient pads with oscillator stacking",
+   "auteur": "Future Music / MusicRadar",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/how-to/how-to-use-inverted-and-opening-chords-to-create-smoother-pad-parts",
+   "titre": "How to use inverted and opening chords to create smoother pad parts",
+   "auteur": "Computer Music / MusicRadar",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/news/smoother-chord-progressions-voice-leading",
+   "titre": "How to create smoother chord progressions using voice leading",
+   "auteur": "Computer Music / MusicRadar",
+   "type": "tutoriel",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://www.musicradar.com/how-to/how-to-program-a-mutated-techno-synth-drone",
+   "titre": "How to program a mutated techno synth drone",
+   "auteur": "Future Music / MusicRadar",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://musicradar.com/how-to/create-ambient-drone-dune-3",
+   "titre": "How to create an ambient synth drone using two plugins",
+   "auteur": "Future Music / MusicRadar",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/tuition/tech/how-to-create-a-generative-evolving-ambient-drone-sound-in-ableton-live-590880",
+   "titre": "How to create a generative, evolving ambient drone sound in Ableton Live",
+   "auteur": "Computer Music / MusicRadar",
+   "type": "tutoriel",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://musicradar.com/how-to/how-to-create-neutral-pad-chords-that-fit-with-almost-any-key",
+   "titre": "Make your own universal pad chords",
+   "auteur": "Computer Music / MusicRadar",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/how-to/how-to-create-detroit-techno-style-fixed-interval-chords",
+   "titre": "How to create Detroit techno-style fixed interval chords",
+   "auteur": "Computer Music / MusicRadar",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/how-to/how-to-create-uplifting-liquid-dnb-chords",
+   "titre": "How to create uplifting liquid DnB chords",
+   "auteur": "Computer Music / MusicRadar",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/tuition/tech/how-to-create-classic-pumping-sidechain-compression-624915",
+   "titre": "How to create classic pumping sidechain compression",
+   "auteur": "Computer Music / MusicRadar",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://musicradar.com/tuition/tech/insideinfo-shows-you-how-to-create-an-atmospheric-dnb-pad-601144",
+   "titre": "InsideInfo shows you how to create an atmospheric DnB pad",
+   "auteur": "InsideInfo / MusicRadar",
+   "type": "entretien",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.soundonsound.com/techniques/creating-using-synth-pad-sounds",
+   "titre": "Creating & Using Synth Pad Sounds",
+   "auteur": "Mike Senior / Sound on Sound",
+   "type": "article technique",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.soundonsound.com/techniques/perfect-pads",
+   "titre": "Perfect Pads",
+   "auteur": "Dave Gale / Sound on Sound",
+   "type": "article technique",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.soundonsound.com/techniques/synthesizing-strings-string-machines",
+   "titre": "Synthesizing Strings: String Machines (Synth Secrets)",
+   "auteur": "Gordon Reid / Sound on Sound",
+   "type": "article technique",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://www.soundonsound.com/techniques/synthesizing-strings-pwm-string-sounds",
+   "titre": "Synthesizing Strings: PWM & String Sounds (Synth Secrets)",
+   "auteur": "Gordon Reid / Sound on Sound",
+   "type": "article technique",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://www.soundonsound.com/techniques/more-creative-synthesis-delays",
+   "titre": "More Creative Synthesis With Delays (Synth Secrets)",
+   "auteur": "Gordon Reid / Sound on Sound",
+   "type": "article technique",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://www.soundonsound.com/techniques/designing-cubase-synth-pads",
+   "titre": "Designing Cubase Synth Pads",
+   "auteur": "John Walden / Sound on Sound",
+   "type": "article technique",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.soundonsound.com/techniques/sound-design-ambient-music",
+   "titre": "Sound Design For Ambient Music",
+   "auteur": "Paul White / Sound on Sound",
+   "type": "article technique",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://online.berklee.edu/takenote/voice-leading-paradigms-for-harmony-in-music-composition/",
+   "titre": "Voice Leading Paradigms for Harmony in Music Composition",
+   "auteur": "Russell, Kirby, Shim, Schmeling / Berklee Online",
+   "type": "cours",
+   "acces": "lue"
+  },
+  {
+   "url": "https://blog.native-instruments.com/voice-leading/",
+   "titre": "What is voice leading? How to write smooth progressions",
+   "auteur": "Dean Salant / Native Instruments",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://blog.native-instruments.com/melodic-techno/",
+   "titre": "How to make melodic techno",
+   "auteur": "Sara Simms / Native Instruments",
+   "type": "tutoriel",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://blog.native-instruments.com/progressive-house/",
+   "titre": "Progressive house",
+   "auteur": "Sara Simms / Native Instruments",
+   "type": "tutoriel",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://www.native-instruments.com/blogs/blog/edm-chord-progressions",
+   "titre": "EDM chord progressions",
+   "auteur": "Native Instruments",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://sinee.de/en/magazine/musiktheorie-fuer-techno-akkorde-und-voicing-in-ableton-live-in-10-minuten",
+   "titre": "Musiktheorie fuer Techno: Akkorde und Voicing in Ableton Live",
+   "auteur": "SINEE",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://magneticmag.com/2026/01/how-it-was-made-morkhal/",
+   "titre": "How It Was Made: Morkhal, Aether Construct EP",
+   "auteur": "Morkhal / Magnetic Magazine",
+   "type": "entretien",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.edmprod.com/how-to-make-melodic-techno/",
+   "titre": "How to Make Melodic Techno",
+   "auteur": "EDMProd",
+   "type": "tutoriel",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://www.edmprod.com/how-to-make-techno/",
+   "titre": "How to Make Techno",
+   "auteur": "EDMProd",
+   "type": "tutoriel",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://www.izotope.com/en/learn/5-tips-for-mixing-pads",
+   "titre": "5 tips for mixing pads",
+   "auteur": "iZotope",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.syntorial.com/tutorials/synth-quickie-evolving-pad/",
+   "titre": "Synth Quickie: Evolving Pad",
+   "auteur": "Joe Hanley / Syntorial",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://reverbmachine.com/blog/deconstructing-brian-eno-music-for-airports/",
+   "titre": "How Brian Eno Created Ambient 1: Music for Airports",
+   "auteur": "Reverb Machine",
+   "type": "analyse de morceaux",
+   "acces": "lue"
+  },
+  {
+   "url": "https://reverbmachine.com/blog/boards-of-canada-chord-theory-part-one/",
+   "titre": "Boards of Canada Chord Theory, Part One",
+   "auteur": "Reverb Machine",
+   "type": "analyse de morceaux",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://reverbmachine.com/blog/boards-of-canada-chord-theory-part-two/",
+   "titre": "Boards of Canada Chord Theory, Part Two",
+   "auteur": "Reverb Machine",
+   "type": "analyse de morceaux",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://www.gforcesoftware.com/blog/boards-of-canada-everything-you-do-is-a-balloon-article-by-reverb-machine/",
+   "titre": "Boards of Canada, Everything You Do is a Balloon",
+   "auteur": "Reverb Machine / GForce Software",
+   "type": "analyse de morceaux",
+   "acces": "lue"
+  },
+  {
+   "url": "https://arturia.com/stories/donato-dozzy",
+   "titre": "Donato Dozzy",
+   "auteur": "Arturia",
+   "type": "portrait",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://www.beatportal.com/articles/550082-developing-dramatic-layered-chord-progressions-in-ableton-with-vntm",
+   "titre": "Developing Dramatic, Layered Chord Progressions in Ableton with VNTM",
+   "auteur": "VNTM / Beatportal",
+   "type": "tutoriel d'artiste",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.gearnews.com/sidechain-compression-in-techno-workshop/",
+   "titre": "Sidechain Compression in Techno",
+   "auteur": "Marcus Schmahl / Gearnews",
+   "type": "tutoriel",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://blog.landr.com/synth-pads",
+   "titre": "Synth Pads: How to Create Atmospheric Synth Sounds",
+   "auteur": "Michael Hahn / LANDR",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://modeaudio.com/magazine/ambient-5-production-essentials",
+   "titre": "Ambient: 5 Production Essentials",
+   "auteur": "ModeAudio",
+   "type": "tutoriel",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://splice.com/blog/how-to-make-ambient-music/",
+   "titre": "How to make ambient music",
+   "auteur": "Splice",
+   "type": "tutoriel",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://samplefocus.com/blog/chord-voicing-in-edm.md",
+   "titre": "Chord voicing in EDM",
+   "auteur": "Sample Focus",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.robin-hoffmann.com/dfsb/low-interval-limits",
+   "titre": "Low Interval Limits",
+   "auteur": "Robin Hoffmann",
+   "type": "orchestration",
+   "acces": "lue"
+  },
+  {
+   "url": "https://alijamieson.co.uk/2015/11/06/breaking-the-fourth-wall-a-brief-guide-to-quartal-harmony/",
+   "titre": "Breaking the Fourth Wall: A Brief Guide to Quartal Harmony",
+   "auteur": "Ali Jamieson",
+   "type": "theorie appliquee",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://www.mtosmt.org/issues/mto.25.31.4/mto.25.31.4.hudson_wang.html",
+   "titre": "Chord Tone or Harmonic-Bass Divorce? An Enactive Approach to Hearing Pedals in Popular Music",
+   "auteur": "Hudson, Wang / Music Theory Online 31.4",
+   "type": "article academique",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://musictheory.pugetsound.edu/mt21c/PedalPoint.html",
+   "titre": "Pedal Point (Music Theory for the 21st-Century Classroom)",
+   "auteur": "University of Puget Sound",
+   "type": "manuel libre",
+   "acces": "lue"
+  },
+  {
+   "url": "https://musictheory.pugetsound.edu/mt21c/Suspension.html",
+   "titre": "Suspension (Music Theory for the 21st-Century Classroom)",
+   "auteur": "University of Puget Sound",
+   "type": "manuel libre",
+   "acces": "lue"
+  },
+  {
+   "url": "https://intmus.github.io/inttheory18-19/06-intro-harmonic/b2-diafuncvoicelead.html",
+   "titre": "Establishing Diatonic Function through Voice Leading",
+   "auteur": "Integrated Music Theory",
+   "type": "manuel libre",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://en.audiofanzine.com/music-theory/editorial/articles/the-pedal-point-and-the-sus4-chord.html",
+   "titre": "The pedal point and the sus4 chord",
+   "auteur": "Audiofanzine",
+   "type": "theorie",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://eprints.qut.edu.au/14096/",
+   "titre": "A framework for discussing tonality in electronic dance music",
+   "auteur": "Wooller & Brown (2008)",
+   "type": "article academique",
+   "acces": "resume"
+  },
+  {
+   "url": "https://zenodo.org/records/1154586",
+   "titre": "Tonality Estimation in Electronic Dance Music",
+   "auteur": "Angel Faraldo (these UPF)",
+   "type": "these",
+   "acces": "resume"
+  },
+  {
+   "url": "https://www.kvraudio.com/forum/viewtopic.php?p=7177239",
+   "titre": "Goa melodies?",
+   "auteur": "Forum KVR",
+   "type": "forum",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://www.elektronauts.com/t/the-improvised-techno-thread/151341?page=15",
+   "titre": "The improvised techno thread, p. 15",
+   "auteur": "Forum Elektronauts",
+   "type": "forum",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://www.goodreads.com/author_blog_posts/16924442-how-to-write-a-melody-for-synth-pads---add-layers-to-chord-progressions",
+   "titre": "How to Write a Melody for Synth Pads (Counterpoint)",
+   "auteur": "Kate & Ray Harmony / Hack Music Theory",
+   "type": "tutoriel",
+   "acces": "lue"
+  }
+ ],
+ "principes": [
+  {
+   "sujet": "durée des notes",
+   "regle": "Le pad type est fait d'accords tenus et legato : l'accord précédent se fond dans le suivant, il ne repart pas de zéro.",
+   "application": "Déduction pour le moteur : supprimer la ré-attaque à chaque mesure. Une voix = une enveloppe ouverte tant que la note ne change pas ; à un changement d'accord, ne relancer que les voix dont la hauteur change.",
+   "sources": [
+    "https://www.soundonsound.com/techniques/creating-using-synth-pad-sounds",
+    "https://blog.landr.com/synth-pads",
+    "https://www.musicradar.com/how-to/how-to-use-inverted-and-opening-chords-to-create-smoother-pad-parts"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "durée des notes",
+   "regle": "Deux accords mineurs tenus 4 mesures chacun suffisent à un pad techno de 8 mesures ; un troisième accord peut se glisser aux mesures 3 et 7.",
+   "application": "Déduction pour le moteur : gabarit techno par défaut : A 4 mesures, B 4 mesures ; variante : C aux mesures 3 et 7 seulement après plusieurs phrases.",
+   "sources": [
+    "https://www.attackmagazine.com/technique/tutorials/the-theory-of-techno-pads-part-1"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "durée des notes",
+   "regle": "En ambient, une progression se réduit souvent à deux ou trois accords très étirés ; un drone peut tenir une seule note tout le morceau. L'intérêt vient du timbre, pas de l'harmonie.",
+   "application": "Déduction pour le moteur : niches hypnotique/ambient : accord unique sur 16 à 64 mesures, drone jamais redéclenché pendant une section, et budget de changement reporté sur le filtre et les couches.",
+   "sources": [
+    "https://www.musicradar.com/news/ambient-sound-design",
+    "https://splice.com/blog/how-to-make-ambient-music/",
+    "https://modeaudio.com/magazine/ambient-5-production-essentials"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "enveloppe",
+   "regle": "Valeurs publiées pour un drone génératif FM : attaque 5 s, relâchement 60 s, 20 voix de polyphonie.",
+   "application": "Déduction pour le moteur : à 128 BPM (1 mesure = 1,875 s), 5 s = 2,7 mesures. Drones : attaque 4-6 s, relâchement 8 s ou plus (60 s est coûteux et brouille tout changement d'accord). Prévoir la polyphonie des queues superposées.",
+   "sources": [
+    "https://www.musicradar.com/tuition/tech/how-to-create-a-generative-evolving-ambient-drone-sound-in-ableton-live-590880"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "enveloppe",
+   "regle": "Le sustain doit être plein ; attaque et relâchement lents servent à adoucir le passage d'un accord à l'autre. Si la traîne entre accords gêne, raccourcir le relâchement.",
+   "application": "Déduction pour le moteur : sustain = 1. Au changement, relâcher l'ancienne voix et monter la nouvelle simultanément en fondu à puissance constante ; commencer avec 0,5 à 1 mesure de recouvrement, à régler à l'oreille.",
+   "sources": [
+    "https://www.soundonsound.com/techniques/perfect-pads",
+    "https://www.attackmagazine.com/technique/synth-secrets/detuned-pad/",
+    "https://www.musicradar.com/news/ambient-sound-design"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "enveloppe",
+   "regle": "Donner une courbe (pente) à l'attaque et au déclin rend le contour plus naturel ; caler montée et descente sur le temps musical.",
+   "application": "Déduction pour le moteur : remplacer linearRampToValueAtTime par setTargetAtTime ou setValueCurveAtTime ; durées exprimées en fractions de mesure pour les pads, en secondes pour les drones.",
+   "sources": [
+    "https://www.attackmagazine.com/technique/synth-secrets/crafting-ambient-techno-pads/",
+    "https://blog.landr.com/synth-pads"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "enveloppe",
+   "regle": "Chaque couche doit avoir sa propre enveloppe : une couche de corps, une couche aérienne plus lente dont la traîne survit, et éventuellement une petite attaque discrète avant l'arrivée du corps.",
+   "application": "Déduction pour le moteur : trois enveloppes décalées (corps, air, souffle) au lieu d'un gonflement unique commun : c'est la forme unique identique qui trahit la machine.",
+   "sources": [
+    "https://www.musicradar.com/news/ambient-sound-design",
+    "https://www.soundonsound.com/techniques/designing-cubase-synth-pads",
+    "https://www.musicradar.com/how-to/how-to-create-an-ambient-synth-pad-from-scratch"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "évolution interne",
+   "regle": "Superposer des cycles de durées différentes : filtre par LFO lent, table d'ondes montant 9 s puis descendant 9 s, bruit arrivant en 6 s, redescendant à 64 % en 8 s.",
+   "application": "Déduction pour le moteur : à 128 BPM : timbre 4,8 mesures aller et 4,8 retour, souffle entrant en 3,2 mesures. Aucune de ces périodes ne doit être égale à 1 mesure.",
+   "sources": [
+    "https://www.syntorial.com/tutorials/synth-quickie-evolving-pad/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "évolution interne",
+   "regle": "Vitesses de LFO relevées : période de 8 mesures pour le micro-désaccord, 0,01 Hz pour la table d'ondes, 0,1 Hz pour un phaser, balayage de filtre sur 8 mesures.",
+   "application": "Déduction pour le moteur : affecter trois LFO distincts : désaccord 8 mesures, couleur 60 à 100 s, phase/stéréo 0,1 Hz. Les laisser tourner librement, sans remise à zéro aux phrases.",
+   "sources": [
+    "https://musicradar.com/how-to/create-ambient-drone-dune-3",
+    "https://www.soundonsound.com/techniques/perfect-pads",
+    "https://www.musicradar.com/how-to/how-to-program-a-mutated-techno-synth-drone"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "évolution interne",
+   "regle": "En techno hypnotique, de très petits changements sur de longues durées ont plus d'effet qu'une modulation évidente ; moduler un ou deux paramètres seulement, à faible profondeur.",
+   "application": "Déduction pour le moteur : par section, choisir 1 paramètre principal (cutoff) et 1 secondaire (forme d'onde) ; aléatoire lissé de faible amplitude ; augmenter la profondeur dans les transitions, la réduire au retour du kick.",
+   "sources": [
+    "https://magneticmag.com/2026/01/how-it-was-made-morkhal/",
+    "https://www.attackmagazine.com/features/my-studio/lars-huismann-my-studio/",
+    "https://www.musicradar.com/news/ambient-sound-design"
+   ],
+   "nature": "avis"
+  },
+  {
+   "sujet": "évolution interne",
+   "regle": "La plupart du mouvement peut être un seul paramètre voyageant très longtemps ; avec de la résonance, l'oreille lit le mouvement du filtre comme une mélodie.",
+   "application": "Déduction pour le moteur : trajectoire de cutoff sur 16 à 64 mesures écrite par la Régie ; résonance modérée. Alternative crédible à une mélodie de pad.",
+   "sources": [
+    "https://www.attackmagazine.com/features/my-studio/lars-huismann-my-studio/",
+    "https://www.ableton.com/en/blog/aril-brikha-remaking-groove-la-chord-with-live-and-note"
+   ],
+   "nature": "avis"
+  },
+  {
+   "sujet": "évolution interne",
+   "regle": "Des boucles de longueurs incommensurables évitent la répétition audible : 23,5 s, 25,875 s et 29,94 s chez Eno ; 20 s et 21 s ne se réalignent qu'après 7 minutes.",
+   "application": "Déduction pour le moteur : drones : une boucle par note, périodes premières entre elles (par ex. 5, 7 et 11 mesures), au lieu d'un accord entier répété ; limiter aux notes compatibles entre elles.",
+   "sources": [
+    "https://reverbmachine.com/blog/deconstructing-brian-eno-music-for-airports/"
+   ],
+   "nature": "fait"
+  },
+  {
+   "sujet": "évolution interne",
+   "regle": "Même idée en club : couches de 15 et 24 pas, filtres résolvant sur 1 mesure, sur 2 mesures et sur un rythme ternaire.",
+   "application": "Déduction pour le moteur : dub techno : trois filtres (passe-bande plus deux réjections étroites) avec périodes 1 mesure, 2 mesures et ternaire.",
+   "sources": [
+    "https://www.elektronauts.com/t/the-improvised-techno-thread/151341?page=15",
+    "https://www.ableton.com/en/blog/designing-dub-chords-in-ableton-live-with-el-chooppizza-hotline/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "entrées et sorties",
+   "regle": "Automatiser le niveau : baisser le pad là où la texture amincie l'exposerait, le monter lentement pour annoncer la section suivante.",
+   "application": "Déduction pour le moteur : ne pas laisser le pad à niveau constant ; rampe de 4 à 8 mesures avant une section, retrait partiel au retour des éléments principaux.",
+   "sources": [
+    "https://www.soundonsound.com/techniques/creating-using-synth-pad-sounds",
+    "https://www.izotope.com/en/learn/5-tips-for-mixing-pads"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "entrées et sorties",
+   "regle": "Le pad peut s'ouvrir dans les passages calmes et être filtré sombre quand kick, basse et lead reviennent ; le geste classique en pont techno est tambours dehors, pad dedans, puis retour.",
+   "application": "Déduction pour le moteur : cutoff et niveau inversement liés à la densité : ouvert en break, sombre en drop. En hypnotique, rester en fond et ne sortir que par fondu.",
+   "sources": [
+    "https://www.izotope.com/en/learn/5-tips-for-mixing-pads",
+    "https://www.ableton.com/en/blog/pad-it-out-10-ways-make-distinctive-pad-sounds/",
+    "https://sinee.de/en/magazine/musiktheorie-fuer-techno-akkorde-und-voicing-in-ableton-live-in-10-minuten"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "entrées et sorties",
+   "regle": "Faire évoluer par pas d'environ 8 mesures ; les sections vont de 8 à 32 mesures. Chez Huismann, un deuxième accord dub très réverbéré, avec son propre cutoff, entre toutes les 8 mesures.",
+   "application": "Déduction pour le moteur : événement secondaire une fois par phrase de 8 mesures (couche, note haute ou queue), jamais à chaque mesure.",
+   "sources": [
+    "https://www.edmprod.com/how-to-make-techno/",
+    "https://www.attackmagazine.com/features/my-studio/lars-huismann-my-studio/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "registre et filtrage",
+   "regle": "Les coupe-bas publiés s'étalent : 100 Hz (accord dub), 150 Hz (accords house), 200 Hz (énergie rarement utile en dessous), 280 Hz à 24 dB/oct (pad ambient techno), 300 Hz en pente douce, 430 Hz (cas chargé avec basse).",
+   "application": "Déduction pour le moteur : passe-haut 200 Hz par défaut, 280-300 Hz si kick et basse jouent, jusqu'à 430 Hz en mix dense, redescendre vers 100-150 Hz en break sans basse.",
+   "sources": [
+    "https://www.attackmagazine.com/technique/synth-secrets/dub-techno-synth-chords/",
+    "https://blog.native-instruments.com/progressive-house/",
+    "https://www.soundonsound.com/techniques/creating-using-synth-pad-sounds",
+    "https://www.attackmagazine.com/technique/synth-secrets/crafting-ambient-techno-pads/",
+    "https://www.izotope.com/en/learn/5-tips-for-mixing-pads"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "registre et filtrage",
+   "regle": "Passe-bas publiés pour des pads sombres : 300 Hz (Boards of Canada, pad grave), 720 Hz, 800 Hz, 900 Hz (pad clair statique) ; les accords dub gardent de la matière jusqu'à 4,5 kHz.",
+   "application": "Déduction pour le moteur : centre du cutoff 700-900 Hz pour un pad de fond, excursion lente autour. Ne pas combiner un passe-bas à 300 Hz avec un passe-haut à 280 Hz : il ne resterait presque rien.",
+   "sources": [
+    "https://www.attackmagazine.com/technique/synth-secrets/crafting-ambient-techno-pads/",
+    "https://www.attackmagazine.com/technique/synth-secrets/detuned-pad/",
+    "https://www.gforcesoftware.com/blog/boards-of-canada-everything-you-do-is-a-balloon-article-by-reverb-machine/",
+    "https://www.attackmagazine.com/technique/synth-secrets/dub-techno-synth-chords/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "registre et filtrage",
+   "regle": "Dans un mix, creuser de 4 à 6 dB vers 3-4 kHz retire ce qui trahit le synthétiseur ; pour le creux dub, environ -7 dB à 600 Hz avec une cloche large.",
+   "application": "Déduction pour le moteur : filtre peaking -5 dB à 3,5 kHz sur le bus des pads ; pour la seule famille dub, -7 dB à 600 Hz.",
+   "sources": [
+    "https://www.soundonsound.com/techniques/creating-using-synth-pad-sounds",
+    "https://www.attackmagazine.com/technique/synth-secrets/dub-techno-synth-chords/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "registre et filtrage",
+   "regle": "Un pad trop présent est le piège : une fois qu'on l'entend distinctement, il est souvent trop fort. Monter jusqu'à l'entendre, puis le recaler dans la texture.",
+   "application": "Déduction pour le moteur : niveau de pad plus bas en drop ; réserver l'audibilité franche aux breaks et aux niches mélodiques.",
+   "sources": [
+    "https://www.soundonsound.com/techniques/creating-using-synth-pad-sounds"
+   ],
+   "nature": "avis"
+  },
+  {
+   "sujet": "registre et filtrage",
+   "regle": "Les intervalles serrés dans le grave sont boueux (limites graves d'intervalles) ; vérifier en supposant présente la fondamentale jouée par la basse.",
+   "application": "Déduction pour le moteur : placer fondamentale et quinte en bas, tierce, septième et neuvième plus haut. Borne prudente (non tirée d'une table) : pas de tierce ni seconde sous environ 130-165 Hz.",
+   "sources": [
+    "https://www.robin-hoffmann.com/dfsb/low-interval-limits",
+    "https://samplefocus.com/blog/chord-voicing-in-edm.md"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "disposition des accords",
+   "regle": "Laisser la fondamentale à la basse : les voix hautes jouent 3, 5, 7. La quinte est omissible, l'oreille la reconstitue ; les notes guides d'un accord de quatre sons sont les notes autres que fondamentale et quinte.",
+   "application": "Déduction pour le moteur : pad de 3 voix au-dessus de la basse : b3, b7 et 9 ou 11. C'est l'inverse exact du duo fondamentale + quinte actuel, qui double la basse.",
+   "sources": [
+    "https://online.berklee.edu/takenote/voice-leading-paradigms-for-harmony-in-music-composition/",
+    "https://www.attackmagazine.com/technique/passing-notes/levelling-up-your-chord-stabs/",
+    "https://samplefocus.com/blog/chord-voicing-in-edm.md"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "disposition des accords",
+   "regle": "Couleurs mineures usuelles : m7 (1 b3 5 b7), m9 (ajout de la 9e), puis 11e insérée entre tierce et quinte pour un amas sombre et flou.",
+   "application": "Déduction pour le moteur : tirage pondéré selon la niche : house/deep m7-m9, dub m7 ou triade, hypnotique sus/11. Faire entrer 9 ou 11 en cours de phrase plutôt que d'emblée.",
+   "sources": [
+    "https://www.attackmagazine.com/technique/passing-notes/passing-notes-deep-house-chords/",
+    "https://www.attackmagazine.com/technique/passing-notes/further-deep-house-techno-chords/",
+    "https://www.attackmagazine.com/technique/passing-notes/levelling-up-your-chord-stabs/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "disposition des accords",
+   "regle": "Sans tierce, l'accord devient ambigu : sus2 (1 2 5), sus4 (1 4 5), quartes ou quintes empilées. En melodic techno, abaisser une note de la triade mineure pour obtenir un sus2 est un geste courant.",
+   "application": "Déduction pour le moteur : alterner m et sus2 par une seule voix (b3 vers 2, un demi-ton) : mouvement interne gratuit et non mièvre. Empilement 1-5-9 : deux quintes superposées.",
+   "sources": [
+    "https://alijamieson.co.uk/2015/11/06/breaking-the-fourth-wall-a-brief-guide-to-quartal-harmony/",
+    "https://www.edmprod.com/how-to-make-melodic-techno/",
+    "https://reverbmachine.com/blog/boards-of-canada-chord-theory-part-one/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "disposition des accords",
+   "regle": "La quinte nue n'est pas une faute en soi : Boards of Canada construit des morceaux entiers sur des quintes, avec attaques et relâchements longs, en les promenant au-dessus d'une basse fixe ou différente.",
+   "application": "Déduction pour le moteur : garder la quinte pour certaines niches, à condition de la faire bouger contre la basse (quinte de G sur C = Csus2) et d'animer le timbre. Ne pas corriger seulement l'accord : la ré-attaque et l'immobilité sont aussi en cause.",
+   "sources": [
+    "https://reverbmachine.com/blog/boards-of-canada-chord-theory-part-one/",
+    "https://musicradar.com/how-to/how-to-create-neutral-pad-chords-that-fit-with-almost-any-key"
+   ],
+   "nature": "fait"
+  },
+  {
+   "sujet": "disposition des accords",
+   "regle": "Une disposition ouverte (notes réparties sur plus d'une octave) sonne plus ample ; recette drop 2-4 : numéroter du haut, descendre les notes 2 et 4 d'une octave.",
+   "application": "Déduction pour le moteur : break : ouverte sur 2 octaves ; drop : serrée dans le médium pour prendre moins de place.",
+   "sources": [
+    "https://www.musicradar.com/news/smoother-chord-progressions-voice-leading",
+    "https://samplefocus.com/blog/chord-voicing-in-edm.md"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "source sonore",
+   "regle": "Pour un drone, partir d'une dent de scie filtrée en passe-bas, 2 oscillateurs légèrement désaccordés, éventuellement carré à largeur modulée. Triangle et sinus conviennent plutôt au renfort discret : ils ont peu d'harmoniques.",
+   "application": "Déduction pour le moteur : remplacer triangle + bruit filtré par 2 à 3 scies/pulses par voix derrière un passe-bas : un LFO de cutoff n'a presque rien à révéler sur un triangle. Garder sinus ou triangle pour le soutien.",
+   "sources": [
+    "https://www.musicradar.com/news/ambient-sound-design",
+    "https://www.soundonsound.com/techniques/creating-using-synth-pad-sounds",
+    "https://blog.landr.com/synth-pads"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "source sonore",
+   "regle": "Désaccord : 3 à 4 cents par couche de 5 à 7 voix (Attack), 4 cents entre deux scies (Synth Secrets), 12 cents pour un grain vintage. Garder un oscillateur juste.",
+   "application": "Déduction pour le moteur : osc 1 à 0, osc 2 à +4, osc 3 à -4 cents ; 8 à 12 cents réservés aux niches nostalgiques. Au-delà, l'accord se brouille.",
+   "sources": [
+    "https://www.attackmagazine.com/technique/synth-secrets/detuned-pad/",
+    "https://www.soundonsound.com/techniques/synthesizing-strings-pwm-string-sounds",
+    "https://www.gforcesoftware.com/blog/boards-of-canada-everything-you-do-is-a-balloon-article-by-reverb-machine/",
+    "https://www.ableton.com/en/blog/pad-it-out-10-ways-make-distinctive-pad-sounds/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "source sonore",
+   "regle": "Un désaccord fixe plus un LFO régulier reste mécanique : la recette de machine à cordes module un seul oscillateur, avec une vitesse différente du battement, puis remplace le triangle par un aléatoire très peu profond.",
+   "application": "Déduction pour le moteur : dérive de hauteur par bruit lissé, 1 à 3 cents, indépendante par oscillateur et par voix. L'amplitude est une proposition de départ.",
+   "sources": [
+    "https://www.soundonsound.com/techniques/synthesizing-strings-string-machines"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "source sonore",
+   "regle": "Un vrai effet d'ensemble : trois lignes à retard modulées à 0, 120 et 240 degrés ; moins de 1 Hz pour un chorus doux, 5 à 7 Hz pour l'ensemble de synthé typique ; profondeur minimale.",
+   "application": "Déduction pour le moteur : trois DelayNode modulés par LFO déphasés, réparties gauche/centre/droite, un seul exemplaire sur le bus des pads.",
+   "sources": [
+    "https://www.soundonsound.com/techniques/more-creative-synthesis-delays"
+   ],
+   "nature": "fait"
+  },
+  {
+   "sujet": "source sonore",
+   "regle": "Étager les octaves : trois scies à 0, -12 et -24 demi-tons pour un drone sombre ; ou sinus +2 oct à -12 dB, 0 oct à -11 dB, +1 oct à -8 dB, et une couche grave entrant en 15 s.",
+   "application": "Déduction pour le moteur : à 128 BPM, 15 s = exactement 8 mesures : faire entrer la couche d'octave sur une phrase entière.",
+   "sources": [
+    "https://musicradar.com/how-to/create-ambient-drone-dune-3",
+    "https://www.attackmagazine.com/technique/synth-secrets/crafting-ambient-techno-pads/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "source sonore",
+   "regle": "Les textures naturelles ou bruitées se superposent à un pad tonal, elles ne le remplacent pas : mer, carillons, bruit blanc sous des synthés répartis entre couches aiguës et couches graves. Dozzy pose un pad intervallique sur un enregistrement de mer.",
+   "application": "Déduction pour le moteur : bruit filtré en couche séparée, à niveau faible, avec sa propre courbe lente (vagues irrégulières), jamais avec l'enveloppe de l'accord.",
+   "sources": [
+    "https://musicradar.com/tuition/tech/insideinfo-shows-you-how-to-create-an-atmospheric-dnb-pad-601144",
+    "https://arturia.com/stories/donato-dozzy",
+    "https://modeaudio.com/magazine/ambient-5-production-essentials"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "effets et espace",
+   "regle": "Filtrer la réverbération elle-même : coupe-bas à 300-400 Hz en 6 ou 12 dB/oct ; délai limité entre 600 et 1200 Hz pour des répétitions qui s'éloignent.",
+   "application": "Déduction pour le moteur : passe-haut 350 Hz avant ou après le ConvolverNode ; boucle de délai avec passe-haut 600 Hz et passe-bas 1200 Hz.",
+   "sources": [
+    "https://www.soundonsound.com/techniques/sound-design-ambient-music",
+    "https://www.izotope.com/en/learn/5-tips-for-mixing-pads"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "effets et espace",
+   "regle": "Réverbération et délai prolongent chaque accord et l'étalent dans le suivant, mais une longue traîne rend les changements d'accord paresseux.",
+   "application": "Déduction pour le moteur : accord unique ou notes communes : traîne longue autorisée. Harmonie changeant toutes les 1 ou 2 mesures : traîne plus courte et envoi réduit.",
+   "sources": [
+    "https://blog.landr.com/synth-pads",
+    "https://www.soundonsound.com/techniques/creating-using-synth-pad-sounds"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "effets et espace",
+   "regle": "Le pad est l'élément qu'on peut élargir sans trop de risque, car sa perte partielle en mono importe peu ; mettre la couche sombre au centre et les couches claires sur les côtés.",
+   "application": "Déduction pour le moteur : corps mono ou étroit, couches d'air à gauche et à droite avec paramètres légèrement différents ; contrôler la somme mono.",
+   "sources": [
+    "https://www.soundonsound.com/techniques/creating-using-synth-pad-sounds",
+    "https://www.musicradar.com/how-to/how-to-create-an-ambient-synth-pad-from-scratch",
+    "https://www.ableton.com/en/blog/pad-it-out-10-ways-make-distinctive-pad-sounds/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "effets et espace",
+   "regle": "Sidechain techno franc : 6 à 12 dB, attaque 1-10 ms, relâchement 200-350 ms à 128 BPM, rouvert avant le kick suivant. Version multibande : 8-12 dB sous 200 Hz mais seulement 2-4 dB de 200 Hz à 2 kHz.",
+   "application": "Déduction pour le moteur : fond hypnotique : 2 à 4 dB ; house/trance à pompage voulu : 6 à 12 dB. Le temps dure 469 ms à 128 BPM : relâchement 250 ms environ.",
+   "sources": [
+    "https://www.gearnews.com/sidechain-compression-in-techno-workshop/",
+    "https://www.musicradar.com/tuition/tech/how-to-create-classic-pumping-sidechain-compression-624915",
+    "https://www.attackmagazine.com/technique/beat-dissected/basic-channel-style-dub-techno/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "harmonie par style",
+   "regle": "Techno : presque toujours mineur selon Attack ; privilégier les accords mineurs, les triades majeures pouvant sonner trop joyeuses.",
+   "application": "Déduction pour le moteur : remplacer le degré aléatoire par une table courte et pondérée par niche ; en techno : i seul, i-v, i-iv. « 99,9 % » dans la source est une formule, pas une mesure.",
+   "sources": [
+    "https://www.attackmagazine.com/technique/tutorials/the-theory-of-techno-pads-part-1"
+   ],
+   "nature": "avis"
+  },
+  {
+   "sujet": "harmonie par style",
+   "regle": "La tonalité EDM déborde le couple majeur/mineur : modes et configurations ambivalentes (corpus de plus de 2000 extraits). Elle peut se décrire par le rythme de changement tonal, la stabilité, le rapport hauteur/bruit et le nombre de flux de hauteurs.",
+   "application": "Déduction pour le moteur : faire de ces quatre attributs des paramètres de niche. Dans le moteur actuel, le rythme de changement est trop élevé et la stabilité trop faible pour les niches hypnotiques.",
+   "sources": [
+    "https://zenodo.org/records/1154586",
+    "https://eprints.qut.edu.au/14096/"
+   ],
+   "nature": "fait"
+  },
+  {
+   "sujet": "harmonie par style",
+   "regle": "Progressions de club attestées : i-III-VII-VI (Levels), i-VI-iv avec le iv tenu deux mesures (How Deep Is Your Love), i-VI-VII (The Only Way Is Up) ; pont techno : i, VI, iv, v.",
+   "application": "Déduction pour le moteur : tables pour trance, progressive et melodic techno. Ne pas les imposer au dub ni à l'hypnotique.",
+   "sources": [
+    "https://www.native-instruments.com/blogs/blog/edm-chord-progressions",
+    "https://sinee.de/en/magazine/musiktheorie-fuer-techno-akkorde-und-voicing-in-ableton-live-in-10-minuten"
+   ],
+   "nature": "fait"
+  },
+  {
+   "sujet": "harmonie par style",
+   "regle": "Psytrance et goa : mode phrygien, jeu entre degré 1 et b2, fondamentale martelée et tout le reste tournant autour, selon des praticiens du forum.",
+   "application": "Déduction pour le moteur : basse fixe sur 1 ; le pad effleure bII (par ex. F vers Gb au-dessus de F) sur 1 ou 2 mesures puis revient. bIImaj7 contient la fondamentale : note commune garantie.",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?p=7177239"
+   ],
+   "nature": "avis"
+  },
+  {
+   "sujet": "harmonie par style",
+   "regle": "Dub et Detroit : une même forme d'accord mineur transposée en bloc (mémoire d'accord), par ex. Cm-Gm-Fm-Gm-Abm-Bbm ; les emprunts hors gamme sont acceptés.",
+   "application": "Déduction pour le moteur : mode « planage » pour stabs et accords dub courts : même vecteur d'intervalles pour tous les accords, sans lissage des voix. À ne pas appliquer par défaut aux nappes longues.",
+   "sources": [
+    "https://www.musicradar.com/how-to/how-to-create-detroit-techno-style-fixed-interval-chords",
+    "https://www.attackmagazine.com/technique/tutorials/the-theory-of-techno-parallel-chord-stabs/",
+    "https://makingmusic.ableton.com/parallel-harmony",
+    "https://www.attackmagazine.com/technique/passing-notes/parallel-chords/"
+   ],
+   "nature": "fait"
+  },
+  {
+   "sujet": "harmonie par style",
+   "regle": "Dub techno : un seul accord peut porter le morceau si filtres, délais et timbre évoluent ; Groove La Chord tient surtout par l'ouverture et la fermeture du filtre et le balayage des médiums.",
+   "application": "Déduction pour le moteur : dub : un accord, zéro changement de fondamentale, 2 à 5 modulations lentes indépendantes.",
+   "sources": [
+    "https://www.ableton.com/en/blog/designing-dub-chords-in-ableton-live-with-el-chooppizza-hotline/",
+    "https://www.ableton.com/en/blog/aril-brikha-remaking-groove-la-chord-with-live-and-note",
+    "https://www.attackmagazine.com/features/my-studio/lars-huismann-my-studio/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "rythme harmonique",
+   "regle": "Durées publiées par accord : 1 mesure (liquid DnB), 2 mesures (melodic techno ; progression house Cm7-Gm7), 4 mesures (pad techno).",
+   "application": "Déduction pour le moteur : grille : hypnotique/dub 8 à illimité ; techno 4 ; melodic, trance, house 2 à 4 ; DnB 1 à 2 (tempo plus rapide). Changer sur 1, 2, 4 ou 8, en gardant la progression identique pendant au moins 2 phrases.",
+   "sources": [
+    "https://www.musicradar.com/how-to/how-to-create-uplifting-liquid-dnb-chords",
+    "https://blog.native-instruments.com/melodic-techno/",
+    "https://www.attackmagazine.com/technique/passing-notes/levelling-up-your-chord-stabs/",
+    "https://www.attackmagazine.com/technique/tutorials/the-theory-of-techno-pads-part-1"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "basse en pédale",
+   "regle": "La basse peut garder exactement la même boucle sous des accords changeants : Mommy What's a Record, basse fixe entendue comme G sous Cm7-Gm7-Am7 ; Raw Cuts #3, sub sur C sous Cmaj7, F#maj7 et Fmaj7.",
+   "application": "Déduction pour le moteur : option par défaut pour les niches de club : ne transposer que les voix hautes. La tension se résout quand l'accord de départ revient.",
+   "sources": [
+    "https://www.attackmagazine.com/?p=85698",
+    "https://www.attackmagazine.com/technique/passing-notes/parallel-chords/"
+   ],
+   "nature": "fait"
+  },
+  {
+   "sujet": "basse en pédale",
+   "regle": "Un drone est une note continue pendant toute une section, entendue comme fond ; une double pédale tient souvent fondamentale et quinte. La pédale ancre les accords et adoucit leurs enchaînements.",
+   "application": "Déduction pour le moteur : séparer deux objets : DRONE (1 ou 1+5, jamais redéclenché) et PAD (voix supérieures mobiles). Le quinte-fondamentale actuel appartient au premier.",
+   "sources": [
+    "https://www.mtosmt.org/issues/mto.25.31.4/mto.25.31.4.hudson_wang.html",
+    "https://musictheory.pugetsound.edu/mt21c/PedalPoint.html",
+    "https://en.audiofanzine.com/music-theory/editorial/articles/the-pedal-point-and-the-sus4-chord.html"
+   ],
+   "nature": "fait"
+  },
+  {
+   "sujet": "basse en pédale",
+   "regle": "Une pédale peut être en haut : une note aiguë commune change de rôle à chaque accord. Dans Heard from Telegraph Lines, un B reste au sommet de G, E et B.",
+   "application": "Déduction pour le moteur : verrouiller la note supérieure sur 1 ou 5 pendant 8 mesures et choisir les accords qui la contiennent ; ou inversement ne faire bouger qu'elle.",
+   "sources": [
+    "https://www.mtosmt.org/issues/mto.25.31.4/mto.25.31.4.hudson_wang.html",
+    "https://reverbmachine.com/blog/boards-of-canada-chord-theory-part-two/"
+   ],
+   "nature": "fait"
+  },
+  {
+   "sujet": "conduite des voix",
+   "regle": "Règles chiffrées : garder les notes communes dans la même voix, déplacer les autres par degré conjoint, aucune voix de plus d'une tierce ; seule la basse saute librement.",
+   "application": "Déduction pour le moteur : énumérer les renversements et minimiser la somme des |demi-tons| ; rejeter tout déplacement supérieur à 4, préférer 0 à 2 ; même nombre de voix pour chaque accord.",
+   "sources": [
+    "https://online.berklee.edu/takenote/voice-leading-paradigms-for-harmony-in-music-composition/",
+    "https://blog.native-instruments.com/voice-leading/",
+    "https://www.musicradar.com/news/smoother-chord-progressions-voice-leading"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "conduite des voix",
+   "regle": "De i à VI, une seule note bouge d'un demi-ton : F-Ab-C devient F-Ab-Db.",
+   "application": "Contrôle automatique : pour i-VI, deux voix doivent rester sans ré-attaque et une seule glisser de +1. i-iv et i-v gardent une note commune ; i-VII n'en garde aucune en triades, d'où l'intérêt d'ajouter 7 ou 9.",
+   "sources": [
+    "https://sinee.de/en/magazine/musiktheorie-fuer-techno-akkorde-und-voicing-in-ableton-live-in-10-minuten"
+   ],
+   "nature": "fait"
+  },
+  {
+   "sujet": "conduite des voix",
+   "regle": "Changer de registre seulement pendant un accord tenu ou au début d'une nouvelle phrase, pas au moment d'un enchaînement.",
+   "application": "Déduction pour le moteur : mémoriser les voix d'un cycle à l'autre ; n'autoriser un saut d'octave qu'à la frontière des 8 mesures.",
+   "sources": [
+    "https://online.berklee.edu/takenote/voice-leading-paradigms-for-harmony-in-music-composition/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "mouvement interne",
+   "regle": "La note la plus haute est entendue comme la mélodie : choisir les renversements pour qu'elle dessine une ligne, par ex. E-D-C descendant ; ajouter un G aigu à la 4e mesure d'un accord de Em.",
+   "application": "Déduction pour le moteur : composer d'abord la ligne supérieure (3 ou 4 notes sur 8 mesures, pas conjoints), puis compléter l'accord dessous.",
+   "sources": [
+    "https://www.attackmagazine.com/technique/passing-notes/passing-notes-deep-house-chords/",
+    "https://www.attackmagazine.com/technique/tutorials/the-theory-of-techno-pads-part-1",
+    "https://www.musicradar.com/how-to/how-to-create-uplifting-liquid-dnb-chords"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "mouvement interne",
+   "regle": "Suspension : même note préparée, gardée au changement (dissonance sur le temps), puis résolue par degré descendant ; types 9-8, 7-6, 4-3.",
+   "application": "Déduction pour le moteur : sur un accord tenu 4 mesures : retenir une voix au changement et la résoudre à la mesure 2 ou 3 de l'accord (4 vers b3, 9 vers 8). Une seule voix bouge, les autres tiennent.",
+   "sources": [
+    "https://musictheory.pugetsound.edu/mt21c/Suspension.html",
+    "https://intmus.github.io/inttheory18-19/06-intro-harmonic/b2-diafuncvoicelead.html"
+   ],
+   "nature": "fait"
+  },
+  {
+   "sujet": "mouvement interne",
+   "regle": "Mouvement contraire : dans Archangel, le haut monte C-D-Eb-Ab pendant que la basse descend Ab-G-F, ce qui donne tension et direction.",
+   "application": "Déduction pour le moteur : si la basse change, inverser le signe de la voix supérieure avec une forte probabilité ; si la basse est fixe, mouvement oblique.",
+   "sources": [
+    "https://www.attackmagazine.com/technique/passing-notes/contrary-motion/",
+    "https://online.berklee.edu/takenote/voice-leading-paradigms-for-harmony-in-music-composition/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "pad, mélodie et basse",
+   "regle": "Les pads écrits après coup qui doublent les accords ou la fondamentale sont ternes ; écrire le pad comme un contrepoint, avant le lead. Trille lent en croches pour réveiller une note tenue.",
+   "application": "Déduction pour le moteur : générer ligne de pad puis lead, en excluant les notes doublées sur le temps ; trille en croches rare (une fois par 8 ou 16 mesures), jamais en hypnotique.",
+   "sources": [
+    "https://www.goodreads.com/author_blog_posts/16924442-how-to-write-a-melody-for-synth-pads---add-layers-to-chord-progressions"
+   ],
+   "nature": "avis"
+  },
+  {
+   "sujet": "pad, mélodie et basse",
+   "regle": "Laisser des trous : mélodies courtes dans les intervalles entre accords, notes de basse placées hors des stabs en question-réponse ; contrepoint simple par la même ligne décalée d'une mesure.",
+   "application": "Déduction pour le moteur : budget : une seule couche tonale active par moment parmi lead, stab et ligne haute du pad ; quand le lead joue, le pad tient ; quand le lead se tait 1 ou 2 mesures, une voix du pad bouge.",
+   "sources": [
+    "https://www.attackmagazine.com/technique/passing-notes/levelling-up-your-chord-stabs/",
+    "https://www.attackmagazine.com/?p=85698",
+    "https://www.attackmagazine.com/technique/passing-notes/counterpoint/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "pad, mélodie et basse",
+   "regle": "Une petite collection (pentatonique, ou notes communes à tous les accords) permet au lead de rester juste quand l'harmonie se déplace : C, D, G, Bb conviennent à Cm et Gm.",
+   "application": "Déduction pour le moteur : calculer l'intersection des gammes des accords de la phrase et y limiter le lead des niches à harmonie mobile.",
+   "sources": [
+    "https://www.attackmagazine.com/technique/passing-notes/levelling-up-your-chord-stabs/",
+    "https://reverbmachine.com/blog/boards-of-canada-chord-theory-part-two/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "pad, mélodie et basse",
+   "regle": "Ajouter une seconde couche animée sous le pad (arpège ou pluck discret, LFO non synchronisé) si le pad paraît statique malgré son filtre.",
+   "application": "Déduction pour le moteur : arpège à très bas niveau tiré des notes du pad, modulé à une période non multiple de la mesure ; uniquement melodic/trance.",
+   "sources": [
+    "https://www.beatportal.com/articles/550082-developing-dramatic-layered-chord-progressions-in-ableton-with-vntm",
+    "https://www.musicradar.com/how-to/how-to-create-evolving-ambient-pads-with-oscillator-stacking",
+    "https://musicradar.com/how-to/create-ambient-drone-dune-3"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "erreurs et corrections",
+   "regle": "Erreur : oscillateur unique sans mouvement, qui sonne comme un orgue à transistors bon marché et lasse vite.",
+   "application": "Correction : au moins 2 oscillateurs désaccordés, dérive indépendante, filtre lent et chorus ; test : une note seule tenue 16 mesures doit rester écoutable.",
+   "sources": [
+    "https://www.soundonsound.com/techniques/synthesizing-strings-string-machines",
+    "https://www.musicradar.com/news/ambient-sound-design"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "erreurs et corrections",
+   "regle": "Erreur : tous les accords en position fondamentale, ce qui fait sauter toutes les voix ; le défaut vient plus souvent de la disposition que du choix des accords.",
+   "application": "Correction : renversements, notes communes, nombre de voix constant. Mesurer la somme des déplacements et la comparer à celle des positions fondamentales.",
+   "sources": [
+    "https://www.musicradar.com/news/smoother-chord-progressions-voice-leading",
+    "https://online.berklee.edu/takenote/voice-leading-paradigms-for-harmony-in-music-composition/",
+    "https://sinee.de/en/magazine/musiktheorie-fuer-techno-akkorde-und-voicing-in-ableton-live-in-10-minuten"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "erreurs et corrections",
+   "regle": "Erreur : trop de désaccord, trop de réverbération et modulation en anneau ou FM non accordée, qui diluent la hauteur, noient le mix ou heurtent l'accord.",
+   "application": "Correction : au plus 5 cents en fond de club, envoi réduit dans les passages denses, pas de réduction de bits sur l'accord.",
+   "sources": [
+    "https://www.soundonsound.com/techniques/creating-using-synth-pad-sounds",
+    "https://www.ableton.com/en/blog/pad-it-out-10-ways-make-distinctive-pad-sounds/",
+    "https://www.attackmagazine.com/technique/synth-secrets/detuned-pad/"
+   ],
+   "nature": "pratique"
+  }
+ ]
+}
