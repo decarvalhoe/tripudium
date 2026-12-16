@@ -163,6 +163,7 @@ Pendant la lecture, **Ripple** montre jusqu’à six voix récemment entendues, 
 | Faire chanter l’harmonie | `"0 1 2 3" follow` | Notes de l’accord, de la basse vers l’aigu |
 | Arpéger | `arp updown 16` | Ou des rangs, comme `arp "0 2 1 3"` |
 | Monter | `cut 300..4500/8:up` | Repart du bas au bout de huit mesures |
+| Tenir une note ou un accord | `pad "[0@8, 4@4 5@4]" slow 8 hold 1` | La note dure ce qui est écrit. [Guide de l’écriture mélodique](melodie.md#notes-tenues) |
 | Aérer | `mask "<x!7 ~>"` | Une mesure de silence sur huit |
 | Basse psytrance | `bass "[~ 0 0 0]*4" psy .9` | Trois notes courtes entre les kicks |
 | Grave techno | `rumble .6` | Une traîne respire sous le kick |

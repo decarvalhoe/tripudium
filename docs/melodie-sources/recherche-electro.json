@@ -1,0 +1,1276 @@
+{
+ "sources": [
+  {
+   "url": "https://www.attackmagazine.com/technique/passing-notes/ostinatos-and-acid-house-riffs/",
+   "titre": "Passing Notes: Ostinatos and acid house riffs",
+   "auteur": "Attack Magazine",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://learningmusic.ableton.com/make-melodies/ride.html",
+   "titre": "Learning Music: \"Ride\" (Robert Hood)",
+   "auteur": "Ableton",
+   "type": "analyse",
+   "acces": "lue"
+  },
+  {
+   "url": "https://learningmusic.ableton.com/make-melodies/ride-variations.html",
+   "titre": "\"Ride\" variations",
+   "auteur": "Ableton",
+   "type": "analyse",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/how-to/how-to-program-a-robin-hood-style-lead-synth-sound",
+   "titre": "How to program a Robert Hood-style lead synth sound",
+   "auteur": "MusicRadar / Computer Music",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://daily.redbullmusicacademy.com/2019/05/robert-hood-minimal-nation-track-by-track/",
+   "titre": "Robert Hood: Minimal Nation, track by track",
+   "auteur": "Red Bull Music Academy Daily",
+   "type": "interview",
+   "acces": "lue"
+  },
+  {
+   "url": "https://daily.redbullmusicacademy.com/2014/03/robert-hood-interview/",
+   "titre": "Robert Hood interview",
+   "auteur": "Red Bull Music Academy Daily",
+   "type": "interview",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.redbullmusicacademy.com/lectures/robert-hood/",
+   "titre": "Robert Hood lecture",
+   "auteur": "Red Bull Music Academy",
+   "type": "interview",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.redbullmusicacademy.com/lectures/jeff-mills-lecture/",
+   "titre": "Jeff Mills lecture",
+   "auteur": "Red Bull Music Academy",
+   "type": "interview",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/tuition/tech/9-ways-to-make-better-techno-619005",
+   "titre": "9 ways to make better techno",
+   "auteur": "MusicRadar / Computer Music",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/music-tech/record-everything-all-the-time-and-keep-it-all-8-pro-techno-producers-explain-how-they-create-their-tracks",
+   "titre": "8 pro techno producers explain how they create their tracks",
+   "auteur": "MusicRadar / Computer Music",
+   "type": "interview",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/tuition/tech/33-classic-techno-creation-tips-154667",
+   "titre": "33 classic techno creation tips",
+   "auteur": "MusicRadar / Computer Music",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/how-to/old-school-techno-lead",
+   "titre": "Old-school techno lead",
+   "auteur": "MusicRadar / Computer Music",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/news/producers-guide-arps-riffs-sequences",
+   "titre": "The producer's guide to arps, riffs and sequences",
+   "auteur": "MusicRadar / Computer Music",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/how-to/16-quick-fire-ways-to-come-up-with-a-hook",
+   "titre": "16 quick-fire ways to come up with a hook",
+   "auteur": "MusicRadar / Computer Music",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://nichanank-site.pages.dev/synth/session-25/",
+   "titre": "Synth session 25",
+   "auteur": "Nichanan Kesonpat",
+   "type": "carnet de pratique",
+   "acces": "lue"
+  },
+  {
+   "url": "https://noiseengineering.us/blogs/loquelic-literitas-the-blog/guest-post-joey-blush-on-making-living-breathing-techno/",
+   "titre": "Joey Blush on making living, breathing techno",
+   "auteur": "Noise Engineering / Joey Blush",
+   "type": "article invite",
+   "acces": "lue"
+  },
+  {
+   "url": "https://noiseengineering.us/blogs/loquelic-literitas-the-blog/building-systems-techno-part-2/",
+   "titre": "Building systems: techno, part 2",
+   "auteur": "Noise Engineering",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://noiseengineering.us/blogs/loquelic-literitas-the-blog/gamut-repetitor-acid-basslines/",
+   "titre": "Gamut Repetitor: acid basslines",
+   "auteur": "Noise Engineering",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.elektronauts.com/t/simple-tips-in-techno-structure/151609",
+   "titre": "Simple tips in techno structure",
+   "auteur": "membres Elektronauts",
+   "type": "forum",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.elektronauts.com/t/share-you-advice-on-composing-mixing-techno-here/28674",
+   "titre": "Share your advice on composing/mixing techno",
+   "auteur": "membres Elektronauts",
+   "type": "forum",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.elektronauts.com/t/writing-better-melodies-and-harmonies-on-elektron-machines/139474",
+   "titre": "Writing better melodies and harmonies on Elektron machines",
+   "auteur": "membres Elektronauts",
+   "type": "forum",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.elektronauts.com/t/whats-the-sequencing-theory-in-idm/173927",
+   "titre": "What's the sequencing theory in IDM",
+   "auteur": "membres Elektronauts",
+   "type": "forum",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.elektronauts.com/t/the-art-of-production-rrose/123944",
+   "titre": "The Art of Production: Rrose (extraits de Resident Advisor cites en forum)",
+   "auteur": "membres Elektronauts citant RA",
+   "type": "forum",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://djmag.com/cue-rrose-interview-eaux-sutekh",
+   "titre": "On Cue: Rrose",
+   "auteur": "DJ Mag",
+   "type": "interview",
+   "acces": "lue"
+  },
+  {
+   "url": "https://itsdelayed.com/delayed-blog/artist-of-the-moment-luigi-tozzi",
+   "titre": "Artist of the moment: Luigi Tozzi",
+   "auteur": "Delayed",
+   "type": "interview",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.arturia.com/de/stories/donato-dozzy",
+   "titre": "Donato Dozzy",
+   "auteur": "Arturia",
+   "type": "interview",
+   "acces": "lue"
+  },
+  {
+   "url": "https://crackmagazine.net/article/profiles/batu-donato-dozzy-cover-story-interview/",
+   "titre": "Batu & Donato Dozzy",
+   "auteur": "Crack Magazine",
+   "type": "interview",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://www.soundonsound.com/people/generations-part2-surgeon",
+   "titre": "Generations part 2: Surgeon",
+   "auteur": "Sound On Sound",
+   "type": "interview",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/synth-secrets/undulating-modular-bass-in-the-style-of-blawans-993-using-wavetable/",
+   "titre": "Undulating modular bass in the style of Blawan",
+   "auteur": "Attack Magazine",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/the-breakdown/gesaffelstein-viol/",
+   "titre": "The Breakdown: Gesaffelstein, Viol",
+   "auteur": "Attack Magazine",
+   "type": "analyse",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/passing-notes/polyrhythms/",
+   "titre": "Passing Notes: Polyrhythms",
+   "auteur": "Attack Magazine",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/tutorials/nils-frahm-style-polyrhythmic-arps/",
+   "titre": "Nils Frahm-style polyrhythmic arps",
+   "auteur": "Attack Magazine",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/deconstructed/ame-rej/",
+   "titre": "Deconstructed: Ame, Rej",
+   "auteur": "Attack Magazine",
+   "type": "analyse",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/beat-dissected/ethereal-techno/",
+   "titre": "Beat Dissected: Ethereal Techno",
+   "auteur": "Attack Magazine",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.soundonsound.com/techniques/intersecting-sequences",
+   "titre": "Intersecting sequences",
+   "auteur": "Sound On Sound",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://makingmusic.ableton.com/creating-melodies-1-contour",
+   "titre": "Creating Melodies 1: Contour",
+   "auteur": "Dennis DeSantis (Ableton)",
+   "type": "livre",
+   "acces": "lue"
+  },
+  {
+   "url": "https://makingmusic.ableton.com/asynchronous-or-polyrhythmic-loops",
+   "titre": "Asynchronous or Polyrhythmic Loops",
+   "auteur": "Dennis DeSantis (Ableton)",
+   "type": "livre",
+   "acces": "lue"
+  },
+  {
+   "url": "https://makingmusic.ableton.com/creating-variation-2-mutation-over-generations",
+   "titre": "Creating Variation 2: Mutation Over Generations",
+   "auteur": "Dennis DeSantis (Ableton)",
+   "type": "livre",
+   "acces": "lue"
+  },
+  {
+   "url": "https://makingmusic.ableton.com/dramatic-arc",
+   "titre": "Dramatic Arc",
+   "auteur": "Dennis DeSantis (Ableton)",
+   "type": "livre",
+   "acces": "lue"
+  },
+  {
+   "url": "https://makingmusic.ableton.com/linear-rhythm-in-melodies",
+   "titre": "Linear Rhythm in Melodies",
+   "auteur": "Dennis DeSantis (Ableton)",
+   "type": "livre",
+   "acces": "lue"
+  },
+  {
+   "url": "https://makingmusic.ableton.com/parallel-harmony",
+   "titre": "Parallel Harmony",
+   "auteur": "Dennis DeSantis (Ableton)",
+   "type": "livre",
+   "acces": "lue"
+  },
+  {
+   "url": "https://makingmusic.ableton.com/unique-events",
+   "titre": "Unique Events",
+   "auteur": "Dennis DeSantis (Ableton)",
+   "type": "livre",
+   "acces": "lue"
+  },
+  {
+   "url": "https://makingmusic.ableton.com/humanizing-with-automation-envelopes",
+   "titre": "Humanizing with Automation Envelopes",
+   "auteur": "Dennis DeSantis (Ableton)",
+   "type": "livre",
+   "acces": "lue"
+  },
+  {
+   "url": "https://makingmusic.ableton.com/fuzzy-boundaries",
+   "titre": "Fuzzy Boundaries",
+   "auteur": "Dennis DeSantis (Ableton)",
+   "type": "livre",
+   "acces": "lue"
+  },
+  {
+   "url": "https://reverbmachine.com/blog/deconstructing-brian-enos-discreet-music/",
+   "titre": "Deconstructing Brian Eno's Discreet Music",
+   "auteur": "Reverb Machine",
+   "type": "analyse",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.edmprod.com/how-to-make-melodic-techno/",
+   "titre": "How to make melodic techno",
+   "auteur": "EDMProd",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.edmprod.com/advanced-melodies-chord-tones-motifs/",
+   "titre": "Advanced melodies: chord tones, motifs",
+   "auteur": "EDMProd",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.edmprod.com/ultimate-melody-guide/",
+   "titre": "The ultimate melody guide",
+   "auteur": "EDMProd",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.edmprod.com/how-to-make-drum-and-bass/",
+   "titre": "How to make drum & bass",
+   "auteur": "EDMProd",
+   "type": "tutoriel",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://www.beatportal.com/articles/899368-step-by-step-guide-to-creating-a-melodic-house-techno-track-anyma-miss-monique-artbat-stephan-bodzin",
+   "titre": "Step-by-step guide to creating a melodic house & techno track",
+   "auteur": "Beatportal",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.kvraudio.com/forum/viewtopic.php?p=7857725",
+   "titre": "Fil KVR sur les arpeges et leads melodic techno",
+   "auteur": "membres KVR",
+   "type": "forum",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.myloops.net/how-to-make-a-big-trance-arp-lead",
+   "titre": "How to make a big trance arp lead",
+   "auteur": "Myloops",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/news/music-theory-deadmau5-floating-points-frankie-knuckles",
+   "titre": "Music theory: Deadmau5, Floating Points, Frankie Knuckles",
+   "auteur": "MusicRadar / Computer Music",
+   "type": "analyse",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.kvraudio.com/forum/viewtopic.php?p=7177239",
+   "titre": "Fil KVR sur les melodies psytrance/goa",
+   "auteur": "membres KVR",
+   "type": "forum",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.kvraudio.com/forum/viewtopic.php?p=3019808",
+   "titre": "Help me with goa melodies",
+   "auteur": "membres KVR",
+   "type": "forum",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.kvraudio.com/forum/viewtopic.php?p=3019882",
+   "titre": "Help me with goa melodies, page 2",
+   "auteur": "membres KVR",
+   "type": "forum",
+   "acces": "lue"
+  },
+  {
+   "url": "https://splice.com/blog/how-to-develop-a-melody/",
+   "titre": "How to develop a melody",
+   "auteur": "Splice",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.hooktheory.com/blog/how-to-write-a-chord-progression-in-3-levels-of-complexity/",
+   "titre": "How to write a chord progression in 3 levels of complexity",
+   "auteur": "Hooktheory",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/passing-notes/dance-music-melody-composition-techniques-volume-1/",
+   "titre": "Dance music melody composition techniques, vol. 1",
+   "auteur": "Attack Magazine",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://liveschool.net/blog/in-the-box-writing-strong-melodies-and-hooks-with-elizabeth-rose/",
+   "titre": "Writing strong melodies and hooks with Elizabeth Rose",
+   "auteur": "Liveschool",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/how-to/10-ways-to-write-better-melodies-and-harmonies-in-your-daw",
+   "titre": "10 ways to write better melodies and harmonies in your DAW",
+   "auteur": "MusicRadar / Computer Music",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/tuition/tech/how-to-write-and-program-a-melody-580767",
+   "titre": "How to write and program a melody",
+   "auteur": "MusicRadar / Computer Music",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://groove.de/2017/08/24/feel-my-bicep-interview-ninja-tune/3/",
+   "titre": "Bicep: Learning In Public",
+   "auteur": "Groove",
+   "type": "interview",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/tutorials/the-theory-of-techno-parallel-chord-stabs/",
+   "titre": "The theory of techno: parallel chord stabs",
+   "auteur": "Attack Magazine",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/passing-notes/levelling-up-your-chord-stabs/",
+   "titre": "Levelling up your chord stabs",
+   "auteur": "Attack Magazine",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/beat-dissected/basic-channel-style-dub-techno/",
+   "titre": "Basic Channel-style dub techno",
+   "auteur": "Attack Magazine",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/how-to/how-to-create-detroit-techno-style-fixed-interval-chords",
+   "titre": "Detroit techno-style fixed-interval chords",
+   "auteur": "MusicRadar / Computer Music",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/the-breakdown/julio-bashmore-au-seve/",
+   "titre": "The Breakdown: Julio Bashmore, Au Seve",
+   "auteur": "Attack Magazine",
+   "type": "analyse",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/how-to/uk-garage-tutorial",
+   "titre": "UK garage tutorial",
+   "auteur": "MusicRadar / Computer Music",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.reasonstudios.com/news/post/how-to-make-uk-garage",
+   "titre": "How to make UK garage",
+   "auteur": "Reason Studios",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://samplefocus.com/blog/how-to-produce-different-dnb-subgenres/",
+   "titre": "How to produce different DnB subgenres",
+   "auteur": "Sample Focus",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/how-to/how-to-compose-a-dark-neurofunk-dnb-intro",
+   "titre": "How to compose a dark neurofunk DnB intro",
+   "auteur": "MusicRadar / Computer Music",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://splice.com/blog/how-to-make-basslines/",
+   "titre": "How to make basslines",
+   "auteur": "Splice",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.kvraudio.com/forum/viewtopic.php?p=8529492",
+   "titre": "Fil KVR sur la progressive house",
+   "auteur": "membres KVR",
+   "type": "forum",
+   "acces": "lue"
+  },
+  {
+   "url": "https://articles.roland.com/mastering-the-tb-303-sequencer-in-roland-cloud/",
+   "titre": "Mastering the TB-303 sequencer in Roland Cloud",
+   "auteur": "Roland",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://articles.roland.com/beyond-acid-pushing-the-tb-303-into-new-sonic-territory/",
+   "titre": "Beyond acid",
+   "auteur": "Roland",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/news/producers-guide-to-the-roland-tb-303-and-clones",
+   "titre": "The producer's guide to the Roland TB-303 and clones",
+   "auteur": "MusicRadar / Computer Music",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/tuition/tech/how-to-make-a-303-style-acid-bassline-in-ableton-live-218788",
+   "titre": "303-style acid bassline in Ableton Live",
+   "auteur": "MusicRadar / Computer Music",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.kvraudio.com/forum/viewtopic.php?p=8834809",
+   "titre": "Fil KVR Open303 (generation de motifs acid)",
+   "auteur": "membres KVR",
+   "type": "forum",
+   "acces": "lue"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/vitling/acid-banger/main/src/pattern.ts",
+   "titre": "The Endless Acid Banger: pattern.ts",
+   "auteur": "David Whiting",
+   "type": "code source",
+   "acces": "lue"
+  },
+  {
+   "url": "https://tnn1t1s.github.io/day-303/about.html",
+   "titre": "DP-303 (notes ; agregats calcules sur le catalogue de l application du meme site)",
+   "auteur": "tnn1t1s",
+   "type": "application et notes",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/1FE37195243684AD6B6912FAE99E99E0/S1355771822000164a.pdf/acid_patterns_how_people_are_sharing_a_visual_notation_system_for_the_roland_tb303_to_create_and_recreate_acid_house_music.pdf",
+   "titre": "Acid Patterns: notation for the Roland TB-303",
+   "auteur": "Organised Sound (Cambridge)",
+   "type": "article academique",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://www.musicradar.com/tuition/tech/how-to-tune-electronic-beats-to-fit-a-tracks-key-643622",
+   "titre": "How to tune electronic beats to fit a track's key",
+   "auteur": "MusicRadar / Computer Music",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/tutorials/how-to-tune-kick-snare-tom-drum-samples/2/",
+   "titre": "How to tune kick, snare and tom samples (p. 2)",
+   "auteur": "Attack Magazine",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/beat-dissected/rolling-techno/",
+   "titre": "Beat Dissected: Rolling Techno",
+   "auteur": "Attack Magazine",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/how-to/how-to-turn-drum-machine-toms-into-minimal-percussion",
+   "titre": "Turn drum machine toms into minimal percussion",
+   "auteur": "MusicRadar / Computer Music",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/how-to/how-to-integrate-tom-toms-into-a-house-style-beat",
+   "titre": "Integrate tom toms into a house-style beat",
+   "auteur": "MusicRadar / Computer Music",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.soundbridge.io/how-to-build-driving-tom-rhythms-in-afro-house",
+   "titre": "Driving tom rhythms in afro house",
+   "auteur": "SoundBridge",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/tuition/tech/6-creative-808-and-909-tuning-tips-632866",
+   "titre": "6 creative 808 and 909 tuning tips",
+   "auteur": "MusicRadar / Computer Music",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/tuition/tech/how-to-program-a-basic-latin-rhythm-with-congas-and-bongos-634917",
+   "titre": "Basic Latin rhythm with congas and bongos",
+   "auteur": "MusicRadar / Computer Music",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/beat-dissected/bossa-nova-vibes/",
+   "titre": "Beat Dissected: Bossa Nova Vibes",
+   "auteur": "Attack Magazine",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/tutorials/the-theory-of-techno-pads-part-1/",
+   "titre": "The theory of techno pads (part 1)",
+   "auteur": "Attack Magazine",
+   "type": "tutoriel",
+   "acces": "lue"
+  },
+  {
+   "url": "https://minerva-access.unimelb.edu.au/server/api/core/bitstreams/5144f846-40b3-5d70-95e2-3385f7a96b5b/content",
+   "titre": "Cell-based repetition and development in techno music (these, chapitres 1, 2, 3 et 5 lus en partie)",
+   "auteur": "Tristan Courtney, University of Melbourne",
+   "type": "recherche-creation",
+   "acces": "partielle"
+  }
+ ],
+ "principes": [
+  {
+   "sujet": "techno hypnotique",
+   "regle": "Un motif techno tient avec 1 a 3 hauteurs : la fondamentale, une octave ou une quinte de temps en temps. Beaucoup de mouvement s'entend comme du hasard.",
+   "application": "Plafonner le pool a 2 ou 3 classes de hauteur par motif (hypnotique, minimal, dub, peak). Ponderation de depart proposee : 1 a 60-70 %, 5 ou octave 20-30 %, une seule couleur (b7, b2 ou b3) 10 %.",
+   "sources": [
+    "https://nichanank-site.pages.dev/synth/session-25/",
+    "https://www.attackmagazine.com/technique/passing-notes/ostinatos-and-acid-house-riffs/",
+    "https://www.elektronauts.com/t/writing-better-melodies-and-harmonies-on-elektron-machines/139474"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "techno hypnotique",
+   "regle": "Un ostinato sans tierce (1 et 5, ou 1 et b7) reste valable sur plusieurs accords : le riff 1-5 de Can You Feel It convient a Am7, Fmaj7 et Em7 ; le riff acid d'Attack n'utilise que A et G sur Am7-Em7-Fmaj7-Dm7.",
+   "application": "Garder le riff fixe quand l'harmonie bouge et n'autoriser la tierce que si l'accord est stable pendant la phrase.",
+   "sources": [
+    "https://www.attackmagazine.com/technique/passing-notes/ostinatos-and-acid-house-riffs/"
+   ],
+   "nature": "fait"
+  },
+  {
+   "sujet": "techno hypnotique",
+   "regle": "Le motif est ecrit une fois et conserve : dans Ride, un seul motif traverse le morceau et seul le timbre change. Dans une these de recherche-creation, presque toutes les pistes gardent une cellule unique (4 exceptions signalees sur 70 minutes).",
+   "application": "Tirer le motif une fois par morceau (ou par section de 32-64 mesures), le verrouiller par graine, et interdire tout nouveau tirage a la mesure ou a la phrase.",
+   "sources": [
+    "https://learningmusic.ableton.com/make-melodies/ride.html",
+    "https://minerva-access.unimelb.edu.au/server/api/core/bitstreams/5144f846-40b3-5d70-95e2-3385f7a96b5b/content",
+    "https://daily.redbullmusicacademy.com/2019/05/robert-hood-minimal-nation-track-by-track/"
+   ],
+   "nature": "fait"
+  },
+  {
+   "sujet": "techno hypnotique",
+   "regle": "L'oreille scinde un motif a grand ambitus en deux voix : l'aigu devient melodie, le grave devient basse.",
+   "application": "Construire le motif comme deux couches imbriquees : notes graves sur la fondamentale, 2-3 notes a +12 ou +24 formant leur propre rythme. Eviter les registres intermediaires.",
+   "sources": [
+    "https://learningmusic.ableton.com/make-melodies/ride.html",
+    "https://learningmusic.ableton.com/make-melodies/ride-variations.html",
+    "https://www.musicradar.com/how-to/how-to-program-a-robin-hood-style-lead-synth-sound"
+   ],
+   "nature": "fait"
+  },
+  {
+   "sujet": "techno hypnotique",
+   "regle": "Les silences comptent autant que les notes, et les motifs de Hood tiennent souvent dans une seule mesure.",
+   "application": "Boucle d'une mesure, 3 a 7 attaques sur 16 (fourchette proposee), au moins un trou de 3 pas consecutifs.",
+   "sources": [
+    "https://daily.redbullmusicacademy.com/2019/05/robert-hood-minimal-nation-track-by-track/",
+    "https://www.redbullmusicacademy.com/lectures/robert-hood/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "techno hypnotique",
+   "regle": "Repeter sans changement detend l'auditeur et cree l'effet : Mills rapporte qu'un locked groove identique fait reagir la salle en 2 min 30 a 3 min.",
+   "application": "Prevoir pour Detroit/hypnotique un mode ou les notes ne changent jamais ; l'evolution passe par le mix, le filtre et les entrees/sorties.",
+   "sources": [
+    "https://www.redbullmusicacademy.com/lectures/jeff-mills-lecture/"
+   ],
+   "nature": "avis"
+  },
+  {
+   "sujet": "techno hypnotique",
+   "regle": "Le morceau progresse par la transformation lente de composants simples, pas par l'ajout de notes.",
+   "application": "Sur 16-64 mesures, faire deriver 2 ou 3 parametres (coupure, decay, index FM, envoi delay) selon des rampes ; hauteurs et rythme figes.",
+   "sources": [
+    "https://www.elektronauts.com/t/the-art-of-production-rrose/123944",
+    "https://djmag.com/cue-rrose-interview-eaux-sutekh",
+    "https://minerva-access.unimelb.edu.au/server/api/core/bitstreams/5144f846-40b3-5d70-95e2-3385f7a96b5b/content",
+    "https://www.arturia.com/de/stories/donato-dozzy",
+    "https://makingmusic.ableton.com/dramatic-arc"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "evolution",
+   "regle": "Des LFO sinus lents et non synchronises, majoritairement de 0,02 a 0,09 Hz (periode de 50 a 11 s), donnent un changement percu comme graduel ; trop de modulation donne une impression de hasard.",
+   "application": "Affecter 2 a 4 sinus de 0,035, 0,05, 0,06 et 0,07 Hz a coupure, index FM, decay et envoi. Pas de bruit ni de triangle pour ces derives.",
+   "sources": [
+    "https://minerva-access.unimelb.edu.au/server/api/core/bitstreams/5144f846-40b3-5d70-95e2-3385f7a96b5b/content"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "evolution",
+   "regle": "Un changement audible environ toutes les 15 s suffit (soit 8 mesures a 128 BPM) ; trop de changements simultanes detruisent l'hypnose.",
+   "application": "A chaque frontiere de 8 mesures, au plus UN evenement melodique : muter une note, ouvrir l'octave, changer le decay. Jamais deux voix a la fois.",
+   "sources": [
+    "https://www.elektronauts.com/t/simple-tips-in-techno-structure/151609",
+    "https://www.elektronauts.com/t/share-you-advice-on-composing-mixing-techno-here/28674"
+   ],
+   "nature": "avis"
+  },
+  {
+   "sujet": "evolution",
+   "regle": "Varier par mutation cumulative : une modification significative par generation, environ 8 generations, sans revenir en arriere.",
+   "application": "Operateurs autorises : deplacer une note d'un pas, supprimer, ajouter, transposer d'une octave, permuter l'accent. Une mutation toutes les 8 ou 16 mesures a partir du motif precedent, jamais d'un nouveau tirage.",
+   "sources": [
+    "https://makingmusic.ableton.com/creating-variation-2-mutation-over-generations",
+    "https://articles.roland.com/mastering-the-tb-303-sequencer-in-roland-cloud/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "evolution",
+   "regle": "Activer et couper les notes d'une cellule fixe fait evoluer un motif sans changer son identite.",
+   "application": "Ecrire une cellule complete de 6 notes sur 2 mesures, en reveler 2 puis 3 puis 6 au fil des sections. Les notes revelees ont toujours la meme place et la meme hauteur.",
+   "sources": [
+    "https://minerva-access.unimelb.edu.au/server/api/core/bitstreams/5144f846-40b3-5d70-95e2-3385f7a96b5b/content",
+    "https://www.attackmagazine.com/technique/tutorials/the-theory-of-techno-parallel-chord-stabs/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "evolution",
+   "regle": "Les frontieres de section peuvent etre brouillees par une anticipation ou un prolongement, et un evenement unique marque la memoire s'il reste rare.",
+   "application": "Laisser entrer le motif 1 a 2 temps avant la section une fois sur quatre ; reserver un seul evenement non repete par section de 32 mesures.",
+   "sources": [
+    "https://makingmusic.ableton.com/fuzzy-boundaries",
+    "https://makingmusic.ableton.com/unique-events"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "polymetrie",
+   "regle": "Le rapport 1:1,5 (boucles de 3, 6 ou 12 doubles-croches contre 4/4) est le plus employe et le plus reussi dans la these ; les rapports a nombres premiers y sont juges souvent trop abstraits.",
+   "application": "Par defaut : boucle de 3, 6 ou 12 pas. Reserver 5 et 7 a une seule voix discrete (ping, FM).",
+   "sources": [
+    "https://minerva-access.unimelb.edu.au/server/api/core/bitstreams/5144f846-40b3-5d70-95e2-3385f7a96b5b/content"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "polymetrie",
+   "regle": "Realignement avec la mesure : 3 pas = 3 mesures, 5 = 5, 7 = 7, 13 = 13. Avec une phrase de 8 mesures, 3 pas ne retombe sur le debut de phrase qu'apres 24 mesures ; 16:5:3 demande 15 mesures et 120 mesures en phrase de 8.",
+   "application": "Calculer ppcm(longueur, 128) pas. Au-dela de 24 mesures, reinitialiser la boucle au debut de phrase (toutes les 8 ou 16 mesures) afin que le debut de phrase reste audible.",
+   "sources": [
+    "https://minerva-access.unimelb.edu.au/server/api/core/bitstreams/5144f846-40b3-5d70-95e2-3385f7a96b5b/content",
+    "https://tnn1t1s.github.io/day-303/about.html",
+    "https://makingmusic.ableton.com/asynchronous-or-polyrhythmic-loops"
+   ],
+   "nature": "fait"
+  },
+  {
+   "sujet": "polymetrie",
+   "regle": "Une seule boucle impaire suffit contre des elements standards ; on peut forcer son realignement.",
+   "application": "Maximum une voix melodique polymetrique a la fois ; kick, basse et stab restent en 16 pas.",
+   "sources": [
+    "https://makingmusic.ableton.com/asynchronous-or-polyrhythmic-loops",
+    "https://www.attackmagazine.com/technique/passing-notes/polyrhythms/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "polymetrie",
+   "regle": "Viol place la basse tous les 3 pas contre le 4/4, sauf la premiere et la derniere note, qui reancrent la phrase.",
+   "application": "Groupement 3+3+3+3+4 sur 16 pas (attaques proposees 1, 4, 7, 10, 13) : sensation de 3 contre 4, retour garanti sur le 1.",
+   "sources": [
+    "https://www.attackmagazine.com/technique/the-breakdown/gesaffelstein-viol/"
+   ],
+   "nature": "fait"
+  },
+  {
+   "sujet": "polymetrie",
+   "regle": "La polymetrie peut porter sur le timbre et non sur les notes : longueur d'enveloppe de filtre ou d'accent differente de celle du motif.",
+   "application": "Garder les notes en 16 pas et faire boucler coupure ou accent sur 3, 5 ou 6 pas. C'est la facon la plus sure de rendre vivant un motif d'une note.",
+   "sources": [
+    "https://makingmusic.ableton.com/asynchronous-or-polyrhythmic-loops",
+    "https://minerva-access.unimelb.edu.au/server/api/core/bitstreams/5144f846-40b3-5d70-95e2-3385f7a96b5b/content",
+    "https://www.kvraudio.com/forum/viewtopic.php?p=3019882",
+    "https://www.attackmagazine.com/technique/synth-secrets/undulating-modular-bass-in-the-style-of-blawans-993-using-wavetable/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "polymetrie",
+   "regle": "Dans un arpege polymetrique, chaque hauteur est une note de l'accord avec sa propre longueur : +3 en 9 pas, +10 en 10, +14 en 7, les autres en 8 ; une voix n'apparait que pendant une partie du cycle.",
+   "application": "Pour les boucles FM : un canal = une note d'accord fixe, 1 attaque par cycle. L'harmonie ne peut alors jamais sonner faux, quel que soit le decalage.",
+   "sources": [
+    "https://www.attackmagazine.com/technique/tutorials/nils-frahm-style-polyrhythmic-arps/",
+    "https://www.soundonsound.com/techniques/intersecting-sequences"
+   ],
+   "nature": "fait"
+  },
+  {
+   "sujet": "rythme",
+   "regle": "Ecrire le rythme d'abord, sur une seule note, puis deplacer quelques notes seulement.",
+   "application": "Separer deux tirages : (1) masque rythmique choisi dans une bibliotheque de cellules, (2) hauteurs. Partir de tout sur 1 et ne deplacer que 1 a 3 attaques.",
+   "sources": [
+    "https://www.musicradar.com/how-to/16-quick-fire-ways-to-come-up-with-a-hook",
+    "https://www.musicradar.com/how-to/10-ways-to-write-better-melodies-and-harmonies-in-your-daw",
+    "https://www.elektronauts.com/t/writing-better-melodies-and-harmonies-on-elektron-machines/139474"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "rythme",
+   "regle": "Limiter une melodie a 2 ou 3 cellules rythmiques differentes.",
+   "application": "Definir une cellule A d'une demi-mesure ou d'une mesure, et une cellule B ; phrase = A A A B ou A B A B'.",
+   "sources": [
+    "https://www.edmprod.com/advanced-melodies-chord-tones-motifs/",
+    "https://www.edmprod.com/ultimate-melody-guide/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "rythme",
+   "regle": "Des notes tres courtes font ressortir le rythme ; une note allongee, souvent la derniere, cree le contraste.",
+   "application": "Porte de 25-40 % du pas pour toutes les notes, une seule a 150-300 % en fin de cellule (valeurs proposees).",
+   "sources": [
+    "https://www.musicradar.com/news/producers-guide-arps-riffs-sequences",
+    "https://www.musicradar.com/how-to/16-quick-fire-ways-to-come-up-with-a-hook"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "rythme",
+   "regle": "Accentuer une piste separee, peu dense : tension de base d'environ 6 V contre 9-10 V pour un accent, soit un rapport d'environ 0,6-0,67.",
+   "application": "Velocite de base 0,62, accent 1,0. Relier la velocite a la coupure et a l'index FM, pas seulement au volume. Le motif d'accents est fixe.",
+   "sources": [
+    "https://nichanank-site.pages.dev/synth/session-25/",
+    "https://www.attackmagazine.com/technique/synth-secrets/undulating-modular-bass-in-the-style-of-blawans-993-using-wavetable/",
+    "https://www.kvraudio.com/forum/viewtopic.php?p=3019882"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "rythme",
+   "regle": "Un delay synchronise ajoute des notes : utiliser peu de notes et une seule subdivision pour que les echos tombent sur la grille.",
+   "application": "Si l'envoi delay (3/16 ou 6/16) depasse un seuil, reduire la densite du motif d'environ moitie et interdire les triolets.",
+   "sources": [
+    "https://minerva-access.unimelb.edu.au/server/api/core/bitstreams/5144f846-40b3-5d70-95e2-3385f7a96b5b/content",
+    "https://www.musicradar.com/tuition/tech/33-classic-techno-creation-tips-154667",
+    "https://www.soundonsound.com/people/generations-part2-surgeon",
+    "https://www.attackmagazine.com/technique/tutorials/nils-frahm-style-polyrhythmic-arps/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "melodie et motif",
+   "regle": "Notes de l'accord sur les temps forts et aux changements d'accord ; notes etrangeres sur les temps faibles, resolues vite par degre conjoint.",
+   "application": "Pas 1, 5, 9, 13 : 1, b3, 5 ou b7 de l'accord courant. Hors accord : seulement pas pairs, duree max 2 pas, suivie d'une note d'accord a 1 ou 2 demi-tons.",
+   "sources": [
+    "https://www.edmprod.com/advanced-melodies-chord-tones-motifs/",
+    "https://www.musicradar.com/tuition/tech/how-to-write-and-program-a-melody-580767",
+    "https://www.hooktheory.com/blog/how-to-write-a-chord-progression-in-3-levels-of-complexity/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "melodie et motif",
+   "regle": "60 a 80 % de mouvements conjoints, sauts rares ; apres un saut, repartir par degre en sens contraire.",
+   "application": "Pour melodic techno, trance, progressive et liquid : marche ponderee avec 70 % de pas, et regle de compensation apres tout intervalle superieur a une quarte. Ne pas l'appliquer aux riffs techno de 2 notes.",
+   "sources": [
+    "https://www.edmprod.com/advanced-melodies-chord-tones-motifs/",
+    "https://makingmusic.ableton.com/creating-melodies-1-contour"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "melodie et motif",
+   "regle": "Un contour a une cime unique, atteinte vers le milieu, souvent sur un temps fort ; une ligne sans cime s'entend comme errante.",
+   "application": "Choisir d'abord la courbe (arche, descente, montee), fixer la note la plus haute une seule fois vers 50-60 % de la phrase, puis remplir.",
+   "sources": [
+    "https://makingmusic.ableton.com/creating-melodies-1-contour",
+    "https://www.edmprod.com/ultimate-melody-guide/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "melodie et motif",
+   "regle": "Faire naitre la phrase d'un motif de 3 notes (exemple 1, b2, b7) ; varier d'abord le rythme en gardant hauteurs et ordre, puis seulement les hauteurs.",
+   "application": "Motif = 3 hauteurs + 1 cellule. Phrase de 8 mesures : expose, repete, varie le rythme, repete, varie une hauteur ; tournure de 2 temps toutes les 4 mesures.",
+   "sources": [
+    "https://splice.com/blog/how-to-develop-a-melody/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "melodie et motif",
+   "regle": "Appel et reponse : les membres 1 et 3 montent ou restent ouverts, 2 et 4 repondent ; ou bien la meme phrase avec une fin modifiee.",
+   "application": "Phrase de 4 mesures = a, b, a, b'. Copier a a l'identique ; b' finit sur 1 ou 5, a finit sur 4, b7 ou 2.",
+   "sources": [
+    "https://liveschool.net/blog/in-the-box-writing-strong-melodies-and-hooks-with-elizabeth-rose/",
+    "https://www.musicradar.com/news/producers-guide-arps-riffs-sequences",
+    "https://www.edmprod.com/ultimate-melody-guide/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "melodie et motif",
+   "regle": "Le meme hook repete sous des accords differents change de couleur sans changer de notes.",
+   "application": "Choisir les notes communes a deux accords (la quinte de l'un est la tierce ou septieme de l'autre) et garder le hook fixe pendant que la basse bouge.",
+   "sources": [
+    "https://www.musicradar.com/news/music-theory-deadmau5-floating-points-frankie-knuckles",
+    "https://www.attackmagazine.com/technique/passing-notes/dance-music-melody-composition-techniques-volume-1/",
+    "https://www.attackmagazine.com/technique/passing-notes/ostinatos-and-acid-house-riffs/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "melodie et motif",
+   "regle": "La melodie respire : pauses aux mesures 2 et 4, le moins de notes possible, la tension de la derniere mesure se resout au retour de boucle.",
+   "application": "Silence obligatoire d'au moins 1 temps toutes les 2 mesures, 2 temps toutes les 4 ; derniere note de la mesure 8 = b7, 2 ou 4, premiere note = 1 ou 5.",
+   "sources": [
+    "https://www.edmprod.com/advanced-melodies-chord-tones-motifs/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "melodic techno, trance, psy",
+   "regle": "Un utilisateur observe que les arpeges melodic techno tournent surtout sur les degres 1, 5 et b6, avec environ 4 notes par lead ; au-dela le resultat devient doux ou naif. Un autre conteste toute recette.",
+   "application": "Pool de base 1-5-b6 avec une 4e note au choix (b3 ou 2), sequence de 4 mesures.",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?p=7857725"
+   ],
+   "nature": "avis"
+  },
+  {
+   "sujet": "melodic techno, trance, psy",
+   "regle": "Trance : meme figure rythmique d'un temps (bas-haut-haut-bas en doubles-croches) reportee sur chaque accord ; l'harmonie change toutes les 2 mesures.",
+   "application": "Stocker la forme en indices d'accord, pas en hauteurs, et la reappliquer a chaque accord. Filtre ouvert en rampe sur 6 a 8 mesures.",
+   "sources": [
+    "https://www.myloops.net/how-to-make-a-big-trance-arp-lead",
+    "https://www.beatportal.com/articles/899368-step-by-step-guide-to-creating-a-melodic-house-techno-track-anyma-miss-monique-artbat-stephan-bodzin"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "melodic techno, trance, psy",
+   "regle": "Melodic techno : sections de 8 mesures, basse en doubles-croches sur la fondamentale ; les notes du medium sont coupees la ou jouera le lead.",
+   "application": "Generer le lead apres la basse et l'arp, et muter leurs attaques dans les pas occupes par le lead. Changer 1 ou 2 notes dans la seconde moitie de la boucle.",
+   "sources": [
+    "https://www.edmprod.com/how-to-make-melodic-techno/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "melodic techno, trance, psy",
+   "regle": "Psy : marteler la fondamentale en doubles-croches, visiter b2 et b7, rarement b3 ; le relief vient des accents, de la coupure et de l'index FM.",
+   "application": "16 doubles : 70-80 % de 1, b2 et b7 toujours entoures de 1. Cellule type 1-b7-1-b2-1. Les excursions vers le haut sont a privilegier.",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?p=7177239",
+    "https://www.kvraudio.com/forum/viewtopic.php?p=3019808",
+    "https://www.kvraudio.com/forum/viewtopic.php?p=3019882"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "melodic techno, trance, psy",
+   "regle": "Psy : figure de 5, 6, 9 ou 11 doubles-croches repetee bout a bout sur le 4/4, avec accents groupes autrement que la melodie.",
+   "application": "Cellule de 5 ou 6 notes verrouillee, accent place a la main, reinitialisation toutes les 8 mesures.",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?p=7177239",
+    "https://www.kvraudio.com/forum/viewtopic.php?p=3019808",
+    "https://www.kvraudio.com/forum/viewtopic.php?p=3019882"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "melodic techno, trance, psy",
+   "regle": "Superposer des quintes plutot que des accords complets a une ligne phrygienne.",
+   "application": "En mode phrygien : nappe 1+5 seulement ; interdire la tierce tenue contre un lead qui utilise b2.",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?p=3019808",
+    "https://www.musicradar.com/how-to/how-to-compose-a-dark-neurofunk-dnb-intro"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "house, garage, DnB, dub",
+   "regle": "Stabs paralleles : un seul accord mineur, meme renversement, copie 5-6 fois sur 2 mesures et transpose, chaque coup dure 1/16 et evite les temps. A 4 mesures : couper quelques coups et en deplacer un ou deux.",
+   "application": "Voicing constant, deplacement parallele par la fondamentale (exemple Cm-Gm-Fm-Gm-Abm-Bbm) ; aucune attaque sur 1, 5, 9, 13.",
+   "sources": [
+    "https://www.attackmagazine.com/technique/tutorials/the-theory-of-techno-parallel-chord-stabs/",
+    "https://www.musicradar.com/how-to/how-to-create-detroit-techno-style-fixed-interval-chords",
+    "https://makingmusic.ableton.com/parallel-harmony"
+   ],
+   "nature": "fait"
+  },
+  {
+   "sujet": "house, garage, DnB, dub",
+   "regle": "Le stab omet la fondamentale, laissee a la basse : b3-5-b7, avec 9 ou 11 en couleur ; melanger beaucoup de coups courts et quelques longs ; varier le rythme aux mesures 4 et 8.",
+   "application": "Voicing b3-5-b7(-9). Rapport propose de 4 courts pour 1 long. Accord different uniquement a la mesure 8.",
+   "sources": [
+    "https://www.attackmagazine.com/technique/passing-notes/levelling-up-your-chord-stabs/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "house, garage, DnB, dub",
+   "regle": "Dub techno : un seul accord mineur, peu d'attaques syncopees ; le groove vient du delay (croche pointee, ou 5/16 sur une seconde couche) et d'un passe-bande vers 450 Hz a LFO lent, sans swing.",
+   "application": "Une ou deux attaques par mesure, delay 3/16 + filtre dans la reinjection ; ne jamais varier l'accord, varier filtre et feedback.",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/basic-channel-style-dub-techno/",
+    "https://nichanank-site.pages.dev/synth/session-25/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "house, garage, DnB, dub",
+   "regle": "Au Seve : basse de 4 mesures, appel puis reponse une octave plus haut et plus dense a la fin ; la melodie n'emploie que les notes de F#m7 et ne joue que pendant l'appel.",
+   "application": "Deux voix ne parlent jamais ensemble : masque d'occupation par demi-mesure, la reponse monte d'une octave et sa densite augmente d'environ 50 %.",
+   "sources": [
+    "https://www.attackmagazine.com/technique/the-breakdown/julio-bashmore-au-seve/"
+   ],
+   "nature": "fait"
+  },
+  {
+   "sujet": "house, garage, DnB, dub",
+   "regle": "UK garage : exemple de basse a 135 BPM, shuffle 58 %, fondamentale aux pas 3, 7, 9, 12, 14, 16 et b3 au pas 6 ; pas 1 vide.",
+   "application": "Basse/hook garage : interdire le pas 1, viser 6-7 attaques, une seule note autre que 1. Boucle de 2 mesures avec variation dans la seconde.",
+   "sources": [
+    "https://www.reasonstudios.com/news/post/how-to-make-uk-garage",
+    "https://www.musicradar.com/how-to/uk-garage-tutorial"
+   ],
+   "nature": "fait"
+  },
+  {
+   "sujet": "house, garage, DnB, dub",
+   "regle": "DnB sombre : la basse laisse un trou, la batterie repond, la note suivante change de forme ou de hauteur ; une intro neurofunk tient sur F, Ab, F, F# en 8 mesures, plus des stabs de F grave deux fois toutes les 2 mesures.",
+   "application": "Notes longues (2 mesures chacune), 1-b3-1-b2, mouvement confie aux LFO ; stabs places dans les trous.",
+   "sources": [
+    "https://samplefocus.com/blog/how-to-produce-different-dnb-subgenres/",
+    "https://www.musicradar.com/how-to/how-to-compose-a-dark-neurofunk-dnb-intro",
+    "https://www.edmprod.com/how-to-make-drum-and-bass/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "house, garage, DnB, dub",
+   "regle": "Hooks house/progressive : pentatonique mineure (1 b3 4 5 b7), stabs courts filtres.",
+   "application": "Pool pentatonique pour house et garage : sans b2 ni b6, il ne produit aucun demi-ton entre ses notes.",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?p=8529492",
+    "https://liveschool.net/blog/in-the-box-writing-strong-melodies-and-hooks-with-elizabeth-rose/",
+    "https://www.attackmagazine.com/technique/passing-notes/dance-music-melody-composition-techniques-volume-1/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "303 et acid",
+   "regle": "La fondamentale domine nettement. Dans le code d'Acid Banger, les pools repetent 0 deux a quatre fois et ajoutent 12, puis 7, 10, 13, 15 ou 19 ; un tirage uniforme est juge inutile par les praticiens.",
+   "application": "Poids proposes : 1 a 50 %, octaves 20 %, b7 10 %, 5 10 %, b3 ou b2 10 %. Un pool choisi par motif, jamais toute la gamme.",
+   "sources": [
+    "https://raw.githubusercontent.com/vitling/acid-banger/main/src/pattern.ts",
+    "https://www.kvraudio.com/forum/viewtopic.php?p=8834809"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "303 et acid",
+   "regle": "Agregats calcules sur 24 motifs du catalogue DP-303 (dont un quasi-doublon et des reconstitutions) : note la plus frequente 48 %, mediane de 4 classes de hauteur, accents 25 %, slides 38 %, sauts d'au moins une octave 24 %, notes jouees environ 74 % des pas.",
+   "application": "Cibles de controle : 3-5 classes, 10-12 notes sur 16, 4 accents, 3-5 slides, au moins 2 sauts d'octave. Rejeter un tirage hors de ces bornes.",
+   "sources": [
+    "https://tnn1t1s.github.io/day-303/about.html"
+   ],
+   "nature": "fait"
+  },
+  {
+   "sujet": "303 et acid",
+   "regle": "Acid Banger place les notes selon le pas : probabilite 0,6 sur les temps, 0,5 sur les multiples de 3, 0,3 sur les autres pas pairs, 0,1 ailleurs ; accent 30 %, glide 10 %.",
+   "application": "Alternative clairsemee a utiliser sous un kick dense (environ 6 notes sur 16) ; tirer une fois puis verrouiller.",
+   "sources": [
+    "https://raw.githubusercontent.com/vitling/acid-banger/main/src/pattern.ts"
+   ],
+   "nature": "fait"
+  },
+  {
+   "sujet": "303 et acid",
+   "regle": "La place des accents et glides compte plus que les notes : decaler l'accent d'un pas peut transformer un motif mediocre.",
+   "application": "Garder les hauteurs et engendrer les variantes par rotation de la piste d'accents ou de slides (1 a 3 pas), puis par permutation ou inversion.",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?p=8834809"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "303 et acid",
+   "regle": "Accents rares, par exemple juste avant un kick ; slides selectifs, contrastes avec du staccato, surtout efficaces sur les sauts d'octave.",
+   "application": "Placer les accents sur les pas 4, 8, 12 ou 16, les slides en priorite sur 1 vers +12 ; portes courtes ailleurs. Jamais plus de 3 slides consecutifs hors effet voulu.",
+   "sources": [
+    "https://articles.roland.com/mastering-the-tb-303-sequencer-in-roland-cloud/",
+    "https://www.musicradar.com/news/producers-guide-to-the-roland-tb-303-and-clones",
+    "https://tnn1t1s.github.io/day-303/about.html"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "303 et acid",
+   "regle": "Sur la 303, hauteurs et rythme sont saisis separement : une suite de hauteurs peut tourner sur une autre longueur que le rythme. Un motif de 12 pas sur 4/4 est un classique.",
+   "application": "Deux listes independantes : 6 hauteurs sur 8 attaques, ou 12 pas contre 16 (realignement en 3 mesures).",
+   "sources": [
+    "https://www.musicradar.com/news/producers-guide-to-the-roland-tb-303-and-clones",
+    "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/1FE37195243684AD6B6912FAE99E99E0/S1355771822000164a.pdf/acid_patterns_how_people_are_sharing_a_visual_notation_system_for_the_roland_tb303_to_create_and_recreate_acid_house_music.pdf"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "303 et acid",
+   "regle": "Faire evoluer sur 4 a 8 variantes en changeant une note a chaque fois, pendant que coupure et resonance montent.",
+   "application": "Chaine de 4 variantes x 8 mesures, distance d'une note entre voisines ; coupure en rampe de 32 mesures, resonance au moins aux deux tiers.",
+   "sources": [
+    "https://articles.roland.com/mastering-the-tb-303-sequencer-in-roland-cloud/",
+    "https://articles.roland.com/beyond-acid-pushing-the-tb-303-into-new-sonic-territory/",
+    "https://www.musicradar.com/news/producers-guide-to-the-roland-tb-303-and-clones"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "percussion accordee",
+   "regle": "Accorder les toms sur fondamentale, tierce et quinte (B, D, F# en Bm) ; dans un exemple en F#m le tom grave est descendu de 5 demi-tons jusqu'a A, tierce mineure.",
+   "application": "Tom grave = 1, medium = b3 ou 5, aigu = 5 ou 8. En cas de doute harmonique, garder 1 et 5 seulement.",
+   "sources": [
+    "https://www.musicradar.com/tuition/tech/how-to-tune-electronic-beats-to-fit-a-tracks-key-643622",
+    "https://www.attackmagazine.com/technique/beat-dissected/ethereal-techno/",
+    "https://www.attackmagazine.com/technique/tutorials/how-to-tune-kick-snare-tom-drum-samples/2/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "percussion accordee",
+   "regle": "Toms en ligne monophonique : pas de tom grave sur le kick, supprimer les charlestons qui coincident, frappes fantomes avant les contretemps accentues.",
+   "application": "Masque lineaire : une seule percussion par pas ; tom grave interdit sur 1, 5, 9, 13 ; velocite fantome proposee 0,4 avant un coup a 1,0.",
+   "sources": [
+    "https://www.musicradar.com/how-to/how-to-integrate-tom-toms-into-a-house-style-beat",
+    "https://www.attackmagazine.com/technique/beat-dissected/rolling-techno/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "percussion accordee",
+   "regle": "Deux toms ou congas suffisent, en appel et reponse, dans les trous du groove, decay court ; role d'appui.",
+   "application": "Paire grave/aigu, motif syncope de 1 ou 2 mesures ; decay de 20-50 ms pour un tom aigu minimal ; reverbe sur un seul des deux.",
+   "sources": [
+    "https://www.soundbridge.io/how-to-build-driving-tom-rhythms-in-afro-house",
+    "https://www.attackmagazine.com/technique/beat-dissected/bossa-nova-vibes/",
+    "https://www.musicradar.com/how-to/how-to-turn-drum-machine-toms-into-minimal-percussion",
+    "https://www.musicradar.com/tuition/tech/how-to-program-a-basic-latin-rhythm-with-congas-and-bongos-634917"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "percussion accordee",
+   "regle": "Une clave ou cloche accordee peut etre le hook : riff tres simple, hauteur reliee a la velocite ou automatisee.",
+   "application": "Utiliser 2 hauteurs (1 et b6, ou 1 et 5) sur un rythme de clave, hauteur pilotee par une piste d'accents fixe.",
+   "sources": [
+    "https://www.musicradar.com/how-to/16-quick-fire-ways-to-come-up-with-a-hook",
+    "https://www.musicradar.com/tuition/tech/6-creative-808-and-909-tuning-tips-632866",
+    "https://www.attackmagazine.com/technique/beat-dissected/ethereal-techno/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "erreurs et corrections",
+   "regle": "Erreur : note aleatoire continue. Correction : tirer sous contraintes, ecouter/selectionner, boucler, puis moduler le timbre.",
+   "application": "Generer environ 50 candidats, les noter (repetition, cime, part de 1, trous, accords aux temps forts), garder le meilleur et le verrouiller. L'aleatoire permanent reste limite a la coupure (+/-5 %) ou au decay.",
+   "sources": [
+    "https://noiseengineering.us/blogs/loquelic-literitas-the-blog/building-systems-techno-part-2/",
+    "https://noiseengineering.us/blogs/loquelic-literitas-the-blog/gamut-repetitor-acid-basslines/",
+    "https://noiseengineering.us/blogs/loquelic-literitas-the-blog/guest-post-joey-blush-on-making-living-breathing-techno/",
+    "https://www.elektronauts.com/t/whats-the-sequencing-theory-in-idm/173927",
+    "https://www.kvraudio.com/forum/viewtopic.php?p=8834809"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "erreurs et corrections",
+   "regle": "Erreur : phrase qui serpente, trop de variation de hauteur ET de rythme. Correction : repeter, et ne varier qu'une dimension a la fois.",
+   "application": "Contrainte : au moins 75 % des mesures d'une phrase identiques a la mesure 1 ; une variante change soit le rythme, soit une hauteur.",
+   "sources": [
+    "https://www.edmprod.com/ultimate-melody-guide/",
+    "https://www.edmprod.com/advanced-melodies-chord-tones-motifs/",
+    "https://splice.com/blog/how-to-develop-a-melody/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "erreurs et corrections",
+   "regle": "Erreur : trop de parties. Correction : enrichir l'existant (velocite, timing, mise en sourdine) ; chaque son doit repondre a un autre.",
+   "application": "Deux voix melodiques actives au maximum, dont une seule avec plus de 3 hauteurs. Les autres voix se placent dans les pas libres.",
+   "sources": [
+    "https://www.elektronauts.com/t/share-you-advice-on-composing-mixing-techno-here/28674",
+    "https://nichanank-site.pages.dev/synth/session-25/",
+    "https://minerva-access.unimelb.edu.au/server/api/core/bitstreams/5144f846-40b3-5d70-95e2-3385f7a96b5b/content"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "erreurs et corrections",
+   "regle": "Erreur : meme timbre a chaque note. Correction : faire varier attaque et decay au fil de la phrase, ou repartir la ligne entre deux timbres (hoquet).",
+   "application": "Alterner deux timbres par groupes de 3 doubles-croches ; moduler le decay de +/-20 % selon la position, pas au hasard.",
+   "sources": [
+    "https://makingmusic.ableton.com/humanizing-with-automation-envelopes",
+    "https://makingmusic.ableton.com/linear-rhythm-in-melodies",
+    "https://www.musicradar.com/how-to/how-to-program-a-robin-hood-style-lead-synth-sound"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "sujet": "erreurs et corrections",
+   "regle": "Une ligne melodique evidente n'est pas toujours souhaitee : Tozzi ecarte deliberement les sons lies au recit melodique pour garder un techno tubulaire.",
+   "application": "Pour hypnotique/dub : autoriser une note unique et supprimer toute regle de contour ; l'interet doit venir du timbre.",
+   "sources": [
+    "https://itsdelayed.com/delayed-blog/artist-of-the-moment-luigi-tozzi",
+    "https://crackmagazine.net/article/profiles/batu-donato-dozzy-cover-story-interview/"
+   ],
+   "nature": "avis"
+  },
+  {
+   "sujet": "harmonie",
+   "regle": "Le techno est presque toujours en mineur ; les triades majeures y sonnent trop joyeuses, et les melodies de melodic techno viennent souvent d'accords arpeges.",
+   "application": "Deux accords mineurs de 4 mesures chacun suffisent ; extraire les notes du lead des memes accords, une note superieure change en mesure 4.",
+   "sources": [
+    "https://www.attackmagazine.com/technique/tutorials/the-theory-of-techno-pads-part-1/",
+    "https://groove.de/2017/08/24/feel-my-bicep-interview-ninja-tune/3/"
+   ],
+   "nature": "avis"
+  }
+ ]
+}
