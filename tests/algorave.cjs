@@ -239,6 +239,7 @@ async function engine({ blocks, typed }) {
           const open = sounding(back, 80),
             beds = open.filter(v => cyc(v, back, 80).some(x => x.b < 0.249 && x.b + x.d > 0.4));
           check(open.every(v => SY.includes(v.kind)) && open.length > 0 && (open.length === 1 || (open.length === 2 && beds.length)), 'Une seule voix sur le premier temps · ' + style + ' ' + r.seed + ' ' + open.map(v => v.name));
+          check(!back.top?.level(80) && !back.cues, 'La boucle jouée et la cymbale attendent aussi · ' + style);
           check(!cyc(kick, back, 80).some(x => x.b < 0.24), 'Le kick attend le deuxième temps');
           const floor = back.v.filter(v => ['kick', 'snare', 'clap'].includes(v.kind)).flatMap(v => cyc(v, back, 80));
           check(floor.some(x => Math.abs(x.b - 0.25) < 0.02), 'Le groupe doit tomber sur le deuxième temps · ' + style);
@@ -259,7 +260,8 @@ async function engine({ blocks, typed }) {
           if (!part || part === 7) continue;
           const bare = compile(phraseCode({ ...r, variation: 1 }, i)).v.length;
           check(bare === p.v.length, 'Le nombre de voix ne change pas');
-          const c = labCraft.read(phraseCode(r, i), r, part, second),
+          // The rest is decided on the written parts, before the voices listen to each other.
+          const c = labCraft.read(phraseCode(r, i).replace(/^listen .*\n/m, ''), r, part, second),
             had = c.strips.map(x => x.on),
             n = labCraft.breathe(c, 3);
           count.rests += n;
