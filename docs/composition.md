@@ -158,6 +158,7 @@ Pendant la lecture, **Ripple** montre jusqu’à six voix récemment entendues, 
 | Boucles de longueurs différentes | `"{0 2 4}%4"` | Trois pas sur une grille de quatre |
 | Imbriquer deux percussions | `"x(5,16)"` et `"x(-5,16)"` | La seconde joue les silences de la première |
 | Rythmer une nappe | `struct "x(5,8)"` | Les notes restent, les attaques changent |
+| Poser un cinquillo | `struct "x(5,8,2)"` | `x(5,8)` seul part d’une autre attaque et donne `x.x.xx.x` |
 | Écrire une mélodie | `"x(7,16)" walk 0..9 loop 4` | Avance par petits pas puis se répète |
 | Enchaîner les accords | `"x" follow` | Les notes restent dans la même octave |
 | Faire chanter l’harmonie | `"0 1 2 3" follow` | Notes de l’accord, de la basse vers l’aigu |
@@ -169,6 +170,7 @@ Pendant la lecture, **Ripple** montre jusqu’à six voix récemment entendues, 
 | Rave | `lead … hoover .8` | Scies désaccordées qui tombent |
 | Faire parler une ligne FM | `squelch .7` | Le filtre s’ouvre et se ferme d’un pas à l’autre |
 | Glisser une 303 | `bend "0 0 7 0"` | En demi-tons, un motif à part |
+| Accentuer une 303 | `accent "[1 0 0 0 0 0 1 1]"` | La note s’ouvre davantage et se referme plus vite. Des accents rapprochés montent de plus en plus haut |
 | Découper un sample | `hat "0 3 <5 7> 2" chop 8 fit 1` | Après chargement du son dans la tranche. Le motif donne les numéros de tranche |
 | Jouer de l’image | `texte glitch 0..1/8:up` | Le code se déchire jusqu’à la reprise |
 | Montrer le rythme | `visu horloge ambre` | `rebond`, `horloge`, `phare` et `plaque` [lisent la partition](recolte.md#ce-que-limage-montre) |

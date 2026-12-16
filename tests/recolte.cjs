@@ -137,65 +137,137 @@ async function engine(fiches) {
   const fresh = ['plate', 'lpg', 'swarm', 'pipes', 'steel'];
   check(fresh.every(id => studioTones.names[id] && TIMBRES[id]) && studioTones.options('rim').includes('steel') && studioTones.options('wood').includes('plate'), 'Instruments');
 
-  // --- idées de l'agent
-  const used = {},
+  // --- idées de l'agent : ouvertes à tous les styles, refusées seulement par la partition
+  const all = Object.keys(styles),
+    names = Object.keys(labCraft.ideas),
+    used = {},
+    carried = {},
     closed = {};
-  let moved = 0,
-    silent = 0;
-  check(!labCraft.book.roDub && Object.keys(labCraft.book).length === Object.keys(studies).length - 1, 'Toutes les niches sauf București');
-  for (const style of Object.keys(labCraft.book)) {
-    const spec = studies[style];
-    for (let n = 0; n < 18; n++) {
+  let turned = 0,
+    leaned = 0;
+  check(all.length === 53 && all.every(k => Object.hasOwn(labCraft.book, k)) && Object.keys(labCraft.book).length === 53, 'Un style reste à l’écart');
+  for (const style of all) {
+    const spec = styles[style],
+      open = new Set();
+    for (let n = 0; n < 14; n++) {
       const seed = 71 + n * 6113,
-        id = labCraft.identity(style, seed);
-      check(JSON.stringify(id) === JSON.stringify(labCraft.identity(style, seed)), 'Tirage instable');
-      const make = more => ({ ...setRecipe({ length: 128, bpm: spec.bpm }, { style, seed, root: spec.root, energy: 3, ...more }), directed: true });
-      const r = make();
-      for (const part of [0, 1, 7]) check(!labCraft.stage(r, part, 0) && labCraft.decorate('kick "x"', r, part, 0) === 'kick "x"', 'Idée pendant un relais');
+        ro = style === 'roDub' && roCraft.identity(seed);
+      const make = more => ({ ...setRecipe({ length: 128, bpm: spec.bpm ?? 125 }, { style, seed, root: spec.root, energy: 3, ...(ro && { mode: ro.mode, swing: ro.swing }), ...more }), directed: true });
+      const r = make(),
+        where = style + ' ' + seed,
+        pick = labCraft.choose(r);
+      check(pick?.idea, 'Titre sans idée · ' + where);
+      check(JSON.stringify(pick) === JSON.stringify(labCraft.choose({ ...r, energy: 5, lanes: [3, 4, 5, 6], hook: [0, null, 1, null, 2, null, 0, null] })), 'L’idée change avec la variation du moment · ' + where);
+      for (const part of [0, 1, 7]) check(!labCraft.stage(r, part, 0), 'Idée à l’entrée ou à la sortie');
       check(!labCraft.stage(make({ variation: 1 }), 3, 0), 'Le réglage sobre doit rester sobre');
-      const s = labCraft.stage(r, 3, 0),
-        code = scoreCode(r, 3, 0, 0),
-        P = compile(code);
-      const control = labCraft.ideas[s.idea][2]?.[0];
-      if (control) {
-        const lanes = P.v.filter(v => (control === 'preecho' ? v.steps.some(x => x.k === 'preecho') : v.p[control]));
-        check(lanes.length < 2, 'Une idée, une voix · ' + style + ' ' + s.idea + ' ' + lanes.length);
-        if (!lanes.length) silent++;
-        else check(Array.from({ length: 16 }, (_, b) => cyc(lanes[0], P, 48 + b).length).some(Boolean), 'Idée sur une piste vide · ' + style + ' ' + seed + ' ' + s.idea);
+      (used[pick.idea.name] ??= new Set()).add(style);
+      if (pick.ending) (closed[pick.ending.name] ??= new Set()).add(style);
+      const plain = scoreCode({ ...r, lab: false }, 3, 0, 0);
+      check(scoreCode({ ...r, lab: false }, 0, 0, 0) === scoreCode(r, 0, 0, 0), 'L’entrée doit rester celle du compositeur · ' + where);
+      for (const name of names) {
+        const c = labCraft.read(plain, r, 3, 0),
+          write = labCraft.play[name](c, { n: seed, strip: null });
+        if (!write) continue;
+        open.add(name);
+        (carried[name] ??= new Set()).add(style);
+        write(1);
+        const text = c.text(),
+          rows = text.split('\n'),
+          old = plain.split('\n'),
+          changed = rows.flatMap((l, k) => (l === old[k] ? [] : [k]));
+        check(rows.length === old.length && changed.length === 1, 'Une idée, une voix · ' + where + ' ' + name + ' ' + changed.length);
+        const P = compile(text),
+          x = c.strips.find(x => x.v.line === changed[0]),
+          v = P.v[x.i];
+        const bars = Array.from({ length: 8 }, (_, b) => cyc(v, P, 48 + b));
+        check(bars.flat().length > 0, 'Idée muette · ' + where + ' ' + name);
+        check(x.kind !== 'kick' && (x.kind !== 'bass' || labCraft.ideas[name][2]), 'Idée dans le grave · ' + where + ' ' + name);
+        if (SY.includes(v.kind)) check(bars.flat().every(e => Number.isFinite(midi(e.v, P, v, 0))), 'Note perdue · ' + where + ' ' + name);
+        if (['wheel', 'odd', 'comet', 'lean', 'pair'].includes(name))
+          check(bars.every((b, k) => x.heard[k].length || !b.length), 'Une mesure de silence doit rester vide · ' + where + ' ' + name);
+        if (name === 'three') {
+          const power = (V, Q) => Array.from({ length: 24 }, (_, b) => cyc(V, Q, 48 + b).map(e => V.p.gain(48 + b + e.b) ** 2)).flat();
+          const mean = l => l.reduce((a, b) => a + b, 0) / l.length,
+            change = 10 * Math.log10(mean(power(v, P)) / mean(power(x.v, c.P)));
+          check(Math.abs(change) < 2, 'L’accent ne doit pas changer le niveau · ' + where + ' ' + change.toFixed(1) + ' dB');
+        }
+        if (name === 'comet') {
+          const loop = /^\{([^}]*)\}%16$/.exec(v.raw)?.[1].split(' ').length,
+            turn = +/ cut [\d.]+\.\.[\d.]+\/(\d+)/.exec(rows[changed[0]])[1];
+          const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+          check(turn > 4 && (!loop || gcd(loop, turn) === 1), 'Cycles commensurables · ' + where + ' ' + loop + ' et ' + turn);
+        }
+        if (name === 'throw') {
+          const sent = bars.map((g, b) => g.filter(e => v.p.cross(48 + b + e.b) > 0).length);
+          check(sent.every((m, b) => (b % 2 ? m < 4 : !m)) && sent.filter(Boolean).length > 1, 'Un seul coup part dans l’écho · ' + where + ' ' + sent);
+        }
+        if (name === 'wheel') check(new Set(bars.filter(b => b.length).map(b => b.map(e => Math.round(e.b * 16)).join())).size > 1, 'La roue doit glisser · ' + where);
+        if (name === 'lean') {
+          check([0, 2, 4, 6].every(b => JSON.stringify(bars[b].map(e => e.v)) === JSON.stringify(cyc(x.v, c.P, 48 + b).map(e => e.v))), 'La basse doit revenir chez elle · ' + where);
+          leaned++;
+        }
+        if (name === 'pair') {
+// Accord par accord : la même mesure peut contenir deux harmonies.
+          const chords = (V, Q, b) => {
+            const at = {};
+            for (const e of cyc(V, Q, 48 + b)) (at[Math.round(e.b * 96)] ??= []).push(midi(e.v, Q, V, 0));
+            return Object.entries(at).map(([k, l]) => [k, [...new Set(l)].sort((p, q) => p - q)]);
+          };
+          const moves = Array.from({ length: 8 }, (_, b) => {
+            const now = Object.fromEntries(chords(v, P, b));
+            return Math.max(0, ...chords(x.v, c.P, b).map(([k, l]) => (now[k] ?? []).filter(m => !l.includes(m)).length));
+          });
+          check(moves.every(m => m < 2) && [1, 3, 5, 7].some(b => moves[b]) && [0, 2, 4, 6].every(b => !moves[b]), 'Une seule voix doit bouger · ' + where + ' ' + moves);
+          turned++;
+        }
       }
-      (used[s.idea] ??= new Set()).add(style);
-      const end = labCraft.stage(r, 4, 1);
-      check(end.ending && !end.idea, 'Fin de break');
-      (closed[end.ending] ??= new Set()).add(style);
-      const E = compile(scoreCode(r, 4, 0, 1));
-      if (end.ending === 'floor') {
-        const count = (i, b) => cyc(E.v[i], E, 72 + b).length;
-        check(!count(0, 6) && !count(0, 7) && count(3, 6) && count(3, 7), 'Le grave revient avant le kick · ' + style);
-        check(E.v[3].p.gain(78.1) < E.v[3].p.gain(79.1), 'Le grave doit monter');
+      // Le relais laisse le grave à la transition.
+      for (const low of ['lean', 'pickup']) if (pick.idea.name === low && !pick.own) check(!labCraft.stage({ ...r, relay: true }, 3, 0).idea, 'Idée grave pendant un relais');
+      if (pick.ending?.name === 'floor') {
+        check(!labCraft.stage({ ...r, relay: true }, 4, 1)?.ending, 'Le grave ne revient pas pendant un relais');
+        const E = compile(scoreCode(r, 4, 0, 1)),
+          low = E.v.find(v => v.kind === 'bass'),
+          kick = E.v.find(v => v.kind === 'kick'),
+          count = (v, b) => cyc(v, E, 72 + b).length;
+        check(!count(kick, 6) && !count(kick, 7) && count(low, 6) && count(low, 7) && low.p.gain(78.1) < low.p.gain(79.1), 'Le grave revient avant le kick · ' + where);
       }
-      if (end.ending === 'lock') check(E.v.filter(v => v.steps.some(x => x.fx === 'lock')).length >= 2, 'Sillon absent · ' + style);
-      if (s.idea === 'pair' && niches[style]) {
-        const chord = b => cyc(P.v[4], P, 48 + b).map(e => midi(e.v, P, P.v[4], 0)).sort((x, y) => x - y);
-        const [even, odd] = [chord(0), chord(1)];
-        const change = [...new Set(odd)].filter(m => !even.includes(m));
-        if (even.length && odd.length && new Set(even).size === new Set(odd).size && change.length === 1) moved++;
-      }
-      if (s.idea === 'comet') {
-        const loop = /\{([^}]*)\}%16"/.exec(code.split('\n').at(-1))[1].split(' ').length,
-          turn = +/ cut [\d.]+\.\.[\d.]+\/(\d+)/.exec(code.split('\n').at(-1))[1];
-        const gcd = (a, b) => (b ? gcd(b, a % b) : a);
-        check(gcd(loop, turn) === 1, 'Cycles commensurables · ' + loop + ' et ' + turn);
-      }
-      if (s.idea === 'wheel') {
-        const hits = Array.from({ length: 4 }, (_, b) => cyc(P.v[4], P, 48 + b).map(e => Math.round(e.b * 16)).join());
-        check(new Set(hits.filter(Boolean)).size > 1, 'La roue doit glisser');
+      if (pick.ending?.name === 'lock') check(compile(scoreCode(r, 4, 0, 1)).v.filter(v => v.steps.some(x => x.fx === 'lock')).length > 1, 'Sillon absent · ' + where);
+      if (pick.ending?.name === 'inhale') {
+        const E = compile(scoreCode(r, 4, 0, 1));
+        check(E.v.some(v => v.p.inhale) && E.v.every(v => cyc(v, E, 79).every(e => e.b * 16 < 14.6)), 'Les deux derniers pas doivent rester vides · ' + where);
       }
     }
+    check(open.size >= 6, 'Trop peu d’idées ouvertes · ' + style + ' ' + [...open]);
   }
-  check(Object.keys(labCraft.ideas).every(k => used[k]?.size), 'Idée jamais jouée · ' + Object.keys(labCraft.ideas).filter(k => !used[k]));
-  check(Object.keys(labCraft.endings).every(k => closed[k]?.size), 'Fin jamais jouée');
-  check(silent < 12, 'Trop de titres sans idée jouable · ' + silent);
-  check(moved > 8, 'La paire d’accords ne bouge pas · ' + moved);
+  check(names.every(k => used[k]?.size > 5), 'Idée confinée · ' + names.map(k => k + ' ' + (used[k]?.size ?? 0)));
+  check(names.every(k => carried[k]?.size > 24), 'Idée refusée par trop de styles · ' + names.map(k => k + ' ' + (carried[k]?.size ?? 0)));
+  check(Object.keys(labCraft.endings).every(k => closed[k]?.size > 20), 'Fin de break confinée');
+  check(turned > 150 && leaned > 150, 'Contrôles trop rares · ' + turned + ' ' + leaned);
+  // București garde ses gestes et en reçoit d'autres.
+  {
+    let own = 0,
+      other = 0;
+    for (let seed = 1; seed <= 240; seed++) {
+      const id = roCraft.identity(seed),
+        pick = labCraft.choose(setRecipe({ length: 128, bpm: 124 }, { style: 'roDub', seed, root: 'a', energy: 3, mode: id.mode, swing: id.swing }));
+      pick.own ? own++ : other++;
+      check(!pick.own || pick.idea.name === id.focus || pick.idea.name === roCraft.focus(id), 'Geste étranger au titre · ' + seed);
+    }
+    check(own > 60 && other > 60, 'București · ' + own + ' / ' + other);
+  }
+  // Instruments et images : partout aussi.
+  for (const style of Object.keys(studies)) {
+    const cast = new Set(),
+      shown = new Set();
+    for (let n = 0; n < 90; n++) {
+      const seed = 19 + n * 4871,
+        d = orchestration.design(style, seed);
+      for (const id of [...d.cast, ...Object.values(d.band?.seats ?? {})]) if (fresh.includes(id)) cast.add(id);
+      for (const mode of daImage.scenes(style, seed)) shown.add(mode);
+    }
+    check(cast.size > 1, 'Instruments de l’atelier absents · ' + style);
+    check(shown.size > 7 && ['rebond', 'horloge', 'phare', 'plaque'].filter(v => shown.has(v)).length > 2, 'Images absentes · ' + style + ' ' + [...shown]);
+  }
 
   // --- images
   check(VIS.length === TITLES.length && VIS.indexOf('noir') === 7 && VIS.indexOf('code') === 8 && VIS.indexOf('plaque') === 12, 'Numéros des images');
@@ -223,7 +295,7 @@ async function engine(fiches) {
   const known = new Set([...NUM, ...FX, ...VIS, ...GLOBALS, ...DR, ...SY, ...Object.keys(studioTones.names), ...Object.keys(labCraft.ideas), ...Object.keys(labCraft.endings), ...Object.keys(WORDS), ...Object.keys(ARITY)]);
   for (const f of fiches) for (const word of f.emploi.par ?? []) check(known.has(word), f.id + ' renvoie à une commande inconnue · ' + word);
   const count = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v.size]));
-  return { idees: count(used), fins: count(closed), paires: moved, sansVoix: silent };
+  return { styles: all.length, portees: count(carried), tirees: count(used), fins: count(closed) };
 }
 
 // La partition sur scène : ce que l'image montre doit être ce qui joue.

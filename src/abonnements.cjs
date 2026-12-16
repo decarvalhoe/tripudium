@@ -56,7 +56,11 @@ const planRules =
   'Protect pinned voices, avoid forbidden moves and unnecessary repetition. Create tension and release. Return moves, an ordered list of three {move,brief} objects.';
 const themeRules =
   'Compose a distinctive new four-chord progression and an eight-step melodic motif, related to but different from the input theme. ' +
-  'Use scale degrees, chords 0..6, hook -4..12 with at least two notes and null for a rest. Choose a blend from transitions. Return only chords, hook and blend.';
+  'Use scale degrees, chords 0..6, hook -4..12 with at least two notes and null for a rest. ' +
+  'Write a hook, not a solo: 3 to 5 attacks, 2 to 4 different degrees (2 or 3 for hypnotic, minimal, dub and dark niches), mostly steps, at most one leap and the next note comes back inside it. ' +
+  'Start and end on 0, 2, 4 or 7, repeat one pitch, keep a rest of two steps. Use the colour note of the mode once at most and resolve it by step. Never write a scale or random degrees. The engine repeats, answers and closes the motif over eight bars. ' +
+  'Start the chords on 0 and keep common tones. Hypnotic niches stay on 0 with one or two visits. ' +
+  'Choose a blend from transitions. Return only chords, hook and blend.';
 function music(body, compose) {
   const { style, niche, bpm, energy, intent, refusals, hint } = body;
   check(word(style) && text(niche, 100) && int(bpm, 30, 300) && int(energy, 1, 5) && briefs.includes(intent));

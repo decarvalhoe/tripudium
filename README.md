@@ -241,6 +241,8 @@ Les tests demandent Node.js 22 et Chrome. [Vérifier Tripudium](docs/verificatio
 | [Choisir le son d’un titre](docs/timbres.md) | Les 97 instruments et la commande `sound` |
 | [Ce que le catalogue a donné](docs/recolte.md) | Douze études à ouvrir, les idées de l’agent et le sort des 180 fiches |
 | [Mixer des disques et des créations](docs/mix-automatique.md) | Le set hybride et les gestes de mix automatiques |
+| [Bibliothèque de composition](recherche/base/README.md) | 53 repères dans Composition → Techniques, 1 481 conseils, 403 écoutes référencées et 794 exemples de code |
+| [Écriture mélodique](docs/melodie.md) | Motifs, phrases, nappes tenues, règles données aux agents IA, mesures et sources |
 | [Direction mélodique et harmonique](docs/harmonie.md) | Essais par niche, accords, échos, phrasé du thème et vérifications sur 45 styles |
 | [Mixage et master](docs/mix-master.md) | Préécoute, relais de basse, profils Pur, Live et Club, bancs de mesure |
 | [București](docs/rominimal.md) · [Peak time](docs/peaktime.md) | Recherche, mesures et limites des deux niches de fond |

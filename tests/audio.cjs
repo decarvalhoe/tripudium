@@ -53,7 +53,8 @@ async function main() {
           check(p.v.length === 8, 'not eight channels');
           for (let i = 0; i < 8; i++) {
             check(
-              p.v.some(v => cyc(v, p, i).length),
+              // A held note fills the bars after its attack.
+              p.v.some(v => Array.from({ length: i + 1 }, (_, b) => cyc(v, p, b).some(e => b === i || b + e.b + e.d > i + 0.01)).some(Boolean)),
               'empty bar'
             );
             bars++;

@@ -1,0 +1,1264 @@
+{
+ "Régler le swing en pourcentage MPC : part de la première double croche dans la paire. 50 % est droit, 66 % est le triolet. 54 % détend des doubles croches droites sans s’entendre comme du swing et, à 90 BPM, 62 % sonne plus lâche que 66 %.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "À 136 BPM, on se tient entre le garage classique, vers 130, et le speed garage, au-delà de 138. Les autres guides règlent la boucle entre 124 et 135.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Pousser le swing jusqu’à 68 ou 69 % sur la grille de doubles croches, un peu au-delà du triolet.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Régler un swing modéré, 58 % dans Reason ou 50 à 60 % dans Logic, et appliquer exactement le même groove à la piste de basse.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Faire dialoguer deux rimshots au lieu d’une claire : le premier sur les contretemps, les deux sur les syncopes, l’un accordé 2 demi-tons plus haut, avec des forces qui alternent.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Utiliser deux rims accordés 3 demi-tons plus bas qui se répondent sur des boucles d’une et de deux mesures. Déplacer quelques coups sur des copies accordées à un demi-ton près pour obtenir une petite mélodie.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Choisir la tonalité pour que le sub repose autour de 48 Hz. En ré mineur, ré, mi et fa conviennent.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Séparer le sub des autres couches et couper les couches de basse timbrées sous 100 Hz.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Déclencher la compression du sub par le kick, attaque au plus court, pour 4 à 5 dB de réduction, retour réglé à l’oreille.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Tenir une seule note, la tonique, aux cordes pendant toute la boucle et la couper sous 600 Hz.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Découper la voix en syllabes coupées net à la double croche, transposées de +3 à +12 demi-tons, placées à contretemps. Laisser les mesures 1 et 2 clairsemées puis doubler la densité dans les mesures 3 et 4.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Enregistrer ou écrire la voix lentement, à 105 BPM, puis l’accélérer au tempo du morceau pour accentuer vibrato, glissés et ornements.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Envoyer charleston, cloche et accord dans un seul écho à la croche, environ 40 % de retour, à des niveaux très différents : -25, -10 et -15 dB.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Situer les nu skool breaks entre 125 et 140 BPM, avec une basse dominante et moins de boucles hip-hop que le big beat.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Viser 55 à 60 % de swing sur un break à 136-140 BPM.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Empiler deux kicks aux mêmes positions : un 808 accordé dont la longueur de note dose le sub, et un 909 coupé dans le grave, adouci vers 6 kHz.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Compresser le groupe batterie en parallèle : environ 5 dB de réduction, 29 % de signal traité, après une saturation de bande.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Filtrer la batterie entre 30 Hz et 5 kHz, saturer d’environ 6 dB compensés en sortie, puis 3 à 4 dB de compression.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Accorder un break de 100 BPM 5 demi-tons plus haut pour 133 BPM, enveloppe de tranche raccourcie, puis le remettre sur la grille.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Tailler le break autour d’un kick séparé : coupe-bas à 214 Hz, creux à 303 Hz, passe-bas à 4,84 kHz, puis environ 8 dB de compression commandée par le kick.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Accélérer pour imprimer la couleur : monter le groupe à 180 BPM, le réenregistrer, puis revenir à 140.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Placer les claires fantômes juste avant le temps 3 et juste après, de 6 à 12 dB sous la claire principale, et ne les copier que toutes les quatre mesures.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Superposer un break Think privé de grave, un shaker en boucle et des charlestons qui remplissent les croches laissées par kick et claire. Break vers -4 dB, shaker vers -3,6 dB.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Accorder un kick pauvre en sub pour que sa fondamentale tombe vers 50 Hz, et lui coller un tambourin ou un shaker très court.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Reese classique : deux dents de scie à la même octave, désaccordées de ±55 centièmes, jouées liées, passe-bas 24 dB/octave vers 4 kHz. À ±61 centièmes, régler pour qu’au moins une note batte au tempo.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Reese plus doux : désaccord réduit à ±15 centièmes, passe-bas vers 650 Hz, résonance d’environ 14 %, monophonique.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Donner le grain de la basse par deux écrêtages doux successifs d’environ 4 dB chacun, avant compression.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Faire battre deux sinus désaccordés de ±50 centièmes et placer un triangle une octave dessous au niveau maximal, passe-bas à 24 dB/octave.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Fermer le piano à 347 Hz en passe-bas pendant l’intro, l’ouvrir vers la chute, retirer la batterie des quatre dernières mesures de montée, puis accélérer le kick à la noire, la croche, la double.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Limiter la baisse des instruments sous le kick à 3 à 6 dB.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Après limitation, viser un sub moyen de -7 à -5 dB et un kick de -18 à -12 dB, avec -9 à -6 LUFS à court terme dans la chute.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Transposer les échantillons sur un échantillonneur à 26 kHz et 12 bits pour garder le repliement.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Se placer vers 165 BPM, éventuellement 150. En 1995 Krust mesure certains de ses titres à 170 et les titres londoniens vers 180.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Pour garder du corps, reconstruire le break au tempo voulu au lieu de l’accélérer d’un bloc : vers 170 BPM, l’accélération l’amincit.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Découper au tempo d’origine, changer de tempo ensuite. Les doubles kicks rapides s’écrasent au-delà de 160 BPM.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Essayer un kick échantillonné très bas, autour de 40 Hz.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Demi-vitesse à 140 BPM : kick sur le 1, claire sur le temps 3, soit le pas 9. Variations de kick au deuxième temps et à la quatrième croche.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Essayer 138 BPM : Mala situe les débuts plutôt là, avant que le genre se fixe vers 140.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Programmer charlestons et shaker à 50 %, sans swing, et confier le balancement aux syncopes et aux nuances.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Ajouter deux tambourins accordés différemment et deux cajóns coupés sous 100 Hz pour l’épaisseur organique.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Construire la claire en deux couches : une caisse avec du poids entre 160 et 200 Hz et un clap réverbéré privé de grave, sous 500 Hz.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Couper l’infra vers 40 Hz et contrôler la dynamique : le grave inaudible fait vibrer la membrane et rend la ligne molle.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Garder environ 5 dB de marge, sub en mono, coupe-bas sur presque toutes les autres pistes.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Rester sous 90 BPM pour la couleur trip-hop, entre 70 et 90.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Pour un downtempo inspiré du hip-hop, accepter 90 à 110 BPM avec 50 à 60 % de swing.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Charger un groove MPC à 65 % sur la batterie trip-hop à 74 BPM.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Se régler vers 85 BPM : c’est le tempo de leurs concerts. 105 BPM passait pour rapide à leurs débuts de DJ.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Garder la dynamique : leurs titres de 1995 sont 5 à 6 dB moins forts que les productions actuelles, et le disque a été masterisé sans remonter ce niveau.": {
+  "etat": "partielles",
+  "manque": [
+   "5"
+  ]
+ },
+ "Imiter un écho à bande par trois têtes inégales à 100, 145 et 190 ms, passe-bas entre 2 et 5 kHz, en mono, avec une modulation lente de 3 à 5 Hz très peu profonde.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Délai dub en envoi : couper sous 200 Hz et au-dessus de 5 kHz, retour d’environ 30 %, puis monter la réinjection brièvement et la laisser redescendre sur huit mesures. Essayer la croche pointée.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Salir la batterie par une réverbération à ressort sur la claire et un écho court à une seule tête sur les charlestons, 303 ms et 35 % de retour.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "N’écraser que le bas de la basse, sous environ 120 Hz, seulement là où le kick la recouvre, avec une courbe douce.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Régler le kick 1 à 3 dB au-dessus de la basse et lire la crête du grave au SPAN : viser environ -30 en ré dièse et -28 en la dièse.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Baisser la première note de basse après le kick d’environ 7 dB, 5 à 6 dB en tonalité grave, par vélocité ou gain de clip.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Caisse claire psy : couper sous 200 Hz, placer le claquement entre 1 et 2 kHz, adoucir l’anneau boisé de 200 à 300 Hz.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Choisir la distance du kick par son pic d’attaque : 10 à 12 kHz pour proche et énergique, environ 1 kHz avec aigus atténués pour profond et hypnotique.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Ouvrir l’enveloppe de filtre de la basse jusqu’au même registre que le pic du kick : vers 10 kHz pour l’énergie, vers 1 kHz pour la profondeur.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Ne pas accorder le kick à la tonalité : fixer sa queue entre 45 et 50 Hz quelle que soit la clé.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Mono sous 200 Hz, réverbération stéréo courte sur le seul haut du kick, aigus de basse légèrement larges, corps de caisse claire mono et haut large.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Limiter le kick à une croche au plus et creuser son volume juste après l’attaque, dans la zone 200 à 600 Hz, avant la queue.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Bâtir deux rumbles depuis la réverbération du kick : un grave à 100 % d’effet, un plus aigu ; niveau modelé par automation, côtés coupés à 96 dB par octave.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Acid techno : scie, passe-bas vers 118 à 120 Hz au repos, deuxième enveloppe pour la coupure plus une troisième plus courte, saturation écrasée, pédale mono.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Kick hardcore depuis une 909 à 160 BPM : égaliser, distordre, égaliser, distordre, en poussant sub et médiums, puis écrêteur doux.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Kick zaag : trois étages égaliseur puis distorsion, LFO sur la bande grave vers 150 Hz, pics mobiles ; annoncer par un faux drop.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Basse roulante mélodique à 125 BPM, entre fa et si : mono legato avec portamento, une octave dessous, coupure vers 70 Hz, enveloppe autour de 400 ms, pente 12 dB.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Rumble : couper les côtés sous environ 275 Hz, mettre sur un canal à part une réverbération aiguë large sans sub, étouffer ses aigus puis redistordre.": {
+  "etat": "absentes",
+  "manque": [
+   "275"
+  ]
+ },
+ "Beat à la Dance Mania : 135 BPM, clap sur chaque kick, charley et kick sub en contretemps, swing MPC 64 appliqué à 25 %.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Séquence façon Autechre : aléa de vélocité 41, décroissance de filtre 189 ms, temps de filtre lié à la vélocité à -38 % et temps de hauteur à -49 %, longueur 7 contre octaves sur 6.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Accord dub : scies, 0, 3, 7, filtre fermé, enveloppe de 550 ms, sub sinus deux octaves dessous, couches à l’octave désaccordées de 20 cents et souffle de vinyle très bas.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Variante plus longue : accord mineur ré, fa, la en deux scies à ±20 cents, filtre fermé, attaque et tenue nulles, décroissance d’environ 700 ms.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Enchaîner deux délais à 77 % de retour, gauche et droite décalées de 2 % puis 5 %, avant une réverbération de 4 s à 27 %.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Kick synthétique à 135 BPM : sinus fixe à 60 Hz, enveloppe de hauteur +24 demi-tons sur 500 ms, filtre poussé d’environ 4 dB, phase vers 30 % pour le clic.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Version balancée : swing 16e 64 poussé à 75 %, et une paire de rimshots en fin de mesure.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Deep house : swing 16e 66 appliqué à 29 %, maracas à vélocités alternées, quelques notes hors grille.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Basse scie avec carré une octave dessous, deux voix d’unisson, coupure vers 540 Hz sans enveloppe, chorus sur la seule couche haute.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Pluck façon premier Aphex Twin : carré, filtre ouvert, décroissance d’environ 73 ms, aucune tenue, réverbération claire à 26 %.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Désaccorder la nappe d’environ 25 cents sous la basse et la mélodie, et la filtrer vers 1,1 kHz.": {
+  "etat": "partielles",
+  "manque": [
+   "1.1"
+  ]
+ },
+ "Réduire le geste 303 à un seul paramètre de 0 à 1 : coupure de repos 100 Hz, enveloppe proportionnelle, décroissance .12, tenue .2, résonance modérée.": {
+  "etat": "absentes",
+  "manque": [
+   "100"
+  ]
+ },
+ "Techno-EBM façon Silent Servant : 138 BPM sans swing, kick 909 relevé de 10 demi-tons avec 333 ms de décroissance, charley sur chaque pas resté au centre.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Caisse claire EBM sur les pas 5 et 13, montée de 4 demi-tons, 275 ms, puis distorsion ; un tom électronique peut doubler son motif.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Faire dialoguer un charley bruité et une conga très réverbérée (85 %), chacun d’un côté, avec une distorsion automatisée différemment.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Downtempo brut : 80 à 90 BPM, swing 50 à 60 %, notes fantômes de kick sur les pas 9 et 16, caisse sur 2 et 4 avec un fantôme en fin de mesure.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Groove post-disco : 110 à 120 BPM, swing 60 à 65 %, kick aux quatre temps avec 2 et 4 un peu plus faibles et un coup ajouté sur le dernier contretemps.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Garage : kick sur le premier temps puis trois coups hors temps, certains à vélocité réduite ; caisse sur 2 et 4 avec un fantôme en toute fin de mesure ; swing 60 à 65 %.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Élargir charley et shaker avec deux copies gauche et droite dont départ, hauteur et enveloppe diffèrent (par exemple -5 et -4 demi-tons).": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Drum and bass : couper le kick sous environ 85 Hz et remonter ses médiums, pour laisser le sub à la basse.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Jungle façon Nia Archives : deux fragments d’un même break en séquence de quatre mesures, un fragment inversé, roulement de caisse en fin, hauteur +3 demi-tons, kick ajouté dessous.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Techno industrielle : overdrive sur le kick, creux vers 250 à 300 Hz, puis réduction de bits ; loger un tom distordu dans ce creux.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Réduire un woodblock à 6 bits et 22 kHz et l’ajouter sur le motif de tom, avec des accents.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Rester entre 125 et 128 BPM et ne quantifier les percussions qu’à 70 ou 80 %, kick fixe.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Kick roumain : sinus court à légère distorsion de repliement, peu compressé, coupé sous 40 Hz, sec et boisé.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Base proche du kwaito : 112 BPM, shaker en doubles croches, charley ouvert en contretemps, congas sur les pas 5, 8, 11 et 13, kick aux quatre temps ou syncopé.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Dembow : kick aux quatre temps, caisses sur les pas 4, 7, 12 et 15, entre 85 et 100 BPM ; un coup sur le pas 10 en ornement.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Shaker en doubles croches : deux coups faibles, deux coups forts, swing de 50 %, sur kick strictement calé.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Viser après limiteur un sub moyen entre -7 et -5 dB et un kick entre -18 et -12 dB à l’analyseur, et -9 à -6 LUFS à court terme dans le drop.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Lead nitzhonot : une scie et un carré à l’octave, désaccordés de -20 et +20 cents, ou de -40 et +8.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Basse en deux couches : la seconde coupée sous 500 Hz pour le seul claquement ; creuser par la vélocité plutôt que par compression latérale.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Monter nettement le swing sur les doubles croches quand on vise une deep house poussiéreuse. Attack écrit 70 à 80 % (50 % = droit), bien plus que les 55 à 60 % de sa version soulful.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Empiler un kick rond échantillonné et un kick CR-78 qui apporte seulement le bas. Limiter la compression à 3 ou 4 dB par frappe, puis 2 dB environ sur le bus.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Repousser la cloche dans le mix avec un filtre vers 1,67 kHz et filtrer le charleston fermé vers 1,78 kHz, résonance 43 %, légèrement à gauche.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Poser quelques caisses claires fantômes sur les doubles croches paires et les retarder pour souligner le swing. En ajouter davantage pour une house plus funk vers 120 BPM.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Porter le swing vers 60 % et superposer deux charlestons 909 : fermé sur toutes les doubles croches, ouvert en contretemps.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Avancer le clap de 5 ms par rapport à la grille.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Écraser le bus stéréo entier avec une 3630 réglée très fort. Braxe cite environ 12 dB de réduction sur Intro.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Ouvrir lentement un filtre qui part d’environ 75 Hz, le bloquer vers 5 ou 6 kHz pendant le break, puis le libérer d’un coup à la reprise.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Couper les graves du groupe vers 90 à 100 Hz en introduction et retirer ce coupe-bas à la reprise.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Garder le phaser discret pendant la boucle et le monter au break. Couper son retour sous 300 Hz.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Rester entre 95 et 110 BPM. Burgess y situe son boogie, plus lent et plus souple que le disco.": {
+  "etat": "absentes",
+  "manque": [
+   "110",
+   "95"
+  ]
+ },
+ "Monter vers 110 à 116 BPM avec un fort accent sur les temps 2 et 4. Cette définition encyclopédique contredit la fourchette de Burgess.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Choisir 124 à 127 BPM. Les sources vont de 120 à 130 et la même page donne deux fourchettes.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Désactiver la quantification ou la limiter à 70 ou 80 %. Déplacer les charlestons de quelques millisecondes en avance ou en retard.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Fabriquer un kick court, sec et boisé à partir d’une sinusoïde, avec saturation ou repli et légère compression. Retirer le sous-grave sous 40 Hz.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "À l’opposé, doubler le kick d’un retour parallèle très compressé, 7 à 8 dB de réduction, coupé sous 50 Hz et replacé vers −12 dB.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Régler le kick de la paire kick et basse avec un déclin de 206 ms, un coupe-bas à 40 Hz et une chaîne latérale 4:1 à relâchement de 20 ms.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Utiliser une très longue ligne de retard synchronisée par division d’horloge, par exemple 126 BPM divisé par 16.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Garder mono sous 200 Hz et éviter le limiteur écrasant. Maîtriser les sifflantes des charlestons pour le vinyle.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Jouer les charlestons des divisions 4 et 12 de 20 à 30 % plus faibles que ceux des divisions 3 et 11.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Tenir un unique accord de sol mineur 9 et chercher la variation dans les vélocités. Couper la nappe sous 142 Hz.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Employer des nappes suspendues, seconde ou quarte, à attaque longue, et couper les synthés vers 140 Hz.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Tenir la private school entre 110 et 112 BPM. Le reste du genre se place plutôt entre 112 et 115.": {
+  "etat": "illisible",
+  "manque": []
+ },
+ "Régler le swing de 54 à 58 % et l’appliquer aussi au log drum. Une autre source va jusqu’à 62 %.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Désaccorder la caisse claire de quelques demi-tons, réduire ses bits et renforcer la zone de 200 à 400 Hz.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Garder peu de swing pour 2004. L’étude associe le swing affirmé au reggaetón colombien, avec une limite de 50 % dans FL Studio.": {
+  "etat": "illisible",
+  "manque": []
+ },
+ "Ne pas confondre avec le dembow dominicain, entre 115 et 130 BPM, batterie plus forte et mélodie réduite.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Convertir les pourcentages avant de copier un réglage. Attack suit la convention MPC et Logic où 50 % est droit, 16B vaut 54 %, 16C 58 % et 16D 62 %. D’autres logiciels partent de 0 %.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Joue les notes ordinaires à 25 % de leur pas et tiens les notes accentuées à 90 ou 100 %.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Pour la séquence principale, prends une ou deux scies à peine désaccordées, un passe-bas 24 dB et une résonance dans le tiers supérieur sans auto-oscillation. Enveloppe de filtre à attaque 0, déclin 150 à 300 ms, soutien 0.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Tire la contre-séquence de la première. Transpose-la une quinte plus bas, supprime la moitié des notes au hasard et décale le reste d’une double croche. Place-la à 20 ou 30 % du centre.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Ajoute un arpège une octave au-dessus avec 6 à 8 notes de la gamme. Pas 1, 5, 9 et 13 certains, les autres entre 40 et 80 % de probabilité, plus 3 ou 4 notes repères qui reviennent toutes les 4 ou 8 mesures.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Coupe le bas à 200 Hz sur la séquence principale, 300 Hz sur la contre-séquence et 500 Hz sur l’arpège. Sépare-les au centre, à 25 % à gauche et à 25 % à droite. Si c’est trop plein, baisse les deux dernières de 2 dB avant d’égaliser.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Règle le tempo entre 145 et 155 BPM. Des morceaux montent à 170.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Autre repère, 145 à 160 BPM. La limite haute dépend du guide consulté.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Superpose une scie et un carré à une octave d’écart, l’un à −20 cents et l’autre à +20.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Garde constant l’écart entre les deux oscillateurs, par exemple 48 cents, quand tu déplaces la hauteur globale.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Préfère un passe-bas à 12 dB par octave aux 24 dB pour balayer le lead. Sans unisson, élargis-le avec un chorus de type ensemble.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Adapte le déclin de la basse au tempo : 90 à 100 ms à 138 BPM, 85 à 95 ms à 145, 70 à 85 ms à partir de 148.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Autre réglage, plus court : déclin de 60 à 90 ms et relâchement de 20 à 40 ms.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Ouvre davantage la basse full-on que la progressive. Coupure vers le haut de la plage 180 à 260 Hz avec une enveloppe de filtre de 40 ms.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Place la basse environ 3 dB sous le kick.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Pour la psytrance, pose le kick 2 à 3 dB au-dessus de la basse, puis creuse le kick de 1 à 2 dB avec un filtre étroit sur les harmoniques de la basse.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Première répartition du grave : kick de 30 à 90 Hz, basse coupée à 90 Hz avec une pente de 24 dB.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Seconde répartition : garde le grave de la basse avec un passe-haut vers 28 à 45 Hz et compte sur les enveloppes pour laisser la place au kick.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Coupe les médiums entre 200 et 600 Hz en faisant plonger le volume juste après l’attaque, puis remonter.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Vise une fondamentale de 50 à 70 Hz, un corps de 80 à 150 ms et un claquement entre 2 et 5 kHz.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Si la queue du kick recouvre la première note de basse, raccourcis-la ou retarde la basse de 5 à 15 ms.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Creuse la basse vers 300 Hz pour réduire la boue. Sur le kick, coupe aussi vers 300 Hz et remonte un peu 1,5 kHz.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Garde l’ampli de la basse en soutien complet et donne le claquement au filtre, avec un déclin d’un peu plus de 100 ms à 145 BPM et un soutien moyen.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Reste entre 134 et 140 BPM.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Travaille autour de −10 dB pour garder de la marge avant le master.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Ferme la basse davantage que pour le full-on, vers le bas de la plage 180 à 260 Hz.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Choisis 130 à 138 BPM. Un autre guide va jusqu’à 140.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Vise le croisement entre psytrance et trance : basse psy, longs breaks uplifting et riffs acides au sommet, entre 138 et 140 BPM.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Construis le thème avec au moins sept scies désaccordées et larges, plus une couche à l’octave. Coupe 6 à 9 dB sous 250 Hz.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Essaie 145 à 147 BPM. Matty Ralph y situe un titre de club, au-dessus des 138 à 140 de la trance classique.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Pour une 303 logicielle, pars d’une enveloppe à fond, d’un déclin à 36 % et d’une résonance à 70 %. Balaye ensuite la coupure.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Superpose un kick 909 grave et un second plus aigu, le second 3 dB plus fort. À 147 BPM, garde la grille droite.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Fabriquer le kick avec un seul sinus, une chute de hauteur très rapide et une enveloppe de volume. Creuser ensuite vers 300 Hz.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Faire retomber le volume juste après l'attaque puis le laisser remonter : ce creux retire la zone 200 à 600 Hz sans égaliseur.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Descendre le kick hi-tech autour de 90 ms.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Décaler la phase de la basse par rapport au kick au lieu de viser l'alignement parfait, puis vérifier la corrélation entre 40 et 80 Hz.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Méthode par calcul : lire la fréquence de la fondamentale de la basse, générer un sinus à cette hauteur, puis appliquer trois fois une chute droite de 24 demi-tons et couper le tout à une double croche.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Autre choix cité par les forums : kick et basse à une quinte juste l'un de l'autre, avec un coupe-bas de 12 ou 24 dB par octave sur la basse.": {
+  "etat": "illisible",
+  "manque": []
+ },
+ "Partir d'une seule scie dans un passe-bas 24 dB. Enveloppe de filtre à attaque nulle, déclin d'un peu plus de 100 ms à 145 BPM, maintien moyen, relâchement minimal. Résonance à zéro.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Version plus sèche : ampli et filtre avec le même déclin de 60 à 90 ms, maintien à zéro, relâchement de 10 à 30 ms, filtre entre 400 et 700 Hz.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Raccourcir les notes dès 155 BPM.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Ne creuser que la bande sous 120 Hz, et seulement où une note chevauche le kick.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Faire passer la basse FM dans une simulation d'ampli et de baffle, sans aller jusqu'à 100 % de signal traité, puis retirer le grave des côtés.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Régler le kick 1 à 1,5 dB au-dessus de la basse, sans dépasser 2 dB dans les tonalités basses.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Doubler la basse, couper la copie sous 300 Hz, la saturer fortement et la remettre très bas sous l'original.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Nettoyer la basse par des creux étroits entre 200 et 500 Hz.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Garder toute la zone sous 120 Hz en mono et retirer l'unisson large des voix qui portent la fondamentale.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Placer le claquant de la caisse claire entre 1 et 2 kHz, couper sous 200 Hz et garder une queue égale à la moitié de l'espace jusqu'au coup suivant.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Tenir le tempo entre 145 et 150 BPM.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Viser 148 à 152 BPM.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Repère plus lent : 144 à 148 BPM, l'espace donnant une impression de lenteur.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Proposition marginale : ralentir entre 115 et 134 BPM pour une forest plus dansante.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Traiter une voix jusqu'à la limite du reconnaissable : phrases de 1 à 4 mots descendues de 1 à 3 demi-tons, coupées sous 150 Hz, légèrement saturées.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Situer la darkpsy entre 148 et 160 BPM.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Borne basse divergente : 140 à 155 BPM selon le Psytrance Guide, à partir de 150 selon Psymedia.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Emprunter un vocabulaire mélodique savant est possible à 185 BPM.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Régler le hi-tech entre 170 et 200 BPM, et 180 à 190 pour le cœur.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Fourchette plus basse à connaître : 155 à 170 BPM.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Régler le creux sous le kick sur le modèle de l'outil de Psykovsky : coupure d'environ 2 ms, retour en une croche environ.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Ne pas supposer que tout psycore dépasse 200 : sur les trois pages Ektoplazm lues, la plupart des titres étiquetés psycore vont de 150 à 195 BPM.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Pour la forme extrême, 200 BPM et plus, avec des pointes à 400.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Cherche d'abord entre 130 et 140 BPM.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "N'écarte pas les tempos plus lents : des sorties étiquetées zenonesque descendent à 122-128 BPM et montent au-delà de 140.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Si tu utilises une reese, garde tout mono sous environ 120 Hz et réserve le désaccord et la largeur aux médiums.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Travaille entre 135 et 145 BPM pour la version la plus mélodique.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Monte jusqu'à 150-170 BPM pour les versions récentes et forestières.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Place-toi entre 90 et 120 BPM pour un psychill proche du Goa, avec un kick Goa classique et des sons de 303.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Descends vers 60-80 BPM pour la branche dub.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Pour une version dansante, garde batterie nette en quatre temps et basse grondante, mais vers 105 BPM.": {
+  "etat": "absentes",
+  "manque": [
+   "105"
+  ]
+ },
+ "Pour une autre répartition, coupe le kick vers 30-60 Hz et la basse vers 60-120 Hz, avec une dent de scie en mono.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Coupe tout sous 250 Hz dans le retour de réverbération. Dans le retour d'écho, retire les deux extrémités et remonte un peu entre 2 et 4 kHz.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Reste vers 135-142 BPM pour la formule actuelle.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Monte vers 145 BPM si le titre doit se mêler à un set psytrance. Réserve 130-135 à des breaks psychédéliques plus lents.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Ajoute un glissé d'environ 50 ms entre certaines notes.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Reste entre 136 et 140 BPM, avec basse en triolets, tambours ethniques et échantillons de voix.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Donne trois hauteurs à un djembé synthétique : basse à 65-80 Hz, ton à 300-420 Hz, claqué à 700-1000 Hz.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Place le morceau entre 125 et 137 BPM pour la version proche de la techno.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Vise plutôt 135-142 BPM quand le titre doit servir de pont vers la psytrance.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Laisse la basse se taire ou s'abaisser seulement là où une note recouvre le kick, et seulement sous 120 Hz.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Coupe les retours de réverbération sous 400-600 Hz et nettoie les nappes vers 300-500 Hz.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Garder une attaque d’environ 3 ms sur les notes normales et l’adoucir légèrement sur les notes accentuées.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Pour plus de brillance, monter la profondeur d’enveloppe à fond au lieu d’ouvrir le filtre. Réglage de départ proposé : decay 36 %, résonance 70 %.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Traiter le filtre comme une échelle de diodes à 18 dB/octave qui résonne fort sans auto-osciller.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Contradiction relevée : Wikipédia donne un passe-bas à 24 dB/octave, sans auto-oscillation. Comparer les deux pentes à l’oreille plutôt que d’en imposer une.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Construire sur une boucle d’une ou deux mesures à 138 BPM, kick sur chaque noire, charley ouvert 909 un peu lâche sur les croches intermédiaires.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Contradiction relevée : un autre dossier de MusicRadar recommande une décroissance courte, une attaque serrée en avant et un corps vers 30-80 Hz, avec peu de saturation.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Échelle de swing pour régler la niche : 50 % droit, 52 % à peine perceptible, 64 % franc, 73 % très marqué.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Couper sous 400 Hz environ les boucles échantillonnées avant de les empiler.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Zone de tempo à respecter : 130 à 140 BPM, percussif et balancé.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Cellule de départ sur une seule hauteur : pas 1, 4, 7, 11 et 14, porte à 50 %. Descendre le pas 7 d’une octave et monter le pas 14 d’une quinte.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Limiter le swing des charleys à 54 %. Au-delà de 56 % entre 130 et 138 BPM, le groove tire vers la house.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "N’utiliser qu’un seul élément de longueur impaire à la fois, 7, 9, 11 ou 15 pas, mixé 10 à 15 dB sous la séquence principale.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Dessiner une rampe de vélocité sur 8 mesures, de 70 à 110 vers la mesure 6, puis 60 pour les mesures 7 et 8. Envoyer aussi cette vélocité vers le filtre à 15 % environ.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Placer un bourdon une quinte sous la tonique : deux scies désaccordées de 8 cents, passe-bas vers 500 Hz, coupure bougée de ±100 Hz à 0,05 Hz.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Plan sur 9 minutes à 134 BPM : kick et bourdon 32 mesures, séquence à la 33, contre-motif à la 65, sommet de 129 à 160, repli de 161 à 224, puis kick et bourdon.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Limiter le pompage à 2 ou 3 dB, relâchement de 80 à 120 ms. Au-dessus, la piste glisse vers la tech house.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Préférer une réverbération courte, plaque de 1,2 s, prédélai 20 ms, envoi de 15 à 20 %, aigus coupés à 6 kHz.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Tempo de 125 à 130 BPM et swing fort, de 55 à 70 %.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Garder un kick 808 coupé sous 82 Hz pendant deux mesures et rendre le grave d’un coup à la mesure 3.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Tempo plus lent que le réglage actuel : 118 à 124 BPM avec 10 % de swing Maschine.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Repère voisin pour une version plus mélodique : 120 à 123 BPM, 808 douce et peu de frappes.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Avancer le rimshot de 4 ms pour que son attaque ne tombe pas sur celle du kick, le filtrer dans l’aigu puis le réverbérer.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Descendre une caisse claire de 14 demi-tons, la raccourcir et lui donner une longue réverbération. Un seul coup par mesure, sur le premier contretemps.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Faire une percussion de bruit : doubles croches à enveloppe de filtre serrée, coupure automatisée, panoramique mobile, grande réverbération et coupe-bas à 300 Hz.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Geler une réverbération à 100 % au moment choisi, enregistrer la queue, puis lui redonner un rythme par une enveloppe de volume avant de couper graves et aigus.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Tempo de référence le plus cité : 110 à 125 BPM.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Contradiction relevée : la reconstruction de Basic Channel par Attack est à 145 BPM sans swing. Le premier style du duo est rapide et chargé.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Filtrer l’accord en passe-bande à 12 dB/octave vers 450 Hz, résonance à peine relevée, LFO lent de faible profondeur et automation par-dessus.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Creuser 600 Hz d’environ 7 dB en bande large, puis couper au-dessus de 4,5 kHz et sous 100 Hz.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Faire dialoguer deux délais à bande : l’un en croche pointée avec 20 % de retour, l’autre libre à 264 ms avec 85 % de retour.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Filtrer le retour de délai en coupe-bas vers 280 Hz, avec un LFO lent de 0,25 Hz.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Ajouter une instabilité de bande : petit changeur de hauteur irrégulier après le délai, saturation sans toucher au grave, aigus coupés à 5 kHz et graves à 200 Hz.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Jouer l’emballement du délai : montée rapide du renvoi puis descente douce sur 8 mesures, limiteur à 0 dB en fin de chaîne.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Piloter les retours par section : environ 60 % en régime, 85 % en montée, 95 % brièvement à la transition, puis retour.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Écrire une ligne de tom synthétique à 141 BPM, puis doubler avec un son métallique dont le filtre tourne sur 5 mesures au lieu de 4.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Donner deux hauteurs au sub, séparées d’une quarte, et couper le master sous 37 Hz.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Déclencher l’accord environ 80 % du temps et le varier par renversement plutôt que par progression.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Recette gratuite : deux oscillateurs à -12 et -19 demi-tons, passe-bas 18 dB presque fermé, relâchement de filtre au maximum, délai en triolets de croches filtré de 230 Hz à 2,5 kHz.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Rumble : délai, réverbération, puis passe-bas vers 250 Hz, en parallèle du kick sec et 8 dB plus bas. Faire varier l’envoi de 1 ou 2 dB seulement.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Laisser vide la première double croche de chaque temps, garder presque toutes les notes sur la tonique et couper la basse sous 65 Hz et au-dessus de 350 Hz.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Rester entre 140 et 155 BPM quand le morceau penche vers la trance ou la hard house.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Monter jusqu’à 170 BPM quand la basse inversée mène et que le morceau regarde vers le hardcore.": {
+  "etat": "absentes",
+  "manque": [
+   "170"
+  ]
+ },
+ "Pour un jeu moderne et droit, viser 170 à 190 BPM sans swing.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Pour une couleur ancienne, descendre jusqu’à 140 BPM.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Rester entre 145 et 160 BPM, avec le centre festival vers 150 à 155.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Utiliser 126 à 132 BPM pour la version grand public du style.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Aller jusqu’à 135 BPM si le groove reste aéré.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Pour une version club actuelle, monter vers 134 BPM.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Placer un rim en rafale sur les quatre premières doubles croches de la mesure, puis silence. Écho à la croche, 11 % de mélange, creux de 3,7 dB à 155 Hz.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Déclencher le sidechain avec une copie du kick raccourcie à un clic, envoyée seulement au compresseur. Filtrer l’entrée du détecteur autour de 900 Hz.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Couper le bas de tout ce qui n’est ni kick ni basse vers 120 Hz.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Garder le sub et les fondamentales sous 120 Hz en mono, et placer la nappe entre C3 et C5.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Sur une 909, baisser l’énergie entre 100 et 200 Hz et ramener le poids vers 50 à 60 Hz.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Rester entre 122 et 124 BPM, 123 étant un bon départ.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Admettre une fourchette plus large : 120 à 128 BPM pour une source, 122 à 130 pour une autre, 120 à 130 pour une troisième.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Swing léger de 8 à 12 %, puis décaler seulement quelques shakers hors de la grille.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Autre réglage : 120 à 130 BPM et swing de 55 à 65 %, 50 % étant droit.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Isoler tout ce qui est sous 200 Hz et vérifier que kick et basse restent distincts. Écouter aussi la batterie seule et à bas niveau.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Swing de 55 à 60 % sur les doubles croches, 50 % étant droit.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Garder le swing à 50 %, donc parfaitement droit.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Alléger un kick 808 avec une coupe étroite vers 180 Hz et une coupe plus large et profonde vers 500 Hz, après une saturation de 1,9 dB.": {
+  "etat": "partielles",
+  "manque": [
+   "1.9"
+  ]
+ },
+ "Accorder la caisse sur le kick : kick à environ 52 Hz (sol dièse) et caisse à environ 210 Hz, deux octaves plus haut.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Faire passer toute la batterie dans un bus saturé, environ 4 dB de compression, puis une réverbe courte de 710 ms à 7,9 % sans grave.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Régler le charleston ouvert à 375 ms et panoramiquer légèrement ouvert et fermé de part et d’autre.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Distinguer la niche du ghettotech, qui joue à quatre temps entre 145 et 160 BPM. La techno bass garde le kick syncopé de l’électro et mêle électro de Detroit et de New York, Miami bass et techno analogique sombre.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Pour un swing jazz, retarde les temps forts du soliste par rapport à la section rythmique d’environ 30 ms à tempo moyen, au lieu de tout décaler.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Commence le swing à 54 % : des doubles croches droites se détendent sans sonner ternaires.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "À 90 BPM, essaie 62 % avant 66 %. Le réglage sous le triolet paraît plus souple que le triolet parfait.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Règle le swing en écoutant la boucle tourner, entre 50 et 70 %, et refais-le après un changement de tempo.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Pour faire bouger la tête et les mains, garde de l’activité entre 6,4 et 12,8 kHz et des attaques franches.": {
+  "etat": "absentes",
+  "manque": [
+   "12.8",
+   "6.4"
+  ]
+ },
+ "Fais varier l’énergie entre 50 et 100 Hz : un grave continu ne remplace pas une attaque.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Pour un kick 808, augmente fortement la fréquence pendant 6 ms seulement, puis reviens vers 49,5 Hz.": {
+  "etat": "illisible",
+  "manque": []
+ },
+ "Donne du corps au kick vers 70 à 90 Hz et creuse vers 180 Hz, une octave plus haut.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Essaie sur un kick 909 un renfort de 5 dB à 100 Hz, un creux de 3 dB à 250 Hz et deux renforts dans l’attaque.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Pour laisser passer le clic, compresse le kick avec 20 ms d’attaque et 80 ms de relâchement.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Pour une basse Reese, désaccorde deux oscillateurs de 27 centièmes dans chaque sens en mono et règle leur battement au tempo.": {
+  "etat": "absentes",
+  "manque": [
+   "27"
+  ]
+ },
+ "Donne aux notes non liées environ 58 % de la double croche. Réserve la durée pleine aux glissés.": {
+  "etat": "absentes",
+  "manque": [
+   "58"
+  ]
+ },
+ "Coupe la 303 vers 85 Hz et surveille sa zone mobile entre 500 et 1 000 Hz.": {
+  "etat": "partielles",
+  "manque": [
+   "000"
+  ]
+ },
+ "Accorde le corps d’une caisse claire vers 180 et 330 Hz, avec une chute séparée pour chaque partiel.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Pour un chorus simple, module un délai entre 10 et 50 ms. Plus court, il devient flanger.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Compte le compresseur Web Audio dans la latence et le niveau : il retarde de 6 ms et ajoute un gain automatique.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Choisis la constante de temps d’un fondu comme le temps pour faire 63 % du chemin, pas comme sa durée totale.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Éteins un oscillateur en laissant tomber le gain avec une constante de 15 ms avant de l’arrêter.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Programme l’audio environ 100 ms à l’avance avec un réveil toutes les 25 ms.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Garde les morceaux d’un set à moins de 5 % de leur tempo d’origine quand c’est possible.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Pour aller de 128 à 150 BPM, monte en huit paliers égaux, un par mesure, pendant une boucle sans batterie.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Pars d’un creux de 1 à 3 dB sur la basse, avec une attaque de 0 à 5 ms et un retour calé au tempo.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Pour un sub de tech house, creuse plutôt de 4 à 6 dB avec 1 à 3 ms d’attaque et 80 à 120 ms de retour.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Creuse un rumble techno de 6 à 12 dB et cale son retour près d’une croche.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Fais vivre la coupure d’un rumble entre 140 et 280 Hz sur 16 ou 32 mesures et coupe sa réverbe au bout de 1,5 s au-dessus de 135 BPM.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Essaie un creux large pour laisser pomper la musique ou seulement sous 250 Hz pour le cacher.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Cherche le point fort du kick entre 100 et 200 Hz et retire cette même bande à la basse.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Coupe le kick sous 30 à 40 Hz quand le contenu inaudible prend de la marge.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Ne remonte pas automatiquement 50 ou 60 Hz pour obtenir plus de basse. Travaille les harmoniques deux à trois octaves plus haut.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Garde le sub en mono sous 100 à 120 Hz et place la largeur dans ses harmoniques.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Garde un doublage stéréo sous 40 ms si tu veux un seul son large. Au-delà, il peut devenir un écho.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Coupe la réverbe bien plus haut que le son sec : 400 Hz sur une acid et 300 Hz sur une réverbe de cassure.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Laisse une crête vraie de −1 dBTP à un master à −14 LUFS. Descends à −2 dBTP s’il est plus fort.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Arrête les passages forts vers −10 LUFS à court terme. Ne règle pas tout un morceau calme sur ce chiffre.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Mixe les passages les plus forts vers −16 à −18 LUFS à court terme avant le mastering.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Compare plusieurs niveaux après normalisation : Apple Music cite −16, Spotify, YouTube et Tidal −14, Deezer −15 LUFS.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Pour une sortie club dense, compare un maître à −7 ou −6 dB RMS avec une version moins écrasée à niveau égal.": {
+  "etat": "retrouvées",
+  "manque": []
+ },
+ "Mesure le niveau intégré par blocs de 400 ms qui se chevauchent à 75 %, avec deux seuils.": {
+  "etat": "illisible",
+  "manque": []
+ },
+ "Pour mesurer une crête vraie, suréchantillonne à 192 kHz au moins avant de prendre le maximum.": {
+  "etat": "illisible",
+  "manque": []
+ },
+ "Joue le kick stable 80 % du temps et tire le motif euclidien de cinq coups sur seize le reste.": {
+  "etat": "retrouvées",
+  "manque": []
+ }
+}
