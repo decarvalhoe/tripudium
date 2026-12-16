@@ -32,6 +32,8 @@ async function main() {
     await page.goto(pathToFileURL(page0).href);
     await page.evaluate(() => studioTones.ready);
     const dest = page.waitForEvent('download', { timeout: 600000 });
+    // L'erreur utile est celle de la page, pas l'attente interrompue par la fermeture.
+    dest.catch(() => {});
     list = await page.evaluate(async () => {
       // Les synthèses d'origine des huit pistes roumaines servent de repère : "-kick", "-clap"…
       const ids = [...Object.keys(studioTones.names), ...['kick', 'clap', 'hat', 'bass', 'dub', 'wood', 'haze', 'rim'].map(k => '-' + k)],

@@ -84,8 +84,8 @@ async function main() {
       return { sounds: names.length, samples: names.filter(studioTones.has).length, peak: Math.max(...peaks) };
     });
     console.log(audio);
-    assert.equal(audio.samples, 24);
-    assert.equal(audio.sounds, 99);
+    assert.equal(audio.samples, 61);
+    assert.equal(audio.sounds, 136);
     // A transposed chord or a change of velocity does not count as a new rhythm.
     const variety = await p.evaluate(() => {
       const run = liveLab.create('roDub', 128, 18437, 'story'),

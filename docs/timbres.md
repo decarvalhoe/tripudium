@@ -65,8 +65,10 @@ Les 162 prises proviennent de la [Versilian Community Sample Library](https://gi
 
 Les prises sont raccourcies, recentrées en stéréo, ajustées en niveau et séparées par des silences. Le lecteur compense le décalage du décodeur et transpose la prise la plus proche. Le piano à queue, le piano FM et le vibraphone ont deux nuances. Les percussions alternent entre plusieurs frappes selon leur position dans la mesure.
 
-Le fichier HTML autonome contient un MP3 stéréo de 2,27 Mo. Il est décodé une fois par page en mémoire, soit environ 44 Mo de données audio. Si le décodage échoue, les pistes concernées reprennent leur synthèse d’origine. Aucune banque distante ni clé API n’est nécessaire.
+Une deuxième banque ajoute 134 prises et 37 sons : vraie batterie, percussions du monde, métal frappé, voix, cordes, guitare, flûte, hautbois, saxophone et basses jouées. Toutes les sources sont déclarées CC0 par leur dépôt. Le [second relevé](timbres-sources-2.json) donne leur origine. `python3 -I outils/banque.py CACHE --ecrire` reconstruit cette banque à partir de révisions fixes.
+
+Le fichier HTML autonome contient deux MP3 stéréo, de 2,27 et 1,43 Mo. Ils sont décodés une fois par page en mémoire, soit environ 44 et 31 Mo de données audio. Si le décodage échoue, les pistes concernées reprennent leur synthèse d’origine. Aucune banque distante ni clé API n’est nécessaire.
 
 ## Vérification
 
-Avec Node, Chrome et `playwright-core`, lancer `node tests/timbres.cjs`. Le test rend les 99 sons, compare les mesures 49 à 56 de 24 titres de la même niche et contrôle un changement en lecture. `node outils/timbres.cjs` relève le niveau, le centre spectral et la durée de chaque son. Il vérifie aussi le brouillon manuel, les samples personnels et le repli sur la synthèse. Les indicateurs de répétition mesurent le placement des notes et les choix d’instruments. L’équilibre du mix se juge à l’écoute.
+Avec Node, Chrome et `playwright-core`, lancer `node tests/timbres.cjs`. Le test rend les 136 sons, compare les mesures 49 à 56 de 24 titres de la même niche et contrôle un changement en lecture. `node outils/timbres.cjs` relève le niveau, le centre spectral et la durée de chaque son. Il vérifie aussi le brouillon manuel, les samples personnels et le repli sur la synthèse. Les indicateurs de répétition mesurent le placement des notes et les choix d’instruments. L’équilibre du mix se juge à l’écoute.

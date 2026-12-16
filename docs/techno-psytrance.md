@@ -43,7 +43,7 @@ Elles sont rangées par famille dans **Composer → Style**, **Exemples**, **Set
 | **Psychill** | 94 | Couches lentes, arpège dans l’écho et mélodie de vent. Le tempo laisse la réverbération finir ses phrases. | [Psytrance Guide](https://psytranceguide.com) |
 | **Psybreaks** | 138 | Batterie cassée, kicks fantômes et basse psychédélique qui change de timbre toutes les quelques mesures. | [Melodigging, psybreaks](https://www.melodigging.com/genre/psybreaks) |
 | **Nitzhonot** | 150 | Kick au claquement aigu, mélodies orientales en phrygien dominant et basse sur le contretemps. | [Wikipédia, Nitzhonot](https://en.wikipedia.org/wiki/Nitzhonot), [Psytrance Guide](https://psytranceguide.com) |
-| **Tribal** | 138 | Basse en triolets entre les kicks, peaux jouées par douze et anche en phrygien dominant. | [Psytrance Guide](https://psytranceguide.com) |
+| **Tribal** | 138 | Basse en triolets entre les kicks, peaux jouées par douze, flûte ou hautbois en hijaz, la = 432 Hz et bourdon. [Le détail](tribal.md). | [Psytrance Guide](https://psytranceguide.com) |
 | **Raw trance** | 144 | Séquence trance jouée d’un trait, 303 et 909. Peu d’effets, beaucoup de filtre. | [Psytrance Guide](https://psytranceguide.com) |
 | **Uplifting psy** | 140 | Quatre accords, mélodie ouverte et basse psychédélique qui suit l’harmonie. Le break expose le thème entier. | Résumés de recherche seulement |
 | **Psy-techno** | 132 | Basse psychédélique et retenue techno. Une ligne de 7, 9 ou 11 pas glisse contre la grille. | [Psytrance Guide](https://psytranceguide.com), [E-Clip, basse](https://www.eclipmusic.com/post/clean-psytrance-bassline-by-e-clip?lang=en) |
