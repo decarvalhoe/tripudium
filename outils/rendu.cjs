@@ -39,9 +39,8 @@ async function main() {
     page.setDefaultTimeout(30000);
     await page.goto(pathToFileURL(page0).href);
     await page.evaluate(() => studioTones.ready);
-    const dest = page.waitForEvent('download', { timeout: 0 });
-    // Un échec de la page rejette également la promesse de téléchargement.
-    dest.catch(() => {});
+    const output = path.resolve(o.sortie);
+    if (!fs.existsSync(path.dirname(output))) throw Error('Dossier de sortie absent');
     const started = Date.now();
     const report = await page.evaluate(async o => {
       // Même graine pour le bruit et la réponse de salle : deux rendus d'une même version sont identiques.
@@ -127,24 +126,24 @@ async function main() {
       }
       // Par tranches pour une session de plusieurs heures. Un seul contexte, sans
       // redémarrer les effets, le master ni la phase aux limites de fichiers.
-      const frames = 120 * sr;
-      if (buf.length > frames) {
-        if (buf.length * 4 + 36 >= 2 ** 32) throw Error('Fichier trop long pour RIFF');
-        const parts = [];
-        for (let start = 0; start < buf.length; start += frames) {
-          const length = Math.min(frames, buf.length - start);
-          const part = pcmWave({ length, sampleRate: sr, getChannelData: i => buf.getChannelData(i).subarray(start, start + length) });
-          if (!start) {
-            const header = await part.slice(0, 44).arrayBuffer();
-            const view = new DataView(header);
-            view.setUint32(4, 36 + buf.length * 4, true);
-            view.setUint32(40, buf.length * 4, true);
-            parts.push(header);
-          }
-          parts.push(part.slice(44));
+      if (buf.length * 4 + 36 >= 2 ** 32) throw Error('Fichier trop long pour RIFF');
+      // Keep the original AudioBuffer until Node has acknowledged every block.
+      // A single browser download can be cancelled after the full render.
+      window.readRenderBlock = async (start, length) => {
+        const part = pcmWave({ length, sampleRate: sr,
+          getChannelData: i => buf.getChannelData(i).subarray(start, start + length) });
+        const bytes = new Uint8Array(await part.slice(start ? 44 : 0).arrayBuffer());
+        if (!start) {
+          const view = new DataView(bytes.buffer);
+          view.setUint32(4, 36 + buf.length * 4, true);
+          view.setUint32(40, buf.length * 4, true);
         }
-        download(new Blob(parts, { type: 'audio/wav' }), 'rendu.wav');
-      } else download(pcmWave(buf), 'rendu.wav');
+        if (bytes.toBase64) return bytes.toBase64();
+        let binary = '';
+        for (let i = 0; i < bytes.length; i += 8192)
+          binary += String.fromCharCode(...bytes.subarray(i, i + 8192));
+        return btoa(binary);
+      };
       return {
         niche: o.niche,
         graine: o.graine,
@@ -152,13 +151,43 @@ async function main() {
         duree: o.duree,
         mesures: o.mesures,
         secondes: buf.duration,
+        frames: buf.length,
         seconde0: start,
         mesure: sec,
         crete: peak,
         titres: [...titles.values()].filter(t => t.debut < o.mesures)
       };
     }, o);
-    await (await dest).saveAs(path.resolve(o.sortie));
+    const temp = output + '.part-' + process.pid;
+    const fd = fs.openSync(temp, 'wx');
+    try {
+      const block = 48000 * 10;
+      for (let start = 0; start < report.frames; start += block) {
+        const length = Math.min(block, report.frames - start);
+        let bytes;
+        for (let attempt = 0; attempt < 3; attempt++) {
+          try {
+            const data = await page.evaluate(([i,n]) => window.readRenderBlock(i,n), [start,length]);
+            bytes = Buffer.from(data, 'base64');
+            if (bytes.length !== length * 4 + (start ? 0 : 44)) throw Error('Bloc PCM tronqué');
+            break;
+          } catch (err) {
+            if (attempt === 2 || page.isClosed()) throw err;
+          }
+        }
+        for (let i = 0; i < bytes.length;) {
+          const written = fs.writeSync(fd, bytes, i, bytes.length - i);
+          if (!written) throw Error('Écriture du WAV interrompue');
+          i += written;
+        }
+        if (!(start % (block*100))) console.log('WAV · ' + Math.round(100*start/report.frames) + ' %');
+      }
+      if (fs.fstatSync(fd).size !== 44 + 4 * report.frames) throw Error('Longueur du WAV incorrecte');
+      fs.fsyncSync(fd);
+    } finally {
+      fs.closeSync(fd);
+    }
+    fs.renameSync(temp, output);
     report.rendu = (Date.now() - started) / 1000;
     report.erreurs = errors;
     const json = o.rapport ? path.resolve(o.rapport) : path.resolve(o.sortie).replace(/\.wav$/i, '') + '.json';

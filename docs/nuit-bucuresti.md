@@ -50,34 +50,75 @@ Sur les 40 derniers titres, le directeur a modifié 21 décisions après écoute
 
 Le lecteur alterne les prises A et B sur une horloge commune. Le mode `--lemn` du banc isole la cellule en première position pour la rejouer indépendamment du tirage du set. Deux rendus ont produit la même partition et un écart inférieur à 0,000003 dB avant égalisation. Les échantillons ne sont pas identiques au bit près. Les six premières paires correspondent à la même place et au même décalage dans le titre, à graine de set identique. Le répertoire et la durée du recouvrement peuvent donc changer. La septième compare la même cellule de Lemn, graine 959141, dans les deux interprétations vocales. Les 14 extraits FLAC sont ramenés à −18 LUFS intégrés par un gain constant. Les crêtes après égalisation restent sous −4 dBTP. Le MP3 des comparaisons enchaîne A puis B pour chaque paire.
 
-| Rendu réel, 48 kHz | Témoin | Nouvelle version | Session longue intermédiaire |
-| --- | ---: | ---: | ---: |
-| Durée | 22 min 43 s | 24 min 47 s | 2 h 00 min 47 s |
-| Mesures | 704 | 768 | 3 744 |
-| Titres amorcés | 7 | 8 | 35 |
-| Niveau intégré, LUFS | −16,10 | −16,13 | −16,05 |
-| Niveau sur 3 s maximal, LUFS | −13,82 | −13,84 | −13,36 |
-| Crête vraie estimée, dBTP | −3,32 | −3,32 | −3,31 |
-| Facteur de crête, dB | 12,77 | 12,73 | 12,88 |
-| LRA, LU | 2,50 | 2,28 | 2,25 |
-| Corrélation stéréo | 0,940 | 0,957 | 0,951 |
-| Perte en mono, dB | −0,13 | −0,09 | −0,11 |
-| Grave latéral, dB | −38,7 | −37,7 | −38,6 |
-| Écart moyen de timbre des cœurs des titres | 24,75 | 29,14 | 26,87 |
-| Écart harmonique | 0,136 | 0,119 | 0,138 |
-| Écart rythmique | 0,199 | 0,183 | 0,193 |
+| Rendu réel, 48 kHz | Témoin | Extrait final | Essai intermédiaire | Set intégral |
+| --- | ---: | ---: | ---: | ---: |
+| Durée | 22 min 43 s | 24 min 47 s | 2 h 00 min 47 s | 2 h 20 min 23 s |
+| Mesures | 704 | 768 | 3 744 | 4 352 |
+| Titres amorcés | 7 | 8 | 35 | 41 |
+| Niveau intégré, LUFS | −16,10 | −16,13 | −16,05 | −16,04 |
+| Niveau sur 3 s maximal, LUFS | −13,82 | −13,84 | −13,36 | −12,99 |
+| Crête vraie estimée, dBTP | −3,32 | −3,32 | −3,31 | −3,30 |
+| Facteur de crête, dB | 12,77 | 12,73 | 12,88 | 12,87 |
+| LRA, LU | 2,50 | 2,28 | 2,25 | 2,31 |
+| Corrélation stéréo | 0,940 | 0,957 | 0,951 | 0,950 |
+| Perte en mono, dB | −0,13 | −0,09 | −0,11 | −0,11 |
+| Grave latéral, dB | −38,7 | −37,7 | −38,6 | −39,3 |
+| Écart moyen de timbre des cœurs des titres | 24,75 | 29,14 | 26,87 | 26,51 |
+| Écart harmonique | 0,136 | 0,119 | 0,138 | 0,148 |
+| Écart rythmique | 0,199 | 0,183 | 0,193 | 0,205 |
 
-Les mesures portent sur les WAV avant encodage. Les MP3 à 256 kbit/s finissent en fondu sur huit mesures. La session longue utilise la première mémoire étendue, avant les dernières corrections de sélection, de pondération K et de voix. Elle a été rendue en un seul contexte avec les deux platines et le master actif. Les deux rendus se recoupent sur les premiers titres. Ils ne représentent pas deux heures et demie de compositions indépendantes. Un contrôle FFmpeg EBU R128 retrouve −16,1 LUFS et −3,3 dBTP sur le long. L’écart moyen de timbre progresse sur les sept cœurs comparables du nouveau rendu. Les écarts harmoniques et rythmiques baissent. Le test de timbre ne prédit donc pas une progression sur tous les axes.
+Les mesures portent sur les WAV avant encodage. Les MP3 à 256 kbit/s finissent en fondu sur huit mesures. L’extrait et l’intégrale livrés reposent sur la même version du studio. L’extrait recouvre le début du set. Le rendu continu de 4 352 mesures emploie un seul contexte, les deux platines et le master actif. Les 41 entrées du rendu concordent avec les graines, positions, côtés et recouvrements de la prise de code. Le premier essai de deux heures est conservé comme point de comparaison chiffré. Il précédait les corrections de sélection, de pondération K et de voix. L’écart moyen de timbre progresse sur les sept cœurs de titres de l’extrait par rapport au témoin court. Pour cette comparaison, les écarts harmoniques et rythmiques baissent. La colonne de l’intégrale utilise 820 paires et inclut le dernier titre partiel. Le test de timbre ne prédit donc pas une progression sur tous les axes.
 
-Le niveau pendant chaque relais est comparé à la moyenne des niveaux sur les huit mesures juste avant et après, à partir de la puissance pondérée K sans porte. Les 34 relais du long vont de −1,64 à +0,34 dB. Les sept de la version finale vont de −1,64 à −0,05 dB. Ces limites incluent les décisions de retrait de l’arrangement. La dispersion des bandes et les niveaux de grave par relais sont dans les rapports de mesure.
+Le niveau pendant chaque relais est comparé à la moyenne des niveaux sur les huit mesures juste avant et après, à partir de la puissance pondérée K sans porte. Les 34 relais de l’essai intermédiaire vont de −1,64 à +0,34 dB. Les sept de l’extrait vont de −1,64 à −0,05 dB. Les 40 de l’intégrale vont de −2,43 à +0,12 dB. Ces limites incluent les décisions de retrait de l’arrangement. La dispersion des bandes et les niveaux de grave par relais sont dans les rapports de mesure.
+
+Sur l’intégrale, FFmpeg avec le filtre `ebur128=peak=true` confirme −16,0 LUFS et −3,3 dBTP pour le WAV. Le MP3 livré redécodé mesure −16,0 LUFS et −2,1 dBTP. L’encodage augmente la crête de 1,2 dB. L’étendue de sonie reste de 2,3 LU dans les deux cas. Les niveaux intégrés des cœurs de titres du WAV vont de −16,80 à −15,27 LUFS. La plus longue plage sous le seuil de silence du banc dure 251 ms.
+
+### Attaques et fatigue
+
+Sur l’extrait, le seuil de 0,55 relève 66 variations dans 47 groupes. Une frappe de la famille charleston précède 56 d’entre elles de 40 ms au plus et toutes les 66 de 80 ms au plus. Le shaker synthétique `grit` figure dans 65 de ces cas.
+
+Sur le rendu intégral, **739 variations, réparties en 479 groupes**, franchissent le seuil. Une frappe de charleston ou de shaker précède 581 variations dans les 40 ms et 692 dans les 80 ms. Le minimum est de 26 autres écarts supérieurs à 0,12 dans une fenêtre de ±3 ms. Le repérage tient compte du retard de 208 échantillons du master et réévalue le code des platines. Les groupes séparent deux alertes distantes de plus de 40 ms. La proximité temporelle suggère des textures de bruit à examiner. Elle ne prouve ni la cause exacte de chaque variation ni l’absence de clic plus discret.
 
 ### Repères d’écoute
 
 - **3 min 06 s, Nisip.** L’appel de balafon et de tumba contraste avec le bois très sec de Zori. Les claquements aigus restent reconnaissables.
-- **6 min 43 s, Izvor.** Le relais le moins dense. Le retrait est sensible à l’oreille malgré le maintien du grave. À écouter avant toute compensation de volume.
+- **6 min 43 s, Izvor.** Le relais le plus en retrait dans l’extrait court. Le retrait est sensible à l’oreille malgré le maintien du grave. À écouter avant toute compensation de volume.
 - **18 min 20 s puis 18 min 48 s, Lemn.** La voix répond plus bas et l’écho se dégage plus vite. Elle conserve un côté nasal et électronique. Vers 18 min 54 s, une coupure de phrase descend sous le seuil de mesure pendant environ 251 ms. La pulsation retrouve sa place à la reprise.
-- **23 min 19 s, Lună.** La corde pincée se distingue bien dans les intervalles laissés par la percussion. Le dernier titre commence à 23 min 29 s.
-- **Dans le long, vers 1 h 24 min et 1 h 48 min 34 s.** D’abord une pulsation très dépouillée, ensuite un passage plus coloré avec des notes claires et des bruits d’eau. Le contraste est bien audible. La présence récurrente des petits impacts très courts reste le premier point de fatigue à tester en salle.
+- **23 min 19 s, Lună.** La corde pincée se distingue bien dans les intervalles laissés par la percussion. Le huitième titre commence à 23 min 29 s.
+- **37 min 41 s, Izvor 12.** Au creux le plus marqué du mix, les notes tenues laissent la place aux petits tambours. On perd 2,43 dB pendant les seize mesures du passage. La frappe sèche qui suit rétablit le relief. Vérifier sur façade si le changement de texture suffit à tenir la piste.
+- **50 min 12 s, Lemn 15.** Le petit son métallique reste très en avant. Sa réponse est nette, mais les répétitions aiguës peuvent lasser. Comparer avec la voix plus discrète du premier Lemn.
+- **1 h 31 min 43 s, Lac 27.** L’accord reste suspendu au-dessus du rebond de basse. On entend le creux sur la fin de la frappe. Sur cet extrait, la pulsation reste lisible.
+- **2 h 04 min 20 s puis 2 h 07 min 25 s.** Le passage entre Zori et Vapori montre la limite du contraste. Les attaques courtes restent proches. C’est surtout le changement de note tenue et de bruit de fond qui les départage.
+- **2 h 12 min 08 s, Mal 39, puis 2 h 17 min 44 s, dernier relais.** L’espace entre les coups fait ressortir le timbre d’anche. Dans le dernier relais, on peut suivre les petits impacts jusqu’à l’arrivée des accords dub. La fin en fondu correspond au point de coupe de la démonstration. Le directeur pourrait enchaîner un titre supplémentaire.
+
+## Rejouer une partition et passer en manuel
+
+Le bouton **Ouvrir le code live** lance le studio sur la graine de départ. Pour suivre les décisions enregistrées, ouvrir **Prises de code**, puis **Importer une prise** et choisir `Prises/Tripudium-Nuit.tripu`. La liste **Départ** donne accès aux 41 chapitres. Un chapitre commence au changement de platine dominante. Le lecteur MP3 permet aussi de rejoindre le début du recouvrement. Cliquer sur **Rejouer**. Pour intervenir, ouvrir de nouveau **Prises de code** et cliquer sur **Reprendre la main**. On peut éditer les deux platines pendant que le son continue.
+
+La prise de 342 130 octets conserve 4 352 mesures, 653 états de code et 864 mesures automatisées. Le banc utilise l’enregistreur natif avec une horloge virtuelle. Le fondu, le grave et le filtre de chaque platine sont échantillonnés à 32 pas par mesure. Le lecteur de démonstration affiche la position du crossfader et les deux correcteurs de grave. Les boutons de relais lancent le MP3 deux mesures avant l’entrée. Les valeurs affichées viennent de la partition. Les niveaux de sortie se mesurent sur le WAV.
+
+Les **40 titres complets** sont fournis aussi en prises individuelles, sans le fondu entre platines. Le code et la position de chaque mesure ont été comparés à la platine correspondante. Sticlă, graine 337166, clôt la capture après 96 de ses 128 mesures. Elle figure dans le mix. Le titre court d’un morceau peut revenir, son numéro et sa graine permettent de l’identifier.
+
+La nuit traverse dix séquences de trois à cinq titres sur cette graine. Après le titre 36, les cinq derniers relient une nouvelle voix de microhouse à des sonorités de chambre, puis à une réponse de dub. Le moteur propose bien les huit sensibilités et 41 distributions instrumentales différentes. Il emploie cependant le dorien sur 24 entrées, choisit le niveau 3 ou 4 sur 36 et utilise `grit`, `hiss` ou `seed` sur 31 pistes d’aigus. Douze noms reviennent dans la liste. La durée des titres est volontairement fixée ici à 128 mesures. Les 40 relais durent huit mesures pour huit d’entre eux, seize pour quatorze et trente-deux pour dix-huit. Ces fréquences et la récurrence des sons courts limitent encore l’impression de surprise.
+
+Le fichier `Extrait.tripu` partage les 768 premières mesures du long. Codes A et B, positions et gestes coïncident. Un seul réglage de tranche diffère de 0,0001 dB sur 216 mesures, à la précision d’écriture des préécoutes. Deux exports séparés de Web Audio peuvent produire de tels écarts. Une reprise en milieu de titre réinitialise aussi les queues d’effets et une partie du bruit. Le fondu final des MP3 sert uniquement à l’écoute. Ces prises de code fonctionnent sans jeton et sans banque externe.
+
+Le studio livré a importé la prise complète dans un Chrome isolé. Le contrôle de lecture a démarré directement à la mesure d’indice 4 272, au dernier chapitre. Il a confirmé les deux codes, leurs positions, la présence d’un signal et le retour des deux éditeurs sans arrêt du transport. Même essai sur le chapitre d’indice 745 de l’extrait et sur les prises individuelles 06 et 40. L’essai en temps réel couvre des fenêtres courtes.
+
+## Kick et basse
+
+`outils/grave.cjs` rejoue deux passages de huit mesures dans chacun des 40 titres complets, aux indices 48 et 80. Après une mesure de préroulage, la sonde isole la grosse caisse avec sa saturation parallèle et la basse avant et après les deux atténuations synchronisées. Les trois signaux passent par les mêmes filtres de 30 à 120 Hz. Les retours d’espace, l’égalisation des platines et le master sont exclus. Les gains des tranches proviennent des prises.
+
+Sur 2 608 frappes, l’énergie de la basse recule de **3,40 dB sur les 120 premières millisecondes** puis de 0,15 dB entre 120 et 360 ms. Le rapport basse sur kick passe de −11,80 à +2,36 dB entre ces fenêtres. Le recul laisse de la place à l’attaque. Les mesures portent sur la somme des énergies de chaque fenêtre au cours des 640 mesures observées.
+
+Pour estimer les effets de phase, le banc divise l’énergie du signal additionné par la somme des énergies séparées. Il compare uniquement les frappes où les deux sources, une fois atténuées, sont à moins de 12 dB l’une de l’autre. La référence sans atténuation est recalculée sur les mêmes frappes. Sous −3 dB, le journal note le numéro du titre, la mesure et le rapport à la grosse caisse seule.
+
+| Fenêtre | Cas comparables | Pertes avant atténuation | Pertes après | 5ᵉ centile après |
+| --- | ---: | ---: | ---: | ---: |
+| Attaque, 0 à 120 ms | 503 | 14 | 4 | −1,39 dB |
+| Queue, 120 à 360 ms | 925 | 6 | 6 | −0,79 dB |
+
+Deux frappes de Sticlă 14 et deux de Lemn 15 conservent un creux à l’attaque. La plus forte perte sur la queue se présente dans Lac 27 autour de 1 h 31 min 43 s. Elle atteint −9,10 dB par rapport à la somme des énergies et −5,83 dB par rapport au kick seul. Sur le WAV complet, le même segment descend de 6,82 dB par rapport à la médiane des huit temps de chaque côté. L’écart sur le temps entier se réduit à −1,66 dB. Le fichier `Grave-mix.json` donne les dix relevés au même emplacement sur le signal mono du master, avec la même cascade de filtres et un décalage de 208 échantillons. Le niveau de la queue et le niveau du temps entier y sont chacun comparés à leurs voisins respectifs. J’ai gardé le relâchement actuel pour conserver la réponse de basse entre les temps. Ce test de sommation ne quantifie pas le masquage perceptif par les autres instruments.
 
 ## Temps réel et reprise en main
 
@@ -108,19 +149,27 @@ node outils/timbres.cjs timbres.json --wav sons.wav
 node outils/banc-bucuresti.cjs laboratoire --lemn
 node outils/rendu.cjs set.wav --mesures 768 --graine 18437 --rapport set.json
 node outils/mesure.cjs set.wav --titres --long --json mesures.json
+node outils/partition.cjs Prises --mesures 768 --graine 18437
+node outils/grave.cjs Prises grave.json
+node outils/attaques.cjs set.wav set.json Prises/Tripudium-Nuit.tripu attaques.json
+node outils/lecteur.cjs set.wav set.json Prises
+node tests/prises.cjs
+node tests/nuit.cjs
 node tests/voyage.cjs
 node tests/bucuresti.cjs
 node tests/pilotage.cjs
 ```
 
-Pour une nouvelle épreuve de deux heures, choisir 3 744 mesures. Chrome réserve le tampon stéréo complet, environ 2,8 Go, puis assemble le WAV par parties. La mesure `--long` garde les octets du fichier en mémoire et travaille par tranches de 30 s, avec une seconde de recouvrement pour les filtres. Sur le témoin, toutes les fiches de titres et toutes les distances concordent avec le calcul complet. Le compteur de sauts contrôle ici les deux canaux. Une différence supérieure à 0,55 entre échantillons consécutifs signale aussi les attaques aiguës de shaker. Les 66 alertes de la version finale et les 547 du long demandent un examen par événement avant d’être interprétées comme des clics.
+La dernière commande construit `Ecouter.html` à côté du WAV. Le lecteur accepte aussi un MP3 de même durée dans le même dossier. Le répertoire des prises doit être voisin du son. Le lecteur vérifie la concordance de la liste des titres entre le rapport et les prises. Ajouter à côté une copie du studio nommée `Tripudium.html` avant de construire le lecteur pour activer le lien vers le code live. La page légère affiche le mix et les titres. La page de démonstration `Ouvrir.html` ajoute l’extrait et les sept paires FLAC.
 
-Les 26 suites suivantes sont passées au cours de cette intervention. Les tests liés à la voix ont été rejoués après l’ajustement. Les contrôles musicaux incluent 512 graines, 47 paires de syllabes, 820 accords de chambre, 542 notes de réponse et 2 244 frappes de tambours. Sur 72 relais, les 1 248 mesures de recouvrement vérifiées n’ont qu’une basse écrite à la fois, hors intervention manuelle. Le test de direction vérifie la restauration de la citation après le veto.
+Pour reproduire l’intégrale, fixer `--mesures 4352` pour le rendu et la partition. Chrome réserve le tampon stéréo complet, environ 3,24 Go. Le premier téléchargement monolithique de ce rendu a été annulé par le navigateur. Le banc transfère maintenant des blocs de dix secondes et Node vérifie leur longueur avant de finaliser le fichier. Les traitements ne redémarrent pas aux raccords. Les 24 limites du contrôle de 128 mesures ont été comparées à celles du premier rendu court sur 100 ms de chaque côté. La corrélation minimale dépasse 0,99999. La mesure `--long` garde les octets du fichier en mémoire et travaille par tranches de 30 s, avec une seconde de recouvrement pour les filtres. Sur le témoin, toutes les fiches de titres et toutes les distances concordent avec le calcul complet. Le compteur de sauts contrôle ici les deux canaux. Une différence supérieure à 0,55 entre échantillons consécutifs signale aussi les attaques aiguës de shaker. La sonde `attaques.cjs` rapproche ces variations des événements du code et compte les variations voisines dans le signal. Le banc attend le fichier PCM 16 bits stéréo de `rendu.cjs` et la prise correspondante.
+
+Les 28 suites suivantes sont passées au cours de cette intervention. Les tests liés à la voix ont été rejoués après l’ajustement. Les contrôles musicaux incluent 512 graines, 47 paires de syllabes, 820 accords de chambre, 542 notes de réponse et 2 244 frappes de tambours. Sur 72 relais, les 1 248 mesures de recouvrement vérifiées n’ont qu’une basse écrite à la fois, hors intervention manuelle. Le test de direction vérifie la restauration de la citation après le veto. `tests/nuit.cjs` vérifie le WAV, la partition, les deux sondes, la correspondance des mesures, le passage au deuxième titre sur une largeur de 390 pixels et le refus d’un rapport contenant une graine différente.
 
 ```text
 abonnements-clients atelier balance banques bucuresti code composition
-continu direction djing duo generation harmonie hybride identites master
-pilotage regie resolume ressources rominimal set timbres transport voix-peak voyage
+continu direction djing duo generation harmonie hybride identites master nuit
+pilotage prises regie resolume ressources rominimal set timbres transport voix-peak voyage
 ```
 
 Les contrôles ont utilisé un navigateur sans sortie physique audible. L’évaluation musicale repose sur des extraits et sur les mesures de l’intégralité des rendus. La collection personnelle examinée lors de la passe précédente ne fournissait aucune référence d’artiste attribuable avec certitude. Le niveau proche de −16 LUFS sert de repère interne au profil actuel. Une écoute sur façade, un retour casque, une FLX4 physique et un panel de DJ restent nécessaires avant d’affirmer une équivalence à un disque commercial. La prochaine priorité est d’écouter en aveugle les figures de shaker, les réponses vocales et le relais d’Izvor, avec une référence choisie par le DJ.
