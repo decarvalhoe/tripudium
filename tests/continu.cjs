@@ -200,7 +200,14 @@ async function main() {
     await p.waitForFunction(
       () => showRun.entries[1].external && showRun.flow.requests === 0 && !showRun.flow.remote
     );
+    // A singable proposal is played as it was sent.
     assert.deepEqual(await p.evaluate(() => showRun.entries[1].recipe.hook), [0, null, 1, 0, null, null, 2, null]);
+    // A crowded one is thinned, here as in every other style. Only an arpeggio may keep its six notes.
+    assert.ok(await p.evaluate(() => {
+      const r = showRun.entries[1].recipe,
+        notes = songCraft.polish({ ...r, hook: [0, 1, null, 4, 2, 2, 4, null] }).hook.filter(d => d !== null).length;
+      return notes >= 2 && notes < (songCraft.bearing(r) === 'run' ? 7 : 6);
+    }), 'a crowded proposal finds its silences');
     reply = 'wrong';
     await p.click('#lcEnable');
     await p.waitForFunction(() => showRun.flow.message.includes('hors cadre'));

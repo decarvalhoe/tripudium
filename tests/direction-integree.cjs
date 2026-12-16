@@ -53,7 +53,7 @@ async function main() {
         try { compile(code); } catch(e) { bad.push([i,e.message]); }
       }
       check(!bad.length,'Exemples invalides '+JSON.stringify(bad.slice(0,5)));
-      let odd=0, answers=0, guides=0;
+      let odd=0, held=0, guides=0;
       for(const [style,spec] of Object.entries(styles)) {
         check(Object.hasOwn(studyCards,style),'Fiche absente '+style);
         const r = { ...setRecipe({length:128,bpm:spec.bpm??125},{style,seed:4242,root:spec.root,energy:3}), directed:true };
@@ -64,15 +64,11 @@ async function main() {
           if(g!==dj)guides++;
         }
         if (style==='hypnotic') {
-          const P=compile(scoreCode(r,3)), bed=P.v.find(v=>v.kind==='haze'), lead=P.v.find(v=>v.kind==='ping');
-          for(let b=48;b<56;b++) {
-            const voices=cyc(bed,P,b);
-            check(voices.length<=2,'Accord trop épais');
-            if(voices.length) {
-              check(!cyc(lead,P,b).length,'Attaques simultanées sur le motif');
-              answers++;
-            }
-          }
+          // The bed holds under the tune: a few long ties, never a chord struck every bar.
+          const P=compile(scoreCode(r,3)), bed=P.v.find(v=>v.kind==='haze');
+          const ties=Array.from({length:8},(_,k)=>cyc(bed,P,48+k)).flat();
+          check(ties.length&&ties.reduce((a,e)=>a+e.d,0)/ties.length>=2,'Nappe hachée');
+          held+=ties.length;
         }
         if (style==='acidTek') for(let seed=1;seed<=16;seed++) {
           const score=scoreCode({...r,seed,lab:'odd'},3);
@@ -83,7 +79,7 @@ async function main() {
           odd++;
         }
       }
-      check(answers>0 && guides>0 && odd>0,'Pas de réponse, de repère ou de boucle impaire '+[answers,guides,odd]);
+      check(held>0 && guides>0 && odd>0,'Pas de nappe tenue, de repère ou de boucle impaire '+[held,guides,odd]);
       $('craft').click();
       const picker=$('studyStyle');
       check(picker.options.length===53,'Niches du sélecteur');
@@ -95,7 +91,7 @@ async function main() {
       $('studyUse').click();
       check(first.startsWith('Garde les percussions.')&&first.includes(studyCards.hypnotic[1])&&first===$('idea').value,'Consigne doublée ou écrasée');
       check(text===craftArea().value,'Le texte du DJ a changé');
-      return {cards:studyCards, answers,guides,odd,examples:examples.length,link:$('studyMore').href};
+      return {cards:studyCards, held,guides,odd,examples:examples.length,link:$('studyMore').href};
     },archive.conseils.flatMap((t,i)=>t.tripudium?[[i,t.tripudium]]:[]));
     const {cards,link,...metrics}=report;
     for(const [style,[id,cue]] of Object.entries(cards)){

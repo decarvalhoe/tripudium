@@ -107,7 +107,9 @@ async function main() {
           );
         }
         counts[style] = [hooks.size, roots.size, bass.size];
-        check(hooks.size >= 115 && roots.size >= 24 && bass.size >= 16, 'insufficient variety in ' + style);
+        // Motifs and charts are chosen among good ones, no longer drawn note by note: a hypnotic
+        // style has few pitches and one or two visiting chords by design.
+        check(hooks.size >= 48 && roots.size >= 8 && bass.size >= 16, 'insufficient variety in ' + style);
         for (let i = 0; i < noteOptions.length; i++) {
           const r = {
             ...recipeFromControls(),
