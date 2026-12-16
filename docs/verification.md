@@ -60,7 +60,8 @@ Le relais de break est couvert par `set.cjs` et `balance.cjs`, y compris lorsque
 | `nuit.cjs` | Rendu long, export par blocs, prise de code et lecteur local |
 | `harmonie.cjs` | Accords, résolutions et place des voix dans le set continu |
 | `ressources.cjs` | Le catalogue de 180 fiches et sa page de recherche |
-| `timbres.cjs` | Les 97 instruments rendus un par un, répétitions entre titres voisins, changement en lecture, repli sur la synthèse |
+| `techno-live.cjs` | [Peak Time et Hypnotic](peak-hypnotic.md), 640 phrases, superpositions, résolutions et reprise du code |
+| `timbres.cjs` | Les 99 instruments rendus un par un, répétitions entre titres voisins, changement en lecture, repli sur la synthèse |
 | `ensemble.cjs` | Les huit pistes de chaque étude rendues séparément, avant effets et master. Une crête suffit à repérer une piste muette |
 | `studies.cjs` | Une étude de ville : démo, isolation de la session, sept largeurs d’écran, parcours long. `node tests/studies.cjs ldnSoul - london.wav london.json` écrit aussi le rendu et le plan |
 | `previews.cjs` | Les plans enregistrés correspondent aux liens d’écoute publics |

@@ -151,6 +151,8 @@ Pendant la lecture, **Ripple** montre jusqu’à six voix récemment entendues, 
 | Annoncer un accord | `preecho 3 3/16 .6` | Les répétitions viennent avant la note, de plus en plus fortes |
 | Bloquer le sillon avant un retour | `every 8 lock` | La mesure tourne sur une demie, un quart, un huitième, un seizième |
 | Partager une phrase entre deux voix | `hocket 1/2`, puis `hocket 2/2` | Même motif sur les deux lignes |
+| Réserver les attaques au thème | `avoid ping` | La voix laisse libre chaque double croche où le ping attaque. Fonctionne aussi avec `ping2`. [Exemple](peak-hypnotic.md) |
+| Accorder un tom | `tune -5 snap .48` | La chute vers la note cible dure au plus 18 ms. Sans `snap`, le tom garde sa descente de 80 ms. |
 | Creuser un écho en stéréo | `cross .45` | 3/16 à gauche, 5/16 à droite. Laisser des trous dans le motif |
 | Ouvrir la pièce après la note | `bloom .6` | L’attaque reste sèche |
 | Inspirer avant un accord | `inhale .7` | Demande six doubles croches de silence avant la note |
