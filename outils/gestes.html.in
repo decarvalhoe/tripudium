@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Les gestes du live · Tripudium</title>
+<style>
+*{box-sizing:border-box}html{background:#101211;color:#f7f6ef;font:16px/1.5 system-ui,sans-serif;--mint:#bafb81;--edge:#363b36;--grey:#b0b9b1;--mono:ui-monospace,Consolas,monospace}
+body{max-width:1100px;margin:0 auto;padding:0 36px 36px}
+a,button{color:inherit}button,a,input,summary{cursor:pointer}button,a{text-decoration:none;font:inherit}
+button{background:transparent;border:1px solid var(--edge);border-radius:7px;padding:9px 16px;transition:background .15s}
+button:hover,a:hover,summary:hover{color:var(--mint)}button:hover{border-color:#a4ad98}
+:focus-visible{outline:3px solid #ffb071;outline-offset:3px}
+header,nav,article,.modes,.rail,.stamp,.actions,.legend,.transport,.levels{display:flex;align-items:center;gap:12px}
+header{border-bottom:1px solid var(--edge);padding:20px 0;justify-content:space-between}
+.brand{display:flex;align-items:center;font-size:18px;letter-spacing:-.6px;font-weight:760}
+.brand:before{content:'';width:6px;height:18px;margin:0 27px 0 4px;transform:skew(-24deg);background:var(--mint);box-shadow:9px 0 var(--mint),18px 0 var(--mint)}
+header a,.actions a,.actions button{font-weight:550;font-size:14px}
+header a{color:var(--grey)}
+header a+a{border-left:1px solid var(--edge);padding-left:18px;margin-left:3px}
+.stamp,.rail,.legend,.levels,.tag,.k{font:12px/1.5 var(--mono);letter-spacing:.05em;text-transform:uppercase}
+.stamp{color:var(--mint);margin-top:36px}
+.stamp:before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+h1{font-size:clamp(38px,5.5vw,65px);line-height:1.03;letter-spacing:-.065em;margin:12px 0 27px;font-weight:645}
+nav{gap:7px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+nav button{text-align:left;color:#d2d6d0;padding:12px 15px;font-size:16px;font-weight:580;line-height:1.2}
+nav button span{display:block;font:12px/1.4 var(--mono);margin-bottom:5px;opacity:.75}
+nav [aria-pressed=true]{background:var(--mint);color:#16200f;border-color:var(--mint)}
+article{align-items:start;justify-content:space-between;margin:30px 0 22px;gap:45px}
+h2{margin:0 0 8px;line-height:1.15;font-size:clamp(25px,3.3vw,35px);font-weight:625;letter-spacing:-.035em}
+p{margin:0;color:#c1c9be;line-height:1.5}
+article div:first-child{flex:1}aside{width:34%;min-width:266px;border-left:1px solid var(--edge);padding-left:22px;color:#d4dcd2;font-size:14px}
+.k{display:block;color:#97c3b6;margin:0 0 4px}
+.panel{background:#1a1e1b;border:1px solid var(--edge);padding:20px 23px 15px;border-radius:15px;box-shadow:0 16px 35px #080a0960}
+.modes,.rail,.legend,.levels,.actions{justify-content:space-between}
+.seg{display:flex;padding:3px;background:#101411;border-radius:9px;gap:3px}
+.seg button{font-size:14px;padding:7px 16px;font-weight:550;color:#d4d8d1;border-color:transparent}
+.seg [aria-pressed=true]{background:#384039;color:white}
+#a[aria-pressed=true]{background:#ffc299;color:#14130f}#b[aria-pressed=true],#play,.green{background:var(--mint);color:#141c10}
+#wave{position:relative;margin-top:16px}
+canvas{width:100%;height:92px;display:block}
+input{accent-color:var(--mint)}
+#wave input{position:absolute;width:100%;height:100%;inset:0;opacity:0;margin:0;cursor:ew-resize}
+#wave:focus-within{outline:1px solid white}
+.rail{color:#87948a;margin-top:2px;gap:0;font-size:10px}
+.rail span{flex:1}
+.transport{margin-top:12px;gap:15px}
+#play{border:none;min-width:115px;font-size:15px;font-weight:675}
+#play:hover,.green:hover{color:#182315;filter:brightness(1.08)}
+#clock{font:14px var(--mono);white-space:nowrap}
+#status,.legend,.levels{color:var(--grey)}
+#status{margin-left:auto;font:13px/1.4 var(--mono)}
+#gain{width:95px}
+.legend,.levels{font-size:11px;letter-spacing:.025em;flex-wrap:wrap}
+.legend{border-top:1px solid #373f38;padding-top:12px;margin-top:16px}
+.legend span:first-child{font:14px/1.45 system-ui;text-transform:none;letter-spacing:0;color:#e0e4d9;flex:1}
+.actions{margin:20px 0 16px;justify-content:flex-start;flex-wrap:wrap}
+.actions a,.actions button{padding:10px 15px;border:1px solid var(--edge);border-radius:7px}
+#value{font:14px/1.4 var(--mono);color:var(--mint);margin-left:auto;overflow-wrap:anywhere}
+details{border-top:1px solid var(--edge);padding:12px 0;font-size:14px}
+pre{border-radius:10px;padding:14px;background:#191d1a;font:13px/1.6 var(--mono);white-space:pre-wrap;word-break:break-word;color:#dce4d2;max-height:395px;overflow:auto}
+.levels{gap:12px;padding-top:4px}small{font-size:12px;color:#9ca89c;display:block;margin-top:12px}
+[hidden]{display:none!important}
+@media(max-width:740px){
+body{padding:0 16px 24px}header{padding:14px 0}.stamp{margin-top:24px}
+header a{font-size:13px}header a+a{padding-left:10px;margin-left:0}
+.brand{font-size:16px}.brand:before{height:15px}h1{margin-bottom:20px}
+nav{gap:4px}nav button{font-size:12px;padding:10px 1px;text-align:center}nav button span{margin-bottom:3px}
+article{margin:22px 0 14px;gap:12px;flex-direction:column}article p{font-size:14px}
+aside{width:auto;font-size:13px;padding-left:12px}
+.k{font-size:11px;margin:0}.panel{padding:12px}
+.seg{flex:1;gap:1px}.seg button{font-size:13px;white-space:nowrap;flex:1;padding:7px 5px}
+.modes,.transport{flex-wrap:wrap;gap:6px}.legend span:first-child{flex:auto;font-size:13px}
+#status{width:100%;font-size:11px;order:4}#gain{margin-left:auto;width:70px}
+#clock{font-size:12px}#play{min-width:88px;font-size:14px;padding:9px 8px}
+canvas{height:75px}.levels{font-size:10px}.actions{gap:7px;margin-top:14px}
+.actions a,.actions button{font-size:13px;padding:9px}#value{margin-left:0;font-size:12px}
+}
+</style>
+<header><div class="brand">Tripudium</div><div class="actionsTop"><a id="show" href="Ecouter.html">Set continu ↗</a><a href="Tripudium.html?live=roDub&set=128.story.18437" target="_blank" rel="noopener">Studio ↗</a></div></header>
+<main>
+<div class="stamp">București &nbsp;/&nbsp; Deconstruct Lab &nbsp; 001</div>
+<h1>Cinq gestes du live</h1>
+<nav aria-label="Études" id="nav"></nav>
+<article>
+<div><h2 id="title"></h2><p id="hear"></p></div>
+<aside><span class="k">Décision du directeur</span><span id="why"></span></aside>
+</article>
+<section class="panel" aria-label="Comparaison sonore">
+<div class="modes">
+<div class="seg"><button id="piste">Piste + kick</button><button id="mix">Mix complet</button></div>
+<div class="seg"><button id="a">A · Sans</button><button id="b">B · Avec</button></div>
+</div>
+<div id="wave"><canvas id="shape" aria-hidden="true"></canvas><input id="pos" aria-label="Position dans les huit mesures" type="range" min="0" max="9999" value="0"></div>
+<div class="rail"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span><span>07</span><span>08</span></div>
+<div class="transport">
+<button id="play">▶ Jouer</button><span id="clock">00:00 / 00:15</span>
+<span id="status" role="status"></span><input id="gain" type="range" min="0" max="100" value="69" aria-label="Volume">
+</div>
+<div class="legend"><span id="compare"></span><span id="level"></span></div>
+</section>
+<div class="actions"><a class="green" id="studio" target="_blank" rel="noopener">Modifier dans Tripu ↗</a><button id="copy">Copier le code B</button><a id="file" download>Code .txt ↓</a><code id="value"></code></div>
+<details id="source"><summary>Partition complète de B</summary><pre id="code"></pre></details>
+<div class="levels"><span id="meta"></span><span>Espace · lecture &nbsp; A / B · version &nbsp; 1–5 · étude</span></div>
+<small>Les extraits sont des créations de Tripudium. Chaque paire est alignée en sonie. La version modifiable ouvre une session isolée avec la même écriture sur les deux platines. Les niveaux du studio restent libres.</small>
+</main>
+<script>
+'use strict';
+const model=__DATA__;
+const lessons=[
+ ['Basse','La basse reprend son souffle','Écoute le silence juste avant chaque kick. Dans la deuxième mesure, une note très courte annonce le contretemps et la dernière remonte dans la gamme.','Réserver cette relance aux basses courtes. Les longues notes de sub gardent leur durée.','Des levées viennent s’ajouter au motif. Les durées et les accents changent.'],
+ ['Écho','Une frappe, six réponses','Écoute la première frappe de bois au casque. Les réponses passent d’un côté à l’autre, s’assombrissent et s’effacent à chaque kick.','Chercher un trou entre la basse, les accords et le soliste. Retirer les coups qui masqueraient la réponse.','Les échos prennent la place des coups retirés.'],
+ ['Charley','Le temps reste en place','Suis le kick. Les charleys intermédiaires arrivent un peu après le milieu, plus courts et plus légers. La fin de la deuxième mesure reprend de la force.','Choisir un charley articulé. Déplacer les seules doubles croches intermédiaires en tenant compte du swing déjà présent.','Les coups intermédiaires sont plus légers. Les appuis restent en place.'],
+ ['Accord','La couleur traverse le champ stéréo','Compare les mesures 2 et 6 au casque. La droite précède la gauche dans l’ouverture du filtre. Le mouvement parcourt huit mesures.','Tenir chaque accord jusqu’au suivant et garder la même pulsation. Un filtre par canal suffit pour créer une évolution.','Même nombre de notes. Les accords tiennent deux mesures et les deux filtres se déplacent.'],
+ ['Kick','Le kick dessine le grave','Écoute ce qui apparaît entre deux coups. Un retour de pièce très sombre suit le kick avec une double croche de retard. Les deux derniers coups le laissent mourir.','Utiliser ce retour mono seulement pendant une suspension sans ligne de basse. Le creuser à chaque impact.','La basse reste muette. Le kick alimente seul le retour grave.']
+];
+const $=id=>document.getElementById(id);
+const ctx=new AudioContext({sampleRate:48000}), master=ctx.createGain();
+master.connect(ctx.destination);
+master.gain.value=Number($('gain').value)/100;
+$('gain').oninput=()=>master.gain.setTargetAtTime(Number($('gain').value)/100,ctx.currentTime,.01);
+let index=-1, group='piste', version=1, running=false, base=0, offset=0, duration=0, serial=0;
+let media=null,sources=[],peaks=[],w=0,h=0,dirty=true;
+const stamp=t=>'00:'+String(Math.floor(t)).padStart(2,'0');
+const buttons=['a','b'];
+const active=() => sources.length>0;
+const now=()=>active() ? Math.max(0,ctx.currentTime-base)%duration : offset;
+function stop(){
+  offset=now();
+  for(const [s,g] of sources){
+    const t=ctx.currentTime;
+    g.gain.cancelAndHoldAtTime(t);
+    g.gain.linearRampToValueAtTime(0,t+.008);
+    s.stop(t+.012);
+  }
+  sources=[];
+  dirty=true;
+}
+function status(){
+  $('play').textContent=running?'Ⅱ Pause':'▶ Jouer';
+  if(media)$('status').textContent=(running?'Boucle':'Prêt')+' · 8 mesures · '+model.rows[index].bpm+' BPM';
+}
+function play(){
+  if(!running||!media||active())return;
+  const start=ctx.currentTime+.02;
+  base=start-offset;
+  sources=media.map((buf,i)=>{
+    const s=ctx.createBufferSource(),gain=ctx.createGain();
+    s.buffer=buf;s.loop=true;
+    gain.gain.setValueAtTime(0,start);
+    gain.gain.linearRampToValueAtTime(i===version?1:0,start+.008);
+    s.connect(gain).connect(master);
+    s.start(start,offset);
+    return [s,gain];
+  });
+}
+async function toggle(){
+  running=!running;
+  if(running){await ctx.resume();play()}else stop();
+  status();
+}
+function seek(t){
+  stop();
+  offset=Math.min(t,duration-.001);
+  play();
+}
+function select(v){
+  version=v;
+  for(const [i,id] of buttons.entries())$(id).setAttribute('aria-pressed',String(i===v));
+  const t=ctx.currentTime;
+  for(let i=0;i<sources.length;i++){
+    const g=sources[i][1].gain;
+    g.cancelAndHoldAtTime(t);
+    g.linearRampToValueAtTime(v===i ? 1:0,t+.012);
+  }
+  dirty=true;
+}
+function wave(buf){
+  const p=buf.getChannelData(0),q=buf.getChannelData(1),out=[];
+  for(let i=0;i<384;i++){
+    let peak=0;
+    for(let j=Math.floor(i*p.length/384);j<Math.floor((i+1)*p.length/384);j++)
+      peak=Math.max(peak,Math.abs(p[j]),Math.abs(q[j]));
+    out.push(peak);
+  }
+  return out;
+}
+function draw(){
+  requestAnimationFrame(draw);
+  if(!dirty&&!active())return;
+  dirty=false;
+  const c=$('shape'),g=c.getContext('2d'),r=devicePixelRatio||1;
+  w=c.clientWidth; h=c.clientHeight;
+  if(c.width!==Math.round(w*r)||c.height!==Math.round(h*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)}
+  g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);
+  const at=now(),x=duration ? at/duration:0;
+  for(let i=0;i<32;i++){
+    g.fillStyle=i%4?'#262d27':'#475449';
+    g.fillRect(i*w/32,0,1,h);
+  }
+  if(peaks.length){
+    const a=peaks[version], step=w<500 ? 3:1, dx=w/a.length;
+    for(let i=0;i<a.length;i+=step){
+      let v=a[i];
+      for(let j=1;j<step;j++)v=Math.max(v,a[i+j]);
+      const y=Math.max(2,h*.9*Math.sqrt(v));
+      g.fillStyle=i/a.length<x?'#edf4e6':version?'#a5e676':'#e9ac82';
+      g.fillRect(i*dx,(h-y)/2,Math.max(1,dx*step-.85),y);
+    }
+  }
+  g.fillStyle='#fff';g.fillRect(x*w,0,1.6,h);
+  $('pos').value=Math.round(x*9999);
+  $('clock').textContent=stamp(at)+' / '+stamp(duration);
+}
+function read(id){
+  return new Promise((resolve,reject)=>{
+    const s=document.createElement('script');
+    s.take=pair=>{s.remove();resolve(pair)};
+    s.src='Audio/'+id+'.js';s.onerror=()=>{s.remove();reject(Error('Audio absent'))};
+    document.body.append(s);
+  });
+}
+async function decode(b64){
+  const bytes=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
+  const b=await ctx.decodeAudioData(bytes.buffer);
+  for(let channel=0;channel<b.numberOfChannels;channel++){
+    const a=b.getChannelData(channel);
+    for(let j=0;j<144;j++){a[j]*=j/144;a[a.length-1-j]*=j/144}
+  }
+  return b;
+}
+async function load(i,mode){
+  if(i===index && group===mode && media)return;
+  const token=++serial;
+  stop();media=null;peaks=[];
+  if(index!==i)offset=0;
+  index=i;group=mode;
+  const row=model.rows[i], [_,title,hear,why,compare]=lessons[i],stem=mode==='piste';
+  duration=8*240/row.bpm;
+  $('level').textContent=(stem?'−24':'−18')+' LUFS · stéréo';
+  $('title').textContent=title;$('hear').textContent=hear;$('why').textContent=why;
+  $('status').textContent='Préparation…';
+  $('studio').href='Tripudium.html?ecoute=roDub&etude='+row.id;
+  $('file').href='Code/'+row.id+'.txt';
+  $('meta').textContent=row.title+' / '+row.seed+' · '+row.instrument+' · '+row.persona;
+  $('value').textContent=row.code.match(new RegExp('\\b'+row.key+' (?:"[^"]+"|[0-9.]+)'))[0];
+  $('code').textContent=row.code;
+  $('copy').textContent='Copier le code B';
+  $('piste').textContent=i===4?'Kick seul':'Piste + kick';
+  $('piste').setAttribute('aria-pressed',String(stem));
+  $('mix').setAttribute('aria-pressed',String(!stem));
+  $('a').textContent=!stem && row.old?'A · Avant':'A · Sans';
+  $('b').textContent=!stem && row.old?'B · Après':'B · Avec';
+  const count=row.hits[0]===row.hits[1]?'':row.hits.join(' → ')+' attaques. ';
+  $('compare').textContent=stem?'Même partition. Seul le paramètre '+row.key+' change.':row.old?count+compare:'Même écriture dans le mix. Un seul paramètre change.';
+  Array.from($('nav').children).forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
+  try{
+    const data=await read(row.id+'-'+group);
+    if(token!==serial)return;
+    const pair=await Promise.all([decode(data.A),decode(data.B)]);
+    if(token!==serial)return;
+    if(pair[0].length!==pair[1].length)throw Error('Durée');
+    duration=pair[0].duration;media=pair;
+    peaks=pair.map(wave);dirty=true;play();status();
+  }catch(e){
+    if(token!==serial)return;
+    running=false;status();$('status').textContent='Ouvre le dossier extrait avec son répertoire Audio.';
+  }
+}
+$('show').hidden=!model.show;
+lessons.forEach(([name],i)=>{
+  const button=document.createElement('button'),span=document.createElement('span');
+  span.textContent=model.rows[i].id;
+  button.append(span,name);
+  button.onclick=()=>load(i,group);
+  $('nav').append(button);
+});
+$('play').onclick=toggle;
+$('a').onclick=()=>select(0);$('b').onclick=()=>select(1);
+$('piste').onclick=()=>load(index,'piste');$('mix').onclick=()=>load(index,'mix');
+$('pos').oninput=()=>seek(Number($('pos').value)*duration/10000);
+$('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(model.rows[index].code);$('copy').textContent='Code B copié'}
+  catch{
+    $('source').open=true;
+    const range=document.createRange();range.selectNodeContents($('code'));
+    getSelection().removeAllRanges();getSelection().addRange(range);$('copy').textContent='Sélection prête · Ctrl+C';
+  }
+};
+window.onresize=()=>dirty=true;
+window.onkeydown=e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey||e.repeat||e.target.tagName==='INPUT')return;
+  if(e.key===' '){e.preventDefault();toggle()}
+  else if(/^[1-5]$/.test(e.key))load(Number(e.key)-1,group);
+  else if(buttons.includes(e.key.toLowerCase()))select(buttons.indexOf(e.key.toLowerCase()));
+};
+select(1);load(Math.max(0,model.rows.findIndex(r=>r.id===location.hash.slice(1))),'piste');draw();
+</script>
+</html>

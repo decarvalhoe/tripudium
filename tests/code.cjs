@@ -92,7 +92,10 @@ const { pathToFileURL } = require('node:url'),
         seen = new Set();
       for (const style of ['non', ...Object.keys(TEXTS)]) {
         codeLook = { style, amount: 0.8 };
-        for (let i = 0; i < 2; i++) draw(9e5, 160, 90, plain);
+        // Ripple is intentionally blank when no voice has sounded recently.
+        const time = performance.now();
+        if (style === 'ripple') playedCode.hit(0, live.P.v[0], { v: 'x' }, time / 1000);
+        for (let i = 0; i < 2; i++) draw(time, 160, 90, plain);
         const g = document.createElement('canvas');
         g.width = 160;
         g.height = 90;

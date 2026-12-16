@@ -54,7 +54,19 @@ const assert = require('node:assert/strict');
           }
         }
         const buf = await x.startRendering();
+        // A București or peak-time title may leave a strip silent on purpose. Only its intention can say so.
+        const intent = id === 'roDub' ? roCraft.identity(s.seed) : null,
+          peak = peakCraft.owns(id) ? peakCraft.identity(s.seed) : null,
+          rests = intent
+            ? [1, 4, 6].filter(i => intent[['', 'backRole', '', '', 'chordRole', '', 'cloudRole'][i]] === 'none')
+            : peak
+              ? [1, 3, 4, 5, 6, 7].filter(i => peak[['', 'back', '', 'low', 'motif', 'sign', 'top', 'skin'][i]] === (i === 3 ? 'seul' : 'none'))
+              : [];
         for (const [i, k] of channels.entries()) {
+          if (!played[i] && rests.includes(i)) {
+            levels[k] = null;
+            continue;
+          }
           let peak = 0,
             total = 0;
           for (const v of buf.getChannelData(i)) {

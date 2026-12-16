@@ -1,0 +1,4481 @@
+{
+ "sources": [
+  {
+   "url": "https://www.attackmagazine.com/technique/beat-dissected/uk-garage/",
+   "titre": "UK Garage (Beat Dissected)",
+   "auteur": "Attack Magazine",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/beat-dissected/create-syncopated-2-step-grooves-like-a-pirate/",
+   "titre": "Create Syncopated 2-Step Grooves Like A Pirate",
+   "auteur": "Alex Blanco",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/beat-dissected/interplanetary-criminal-style-garage/",
+   "titre": "Interplanetary Criminal-Style Garage",
+   "auteur": "Aykan Esen",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/how-to/uk-garage-tutorial",
+   "titre": "How to make a UK garage beat",
+   "auteur": "MusicRadar",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://theproducerschool.com/blogs/featured-blogs/how-to-program-uk-garage-drums-complete-guide-for-producers",
+   "titre": "How to Program UK Garage Drums",
+   "auteur": "Niek, The Producer School",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.reasonstudios.com/news/post/how-to-make-uk-garage",
+   "titre": "What is UK garage? How to make it in Reason",
+   "auteur": "Tobias Rochman",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.native-instruments.com/blogs/blog/uk-garage-music",
+   "titre": "UK garage music",
+   "auteur": "Native Instruments",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/music-tech/i-didnt-know-garage-very-well-so-i-made-a-slightly-skewed-version-of-this-sound-which-is-what-ended-up-being-my-usp-mj-cole-on-the-making-of-ukg-classic-sincere",
+   "titre": "MJ Cole on the making of Sincere",
+   "auteur": "MusicRadar",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://xlr8r.com/?p=127658",
+   "titre": "In the Studio: MJ Cole",
+   "auteur": "XLR8R",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://pocketmags.com/computer-music-magazine/october-2021/articles/the-master-producers",
+   "titre": "The Master Producers",
+   "auteur": "Computer Music",
+   "type": "interview",
+   "langue": "en",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://www.musicradar.com/music-tech/sometimes-swinging-all-the-elements-of-the-drums-doesnt-make-it-groove-better-breakout-producer-silva-bumpa-on-the-secret-to-creating-sub-bass-and-ukg-rhythms",
+   "titre": "Silva Bumpa on sub bass and UKG rhythms",
+   "auteur": "MusicRadar",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/artists/it-makes-it-sound-like-the-music-that-i-grew-up-on-the-music-that-made-me-fall-in-love-with-dance-music-why-silva-bumpa-created-his-own-r-and-b-instrumental-just-to-remix-it-into-the-garage-inspired-feel-da-same",
+   "titre": "Silva Bumpa on Feel Da Same",
+   "auteur": "MusicRadar",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.redbullmusicacademy.com/lectures/todd-edwards",
+   "titre": "Todd Edwards (lecture)",
+   "auteur": "Red Bull Music Academy",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://909originals.com/2021/03/22/interview-todd-edwards-discusses-new-single-the-chant-whats-next-for-daft-punk-and-the-inspiration-behind-his-idiosyncratic-production-style/",
+   "titre": "Interview: Todd Edwards",
+   "auteur": "909originals",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.mixesdb.com/w/1999_-_DJ_EZ_%26_MC_PSG_%26_MC_DT_%26_MC_CKP_%40_Exposure%2C_Club_Colosseum%2C_London",
+   "titre": "DJ EZ @ Exposure, Club Colosseum, 1999",
+   "auteur": "MixesDB",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/2-step_garage",
+   "titre": "2-step garage",
+   "auteur": "Wikipedia",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/artists/i-thought-i-was-amazing-at-making-garage-then-i-tried-to-make-dnb-flava-d-on-why-drum-and-bass-is-the-toughest-genre-to-produce",
+   "titre": "Flava D on garage and drum & bass",
+   "auteur": "MusicRadar",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/features/interview/roger-linn-swing-groove-magic-mpc-timing/",
+   "titre": "Roger Linn on swing, groove and MPC timing",
+   "auteur": "Attack Magazine",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/beat-dissected/beat-dissected-disclosure-never-enough/",
+   "titre": "Beat Dissected: Disclosure, Never Enough",
+   "auteur": "Attack Magazine",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/beat-dissected/dj-seinfeld/",
+   "titre": "DJ Seinfeld, Sakura (Beat Dissected)",
+   "auteur": "Aykan Esen",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/beat-dissected/breakbeat-techno/",
+   "titre": "Breakbeat Techno (Beat Dissected)",
+   "auteur": "Attack Magazine",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/beat-dissected/breakbeat-house-beats/",
+   "titre": "Breakbeat House Beats (Beat Dissected)",
+   "auteur": "Attack Magazine",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/beat-dissected/slicing-breakbeats-like-nia-archives/",
+   "titre": "Slicing Breakbeats Like Nia Archives",
+   "auteur": "Dan Brashaw",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/tuition/tech/how-to-program-an-amen-style-break-637374",
+   "titre": "How to program an Amen-style break",
+   "auteur": "MusicRadar",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/how-to/classic-breakbeat-sound",
+   "titre": "Classic breakbeat sound",
+   "auteur": "MusicRadar",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/how-to/how-to-program-a-jungle-inspired-breakbeat-loop",
+   "titre": "How to program a jungle-inspired breakbeat loop",
+   "auteur": "MusicRadar",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/tuition/tech/how-to-make-old-skool-jungle-style-breaks-464788",
+   "titre": "How to make old-skool jungle-style breaks",
+   "auteur": "MusicRadar",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://musicradar.com/news/classic-album-plump-djs-eargasm",
+   "titre": "Classic album: Plump DJs on Eargasm",
+   "auteur": "MusicRadar",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.fabriclondon.com/posts/crate-diggin-stanton-warriors-revisit-their-mix-compilation-the-stanton-session",
+   "titre": "Crate Diggin: Stanton Warriors revisit The Stanton Session",
+   "auteur": "fabric",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://ukf.com/read/stanton-warriors-rebels-with-a-cause/",
+   "titre": "Stanton Warriors: Rebels with a cause",
+   "auteur": "Dave Jenkins, UKF",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Nu_skool_breaks",
+   "titre": "Nu skool breaks",
+   "auteur": "Wikipedia",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://energyflashbysimonreynolds.blogspot.com/2023/05/breakbeat-science.html",
+   "titre": "Breakbeat science",
+   "auteur": "Simon Reynolds, citant Ethan Hein",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.ableton.com/en/blog/paradox-breakbeat-mastery/",
+   "titre": "Paradox: Breakbeat Mastery",
+   "auteur": "Ableton",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.ableton.com/es/blog/freshly-chopped-program-modern-uk-beats-in-live",
+   "titre": "Freshly Chopped: Program Modern UK Beats in Live",
+   "auteur": "Ableton / cnstruct",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=f_9mtO5Rptg",
+   "titre": "Freshly Chopped: Program Modern UK Beats in Live (vidéo)",
+   "auteur": "cnstruct",
+   "type": "video",
+   "langue": "en",
+   "acces": "resume"
+  },
+  {
+   "url": "https://www.reasonstudios.com/news/post/liquid-drum-n-bass-super-neat-beat-cheat-sheet",
+   "titre": "Liquid Drum and Bass Beat Tutorial",
+   "auteur": "Reason Studios",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.edmprod.com/how-to-make-liquid-drum-and-bass/",
+   "titre": "How to Make Liquid Drum & Bass",
+   "auteur": "EDMProd",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.edmprod.com/liquid-dnb-tips/",
+   "titre": "37 Liquid DNB Production Tips",
+   "auteur": "EDMProd",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.native-instruments.com/blogs/blog/drum-and-bass",
+   "titre": "Drum and bass",
+   "auteur": "Tim Cant, Native Instruments",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.soundbridge.io/liquid-grooves",
+   "titre": "Liquid Grooves",
+   "auteur": "SoundBridge",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.soundonsound.com/techniques/lincoln-barrett-producing-drum-bass",
+   "titre": "Lincoln Barrett: Producing Drum & Bass",
+   "auteur": "Sound On Sound",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://xlr8r.com/?p=38708",
+   "titre": "Studio Essentials: High Contrast",
+   "auteur": "XLR8R",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://kmag.co.uk/high-contrast-in-the-studio/",
+   "titre": "High Contrast: In the studio",
+   "auteur": "Kmag",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.soundonsound.com/people/tony-colman-london-elektricity",
+   "titre": "Tony Colman: London Elektricity",
+   "auteur": "Sound On Sound",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://xlr8r.com/?p=121361",
+   "titre": "Ask the Experts: LTJ Bukem",
+   "auteur": "XLR8R",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/news/tech/classic-album-calibre-on-second-sun-630101",
+   "titre": "Classic album: Calibre on Second Sun",
+   "auteur": "MusicRadar",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.bonedo.de/artikel/drum-bass-basics",
+   "titre": "Drum & Bass Basics",
+   "auteur": "Thomas Harta",
+   "type": "article",
+   "langue": "de",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Liquid_funk",
+   "titre": "Liquid funk",
+   "auteur": "Wikipedia",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://rosetta.to/u/venustheory/liquid-dnb-reese-bass-tutorial-dnb-liquid-dnb-future-garage",
+   "titre": "Liquid DnB Reese Bass Tutorial (transcription)",
+   "auteur": "Venus Theory",
+   "type": "video",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/how-to/classic-reese-bass-renegade-terrorist",
+   "titre": "Classic Reese bass like Renegade, Terrorist",
+   "auteur": "MusicRadar",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.native-instruments.com/blogs/blog/reese-bass",
+   "titre": "Reese bass",
+   "auteur": "Native Instruments",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/tuition/tech/how-to-create-a-throbbing-reese-style-sub-bass-569510",
+   "titre": "Throbbing Reese-style sub-bass",
+   "auteur": "MusicRadar",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/news/tech/classic-album-new-forms-by-roni-size-and-reprazent-588473",
+   "titre": "Classic album: New Forms by Roni Size and Reprazent",
+   "auteur": "MusicRadar",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/news/tech/roni-size-on-the-continuing-success-of-reprazent-live-and-in-the-studio-639226",
+   "titre": "Roni Size on Reprazent, live and in the studio",
+   "auteur": "MusicRadar",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.redbullmusicacademy.com/lectures/krust-planets-rock/",
+   "titre": "Krust: Planets Rock (lecture)",
+   "auteur": "Red Bull Music Academy",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://daily.redbullmusicacademy.com/2015/03/dj-krust-interview-2015",
+   "titre": "Interview: Bristol’s DJ Krust",
+   "auteur": "Red Bull Music Academy Daily",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.muzines.co.uk/articles/earth-beats/12199",
+   "titre": "Earth beats, The Mix, avril 1995",
+   "auteur": "Roger Brown",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.ableton.com/en/blog/krust-dialing-back-critical-mind/",
+   "titre": "Krust: Dialing Back the Critical Mind",
+   "auteur": "Ableton",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/news/krust-you-cant-just-carry-on-making-the-same-kind-of-drum-and-bass-its-like-staying-in-a-relationship-that-isnt-working",
+   "titre": "Krust on The Edge of Everything",
+   "auteur": "MusicRadar",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.mixesdb.com/w/1997-04-25_-_Roni_Size_%26_Krust_%40_Full_Cycle%2C_The_End%2C_London_%28One_In_The_Jungle%29",
+   "titre": "Roni Size & Krust @ Full Cycle, The End, 25.04.1997",
+   "auteur": "MixesDB",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.soundonsound.com/people/rob-playford-producing-goldie",
+   "titre": "Rob Playford: Producing Goldie",
+   "auteur": "Sound On Sound",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/beat-dissected/mystik-dubstep/",
+   "titre": "Mystik Dubstep (Beat Dissected)",
+   "auteur": "Matt Carfrae",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/tuition/tech/14-dubstep-production-tips-178489",
+   "titre": "14 dubstep production tips",
+   "auteur": "MusicRadar",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.soundonsound.com/techniques/dubstep-drums",
+   "titre": "Dubstep Drums",
+   "auteur": "Rob Talbott, Sound On Sound",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.redbullmusicacademy.com/lectures/mala-5-db-to-perfection",
+   "titre": "Mala: 5 dB to Perfection (lecture)",
+   "auteur": "Red Bull Music Academy",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://xlr8r.com/?p=93464",
+   "titre": "Building an Iconic Sound: Mala",
+   "auteur": "XLR8R",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.bonedo.de/artikel/dubstep-basics",
+   "titre": "Dubstep produzieren Workshop",
+   "auteur": "Thomas Harta",
+   "type": "article",
+   "langue": "de",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/artists/thats-all-i-had-fl-studio-and-four-plugins-made-midnight-request-line-skream-on-how-he-made-his-biggest-track-why-he-doesnt-mix-his-own-music-and-dropping-his-13-year-old-sons-tune-in-a-boiler-room-set",
+   "titre": "Skream on Midnight Request Line",
+   "auteur": "MusicRadar",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://dmy.co/features/dmz",
+   "titre": "DMZ",
+   "auteur": "DMY",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.mixesdb.com/w/2006-01-10_-_Breezeblock_-_Dubstep_Warz",
+   "titre": "Breezeblock: Dubstep Warz, 10.01.2006",
+   "auteur": "MixesDB",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://modeaudio.com/magazine/dubstep-5-production-essentials",
+   "titre": "Dubstep: 5 Production Essentials",
+   "auteur": "ModeAudio",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/tuition/tech/how-to-make-dubstep-dnb-bass-and-beats-with-icicle-355267",
+   "titre": "Dubstep/DnB bass and beats with Icicle",
+   "auteur": "MusicRadar",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Dubstep",
+   "titre": "Dubstep",
+   "auteur": "Wikipedia",
+   "type": "doc",
+   "langue": "en",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://www.musicradar.com/how-to/the-beginners-guide-to-sub-bass-how-to-program-a-basic-sound",
+   "titre": "The beginner’s guide to sub-bass",
+   "auteur": "MusicRadar",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://attackmagazine.com/technique/beat-dissected/chillout-dusty-hip-hop",
+   "titre": "Chillout: Dusty Hip Hop",
+   "auteur": "MR Hoodee",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.reasonstudios.com/news/post/trip-hop-drums-super-neat-beat-cheat-sheet",
+   "titre": "Trip-hop drums: super neat beat cheat sheet",
+   "auteur": "Reason Studios",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/tutorials/music-production-tutorials/a-simple-programmed-sub-bass-synth-sound-simply-wont-cut-it-how-to-make-a-trip-hop-bass-part",
+   "titre": "How to make a trip-hop bass part",
+   "auteur": "MusicRadar",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://musicradar.com/tutorials/music-production-tutorials/ditch-the-loops-and-build-your-own-trip-hop-beat",
+   "titre": "Ditch the loops and build your own trip-hop beat",
+   "auteur": "MusicRadar",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://musicradar.com/tutorials/the-core-thing-to-remember-is-that-your-beats-are-slow-90-bpm-maximum-and-they-are-filthy-unpacking-the-dark-sample-based-sound-of-trip-hop",
+   "titre": "Unpacking the dark, sample-based sound of trip-hop",
+   "auteur": "MusicRadar",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/news/bonobo-interview",
+   "titre": "Bonobo interview",
+   "auteur": "MusicRadar",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.ableton.com/en/blog/bonobo-path-to-migration/",
+   "titre": "Bonobo: The Path to Migration",
+   "auteur": "Ableton",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://xlr8r.com/?p=7170",
+   "titre": "Ask the Experts: Nightmares on Wax",
+   "auteur": "XLR8R",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.soundonsound.com/techniques/classic-tracks-tricky-black-steel",
+   "titre": "Classic Tracks: Tricky, Black Steel",
+   "auteur": "Sound On Sound",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://musicradar.com/how-to/program-j-dilla-hip-hop-beat",
+   "titre": "How to program a J Dilla-style hip-hop beat",
+   "auteur": "MusicRadar",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/?p=7167",
+   "titre": "Upbeat Chillwave (Beat Dissected)",
+   "auteur": "Attack Magazine",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/news/thievery-corporations-eric-hilton-talks-musical-roots-and-changing-technology",
+   "titre": "Thievery Corporation’s Eric Hilton",
+   "auteur": "MusicRadar",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.gearnews.com/the-chill-floor-killers-how-to-sound-like-kruder-dorfmeister/",
+   "titre": "How to sound like Kruder & Dorfmeister",
+   "auteur": "Stefan Wyeth, Gearnews",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://hitnmix.com/2020/11/13/kruder-dorfmeister/",
+   "titre": "Kruder & Dorfmeister",
+   "auteur": "Hit’n’Mix",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://magazine.waxpoetics.com/article/kruder-and-dorfmeister-crystalize-an-era/",
+   "titre": "Kruder and Dorfmeister Crystalize an Era",
+   "auteur": "Wax Poetics",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.planet-interview.de/interviews/kruder-dorfmeister/52262/",
+   "titre": "Interview Kruder & Dorfmeister",
+   "auteur": "Planet Interview",
+   "type": "interview",
+   "langue": "de",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.kexp.org/read/2020/11/20/midnight-perfect-world-kruder-dorfmeister-interview/",
+   "titre": "Midnight in a Perfect World: Kruder & Dorfmeister",
+   "auteur": "KEXP",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/news/tech/in-pictures-toscas-vienna-studio-616622",
+   "titre": "In pictures: Tosca’s Vienna studio",
+   "auteur": "MusicRadar",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/The_K%26D_Sessions",
+   "titre": "The K&D Sessions",
+   "auteur": "Wikipedia",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.soundonsound.com/techniques/dub-mixing",
+   "titre": "Dub Mixing",
+   "auteur": "Andrea Terrano, Sound On Sound",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.soundonsound.com/techniques/vintage-fx-faking-tape-loop-echo",
+   "titre": "Vintage FX: Faking Tape-loop Echo",
+   "auteur": "Sound On Sound",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/tuition/tech/25-dub-tips-34138",
+   "titre": "25 dub tips",
+   "auteur": "MusicRadar",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/tutorials/creating-dub-delays-with-standard-plugins/",
+   "titre": "Creating dub delays with standard plugins",
+   "auteur": "Attack Magazine",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/tutorials/dub-style-drum-processing-for-character-and-groove/",
+   "titre": "Dub-style drum processing for character and groove",
+   "auteur": "Attack Magazine",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://daily.redbullmusicacademy.com/2018/08/the-roots-of-dub",
+   "titre": "The Roots of Dub",
+   "auteur": "Red Bull Music Academy Daily",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/news/the-beginners-guide-to-dub",
+   "titre": "The beginner’s guide to dub",
+   "auteur": "MusicRadar",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://github.com/asb2m10/dexed",
+   "titre": "Dexed",
+   "auteur": "asb2m10",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://surge-synth-team.org/surge-xt/",
+   "titre": "Surge XT",
+   "auteur": "Surge Synth Team",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  }
+ ],
+ "conseils": [
+  {
+   "niches": [
+    "*"
+   ],
+   "axe": "groove",
+   "conseil": "Régler le swing en pourcentage MPC : part de la première double croche dans la paire. 50 % est droit, 66 % est le triolet. 54 % détend des doubles croches droites sans s’entendre comme du swing et, à 90 BPM, 62 % sonne plus lâche que 66 %.",
+   "parametres": {
+    "droit": "50 %",
+    "détendu": "54 %",
+    "triolet": "66 %"
+   },
+   "pourquoi": "Donne une unité commune aux tutoriels, qui parlent tous en pourcentage.",
+   "sources": [
+    "https://www.attackmagazine.com/features/interview/roger-linn-swing-groove-magic-mpc-timing/"
+   ],
+   "nature": "fait",
+   "moteur": "Dans le moteur, une double croche impaire est retardée de swing/32 de mesure. Équivalent MPC = 50 + 25 × swing : swing .16 = 54 %, swing .48 = 62 %, swing .64 = 66 %."
+  },
+  {
+   "niches": [
+    "*"
+   ],
+   "axe": "groove",
+   "conseil": "Nuancer d’abord la force des charlestons, puis chercher le swing. Roger Linn place la dynamique avant le décalage et doute de l’intérêt des retards aléatoires.",
+   "tripudium": "hat \"x*16\" gain \"[.5 .22 .38 .2]*4\" feel 0",
+   "sources": [
+    "https://www.attackmagazine.com/features/interview/roger-linn-swing-groove-magic-mpc-timing/"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "garage",
+    "ldnSoul"
+   ],
+   "axe": "kick",
+   "conseil": "Partir du squelette 2-step : kick aux pas 1 et 11, caisse claire ou clap aux pas 5 et 13. Quatre guides indépendants donnent la même position, soit la moitié du troisième temps pour le second kick.",
+   "parametres": {
+    "kick": "pas 1 et 11",
+    "claire": "pas 5 et 13",
+    "grille": "16 pas"
+   },
+   "pourquoi": "Le temps 3 reste vide, c’est là que se loge la basse.",
+   "tripudium": "kick \"x ~ ~ ~ ~ ~ ~ ~ ~ ~ x ~ ~ ~ ~ ~\"",
+   "sources": [
+    "https://www.reasonstudios.com/news/post/how-to-make-uk-garage",
+    "https://www.native-instruments.com/blogs/blog/uk-garage-music",
+    "https://www.musicradar.com/how-to/uk-garage-tutorial",
+    "https://www.attackmagazine.com/technique/beat-dissected/uk-garage/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "garage",
+    "ldnSoul"
+   ],
+   "axe": "kick",
+   "conseil": "Ajouter un kick plus faible au pas 3 entre les deux kicks principaux.",
+   "parametres": {
+    "kick": "pas 1, 3 (faible) et 11",
+    "bpm": "135"
+   },
+   "tripudium": "kick \"x ~ x ~ ~ ~ ~ ~ ~ ~ x ~ ~ ~ ~ ~\" gain \"[.9 .9 .45 .9 .9 .9 .9 .9]*2\"",
+   "sources": [
+    "https://www.reasonstudios.com/news/post/how-to-make-uk-garage"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "garage"
+   ],
+   "axe": "kick",
+   "conseil": "Écrire la cellule sur deux mesures et doubler l’attaque du kick au début de la seconde. Le premier coup de chaque mesure est un peu plus fort.",
+   "parametres": {
+    "bpm": "124-132",
+    "swing": "MPC 16, 68/69",
+    "accord": "+3 demi-tons",
+    "egalisation": "coupe sous 30 Hz, creux à 2,5 et 5 kHz"
+   },
+   "tripudium": "kick \"<[x ~ ~ ~ ~ ~ ~ ~ ~ ~ x ~ ~ ~ ~ ~] [x x ~ ~ ~ ~ ~ ~ ~ ~ x ~ ~ ~ ~ ~]>\"",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/uk-garage/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "garage"
+   ],
+   "axe": "kick",
+   "conseil": "Placer la paire de kicks rapides à la fin de la mesure, juste avant le premier temps suivant, avec le second coup moins fort.",
+   "pourquoi": "Autre place pour le double kick que chez Attack, qui le met au début de la deuxième mesure. Les deux servent à relancer la boucle.",
+   "sources": [
+    "https://theproducerschool.com/blogs/featured-blogs/how-to-program-uk-garage-drums-complete-guide-for-producers"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "garage"
+   ],
+   "axe": "rythme",
+   "conseil": "À 136 BPM, on se tient entre le garage classique, vers 130, et le speed garage, au-delà de 138. Les autres guides règlent la boucle entre 124 et 135.",
+   "parametres": {
+    "bpm": "124-132 (Attack), 127 (MusicRadar), 132 (NI), 135 (Reason), 136 (Producer School)"
+   },
+   "sources": [
+    "https://theproducerschool.com/blogs/featured-blogs/how-to-program-uk-garage-drums-complete-guide-for-producers",
+    "https://www.attackmagazine.com/technique/beat-dissected/uk-garage/",
+    "https://www.reasonstudios.com/news/post/how-to-make-uk-garage",
+    "https://www.musicradar.com/how-to/uk-garage-tutorial",
+    "https://www.native-instruments.com/blogs/blog/uk-garage-music"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "garage",
+    "ldnSoul"
+   ],
+   "axe": "groove",
+   "conseil": "Pousser le swing jusqu’à 68 ou 69 % sur la grille de doubles croches, un peu au-delà du triolet.",
+   "parametres": {
+    "swing": "68-69 % MPC 16"
+   },
+   "pourquoi": "Contredit les réglages modérés de Reason et MusicRadar. À réserver au garage classique très chaloupé.",
+   "tripudium": "swing .74",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/uk-garage/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "garage",
+    "ldnSoul"
+   ],
+   "axe": "groove",
+   "conseil": "Régler un swing modéré, 58 % dans Reason ou 50 à 60 % dans Logic, et appliquer exactement le même groove à la piste de basse.",
+   "parametres": {
+    "swing": "50-60 %"
+   },
+   "pourquoi": "Une basse droite sous une batterie qui swingue se désolidarise du kick.",
+   "tripudium": "swing .32",
+   "sources": [
+    "https://www.reasonstudios.com/news/post/how-to-make-uk-garage",
+    "https://www.musicradar.com/how-to/uk-garage-tutorial"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "garage",
+    "ldnSoul"
+   ],
+   "axe": "groove",
+   "conseil": "Ne pas faire swinguer tous les éléments pareil : les caisses claires fantômes plus que les shakers, qui restent souvent droits. On peut aussi ne retarder qu’un seul charleston ouvert.",
+   "pourquoi": "Le décalage s’entend par contraste avec une couche droite.",
+   "sources": [
+    "https://www.musicradar.com/music-tech/sometimes-swinging-all-the-elements-of-the-drums-doesnt-make-it-groove-better-breakout-producer-silva-bumpa-on-the-secret-to-creating-sub-bass-and-ukg-rhythms"
+   ],
+   "nature": "pratique",
+   "moteur": "Garder le swing commun et doser par voix : snare … pocket 1.3, hat … pocket .25, open … pocket 1."
+  },
+  {
+   "niches": [
+    "garage"
+   ],
+   "axe": "groove",
+   "conseil": "Retarder à la main les charlestons : les ouverts après les 8e et 10e doubles croches, les fermés après les 2e, 4e et 6e, magnétisme de grille coupé.",
+   "parametres": {
+    "bpm": "132"
+   },
+   "sources": [
+    "https://www.native-instruments.com/blogs/blog/uk-garage-music"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "garage",
+    "ldnSoul"
+   ],
+   "axe": "percussion",
+   "conseil": "Poser des claires fantômes aux pas 8 et 10, plus faibles que le clap, autour du deuxième kick.",
+   "parametres": {
+    "fantômes": "pas 8 et 10"
+   },
+   "tripudium": "snare \"~ ~ ~ ~ x ~ ~ x ~ x ~ ~ x ~ ~ ~\" gain \"[.6 .6 .6 .6 .6 .6 .6 .2 .6 .2 .6 .6 .6 .6 .6 .6]\"",
+   "sources": [
+    "https://www.reasonstudios.com/news/post/how-to-make-uk-garage"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "garage",
+    "ldnSoul"
+   ],
+   "axe": "percussion",
+   "conseil": "Répartir les charlestons sur deux rôles : ouverts forts aux pas 3, 7, 11, 15 et fermés plus faibles aux pas 4, 8, 12, 16. Les fermés sont les seuls que le swing retarde.",
+   "tripudium": "hat \"[~ ~ ~ x]*4\" gain .28",
+   "sources": [
+    "https://www.reasonstudios.com/news/post/how-to-make-uk-garage"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "garage",
+    "ldnSoul"
+   ],
+   "axe": "percussion",
+   "conseil": "Faire dialoguer deux rimshots au lieu d’une claire : le premier sur les contretemps, les deux sur les syncopes, l’un accordé 2 demi-tons plus haut, avec des forces qui alternent.",
+   "parametres": {
+    "accord": "+2 demi-tons sur le second",
+    "egalisation": "coupe-bas jusqu’à 170 Hz, aigus coupés vers 6 kHz",
+    "reverb": "courte, sur le premier seulement"
+   },
+   "tripudium": "rim \"~ ~ ~ x ~ ~ x ~ ~ x ~ ~ ~ ~ x ~\" gain \"[.3 .42 .24 .38]*4\" cut 6000",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/uk-garage/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "garage"
+   ],
+   "axe": "percussion",
+   "conseil": "Utiliser deux rims accordés 3 demi-tons plus bas qui se répondent sur des boucles d’une et de deux mesures. Déplacer quelques coups sur des copies accordées à un demi-ton près pour obtenir une petite mélodie.",
+   "parametres": {
+    "accord": "-3 demi-tons, copies à ±1"
+   },
+   "pourquoi": "La pièce citée tourne à 93 BPM, swing 50 % : le 2-step survit donc à un tempo lent.",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/create-syncopated-2-step-grooves-like-a-pirate/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "garage"
+   ],
+   "axe": "percussion",
+   "conseil": "En fin de mesure 4, cinq rimshots en triolets de doubles croches d’affilée servent de rupture.",
+   "parametres": {
+    "bpm": "128",
+    "grille": "triolets de doubles croches"
+   },
+   "tripudium": "rim \"~ ~ ~ [x x x]\" every 4 roll",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/interplanetary-criminal-style-garage/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "garage"
+   ],
+   "axe": "arrangement",
+   "conseil": "Au bout de huit mesures, retirer rims, charlestons ouverts et une partie des percussions, puis ramener le rim seul sur le dernier temps de la mesure 8.",
+   "parametres": {
+    "cycle": "8 mesures"
+   },
+   "tripudium": "rim \"~ ~ ~ x ~ ~ x ~\" mask \"<x!7 [~ ~ ~ x]>\"",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/create-syncopated-2-step-grooves-like-a-pirate/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "garage"
+   ],
+   "axe": "arrangement",
+   "conseil": "Accélérer un second kick sur une mesure avant la reprise, en laissant un vide à la fin et en coupant le kick principal pendant ce roulement.",
+   "parametres": {
+    "duree": "1 mesure"
+   },
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/create-syncopated-2-step-grooves-like-a-pirate/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "garage"
+   ],
+   "axe": "percussion",
+   "conseil": "Glisser un break à bas niveau sous la batterie programmée, sans sa tranche de kick, et raccourcir les tranches restantes. Le soumettre au même swing.",
+   "pourquoi": "Les bruits du break remplissent les doubles croches sans brouiller le motif.",
+   "sources": [
+    "https://theproducerschool.com/blogs/featured-blogs/how-to-program-uk-garage-drums-complete-guide-for-producers"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "garage",
+    "ldnSoul"
+   ],
+   "axe": "basse",
+   "conseil": "Laisser le premier temps vide à la basse et l’attaquer au pas 3. Ligne type en ré : ré aux pas 3, 7, 9, 12, 14, 16 et tierce mineure (fa) au pas 6.",
+   "parametres": {
+    "pas": "3, 6, 7, 9, 12, 14, 16",
+    "intervalle": "tierce mineure"
+   },
+   "pourquoi": "Le kick garde le 1 pour lui et la tierce donne le rebond.",
+   "tripudium": "bass \"~ ~ 0 ~ ~ 2 0 ~ 0 ~ ~ 0 ~ 0 ~ 0\" gate .6 organ .5",
+   "sources": [
+    "https://www.reasonstudios.com/news/post/how-to-make-uk-garage"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "garage",
+    "ldnSoul"
+   ],
+   "axe": "synthese",
+   "conseil": "Fabriquer l’orgue de basse avec une onde carrée douce une octave plus bas, modulée en anneau par une enveloppe brève, un peu de saturation, et un sinus pur deux octaves dessous sur une piste séparée.",
+   "parametres": {
+    "oscillateur": "carré, -1 octave",
+    "sub": "sinus, -2 octaves, piste séparée"
+   },
+   "pourquoi": "Seule l’attaque contient les partiels hauts, le corps reste propre.",
+   "tripudium": "bass \"~ ~ 0 ~ ~ 2 0 ~\" organ .7 decay .18 punch .5",
+   "sources": [
+    "https://www.musicradar.com/how-to/uk-garage-tutorial"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "garage",
+    "ldnSoul"
+   ],
+   "axe": "basse",
+   "conseil": "Choisir la tonalité pour que le sub repose autour de 48 Hz. En ré mineur, ré, mi et fa conviennent.",
+   "parametres": {
+    "fondamentale": "environ 48 Hz"
+   },
+   "pourquoi": "Réglage du producteur pour les sonos de club. Fa dièse 1, tonique actuelle de la niche garage, vaut 46,2 Hz et tombe juste à côté.",
+   "sources": [
+    "https://www.musicradar.com/music-tech/sometimes-swinging-all-the-elements-of-the-drums-doesnt-make-it-groove-better-breakout-producer-silva-bumpa-on-the-secret-to-creating-sub-bass-and-ukg-rhythms"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "garage",
+    "ldnSoul"
+   ],
+   "axe": "basse",
+   "conseil": "Séparer le sub des autres couches et couper les couches de basse timbrées sous 100 Hz.",
+   "parametres": {
+    "coupe-bas": "100 Hz"
+   },
+   "tripudium": "throat \"~ ~ 0 ~ ~ 2 0 ~\" hpf 100",
+   "sources": [
+    "https://www.musicradar.com/music-tech/sometimes-swinging-all-the-elements-of-the-drums-doesnt-make-it-groove-better-breakout-producer-silva-bumpa-on-the-secret-to-creating-sub-bass-and-ukg-rhythms",
+    "https://www.attackmagazine.com/technique/beat-dissected/interplanetary-criminal-style-garage/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "garage"
+   ],
+   "axe": "mixage",
+   "conseil": "Déclencher la compression du sub par le kick, attaque au plus court, pour 4 à 5 dB de réduction, retour réglé à l’oreille.",
+   "parametres": {
+    "reduction": "4-5 dB",
+    "attaque": "minimale"
+   },
+   "tripudium": "duck .4",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/interplanetary-criminal-style-garage/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "garage",
+    "ldnSoul"
+   ],
+   "axe": "harmonie",
+   "conseil": "Essayer la progression Dm9, Sibmaj7, ré mineur avec neuvième bémol ajoutée, Sibmaj7, La7(#5), puis baisser quelques notes d’une octave pour lisser les voix.",
+   "parametres": {
+    "tonalité": "ré mineur"
+   },
+   "pourquoi": "Le mi bémol donne une teinte phrygienne brève et la dominante altérée ramène au début.",
+   "tripudium": "chords \"<Dm9 Bbmaj7 Dm9 A7>\"",
+   "sources": [
+    "https://www.reasonstudios.com/news/post/how-to-make-uk-garage"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "garage",
+    "ldnSoul"
+   ],
+   "axe": "texture",
+   "conseil": "Tenir une seule note, la tonique, aux cordes pendant toute la boucle et la couper sous 600 Hz.",
+   "parametres": {
+    "coupe-bas": "600 Hz",
+    "duree": "boucle entière"
+   },
+   "tripudium": "satin \"0\" oct 1 hpf 600 gain .25",
+   "sources": [
+    "https://www.reasonstudios.com/news/post/how-to-make-uk-garage"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "ldnSoul",
+    "garage"
+   ],
+   "axe": "voix",
+   "conseil": "Découper la voix en syllabes coupées net à la double croche, transposées de +3 à +12 demi-tons, placées à contretemps. Laisser les mesures 1 et 2 clairsemées puis doubler la densité dans les mesures 3 et 4.",
+   "parametres": {
+    "transposition": "+3 à +12 demi-tons",
+    "phrase": "4 mesures"
+   },
+   "tripudium": "vowel \"<[~ ~ ~ 4 ~ ~ 2 ~]!2 [~ 4 ~ 4 ~ 2 ~ 1]!2>\" gate .4",
+   "sources": [
+    "https://www.reasonstudios.com/news/post/how-to-make-uk-garage"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "ldnSoul",
+    "garage"
+   ],
+   "axe": "voix",
+   "conseil": "N’utiliser que deux fragments de voix : un qui accentue le temps 2, un qui bégaie en fin de phrase.",
+   "parametres": {
+    "reverb": "1,1 s, 50 %"
+   },
+   "tripudium": "vowel \"~ 4 ~ <~ ~ ~ [2 2 2]>\" gate .5 room .3",
+   "sources": [
+    "https://www.musicradar.com/how-to/uk-garage-tutorial"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "ldnSoul",
+    "garage"
+   ],
+   "axe": "voix",
+   "conseil": "Construire l’accompagnement avec des miettes de voix et d’instruments : Todd Edwards dépasse parfois cent fragments par morceau, préparés en 300 à 500 échantillons avant de commencer.",
+   "pourquoi": "La mélodie naît de la succession des fragments, pas d’une phrase chantée.",
+   "tripudium": "vowel \"x(7,16)\" walk 0..7 loop 2 gate .25 pan rand",
+   "sources": [
+    "https://www.redbullmusicacademy.com/lectures/todd-edwards"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "ldnSoul",
+    "garage"
+   ],
+   "axe": "voix",
+   "conseil": "Ne pas transposer un fragment de plus de trois demi-tons : au-delà, il se dégrade même avec correction des formants.",
+   "parametres": {
+    "limite": "±3 demi-tons"
+   },
+   "pourquoi": "Contredit le tutoriel Reason, qui assume +3 à +12 pour l’effet aigu.",
+   "sources": [
+    "https://www.redbullmusicacademy.com/lectures/todd-edwards"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "ldnSoul",
+    "garage"
+   ],
+   "axe": "groove",
+   "conseil": "Jouer un shuffle de triolets de doubles croches. Edwards le tient en partie de la quantification triolet très dure de l’Ensoniq EPS.",
+   "parametres": {
+    "swing": "triolet, 66 %"
+   },
+   "tripudium": "swing .64",
+   "sources": [
+    "https://www.redbullmusicacademy.com/lectures/todd-edwards"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "ldnSoul"
+   ],
+   "axe": "voix",
+   "conseil": "Faire chanter les syllabes choisies par un interprète sur le riff de piano. Edwards choisit les syllabes pour leur son, puis les fait réenregistrer.",
+   "exemple": "Todd Edwards, The Chant",
+   "sources": [
+    "https://909originals.com/2021/03/22/interview-todd-edwards-discusses-new-single-the-chant-whats-next-for-daft-punk-and-the-inspiration-behind-his-idiosyncratic-production-style/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "ldnSoul"
+   ],
+   "axe": "voix",
+   "conseil": "Enregistrer ou écrire la voix lentement, à 105 BPM, puis l’accélérer au tempo du morceau pour accentuer vibrato, glissés et ornements.",
+   "parametres": {
+    "bpm de prise": "105",
+    "piano": "-2 demi-tons avant ralentissement"
+   },
+   "exemple": "Silva Bumpa, Feel Da Same",
+   "sources": [
+    "https://www.musicradar.com/artists/it-makes-it-sound-like-the-music-that-i-grew-up-on-the-music-that-made-me-fall-in-love-with-dance-music-why-silva-bumpa-created-his-own-r-and-b-instrumental-just-to-remix-it-into-the-garage-inspired-feel-da-same"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "ldnSoul"
+   ],
+   "axe": "voix",
+   "conseil": "Couper le grave des chœurs et aligner leurs attaques pour que le refrain frappe d’un bloc.",
+   "sources": [
+    "https://pocketmags.com/computer-music-magazine/october-2021/articles/the-master-producers"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "ldnSoul"
+   ],
+   "axe": "arrangement",
+   "conseil": "Enchaîner plusieurs transitions et changements de partie plutôt qu’un couplet-refrain tournant sur la même boucle. Edwards cite ABBA comme modèle.",
+   "sources": [
+    "https://www.redbullmusicacademy.com/lectures/todd-edwards"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "ldnSoul"
+   ],
+   "axe": "methode",
+   "conseil": "Garder une seconde version, plus nue, faite dans la foulée : le dub de Sincere a été mixé la même nuit, en environ trois heures.",
+   "pourquoi": "Le contraste entre version chantée et dub nourrit un set.",
+   "exemple": "MJ Cole, Sincere",
+   "sources": [
+    "https://www.musicradar.com/music-tech/i-didnt-know-garage-very-well-so-i-made-a-slightly-skewed-version-of-this-sound-which-is-what-ended-up-being-my-usp-mj-cole-on-the-making-of-ukg-classic-sincere"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "ldnSoul"
+   ],
+   "axe": "synthese",
+   "conseil": "Poser un Rhodes joué sous les fragments de voix : c’est l’ajout fait en studio sur Sincere, dont la voix vient d’un CD d’échantillons.",
+   "exemple": "MJ Cole, Sincere",
+   "tripudium": "chords \"<0 5 3 4>\"\ntine \"~ ~ x ~ ~ x ~ ~\" follow strum .2 gain .4",
+   "sources": [
+    "https://www.musicradar.com/music-tech/i-didnt-know-garage-very-well-so-i-made-a-slightly-skewed-version-of-this-sound-which-is-what-ended-up-being-my-usp-mj-cole-on-the-making-of-ukg-classic-sincere"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "ldnSoul"
+   ],
+   "axe": "texture",
+   "conseil": "Passer ses propres prises par délai, inversion, transposition et distorsion, puis les étaler sur un clavier comme nouvelle palette.",
+   "sources": [
+    "https://xlr8r.com/?p=127658"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "garage",
+    "ldnSoul"
+   ],
+   "axe": "mixage",
+   "conseil": "Donner au garage un kick large et solide et des percussions sèches. Le DnB inverse le rapport : kick petit et percutant, sub très présent.",
+   "pourquoi": "Repère simple pour séparer garage et liquid dans le moteur.",
+   "sources": [
+    "https://www.musicradar.com/artists/i-thought-i-was-amazing-at-making-garage-then-i-tried-to-make-dnb-flava-d-on-why-drum-and-bass-is-the-toughest-genre-to-produce"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "ldnSoul"
+   ],
+   "axe": "arrangement",
+   "conseil": "Entrer par ajouts jusqu’à une chute à la mesure 25, couper la batterie une mesure avant, puis remplacer l’arpège par la voix au moment du retour.",
+   "parametres": {
+    "chute": "mesure 25",
+    "silence": "1 mesure",
+    "sortie sans basse": "mesure 73"
+   },
+   "sources": [
+    "https://www.native-instruments.com/blogs/blog/uk-garage-music"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "garage"
+   ],
+   "axe": "espace",
+   "conseil": "Envoyer charleston, cloche et accord dans un seul écho à la croche, environ 40 % de retour, à des niveaux très différents : -25, -10 et -15 dB.",
+   "parametres": {
+    "temps": "1/8",
+    "retour": "40 %"
+   },
+   "tripudium": "hat \"~ x ~ x\" echo 3 1/8 .4",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/interplanetary-criminal-style-garage/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "ldnSoul"
+   ],
+   "axe": "rythme",
+   "conseil": "Déplacer l’intérêt sur les claires décalées, rims, woodblocks et nappes percussives, kick clairsemé. C’est ce qui sépare le 2-step du quatre temps.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/2-step_garage"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "breaks"
+   ],
+   "axe": "rythme",
+   "conseil": "Situer les nu skool breaks entre 125 et 140 BPM, avec une basse dominante et moins de boucles hip-hop que le big beat.",
+   "parametres": {
+    "bpm": "125-140"
+   },
+   "pourquoi": "La niche est réglée à 142, au-dessus de cette plage.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Nu_skool_breaks"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "breaks"
+   ],
+   "axe": "kick",
+   "conseil": "Placer un kick 909 séparé sur le premier temps et sur le dernier contretemps de la mesure, puis baisser les tranches du break qui tombent au même endroit.",
+   "parametres": {
+    "bpm": "136-140",
+    "swing": "55-60 %",
+    "kick": "pas 1 et 15"
+   },
+   "tripudium": "kick \"x ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ x ~\" dist .3",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/breakbeat-techno/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "breaks"
+   ],
+   "axe": "groove",
+   "conseil": "Viser 55 à 60 % de swing sur un break à 136-140 BPM.",
+   "parametres": {
+    "swing": "55-60 %"
+   },
+   "tripudium": "swing .28",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/breakbeat-techno/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "breaks"
+   ],
+   "axe": "groove",
+   "conseil": "Jouer la phrase de kick à la main sur quatre mesures, sans quantifier, et déplacer la claire jusqu’à ce qu’elle se cale sur ce kick.",
+   "parametres": {
+    "bpm": "130",
+    "phrase": "4 mesures",
+    "claire": "temps 2 et 4"
+   },
+   "tripudium": "feel .3",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/dj-seinfeld/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "breaks"
+   ],
+   "axe": "percussion",
+   "conseil": "Réserver deux petits roulements de triples croches à la quatrième mesure et supprimer quelques charlestons avant eux pour créer l’attente.",
+   "parametres": {
+    "grille": "1/32",
+    "place": "mesure 4"
+   },
+   "tripudium": "hat \"x*4\" every 4 roll rarely mute",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/dj-seinfeld/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "breaks",
+    "bristolRoll"
+   ],
+   "axe": "rythme",
+   "conseil": "Reproduire l’ossature de l’Amen : deux mesures de funk presque standard, puis deux mesures où la claire du temps 4 est repoussée d’un demi-temps. En mesure 4, une cymbale tombe entre les temps 3 et 4.",
+   "parametres": {
+    "bpm": "137",
+    "phrase": "4 mesures"
+   },
+   "pourquoi": "La surprise est dans la seconde moitié. Une boucle d’une mesure la perd.",
+   "tripudium": "snare \"<[~ ~ ~ ~ x ~ ~ ~ ~ ~ ~ ~ x ~ ~ ~]!2 [~ ~ ~ ~ x ~ ~ ~ ~ ~ ~ ~ ~ ~ x ~]!2>\"",
+   "sources": [
+    "https://www.musicradar.com/tuition/tech/how-to-program-an-amen-style-break-637374"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "breaks",
+    "bristolRoll"
+   ],
+   "axe": "percussion",
+   "conseil": "Tenir une ride en croches régulières et fortes, sans nuance, sous des kicks et claires très nuancés.",
+   "tripudium": "open \"x*8\" gain .3",
+   "sources": [
+    "https://www.musicradar.com/tuition/tech/how-to-program-an-amen-style-break-637374"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "breaks",
+    "liquid",
+    "bristolRoll"
+   ],
+   "axe": "groove",
+   "conseil": "Ne pas écrire le groove d’un break au quadrillage : sur l’Amen, presque aucune attaque ne tombe exactement sur la double croche. Extraire timing et force de la source et les appliquer aux notes.",
+   "sources": [
+    "https://www.musicradar.com/tuition/tech/how-to-program-an-amen-style-break-637374",
+    "https://energyflashbysimonreynolds.blogspot.com/2023/05/breakbeat-science.html"
+   ],
+   "nature": "fait",
+   "moteur": "Utiliser slice avec la prise de batterie interne plutôt qu’un swing constant."
+  },
+  {
+   "niches": [
+    "breaks"
+   ],
+   "axe": "kick",
+   "conseil": "Empiler deux kicks aux mêmes positions : un 808 accordé dont la longueur de note dose le sub, et un 909 coupé dans le grave, adouci vers 6 kHz.",
+   "parametres": {
+    "bpm": "118-125",
+    "kicks": "3 par mesure",
+    "swing": "10 % Maschine"
+   },
+   "tripudium": "kick \"x ~ ~ x ~ ~ ~ ~ ~ ~ x ~ ~ ~ ~ ~\" sub .6 punch .5",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/breakbeat-house-beats/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "breaks"
+   ],
+   "axe": "mixage",
+   "conseil": "Compresser le groupe batterie en parallèle : environ 5 dB de réduction, 29 % de signal traité, après une saturation de bande.",
+   "parametres": {
+    "reduction": "5 dB",
+    "mélange": "29 %"
+   },
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/breakbeat-techno/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "breaks"
+   ],
+   "axe": "mixage",
+   "conseil": "Filtrer la batterie entre 30 Hz et 5 kHz, saturer d’environ 6 dB compensés en sortie, puis 3 à 4 dB de compression.",
+   "parametres": {
+    "bande": "30 Hz - 5 kHz",
+    "saturation": "+6,29 dB / -6,57 dB"
+   },
+   "pourquoi": "Couleur lo-fi, plus mate que les breaks de club.",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/dj-seinfeld/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "breaks"
+   ],
+   "axe": "texture",
+   "conseil": "Réduire à 12 bits et baisser la fréquence d’échantillonnage jusqu’au repliement, puis adoucir par un passe-bas sans résonance. Le souffle change de caractère à partir de 14 bits.",
+   "parametres": {
+    "résolution": "12 bits",
+    "bande du S900": "3 à 16 kHz"
+   },
+   "sources": [
+    "https://www.musicradar.com/how-to/classic-breakbeat-sound"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "breaks"
+   ],
+   "axe": "groove",
+   "conseil": "Quantifier un break s’il accompagne des pistes droites. Le laisser brut s’il est seul ou au premier plan.",
+   "sources": [
+    "https://www.musicradar.com/how-to/classic-breakbeat-sound"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "breaks",
+    "garage"
+   ],
+   "axe": "percussion",
+   "conseil": "Accorder un break de 100 BPM 5 demi-tons plus haut pour 133 BPM, enveloppe de tranche raccourcie, puis le remettre sur la grille.",
+   "parametres": {
+    "accord": "+5 demi-tons",
+    "bpm": "133",
+    "swing": "50 %"
+   },
+   "exemple": "Disclosure, Never Enough",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/beat-dissected-disclosure-never-enough/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "breaks"
+   ],
+   "axe": "basse",
+   "conseil": "Essayer une basse mono lourde de type Juno, d’allure P-funk, contre un échantillon bruité lu à l’envers pendant tout le morceau.",
+   "exemple": "Plump DJs, Stereo",
+   "tripudium": "bass \"0 ~ ~ 0 ~ 3 ~ 0\" color .5 cut 400..900/4 dist .2",
+   "sources": [
+    "https://musicradar.com/news/classic-album-plump-djs-eargasm"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "breaks"
+   ],
+   "axe": "espace",
+   "conseil": "Faire un break avec des voix coupées au rythme et déplacées dans le panoramique, à la manière d’un effet Doppler.",
+   "exemple": "Plump DJs, The Gate",
+   "tripudium": "vowel \"x*16\" gate .2 pan 0..1/1:tri",
+   "sources": [
+    "https://musicradar.com/news/classic-album-plump-djs-eargasm"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "breaks"
+   ],
+   "axe": "texture",
+   "conseil": "Enregistrer un bruit concret lentement, du papier déchiré par exemple, puis l’élargir et le déplacer en stéréo.",
+   "exemple": "Plump DJs, Mantra",
+   "sources": [
+    "https://musicradar.com/news/classic-album-plump-djs-eargasm"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "breaks"
+   ],
+   "axe": "methode",
+   "conseil": "Limiter le matériel et le temps passé. Stanton Warriors ont fait jusqu’à vingt versions de batterie d’un titre avant de revenir à la première.",
+   "sources": [
+    "https://ukf.com/read/stanton-warriors-rebels-with-a-cause/"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "breaks"
+   ],
+   "axe": "arrangement",
+   "conseil": "Poser une voix a cappella de rap ou de garage sur un instrumental de breaks pour changer de genre sans changer de rythme.",
+   "exemple": "The Streets vs DJ Zinc, Has It Come To This? (Stanton Warriors Mix Concept)",
+   "sources": [
+    "https://www.fabriclondon.com/posts/crate-diggin-stanton-warriors-revisit-their-mix-compilation-the-stanton-session"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "breaks",
+    "bristolRoll"
+   ],
+   "axe": "arrangement",
+   "conseil": "Construire une phrase de quatre mesures avec deux passages du break et l’inversion de l’un des deux, roulements de claire à la fin. Inverser aussi le shaker aux mêmes endroits.",
+   "parametres": {
+    "phrase": "4 mesures",
+    "break": "112 BPM lu au double"
+   },
+   "tripudium": "snare \"~ 4 ~ 12\" slice 1 every 4 rev",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/slicing-breakbeats-like-nia-archives/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "breaks",
+    "bristolRoll"
+   ],
+   "axe": "mixage",
+   "conseil": "Tailler le break autour d’un kick séparé : coupe-bas à 214 Hz, creux à 303 Hz, passe-bas à 4,84 kHz, puis environ 8 dB de compression commandée par le kick.",
+   "parametres": {
+    "coupe-bas": "214 Hz",
+    "passe-bas": "4,84 kHz",
+    "compression": "4,85:1, 8 dB"
+   },
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/slicing-breakbeats-like-nia-archives/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "breaks",
+    "bristolRoll"
+   ],
+   "axe": "percussion",
+   "conseil": "Découper à la double croche, changer quelle tranche joue sans déplacer les notes, puis en retirer quelques-unes pour créer le shuffle. Transposer surtout les claires.",
+   "tripudium": "snare \"~ [4 7] ~ <12 [12 15]>\" slice 1 tune \"<0 0 0 2>\"",
+   "sources": [
+    "https://www.musicradar.com/tuition/tech/how-to-make-old-skool-jungle-style-breaks-464788"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "bristolRoll",
+    "breaks"
+   ],
+   "axe": "methode",
+   "conseil": "Accélérer pour imprimer la couleur : monter le groupe à 180 BPM, le réenregistrer, puis revenir à 140.",
+   "parametres": {
+    "bpm": "140, 180, 140"
+   },
+   "sources": [
+    "https://www.musicradar.com/how-to/how-to-program-a-jungle-inspired-breakbeat-loop"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "liquid"
+   ],
+   "axe": "arrangement",
+   "conseil": "Dépasser la boucle de deux mesures avec une structure qui évolue, et changer de palette d’un titre à l’autre.",
+   "exemple": "High Contrast, Metamorphosis",
+   "sources": [
+    "https://kmag.co.uk/high-contrast-in-the-studio/"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "croydon",
+    "liquid"
+   ],
+   "axe": "synthese",
+   "conseil": "Allonger un peu l’attaque et le relâchement d’un sub en sinus pour supprimer les clics, et le jouer en monophonie.",
+   "tripudium": "bass \"0 ~ ~ ~ ~ ~ 3 ~\" attack .01 gate .9",
+   "sources": [
+    "https://www.musicradar.com/how-to/the-beginners-guide-to-sub-bass-how-to-program-a-basic-sound"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "vienna",
+    "dusk"
+   ],
+   "axe": "espace",
+   "conseil": "Balayer un passe-haut en direct sur un élément, geste que Tubby faisait sur sa console, et réserver une réverbération par piste pour n’arroser qu’un son à la fois.",
+   "tripudium": "hat \"~ x ~ x\" hpf 300..6000/4:tri",
+   "sources": [
+    "https://daily.redbullmusicacademy.com/2018/08/the-roots-of-dub"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "liquid"
+   ],
+   "axe": "kick",
+   "conseil": "Garder le 2-step le plus simple : kick aux pas 1 et 11, claire aux pas 5 et 13. Alterner avec une mesure où le kick passe du pas 1 au pas 3.",
+   "parametres": {
+    "bpm": "174-178",
+    "variante": "pas 3 et 11"
+   },
+   "tripudium": "kick \"<[x ~ ~ ~ ~ ~ ~ ~ ~ ~ x ~ ~ ~ ~ ~]!3 [~ ~ x ~ ~ ~ ~ ~ ~ ~ x ~ ~ ~ ~ ~]>\"",
+   "sources": [
+    "https://www.reasonstudios.com/news/post/liquid-drum-n-bass-super-neat-beat-cheat-sheet",
+    "https://www.edmprod.com/how-to-make-liquid-drum-and-bass/",
+    "https://www.native-instruments.com/blogs/blog/drum-and-bass",
+    "https://www.bonedo.de/artikel/drum-bass-basics",
+    "https://www.soundbridge.io/liquid-grooves"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "liquid"
+   ],
+   "axe": "percussion",
+   "conseil": "Placer les claires fantômes juste avant le temps 3 et juste après, de 6 à 12 dB sous la claire principale, et ne les copier que toutes les quatre mesures.",
+   "parametres": {
+    "positions": "2.4 et 3.2",
+    "niveau": "-6 à -12 dB",
+    "cycle": "4 mesures"
+   },
+   "tripudium": "snare2 \"~ ~ ~ ~ ~ ~ ~ x ~ x ~ ~ ~ ~ ~ ~\" gain .18 mask \"<~!3 x>\"",
+   "sources": [
+    "https://www.edmprod.com/how-to-make-liquid-drum-and-bass/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "liquid"
+   ],
+   "axe": "percussion",
+   "conseil": "Superposer un break Think privé de grave, un shaker en boucle et des charlestons qui remplissent les croches laissées par kick et claire. Break vers -4 dB, shaker vers -3,6 dB.",
+   "parametres": {
+    "break": "-4 dB",
+    "shaker": "-3,6 dB"
+   },
+   "tripudium": "hat \"[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15]\" slice 1 hpf 1200 gain .3",
+   "sources": [
+    "https://www.edmprod.com/how-to-make-liquid-drum-and-bass/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "liquid"
+   ],
+   "axe": "groove",
+   "conseil": "Croches de ride avec quelques notes déplacées ou retirées, sur deux copies d’accord et d’enveloppe légèrement différents.",
+   "parametres": {
+    "bpm": "178"
+   },
+   "tripudium": "open \"x*8\" rarely mute gain .25",
+   "sources": [
+    "https://www.soundbridge.io/liquid-grooves"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "liquid"
+   ],
+   "axe": "kick",
+   "conseil": "Accorder un kick pauvre en sub pour que sa fondamentale tombe vers 50 Hz, et lui coller un tambourin ou un shaker très court.",
+   "parametres": {
+    "fondamentale": "environ 50 Hz"
+   },
+   "sources": [
+    "https://www.soundbridge.io/liquid-grooves"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "liquid"
+   ],
+   "axe": "basse",
+   "conseil": "Éviter le sinus pur : partir d’un reese très filtré ou ajouter des harmoniques au sub.",
+   "pourquoi": "La ligne reste audible sur de petites enceintes.",
+   "tripudium": "bass \"0 ~ ~ ~ ~ ~ 0 ~\" width .3 cut 180 color .3",
+   "sources": [
+    "https://www.edmprod.com/liquid-dnb-tips/"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "liquid"
+   ],
+   "axe": "basse",
+   "conseil": "Construire un sub de deux sinus légèrement désaccordés, plus un modulateur bref et discret, attaque et relâchement un peu allongés.",
+   "parametres": {
+    "rapport": "1:1",
+    "compression": "par le kick, seuil vers -30 dB"
+   },
+   "sources": [
+    "https://www.soundbridge.io/liquid-grooves"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "liquid",
+    "bristolRoll"
+   ],
+   "axe": "synthese",
+   "conseil": "Reese classique : deux dents de scie à la même octave, désaccordées de ±55 centièmes, jouées liées, passe-bas 24 dB/octave vers 4 kHz. À ±61 centièmes, régler pour qu’au moins une note batte au tempo.",
+   "parametres": {
+    "désaccord": "±55 à ±61 centièmes",
+    "filtre": "24 dB/oct, 4 kHz"
+   },
+   "exemple": "Renegade, Terrorist",
+   "tripudium": "bass \"0 ~ ~ ~ 3 ~ ~ ~\" width .8 bend 2",
+   "sources": [
+    "https://www.musicradar.com/how-to/classic-reese-bass-renegade-terrorist"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "liquid"
+   ],
+   "axe": "synthese",
+   "conseil": "Reese plus doux : désaccord réduit à ±15 centièmes, passe-bas vers 650 Hz, résonance d’environ 14 %, monophonique.",
+   "parametres": {
+    "désaccord": "±0,15 demi-ton",
+    "filtre": "650 Hz"
+   },
+   "pourquoi": "Les battements lents conviennent mieux au liquid que les ±30 ou ±55 centièmes du jungle.",
+   "tripudium": "bass \"0 ~ ~ ~ ~ ~ 3 ~\" width .35 cut 650",
+   "sources": [
+    "https://www.native-instruments.com/blogs/blog/reese-bass"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "liquid"
+   ],
+   "axe": "synthese",
+   "conseil": "Donner le grain de la basse par deux écrêtages doux successifs d’environ 4 dB chacun, avant compression.",
+   "parametres": {
+    "saturation": "2 × 4 dB"
+   },
+   "sources": [
+    "https://rosetta.to/u/venustheory/liquid-dnb-reese-bass-tutorial-dnb-liquid-dnb-future-garage"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "liquid",
+    "croydon"
+   ],
+   "axe": "synthese",
+   "conseil": "Faire battre deux sinus désaccordés de ±50 centièmes et placer un triangle une octave dessous au niveau maximal, passe-bas à 24 dB/octave.",
+   "parametres": {
+    "désaccord": "±50 centièmes",
+    "sub": "triangle, -1 octave"
+   },
+   "sources": [
+    "https://www.musicradar.com/tuition/tech/how-to-create-a-throbbing-reese-style-sub-bass-569510"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "liquid"
+   ],
+   "axe": "basse",
+   "conseil": "Phrase de basse de quatre mesures, une course de notes supplémentaire une fois sur deux, et silence sur les deux derniers temps des seize mesures.",
+   "parametres": {
+    "phrase": "4 mesures",
+    "silence": "2 temps toutes les 16 mesures"
+   },
+   "tripudium": "bass \"0 ~ ~ 0 ~ ~ 3 ~\" every 8 ply mask \"<x!15 [x x ~ ~]>\"",
+   "sources": [
+    "https://www.edmprod.com/how-to-make-liquid-drum-and-bass/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "liquid"
+   ],
+   "axe": "harmonie",
+   "conseil": "Garder une pédale de quinte sur tout le groove, sa modulation animée à la croche, pendant que la basse et les accords changent.",
+   "parametres": {
+    "note": "5e degré"
+   },
+   "tripudium": "haze \"4\" gate 1 swell .3 gain .25",
+   "sources": [
+    "https://www.soundbridge.io/liquid-grooves"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "liquid"
+   ],
+   "axe": "melodie",
+   "conseil": "Ajouter une contre-mélodie de cloche sur huit mesures et reprendre la seconde fois une octave plus haut, avec un délai à la noire.",
+   "parametres": {
+    "phrase": "8 mesures",
+    "delai": "1/4"
+   },
+   "tripudium": "chime \"x(5,16)\" walk 0..6 loop 8 add \"<0!8 7!8>\" delay .3",
+   "sources": [
+    "https://www.edmprod.com/how-to-make-liquid-drum-and-bass/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "liquid"
+   ],
+   "axe": "arrangement",
+   "conseil": "Fermer le piano à 347 Hz en passe-bas pendant l’intro, l’ouvrir vers la chute, retirer la batterie des quatre dernières mesures de montée, puis accélérer le kick à la noire, la croche, la double.",
+   "parametres": {
+    "filtre": "347 Hz",
+    "intro": "mesures 1-15",
+    "montée": "17-32"
+   },
+   "tripudium": "chords \"<0 5 3 4>\"\nkeys \"x ~ ~ x\" follow cut 350..6000/16:up",
+   "sources": [
+    "https://www.edmprod.com/how-to-make-liquid-drum-and-bass/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "liquid"
+   ],
+   "axe": "arrangement",
+   "conseil": "Couper la batterie deux mesures à la fin d’une section de seize et changer kick ou claire toutes les quatre à huit mesures.",
+   "parametres": {
+    "coupure": "2 mesures sur 16"
+   },
+   "tripudium": "snare \"~ x ~ x\" mask \"<x!14 ~!2>\"",
+   "sources": [
+    "https://www.edmprod.com/liquid-dnb-tips/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "liquid"
+   ],
+   "axe": "arrangement",
+   "conseil": "Faire passer la batterie à demi-vitesse pendant le pont, puis revenir au plein tempo à la reprise.",
+   "sources": [
+    "https://www.edmprod.com/liquid-dnb-tips/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "liquid"
+   ],
+   "axe": "espace",
+   "conseil": "Choisir des délais calés à 3/4, 3/8 ou 3/16 plutôt que des valeurs binaires.",
+   "parametres": {
+    "temps": "3/4, 3/8, 3/16"
+   },
+   "tripudium": "chords \"<0 5 3 4>\"\ntine \"~ ~ ~ x\" follow echo 3 3/16 .45",
+   "sources": [
+    "https://www.edmprod.com/liquid-dnb-tips/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "liquid"
+   ],
+   "axe": "mixage",
+   "conseil": "Limiter la baisse des instruments sous le kick à 3 à 6 dB.",
+   "parametres": {
+    "reduction": "3-6 dB"
+   },
+   "tripudium": "duck .4",
+   "sources": [
+    "https://www.edmprod.com/liquid-dnb-tips/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "liquid"
+   ],
+   "axe": "master",
+   "conseil": "Après limitation, viser un sub moyen de -7 à -5 dB et un kick de -18 à -12 dB, avec -9 à -6 LUFS à court terme dans la chute.",
+   "parametres": {
+    "sub": "-7 à -5 dB",
+    "kick": "-18 à -12 dB",
+    "sonie": "-9 à -6 LUFS"
+   },
+   "pourquoi": "Dans cette niche, le sub dépasse nettement le kick. À prendre comme goût d’un producteur.",
+   "sources": [
+    "https://www.edmprod.com/liquid-dnb-tips/"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "liquid"
+   ],
+   "axe": "methode",
+   "conseil": "Commencer par un germe mélodique, accord découpé ou boucle d’orchestre, et bâtir batterie et basse autour. High Contrast et London Elektricity partent tous deux de là.",
+   "sources": [
+    "https://www.soundonsound.com/techniques/lincoln-barrett-producing-drum-bass",
+    "https://www.soundonsound.com/people/tony-colman-london-elektricity"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "liquid"
+   ],
+   "axe": "arrangement",
+   "conseil": "Varier en recoupant le même échantillon au lieu d’ajouter des couches.",
+   "tripudium": "chords \"<0 5 3 4>\"\ntine \"x ~ ~ x ~ ~ x ~\" follow iter 4",
+   "sources": [
+    "https://www.soundonsound.com/techniques/lincoln-barrett-producing-drum-bass"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "liquid"
+   ],
+   "axe": "texture",
+   "conseil": "Transposer les échantillons sur un échantillonneur à 26 kHz et 12 bits pour garder le repliement.",
+   "parametres": {
+    "fréquence": "26 kHz",
+    "résolution": "12 bits"
+   },
+   "sources": [
+    "https://www.soundonsound.com/techniques/lincoln-barrett-producing-drum-bass"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "liquid"
+   ],
+   "axe": "groove",
+   "conseil": "Au tempo actuel, découper les breaks en fragments plus petits. Bukem trouve la plupart des breaks entiers trop agités à cette vitesse.",
+   "parametres": {
+    "bpm": "environ 172 contre 125 en 1990"
+   },
+   "sources": [
+    "https://xlr8r.com/?p=121361"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "bristolRoll"
+   ],
+   "axe": "rythme",
+   "conseil": "Se placer vers 165 BPM, éventuellement 150. En 1995 Krust mesure certains de ses titres à 170 et les titres londoniens vers 180.",
+   "parametres": {
+    "bpm": "165, de 150 à 170"
+   },
+   "pourquoi": "Les 166 BPM de la niche sont confirmés par les intéressés.",
+   "sources": [
+    "https://www.muzines.co.uk/articles/earth-beats/12199"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "bristolRoll"
+   ],
+   "axe": "basse",
+   "conseil": "Faire tourner la ligne de basse à mi-vitesse sous la batterie, lente et bondissante, venue du dub.",
+   "parametres": {
+    "vitesse": "moitié du break"
+   },
+   "tripudium": "bass \"0 ~ ~ ~ ~ 3 ~ ~\" slow 2 upright .7",
+   "sources": [
+    "https://www.muzines.co.uk/articles/earth-beats/12199"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "bristolRoll"
+   ],
+   "axe": "basse",
+   "conseil": "Dessiner une basse qui monte dans un sens, revient dans l’autre, puis lâche un remplissage.",
+   "tripudium": "bass \"<[0 ~ 2 ~ 4 ~ ~ ~] [4 ~ 2 ~ 0 ~ ~ ~]>\" every 4 ply upright .7",
+   "sources": [
+    "https://www.redbullmusicacademy.com/lectures/krust-planets-rock/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "bristolRoll"
+   ],
+   "axe": "methode",
+   "conseil": "Étaler des fragments de contrebasse et de guitare acoustique sur un clavier et composer le thème en les jouant.",
+   "exemple": "Roni Size & Reprazent, Brown Paper Bag",
+   "tripudium": "bass \"x(5,16)\" walk 0..7 loop 2 upright 1 bend \"0 0 -2 0\"",
+   "sources": [
+    "https://www.musicradar.com/news/tech/classic-album-new-forms-by-roni-size-and-reprazent-588473"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "bristolRoll"
+   ],
+   "axe": "percussion",
+   "conseil": "Superposer un break à lui-même avec un point de départ différent, en boucle avant, arrière ou aller-retour.",
+   "tripudium": "hat \"[0 2 4 6 8 10 12 14]\" slice 1 off 1/8 0 .4",
+   "sources": [
+    "https://www.redbullmusicacademy.com/lectures/krust-planets-rock/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "bristolRoll"
+   ],
+   "axe": "percussion",
+   "conseil": "Une portion d’environ 2,5 secondes de break suffit : la rejouer, la recouper et l’accélérer.",
+   "parametres": {
+    "durée": "2,5 s"
+   },
+   "sources": [
+    "https://www.redbullmusicacademy.com/lectures/krust-planets-rock/"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "bristolRoll"
+   ],
+   "axe": "percussion",
+   "conseil": "Pour garder du corps, reconstruire le break au tempo voulu au lieu de l’accélérer d’un bloc : vers 170 BPM, l’accélération l’amincit.",
+   "parametres": {
+    "bpm": "170"
+   },
+   "sources": [
+    "https://www.ableton.com/en/blog/krust-dialing-back-critical-mind/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "bristolRoll"
+   ],
+   "axe": "percussion",
+   "conseil": "Découper au tempo d’origine, changer de tempo ensuite. Les doubles kicks rapides s’écrasent au-delà de 160 BPM.",
+   "parametres": {
+    "limite": "160 BPM"
+   },
+   "sources": [
+    "https://www.ableton.com/en/blog/paradox-breakbeat-mastery/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "bristolRoll"
+   ],
+   "axe": "percussion",
+   "conseil": "Changer de registre en lisant le même break une octave plus haut ou plus bas. Un break avec un fond de ride supporte mieux l’opération.",
+   "exemple": "Paradox, Octa4",
+   "sources": [
+    "https://www.ableton.com/en/blog/paradox-breakbeat-mastery/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "bristolRoll"
+   ],
+   "axe": "rythme",
+   "conseil": "Insérer au milieu de la mesure un seul kick avec charleston pour remettre la boucle à zéro et donner une impression de ralentissement.",
+   "tripudium": "kick \"<[0 ~ 2 ~ ~ ~ ~ ~ ~ ~ 10 ~ ~ ~ ~ ~]!3 [0 ~ ~ ~ ~ ~ ~ ~ 0 ~ ~ ~ ~ ~ ~ ~]>\" slice 1",
+   "sources": [
+    "https://www.ableton.com/en/blog/paradox-breakbeat-mastery/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "bristolRoll"
+   ],
+   "axe": "groove",
+   "conseil": "Ne jamais laisser deux kicks au même niveau et renforcer le premier de la boucle.",
+   "tripudium": "kick \"0 ~ 2 ~ ~ ~ ~ ~ ~ ~ 10 ~ ~ ~ ~ ~\" slice 1 gain \"[.95 .95 .6 .95 .95 .95 .95 .95 .95 .95 .78 .95 .95 .95 .95 .95]\"",
+   "sources": [
+    "https://www.ableton.com/en/blog/paradox-breakbeat-mastery/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "bristolRoll"
+   ],
+   "axe": "groove",
+   "conseil": "Laisser un petit trou entre charleston et claire dans les shuffles pour que les coups ne se touchent pas.",
+   "pourquoi": "Le silence donne du mordant, un roulement lié l’efface.",
+   "tripudium": "hat \"[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15]\" gate .6 slice 1",
+   "sources": [
+    "https://www.ableton.com/en/blog/paradox-breakbeat-mastery/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "bristolRoll"
+   ],
+   "axe": "espace",
+   "conseil": "Remplir les trous du montage avec le bruit de pièce prélevé entre les coups, ou avec la même frappe inversée pour prolonger sa queue.",
+   "sources": [
+    "https://www.ableton.com/en/blog/paradox-breakbeat-mastery/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "bristolRoll"
+   ],
+   "axe": "espace",
+   "conseil": "Imprimer la réverbération en mono dans l’échantillon, jusqu’à six secondes, puis couper dedans. La queue tronquée fait partie du rythme.",
+   "parametres": {
+    "reverb": "6 s, mono"
+   },
+   "sources": [
+    "https://www.ableton.com/en/blog/paradox-breakbeat-mastery/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "bristolRoll"
+   ],
+   "axe": "texture",
+   "conseil": "Inverser la fin d’une boucle avec un relâchement ajouté pour créer un faux écho à l’envers.",
+   "exemple": "Roni Size & Reprazent, Morse Code",
+   "tripudium": "chords \"<0 5 3 4>\"\ntine \"~ ~ ~ x\" follow every 4 rev",
+   "sources": [
+    "https://www.musicradar.com/news/tech/classic-album-new-forms-by-roni-size-and-reprazent-588473"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "bristolRoll"
+   ],
+   "axe": "kick",
+   "conseil": "Essayer un kick échantillonné très bas, autour de 40 Hz.",
+   "parametres": {
+    "fondamentale": "environ 40 Hz"
+   },
+   "exemple": "Roni Size & Reprazent, Beatbox",
+   "tripudium": "kick \"0 ~ ~ ~ ~ ~ ~ ~ ~ ~ 10 ~ ~ ~ ~ ~\" slice 1 tune -2",
+   "sources": [
+    "https://www.musicradar.com/news/tech/classic-album-new-forms-by-roni-size-and-reprazent-588473"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "bristolRoll"
+   ],
+   "axe": "arrangement",
+   "conseil": "Viser une forme en séquences distinctes, comme un film, et non une seule boucle enrichie.",
+   "exemple": "Krust, Soul In Motion",
+   "tripudium": "form \"<A!8 B!8 C!4 B!8 D!4>\"",
+   "sources": [
+    "https://www.redbullmusicacademy.com/lectures/krust-planets-rock/",
+    "https://www.musicradar.com/news/krust-you-cant-just-carry-on-making-the-same-kind-of-drum-and-bass-its-like-staying-in-a-relationship-that-isnt-working"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "bristolRoll"
+   ],
+   "axe": "synthese",
+   "conseil": "Chercher un accident électrique comme source de basse : celle de Warhead vient d’un fil touché et échantillonné.",
+   "exemple": "Krust, Warhead",
+   "sources": [
+    "https://www.redbullmusicacademy.com/lectures/krust-planets-rock/",
+    "https://www.ableton.com/en/blog/krust-dialing-back-critical-mind/"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "bristolRoll"
+   ],
+   "axe": "texture",
+   "conseil": "Laisser des parties non corrigées, un peu hors du temps ou du ton, et descendre les sons d’usine d’une octave avant distorsion.",
+   "sources": [
+    "https://www.musicradar.com/news/krust-you-cant-just-carry-on-making-the-same-kind-of-drum-and-bass-its-like-staying-in-a-relationship-that-isnt-working"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "bristolRoll"
+   ],
+   "axe": "mixage",
+   "conseil": "Envoyer toute la batterie vers trois bus compressés et façonner les transitoires : l’outil resserre le son et modifie le groove.",
+   "sources": [
+    "https://www.musicradar.com/news/tech/roni-size-on-the-continuing-success-of-reprazent-live-and-in-the-studio-639226"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "bristolRoll"
+   ],
+   "axe": "voix",
+   "conseil": "Découper un texte parlé ou rappé mot à mot et le recomposer sur le rythme quand l’interprétation ne tombe pas juste.",
+   "exemple": "Roni Size & Reprazent feat. Bahamadia, New Forms",
+   "sources": [
+    "https://www.musicradar.com/news/tech/classic-album-new-forms-by-roni-size-and-reprazent-588473"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "bristolRoll",
+    "liquid"
+   ],
+   "axe": "texture",
+   "conseil": "Décaler séparément les deux canaux d’un break construit de deux fichiers mono pour le faire bouger dans l’image stéréo.",
+   "exemple": "Goldie, Timeless",
+   "sources": [
+    "https://www.soundonsound.com/people/rob-playford-producing-goldie"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "croydon"
+   ],
+   "axe": "rythme",
+   "conseil": "Demi-vitesse à 140 BPM : kick sur le 1, claire sur le temps 3, soit le pas 9. Variations de kick au deuxième temps et à la quatrième croche.",
+   "parametres": {
+    "bpm": "140, de 135 à 145",
+    "claire": "pas 9",
+    "kick": "pas 1, variantes pas 5 et 7"
+   },
+   "tripudium": "snare \"~ ~ ~ ~ ~ ~ ~ ~ x ~ ~ ~ ~ ~ ~ ~\"",
+   "sources": [
+    "https://www.bonedo.de/artikel/dubstep-basics",
+    "https://www.soundonsound.com/techniques/dubstep-drums",
+    "https://www.attackmagazine.com/technique/beat-dissected/mystik-dubstep/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "croydon"
+   ],
+   "axe": "rythme",
+   "conseil": "Essayer 138 BPM : Mala situe les débuts plutôt là, avant que le genre se fixe vers 140.",
+   "parametres": {
+    "bpm": "138"
+   },
+   "tripudium": "bpm 138",
+   "sources": [
+    "https://www.redbullmusicacademy.com/lectures/mala-5-db-to-perfection"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "croydon"
+   ],
+   "axe": "rythme",
+   "conseil": "Alterner les mesures en halfstep avec des passages percussifs plus proches du 2-step : le dubstep précoce en gardait les motifs, le halfstep nu est l’apport de Loefah.",
+   "tripudium": "form \"<A!16 B!8>\"",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Dubstep",
+    "https://dmy.co/features/dmz"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "croydon"
+   ],
+   "axe": "groove",
+   "conseil": "Retarder la claire et quelques frappes, à la main ou par un délai de piste.",
+   "pourquoi": "MusicRadar ne donne pas de valeur, le réglage se fait à l’oreille.",
+   "sources": [
+    "https://www.musicradar.com/tuition/tech/14-dubstep-production-tips-178489"
+   ],
+   "nature": "pratique",
+   "moteur": "Donner un retard constant à la claire : late vaut une fraction de mesure, essayer snare … late .006, environ 10 ms à 140 BPM."
+  },
+  {
+   "niches": [
+    "croydon"
+   ],
+   "axe": "groove",
+   "conseil": "Programmer charlestons et shaker à 50 %, sans swing, et confier le balancement aux syncopes et aux nuances.",
+   "parametres": {
+    "swing": "50 %",
+    "bpm": "140"
+   },
+   "pourquoi": "La niche est à .29, soit environ 57 %. Comparer les deux.",
+   "tripudium": "swing 0",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/mystik-dubstep/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "croydon"
+   ],
+   "axe": "percussion",
+   "conseil": "Retirer brièvement shaker et charlestons sur le temps 3 de chaque mesure, au moment de la claire.",
+   "pourquoi": "Le vide donne sa taille à la claire.",
+   "tripudium": "hat \"x x ~ x x ~ x x ~ ~ x x ~ x x x\" gain .25",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/mystik-dubstep/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "croydon"
+   ],
+   "axe": "percussion",
+   "conseil": "Coller des triolets : un kick en triolet entre les temps 1 et 3, ou trois charlestons régulièrement espacés à la place de deux.",
+   "tripudium": "hat \"[x x x]*2 x*4\" gain .25",
+   "sources": [
+    "https://modeaudio.com/magazine/dubstep-5-production-essentials"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "croydon"
+   ],
+   "axe": "percussion",
+   "conseil": "Ajouter deux tambourins accordés différemment et deux cajóns coupés sous 100 Hz pour l’épaisseur organique.",
+   "parametres": {
+    "coupe-bas": "100 Hz"
+   },
+   "tripudium": "conga \"~ ~ ~ 0 ~ ~ 2 ~\" hpf 100 gain .3",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/mystik-dubstep/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "croydon"
+   ],
+   "axe": "espace",
+   "conseil": "Donner une claire acoustique une seule fois par boucle de deux mesures à un écho filtré, compressé et un peu saturé.",
+   "parametres": {
+    "cycle": "2 mesures"
+   },
+   "tripudium": "rim \"<[~ ~ ~ ~ ~ ~ ~ ~ ~ ~ x ~ ~ ~ ~ ~] ~>\" echo 4 3/16 .6 dist .1",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/mystik-dubstep/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "croydon"
+   ],
+   "axe": "percussion",
+   "conseil": "Construire la claire en deux couches : une caisse avec du poids entre 160 et 200 Hz et un clap réverbéré privé de grave, sous 500 Hz.",
+   "parametres": {
+    "corps": "160-200 Hz",
+    "clap": "coupe-bas 500 Hz",
+    "reverb": "40 % sur le clap seul"
+   },
+   "tripudium": "clap \"~ ~ ~ ~ ~ ~ ~ ~ x ~ ~ ~ ~ ~ ~ ~\" hpf 500 room .4",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/mystik-dubstep/",
+    "https://www.soundonsound.com/techniques/dubstep-drums"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "croydon"
+   ],
+   "axe": "basse",
+   "conseil": "Partir d’un sinus, puis égalisation, filtrage et parfois un peu de réverbération. C’est la méthode de Mala sur Subtractor.",
+   "exemple": "Digital Mystikz",
+   "tripudium": "bass \"0 ~ ~ ~ ~ ~ ~ 3\" gate .9 sub .8",
+   "sources": [
+    "https://www.redbullmusicacademy.com/lectures/mala-5-db-to-perfection"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "croydon"
+   ],
+   "axe": "basse",
+   "conseil": "Couper l’infra vers 40 Hz et contrôler la dynamique : le grave inaudible fait vibrer la membrane et rend la ligne molle.",
+   "parametres": {
+    "coupe-bas": "environ 40 Hz"
+   },
+   "pourquoi": "En fa, la tonique est à 43,7 Hz : une coupure trop raide l’attaquerait. Préférer une pente douce.",
+   "sources": [
+    "https://www.redbullmusicacademy.com/lectures/mala-5-db-to-perfection"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "croydon"
+   ],
+   "axe": "basse",
+   "conseil": "Faire progresser la ligne sur une octave, ou jouer la dernière mesure d’un groupe de quatre ou huit une octave plus haut.",
+   "parametres": {
+    "cycle": "4 ou 8 mesures"
+   },
+   "tripudium": "bass \"0 ~ ~ 0 ~ ~ 3 ~\" add \"<0!7 7>\"",
+   "sources": [
+    "https://www.musicradar.com/tuition/tech/14-dubstep-production-tips-178489"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "croydon"
+   ],
+   "axe": "basse",
+   "conseil": "Lier les notes : étirer la boucle de basse quelques BPM trop lentement avant de la découper pour que les tranches se chevauchent et glissent.",
+   "tripudium": "bass \"0 ~ ~ 3 ~ ~ 1 ~\" gate 1 bend \"0 0 0 -3 0 0 2 0\"",
+   "sources": [
+    "https://www.musicradar.com/tuition/tech/14-dubstep-production-tips-178489"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "croydon"
+   ],
+   "axe": "synthese",
+   "conseil": "Écrire l’ouverture du filtre note par note au lieu d’un LFO. Skream le faisait dans le séquenceur pas à pas, sur le TS404 avec accents et glissés.",
+   "exemple": "Skream, Midnight Request Line",
+   "tripudium": "throat \"0 0 ~ 0 3 ~ 0 1\" cut \"300 900 300 1400 500 300 700 1100\" bend \"0 0 0 5 0 0 0 -2\"",
+   "sources": [
+    "https://www.musicradar.com/artists/thats-all-i-had-fl-studio-and-four-plugins-made-midnight-request-line-skream-on-how-he-made-his-biggest-track-why-he-doesnt-mix-his-own-music-and-dropping-his-13-year-old-sons-tune-in-a-boiler-room-set"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "croydon"
+   ],
+   "axe": "synthese",
+   "conseil": "Faire balayer un filtre sur deux mesures entières, jusqu’à presque la fondamentale au milieu, plutôt que d’utiliser un wobble rapide.",
+   "parametres": {
+    "cycle": "2 mesures, triangle"
+   },
+   "tripudium": "throat \"0 ~ ~ ~ 0 ~ ~ ~\" cut 120..1200/2:tri",
+   "sources": [
+    "https://www.musicradar.com/tuition/tech/how-to-make-dubstep-dnb-bass-and-beats-with-icicle-355267"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "croydon"
+   ],
+   "axe": "melodie",
+   "conseil": "Superposer aux nappes un son orchestral et un son étranger, et créer du mouvement entre les deux couches.",
+   "tripudium": "satin \"0 ~ ~ 2\" gain .25",
+   "sources": [
+    "https://xlr8r.com/?p=93464"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "croydon"
+   ],
+   "axe": "harmonie",
+   "conseil": "Choisir une tonalité mineure et des accords diminués.",
+   "tripudium": "scale f harmonic",
+   "sources": [
+    "https://www.musicradar.com/tuition/tech/14-dubstep-production-tips-178489"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "croydon"
+   ],
+   "axe": "arrangement",
+   "conseil": "Équilibrer la densité : batterie clairsemée quand la basse parle, percussions ajoutées quand elle se tait.",
+   "tripudium": "form \"<A!8 B!8>\"\nrim \"x(5,16)\" in B",
+   "sources": [
+    "https://www.musicradar.com/tuition/tech/14-dubstep-production-tips-178489"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "croydon"
+   ],
+   "axe": "arrangement",
+   "conseil": "Travailler par soustraction. Mala préfère dépouiller un morceau que l’empiler.",
+   "sources": [
+    "https://www.redbullmusicacademy.com/lectures/mala-5-db-to-perfection"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "croydon"
+   ],
+   "axe": "arrangement",
+   "conseil": "Faire tomber la basse après 16 ou 32 mesures, percussions suspendues juste avant.",
+   "parametres": {
+    "chute": "mesure 17 ou 33"
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Dubstep"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "croydon"
+   ],
+   "axe": "mixage",
+   "conseil": "Garder environ 5 dB de marge, sub en mono, coupe-bas sur presque toutes les autres pistes.",
+   "parametres": {
+    "marge": "5 dB"
+   },
+   "sources": [
+    "https://www.bonedo.de/artikel/dubstep-basics"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "dusk"
+   ],
+   "axe": "rythme",
+   "conseil": "Rester sous 90 BPM pour la couleur trip-hop, entre 70 et 90.",
+   "parametres": {
+    "bpm": "70-90, exemple à 74"
+   },
+   "pourquoi": "La niche est à 94 : à garder pour un downtempo plus hip-hop.",
+   "tripudium": "bpm 84",
+   "sources": [
+    "https://musicradar.com/tutorials/the-core-thing-to-remember-is-that-your-beats-are-slow-90-bpm-maximum-and-they-are-filthy-unpacking-the-dark-sample-based-sound-of-trip-hop",
+    "https://www.reasonstudios.com/news/post/trip-hop-drums-super-neat-beat-cheat-sheet"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "dusk"
+   ],
+   "axe": "rythme",
+   "conseil": "Pour un downtempo inspiré du hip-hop, accepter 90 à 110 BPM avec 50 à 60 % de swing.",
+   "parametres": {
+    "bpm": "90-110",
+    "swing": "50-60 %"
+   },
+   "pourquoi": "Contredit la limite de 90 BPM de MusicRadar. Les deux écoles existent.",
+   "tripudium": "swing .4",
+   "sources": [
+    "https://attackmagazine.com/technique/beat-dissected/chillout-dusty-hip-hop"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "dusk"
+   ],
+   "axe": "groove",
+   "conseil": "Charger un groove MPC à 65 % sur la batterie trip-hop à 74 BPM.",
+   "parametres": {
+    "swing": "65 %",
+    "bpm": "74"
+   },
+   "tripudium": "swing .6",
+   "sources": [
+    "https://www.reasonstudios.com/news/post/trip-hop-drums-super-neat-beat-cheat-sheet"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "dusk"
+   ],
+   "axe": "kick",
+   "conseil": "Base de kick aux temps 1 et 3, plus des doubles croches qui amènent les temps 2, 3 et 4 et un coup juste après le 3.",
+   "parametres": {
+    "appuis": "pas 1 et 9",
+    "levées": "pas 4, 8, 12",
+    "après le 3": "pas 10"
+   },
+   "tripudium": "kick \"x ~ ~ <~ x> ~ ~ ~ x x ~ ~ <x ~> ~ ~ ~ ~\"",
+   "sources": [
+    "https://www.reasonstudios.com/news/post/trip-hop-drums-super-neat-beat-cheat-sheet"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "dusk",
+    "vienna"
+   ],
+   "axe": "groove",
+   "conseil": "Poser le premier kick de la mesure exactement sur la grille et à pleine force. Seuls les autres varient en force et en place.",
+   "pourquoi": "L’ancre rend les écarts lisibles.",
+   "tripudium": "feel .35",
+   "sources": [
+    "https://attackmagazine.com/technique/beat-dissected/chillout-dusty-hip-hop",
+    "https://musicradar.com/how-to/program-j-dilla-hip-hop-beat"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "dusk"
+   ],
+   "axe": "percussion",
+   "conseil": "Alterner deux claires : une grande, noyée dans la pièce, au temps 2 et une petite, sèche, de type cercle, au temps 4.",
+   "parametres": {
+    "claire large": "temps 2",
+    "claire sèche": "temps 4"
+   },
+   "tripudium": "snare \"~ x ~ ~\" room .6 decay .25",
+   "sources": [
+    "https://www.reasonstudios.com/news/post/trip-hop-drums-super-neat-beat-cheat-sheet"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "dusk"
+   ],
+   "axe": "percussion",
+   "conseil": "Ride sur les contretemps et shaker lancé une seule fois en début de mesure.",
+   "tripudium": "open \"~ x ~ x ~ x ~ x\" gain .2",
+   "sources": [
+    "https://www.reasonstudios.com/news/post/trip-hop-drums-super-neat-beat-cheat-sheet"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "dusk",
+    "vienna"
+   ],
+   "axe": "percussion",
+   "conseil": "Donner au charleston fermé le pouvoir d’étouffer l’ouvert, avec deux ouverts par mesure au plus.",
+   "pourquoi": "L’aspiration produite donne le balancement hip-hop.",
+   "tripudium": "open \"~ ~ ~ ~ ~ ~ x ~ ~ ~ ~ ~ ~ ~ x ~\" decay .12",
+   "sources": [
+    "https://attackmagazine.com/technique/beat-dissected/chillout-dusty-hip-hop"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "dusk"
+   ],
+   "axe": "groove",
+   "conseil": "Avancer légèrement le clap devant la claire pour une sensation pressée. Le retarder rend le groove plus paresseux.",
+   "tripudium": "clap \"~ x ~ x\" late .004",
+   "sources": [
+    "https://musicradar.com/how-to/program-j-dilla-hip-hop-beat",
+    "https://www.attackmagazine.com/?p=7167"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "dusk"
+   ],
+   "axe": "groove",
+   "conseil": "Couper la grille une mesure sur deux, déplacer chaque note à la main et faire cinq copies différentes de la boucle avant de les joindre.",
+   "pourquoi": "Aucune mesure n’est identique et l’oreille n’attrape pas la boucle.",
+   "exemple": "Bonobo",
+   "tripudium": "feel .5",
+   "sources": [
+    "https://www.ableton.com/en/blog/bonobo-path-to-migration/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "dusk"
+   ],
+   "axe": "basse",
+   "conseil": "Jouer la basse aux doigts, ne caler que la première note de la mesure et allonger les autres jusqu’au chevauchement, en gardant quelques trous.",
+   "tripudium": "bass \"0 ~ ~ 0 ~ ~ 2 ~\" gate .95 upright .4",
+   "sources": [
+    "https://www.musicradar.com/tutorials/music-production-tutorials/a-simple-programmed-sub-bass-synth-sound-simply-wont-cut-it-how-to-make-a-trip-hop-bass-part"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "dusk"
+   ],
+   "axe": "basse",
+   "conseil": "Accentuer la poussée vers la seconde moitié de la mesure.",
+   "tripudium": "bass \"0 ~ ~ ~ ~ ~ ~ 4 3 ~ ~ ~ ~ ~ 2 ~\" gain \"[.6 .6 .6 .6 .6 .6 .6 .85 .6 .6 .6 .6 .6 .6 .6 .6]\"",
+   "sources": [
+    "https://www.musicradar.com/tutorials/music-production-tutorials/a-simple-programmed-sub-bass-synth-sound-simply-wont-cut-it-how-to-make-a-trip-hop-bass-part"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "dusk"
+   ],
+   "axe": "basse",
+   "conseil": "Écrire une descente de deux mesures dans une boucle de quatre, un enchaînement de doubles croches au dernier temps, deux notes étouffées, un glissé montant au milieu de la mesure 3 et descendant à la fin de la 4.",
+   "parametres": {
+    "boucle": "4 mesures"
+   },
+   "tripudium": "bass \"<[7 ~ ~ 6 ~ ~ 4 ~] [4 ~ ~ 3 ~ ~ 2 ~] [7 ~ ~ 6 ~ ~ 4 ~] [4 ~ ~ 3 ~ ~ [2 1] [0 1]]>\" gate .85 bend \"<0 0 -2 0>\"",
+   "sources": [
+    "https://www.musicradar.com/tutorials/music-production-tutorials/a-simple-programmed-sub-bass-synth-sound-simply-wont-cut-it-how-to-make-a-trip-hop-bass-part"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "dusk"
+   ],
+   "axe": "texture",
+   "conseil": "Passer un shaker par la réponse d’un petit haut-parleur, sans signal direct, à la place d’une égalisation.",
+   "tripudium": "hat \"x*16\" hpf 900 cut 3800 dist .15 gain .2",
+   "sources": [
+    "https://musicradar.com/tutorials/music-production-tutorials/ditch-the-loops-and-build-your-own-trip-hop-beat"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "dusk"
+   ],
+   "axe": "espace",
+   "conseil": "Une fois toutes les huit mesures, lancer un bruit percutant bref dans une réverbération sombre d’environ quatre secondes.",
+   "parametres": {
+    "cycle": "8 mesures",
+    "reverb": "environ 4 s"
+   },
+   "tripudium": "zap \"0\" room .9 gain .3 mask \"<x ~!7>\"",
+   "sources": [
+    "https://musicradar.com/tutorials/music-production-tutorials/ditch-the-loops-and-build-your-own-trip-hop-beat"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "dusk"
+   ],
+   "axe": "espace",
+   "conseil": "Mettre toute la batterie dans une très grande pièce en mono, puis amincir le tout par un passe-haut doux pour imiter un échantillon de vinyle.",
+   "parametres": {
+    "largeur": "mono"
+   },
+   "sources": [
+    "https://www.reasonstudios.com/news/post/trip-hop-drums-super-neat-beat-cheat-sheet"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "dusk"
+   ],
+   "axe": "arrangement",
+   "conseil": "Fabriquer deux fins différentes, en mesure 4 et en mesure 8, à partir de morceaux de la même boucle.",
+   "parametres": {
+    "bpm": "82",
+    "cycle": "8 mesures"
+   },
+   "tripudium": "snare \"~ x ~ x\" every 4 shift every 8 roll",
+   "sources": [
+    "https://musicradar.com/tutorials/music-production-tutorials/ditch-the-loops-and-build-your-own-trip-hop-beat"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "dusk"
+   ],
+   "axe": "methode",
+   "conseil": "Commencer par une texture ou une mélodie et tirer le rythme de sa forme.",
+   "exemple": "Bonobo, Otomo",
+   "sources": [
+    "https://www.musicradar.com/news/bonobo-interview"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "dusk"
+   ],
+   "axe": "arrangement",
+   "conseil": "Empiler les couches, puis supprimer l’élément commun qui les reliait au départ.",
+   "sources": [
+    "https://www.ableton.com/en/blog/bonobo-path-to-migration/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "dusk"
+   ],
+   "axe": "harmonie",
+   "conseil": "Réharmoniser un chœur ou une boucle existante avec de nouveaux accords plutôt que suivre les siens.",
+   "exemple": "Bonobo, Otomo",
+   "tripudium": "chords \"<Am9 Fmaj7 Dm9 Em7>\"",
+   "sources": [
+    "https://www.musicradar.com/news/bonobo-interview"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "dusk"
+   ],
+   "axe": "texture",
+   "conseil": "Mélanger un craquement de vinyle à très bas niveau et relier la batterie par compression ou bande sur le groupe.",
+   "sources": [
+    "https://attackmagazine.com/technique/beat-dissected/chillout-dusty-hip-hop"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "dusk"
+   ],
+   "axe": "mixage",
+   "conseil": "Saturer le kick et lui retirer un peu de grave pour qu’il s’insère sous la boucle sans la doubler.",
+   "sources": [
+    "https://musicradar.com/tutorials/music-production-tutorials/ditch-the-loops-and-build-your-own-trip-hop-beat"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "vienna"
+   ],
+   "axe": "rythme",
+   "conseil": "Se régler vers 85 BPM : c’est le tempo de leurs concerts. 105 BPM passait pour rapide à leurs débuts de DJ.",
+   "parametres": {
+    "bpm": "85, jusqu’à 90 en set"
+   },
+   "tripudium": "bpm 85",
+   "sources": [
+    "https://magazine.waxpoetics.com/article/kruder-and-dorfmeister-crystalize-an-era/"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "vienna"
+   ],
+   "axe": "arrangement",
+   "conseil": "Faire passer un même morceau d’un rythme downtempo dub à une batterie drum and bass en double temps, sans changer la pulsation.",
+   "pourquoi": "Le titre fait environ 13 minutes en deux parties.",
+   "exemple": "Kruder & Dorfmeister, One Break",
+   "tripudium": "form \"<A!32 B!32>\"",
+   "sources": [
+    "https://www.kexp.org/read/2020/11/20/midnight-perfect-world-kruder-dorfmeister-interview/"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "vienna"
+   ],
+   "axe": "methode",
+   "conseil": "Fabriquer d’abord une boucle parfaite, puis composer autour. C’est leur technique la plus utilisée depuis l’Atari et l’Akai.",
+   "sources": [
+    "https://hitnmix.com/2020/11/13/kruder-dorfmeister/",
+    "https://www.kexp.org/read/2020/11/20/midnight-perfect-world-kruder-dorfmeister-interview/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "vienna"
+   ],
+   "axe": "methode",
+   "conseil": "Pour un remix, garder surtout la voix et écrire une autre musique dessous. Compter cinq à huit versions complètement refaites.",
+   "parametres": {
+    "versions": "5 à 8",
+    "durée": "1 à 3 mois"
+   },
+   "sources": [
+    "https://hitnmix.com/2020/11/13/kruder-dorfmeister/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "vienna"
+   ],
+   "axe": "mixage",
+   "conseil": "Équilibre : beaucoup de grave, un peu de médium, peu d’aigu.",
+   "tripudium": "hat \"~ x ~ x\" cut 5200 gain .22",
+   "sources": [
+    "https://www.planet-interview.de/interviews/kruder-dorfmeister/52262/"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "vienna"
+   ],
+   "axe": "percussion",
+   "conseil": "Choisir des batteries intemporelles, sans claire gatée à grande réverbération typée années 80.",
+   "sources": [
+    "https://www.planet-interview.de/interviews/kruder-dorfmeister/52262/"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "vienna"
+   ],
+   "axe": "master",
+   "conseil": "Garder la dynamique : leurs titres de 1995 sont 5 à 6 dB moins forts que les productions actuelles, et le disque a été masterisé sans remonter ce niveau.",
+   "parametres": {
+    "écart": "5-6 dB"
+   },
+   "pourquoi": "Une niche contemplative n’a pas à viser la sonie d’un set techno.",
+   "sources": [
+    "https://www.planet-interview.de/interviews/kruder-dorfmeister/52262/"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "vienna"
+   ],
+   "axe": "texture",
+   "conseil": "Échantillonner un disque 33 tours lu à 45, puis redescendre la hauteur : on gagne de la mémoire et du grain.",
+   "parametres": {
+    "lecture": "33 tours joué à 45, puis ralenti"
+   },
+   "pourquoi": "Le rapport 45/33,3 vaut environ 5,2 demi-tons (calcul du projet).",
+   "sources": [
+    "https://www.gearnews.com/the-chill-floor-killers-how-to-sound-like-kruder-dorfmeister/",
+    "https://www.redbullmusicacademy.com/lectures/todd-edwards"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "vienna"
+   ],
+   "axe": "texture",
+   "conseil": "Composer la palette avec boucles de percussions latines, lignes de Rhodes et breaks organiques.",
+   "tripudium": "conga \"x(5,16)\" rarely ply gain .3",
+   "sources": [
+    "https://www.gearnews.com/the-chill-floor-killers-how-to-sound-like-kruder-dorfmeister/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "vienna"
+   ],
+   "axe": "espace",
+   "conseil": "Employer le délai comme instrument rythmique autant que comme effet. Le Roland SDE-1000 cité dans leur équipement échantillonne en 12 bits et donne des répétitions voilées.",
+   "tripudium": "chords \"<0 5 3 4>\"\nchank \"~ x ~ ~\" follow echo 4 3/16 .6 cut 1800",
+   "sources": [
+    "https://www.gearnews.com/the-chill-floor-killers-how-to-sound-like-kruder-dorfmeister/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "vienna"
+   ],
+   "axe": "espace",
+   "conseil": "Boucler le retour de délai sur lui-même : environ 0,7 s, quatre ou cinq répétitions, puis couper la source quand l’écho s’installe. Filtrer l’aigu et limiter sur le retour.",
+   "parametres": {
+    "temps": "environ 0,7 s",
+    "répétitions": "4-5"
+   },
+   "pourquoi": "À 88 BPM, une noire dure 0,68 s.",
+   "tripudium": "chords \"<0 5 3 4>\"\ntine \"x ~ ~ ~\" follow echo 3 1/4 .7 mask \"<x ~!3>\"",
+   "sources": [
+    "https://www.soundonsound.com/techniques/dub-mixing"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "vienna"
+   ],
+   "axe": "espace",
+   "conseil": "Imiter un écho à bande par trois têtes inégales à 100, 145 et 190 ms, passe-bas entre 2 et 5 kHz, en mono, avec une modulation lente de 3 à 5 Hz très peu profonde.",
+   "parametres": {
+    "têtes": "100, 145, 190 ms",
+    "filtre": "2-5 kHz",
+    "modulation": "3-5 Hz"
+   },
+   "pourquoi": "L’espacement irrégulier évite le délai trop numérique.",
+   "sources": [
+    "https://www.soundonsound.com/techniques/vintage-fx-faking-tape-loop-echo"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "vienna",
+    "dusk"
+   ],
+   "axe": "espace",
+   "conseil": "Délai dub en envoi : couper sous 200 Hz et au-dessus de 5 kHz, retour d’environ 30 %, puis monter la réinjection brièvement et la laisser redescendre sur huit mesures. Essayer la croche pointée.",
+   "parametres": {
+    "temps": "1/8 ou croche pointée",
+    "bande": "200 Hz - 5 kHz",
+    "retour": "30 %"
+   },
+   "tripudium": "chords \"<0 5 3 4>\"\nchank \"~ ~ x ~\" follow echo 4 3/16 .5 hpf 200 cut 5000",
+   "sources": [
+    "https://www.attackmagazine.com/technique/tutorials/creating-dub-delays-with-standard-plugins/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "vienna"
+   ],
+   "axe": "espace",
+   "conseil": "Désynchroniser le délai et choisir un temps approximatif pour un rendu plus ancien.",
+   "pourquoi": "S’oppose au conseil d’Attack, qui cale le délai sur le tempo.",
+   "sources": [
+    "https://www.musicradar.com/tuition/tech/25-dub-tips-34138"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "vienna"
+   ],
+   "axe": "espace",
+   "conseil": "Envoyer un seul coup dans la réverbération, une claire ou un accord, puis refermer l’envoi aussitôt.",
+   "tripudium": "snare \"~ x ~ x\" room \"<.1 .1 .1 [.1 .8]>\"",
+   "sources": [
+    "https://www.soundonsound.com/techniques/dub-mixing"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "vienna"
+   ],
+   "axe": "arrangement",
+   "conseil": "Faire tomber les coupures de pistes une fraction avant le temps et non dessus.",
+   "sources": [
+    "https://www.soundonsound.com/techniques/dub-mixing"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "vienna"
+   ],
+   "axe": "arrangement",
+   "conseil": "Isoler l’écho : couper les autres pistes pendant la montée de réinjection, puis ramener basse et batterie ensemble.",
+   "tripudium": "bass \"0 ~ ~ 3 ~ ~ 0 ~\" mask \"<x!7 ~>\"",
+   "sources": [
+    "https://www.musicradar.com/tuition/tech/25-dub-tips-34138"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "vienna"
+   ],
+   "axe": "basse",
+   "conseil": "Caler la basse sur le kick pour l’impact, ou la déplacer à contretemps pour le relâchement.",
+   "tripudium": "bass \"~ 0 ~ 0 ~ 3 ~ 0\" gate .8",
+   "sources": [
+    "https://www.musicradar.com/tuition/tech/25-dub-tips-34138"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "vienna"
+   ],
+   "axe": "basse",
+   "conseil": "Laisser la basse haute dans le mix, avec des accents qui tombent à côté des temps principaux.",
+   "sources": [
+    "https://www.soundonsound.com/techniques/dub-mixing"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "vienna"
+   ],
+   "axe": "texture",
+   "conseil": "Moduler charlestons et accords de guitare par un phaser qui suit la dynamique du jeu, et en placer un sur le retour de délai.",
+   "tripudium": "chords \"<0 5 3 4>\"\nchank \"~ x ~ x\" follow phase .6",
+   "sources": [
+    "https://www.soundonsound.com/techniques/dub-mixing"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "vienna"
+   ],
+   "axe": "mixage",
+   "conseil": "Compresser la basse avec un matériel ou un modèle analogique. Dorfmeister cite Distressor et dbx 160.",
+   "sources": [
+    "https://www.musicradar.com/news/tech/in-pictures-toscas-vienna-studio-616622"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "vienna",
+    "croydon"
+   ],
+   "axe": "percussion",
+   "conseil": "Salir la batterie par une réverbération à ressort sur la claire et un écho court à une seule tête sur les charlestons, 303 ms et 35 % de retour.",
+   "parametres": {
+    "bpm": "140",
+    "écho": "303 ms, 35 %"
+   },
+   "tripudium": "snare \"~ x ~ x\" room .35 delay .12",
+   "sources": [
+    "https://www.attackmagazine.com/technique/tutorials/dub-style-drum-processing-for-character-and-groove/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "vienna"
+   ],
+   "axe": "voix",
+   "conseil": "Opposer deux vitesses de la même voix, un débit très rapide et sa version fortement ralentie.",
+   "exemple": "Kruder & Dorfmeister, One Break",
+   "sources": [
+    "https://www.kexp.org/read/2020/11/20/midnight-perfect-world-kruder-dorfmeister-interview/"
+   ],
+   "nature": "fait"
+  }
+ ],
+ "ecoutes": [
+  {
+   "niches": [
+    "garage"
+   ],
+   "artiste": "Double 99",
+   "titre": "Ripgoove",
+   "ecouter": "Balayage de passe-bas qui s’ouvre et fait croire à une basse jouée à l’envers.",
+   "sources": [
+    "https://www.native-instruments.com/blogs/blog/uk-garage-music"
+   ]
+  },
+  {
+   "niches": [
+    "garage",
+    "breaks"
+   ],
+   "artiste": "Groove Chronicles",
+   "titre": "Stone Cold",
+   "ecouter": "2-step jazzy sous une basse reese et des voix : sombre mais jouable en pleine nuit comme à 5 h.",
+   "sources": [
+    "https://www.fabriclondon.com/posts/crate-diggin-stanton-warriors-revisit-their-mix-compilation-the-stanton-session"
+   ]
+  },
+  {
+   "niches": [
+    "garage"
+   ],
+   "artiste": "Disclosure",
+   "titre": "Never Enough",
+   "annee": 2021,
+   "ecouter": "Break redécoupé et accordé sous des claps fixes aux temps 2 et 4, charleston ouvert qui dose l’énergie.",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/beat-dissected-disclosure-never-enough/"
+   ]
+  },
+  {
+   "niches": [
+    "garage"
+   ],
+   "artiste": "Main Phase",
+   "titre": "Hive Mind",
+   "ecouter": "Référence donnée pour le kick brisé du 2-step, à comparer au quatre temps de Nananana.",
+   "sources": [
+    "https://www.reasonstudios.com/news/post/how-to-make-uk-garage"
+   ]
+  },
+  {
+   "niches": [
+    "garage"
+   ],
+   "artiste": "Interplanetary Criminal",
+   "titre": "Nananana",
+   "ecouter": "Version quatre temps du garage actuel.",
+   "sources": [
+    "https://www.reasonstudios.com/news/post/how-to-make-uk-garage"
+   ]
+  },
+  {
+   "niches": [
+    "garage",
+    "ldnSoul"
+   ],
+   "artiste": "Todd Edwards",
+   "titre": "Never Far From You (Todd’s Original Mix)",
+   "ecouter": "Repérer comment les fragments de voix tiennent lieu de mélodie. Joué dans les deux sets de DJ EZ de 1999.",
+   "sources": [
+    "https://www.mixesdb.com/w/1999_-_DJ_EZ_%26_MC_PSG_%26_MC_DT_%26_MC_CKP_%40_Exposure%2C_Club_Colosseum%2C_London"
+   ]
+  },
+  {
+   "niches": [
+    "garage"
+   ],
+   "artiste": "Sunship feat. MC R.B.",
+   "titre": "Cheque One-Two (Rockers Dub)",
+   "ecouter": "Version dub : observer ce qui reste quand la voix recule.",
+   "sources": [
+    "https://www.mixesdb.com/w/1999_-_DJ_EZ_%26_MC_PSG_%26_MC_DT_%26_MC_CKP_%40_Exposure%2C_Club_Colosseum%2C_London"
+   ]
+  },
+  {
+   "niches": [
+    "ldnSoul"
+   ],
+   "artiste": "MJ Cole",
+   "titre": "Sincere",
+   "annee": 1998,
+   "ecouter": "Rhodes et voix d’échantillonneur. L’auteur parle d’une version un peu de travers du garage.",
+   "sources": [
+    "https://www.musicradar.com/music-tech/i-didnt-know-garage-very-well-so-i-made-a-slightly-skewed-version-of-this-sound-which-is-what-ended-up-being-my-usp-mj-cole-on-the-making-of-ukg-classic-sincere"
+   ]
+  },
+  {
+   "niches": [
+    "ldnSoul"
+   ],
+   "artiste": "Artful Dodger feat. Craig David",
+   "titre": "Re-Rewind",
+   "annee": 1999,
+   "ecouter": "Voix R&B au premier plan sur kick clairsemé. À placer après des instrumentaux, comme dans le set d’EZ.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/2-step_garage",
+    "https://www.mixesdb.com/w/1999_-_DJ_EZ_%26_MC_PSG_%26_MC_DT_%26_MC_CKP_%40_Exposure%2C_Club_Colosseum%2C_London"
+   ]
+  },
+  {
+   "niches": [
+    "ldnSoul"
+   ],
+   "artiste": "Tina Moore",
+   "titre": "Never Gonna Let You Go (Kelly G remix)",
+   "annee": 1997,
+   "ecouter": "Passage du R&B au kick qui saute des temps.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/2-step_garage"
+   ]
+  },
+  {
+   "niches": [
+    "ldnSoul"
+   ],
+   "artiste": "Roy Davis Jr feat. Peven Everett",
+   "titre": "Gabriel (Live Garage Version)",
+   "ecouter": "Ouverture du set d’EZ de juillet 1999 : entrée par la voix et la soul avant les titres plus durs.",
+   "sources": [
+    "https://www.mixesdb.com/w/1999_-_DJ_EZ_%26_MC_PSG_%26_MC_DT_%26_MC_CKP_%40_Exposure%2C_Club_Colosseum%2C_London"
+   ]
+  },
+  {
+   "niches": [
+    "ldnSoul"
+   ],
+   "artiste": "Glamma Kid feat. Shola Ama",
+   "titre": "Taboo (MJ Cole Full Vocal Mix)",
+   "ecouter": "Comparer le traitement de la voix entière à celui, fragmenté, de Sincere.",
+   "sources": [
+    "https://www.mixesdb.com/w/1999_-_DJ_EZ_%26_MC_PSG_%26_MC_DT_%26_MC_CKP_%40_Exposure%2C_Club_Colosseum%2C_London"
+   ]
+  },
+  {
+   "niches": [
+    "breaks"
+   ],
+   "artiste": "Plump DJs",
+   "titre": "Stereo",
+   "ecouter": "Basse Juno d’allure P-funk, vocodeur et bruit inversé présent tout du long.",
+   "sources": [
+    "https://musicradar.com/news/classic-album-plump-djs-eargasm"
+   ]
+  },
+  {
+   "niches": [
+    "breaks"
+   ],
+   "artiste": "Plump DJs",
+   "titre": "Cry Wolf",
+   "ecouter": "Break qui galope et roule, couleur sombre, voix a cappella échantillonnée.",
+   "sources": [
+    "https://musicradar.com/news/classic-album-plump-djs-eargasm"
+   ]
+  },
+  {
+   "niches": [
+    "breaks"
+   ],
+   "artiste": "Plump DJs",
+   "titre": "Contact Double Zero",
+   "ecouter": "Rythme presque métronomique et remplissage de deux mesures au milieu, débattu par les auteurs.",
+   "sources": [
+    "https://musicradar.com/news/classic-album-plump-djs-eargasm"
+   ]
+  },
+  {
+   "niches": [
+    "breaks"
+   ],
+   "artiste": "Plump DJs",
+   "titre": "Move It With Your Mind",
+   "ecouter": "Simplicité des éléments et qualité du mixage, saluées par Stanton Warriors.",
+   "sources": [
+    "https://www.fabriclondon.com/posts/crate-diggin-stanton-warriors-revisit-their-mix-compilation-the-stanton-session"
+   ]
+  },
+  {
+   "niches": [
+    "breaks"
+   ],
+   "artiste": "Renegade Soundwave",
+   "titre": "The Phantom (Layo & Bushwacka! Remix)",
+   "ecouter": "Version tech-breaks, à comparer aux breaks de basse des Plump DJs.",
+   "sources": [
+    "https://www.fabriclondon.com/posts/crate-diggin-stanton-warriors-revisit-their-mix-compilation-the-stanton-session"
+   ]
+  },
+  {
+   "niches": [
+    "breaks"
+   ],
+   "artiste": "DJ Seinfeld",
+   "titre": "Sakura",
+   "annee": 2018,
+   "ecouter": "Kicks syncopés non quantifiés sur quatre mesures à 130 BPM, claire 808 décalée à la main.",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/dj-seinfeld/"
+   ]
+  },
+  {
+   "niches": [
+    "liquid"
+   ],
+   "artiste": "London Elektricity feat. Robert Owens",
+   "titre": "Different Drum",
+   "annee": 2003,
+   "ecouter": "L’Amen sous une voix house : le break reste rugueux, l’harmonie douce.",
+   "sources": [
+    "https://www.soundonsound.com/people/tony-colman-london-elektricity"
+   ]
+  },
+  {
+   "niches": [
+    "liquid"
+   ],
+   "artiste": "High Contrast feat. Diane Charlemagne",
+   "titre": "If We Ever",
+   "annee": 2007,
+   "ecouter": "Construction par l’échantillon et la voix, repère du liquid chanté.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Liquid_funk"
+   ]
+  },
+  {
+   "niches": [
+    "liquid"
+   ],
+   "artiste": "Calibre",
+   "titre": "Drop It Down",
+   "ecouter": "Voix de MC Fats posée sur des parties jouées puis échantillonnées par l’auteur.",
+   "sources": [
+    "https://www.musicradar.com/news/tech/classic-album-calibre-on-second-sun-630101"
+   ]
+  },
+  {
+   "niches": [
+    "liquid"
+   ],
+   "artiste": "Calibre",
+   "titre": "Second Sun",
+   "ecouter": "Échantillons d’orchestre très transformés plutôt que cités.",
+   "sources": [
+    "https://www.musicradar.com/news/tech/classic-album-calibre-on-second-sun-630101"
+   ]
+  },
+  {
+   "niches": [
+    "liquid"
+   ],
+   "artiste": "Tokyo Prose",
+   "titre": "Rescue",
+   "ecouter": "Piano découpé, cité comme référence pour les accords hachés.",
+   "sources": [
+    "https://www.edmprod.com/how-to-make-liquid-drum-and-bass/"
+   ]
+  },
+  {
+   "niches": [
+    "liquid"
+   ],
+   "artiste": "Alix Perez",
+   "titre": "Desanka",
+   "ecouter": "Basse réelle échantillonnée à la place d’un synthé.",
+   "sources": [
+    "https://www.edmprod.com/liquid-dnb-tips/"
+   ]
+  },
+  {
+   "niches": [
+    "liquid",
+    "bristolRoll"
+   ],
+   "artiste": "LTJ Bukem & Tayla",
+   "titre": "Remnants",
+   "annee": 1993,
+   "ecouter": "Introduction de cordes, break peu transformé et sections contrastées de l’époque.",
+   "sources": [
+    "https://xlr8r.com/?p=121361"
+   ]
+  },
+  {
+   "niches": [
+    "bristolRoll"
+   ],
+   "artiste": "Roni Size & Reprazent",
+   "titre": "Brown Paper Bag",
+   "ecouter": "Contrebasse de Si John et guitares acoustiques étalées au clavier : le thème est fait de coupes.",
+   "sources": [
+    "https://www.musicradar.com/news/tech/classic-album-new-forms-by-roni-size-and-reprazent-588473"
+   ]
+  },
+  {
+   "niches": [
+    "bristolRoll"
+   ],
+   "artiste": "Roni Size & Reprazent",
+   "titre": "Share The Fall (Full Vocal Version)",
+   "ecouter": "Basse sale, voix découpée et chute, planifiées avec Krust et Die.",
+   "sources": [
+    "https://www.musicradar.com/news/tech/classic-album-new-forms-by-roni-size-and-reprazent-588473",
+    "https://www.mixesdb.com/w/1997-04-25_-_Roni_Size_%26_Krust_%40_Full_Cycle%2C_The_End%2C_London_%28One_In_The_Jungle%29"
+   ]
+  },
+  {
+   "niches": [
+    "bristolRoll"
+   ],
+   "artiste": "Roni Size & Reprazent",
+   "titre": "Mad Cat",
+   "ecouter": "Batterie jouée par Clive Deamer, réenregistrée dans le S-760, avec basse de Si John.",
+   "sources": [
+    "https://www.musicradar.com/news/tech/classic-album-new-forms-by-roni-size-and-reprazent-588473"
+   ]
+  },
+  {
+   "niches": [
+    "bristolRoll"
+   ],
+   "artiste": "Roni Size & Reprazent",
+   "titre": "Morse Code",
+   "ecouter": "Fins de boucles inversées qui imitent un écho.",
+   "sources": [
+    "https://www.musicradar.com/news/tech/classic-album-new-forms-by-roni-size-and-reprazent-588473"
+   ]
+  },
+  {
+   "niches": [
+    "bristolRoll"
+   ],
+   "artiste": "Krust",
+   "titre": "Warhead",
+   "ecouter": "Basse née d’un fil touché. Titre écrit en une nuit.",
+   "sources": [
+    "https://www.redbullmusicacademy.com/lectures/krust-planets-rock/",
+    "https://www.mixesdb.com/w/1997-04-25_-_Roni_Size_%26_Krust_%40_Full_Cycle%2C_The_End%2C_London_%28One_In_The_Jungle%29"
+   ]
+  },
+  {
+   "niches": [
+    "bristolRoll"
+   ],
+   "artiste": "Roni Size",
+   "titre": "It’s Jazzy",
+   "ecouter": "Batterie réemployée ensuite dans Heroes : comparer les deux habillages.",
+   "sources": [
+    "https://www.mixesdb.com/w/1997-04-25_-_Roni_Size_%26_Krust_%40_Full_Cycle%2C_The_End%2C_London_%28One_In_The_Jungle%29",
+    "https://www.musicradar.com/news/tech/classic-album-new-forms-by-roni-size-and-reprazent-588473"
+   ]
+  },
+  {
+   "niches": [
+    "croydon"
+   ],
+   "artiste": "Loefah",
+   "titre": "Horror Show",
+   "annee": 2004,
+   "ecouter": "Naissance attribuée du halfstep : compter les silences entre kick et claire.",
+   "sources": [
+    "https://dmy.co/features/dmz"
+   ]
+  },
+  {
+   "niches": [
+    "croydon"
+   ],
+   "artiste": "Loefah",
+   "titre": "Mud",
+   "annee": 2006,
+   "ecouter": "Sombre, héritage de Timbaland, sub placé comme un élément d’espace.",
+   "sources": [
+    "https://dmy.co/features/dmz",
+    "https://www.mixesdb.com/w/2006-01-10_-_Breezeblock_-_Dubstep_Warz"
+   ]
+  },
+  {
+   "niches": [
+    "croydon"
+   ],
+   "artiste": "Loefah",
+   "titre": "Root",
+   "annee": 2005,
+   "ecouter": "Rouleur proche du jungle, à comparer au dépouillement de Horror Show.",
+   "sources": [
+    "https://dmy.co/features/dmz"
+   ]
+  },
+  {
+   "niches": [
+    "croydon"
+   ],
+   "artiste": "Digital Mystikz",
+   "titre": "Neverland",
+   "annee": 2005,
+   "ecouter": "Cordes et couleur claire dans une scène sombre.",
+   "sources": [
+    "https://dmy.co/features/dmz"
+   ]
+  },
+  {
+   "niches": [
+    "croydon"
+   ],
+   "artiste": "Digital Mystikz",
+   "titre": "Anti War Dub",
+   "ecouter": "Ligne de basse et voix écrites neuf mois avant la batterie.",
+   "sources": [
+    "https://www.redbullmusicacademy.com/lectures/mala-5-db-to-perfection",
+    "https://www.mixesdb.com/w/2006-01-10_-_Breezeblock_-_Dubstep_Warz"
+   ]
+  },
+  {
+   "niches": [
+    "croydon"
+   ],
+   "artiste": "Skream",
+   "titre": "Midnight Request Line",
+   "ecouter": "Filtre dessiné note par note sur un TS404. Comparer avec le remix de Mala.",
+   "sources": [
+    "https://www.musicradar.com/artists/thats-all-i-had-fl-studio-and-four-plugins-made-midnight-request-line-skream-on-how-he-made-his-biggest-track-why-he-doesnt-mix-his-own-music-and-dropping-his-13-year-old-sons-tune-in-a-boiler-room-set",
+    "https://www.mixesdb.com/w/2006-01-10_-_Breezeblock_-_Dubstep_Warz"
+   ]
+  },
+  {
+   "niches": [
+    "croydon"
+   ],
+   "artiste": "Digital Mystikz",
+   "titre": "Bury The Bwoy",
+   "annee": 2007,
+   "ecouter": "Superposition de rythmes différents.",
+   "sources": [
+    "https://dmy.co/features/dmz"
+   ]
+  },
+  {
+   "niches": [
+    "dusk"
+   ],
+   "artiste": "Nightmares on Wax",
+   "titre": "Nights Introlude",
+   "ecouter": "Boucle tirée de Summer in the City de Quincy Jones : ce qu’une seule phrase peut porter.",
+   "sources": [
+    "https://xlr8r.com/?p=7170"
+   ]
+  },
+  {
+   "niches": [
+    "dusk"
+   ],
+   "artiste": "DJ Shadow",
+   "titre": "In/Flux",
+   "ecouter": "Collage de breaks, cité comme premier morceau de trip-hop.",
+   "sources": [
+    "https://musicradar.com/tutorials/the-core-thing-to-remember-is-that-your-beats-are-slow-90-bpm-maximum-and-they-are-filthy-unpacking-the-dark-sample-based-sound-of-trip-hop"
+   ]
+  },
+  {
+   "niches": [
+    "dusk"
+   ],
+   "artiste": "Grantby",
+   "titre": "Timber",
+   "ecouter": "Cordes, groove appuyé et échantillons de film.",
+   "sources": [
+    "https://musicradar.com/tutorials/the-core-thing-to-remember-is-that-your-beats-are-slow-90-bpm-maximum-and-they-are-filthy-unpacking-the-dark-sample-based-sound-of-trip-hop"
+   ]
+  },
+  {
+   "niches": [
+    "dusk"
+   ],
+   "artiste": "Tricky",
+   "titre": "Black Steel",
+   "annee": 1995,
+   "ecouter": "Chant d’une traite sur une boucle à Linn Drum, fills de batterie débordants et guitare à l’envers.",
+   "sources": [
+    "https://www.soundonsound.com/techniques/classic-tracks-tricky-black-steel"
+   ]
+  },
+  {
+   "niches": [
+    "dusk"
+   ],
+   "artiste": "U.N.K.L.E. feat. Richard Ashcroft",
+   "titre": "Lonely Soul",
+   "annee": 1998,
+   "ecouter": "Chanson longue sur une production issue de l’échantillonnage.",
+   "sources": [
+    "https://musicradar.com/tutorials/the-core-thing-to-remember-is-that-your-beats-are-slow-90-bpm-maximum-and-they-are-filthy-unpacking-the-dark-sample-based-sound-of-trip-hop"
+   ]
+  },
+  {
+   "niches": [
+    "dusk"
+   ],
+   "artiste": "Bonobo",
+   "titre": "Otomo",
+   "ecouter": "Chœur bulgare des années 1920 réharmonisé avec de nouveaux accords.",
+   "sources": [
+    "https://www.musicradar.com/news/bonobo-interview"
+   ]
+  },
+  {
+   "niches": [
+    "vienna"
+   ],
+   "artiste": "Kruder & Dorfmeister",
+   "titre": "One Break",
+   "ecouter": "Deux vitesses pour un même tempo et voix d’encanteur ralentie, sur treize minutes environ.",
+   "sources": [
+    "https://www.kexp.org/read/2020/11/20/midnight-perfect-world-kruder-dorfmeister-interview/"
+   ]
+  },
+  {
+   "niches": [
+    "vienna"
+   ],
+   "artiste": "Kruder & Dorfmeister",
+   "titre": "Boogie Woogie",
+   "annee": 1998,
+   "ecouter": "Production originale du duo au milieu des remixes : comparer le rôle de la boucle.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/The_K%26D_Sessions"
+   ]
+  },
+  {
+   "niches": [
+    "vienna"
+   ],
+   "artiste": "Roni Size",
+   "titre": "Heroes (Kruder’s Long Loose Bossa)",
+   "annee": 1998,
+   "ecouter": "Titre de Bristol ramené à la bossa. Comparer avec l’original de New Forms.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/The_K%26D_Sessions",
+    "https://www.musicradar.com/news/tech/classic-album-new-forms-by-roni-size-and-reprazent-588473"
+   ]
+  },
+  {
+   "niches": [
+    "vienna"
+   ],
+   "artiste": "Count Basic",
+   "titre": "Speechless (Drum ’n’ Bass)",
+   "annee": 1998,
+   "ecouter": "Versant rapide du même disque, remixé par Peter Kruder.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/The_K%26D_Sessions"
+   ]
+  },
+  {
+   "niches": [
+    "vienna"
+   ],
+   "artiste": "Bomb the Bass",
+   "titre": "Bug Powder Dust (K&D Session puis Dub)",
+   "annee": 1998,
+   "ecouter": "Deux versions sur le même album : relever ce que le dub retire.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/The_K%26D_Sessions"
+   ]
+  },
+  {
+   "niches": [
+    "vienna"
+   ],
+   "artiste": "Sofa Surfers",
+   "titre": "Sofa Rockers (Richard Dorfmeister Remix)",
+   "annee": 1998,
+   "ecouter": "Place du grave et des aigus mesurés.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/The_K%26D_Sessions",
+    "https://www.planet-interview.de/interviews/kruder-dorfmeister/52262/"
+   ]
+  },
+  {
+   "niches": [
+    "vienna"
+   ],
+   "artiste": "Kruder & Dorfmeister",
+   "titre": "Swallowed the Moon",
+   "ecouter": "Échantillon d’Antonio Carlos Jobim, autorisé par Ana Jobim.",
+   "sources": [
+    "https://www.planet-interview.de/interviews/kruder-dorfmeister/52262/"
+   ]
+  }
+ ],
+ "materiel": [
+  {
+   "niches": [
+    "*"
+   ],
+   "nom": "Dexed",
+   "type": "plugin",
+   "gratuit": true,
+   "licence": "GPL-3.0, moteur msfa sous Apache 2.0",
+   "usage": "Reproduit le Yamaha DX7 : pianos électriques, cloches, basses FM.",
+   "sources": [
+    "https://github.com/asb2m10/dexed"
+   ]
+  },
+  {
+   "niches": [
+    "*"
+   ],
+   "nom": "Surge XT",
+   "type": "plugin",
+   "gratuit": true,
+   "licence": "Code ouvert et téléchargement gratuit, licence non précisée sur la page lue",
+   "usage": "Synthé avec FM, corde, réverbération à ressort et simulation de bande : utile pour reese, tape et dub.",
+   "sources": [
+    "https://surge-synth-team.org/surge-xt/"
+   ]
+  },
+  {
+   "niches": [
+    "ldnSoul"
+   ],
+   "nom": "Akai MPC3000XL",
+   "type": "boite",
+   "gratuit": false,
+   "usage": "Échantillonneur employé pour Sincere, avec un Atari ST.",
+   "sources": [
+    "https://www.musicradar.com/music-tech/i-didnt-know-garage-very-well-so-i-made-a-slightly-skewed-version-of-this-sound-which-is-what-ended-up-being-my-usp-mj-cole-on-the-making-of-ukg-classic-sincere"
+   ]
+  },
+  {
+   "niches": [
+    "garage",
+    "ldnSoul"
+   ],
+   "nom": "Korg M1, programme Organ 2",
+   "type": "synthe",
+   "gratuit": false,
+   "usage": "Orgue de référence pour les basses et accords de garage.",
+   "sources": [
+    "https://www.musicradar.com/how-to/uk-garage-tutorial"
+   ]
+  },
+  {
+   "niches": [
+    "garage",
+    "ldnSoul"
+   ],
+   "nom": "Akai S900 / S950",
+   "type": "boite",
+   "gratuit": false,
+   "usage": "Grain 12 bits que les tutoriels imitent par réduction et saturation.",
+   "sources": [
+    "https://www.musicradar.com/how-to/uk-garage-tutorial",
+    "https://www.musicradar.com/how-to/classic-breakbeat-sound"
+   ]
+  },
+  {
+   "niches": [
+    "ldnSoul"
+   ],
+   "nom": "Akai S6000 et Ensoniq EPS",
+   "type": "boite",
+   "gratuit": false,
+   "usage": "Échantillonneurs de Todd Edwards. La quantification triolet de l’EPS a marqué son shuffle.",
+   "sources": [
+    "https://www.redbullmusicacademy.com/lectures/todd-edwards"
+   ]
+  },
+  {
+   "niches": [
+    "breaks"
+   ],
+   "nom": "Roland Juno-106, SH-101, EDP Wasp, ARP 2600",
+   "type": "synthe",
+   "gratuit": false,
+   "usage": "Basses et effets d’Eargasm, avec un Akai et une console Mackie.",
+   "sources": [
+    "https://musicradar.com/news/classic-album-plump-djs-eargasm"
+   ]
+  },
+  {
+   "niches": [
+    "breaks",
+    "bristolRoll"
+   ],
+   "nom": "Akai S3000XL et OctaMED sur Amiga",
+   "type": "boite",
+   "gratuit": false,
+   "usage": "Découpe manuelle, inversion des tranches et coupes par codes hexadécimaux chez Paradox.",
+   "sources": [
+    "https://www.ableton.com/en/blog/paradox-breakbeat-mastery/"
+   ]
+  },
+  {
+   "niches": [
+    "liquid"
+   ],
+   "nom": "Isla Instruments S2400",
+   "type": "boite",
+   "gratuit": false,
+   "usage": "Échantillonneur principal de High Contrast, à 26 kHz et 12 bits.",
+   "sources": [
+    "https://www.soundonsound.com/techniques/lincoln-barrett-producing-drum-bass"
+   ]
+  },
+  {
+   "niches": [
+    "liquid"
+   ],
+   "nom": "Lexicon PCM41",
+   "type": "effet",
+   "gratuit": false,
+   "usage": "Délais dub à boucle filtrée chez London Elektricity.",
+   "sources": [
+    "https://www.soundonsound.com/people/tony-colman-london-elektricity"
+   ]
+  },
+  {
+   "niches": [
+    "liquid"
+   ],
+   "nom": "Spitfire LABS Soft Piano",
+   "type": "plugin",
+   "gratuit": true,
+   "licence": "Gratuit selon la source",
+   "usage": "Piano feutré gratuit conseillé pour le liquid.",
+   "sources": [
+    "https://www.edmprod.com/liquid-dnb-tips/"
+   ]
+  },
+  {
+   "niches": [
+    "bristolRoll"
+   ],
+   "nom": "Roland S-760",
+   "type": "boite",
+   "gratuit": false,
+   "usage": "Échantillonneur de New Forms et de Warhead : longues boucles, panoramique des breaks, lecture inversée.",
+   "sources": [
+    "https://www.musicradar.com/news/tech/classic-album-new-forms-by-roni-size-and-reprazent-588473",
+    "https://www.redbullmusicacademy.com/lectures/krust-planets-rock/",
+    "https://www.muzines.co.uk/articles/earth-beats/12199"
+   ]
+  },
+  {
+   "niches": [
+    "bristolRoll"
+   ],
+   "nom": "Casio FZ-1",
+   "type": "boite",
+   "gratuit": false,
+   "usage": "Premier échantillonneur de Krust, quatorze secondes de mémoire.",
+   "sources": [
+    "https://www.redbullmusicacademy.com/lectures/krust-planets-rock/",
+    "https://daily.redbullmusicacademy.com/2015/03/dj-krust-interview-2015"
+   ]
+  },
+  {
+   "niches": [
+    "bristolRoll"
+   ],
+   "nom": "Korg SRV-2000 (deux unités)",
+   "type": "effet",
+   "gratuit": false,
+   "usage": "Réverbérations du studio de Roni Size et Krust en 1995, avec Casio CZ-101 et Atari ST.",
+   "sources": [
+    "https://www.muzines.co.uk/articles/earth-beats/12199"
+   ]
+  },
+  {
+   "niches": [
+    "croydon"
+   ],
+   "nom": "TS404 (FL Studio)",
+   "type": "synthe",
+   "gratuit": false,
+   "usage": "Basse à accents et glissés de Skream et Benga.",
+   "sources": [
+    "https://www.musicradar.com/artists/thats-all-i-had-fl-studio-and-four-plugins-made-midnight-request-line-skream-on-how-he-made-his-biggest-track-why-he-doesnt-mix-his-own-music-and-dropping-his-13-year-old-sons-tune-in-a-boiler-room-set"
+   ]
+  },
+  {
+   "niches": [
+    "croydon"
+   ],
+   "nom": "Reason : Subtractor, Malström, NN-XT, Redrum",
+   "type": "logiciel",
+   "gratuit": false,
+   "usage": "Équipement de Mala à ses débuts, sub en sinus sur Subtractor.",
+   "sources": [
+    "https://www.redbullmusicacademy.com/lectures/mala-5-db-to-perfection",
+    "https://xlr8r.com/?p=93464"
+   ]
+  },
+  {
+   "niches": [
+    "croydon"
+   ],
+   "nom": "Spectrasonics Trilogy puis Trilian",
+   "type": "plugin",
+   "gratuit": false,
+   "usage": "Source de presque tous les subs de Mala vers 2010.",
+   "sources": [
+    "https://xlr8r.com/?p=93464"
+   ]
+  },
+  {
+   "niches": [
+    "vienna"
+   ],
+   "nom": "Akai S1100 et X7000, Atari ST",
+   "type": "boite",
+   "gratuit": false,
+   "usage": "Chambre-studio de K&D. Mémoire de dix à vingt secondes.",
+   "sources": [
+    "https://www.gearnews.com/the-chill-floor-killers-how-to-sound-like-kruder-dorfmeister/",
+    "https://magazine.waxpoetics.com/article/kruder-and-dorfmeister-crystalize-an-era/",
+    "https://www.kexp.org/read/2020/11/20/midnight-perfect-world-kruder-dorfmeister-interview/"
+   ]
+  },
+  {
+   "niches": [
+    "vienna"
+   ],
+   "nom": "Roland SDE-1000",
+   "type": "effet",
+   "gratuit": false,
+   "usage": "Délai numérique 12 bits aux répétitions modulées.",
+   "sources": [
+    "https://www.gearnews.com/the-chill-floor-killers-how-to-sound-like-kruder-dorfmeister/"
+   ]
+  },
+  {
+   "niches": [
+    "vienna"
+   ],
+   "nom": "Lexicon Alex",
+   "type": "effet",
+   "gratuit": false,
+   "usage": "Réverbération numérique à seize algorithmes associée au son du duo.",
+   "sources": [
+    "https://www.gearnews.com/the-chill-floor-killers-how-to-sound-like-kruder-dorfmeister/"
+   ]
+  },
+  {
+   "niches": [
+    "vienna"
+   ],
+   "nom": "Korg MS-20, ARP string machine, Roland RE-201",
+   "type": "synthe",
+   "gratuit": false,
+   "usage": "Le MS-20 et l’ARP viennent du studio de Dorfmeister. Le Space Echo est la référence matérielle de l’écho dub.",
+   "sources": [
+    "https://www.musicradar.com/news/tech/in-pictures-toscas-vienna-studio-616622",
+    "https://www.musicradar.com/news/the-beginners-guide-to-dub"
+   ]
+  },
+  {
+   "niches": [
+    "dusk"
+   ],
+   "nom": "Akai S1000",
+   "type": "boite",
+   "gratuit": false,
+   "usage": "Échantillonneur de Carboot Soul, avec prises jouées sur bande.",
+   "sources": [
+    "https://xlr8r.com/?p=7170"
+   ]
+  },
+  {
+   "niches": [
+    "dusk"
+   ],
+   "nom": "Akai MPC3000 et Ensoniq ASR-10",
+   "type": "boite",
+   "gratuit": false,
+   "usage": "Centre des deux premiers disques de Thievery Corporation, voix déclenchées depuis l’ASR-10.",
+   "sources": [
+    "https://www.musicradar.com/news/thievery-corporations-eric-hilton-talks-musical-roots-and-changing-technology"
+   ]
+  },
+  {
+   "niches": [
+    "vienna",
+    "dusk"
+   ],
+   "nom": "Echomania",
+   "type": "plugin",
+   "gratuit": true,
+   "licence": "Gratuit selon la source",
+   "usage": "Délai cité comme gratuit dans des conseils de dub anciens. Disponibilité actuelle non vérifiée.",
+   "sources": [
+    "https://www.musicradar.com/tuition/tech/25-dub-tips-34138"
+   ]
+  },
+  {
+   "niches": [
+    "liquid"
+   ],
+   "nom": "Soundtoys EchoBoy",
+   "type": "plugin",
+   "gratuit": false,
+   "usage": "Délai que High Contrast dit employer sur chaque titre depuis son achat, aussi comme réverbération.",
+   "sources": [
+    "https://xlr8r.com/?p=38708"
+   ]
+  }
+ ],
+ "createurs": [
+  {
+   "niches": [
+    "garage",
+    "breaks"
+   ],
+   "nom": "cnstruct",
+   "plateforme": "YouTube",
+   "url": "https://www.youtube.com/@cnstruct",
+   "apport": "Batteries UK techno, garage et breaks dans Live, groove et étouffement des charlestons.",
+   "sources": [
+    "https://www.ableton.com/es/blog/freshly-chopped-program-modern-uk-beats-in-live",
+    "https://www.youtube.com/watch?v=f_9mtO5Rptg"
+   ]
+  },
+  {
+   "niches": [
+    "liquid",
+    "croydon"
+   ],
+   "nom": "Venus Theory",
+   "plateforme": "YouTube",
+   "url": "https://www.youtube.com/watch?v=AeGEYdx5Lw4",
+   "apport": "Reese liquid expliqué sur quatre synthés, transcription lue.",
+   "sources": [
+    "https://rosetta.to/u/venustheory/liquid-dnb-reese-bass-tutorial-dnb-liquid-dnb-future-garage"
+   ]
+  },
+  {
+   "niches": [
+    "*"
+   ],
+   "nom": "Attack Magazine, Beat Dissected",
+   "plateforme": "site",
+   "url": "https://www.attackmagazine.com/technique/beat-dissected/uk-garage/",
+   "apport": "Série de batteries analysées avec tempo, swing et traitement.",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/uk-garage/",
+    "https://www.attackmagazine.com/technique/beat-dissected/mystik-dubstep/",
+    "https://www.attackmagazine.com/technique/beat-dissected/dj-seinfeld/",
+    "https://www.attackmagazine.com/technique/beat-dissected/breakbeat-techno/"
+   ]
+  },
+  {
+   "niches": [
+    "bristolRoll",
+    "breaks"
+   ],
+   "nom": "Paradox",
+   "plateforme": "site",
+   "url": "https://www.ableton.com/en/blog/paradox-breakbeat-mastery/",
+   "apport": "Montage de breaks détaillé par un praticien du S3000XL et de l’Amiga.",
+   "sources": [
+    "https://www.ableton.com/en/blog/paradox-breakbeat-mastery/"
+   ]
+  },
+  {
+   "niches": [
+    "garage",
+    "ldnSoul"
+   ],
+   "nom": "Silva Bumpa",
+   "plateforme": "site",
+   "url": "https://www.musicradar.com/music-tech/sometimes-swinging-all-the-elements-of-the-drums-doesnt-make-it-groove-better-breakout-producer-silva-bumpa-on-the-secret-to-creating-sub-bass-and-ukg-rhythms",
+   "apport": "Entretiens précis sur le swing par élément et l’accord du sub.",
+   "sources": [
+    "https://www.musicradar.com/music-tech/sometimes-swinging-all-the-elements-of-the-drums-doesnt-make-it-groove-better-breakout-producer-silva-bumpa-on-the-secret-to-creating-sub-bass-and-ukg-rhythms",
+    "https://www.musicradar.com/artists/it-makes-it-sound-like-the-music-that-i-grew-up-on-the-music-that-made-me-fall-in-love-with-dance-music-why-silva-bumpa-created-his-own-r-and-b-instrumental-just-to-remix-it-into-the-garage-inspired-feel-da-same"
+   ]
+  },
+  {
+   "niches": [
+    "ldnSoul",
+    "garage"
+   ],
+   "nom": "Todd Edwards",
+   "plateforme": "site",
+   "url": "https://www.redbullmusicacademy.com/lectures/todd-edwards",
+   "apport": "Conférence sur la microdécoupe de voix.",
+   "sources": [
+    "https://www.redbullmusicacademy.com/lectures/todd-edwards",
+    "https://909originals.com/2021/03/22/interview-todd-edwards-discusses-new-single-the-chant-whats-next-for-daft-punk-and-the-inspiration-behind-his-idiosyncratic-production-style/"
+   ]
+  },
+  {
+   "niches": [
+    "liquid"
+   ],
+   "nom": "EDMProd",
+   "plateforme": "site",
+   "url": "https://www.edmprod.com/how-to-make-liquid-drum-and-bass/",
+   "apport": "Projet complet de liquid avec niveaux, mesures et envois.",
+   "sources": [
+    "https://www.edmprod.com/how-to-make-liquid-drum-and-bass/",
+    "https://www.edmprod.com/liquid-dnb-tips/"
+   ]
+  },
+  {
+   "niches": [
+    "croydon"
+   ],
+   "nom": "Mala",
+   "plateforme": "site",
+   "url": "https://www.redbullmusicacademy.com/lectures/mala-5-db-to-perfection",
+   "apport": "Conférence sur le sub, le dubplate et la soustraction.",
+   "sources": [
+    "https://www.redbullmusicacademy.com/lectures/mala-5-db-to-perfection"
+   ]
+  },
+  {
+   "niches": [
+    "bristolRoll"
+   ],
+   "nom": "Krust",
+   "plateforme": "site",
+   "url": "https://www.redbullmusicacademy.com/lectures/krust-planets-rock/",
+   "apport": "Conférence et entretiens sur l’échantillonneur court et la forme longue.",
+   "sources": [
+    "https://www.redbullmusicacademy.com/lectures/krust-planets-rock/",
+    "https://daily.redbullmusicacademy.com/2015/03/dj-krust-interview-2015",
+    "https://www.ableton.com/en/blog/krust-dialing-back-critical-mind/"
+   ]
+  },
+  {
+   "niches": [
+    "dusk",
+    "liquid",
+    "garage"
+   ],
+   "nom": "Reason Studios",
+   "plateforme": "site",
+   "url": "https://www.reasonstudios.com/news/post/trip-hop-drums-super-neat-beat-cheat-sheet",
+   "apport": "Fiches de batteries avec numéros de pas lisibles dans le texte.",
+   "sources": [
+    "https://www.reasonstudios.com/news/post/trip-hop-drums-super-neat-beat-cheat-sheet",
+    "https://www.reasonstudios.com/news/post/liquid-drum-n-bass-super-neat-beat-cheat-sheet",
+    "https://www.reasonstudios.com/news/post/how-to-make-uk-garage"
+   ]
+  },
+  {
+   "niches": [
+    "liquid",
+    "croydon"
+   ],
+   "nom": "Thomas Harta (Bonedo)",
+   "plateforme": "site",
+   "url": "https://www.bonedo.de/artikel/dubstep-basics",
+   "apport": "Ateliers allemands avec réglages complets de batterie et de basse.",
+   "sources": [
+    "https://www.bonedo.de/artikel/dubstep-basics",
+    "https://www.bonedo.de/artikel/drum-bass-basics"
+   ]
+  }
+ ]
+}

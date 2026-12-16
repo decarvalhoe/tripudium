@@ -1,0 +1,58 @@
+{
+ "mode": "avant-apres",
+ "cible": -16,
+ "extraits": [
+  {
+   "mesure": 32,
+   "avant": {
+    "lufs": -16.76,
+    "gain": 0.76,
+    "short": false
+   },
+   "apres": {
+    "lufs": -14.58,
+    "gain": -1.42,
+    "short": false
+   }
+  },
+  {
+   "mesure": 80,
+   "avant": {
+    "lufs": -15.16,
+    "gain": -0.84,
+    "short": false
+   },
+   "apres": {
+    "lufs": -16.76,
+    "gain": 0.76,
+    "short": false
+   }
+  },
+  {
+   "mesure": 128,
+   "avant": {
+    "lufs": -15.12,
+    "gain": -0.88,
+    "short": false
+   },
+   "apres": {
+    "lufs": -15.06,
+    "gain": -0.94,
+    "short": false
+   }
+  },
+  {
+   "mesure": 176,
+   "avant": {
+    "lufs": -15.43,
+    "gain": -0.57,
+    "short": false
+   },
+   "apres": {
+    "lufs": -15.38,
+    "gain": -0.62,
+    "short": false
+   }
+  }
+ ]
+}

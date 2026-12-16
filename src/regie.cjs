@@ -21,17 +21,21 @@ const scalars = {
   auto: 1,
   black: 1,
   running: 1,
-  mode: 9,
+  mode: 13,
   palette: 7
 };
 const fields = ['T', 'speed', 'light', 'detail', 'fadeT', 'mode', 'prevMode'],
   channels = ['amp', 'colA', 'colB', 'oldA', 'oldB'],
+  // Huit voix de la partition, huit nombres chacune, pour les images qui la lisent.
+  LANES = 64,
   // One object per note and the speed at which each one ages. Optional.
   lists = { objs: 128, pace: 32 };
 function validate({ signal: s, view: v }) {
+  // Une page d'avant ces images n'envoie pas les voix.
+  v.lanes ??= Array(LANES).fill(0);
   if (
     Object.keys(s).length !== Object.keys(scalars).length ||
-    Object.keys(v).filter(k => !(k in lists)).length !== fields.length + channels.length
+    Object.keys(v).filter(k => !(k in lists)).length !== fields.length + channels.length + 1
   )
     throw Error();
   for (const [k, max] of Object.entries(scalars))
@@ -40,6 +44,8 @@ function validate({ signal: s, view: v }) {
   for (const k of channels)
     if (!Array.isArray(v[k]) || v[k].length !== 3 || !v[k].every(n => Number.isFinite(n) && Math.abs(n) < 64))
       throw Error(k);
+  if (!Array.isArray(v.lanes) || v.lanes.length !== LANES || !v.lanes.every(n => Number.isFinite(n) && Math.abs(n) < 1e6))
+    throw Error('lanes');
   for (const [k, size] of Object.entries(lists))
     if (k in v && (!Array.isArray(v[k]) || v[k].length !== size || !v[k].every(n => Number.isFinite(n) && Math.abs(n) < 64)))
       throw Error(k);
@@ -94,6 +100,8 @@ function screen() {
     link = new EventSource('events');
   let last = 0,
     view = null,
+    score = [],
+    pace = 0,
     draw;
   Object.assign(window, {
     plain: {},
@@ -125,6 +133,8 @@ function screen() {
       return;
     }
     view = { ...data.view, grid: false, sharedGrid: false, black: false, caption: false };
+    score = data.view.lanes;
+    pace = data.signal.bpm / 15000;
     last = performance.now();
   };
   // Élimine les images périmées. La cadence dépend de la source, pas de la file réseau.
@@ -141,12 +151,21 @@ function screen() {
       Math.max(18, Math.round(Math.min((innerWidth * 9) / 16, innerHeight) * devicePixelRatio))
     );
     // Between messages, continue the same beat-based phase for at most 100 ms.
-    const base = view.T,
-      objs = view.objs,
-      lead = Math.max(0, Math.min(t - last, 100)) * 0.001;
-    view.T = base + lead * view.speed;
+    const base = view.T;
+    const late = Math.max(0, Math.min(t - last, 100));
+    view.T = base + late * 0.001 * view.speed;
+    // The wheels keep turning between two messages, but never past the next step.
+    view.lanes = score.slice();
+    for (let i = 0; i < score.length; i += 8) {
+      if (!score[i + 3]) continue;
+      const steps = Math.min(late * pace, 0.999 - (score[i + 1] % 1));
+      view.lanes[i + 1] += steps;
+      view.lanes[i + 2] *= Math.exp(-late / 150);
+      view.lanes[i + 4] = Math.min(1, score[i + 4] + steps / Math.max(1, score[i + 5]));
+    }
+    const objs = view.objs;
     if (objs && view.pace)
-      view.objs = objs.map((n, i) => (i % 4 === 3 ? Math.min(1, n + lead * view.pace[i >> 2]) : n));
+      view.objs = objs.map((n, i) => (i % 4 === 3 ? Math.min(1, n + late * 0.001 * view.pace[i >> 2]) : n));
     draw(t, Math.round((h * 16) / 9), h);
     view.T = base;
     view.objs = objs;

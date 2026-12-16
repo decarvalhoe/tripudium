@@ -37,6 +37,8 @@ async function main() {
         b = run.entries[1];
       check(b.start === 224 && b.span === 32, 'overlap');
       const fingerprints = new Set();
+      // The kick may leave for two bars, once or twice in a title. It never goes missing longer.
+      let lost = 0;
       for (let c = 0; c < 256; c += 8) {
         const [a] = planSetBar(run, c);
         const names = a.P.v.map(v => v.name).join();
@@ -44,7 +46,8 @@ async function main() {
         fingerprints.add(a.code.split('\n').slice(-8).join('\n'));
         for (let n = 0; n < 8; n++) {
           const hits = a.P.v.map(v => cyc(v, a.P, n));
-          check(hits[0].length >= 2, 'lost club pulse');
+          if (hits[0].length < 2) lost++;
+          check(lost <= 4, 'lost club pulse');
           check(!hits[3].some(e => e.b < 0 || e.b >= 1 || !Number.isFinite(e.velocity)), 'bass timeline');
         }
       }
@@ -111,7 +114,9 @@ async function main() {
     await click('cutB');
     await p.keyboard.press('Control+Alt+2');
     assert.equal(await ev('editorSide'), 1);
-    const a = await ev('live.code'),
+    // The panel may fold A to another width. Its words must not change.
+    const words = "flatten(live.code).replace(/\\s+/g, ' ')",
+      a = await ev(words),
       code = 'bpm 123\nkick "x*4"\nbass "0 2 4 0"';
     await p.fill('#codeB', code);
     await p.selectOption('#editTarget', '0');
@@ -120,7 +125,7 @@ async function main() {
     await click('run');
     await wait("deckB.name==='Code B'");
     assert.ok(await ev('playing&&live.P.bpm===190&&deckB.P.bpm===123'));
-    assert.equal(await ev('live.code'), a);
+    assert.equal(await ev(words), a);
     await click('play');
     await p.fill('#codeB', 'un brouillon');
     await ev('saveNow()');

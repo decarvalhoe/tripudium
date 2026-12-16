@@ -1,0 +1,3878 @@
+{
+ "sources": [
+  {
+   "url": "https://www.attackmagazine.com/technique/beat-dissected/rolling-deep-house/",
+   "titre": "Beat Dissected: Rolling Deep House",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/beat-dissected/soulful-deep-house/",
+   "titre": "Beat Dissected: Soulful Deep House",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/beat-dissected/dusted-deep-house/",
+   "titre": "Beat Dissected: Dusted Deep House",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/beat-dissected/jazzy-house/",
+   "titre": "Beat Dissected: Jazzy House",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/beat-dissected/90s-jersey-garage-house/",
+   "titre": "Beat Dissected: 90s Jersey Garage House",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/passing-notes/passing-notes-deep-house-chords/",
+   "titre": "Passing Notes: Deep House Chords",
+   "auteur": "Oliver Curry",
+   "type": "cours",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/passing-notes/further-deep-house-techno-chords/",
+   "titre": "Passing Notes: Further Deep House & Techno Chords",
+   "type": "cours",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/how-to/how-to-create-deep-house-minor-ninth-chords",
+   "titre": "How to create deep house minor ninth chords",
+   "auteur": "Computer Music",
+   "type": "cours",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://modeaudio.com/magazine/turn-any-synth-into-a-deep-house-chord",
+   "titre": "Create House Chords With Any Synth",
+   "type": "cours",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/news/beat-building-how-to-make-classic-house",
+   "titre": "Beat Building: how to make a classic house beat",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/how-to/how-to-program-6-different-four-to-the-floor-grooves",
+   "titre": "How to program 6 different four-to-the-floor grooves",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Can_You_Feel_It_(Larry_Heard_song)",
+   "titre": "Can You Feel It (Larry Heard)",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.vice.com/en/article/larry-heard-can-you-feel-it-making-of/",
+   "titre": "Larry Heard Talks Us Through the Making of Can You Feel It",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://house-of-chicago.de/mr-fingers-fingers-inc-can-you-feel-it/",
+   "titre": "Mr. Fingers / Fingers Inc. – Can You Feel It",
+   "type": "article",
+   "langue": "de",
+   "acces": "lue"
+  },
+  {
+   "url": "https://groove.de/2023/04/26/kerri-chandler-ich-fing-unwissentlich-an-deep-house-zu-produzieren/",
+   "titre": "Kerri Chandler: Ich fing unwissentlich an, Deep House zu produzieren",
+   "type": "interview",
+   "langue": "de",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/beat-dissected/raw-french-house/",
+   "titre": "Beat Dissected: Raw French House",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.native-instruments.com/blogs/blog/french-house-music",
+   "titre": "French house music explained",
+   "auteur": "Sara Simms",
+   "type": "cours",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://splice.com/blog/filter-house-history-ingredients-techniques",
+   "titre": "The history, ingredients, and techniques behind filter house",
+   "auteur": "Sami Liuski",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/how-to/how-to-produce-a-funky-french-house-track",
+   "titre": "How to produce a funky French house track",
+   "type": "cours",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/news/how-stardust-made-music-sounds-better-with-you-and-why-it-was-their-only-release",
+   "titre": "How Stardust made Music Sounds Better With You",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Music_Sounds_Better_with_You",
+   "titre": "Music Sounds Better with You",
+   "type": "doc",
+   "langue": "en",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://www.musicradar.com/music-tech/alan-braxe-fred-falke-intro",
+   "titre": "Alan Braxe & Fred Falke, Intro",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://speakhertz.com/9675/alan-braxe-artist",
+   "titre": "Alan Braxe, artist (Speakhertz)",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/news/braxe-falcon-interview",
+   "titre": "Braxe + Falcon interview",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://last-donut-of-the-night.ghost.io/alan-braxe-and-dj-falcon-on-family-skateboarding-bloghouse-and-their-incredible-careers/",
+   "titre": "Alan Braxe and DJ Falcon on family, skateboarding, bloghouse",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.skiddle.com/news/all/Alan-Braxe-Interview-The-Best-Things-Happen-By-Accident/29733/",
+   "titre": "Alan Braxe: The Best Things Happen By Accident",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/French_house",
+   "titre": "French house",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.redbullmusicacademy.com/lectures/francois-k/",
+   "titre": "François Kevorkian, lecture RBMA",
+   "type": "interview",
+   "langue": "en",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://www.redbullmusicacademy.com/lectures/leroy-burgess-boogie-on-burgess/",
+   "titre": "Leroy Burgess, Boogie on Burgess (RBMA)",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://daily.bandcamp.com/lists/leroy-burgess-disco-story",
+   "titre": "Leroy Burgess disco story",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://daily.redbullmusicacademy.com/2015/01/underground-boogie-1982/",
+   "titre": "Key Tracks: The Underground Boogie Sound of 1982",
+   "auteur": "John Barera",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/You%27re_the_One_for_Me_(D_Train_song)",
+   "titre": "You're the One for Me (D Train)",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://sequential.com/?p=19631",
+   "titre": "Hubert Eaves III et le Prophet-5",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://daily.redbullmusicacademy.com/2015/12/bob-blank-interview",
+   "titre": "Interview: New York Record Producer Bob Blank",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://daily.redbullmusicacademy.com/2019/01/bob-blank-dj-history-interview",
+   "titre": "Better Than A Good Time: An Audience with Bob Blank",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://daily.redbullmusicacademy.com/2014/04/larry-levan-feature",
+   "titre": "Saturday Mass: Larry Levan and the Paradise Garage",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://mixmag.net/feature/they-invented-the-remix/6",
+   "titre": "They invented the remix",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Don%27t_Make_Me_Wait_(Peech_Boys_song)",
+   "titre": "Don't Make Me Wait (Peech Boys)",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.rollingstone.com/music/music-news/three-disco-greats-on-larry-levans-life-and-legacy-252573/",
+   "titre": "Three Disco Greats on Larry Levan's Life and Legacy",
+   "type": "interview",
+   "langue": "en",
+   "acces": "resume"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Boogie_(genre)",
+   "titre": "Boogie (genre)",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "http://www.electrofunkroots.co.uk/articles/the_building_blocks_of_boogie.html",
+   "titre": "The Building Blocks of Boogie",
+   "auteur": "Greg Wilson",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://gearspace.com/board/electronic-music-instruments-and-electronic-music-production/1147622-gear-used-post-disco-boogie-electro-funk.html",
+   "titre": "Gear used in Post-Disco/Boogie/Electro Funk?",
+   "type": "forum",
+   "langue": "en",
+   "acces": "resume"
+  },
+  {
+   "url": "https://rominimal.club/post/rominimal-production-guide/",
+   "titre": "Rominimal Production — How the Sound Gets Made",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://rominimal.club/post/what-is-rominimal/",
+   "titre": "What is Rominimal?",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://rominimal.club/post/petre-inspirescu/",
+   "titre": "Petre Inspirescu",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://daily.bandcamp.com/scene-report/romanian-minimal-techno-scene-report",
+   "titre": "Let's Get Rominimal",
+   "auteur": "Ted Davis",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://xlr8r.com/features/a-deep-dive-into-the-present-and-history-of-romanian-house-and-techno/",
+   "titre": "A Deep Dive Into the Present and History of Romanian House and Techno",
+   "auteur": "Luke Cheadle",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://xlr8r.com/features/romania-exquisitely-elusive/",
+   "titre": "Romania: Exquisitely Elusive",
+   "auteur": "William Ralston",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.bitwig.com/artists/vlad-caia-86/",
+   "titre": "Vlad Caia (Bitwig)",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://15questions.net/interview/gojnea76-about-production-technology-and-creativity/",
+   "titre": "Gojnea76 about production, technology and creativity",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/tutorials/mixing-microhouse/",
+   "titre": "Mixing Microhouse",
+   "auteur": "Aykan Esen",
+   "type": "cours",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/beat-dissected/minimal-house/",
+   "titre": "Beat Dissected: Minimal House",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/how-to/how-to-create-a-minimal-drum-groove-in-your-daw",
+   "titre": "How to create a minimal drum groove in your DAW",
+   "type": "cours",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://musicradar.com/how-to/how-to-create-a-minimal-kickbass-pattern-in-your-daw",
+   "titre": "How to create a minimal kick/bass pattern in your DAW",
+   "type": "cours",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://adambogdan.com/what-is-rominimal.html",
+   "titre": "What Is Rominimal?",
+   "auteur": "Adam Bogdan",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://adambogdan.com/how-to-build-minimal-deep-tech-dj-set.html",
+   "titre": "How I Build a Minimal & Deep Tech DJ Set",
+   "auteur": "Adam Bogdan",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://ra.co/reviews/22809",
+   "titre": "Barac – When We See One EP",
+   "auteur": "Matt Unicomb",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://ra.co/reviews/16963",
+   "titre": "Melodie – Echo Rhythm EP",
+   "auteur": "Matt Unicomb",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.loopmasters.com/genres/52-Minimal-Techno/products/14897-Romanian-Minimal-House-2",
+   "titre": "Romanian Minimal House 2 (UNDRGRND Sounds)",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.ableton.com/en/blog/designing-dub-chords-in-ableton-live-with-el-chooppizza-hotline/",
+   "titre": "Designing dub chords with El Choop",
+   "type": "cours",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/beat-dissected/deep-afro-house/",
+   "titre": "Beat Dissected: Deep Afro House",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.native-instruments.com/blogs/blog/afro-house-production-101",
+   "titre": "Afro house production 101",
+   "auteur": "Tim Cant",
+   "type": "cours",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://futureproofmusicschool.com/blog/afro-house-production-a-producer-s-guide-to-crafting-deep-soulful-grooves",
+   "titre": "Afro House Production",
+   "auteur": "John von Seggern",
+   "type": "cours",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://artistrack.com/?p=308353",
+   "titre": "How to Produce Afro House & Melodic Techno",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://afrohouse.se/blog/afro-house-bpm-guide/",
+   "titre": "Afro House BPM Guide",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://afrohouse.se/what-is-afro-house/",
+   "titre": "What is Afro House?",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://afrohouse.se/blog/how-to-dj-afro-house/",
+   "titre": "How to DJ Afro House",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.afrohouse.se/blog/best-afro-house-tracks/",
+   "titre": "25 Best Afro House Songs & Tracks",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://therapysound.ca/journal/afro-house-global-sound-guide",
+   "titre": "What is Afro house? History, sound and essential artists",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://mixmag.net/feature/the-mix-076-thakzin-3-step-south-africa-dj-interview-gods-window",
+   "titre": "The Mix 076: Thakzin",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.deedsmag.com/stories/beyond-the-missing-kick-thakzin-in-full",
+   "titre": "Beyond the missing kick: Thakzin in full",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.okayafrica.com/thakzin-shapes-his-vision-of-the-rising-south-african-electronic-genre-3-step/1412410",
+   "titre": "Thakzin Shapes His Vision of 3-Step",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.beatportal.com/articles/807844-where-did-that-kick-go-an-introduction-to-3step",
+   "titre": "Where Did That Kick Go? An Introduction to 3Step",
+   "auteur": "Ghedion Behonegene",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://mixmag.net/feature/3-step-afro-house-artists-interview-africa-breaking-boundaries",
+   "titre": "17 artists on breaking boundaries within 3-Step",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://mixmag.net/feature/afrotech-afro-house-south-african-dance-music-amapiano-interview-scene-report",
+   "titre": "AfroTech scene report",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://torturetheartist.net/2017/04/09/interview-artcast-enoo-napa/",
+   "titre": "Interview & Art:cast Enoo Napa",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://open.uct.ac.za/server/api/core/bitstreams/6e9ea7ba-2251-4e59-8d0b-33e95e18d008/content",
+   "titre": "Kwaito's Legacy of Aestheticizing Freedom: Amapiano in Langa township",
+   "auteur": "Dion Malcolm Eaby-Lomas",
+   "type": "etude",
+   "langue": "en",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://articles.roland.com/production-hacks-creating-amapiano-tracks/",
+   "titre": "Production Hacks: Creating Amapiano Tracks",
+   "auteur": "Charles Burchell",
+   "type": "cours",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.native-instruments.com/blogs/blog/amapiano-music",
+   "titre": "What is amapiano music?",
+   "auteur": "Tim Cant",
+   "type": "cours",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://splice.com/blog/what-is-amapiano-music/",
+   "titre": "What is amapiano music? An in-depth guide with Kooldrink",
+   "auteur": "Harrison Shimazu",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://violetrecording.com/how-to-make-amapiano-beats/",
+   "titre": "How to Make Amapiano Beats",
+   "type": "cours",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://create.routenote.com/blog/beatmakers-guide-how-to-make-an-amapiano-beat/",
+   "titre": "Beatmakers Guide: How to make an Amapiano Beat",
+   "auteur": "Simon Gilbert",
+   "type": "cours",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://beatstorapon.com/blog/how-to-make-amapiano-beat/",
+   "titre": "How to Make an Amapiano Beat",
+   "type": "cours",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://hexloops.com/what-is-a-log-drum-the-signature-sound-of-amapiano",
+   "titre": "What Is a Log Drum?",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20DX10.htm",
+   "titre": "Fruity DX10, manuel FL Studio",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://mixmag.net/feature/amapiano-second-wave-black-south-africa-culture-innovation-townships",
+   "titre": "Amapiano's Second Wave",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Amapiano",
+   "titre": "Amapiano",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://pam-magazine.com/instrumentalists-of-amapiano",
+   "titre": "Meet the instrumentalists of amapiano",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://afrocritik.com/kelvin-momo-thato-ya-modimo-review/",
+   "titre": "Thato Ya Modimo review: Kelvin Momo",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://ra.co/reviews/34578",
+   "titre": "Kelvin Momo – Ivy League",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://daily.redbullmusicacademy.com/2013/07/dembow-a-loop-history",
+   "titre": "Dembow: A Loop History",
+   "auteur": "Wayne Marshall",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://blog.thephoenix.com/Boston/Music/1595-rise-of-reggaeton/%3Fpage=4",
+   "titre": "The rise of reggaeton",
+   "auteur": "Wayne Marshall",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://wayneandwax.blogspot.com/2006/06/cabron-que-reggaeton.html",
+   "titre": "Cabrón, qué reggaeton",
+   "auteur": "Wayne Marshall",
+   "type": "etude",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/tuition/tech/23-reggaeton-tips-33748",
+   "titre": "22 essential reggaeton production tips",
+   "type": "cours",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/news/beat-building-how-to-produce-a-reggaeton-beat",
+   "titre": "Beat Building: how to make a reggaeton beat",
+   "type": "cours",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.native-instruments.com/blogs/blog/reggaeton",
+   "titre": "What is reggaeton? How to make reggaeton beats",
+   "auteur": "Tim Cant",
+   "type": "cours",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.sibetrans.com/etno/public/docs/9-arias_1.pdf",
+   "titre": "Rasgos estilísticos del reggaetón mainstream",
+   "auteur": "Marina Arias Salvado",
+   "type": "etude",
+   "langue": "es",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://remezcla.com/features/music/tu-pum-pum-luny-tunes-profile/",
+   "titre": "Tu Pum Pum: The Story of Luny Tunes",
+   "auteur": "Eduardo Cepeda",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://codamusic.me/articles/daddy-yankee-barrio-fino-luny-tunes-production",
+   "titre": "The Software, the Housing Project, and the Beat That Broke Reggaeton",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.nbcnews.com/news/latino/reggaeton-hits-keep-coming-latin-urban-music-producers-innovate-n1000591",
+   "titre": "Reggaeton hits keep coming as producers innovate",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://orphiq.com/resources/what-is-dembow",
+   "titre": "Dembow Rhythm Explained",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Dembow_beat",
+   "titre": "Dembow beat",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.berklee.edu/news/dembow-explained-19-songs-featuring-iconic-rhythm",
+   "titre": "Dembow Explained",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Gasolina",
+   "titre": "Gasolina",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  }
+ ],
+ "conseils": [
+  {
+   "niches": [
+    "house"
+   ],
+   "axe": "groove",
+   "conseil": "Monter nettement le swing sur les doubles croches quand on vise une deep house poussiéreuse. Attack écrit 70 à 80 % (50 % = droit), bien plus que les 55 à 60 % de sa version soulful.",
+   "parametres": {
+    "swing": "70-80 % (dusted), 55-60 % (soulful)",
+    "bpm": "120-125 / 110-115"
+   },
+   "pourquoi": "Deux deep house distinctes : l’une titube, l’autre balance à peine.",
+   "tripudium": "swing .8   // conversion MPC : swing = (pourcentage − 50) / 25, donc 70 % = 0.8 et 59 % = 0.36",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/dusted-deep-house/",
+    "https://www.attackmagazine.com/technique/beat-dissected/soulful-deep-house/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "house"
+   ],
+   "axe": "rythme",
+   "conseil": "Programmer un tom accordé court sur les divisions 3, 9 et 11 de la mesure pour ajouter un appui qui roule, sans laisser deux notes se chevaucher.",
+   "parametres": {
+    "bpm": "125",
+    "swing": "60-70",
+    "pas": "3, 9, 11 sur 16"
+   },
+   "pourquoi": "Ces pas contredisent le quatre temps et renforcent le shuffle.",
+   "tripudium": "tom \"[~@2 x ~@5 x ~ x ~@5]\" decay .08 gain .4",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/rolling-deep-house/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "house"
+   ],
+   "axe": "percussion",
+   "conseil": "Ajouter une deuxième percussion sur les divisions 2 et 10, accordée par rapport au tom.",
+   "parametres": {
+    "pas": "2 et 10 sur 16"
+   },
+   "pourquoi": "Le couple percussion et tom se lit alors comme une seule phrase mélodique.",
+   "tripudium": "rim \"[~ x ~@7 x ~@6]\" gain .3",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/rolling-deep-house/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "house"
+   ],
+   "axe": "groove",
+   "conseil": "Baisser la vélocité du charleston au pas 10 plutôt que d’ajouter une note. Le creux suffit à créer le shuffle.",
+   "parametres": {
+    "pas": "10 sur 16"
+   },
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/rolling-deep-house/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "house"
+   ],
+   "axe": "groove",
+   "conseil": "Avancer le clap de quelques millisecondes sur les temps 2 et 4. La version Jersey va plus loin sur le temps 4 de la deuxième mesure.",
+   "parametres": {
+    "décalage": "quelques ms avant le kick",
+    "cycle": "2 mesures"
+   },
+   "pourquoi": "Le clap pressé fait paraître le kick plus lourd.",
+   "tripudium": "clap \"[~ x ~ x]\" late .9974   // environ 5 ms d’avance à 124 BPM",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/soulful-deep-house/",
+    "https://www.attackmagazine.com/technique/beat-dissected/dusted-deep-house/",
+    "https://www.attackmagazine.com/technique/beat-dissected/90s-jersey-garage-house/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "house"
+   ],
+   "axe": "rythme",
+   "conseil": "Répartir les petits charlestons sur quatre mesures : 8 et 10 à chaque mesure, 3 et 16 en mesure 1, 2 et 16 en mesure 2. Les garder plus faibles que le charleston ouvert et légèrement en retard.",
+   "parametres": {
+    "pas": "8, 10 ; 3, 16 ; 2, 16",
+    "bpm": "115-130"
+   },
+   "pourquoi": "Le groove change de place à chaque mesure sans ajouter d’instrument.",
+   "tripudium": "hat \"<[~@2 x ~@4 x ~ x ~@5 x] [~ x ~@5 x ~ x ~@5 x]>\" gain .25 late .003",
+   "sources": [
+    "https://www.musicradar.com/news/beat-building-how-to-make-classic-house"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "house"
+   ],
+   "axe": "percussion",
+   "conseil": "Précéder le clap du temps 4 d’un clap inversé et poser une caisse claire très faible au pas 16 de la mesure 4.",
+   "parametres": {
+    "cycle": "4 mesures",
+    "pas": "16"
+   },
+   "pourquoi": "Deux signes minuscules suffisent à annoncer le retour de la boucle.",
+   "sources": [
+    "https://www.musicradar.com/news/beat-building-how-to-make-classic-house"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "house"
+   ],
+   "axe": "kick",
+   "conseil": "Ajouter des kicks fantômes à faible vélocité entre les quatre temps, ou un seul kick hors temps en fin de deuxième mesure.",
+   "parametres": {
+    "cycle": "2 mesures"
+   },
+   "tripudium": "kick \"<[x x x x] [x x x [x ~ o ~]]>\" punch .5",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/dusted-deep-house/",
+    "https://www.attackmagazine.com/technique/beat-dissected/90s-jersey-garage-house/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "house"
+   ],
+   "axe": "kick",
+   "conseil": "Abaisser un kick 909 d’un ou deux demi-tons, puis n’appliquer qu’une compression douce. Une queue plus longue vaut mieux qu’un empilement.",
+   "parametres": {
+    "accord": "environ -2 demi-tons"
+   },
+   "tripudium": "kick \"x*4\" tune -2 decay .34",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/90s-jersey-garage-house/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "house"
+   ],
+   "axe": "kick",
+   "conseil": "Empiler un kick rond échantillonné et un kick CR-78 qui apporte seulement le bas. Limiter la compression à 3 ou 4 dB par frappe, puis 2 dB environ sur le bus.",
+   "parametres": {
+    "réduction": "3-4 dB par frappe, environ 2 dB sur le bus"
+   },
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/soulful-deep-house/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "house"
+   ],
+   "axe": "harmonie",
+   "conseil": "Garder la même forme d’accord mineur 9 et la déplacer en bloc : Cm9 une mesure, trois demi-tons plus bas, puis quatre demi-tons plus bas pendant deux mesures.",
+   "parametres": {
+    "accords": "Cm9, Am9, Abm9, Abm9",
+    "bpm": "128"
+   },
+   "pourquoi": "Le parallélisme strict évoque l’accord échantillonné rejoué à d’autres hauteurs. Il sort volontairement de la gamme.",
+   "tripudium": "chords \"<Cm9 Am9 Abm9 Abm9>\"",
+   "sources": [
+    "https://www.musicradar.com/how-to/how-to-create-deep-house-minor-ninth-chords"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "house"
+   ],
+   "axe": "harmonie",
+   "conseil": "Ouvrir la voix du mineur 9 : remonter la quinte d’une octave et doubler la fondamentale une octave plus bas.",
+   "parametres": {
+    "demi-tons": "-12, 0, +3, +10, +14, +19"
+   },
+   "pourquoi": "Le bas reste lisible, la neuvième et la quinte passent au-dessus.",
+   "sources": [
+    "https://modeaudio.com/magazine/turn-any-synth-into-a-deep-house-chord",
+    "https://www.musicradar.com/how-to/how-to-create-deep-house-minor-ninth-chords"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "house"
+   ],
+   "axe": "harmonie",
+   "conseil": "Redescendre la septième d’une octave dans le premier accord d’une boucle Am7, Em7, Dm7. Le dessus dessine alors mi, ré, do.",
+   "parametres": {
+    "accords": "Am7, Em7, Dm7"
+   },
+   "pourquoi": "Une mélodie apparaît sans piste supplémentaire.",
+   "tripudium": "chords \"<Am7 Em7 Dm7 Dm7>\"",
+   "sources": [
+    "https://www.attackmagazine.com/technique/passing-notes/passing-notes-deep-house-chords/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "house"
+   ],
+   "axe": "harmonie",
+   "conseil": "Essayer la boucle Fm7, Ab maj7, Cm7 relevée dans la version dub de To Be In Love, puis ajouter neuvième et onzième.",
+   "parametres": {
+    "accords": "Fm7, Ab^7, Cm7"
+   },
+   "exemple": "Masters at Work, To Be In Love",
+   "tripudium": "chords \"<Fm7 Ab^7 Cm7 Cm7>\"",
+   "sources": [
+    "https://www.attackmagazine.com/technique/passing-notes/passing-notes-deep-house-chords/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "house"
+   ],
+   "axe": "harmonie",
+   "conseil": "Jouer un unique accord mineur 9 échantillonné comme un motif rythmique, au lieu d’une progression complète.",
+   "parametres": {
+    "placement": "premier contretemps de la mesure"
+   },
+   "exemple": "Theo Parrish, Ebonics",
+   "tripudium": "stab \"<[~ ~ Cm9 ~@13]>\" decay .16 cut 1400",
+   "sources": [
+    "https://www.attackmagazine.com/technique/passing-notes/further-deep-house-techno-chords/",
+    "https://www.attackmagazine.com/technique/beat-dissected/dusted-deep-house/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "house"
+   ],
+   "axe": "basse",
+   "conseil": "Séquencer la basse avec l’arpégiateur du Juno-60 déclenché par la 909. La ligne de Can You Feel It tient en six notes.",
+   "parametres": {
+    "notes": "6"
+   },
+   "pourquoi": "La régularité vient de la machine, le relief des nappes jouées par-dessus.",
+   "exemple": "Mr. Fingers, Can You Feel It",
+   "sources": [
+    "https://house-of-chicago.de/mr-fingers-fingers-inc-can-you-feel-it/",
+    "https://www.vice.com/en/article/larry-heard-can-you-feel-it-making-of/"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "house"
+   ],
+   "axe": "methode",
+   "conseil": "Se limiter à un synthé et une boîte à rythmes, enregistrer en une passe puis rajouter quelques parties à la main sur une seconde passe.",
+   "parametres": {
+    "matériel": "Juno-60, TR-909, deux platines cassette"
+   },
+   "pourquoi": "Le morceau original n’a utilisé aucun multipiste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Can_You_Feel_It_(Larry_Heard_song)",
+    "https://www.vice.com/en/article/larry-heard-can-you-feel-it-making-of/"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "house"
+   ],
+   "axe": "espace",
+   "conseil": "Placer les voix tantôt à gauche, tantôt à droite selon la phrase. Chandler l’a fait sur The Shelter en 1992.",
+   "exemple": "Kerri Chandler, The Shelter",
+   "tripudium": "vowel \"~ 4 ~ 2\" pan \"<-.6 .6>\" gain .4",
+   "sources": [
+    "https://groove.de/2023/04/26/kerri-chandler-ich-fing-unwissentlich-an-deep-house-zu-produzieren/"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "house"
+   ],
+   "axe": "texture",
+   "conseil": "Coucher du bruit de vinyle sur le clap, le shaker ou le charleston plutôt que sur tout le mix.",
+   "pourquoi": "Le souffle suit alors le rythme.",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/soulful-deep-house/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "house"
+   ],
+   "axe": "mixage",
+   "conseil": "Couper le haut du charleston ouvert et raccourcir son enveloppe pour qu’il ne recouvre pas le clap.",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/90s-jersey-garage-house/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "house"
+   ],
+   "axe": "mixage",
+   "conseil": "Repousser la cloche dans le mix avec un filtre vers 1,67 kHz et filtrer le charleston fermé vers 1,78 kHz, résonance 43 %, légèrement à gauche.",
+   "parametres": {
+    "bpm": "123",
+    "swing": "59 %",
+    "filtre": "1,67 et 1,78 kHz"
+   },
+   "tripudium": "cow \"x(3,16,2)\" cut 1670 gain .2",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/jazzy-house/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "house"
+   ],
+   "axe": "percussion",
+   "conseil": "Poser quelques caisses claires fantômes sur les doubles croches paires et les retarder pour souligner le swing. En ajouter davantage pour une house plus funk vers 120 BPM.",
+   "parametres": {
+    "bpm": "environ 120",
+    "pas": "doubles croches paires"
+   },
+   "tripudium": "snare \"[~ o ~@7 o ~@5 o]\" gain .16 late .004",
+   "sources": [
+    "https://www.musicradar.com/how-to/how-to-program-6-different-four-to-the-floor-grooves"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "parisCut"
+   ],
+   "axe": "groove",
+   "conseil": "Porter le swing vers 60 % et superposer deux charlestons 909 : fermé sur toutes les doubles croches, ouvert en contretemps.",
+   "parametres": {
+    "bpm": "120-128",
+    "swing": "60-65 %"
+   },
+   "pourquoi": "La version actuelle à 0.19 vaut environ 55 %, plus droite que cette référence.",
+   "tripudium": "swing .4   // 60 % MPC",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/raw-french-house/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "parisCut"
+   ],
+   "axe": "percussion",
+   "conseil": "Passer la boucle de charlestons dans un phaser appuyé, l’enregistrer, puis la recouper pour que chaque fragment porte une phase différente.",
+   "pourquoi": "Le mouvement saute au lieu de balayer.",
+   "tripudium": "hat \"x*16\" gain \"[.3 .16]*8\" cut \"<3800 6200 2600 7400>\"",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/raw-french-house/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "parisCut"
+   ],
+   "axe": "percussion",
+   "conseil": "Placer les notes fantômes du shaker avec un grand écart de vélocité et laisser un trou autour des temps 2 et 4.",
+   "pourquoi": "La caisse claire respire sans monter en niveau.",
+   "tripudium": "hat2 \"[o ~ ~ ~ ~ o x o]*2\" gain .22",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/raw-french-house/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "parisCut"
+   ],
+   "axe": "kick",
+   "conseil": "Doubler le kick 909 d’un 707 plus faible pour l’attaque. Filtrer le haut et réduire à 12 bits. Ajouter un kick hors temps en fin de séquence.",
+   "parametres": {
+    "résolution": "12 bits"
+   },
+   "tripudium": "kick \"<[x x x x]!3 [x x x [x ~ o ~]]>\" dist .2 cut 5200",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/raw-french-house/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "parisCut"
+   ],
+   "axe": "groove",
+   "conseil": "Avancer le clap de 5 ms par rapport à la grille.",
+   "parametres": {
+    "décalage": "-5 ms",
+    "bpm": "124"
+   },
+   "tripudium": "clap \"~ x ~ x\" late .9974",
+   "sources": [
+    "https://www.musicradar.com/how-to/how-to-produce-a-funky-french-house-track",
+    "https://www.attackmagazine.com/technique/beat-dissected/raw-french-house/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "parisCut"
+   ],
+   "axe": "methode",
+   "conseil": "Échantillonner le disque en 45 tours au lieu de 33, puis le redescendre dans le sampler. Répartir la phrase sur quatre pistes de moins de 2,5 s.",
+   "parametres": {
+    "durée": "2,5 s par échantillon, 10 s au total",
+    "transposition": "environ 8 demi-tons"
+   },
+   "pourquoi": "La contrainte de mémoire fournit à la fois le grain et la découpe.",
+   "exemple": "Alan Braxe & Fred Falke, Intro",
+   "tripudium": "chank \"0 1 2 3\" chop 4 fit 1 tune -8   // après chargement d’un son libre de droits dans la tranche",
+   "sources": [
+    "https://www.musicradar.com/music-tech/alan-braxe-fred-falke-intro",
+    "https://speakhertz.com/9675/alan-braxe-artist"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "parisCut"
+   ],
+   "axe": "arrangement",
+   "conseil": "Affecter chaque section du morceau à une touche et jouer l’arrangement en direct, au lieu de le dessiner.",
+   "parametres": {
+    "sampler": "Ensoniq ASR-10"
+   },
+   "pourquoi": "L’arrangement se décide à l’oreille, au moment où l’ennui arrive.",
+   "exemple": "Stardust, Music Sounds Better With You",
+   "tripudium": "form \"<A!8 B!8 A!4 C!12>\"",
+   "sources": [
+    "https://www.musicradar.com/news/how-stardust-made-music-sounds-better-with-you-and-why-it-was-their-only-release",
+    "https://en.wikipedia.org/wiki/Music_Sounds_Better_with_You"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "parisCut"
+   ],
+   "axe": "master",
+   "conseil": "Écraser le bus stéréo entier avec une 3630 réglée très fort. Braxe cite environ 12 dB de réduction sur Intro.",
+   "parametres": {
+    "réduction": "environ 12 dB"
+   },
+   "pourquoi": "Le pompage vient du kick présent dans le mix, sans chaîne latérale.",
+   "tripudium": "duck .85",
+   "sources": [
+    "https://speakhertz.com/9675/alan-braxe-artist",
+    "https://www.musicradar.com/music-tech/alan-braxe-fred-falke-intro"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "parisCut"
+   ],
+   "axe": "mixage",
+   "conseil": "Ne pas supposer une compression latérale partout. Braxe dit que la 3630 travaillait sur le bus. Sur le titre de Stardust seulement, elle recevait la voix et le kick en commande.",
+   "pourquoi": "Contredit la recette courante des tutoriels qui placent la latérale sur la boucle.",
+   "exemple": "Stardust, Music Sounds Better With You",
+   "sources": [
+    "https://speakhertz.com/9675/alan-braxe-artist"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "parisCut"
+   ],
+   "axe": "mixage",
+   "conseil": "Déclencher une compression latérale légère de la boucle par le kick, puis en retirer jusqu’à ne garder qu’un rebond.",
+   "pourquoi": "Méthode de tutoriel, distincte de la méthode de bus décrite par Braxe.",
+   "tripudium": "duck .45",
+   "sources": [
+    "https://www.musicradar.com/how-to/how-to-produce-a-funky-french-house-track"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "parisCut"
+   ],
+   "axe": "transition",
+   "conseil": "Ouvrir lentement un filtre qui part d’environ 75 Hz, le bloquer vers 5 ou 6 kHz pendant le break, puis le libérer d’un coup à la reprise.",
+   "parametres": {
+    "filtre": "75 Hz → 5-6 kHz → 19,9 kHz",
+    "mesures": "8 à 16 par section"
+   },
+   "tripudium": "chank \"[~ x]*4\" cut 300..5500/16:up reso 6",
+   "sources": [
+    "https://www.native-instruments.com/blogs/blog/french-house-music"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "parisCut"
+   ],
+   "axe": "transition",
+   "conseil": "Couper les graves du groupe vers 90 à 100 Hz en introduction et retirer ce coupe-bas à la reprise.",
+   "parametres": {
+    "coupe-bas": "90-100 Hz"
+   },
+   "pourquoi": "Le retour du grave fait plus d’effet que l’ouverture de l’aigu.",
+   "sources": [
+    "https://www.native-instruments.com/blogs/blog/french-house-music"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "parisCut"
+   ],
+   "axe": "arrangement",
+   "conseil": "Retirer une famille par bloc de huit mesures : kick, percussion et basse, puis caisse claire et charleston, puis tout, puis break sans basse, puis seize mesures pleines.",
+   "parametres": {
+    "mesures": "8 / 8 / 8 / 8 / 16"
+   },
+   "tripudium": "form \"<A!8 B!8 C!8 D!8 C!16>\"",
+   "sources": [
+    "https://www.native-instruments.com/blogs/blog/french-house-music"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "parisCut"
+   ],
+   "axe": "transition",
+   "conseil": "Répéter une cellule de deux temps de toutes les pistes avant la reprise en raccourcissant la répétition.",
+   "parametres": {
+    "longueur": "2 temps"
+   },
+   "tripudium": "chank \"[0 2]*2\" every 8 stut",
+   "sources": [
+    "https://www.musicradar.com/how-to/how-to-produce-a-funky-french-house-track"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "parisCut"
+   ],
+   "axe": "espace",
+   "conseil": "Garder le phaser discret pendant la boucle et le monter au break. Couper son retour sous 300 Hz.",
+   "parametres": {
+    "coupe-bas": "300 Hz"
+   },
+   "tripudium": "chank \"[~ x]*4\" phase .2..0.8/8:up",
+   "sources": [
+    "https://www.native-instruments.com/blogs/blog/french-house-music",
+    "https://www.musicradar.com/how-to/how-to-produce-a-funky-french-house-track"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "parisCut"
+   ],
+   "axe": "basse",
+   "conseil": "Faire chanter la basse en changeant la fondamentale sous une boucle inchangée. Falke a écrit la sienne en fa mineur de cette façon, jouée directement dans le sampler.",
+   "parametres": {
+    "tonalité": "fa mineur"
+   },
+   "pourquoi": "La même boucle prend une nouvelle couleur d’accord à chaque note.",
+   "exemple": "Alan Braxe & Fred Falke, Intro",
+   "tripudium": "chords \"<0 5 3 4>\"",
+   "sources": [
+    "https://www.musicradar.com/music-tech/alan-braxe-fred-falke-intro"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "parisCut"
+   ],
+   "axe": "mixage",
+   "conseil": "Enterrer le piano électrique presque jusqu’à l’inaudible. Braxe dit que le Rhodes du titre de Stardust se perçoit à peine.",
+   "tripudium": "chords \"<0 5 3 4>\"\ntine \"x ~ ~ ~\" follow gain .14",
+   "sources": [
+    "https://www.musicradar.com/news/how-stardust-made-music-sounds-better-with-you-and-why-it-was-their-only-release"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "parisCut"
+   ],
+   "axe": "arrangement",
+   "conseil": "Composer avec très peu d’éléments et les faire entrer et sortir un par un. Braxe cherche un équilibre entre ennui et attention.",
+   "parametres": {
+    "durée": "environ 5 min"
+   },
+   "exemple": "Alan Braxe & Fred Falke, Intro",
+   "sources": [
+    "https://www.musicradar.com/music-tech/alan-braxe-fred-falke-intro",
+    "https://en.wikipedia.org/wiki/Music_Sounds_Better_with_You"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "parisCut"
+   ],
+   "axe": "rythme",
+   "conseil": "Reprendre le décalage de la boucle d’origine pour la batterie programmée, par un gabarit de groove ou un glissement de quelques millisecondes.",
+   "sources": [
+    "https://www.musicradar.com/how-to/how-to-produce-a-funky-french-house-track"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "parisCut"
+   ],
+   "axe": "methode",
+   "conseil": "Produire beaucoup de boucles, les laisser vieillir, puis en croiser les morceaux. Braxe et Falcon ont bâti Creative Source avec des échantillons gardés vingt ans.",
+   "exemple": "Braxe + Falcon, Creative Source",
+   "tripudium": "chank \"x(5,16)\" walk 0..5 loop 2 7",
+   "sources": [
+    "https://www.musicradar.com/news/braxe-falcon-interview"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "nyDub"
+   ],
+   "axe": "rythme",
+   "conseil": "Rester entre 95 et 110 BPM. Burgess y situe son boogie, plus lent et plus souple que le disco.",
+   "parametres": {
+    "bpm": "95-110"
+   },
+   "tripudium": "bpm 104",
+   "sources": [
+    "https://daily.bandcamp.com/lists/leroy-burgess-disco-story",
+    "https://www.redbullmusicacademy.com/lectures/leroy-burgess-boogie-on-burgess/"
+   ],
+   "nature": "pratique",
+   "controle": "Tempo non retrouvé dans le texte brut des deux pages."
+  },
+  {
+   "niches": [
+    "nyDub"
+   ],
+   "axe": "rythme",
+   "conseil": "Monter vers 110 à 116 BPM avec un fort accent sur les temps 2 et 4. Cette définition encyclopédique contredit la fourchette de Burgess.",
+   "parametres": {
+    "bpm": "110-116"
+   },
+   "tripudium": "bpm 113",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Boogie_(genre)"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "nyDub"
+   ],
+   "axe": "rythme",
+   "conseil": "Jouer le motif des pistes de patins : clap et caisse claire un peu shufflés sur 2 et 4, sans quatre temps régulier au kick.",
+   "parametres": {
+    "accents": "temps 2 et 4"
+   },
+   "pourquoi": "L’accent arrière donne la foulée. Le kick continu ramène au disco.",
+   "tripudium": "kick \"<[x ~@6 x ~ x ~@6] [x ~@5 x x ~ x ~@6]>\" gain .75",
+   "sources": [
+    "http://www.electrofunkroots.co.uk/articles/the_building_blocks_of_boogie.html"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "nyDub"
+   ],
+   "axe": "kick",
+   "conseil": "Garder au contraire le quatre temps de la grosse caisse et poser une seconde couche de mouvement dessus. C’est ce que décrit Burgess.",
+   "pourquoi": "Contradiction assumée avec les définitions qui écartent le quatre temps.",
+   "tripudium": "kick \"x*4\" gain .7 punch .5",
+   "sources": [
+    "https://www.redbullmusicacademy.com/lectures/leroy-burgess-boogie-on-burgess/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "nyDub"
+   ],
+   "axe": "percussion",
+   "conseil": "Séquencer des claps à la machine sur une rythmique jouée. Ils font partie de la signature de You’re the One for Me.",
+   "exemple": "D Train, You’re the One for Me",
+   "tripudium": "clap \"[~ x ~ [x ~ x x]]\" room .5 delay .35",
+   "sources": [
+    "https://en.wikipedia.org/wiki/You%27re_the_One_for_Me_(D_Train_song)"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "nyDub"
+   ],
+   "axe": "percussion",
+   "conseil": "Laisser un clap partir à l’envers et tourner dans l’espace. Un participant raconte que l’inversion sur Don’t Make Me Wait était un accident de chargement.",
+   "exemple": "Peech Boys, Don’t Make Me Wait",
+   "tripudium": "clap \"<[~ x ~ x]!3 [~ x ~ [x x x x]]>\" delay .6 pan \"<-.7 .7>\"",
+   "sources": [
+    "https://www.rollingstone.com/music/music-news/three-disco-greats-on-larry-levans-life-and-legacy-252573/",
+    "https://mixmag.net/feature/they-invented-the-remix/6"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "nyDub"
+   ],
+   "axe": "basse",
+   "conseil": "Donner à une basse de synthé épaisse et à une petite figure électronique répétée des rôles séparés.",
+   "exemple": "D Train, You’re the One for Me",
+   "tripudium": "bass \"0 ~ [~ 0] 7\" thumb .2 cut 700",
+   "sources": [
+    "https://en.wikipedia.org/wiki/You%27re_the_One_for_Me_(D_Train_song)"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "nyDub"
+   ],
+   "axe": "synthese",
+   "conseil": "Faire jouer presque tout le morceau par un même polysynthé. Eaves a surtout utilisé un Prophet-5 Rev 2.",
+   "pourquoi": "Basse, accords et répliques partagent le même grain.",
+   "exemple": "D Train, You’re the One for Me",
+   "sources": [
+    "https://sequential.com/?p=19631",
+    "https://daily.redbullmusicacademy.com/2015/01/underground-boogie-1982/"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "nyDub"
+   ],
+   "axe": "basse",
+   "conseil": "Tester le duo Minimoog pour la basse et Prophet-5 pour les accords, avec compression et chorus sur la basse.",
+   "tripudium": "bass \"0 ~ 7 ~\" width .3 cut 620 dist .08",
+   "sources": [
+    "https://gearspace.com/board/electronic-music-instruments-and-electronic-music-production/1147622-gear-used-post-disco-boogie-electro-funk.html"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "nyDub"
+   ],
+   "axe": "mixage",
+   "conseil": "Faire ressortir les claviers par leur réverbération plutôt que par leur niveau. C’est la demande d’Eaves au mixage.",
+   "tripudium": "clav \"~ [7 ~] ~ [5 4]\" room .55 gain .4",
+   "sources": [
+    "https://en.wikipedia.org/wiki/You%27re_the_One_for_Me_(D_Train_song)"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "nyDub"
+   ],
+   "axe": "arrangement",
+   "conseil": "Garder le même groove pour couplet et refrain, puis écrire un pont qui libère la tension. Burgess refuse la boucle qui tourne des minutes sans changer.",
+   "exemple": "Logg, I Know You Will",
+   "tripudium": "form \"<A!8 B!8 A!8 C!8>\"",
+   "sources": [
+    "https://www.redbullmusicacademy.com/lectures/leroy-burgess-boogie-on-burgess/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "nyDub"
+   ],
+   "axe": "harmonie",
+   "conseil": "Glisser un accord inattendu sur la dernière phrase du refrain, à l’endroit où le texte tourne.",
+   "exemple": "Black Ivory, Don’t Turn Around",
+   "sources": [
+    "https://www.redbullmusicacademy.com/lectures/leroy-burgess-boogie-on-burgess/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "nyDub"
+   ],
+   "axe": "methode",
+   "conseil": "Partir des accords de piano, ajouter la basse, puis la batterie. Let’s Do It est né dans cet ordre et ses bases ont été enregistrées en une heure environ.",
+   "exemple": "Convertion, Let’s Do It",
+   "sources": [
+    "https://www.redbullmusicacademy.com/lectures/leroy-burgess-boogie-on-burgess/",
+    "https://daily.bandcamp.com/lists/leroy-burgess-disco-story"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "nyDub"
+   ],
+   "axe": "arrangement",
+   "conseil": "Faire la version dub en direct après le mix : partir du mix terminé, ôter la voix, déconstruire et reconstruire autour d’éléments de base. Kevorkian a fait celle de Keep On en une dizaine de minutes.",
+   "parametres": {
+    "durée du geste": "environ 10 min",
+    "durée du morceau": "environ 3 min"
+   },
+   "pourquoi": "Le dub est un geste de mixage, pas une nouvelle partition.",
+   "exemple": "D-Train, Keep On (dub)",
+   "sources": [
+    "https://www.redbullmusicacademy.com/lectures/francois-k/"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "nyDub"
+   ],
+   "axe": "transition",
+   "conseil": "Concevoir le dub comme un outil à superposer à un autre disque. Laisser donc de longues plages sans basse ni accord.",
+   "tripudium": "clav \"~ 7 ~ 5\" mask \"<x x ~ ~>\" delay .6",
+   "sources": [
+    "https://www.redbullmusicacademy.com/lectures/francois-k/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "nyDub"
+   ],
+   "axe": "mixage",
+   "conseil": "Sculpter le mix par coupures et solos, niveaux déjà réglés. Gibbons isolait une piste de cordes et préférait des passages fluides.",
+   "tripudium": "chords \"<0 5 3 4>\"\nsatin \"x\" follow mask \"<~!6 x x>\"",
+   "sources": [
+    "https://daily.redbullmusicacademy.com/2019/01/bob-blank-dj-history-interview"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "nyDub"
+   ],
+   "axe": "basse",
+   "conseil": "Créer les accents de la basse au fader quand la prise est trop plate. Blank l’a fait sur I Got My Mind Made Up.",
+   "exemple": "Instant Funk, I Got My Mind Made Up",
+   "tripudium": "bass \"[0 ~ 0 7]*2\" gain \"[.8 .5 .6 .95]*2\"",
+   "sources": [
+    "https://daily.redbullmusicacademy.com/2015/12/bob-blank-interview"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "nyDub"
+   ],
+   "axe": "arrangement",
+   "conseil": "Étirer la montée et retarder la résolution. Les dubs de Levan servent à différer le sommet.",
+   "pourquoi": "La tension vient de ce qui manque, pas d’une montée de bruit.",
+   "tripudium": "bass \"0 ~ 7 ~\" mask \"<x!6 ~ ~>\"",
+   "sources": [
+    "https://daily.redbullmusicacademy.com/2014/04/larry-levan-feature"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "nyDub"
+   ],
+   "axe": "espace",
+   "conseil": "Fabriquer un écho court avec un lieu : trois micros dans un couloir devant un ampli placé au bout.",
+   "tripudium": "snare \"~ x ~ x\" echo 1 1/16 .3 room .3",
+   "sources": [
+    "https://daily.redbullmusicacademy.com/2015/12/bob-blank-interview"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "nyDub"
+   ],
+   "axe": "transition",
+   "conseil": "Marquer un nouveau paragraphe par un silence ou un effet, au lieu d’un fondu continu.",
+   "tripudium": "kick \"x*4\" mask \"<x!15 ~>\"",
+   "sources": [
+    "https://daily.redbullmusicacademy.com/2014/04/larry-levan-feature"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "nyDub"
+   ],
+   "axe": "mixage",
+   "conseil": "Laisser un motif de guitare propre porter tout le morceau, sans cordes ni synthé brillant.",
+   "exemple": "Stargaze, You Can’t Have It",
+   "tripudium": "chank \"[~ 4]*4\" gain .4 color .3",
+   "sources": [
+    "https://daily.redbullmusicacademy.com/2015/01/underground-boogie-1982/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "roDub"
+   ],
+   "axe": "rythme",
+   "conseil": "Choisir 124 à 127 BPM. Les sources vont de 120 à 130 et la même page donne deux fourchettes.",
+   "parametres": {
+    "bpm": "124 (banque), 125-128 (guide), 120-130 (extrêmes)"
+   },
+   "tripudium": "bpm 126",
+   "sources": [
+    "https://rominimal.club/post/what-is-rominimal/",
+    "https://rominimal.club/post/rominimal-production-guide/",
+    "https://www.loopmasters.com/genres/52-Minimal-Techno/products/14897-Romanian-Minimal-House-2"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "roDub"
+   ],
+   "axe": "groove",
+   "conseil": "Désactiver la quantification ou la limiter à 70 ou 80 %. Déplacer les charlestons de quelques millisecondes en avance ou en retard.",
+   "parametres": {
+    "quantification": "0 ou 70-80 %"
+   },
+   "pourquoi": "Un swing uniforme n’imite pas ce décalage individuel.",
+   "tripudium": "hat \"~ x ~ x\" late .0015\nhat2 \"x ~ o ~\" late .9985 gain .22",
+   "sources": [
+    "https://rominimal.club/post/rominimal-production-guide/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "roDub"
+   ],
+   "axe": "percussion",
+   "conseil": "Faire tourner quatre ou cinq échantillons de charleston presque identiques au lieu d’en répéter un seul.",
+   "parametres": {
+    "variantes": "4 ou 5"
+   },
+   "tripudium": "hat \"[~ x]*4\" cut \"<6200 6900 5800 7400 6500>\" decay \"<.05 .06 .045 .07 .055>\"",
+   "sources": [
+    "https://rominimal.club/post/rominimal-production-guide/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "roDub"
+   ],
+   "axe": "kick",
+   "conseil": "Fabriquer un kick court, sec et boisé à partir d’une sinusoïde, avec saturation ou repli et légère compression. Retirer le sous-grave sous 40 Hz.",
+   "parametres": {
+    "coupe-bas": "40 Hz"
+   },
+   "pourquoi": "Il donne une pulsation de cœur, pas un coup de poing.",
+   "tripudium": "kick \"x*4\" punch .3 decay .18 dist .15",
+   "sources": [
+    "https://rominimal.club/post/rominimal-production-guide/",
+    "https://rominimal.club/post/what-is-rominimal/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "roDub"
+   ],
+   "axe": "kick",
+   "conseil": "Laisser la 909 sans aucune compression et passer les percussions dans des préamplis poussés jusqu’à la distorsion.",
+   "exemple": "Gojnea76, Punisher Braila",
+   "tripudium": "kick \"x*4\" punch .45\nrim \"x(5,16)\" dist .35 gain .3",
+   "sources": [
+    "https://15questions.net/interview/gojnea76-about-production-technology-and-creativity/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "roDub"
+   ],
+   "axe": "kick",
+   "conseil": "À l’opposé, doubler le kick d’un retour parallèle très compressé, 7 à 8 dB de réduction, coupé sous 50 Hz et replacé vers −12 dB.",
+   "parametres": {
+    "réduction": "7-8 dB",
+    "coupe-bas": "50 Hz",
+    "retour": "-12 dB"
+   },
+   "sources": [
+    "https://www.attackmagazine.com/technique/tutorials/mixing-microhouse/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "roDub"
+   ],
+   "axe": "basse",
+   "conseil": "Faire sentir la basse avant de l’entendre. Éviter le mur de sous-grave et raccourcir les notes pour dégager le bas.",
+   "tripudium": "bass \"[~@3 7@2 ~ 0 ~@9]\" cut 320 color .2 gate .5",
+   "sources": [
+    "https://rominimal.club/post/what-is-rominimal/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "roDub"
+   ],
+   "axe": "basse",
+   "conseil": "Monter au contraire une basse très forte. Le reportage de Bandcamp la présente comme une marque de la scène.",
+   "pourquoi": "Contredit la description d’une basse discrète. La différence dépend du système et de l’heure.",
+   "tripudium": "bass \"[~@3 7@2 ~ 0 ~@9]\" cut 420 gain .95",
+   "sources": [
+    "https://daily.bandcamp.com/scene-report/romanian-minimal-techno-scene-report"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "roDub"
+   ],
+   "axe": "basse",
+   "conseil": "Empiler deux prises de la même basse à une octave d’écart et surcharger un amplificateur commandé en tension.",
+   "exemple": "Vlad Caia, Border Patrol",
+   "tripudium": "bass \"0 ~ [~ 7] ~\" dist .2\nbass2 \"7 ~ [~ 14] ~\" gain .25",
+   "sources": [
+    "https://xlr8r.com/features/a-deep-dive-into-the-present-and-history-of-romanian-house-and-techno/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "roDub"
+   ],
+   "axe": "mixage",
+   "conseil": "Régler le kick de la paire kick et basse avec un déclin de 206 ms, un coupe-bas à 40 Hz et une chaîne latérale 4:1 à relâchement de 20 ms.",
+   "parametres": {
+    "déclin": "206 ms",
+    "coupe-bas": "40 Hz",
+    "latérale": "4:1, -22 dB, 20 ms"
+   },
+   "pourquoi": "La basse peut garder une longue traîne entre les kicks.",
+   "tripudium": "kick \"x*4\" decay .206",
+   "sources": [
+    "https://musicradar.com/how-to/how-to-create-a-minimal-kickbass-pattern-in-your-daw"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "roDub"
+   ],
+   "axe": "arrangement",
+   "conseil": "Faire entrer et sortir les éléments horizontalement, sans chute ni montée de 32 mesures. Une cymbale peut rester seize mesures puis disparaître.",
+   "parametres": {
+    "mesures": "16 de présence, 2 de retrait"
+   },
+   "tripudium": "rim \"x(3,16,2)\" mask \"<~!16 x!16>\"",
+   "sources": [
+    "https://rominimal.club/post/what-is-rominimal/",
+    "https://rominimal.club/post/rominimal-production-guide/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "roDub"
+   ],
+   "axe": "arrangement",
+   "conseil": "Retirer un élément pendant deux mesures et laisser le trou jouer son rôle.",
+   "parametres": {
+    "mesures": "2"
+   },
+   "tripudium": "bass \"~ 0 ~ 7\" mask \"<x!14 ~ ~>\"",
+   "sources": [
+    "https://rominimal.club/post/rominimal-production-guide/",
+    "https://rominimal.club/post/petre-inspirescu/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "roDub"
+   ],
+   "axe": "methode",
+   "conseil": "Improviser quinze à trente minutes, puis couper et arranger. Vlad Caia travaille de cette façon.",
+   "parametres": {
+    "prise": "15-30 min"
+   },
+   "pourquoi": "Les variations viennent du jeu et non d’un plan par blocs.",
+   "sources": [
+    "https://xlr8r.com/features/a-deep-dive-into-the-present-and-history-of-romanian-house-and-techno/",
+    "https://rominimal.club/post/rominimal-production-guide/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "roDub"
+   ],
+   "axe": "arrangement",
+   "conseil": "Écrire une phrase de bruit de trois mesures au-dessus d’un rythme de quatre. Le décalage revient seulement au bout de douze mesures.",
+   "parametres": {
+    "cycle": "3 contre 4 mesures",
+    "bpm": "122"
+   },
+   "tripudium": "haze \"<[~@11 x ~@4] ~ [~@3 x ~@12]>\" decay .08 gain .2 delay .4",
+   "sources": [
+    "https://www.musicradar.com/how-to/how-to-create-a-minimal-drum-groove-in-your-daw"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "roDub"
+   ],
+   "axe": "texture",
+   "conseil": "Programmer une couche d’objets trouvés, cliquetis et chocs, autour d’un charleston droit. Ajouter un écho de croche pointée discret et un passe-bande balayé lentement.",
+   "parametres": {
+    "écho": "3/16"
+   },
+   "tripudium": "wood \"x(5,16,3)\" gain .25 delay .2 cut 900..3200/16:sin",
+   "sources": [
+    "https://www.musicradar.com/how-to/how-to-create-a-minimal-drum-groove-in-your-daw"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "roDub"
+   ],
+   "axe": "espace",
+   "conseil": "Préférer des réverbérations courtes et des simulations de pièce. Écarter les longues traînes.",
+   "pourquoi": "Les silences restent lisibles à fort volume.",
+   "tripudium": "rim \"x(3,16,5)\" room .15 gain .35",
+   "sources": [
+    "https://rominimal.club/post/rominimal-production-guide/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "roDub"
+   ],
+   "axe": "espace",
+   "conseil": "Utiliser une très longue ligne de retard synchronisée par division d’horloge, par exemple 126 BPM divisé par 16.",
+   "parametres": {
+    "écho": "BPM / 16"
+   },
+   "pourquoi": "Le rappel revient plusieurs mesures après et devient un élément d’arrangement.",
+   "sources": [
+    "https://xlr8r.com/features/a-deep-dive-into-the-present-and-history-of-romanian-house-and-techno/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "roDub"
+   ],
+   "axe": "texture",
+   "conseil": "Réduire fréquence d’échantillonnage et résolution sur les claps et caisses claires ternes pour qu’ils percent sans monter.",
+   "tripudium": "clap \"~ x ~ x\" dist .3 cut 5200",
+   "sources": [
+    "https://www.bitwig.com/artists/vlad-caia-86/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "roDub"
+   ],
+   "axe": "melodie",
+   "conseil": "Faire dialoguer un fragment de voix avec les percussions, en réponse rythmique et sans phrase complète.",
+   "exemple": "Barac, Maintain Eye Contact",
+   "tripudium": "vowel \"[~@5 4 ~@6 2 ~@3]\" gate .3 gain .25",
+   "sources": [
+    "https://ra.co/reviews/22809",
+    "https://rominimal.club/post/what-is-rominimal/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "roDub"
+   ],
+   "axe": "master",
+   "conseil": "Garder mono sous 200 Hz et éviter le limiteur écrasant. Maîtriser les sifflantes des charlestons pour le vinyle.",
+   "parametres": {
+    "mono": "sous 200 Hz"
+   },
+   "tripudium": "bass \"0 ~ 7 ~\" pan 0",
+   "sources": [
+    "https://rominimal.club/post/rominimal-production-guide/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "roDub"
+   ],
+   "axe": "transition",
+   "conseil": "En superposant deux disques, laisser les percussions se croiser longtemps mais ne garder qu’une seule ligne de basse à la fois.",
+   "tripudium": "bass \"0 ~ 7 ~\" mask \"<x!16 ~!16>\"",
+   "sources": [
+    "https://adambogdan.com/how-to-build-minimal-deep-tech-dj-set.html"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "roDub"
+   ],
+   "axe": "arrangement",
+   "conseil": "Écrire des morceaux de sept à huit minutes, pensés pour de longs mélanges. La page Arapu du même genre cite deux titres de dix minutes.",
+   "parametres": {
+    "durée": "7-10 min"
+   },
+   "exemple": "Arapu, ENDZ022",
+   "sources": [
+    "https://xlr8r.com/features/romania-exquisitely-elusive/",
+    "https://daily.bandcamp.com/scene-report/romanian-minimal-techno-scene-report"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "roDub"
+   ],
+   "axe": "percussion",
+   "conseil": "Donner à une percussion de type glitch exactement le rythme du charleston, sur une piste séparée, pour couper ou rendre l’un sans perdre l’autre.",
+   "parametres": {
+    "bpm": "123-127",
+    "swing": "55-60 %"
+   },
+   "tripudium": "hat \"[~ x]*4\" mask \"<x!8 ~!8>\"\nwood \"[~ 0]*4\" mask \"<~!8 x!8>\" decay .05 gain .2",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/minimal-house/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "roDub"
+   ],
+   "axe": "synthese",
+   "conseil": "Faire bouger un accord avec trois filtres aux cycles différents : une mesure, deux mesures et une division ternaire.",
+   "parametres": {
+    "cycles": "1 mesure, 2 mesures, triolet"
+   },
+   "pourquoi": "La couleur ne se répète presque jamais alors que l’accord reste fixe.",
+   "tripudium": "dub \"~ [0,2,6] ~ ~\" cut 500..1500/2:sin width \"<.4 .7 .9>\" delay .4",
+   "sources": [
+    "https://www.ableton.com/en/blog/designing-dub-chords-in-ableton-live-with-el-chooppizza-hotline/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "afro"
+   ],
+   "axe": "kick",
+   "conseil": "Ajouter un kick syncopé sur la division 7 de la mesure et garder un son rugueux à queue assez longue.",
+   "parametres": {
+    "bpm": "122-125",
+    "pas": "7 sur 16"
+   },
+   "pourquoi": "Ce seul coup produit le rebond de tout le motif.",
+   "tripudium": "kick \"[x ~@3 x ~ x ~ x ~@3 x ~@3]\" decay .34",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/deep-afro-house/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "afro"
+   ],
+   "axe": "groove",
+   "conseil": "Jouer les charlestons des divisions 4 et 12 de 20 à 30 % plus faibles que ceux des divisions 3 et 11.",
+   "parametres": {
+    "vélocité": "-20 à -30 %",
+    "pas": "3, 4, 11, 12",
+    "swing": "80-85 selon l’article"
+   },
+   "tripudium": "hat \"[~@2 x x ~@6 x x ~@4]\" gain \"[.4@3 .3 .4@7 .3 .4@4]\"",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/deep-afro-house/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "afro"
+   ],
+   "axe": "kick",
+   "conseil": "Retirer un kick du quatre temps pour passer en 3 Step. La mesure reste à quatre temps et le vide crée l’élan.",
+   "parametres": {
+    "kicks": "3 par mesure"
+   },
+   "pourquoi": "Thakzin voulait de l’air à la place d’un kick constant. Les entretiens ne disent pas quel temps disparaît, la ligne proposée retire le quatrième.",
+   "exemple": "Thakzin, The Magnificent Dance",
+   "tripudium": "kick \"x x x ~\" decay .3",
+   "sources": [
+    "https://mixmag.net/feature/the-mix-076-thakzin-3-step-south-africa-dj-interview-gods-window",
+    "https://www.okayafrica.com/thakzin-shapes-his-vision-of-the-rising-south-african-electronic-genre-3-step/1412410",
+    "https://www.deedsmag.com/stories/beyond-the-missing-kick-thakzin-in-full"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "afro"
+   ],
+   "axe": "kick",
+   "conseil": "Déplacer le troisième kick sur un contretemps au lieu de le garder sur le temps.",
+   "exemple": "Thakzin, Bozza Mthathe",
+   "tripudium": "kick \"[x ~@3 x ~@5 x ~@5]\" decay .32",
+   "sources": [
+    "https://mixmag.net/feature/the-mix-076-thakzin-3-step-south-africa-dj-interview-gods-window"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "afro"
+   ],
+   "axe": "basse",
+   "conseil": "Construire la basse avec un log drum sous des accords de deep house.",
+   "exemple": "Thakzin, The Magnificent Dance",
+   "tripudium": "chords \"<0 5 3 4>\"\nbass \"[~@3 0 ~@2 0 ~@3 4 ~ 0 ~@3]\" logdrum .45 follow",
+   "sources": [
+    "https://mixmag.net/feature/the-mix-076-thakzin-3-step-south-africa-dj-interview-gods-window",
+    "https://www.beatportal.com/articles/807844-where-did-that-kick-go-an-introduction-to-3step"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "afro"
+   ],
+   "axe": "percussion",
+   "conseil": "Faire dialoguer deux motifs : un rythme cérémoniel complet aux peaux et un log drum qui lui répond.",
+   "pourquoi": "Le rythme se lit comme une conversation entre deux joueurs.",
+   "tripudium": "conga \"x(7,16)\" gain .4\nconga2 \"x(-7,16)\" gain .2 tune -5",
+   "sources": [
+    "https://www.deedsmag.com/stories/beyond-the-missing-kick-thakzin-in-full"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "afro"
+   ],
+   "axe": "groove",
+   "conseil": "Refuser la quantification sur les percussions. Thakzin en fait un principe. Un guide conseille de retarder un shaker de quelques millisecondes.",
+   "parametres": {
+    "décalage": "quelques ms"
+   },
+   "tripudium": "hat \"[~ x]*4\" late .003 gain .3",
+   "sources": [
+    "https://www.deedsmag.com/stories/beyond-the-missing-kick-thakzin-in-full",
+    "https://artistrack.com/?p=308353"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "afro"
+   ],
+   "axe": "rythme",
+   "conseil": "Opposer un cycle de trois et un cycle de quatre, par exemple un shaker en trois au-dessus d’une clave en quatre.",
+   "parametres": {
+    "polyrythme": "3:4"
+   },
+   "tripudium": "hat2 \"[x ~ ~]*4\" gain .18\nrim \"x(5,16)\" gain .3",
+   "sources": [
+    "https://futureproofmusicschool.com/blog/afro-house-production-a-producer-s-guide-to-crafting-deep-soulful-grooves"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "afro"
+   ],
+   "axe": "basse",
+   "conseil": "Tenir une seule fondamentale pendant huit à seize mesures et faire bouger seulement le filtre.",
+   "parametres": {
+    "mesures": "8-16"
+   },
+   "tripudium": "bass \"[~ 0]*4\" cut 260..620/16:sin",
+   "sources": [
+    "https://artistrack.com/?p=308353"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "afro"
+   ],
+   "axe": "basse",
+   "conseil": "Retirer la basse pendant une ou deux mesures dans une section pleine.",
+   "parametres": {
+    "mesures": "1-2"
+   },
+   "tripudium": "bass \"[~ 0]*4\" mask \"<x!14 ~ ~>\"",
+   "sources": [
+    "https://futureproofmusicschool.com/blog/afro-house-production-a-producer-s-guide-to-crafting-deep-soulful-grooves"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "afro"
+   ],
+   "axe": "harmonie",
+   "conseil": "Tenir un unique accord de sol mineur 9 et chercher la variation dans les vélocités. Couper la nappe sous 142 Hz.",
+   "parametres": {
+    "bpm": "122",
+    "accord": "Gm9",
+    "coupe-bas": "142 Hz"
+   },
+   "tripudium": "pad \"<Gm9>\" gain .25 attack .4",
+   "sources": [
+    "https://www.native-instruments.com/blogs/blog/afro-house-production-101"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "afro"
+   ],
+   "axe": "harmonie",
+   "conseil": "Essayer Am, G, F, Dm pour une couleur mélancolique, ou Dm, F, Am, G pour une direction plus claire. Tenir chaque accord une ou deux mesures.",
+   "parametres": {
+    "accords": "1-7-6-4 / 4-6-1-7"
+   },
+   "tripudium": "chords \"<Am7 G F^7 Dm7>/2\"",
+   "sources": [
+    "https://futureproofmusicschool.com/blog/afro-house-production-a-producer-s-guide-to-crafting-deep-soulful-grooves"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "afro"
+   ],
+   "axe": "harmonie",
+   "conseil": "Employer des nappes suspendues, seconde ou quarte, à attaque longue, et couper les synthés vers 140 Hz.",
+   "parametres": {
+    "coupe-bas": "140 Hz"
+   },
+   "tripudium": "pad \"[0,3,4]\" attack .6 gain .3",
+   "sources": [
+    "https://artistrack.com/?p=308353"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "afro"
+   ],
+   "axe": "kick",
+   "conseil": "Superposer un kick acoustique et un sous-grave électronique, accordés sur la fondamentale, plutôt autour de fa, sol ou la.",
+   "parametres": {
+    "note": "fa, sol ou la"
+   },
+   "tripudium": "kick \"x*4\" tune 0 decay .32",
+   "sources": [
+    "https://artistrack.com/?p=308353",
+    "https://futureproofmusicschool.com/blog/afro-house-production-a-producer-s-guide-to-crafting-deep-soulful-grooves"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "afro"
+   ],
+   "axe": "arrangement",
+   "conseil": "Prévoir une introduction de 32 à 64 mesures : kick filtré, atmosphère et shaker lointain. Ajouter ensuite congas et rim par blocs de 32.",
+   "parametres": {
+    "mesures": "32-64",
+    "durée": "6-9 min"
+   },
+   "tripudium": "conga \"x(5,16)\" mask \"<~!32 x!32>\"",
+   "sources": [
+    "https://artistrack.com/?p=308353",
+    "https://futureproofmusicschool.com/blog/afro-house-production-a-producer-s-guide-to-crafting-deep-soulful-grooves"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "afro"
+   ],
+   "axe": "arrangement",
+   "conseil": "Écrire le récit d’une traite et finir ailleurs qu’au point de départ. Thakzin a appris ainsi parce qu’il ne pouvait pas sauvegarder.",
+   "sources": [
+    "https://www.deedsmag.com/stories/beyond-the-missing-kick-thakzin-in-full"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "afro"
+   ],
+   "axe": "voix",
+   "conseil": "Traiter les voix comme des incantations répétées ou des appels et réponses, avec peu de phrases complètes.",
+   "tripudium": "vowel \"<[4 ~ 2 ~] ~ [~ 4 2 0] ~>\" coro .8 room .5",
+   "sources": [
+    "https://mixmag.net/feature/afrotech-afro-house-south-african-dance-music-amapiano-interview-scene-report",
+    "https://therapysound.ca/journal/afro-house-global-sound-guide"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "afro"
+   ],
+   "axe": "transition",
+   "conseil": "Échanger les basses avant de prolonger le mélange des percussions. Deux motifs de peaux denses encombrent vite le mix.",
+   "parametres": {
+    "mesures": "16-32"
+   },
+   "sources": [
+    "https://afrohouse.se/blog/how-to-dj-afro-house/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "afro"
+   ],
+   "axe": "rythme",
+   "conseil": "Séparer les tempos : afro house 118 à 122 ou 122 à 125, afro tech 125 à 130. L’afro house à 120 convient aux versions profondes.",
+   "parametres": {
+    "bpm": "118-125 / 125-130"
+   },
+   "sources": [
+    "https://afrohouse.se/blog/afro-house-bpm-guide/",
+    "https://artistrack.com/?p=308353",
+    "https://afrohouse.se/what-is-afro-house/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "afro"
+   ],
+   "axe": "percussion",
+   "conseil": "Enregistrer ses propres claps à la main au lieu d’un clap de boîte à rythmes.",
+   "exemple": "Mpho.Wav, Teka",
+   "tripudium": "clap \"~ x ~ x\" echo 1 1/32 .5 room .2",
+   "sources": [
+    "https://mixmag.net/feature/3-step-afro-house-artists-interview-africa-breaking-boundaries"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "afro"
+   ],
+   "axe": "methode",
+   "conseil": "Pour un remix, chercher d’abord l’élément qui distinguera la version, puis les accords et les voix. Enoo Napa exige une voix bien enregistrée.",
+   "exemple": "Jackie Queen, Conqueror (Enoo Napa Opaque Mix)",
+   "sources": [
+    "https://torturetheartist.net/2017/04/09/interview-artcast-enoo-napa/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "gauteng"
+   ],
+   "axe": "rythme",
+   "conseil": "Tenir la private school entre 110 et 112 BPM. Le reste du genre se place plutôt entre 112 et 115.",
+   "parametres": {
+    "bpm": "110-112"
+   },
+   "tripudium": "bpm 111",
+   "sources": [
+    "https://open.uct.ac.za/server/api/core/bitstreams/6e9ea7ba-2251-4e59-8d0b-33e95e18d008/content"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "gauteng"
+   ],
+   "axe": "groove",
+   "conseil": "Accentuer chaque groupe de quatre doubles croches du shaker ainsi : première forte, deuxième presque inaudible, troisième puis quatrième en montée.",
+   "parametres": {
+    "vélocité": "forte, quasi nulle, moyenne, plus forte"
+   },
+   "pourquoi": "Le shaker respire vers le temps suivant au lieu de marquer un simple contretemps.",
+   "exemple": "Young Stunna, Adiwele",
+   "tripudium": "hat \"x*16\" gain \"[.5 .06 .22 .36]*4\" beads .7",
+   "sources": [
+    "https://open.uct.ac.za/server/api/core/bitstreams/6e9ea7ba-2251-4e59-8d0b-33e95e18d008/content"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "gauteng"
+   ],
+   "axe": "kick",
+   "conseil": "Jouer quatre temps mais très bas, à sentir plus qu’à entendre. Certains titres semblent ne pas avoir de kick.",
+   "pourquoi": "Le kick libère le bas pour le log drum, la basse et les toms.",
+   "exemple": "Soa Mattrix, Emsotra",
+   "tripudium": "kick \"x*4\" gain .42 punch .2",
+   "sources": [
+    "https://open.uct.ac.za/server/api/core/bitstreams/6e9ea7ba-2251-4e59-8d0b-33e95e18d008/content"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "gauteng"
+   ],
+   "axe": "synthese",
+   "conseil": "Enlever une grande partie de l’attaque du log drum pour la version private school. Le log drum de rue garde sa frappe.",
+   "tripudium": "chords \"<0 5 3 4>\"\nbass \"[~@3 0 ~@2 4 ~@3 0 ~@5]\" logdrum .35 attack .012 follow",
+   "sources": [
+    "https://open.uct.ac.za/server/api/core/bitstreams/6e9ea7ba-2251-4e59-8d0b-33e95e18d008/content"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "gauteng"
+   ],
+   "axe": "arrangement",
+   "conseil": "Retarder la première entrée du log drum, souvent après deux minutes. Sur Adiwele elle arrive à 3 min.",
+   "parametres": {
+    "entrée": "environ 2 à 3 min, soit 56 à 84 mesures à 112 BPM"
+   },
+   "pourquoi": "Il signale le sommet. L’introduire au début retire l’événement.",
+   "exemple": "Young Stunna, Adiwele",
+   "tripudium": "bass \"~ 0 ~ 4\" logdrum .5 mask \"<~!56 x!32>\"",
+   "sources": [
+    "https://open.uct.ac.za/server/api/core/bitstreams/6e9ea7ba-2251-4e59-8d0b-33e95e18d008/content"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "gauteng"
+   ],
+   "axe": "arrangement",
+   "conseil": "Ouvrir par 8, 16 ou 24 mesures de percussions seules, ajouter nappe ou basse ensuite et la voix après une minute environ.",
+   "parametres": {
+    "mesures": "8, 16 ou 24"
+   },
+   "tripudium": "chords \"<0 5 3 4>\"\nfelt \"x\" follow mask \"<~!16 x!48>\"",
+   "sources": [
+    "https://open.uct.ac.za/server/api/core/bitstreams/6e9ea7ba-2251-4e59-8d0b-33e95e18d008/content"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "gauteng"
+   ],
+   "axe": "rythme",
+   "conseil": "Écrire l’introduction en ABBB : un élément supplémentaire dans la première mesure, puis trois mesures identiques.",
+   "parametres": {
+    "cycle": "4 mesures"
+   },
+   "tripudium": "wood \"<[~@3 x ~@2 x ~@3 x ~@5] ~ ~ ~>\" gain .35",
+   "sources": [
+    "https://open.uct.ac.za/server/api/core/bitstreams/6e9ea7ba-2251-4e59-8d0b-33e95e18d008/content"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "gauteng"
+   ],
+   "axe": "percussion",
+   "conseil": "Faire jouer la caisse claire par un bloc de bois ou un rim, environ trois coups par mesure hors du kick, avec des fantômes en fin de mesure.",
+   "parametres": {
+    "densité": "environ 3 coups par mesure"
+   },
+   "tripudium": "rim \"[~@3 x ~@3 x ~@2 x ~ ~ o o ~]\" gain .4",
+   "sources": [
+    "https://open.uct.ac.za/server/api/core/bitstreams/6e9ea7ba-2251-4e59-8d0b-33e95e18d008/content"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "gauteng"
+   ],
+   "axe": "percussion",
+   "conseil": "Transposer des congas pour former une mélodie douce dans la seconde moitié de la mesure.",
+   "exemple": "Young Stunna, Adiwele",
+   "tripudium": "conga \"[~@8 0 ~ 3 4 ~ 3 0 ~]\" gain .28",
+   "sources": [
+    "https://open.uct.ac.za/server/api/core/bitstreams/6e9ea7ba-2251-4e59-8d0b-33e95e18d008/content"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "gauteng"
+   ],
+   "axe": "melodie",
+   "conseil": "Placer une note de synthé pincée sur chaque contretemps, sur la fondamentale seule ou doublée à l’octave.",
+   "pourquoi": "Ce repère accompagne le relâchement du pas de danse.",
+   "tripudium": "pluck \"[~ [0,7]]*4\" gain .2 decay .12",
+   "sources": [
+    "https://open.uct.ac.za/server/api/core/bitstreams/6e9ea7ba-2251-4e59-8d0b-33e95e18d008/content",
+    "https://splice.com/blog/what-is-amapiano-music/"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "gauteng"
+   ],
+   "axe": "basse",
+   "conseil": "Écrire une phrase de log drum sur deux mesures, la seconde répond, puis changer davantage en mesure 4 ou 8.",
+   "parametres": {
+    "cycle": "2 mesures, variation à 4 ou 8"
+   },
+   "tripudium": "chords \"<0 5 3 4>\"\nbass \"<[0 ~@5 4 ~@3 0 ~@5] [0 ~@5 4 ~ 7 ~@7]>\" logdrum .5 follow",
+   "sources": [
+    "https://beatstorapon.com/blog/how-to-make-amapiano-beat/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "gauteng"
+   ],
+   "axe": "basse",
+   "conseil": "Poser les frappes du log drum entre les kicks.",
+   "pourquoi": "Le grave garde une place nette.",
+   "tripudium": "bass \"[~@3 0 ~@2 0 ~@3 4 ~@2 0 ~ ~]\" logdrum .5",
+   "sources": [
+    "https://violetrecording.com/how-to-make-amapiano-beats/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "gauteng"
+   ],
+   "axe": "basse",
+   "conseil": "Commencer au contraire chaque mesure par un log drum sur le temps 1, puis décaler les suivants.",
+   "pourquoi": "Contredit le conseil précédent. Avec un kick très doux les deux fonctionnent.",
+   "tripudium": "bass \"[0 ~@5 0 ~@3 4 ~@5]\" logdrum .5",
+   "sources": [
+    "https://create.routenote.com/blog/beatmakers-guide-how-to-make-an-amapiano-beat/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "gauteng"
+   ],
+   "axe": "synthese",
+   "conseil": "Doubler le log drum d’un sous-grave de même enveloppe, aligné en phase, sans lui retirer son propre bas. Ajouter saturation puis écrêtage doux.",
+   "tripudium": "bass \"0 ~ 4 ~\" logdrum .5 color .2 dist .1",
+   "sources": [
+    "https://splice.com/blog/what-is-amapiano-music/",
+    "https://hexloops.com/what-is-a-log-drum-the-signature-sound-of-amapiano"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "gauteng"
+   ],
+   "axe": "synthese",
+   "conseil": "Raccourcir la note ou changer la vélocité du log drum FM pour passer d’une longue basse à une frappe presque métallique. Enchaîner ces formes en roulement.",
+   "tripudium": "bass \"[~ 0 ~ [0 0 0 4]]\" logdrum .6 gate \"<.9 .9 .35 .2>\"",
+   "sources": [
+    "https://mixmag.net/feature/amapiano-second-wave-black-south-africa-culture-innovation-townships",
+    "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20DX10.htm"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "gauteng"
+   ],
+   "axe": "synthese",
+   "conseil": "Composer un log drum à quatre couches : attaque de kick, sinusoïde, marimba mêlé de basse et kalimba à hauteur modulée.",
+   "parametres": {
+    "couches": "4"
+   },
+   "sources": [
+    "https://articles.roland.com/production-hacks-creating-amapiano-tracks/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "gauteng"
+   ],
+   "axe": "harmonie",
+   "conseil": "Utiliser une chaîne Cm9, F7, Bb maj9, Gm7, G7b9. Le dernier accord ramène au début.",
+   "parametres": {
+    "bpm": "108",
+    "cycle": "4 mesures"
+   },
+   "tripudium": "chords \"<Cm9 F7 Bb^7 [Gm7 G7]>\"",
+   "sources": [
+    "https://articles.roland.com/production-hacks-creating-amapiano-tracks/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "gauteng"
+   ],
+   "axe": "harmonie",
+   "conseil": "Préférer le mineur naturel. La thèse le relève dans la majorité des titres actuels. Le réglage en fa majeur de la niche est donc une exception valable.",
+   "tripudium": "scale f minor",
+   "sources": [
+    "https://open.uct.ac.za/server/api/core/bitstreams/6e9ea7ba-2251-4e59-8d0b-33e95e18d008/content"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "gauteng"
+   ],
+   "axe": "arrangement",
+   "conseil": "Viser six à sept minutes et revenir vers les éléments de l’introduction à la fin. Réduire la percussion sans jamais couper toute la base.",
+   "parametres": {
+    "durée": "6-7 min"
+   },
+   "sources": [
+    "https://open.uct.ac.za/server/api/core/bitstreams/6e9ea7ba-2251-4e59-8d0b-33e95e18d008/content",
+    "https://afrocritik.com/kelvin-momo-thato-ya-modimo-review/"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "gauteng"
+   ],
+   "axe": "transition",
+   "conseil": "Placer une montée courte avant la mesure nouvelle, puis son miroir après le changement. Sur Isingisi elle monte six secondes et redescend six secondes.",
+   "parametres": {
+    "durée": "environ 3 mesures de chaque côté"
+   },
+   "exemple": "Semi Tee & MDU aka TRP, Isingisi",
+   "tripudium": "riser \"x\" mask \"<~!5 x x x>\" gain .2",
+   "sources": [
+    "https://open.uct.ac.za/server/api/core/bitstreams/6e9ea7ba-2251-4e59-8d0b-33e95e18d008/content"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "gauteng"
+   ],
+   "axe": "melodie",
+   "conseil": "Réserver un solo de guitare, saxophone, violon ou orgue par morceau. Les séances ajoutent riffs et réponses que la programmation ne donne pas.",
+   "tripudium": "reed \"<~ [~ 4 5 7] ~ [9 7 ~ 4]>\" gain .35 room .4",
+   "sources": [
+    "https://pam-magazine.com/instrumentalists-of-amapiano",
+    "https://afrocritik.com/kelvin-momo-thato-ya-modimo-review/",
+    "https://en.wikipedia.org/wiki/Amapiano"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "gauteng"
+   ],
+   "axe": "groove",
+   "conseil": "Régler le swing de 54 à 58 % et l’appliquer aussi au log drum. Une autre source va jusqu’à 62 %.",
+   "parametres": {
+    "swing": "54-58 %, jusqu’à 62 %"
+   },
+   "tripudium": "swing .24   // 56 % MPC",
+   "sources": [
+    "https://create.routenote.com/blog/beatmakers-guide-how-to-make-an-amapiano-beat/",
+    "https://violetrecording.com/how-to-make-amapiano-beats/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "gauteng"
+   ],
+   "axe": "harmonie",
+   "conseil": "Embellir Fm7, Db maj7, Ab maj7, Gm7 par un accord de passage à la fin de chaque mesure et jouer le piano à vélocité 55 quand la batterie est à 100.",
+   "parametres": {
+    "bpm": "114",
+    "vélocité": "55 contre 100"
+   },
+   "tripudium": "chords \"<[Fm7@3 Ab^7] [Db^7@3 Fm7] [Ab^7@3 Ab^7] Gm7>\"",
+   "sources": [
+    "https://www.native-instruments.com/blogs/blog/amapiano-music"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "sanJuan"
+   ],
+   "axe": "rythme",
+   "conseil": "Placer la caisse claire aux pas 4, 7, 12 et 15 sur seize, avec un kick sur chaque noire. Un article ajoute un coup au pas 10.",
+   "parametres": {
+    "bpm": "85-100",
+    "pas": "4, 7, 12, 15 (+10)"
+   },
+   "tripudium": "snare \"[~@3 x ~@2 x ~@4 x ~@2 x ~]\"\nkick \"x*4\"",
+   "sources": [
+    "https://www.musicradar.com/tuition/tech/23-reggaeton-tips-33748",
+    "https://www.musicradar.com/news/beat-building-how-to-produce-a-reggaeton-beat",
+    "https://orphiq.com/resources/what-is-dembow"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "sanJuan"
+   ],
+   "axe": "arrangement",
+   "conseil": "Changer de caisse claire toutes les quatre mesures. Marshall le relève chez Luny Tunes, dont Gasolina.",
+   "parametres": {
+    "mesures": "4"
+   },
+   "exemple": "Daddy Yankee, Gasolina",
+   "tripudium": "snare \"[~@3 x ~@2 x ~@4 x ~@2 x ~]\" caja \"<.2!4 .85!4>\"",
+   "sources": [
+    "https://daily.redbullmusicacademy.com/2013/07/dembow-a-loop-history"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "sanJuan"
+   ],
+   "axe": "arrangement",
+   "conseil": "Changer de caisse claire toutes les huit mesures environ, ou entre couplet et refrain. Le même auteur donnait cette valeur en 2006.",
+   "parametres": {
+    "mesures": "8"
+   },
+   "pourquoi": "À comparer au cycle de quatre mesures. Alterner les deux rend la forme moins prévisible.",
+   "tripudium": "snare \"[~@3 x ~@2 x ~@4 x ~@2 x ~]\" caja \"<.2!8 .85!8>\"",
+   "sources": [
+    "https://blog.thephoenix.com/Boston/Music/1595-rise-of-reggaeton/%3Fpage=4"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "sanJuan"
+   ],
+   "axe": "mixage",
+   "conseil": "Mettre la caisse claire au premier plan. C’est son timbre, et non un nouveau motif, qui donne la forme.",
+   "tripudium": "snare \"[~@3 x ~@2 x ~@4 x ~@2 x ~]\" gain .9",
+   "sources": [
+    "https://blog.thephoenix.com/Boston/Music/1595-rise-of-reggaeton/%3Fpage=4",
+    "https://wayneandwax.blogspot.com/2006/06/cabron-que-reggaeton.html"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "sanJuan"
+   ],
+   "axe": "percussion",
+   "conseil": "Superposer deux caisses claires ou un timbal au lieu d’un échantillon propre. Les kicks et caisses claires superposés produisent le son sale de la première vague.",
+   "tripudium": "snare2 \"[~@3 x ~@2 x ~@4 x ~@2 x ~]\" caja .9 dist .3 gain .4",
+   "sources": [
+    "https://www.sibetrans.com/etno/public/docs/9-arias_1.pdf"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "sanJuan"
+   ],
+   "axe": "percussion",
+   "conseil": "Désaccorder la caisse claire de quelques demi-tons, réduire ses bits et renforcer la zone de 200 à 400 Hz.",
+   "parametres": {
+    "eq": "200-400 Hz"
+   },
+   "tripudium": "snare \"[~@3 x ~@2 x ~@4 x ~@2 x ~]\" tune -3 dist .25",
+   "sources": [
+    "https://www.musicradar.com/tuition/tech/23-reggaeton-tips-33748"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "sanJuan"
+   ],
+   "axe": "mixage",
+   "conseil": "Compresser la caisse claire pour écraser l’attaque et remonter la queue, puis fermer une porte pour obtenir une coupure nette.",
+   "tripudium": "snare \"[~@3 x ~@2 x ~@4 x ~@2 x ~]\" decay .09",
+   "sources": [
+    "https://www.musicradar.com/tuition/tech/23-reggaeton-tips-33748"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "sanJuan"
+   ],
+   "axe": "percussion",
+   "conseil": "Doubler seulement le premier accent, au pas 4, par un clap.",
+   "parametres": {
+    "pas": "4"
+   },
+   "tripudium": "clap \"[~@3 x ~@12]\" gain .4",
+   "sources": [
+    "https://www.musicradar.com/news/beat-building-how-to-produce-a-reggaeton-beat"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "sanJuan"
+   ],
+   "axe": "groove",
+   "conseil": "Jouer le shaker en doubles croches par paires : deux faibles puis deux fortes.",
+   "parametres": {
+    "vélocité": "2 faibles, 2 fortes"
+   },
+   "tripudium": "hat \"x*16\" gain \"[.14 .14 .34 .34]*4\" rasp .6",
+   "sources": [
+    "https://www.musicradar.com/news/beat-building-how-to-produce-a-reggaeton-beat"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "sanJuan"
+   ],
+   "axe": "groove",
+   "conseil": "Garder peu de swing pour 2004. L’étude associe le swing affirmé au reggaetón colombien, avec une limite de 50 % dans FL Studio.",
+   "parametres": {
+    "swing FL Studio": "50 % au plus, style colombien"
+   },
+   "pourquoi": "L’échelle FL Studio n’est pas celle de la MPC.",
+   "tripudium": "swing .08",
+   "sources": [
+    "https://www.sibetrans.com/etno/public/docs/9-arias_1.pdf"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "sanJuan"
+   ],
+   "axe": "transition",
+   "conseil": "Enlever tout sauf la basse au début d’une mesure et faire revenir le mix sur la première caisse claire, pas sur le temps 1.",
+   "parametres": {
+    "retour": "pas 4"
+   },
+   "pourquoi": "L’oreille attend le temps fort et le dembow répond trois doubles croches plus tard.",
+   "tripudium": "kick \"<[x x x x]!7 [~ x x x]>\"",
+   "sources": [
+    "https://www.musicradar.com/tuition/tech/23-reggaeton-tips-33748"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "sanJuan"
+   ],
+   "axe": "percussion",
+   "conseil": "Terminer une mesure sur deux par un roulement très serré dont la vélocité monte, avec les sons déjà présents.",
+   "parametres": {
+    "cycle": "2 mesures",
+    "durée": "quadruples croches sur la dernière double croche"
+   },
+   "tripudium": "snare \"<[~@3 x ~@2 x ~@4 x ~@2 x ~] [~@3 x ~@2 x ~@4 x ~@2 x [o o x x]]>\"",
+   "sources": [
+    "https://www.musicradar.com/tuition/tech/23-reggaeton-tips-33748"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "sanJuan"
+   ],
+   "axe": "basse",
+   "conseil": "Poser le sous-grave sur les temps 1 et 3 seulement, puis doubler la ligne avec un synthé brillant ou des cordes marcato.",
+   "parametres": {
+    "temps": "1 et 3"
+   },
+   "tripudium": "chords \"<0 5 3 4>\"\nbass \"[0 ~] ~ [0 ~] ~\" bajo .8 follow\nping \"[0 ~] ~ [0 ~] ~\" follow gain .25",
+   "sources": [
+    "https://www.musicradar.com/tuition/tech/23-reggaeton-tips-33748"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "sanJuan"
+   ],
+   "axe": "basse",
+   "conseil": "Faire suivre le kick à la basse avec davantage de mouvement mélodique.",
+   "pourquoi": "Variante plus mobile que la basse sur 1 et 3.",
+   "tripudium": "chords \"<0 5 3 4>\"\nbass \"0 0 2 4\" bajo .7 gate .6 follow",
+   "sources": [
+    "https://orphiq.com/resources/what-is-dembow"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "sanJuan"
+   ],
+   "axe": "synthese",
+   "conseil": "Accepter des timbres de préréglage fins et cassants. Marshall entend ce son dans Gasolina.",
+   "exemple": "Daddy Yankee, Gasolina",
+   "tripudium": "ping \"[0 0 ~ 0 ~ 0 0 ~]*2\" decay .07 cut 5200",
+   "sources": [
+    "https://remezcla.com/features/music/tu-pum-pum-luny-tunes-profile/",
+    "https://codamusic.me/articles/daddy-yankee-barrio-fino-luny-tunes-production"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "sanJuan"
+   ],
+   "axe": "arrangement",
+   "conseil": "Annoncer un morceau par des notes de synthé rapides et syncopées avec un bruit identifiable, avant l’entrée du rythme. Gasolina emploie un moteur.",
+   "exemple": "Daddy Yankee, Gasolina",
+   "tripudium": "ping \"[0 ~ 0 0 ~ 0 ~ 0]*2\" mask \"<x!4 ~!4>\"",
+   "sources": [
+    "https://codamusic.me/articles/daddy-yankee-barrio-fino-luny-tunes-production"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "sanJuan"
+   ],
+   "axe": "arrangement",
+   "conseil": "Écrire deux sections de huit mesures aux sons différents et les alterner comme un DJ qui change de riddim.",
+   "parametres": {
+    "mesures": "8 / 8"
+   },
+   "tripudium": "form \"<A!8 B!8>\"",
+   "sources": [
+    "https://www.musicradar.com/tuition/tech/23-reggaeton-tips-33748",
+    "https://wayneandwax.blogspot.com/2006/06/cabron-que-reggaeton.html"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "sanJuan"
+   ],
+   "axe": "harmonie",
+   "conseil": "Donner l’harmonie complète dans l’introduction, avec cordes, clavecin ou guitare, puis garder de courtes phrases de deux temps.",
+   "parametres": {
+    "phrase": "environ 2 temps"
+   },
+   "exemple": "Daddy Yankee, Mírame",
+   "sources": [
+    "https://www.musicradar.com/tuition/tech/23-reggaeton-tips-33748"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "sanJuan"
+   ],
+   "axe": "texture",
+   "conseil": "Mélanger des signes de bachata et de merengue à des synthés de club. Luny Tunes ont bâti leur son sur ce croisement.",
+   "tripudium": "chank \"[~ 4 7 4]*2\" gain .3",
+   "sources": [
+    "https://remezcla.com/features/music/tu-pum-pum-luny-tunes-profile/",
+    "https://codamusic.me/articles/daddy-yankee-barrio-fino-luny-tunes-production"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "sanJuan"
+   ],
+   "axe": "voix",
+   "conseil": "Faire répondre le refrain par une seconde voix. Glory tient cette réponse sur Gasolina.",
+   "tripudium": "vowel \"<[4 4 ~ ~] [~ ~ 2 0]>\" coro .9",
+   "sources": [
+    "https://codamusic.me/articles/daddy-yankee-barrio-fino-luny-tunes-production"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "sanJuan"
+   ],
+   "axe": "percussion",
+   "conseil": "Ajouter un motif de timbal et un kick grave dans la structure de base du dembow. L’étude en fait un trait portoricain.",
+   "tripudium": "conga \"[~@6 4 ~ 4 2 ~@2 0 ~@3]\" gain .35",
+   "sources": [
+    "https://www.sibetrans.com/etno/public/docs/9-arias_1.pdf"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "sanJuan"
+   ],
+   "axe": "rythme",
+   "conseil": "Ne pas confondre avec le dembow dominicain, entre 115 et 130 BPM, batterie plus forte et mélodie réduite.",
+   "parametres": {
+    "bpm": "85-100 contre 115-130"
+   },
+   "tripudium": "bpm 94",
+   "sources": [
+    "https://orphiq.com/resources/what-is-dembow"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "sanJuan"
+   ],
+   "axe": "arrangement",
+   "conseil": "Construire par blocs de huit mesures et fabriquer le couplet en simplifiant le refrain : basse réduite à deux notes, second riff retiré.",
+   "parametres": {
+    "mesures": "8 par section",
+    "bpm": "90"
+   },
+   "tripudium": "form \"<A!8 B!8 B!8 A!8 C!8 B!8>\"",
+   "sources": [
+    "https://www.native-instruments.com/blogs/blog/reggaeton"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "sanJuan"
+   ],
+   "axe": "melodie",
+   "conseil": "Séparer les rôles de second riff par la vélocité : notes fortes à 80, notes de liaison à 57.",
+   "parametres": {
+    "vélocité": "80 et 57"
+   },
+   "tripudium": "ping \"[0 2 4 2]*2\" gain \"[.8 .57 .57 .8]*2\"",
+   "sources": [
+    "https://www.native-instruments.com/blogs/blog/reggaeton"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "house",
+    "parisCut",
+    "roDub",
+    "gauteng"
+   ],
+   "axe": "groove",
+   "conseil": "Convertir les pourcentages avant de copier un réglage. Attack suit la convention MPC et Logic où 50 % est droit, 16B vaut 54 %, 16C 58 % et 16D 62 %. D’autres logiciels partent de 0 %.",
+   "parametres": {
+    "MPC vers Tripudium": "54 % = .16, 58 % = .32, 62 % = .48, 66,7 % = .67"
+   },
+   "tripudium": "swing .32   // 58 %",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/dusted-deep-house/"
+   ],
+   "nature": "fait"
+  }
+ ],
+ "ecoutes": [
+  {
+   "niches": [
+    "house"
+   ],
+   "artiste": "Mr. Fingers",
+   "titre": "Can You Feel It",
+   "annee": 1986,
+   "ecouter": "La basse de six notes ne varie pas. Suivre les nappes de Juno-60 qui créent toute la tension.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Can_You_Feel_It_(Larry_Heard_song)",
+    "https://www.vice.com/en/article/larry-heard-can-you-feel-it-making-of/"
+   ]
+  },
+  {
+   "niches": [
+    "house"
+   ],
+   "artiste": "Masters at Work",
+   "titre": "To Be In Love (MAW Dub)",
+   "annee": 1997,
+   "ecouter": "La boucle de cordes Fm7, Ab maj7, Cm7 et les notes ajoutées au-dessus des accords.",
+   "sources": [
+    "https://www.attackmagazine.com/technique/passing-notes/passing-notes-deep-house-chords/"
+   ]
+  },
+  {
+   "niches": [
+    "house"
+   ],
+   "artiste": "Theo Parrish",
+   "titre": "Ebonics",
+   "ecouter": "Un accord mineur 9 échantillonné utilisé comme cellule rythmique.",
+   "sources": [
+    "https://www.attackmagazine.com/technique/passing-notes/further-deep-house-techno-chords/"
+   ]
+  },
+  {
+   "niches": [
+    "house"
+   ],
+   "artiste": "Kerri Chandler",
+   "titre": "The Shelter",
+   "annee": 1992,
+   "ecouter": "Les voix qui passent d’un côté à l’autre du champ stéréo.",
+   "sources": [
+    "https://groove.de/2023/04/26/kerri-chandler-ich-fing-unwissentlich-an-deep-house-zu-produzieren/"
+   ]
+  },
+  {
+   "niches": [
+    "parisCut"
+   ],
+   "artiste": "Stardust",
+   "titre": "Music Sounds Better With You",
+   "annee": 1998,
+   "ecouter": "Une seule boucle. Écouter la voix compressée respirer avec le kick et le Rhodes presque inaudible.",
+   "sources": [
+    "https://www.musicradar.com/news/how-stardust-made-music-sounds-better-with-you-and-why-it-was-their-only-release",
+    "https://speakhertz.com/9675/alan-braxe-artist"
+   ]
+  },
+  {
+   "niches": [
+    "parisCut"
+   ],
+   "artiste": "Alan Braxe & Fred Falke",
+   "titre": "Intro",
+   "ecouter": "La basse modifie la couleur d’une boucle fixe. Le phaser occupe le rôle d’une mélodie.",
+   "sources": [
+    "https://www.musicradar.com/music-tech/alan-braxe-fred-falke-intro"
+   ]
+  },
+  {
+   "niches": [
+    "parisCut"
+   ],
+   "artiste": "Alan Braxe",
+   "titre": "Vertigo",
+   "annee": 1997,
+   "ecouter": "L’agressivité du sampler avec seulement une table et un compresseur.",
+   "sources": [
+    "https://last-donut-of-the-night.ghost.io/alan-braxe-and-dj-falcon-on-family-skateboarding-bloghouse-and-their-incredible-careers/",
+    "https://www.skiddle.com/news/all/Alan-Braxe-Interview-The-Best-Things-Happen-By-Accident/29733/"
+   ]
+  },
+  {
+   "niches": [
+    "parisCut"
+   ],
+   "artiste": "Together",
+   "titre": "So Much Love to Give",
+   "annee": 2002,
+   "ecouter": "L’obsession de la boucle, sans refrain distinct.",
+   "sources": [
+    "https://last-donut-of-the-night.ghost.io/alan-braxe-and-dj-falcon-on-family-skateboarding-bloghouse-and-their-incredible-careers/"
+   ]
+  },
+  {
+   "niches": [
+    "parisCut"
+   ],
+   "artiste": "Motorbass",
+   "titre": "Pansoul",
+   "annee": 1996,
+   "ecouter": "La filiation house de Chicago avant le format refrain.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/French_house",
+    "https://splice.com/blog/filter-house-history-ingredients-techniques"
+   ]
+  },
+  {
+   "niches": [
+    "nyDub"
+   ],
+   "artiste": "D Train",
+   "titre": "You’re the One for Me",
+   "annee": 1981,
+   "ecouter": "La basse de synthé et la figure aiguë répétée, puis les claps séquencés.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/You%27re_the_One_for_Me_(D_Train_song)",
+    "https://sequential.com/?p=19631"
+   ]
+  },
+  {
+   "niches": [
+    "nyDub"
+   ],
+   "artiste": "D-Train",
+   "titre": "Keep On (dub)",
+   "annee": 1982,
+   "ecouter": "La reconstruction autour de quelques éléments et les silences laissés au DJ.",
+   "sources": [
+    "https://www.redbullmusicacademy.com/lectures/francois-k/",
+    "https://daily.redbullmusicacademy.com/2015/01/underground-boogie-1982/"
+   ]
+  },
+  {
+   "niches": [
+    "nyDub"
+   ],
+   "artiste": "Peech Boys",
+   "titre": "Don’t Make Me Wait (Dub Mix)",
+   "annee": 1982,
+   "ecouter": "Les claps déplacés dans l’espace, la basse doublée et le piano d’inspiration gospel.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Don%27t_Make_Me_Wait_(Peech_Boys_song)",
+    "https://mixmag.net/feature/they-invented-the-remix/6"
+   ]
+  },
+  {
+   "niches": [
+    "nyDub"
+   ],
+   "artiste": "Logg",
+   "titre": "I Know You Will",
+   "annee": 1981,
+   "ecouter": "Un même groove pour couplet et refrain, puis le pont.",
+   "sources": [
+    "https://www.redbullmusicacademy.com/lectures/leroy-burgess-boogie-on-burgess/",
+    "https://daily.bandcamp.com/lists/leroy-burgess-disco-story"
+   ]
+  },
+  {
+   "niches": [
+    "nyDub"
+   ],
+   "artiste": "Stargaze",
+   "titre": "You Can’t Have It",
+   "annee": 1982,
+   "ecouter": "La guitare bouclée qui remplace cordes et synthés.",
+   "sources": [
+    "https://daily.redbullmusicacademy.com/2015/01/underground-boogie-1982/"
+   ]
+  },
+  {
+   "niches": [
+    "nyDub"
+   ],
+   "artiste": "George & Glen Miller",
+   "titre": "Touch Your Life",
+   "ecouter": "La place laissée entre synthés en cascade et guitare étouffée.",
+   "sources": [
+    "https://daily.redbullmusicacademy.com/2015/01/underground-boogie-1982/"
+   ]
+  },
+  {
+   "niches": [
+    "roDub"
+   ],
+   "artiste": "Barac",
+   "titre": "Maintain Eye Contact",
+   "annee": 2018,
+   "ecouter": "L’échantillon vocal verrouillé aux percussions et le passage à plus d’énergie.",
+   "sources": [
+    "https://ra.co/reviews/22809"
+   ]
+  },
+  {
+   "niches": [
+    "roDub"
+   ],
+   "artiste": "Melodie",
+   "titre": "Acid Sunday",
+   "annee": 2015,
+   "ecouter": "L’acid doux posé sur des percussions dub qui roulent.",
+   "sources": [
+    "https://ra.co/reviews/16963"
+   ]
+  },
+  {
+   "niches": [
+    "roDub"
+   ],
+   "artiste": "Priku",
+   "titre": "Outliers",
+   "annee": 2020,
+   "ecouter": "Le groove sombre et grave enregistré dans son studio de Bucarest.",
+   "sources": [
+    "https://xlr8r.com/features/a-deep-dive-into-the-present-and-history-of-romanian-house-and-techno/"
+   ]
+  },
+  {
+   "niches": [
+    "roDub"
+   ],
+   "artiste": "Vlad Caia",
+   "titre": "Border Patrol",
+   "ecouter": "Les deux basses à distance d’octave qui n’en font qu’une.",
+   "sources": [
+    "https://xlr8r.com/features/a-deep-dive-into-the-present-and-history-of-romanian-house-and-techno/"
+   ]
+  },
+  {
+   "niches": [
+    "roDub"
+   ],
+   "artiste": "Petre Inspirescu",
+   "titre": "Intr-o Seară Organică",
+   "annee": 2010,
+   "ecouter": "Violon, piano et modulaire. Le silence sert de matière.",
+   "sources": [
+    "https://rominimal.club/post/petre-inspirescu/"
+   ]
+  },
+  {
+   "niches": [
+    "roDub"
+   ],
+   "artiste": "SIT",
+   "titre": "Invisibility",
+   "annee": 2019,
+   "ecouter": "Les charlestons poussent les accords courts.",
+   "sources": [
+    "https://daily.bandcamp.com/scene-report/romanian-minimal-techno-scene-report"
+   ]
+  },
+  {
+   "niches": [
+    "afro"
+   ],
+   "artiste": "Thakzin",
+   "titre": "The Magnificent Dance",
+   "annee": 2022,
+   "ecouter": "Le kick absent, la basse en log drum et les accords de deep house.",
+   "sources": [
+    "https://mixmag.net/feature/the-mix-076-thakzin-3-step-south-africa-dj-interview-gods-window",
+    "https://www.beatportal.com/articles/807844-where-did-that-kick-go-an-introduction-to-3step"
+   ]
+  },
+  {
+   "niches": [
+    "afro"
+   ],
+   "artiste": "Thakzin",
+   "titre": "Bozza Mthathe",
+   "ecouter": "Le troisième kick placé en syncope.",
+   "sources": [
+    "https://mixmag.net/feature/the-mix-076-thakzin-3-step-south-africa-dj-interview-gods-window"
+   ]
+  },
+  {
+   "niches": [
+    "afro"
+   ],
+   "artiste": "Culoe De Song",
+   "titre": "The Bright Forest",
+   "annee": 2009,
+   "ecouter": "Repère historique du guide, paru chez Innervisions. Comparer sa place aux peaux avec les titres 3 Step.",
+   "sources": [
+    "https://therapysound.ca/journal/afro-house-global-sound-guide"
+   ]
+  },
+  {
+   "niches": [
+    "afro"
+   ],
+   "artiste": "Da Capo",
+   "titre": "Indigo",
+   "annee": 2017,
+   "ecouter": "La montée par couches mélodiques et les percussions nettes.",
+   "sources": [
+    "https://www.afrohouse.se/blog/best-afro-house-tracks/"
+   ]
+  },
+  {
+   "niches": [
+    "afro"
+   ],
+   "artiste": "Caiiro",
+   "titre": "Huhudi",
+   "annee": 2018,
+   "ecouter": "Les percussions devant, une basse et un fragment vocal répété.",
+   "sources": [
+    "https://www.afrohouse.se/blog/best-afro-house-tracks/"
+   ]
+  },
+  {
+   "niches": [
+    "afro"
+   ],
+   "artiste": "Black Motion feat. Xoli M",
+   "titre": "Rainbow",
+   "annee": 2016,
+   "ecouter": "La rencontre entre programmation et percussions jouées.",
+   "sources": [
+    "https://www.afrohouse.se/blog/best-afro-house-tracks/"
+   ]
+  },
+  {
+   "niches": [
+    "gauteng"
+   ],
+   "artiste": "Young Stunna",
+   "titre": "Adiwele",
+   "ecouter": "Le bois sur trois appuis, les congas mélodiques et le log drum retenu jusqu’à 3 min.",
+   "sources": [
+    "https://open.uct.ac.za/server/api/core/bitstreams/6e9ea7ba-2251-4e59-8d0b-33e95e18d008/content"
+   ]
+  },
+  {
+   "niches": [
+    "gauteng"
+   ],
+   "artiste": "Uncle Waffles & Tony Duardo",
+   "titre": "Tanzania",
+   "ecouter": "Le shaker et le kick à nu, puis l’improvisation du log drum à 1 min 43.",
+   "sources": [
+    "https://open.uct.ac.za/server/api/core/bitstreams/6e9ea7ba-2251-4e59-8d0b-33e95e18d008/content"
+   ]
+  },
+  {
+   "niches": [
+    "gauteng"
+   ],
+   "artiste": "Soa Mattrix",
+   "titre": "Emsotra",
+   "ecouter": "Un kick si bas qu’il disparaît sur de petites enceintes.",
+   "sources": [
+    "https://open.uct.ac.za/server/api/core/bitstreams/6e9ea7ba-2251-4e59-8d0b-33e95e18d008/content"
+   ]
+  },
+  {
+   "niches": [
+    "gauteng"
+   ],
+   "artiste": "Kelvin Momo",
+   "titre": "Ivy League",
+   "annee": 2021,
+   "ecouter": "Seize minutes environ, marimbas, guitares et percussions au-delà du log drum.",
+   "sources": [
+    "https://ra.co/reviews/34578"
+   ]
+  },
+  {
+   "niches": [
+    "gauteng"
+   ],
+   "artiste": "Kelvin Momo",
+   "titre": "Clap & Tap",
+   "ecouter": "Les solos de piano jazz d’un titre instrumental.",
+   "sources": [
+    "https://afrocritik.com/kelvin-momo-thato-ya-modimo-review/"
+   ]
+  },
+  {
+   "niches": [
+    "gauteng"
+   ],
+   "artiste": "Kelvin Momo",
+   "titre": "Emakhaya",
+   "ecouter": "Des log drums clairsemés qui ponctuent la mélodie et une vraie basse.",
+   "sources": [
+    "https://afrocritik.com/kelvin-momo-thato-ya-modimo-review/"
+   ]
+  },
+  {
+   "niches": [
+    "gauteng"
+   ],
+   "artiste": "Kabza De Small",
+   "titre": "Sponono",
+   "ecouter": "L’articulation du groove citée par l’atelier Roland.",
+   "sources": [
+    "https://articles.roland.com/production-hacks-creating-amapiano-tracks/"
+   ]
+  },
+  {
+   "niches": [
+    "sanJuan"
+   ],
+   "artiste": "Daddy Yankee",
+   "titre": "Gasolina",
+   "annee": 2004,
+   "ecouter": "Le changement de caisse claire toutes les quatre mesures et la voix qui répond.",
+   "sources": [
+    "https://daily.redbullmusicacademy.com/2013/07/dembow-a-loop-history",
+    "https://en.wikipedia.org/wiki/Gasolina"
+   ]
+  },
+  {
+   "niches": [
+    "sanJuan"
+   ],
+   "artiste": "Wisin & Yandel",
+   "titre": "Rakata",
+   "annee": 2005,
+   "ecouter": "Les sons de batterie que Luny raconte avoir construits avec Rich Girl en référence.",
+   "sources": [
+    "https://www.nbcnews.com/news/latino/reggaeton-hits-keep-coming-latin-urban-music-producers-innovate-n1000591"
+   ]
+  },
+  {
+   "niches": [
+    "sanJuan"
+   ],
+   "artiste": "Bobo General & Sleepy Wonder",
+   "titre": "Pounder (Dub Mix II)",
+   "annee": 1990,
+   "ecouter": "La boucle la plus reprise à Porto Rico, avec timbales numériques.",
+   "sources": [
+    "https://daily.redbullmusicacademy.com/2013/07/dembow-a-loop-history",
+    "https://en.wikipedia.org/wiki/Dembow_beat"
+   ]
+  },
+  {
+   "niches": [
+    "sanJuan"
+   ],
+   "artiste": "Daddy Yankee",
+   "titre": "Mírame",
+   "ecouter": "L’introduction orchestrale avant la base rythmique.",
+   "sources": [
+    "https://www.musicradar.com/tuition/tech/23-reggaeton-tips-33748"
+   ]
+  },
+  {
+   "niches": [
+    "sanJuan"
+   ],
+   "artiste": "Don Omar",
+   "titre": "Dile",
+   "annee": 2003,
+   "ecouter": "Le reggaetón portoricain juste avant l’explosion de 2004.",
+   "sources": [
+    "https://www.berklee.edu/news/dembow-explained-19-songs-featuring-iconic-rhythm"
+   ]
+  },
+  {
+   "niches": [
+    "sanJuan"
+   ],
+   "artiste": "Ivy Queen",
+   "titre": "Quiero Bailar",
+   "ecouter": "L’introduction de clavecin et le riddim Liquid.",
+   "sources": [
+    "https://www.musicradar.com/tuition/tech/23-reggaeton-tips-33748",
+    "https://blog.thephoenix.com/Boston/Music/1595-rise-of-reggaeton/%3Fpage=4"
+   ]
+  }
+ ],
+ "materiel": [
+  {
+   "niches": [
+    "gauteng",
+    "afro"
+   ],
+   "nom": "Fruity DX10",
+   "type": "synthe",
+   "gratuit": false,
+   "licence": "Inclus avec FL Studio",
+   "usage": "Synthé FM à 8 voix, enveloppes d’amplitude et de modulation réglables. Son préréglage Log Drum est cité comme origine du son moderne.",
+   "sources": [
+    "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20DX10.htm",
+    "https://mixmag.net/feature/amapiano-second-wave-black-south-africa-culture-innovation-townships"
+   ]
+  },
+  {
+   "niches": [
+    "parisCut"
+   ],
+   "nom": "E-mu SP-1200",
+   "type": "boite",
+   "gratuit": false,
+   "usage": "Grain 12 bits et mémoire courte, 2,5 s par échantillon. Base de Intro et du titre de Stardust.",
+   "sources": [
+    "https://www.musicradar.com/music-tech/alan-braxe-fred-falke-intro",
+    "https://www.musicradar.com/news/how-stardust-made-music-sounds-better-with-you-and-why-it-was-their-only-release"
+   ]
+  },
+  {
+   "niches": [
+    "parisCut"
+   ],
+   "nom": "Alesis 3630",
+   "type": "effet",
+   "gratuit": false,
+   "usage": "Compresseur de bus poussé très fort. Braxe juge le compresseur d’Ableton le plus proche parmi les plugins.",
+   "sources": [
+    "https://speakhertz.com/9675/alan-braxe-artist",
+    "https://www.musicradar.com/music-tech/alan-braxe-fred-falke-intro"
+   ]
+  },
+  {
+   "niches": [
+    "parisCut"
+   ],
+   "nom": "Ensoniq DP/4",
+   "type": "effet",
+   "gratuit": false,
+   "usage": "Phaser de la boucle de Intro.",
+   "sources": [
+    "https://www.musicradar.com/music-tech/alan-braxe-fred-falke-intro",
+    "https://speakhertz.com/9675/alan-braxe-artist"
+   ]
+  },
+  {
+   "niches": [
+    "house"
+   ],
+   "nom": "Roland Juno-60",
+   "type": "synthe",
+   "gratuit": false,
+   "usage": "Nappes de Can You Feel It, basse au séquenceur d’arpèges.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Can_You_Feel_It_(Larry_Heard_song)",
+    "https://house-of-chicago.de/mr-fingers-fingers-inc-can-you-feel-it/"
+   ]
+  },
+  {
+   "niches": [
+    "house",
+    "parisCut",
+    "roDub"
+   ],
+   "nom": "Roland TR-909",
+   "type": "boite",
+   "gratuit": false,
+   "usage": "Source commune des trois niches. Abaissée en Jersey, doublée d’une 707 à Paris, sans compression chez Gojnea76.",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/90s-jersey-garage-house/",
+    "https://www.attackmagazine.com/technique/beat-dissected/raw-french-house/",
+    "https://15questions.net/interview/gojnea76-about-production-technology-and-creativity/"
+   ]
+  },
+  {
+   "niches": [
+    "house"
+   ],
+   "nom": "D16 Decimort",
+   "type": "plugin",
+   "gratuit": false,
+   "usage": "Remplace le passage dans une MPC60 pour salir les batteries.",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/soulful-deep-house/",
+    "https://www.attackmagazine.com/technique/beat-dissected/raw-french-house/"
+   ]
+  },
+  {
+   "niches": [
+    "nyDub"
+   ],
+   "nom": "Sequential Prophet-5",
+   "type": "synthe",
+   "gratuit": false,
+   "usage": "Instrument principal de Hubert Eaves pour D Train.",
+   "sources": [
+    "https://sequential.com/?p=19631",
+    "https://daily.redbullmusicacademy.com/2015/01/underground-boogie-1982/"
+   ]
+  },
+  {
+   "niches": [
+    "nyDub"
+   ],
+   "nom": "Minimoog avec Prophet-5, DMX ou LinnDrum",
+   "type": "reference",
+   "gratuit": false,
+   "usage": "Combinaison new-yorkaise proposée par un forum. À prendre comme piste.",
+   "sources": [
+    "https://gearspace.com/board/electronic-music-instruments-and-electronic-music-production/1147622-gear-used-post-disco-boogie-electro-funk.html"
+   ]
+  },
+  {
+   "niches": [
+    "roDub"
+   ],
+   "nom": "Vermona DRM1 et MFB-522",
+   "type": "boite",
+   "gratuit": false,
+   "usage": "Boîtes analogiques citées pour les kicks courts et secs.",
+   "sources": [
+    "https://rominimal.club/post/rominimal-production-guide/"
+   ]
+  },
+  {
+   "niches": [
+    "roDub"
+   ],
+   "nom": "Moog Sub 37",
+   "type": "synthe",
+   "gratuit": false,
+   "usage": "Basses et percussions résonantes de Vlad Caia.",
+   "sources": [
+    "https://xlr8r.com/features/a-deep-dive-into-the-present-and-history-of-romanian-house-and-techno/"
+   ]
+  },
+  {
+   "niches": [
+    "roDub"
+   ],
+   "nom": "Elektron Model:Samples",
+   "type": "boite",
+   "gratuit": false,
+   "usage": "Batterie principale de Vlad Caia depuis 2020.",
+   "sources": [
+    "https://xlr8r.com/features/a-deep-dive-into-the-present-and-history-of-romanian-house-and-techno/"
+   ]
+  },
+  {
+   "niches": [
+    "roDub"
+   ],
+   "nom": "Romanian Minimal House 2",
+   "type": "echantillons",
+   "gratuit": false,
+   "licence": "Conditions Loopmasters à vérifier",
+   "usage": "121 coups et 352 boucles à 124 BPM. La page ne précise pas la licence, à vérifier avant usage.",
+   "sources": [
+    "https://www.loopmasters.com/genres/52-Minimal-Techno/products/14897-Romanian-Minimal-House-2"
+   ]
+  },
+  {
+   "niches": [
+    "gauteng"
+   ],
+   "nom": "Presets et sessions Zenbeats de Roland",
+   "type": "reference",
+   "licence": "Non précisée sur la page",
+   "usage": "Archive d’exercices téléchargeable avec l’article, pour étudier log drum et congas.",
+   "sources": [
+    "https://articles.roland.com/production-hacks-creating-amapiano-tracks/"
+   ]
+  },
+  {
+   "niches": [
+    "sanJuan"
+   ],
+   "nom": "Fruity Loops",
+   "type": "logiciel",
+   "gratuit": false,
+   "usage": "Séquenceur et préréglages utilisés par Luny Tunes et par DJ Blass.",
+   "sources": [
+    "https://remezcla.com/features/music/tu-pum-pum-luny-tunes-profile/",
+    "https://daily.redbullmusicacademy.com/2013/07/dembow-a-loop-history"
+   ]
+  }
+ ],
+ "createurs": [
+  {
+   "niches": [
+    "sanJuan"
+   ],
+   "nom": "Wayne Marshall",
+   "plateforme": "site",
+   "url": "https://wayneandwax.blogspot.com/2006/06/cabron-que-reggaeton.html",
+   "apport": "Analyses détaillées des boucles, des caisses claires et des riddims.",
+   "sources": [
+    "https://wayneandwax.blogspot.com/2006/06/cabron-que-reggaeton.html",
+    "https://daily.redbullmusicacademy.com/2013/07/dembow-a-loop-history"
+   ]
+  },
+  {
+   "niches": [
+    "roDub"
+   ],
+   "nom": "Vlad Caia",
+   "plateforme": "site",
+   "url": "https://www.bitwig.com/artists/vlad-caia-86/",
+   "apport": "Explique son usage de la modulation et partage des patchs de réduction de bits.",
+   "sources": [
+    "https://www.bitwig.com/artists/vlad-caia-86/"
+   ]
+  },
+  {
+   "niches": [
+    "roDub"
+   ],
+   "nom": "Adam Bogdan",
+   "plateforme": "site",
+   "url": "https://adambogdan.com/what-is-rominimal.html",
+   "apport": "DJ et producteur né en Roumanie. Distingue rominimal, minimal house et deep tech.",
+   "sources": [
+    "https://adambogdan.com/what-is-rominimal.html"
+   ]
+  },
+  {
+   "niches": [
+    "roDub"
+   ],
+   "nom": "El Choop",
+   "plateforme": "site",
+   "url": "https://www.ableton.com/en/blog/designing-dub-chords-in-ableton-live-with-el-chooppizza-hotline/",
+   "apport": "Accords dub, filtres à cycles différents et set Live à étudier.",
+   "sources": [
+    "https://www.ableton.com/en/blog/designing-dub-chords-in-ableton-live-with-el-chooppizza-hotline/"
+   ]
+  },
+  {
+   "niches": [
+    "house",
+    "parisCut",
+    "roDub"
+   ],
+   "nom": "Aykan Esen",
+   "plateforme": "site",
+   "url": "https://www.attackmagazine.com/technique/tutorials/mixing-microhouse/",
+   "apport": "Mix de microhouse piste par piste avec valeurs.",
+   "sources": [
+    "https://www.attackmagazine.com/technique/tutorials/mixing-microhouse/"
+   ]
+  },
+  {
+   "niches": [
+    "gauteng"
+   ],
+   "nom": "Kooldrink",
+   "plateforme": "site",
+   "url": "https://splice.com/blog/what-is-amapiano-music/",
+   "apport": "Démonstration du log drum, de sa saturation et de son sous-grave.",
+   "sources": [
+    "https://splice.com/blog/what-is-amapiano-music/"
+   ]
+  },
+  {
+   "niches": [
+    "gauteng"
+   ],
+   "nom": "Charles Burchell",
+   "plateforme": "site",
+   "url": "https://articles.roland.com/production-hacks-creating-amapiano-tracks/",
+   "apport": "Exercices chiffrés de batterie, accords et log drum en quatre couches.",
+   "sources": [
+    "https://articles.roland.com/production-hacks-creating-amapiano-tracks/"
+   ]
+  },
+  {
+   "niches": [
+    "afro"
+   ],
+   "nom": "Thakzin",
+   "plateforme": "site",
+   "url": "https://www.deedsmag.com/stories/beyond-the-missing-kick-thakzin-in-full",
+   "apport": "Récit de méthode : kick retiré, absence de quantification, morceau écrit d’une traite.",
+   "sources": [
+    "https://www.deedsmag.com/stories/beyond-the-missing-kick-thakzin-in-full",
+    "https://mixmag.net/feature/the-mix-076-thakzin-3-step-south-africa-dj-interview-gods-window"
+   ]
+  },
+  {
+   "niches": [
+    "parisCut"
+   ],
+   "nom": "Alan Braxe",
+   "plateforme": "site",
+   "url": "https://speakhertz.com/9675/alan-braxe-artist",
+   "apport": "Entretien précis sur la 3630, l’ASR-10 et la découpe au SP-1200.",
+   "sources": [
+    "https://speakhertz.com/9675/alan-braxe-artist"
+   ]
+  },
+  {
+   "niches": [
+    "nyDub"
+   ],
+   "nom": "François Kevorkian",
+   "plateforme": "site",
+   "url": "https://www.redbullmusicacademy.com/lectures/francois-k/",
+   "apport": "Conférence sur montage, remix et dub.",
+   "sources": [
+    "https://www.redbullmusicacademy.com/lectures/francois-k/"
+   ]
+  },
+  {
+   "niches": [
+    "house"
+   ],
+   "nom": "Oliver Curry",
+   "plateforme": "site",
+   "url": "https://www.attackmagazine.com/technique/passing-notes/passing-notes-deep-house-chords/",
+   "apport": "Analyse harmonique appliquée à la deep house.",
+   "sources": [
+    "https://www.attackmagazine.com/technique/passing-notes/passing-notes-deep-house-chords/"
+   ]
+  }
+ ]
+}

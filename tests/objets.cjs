@@ -20,7 +20,7 @@ const { pathToFileURL } = require('node:url'),
       const ok = (v, what) => {
         if (!v) throw Error(what);
       };
-      ok(VIS.indexOf('noir') === 7 && VIS.indexOf('code') === 8 && VIS.indexOf('objets') === 9, 'numbers of older pictures');
+      ok(VIS.indexOf('noir') === 7 && VIS.indexOf('code') === 8 && VIS.indexOf('plaque') === 12 && VIS.indexOf('objets') === 13, 'numbers of older pictures');
       ok(compile('visu objets rose\nkick "x"').visu === 'objets', 'word in the score');
       // Every voice of the language has a family and an object.
       const P = compile('chords "<0 5>"\n' + [...DR.map(k => k + ' "x o"'), ...SY.map(k => k + ' "0 4"')].slice(0, 24).join('\n'));

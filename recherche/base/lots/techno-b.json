@@ -1,0 +1,3378 @@
+{
+ "sources": [
+  {
+   "url": "https://musicradar.com/how-to/rave-techno-track-ableton-live",
+   "titre": "How to make a rave-ready techno track in Ableton Live",
+   "auteur": "Sara Simms, MusicRadar",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://theproducerschool.com/blogs/music-production/best-hard-house-trance-serum-presets-2025-complete-guide",
+   "titre": "The Sound of Hard House & Trance: From 90s Rave to Modern Revival",
+   "auteur": "Niek, The Producer School",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://musicradar.com/how-to/how-to-create-a-classic-90s-hoover-sound",
+   "titre": "How to create a classic '90s hoover sound",
+   "auteur": "Computer Music / MusicRadar",
+   "type": "article",
+   "langue": "en",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://www.musicradar.com/how-to/how-to-design-a-dominator-style-hoover-sound-with-audiorealisms-redominator",
+   "titre": "How to design a Dominator-style hoover sound with AudioRealism's ReDominator",
+   "auteur": "Computer Music / MusicRadar, entretien avec Mike Janney",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://musicradar.com/how-to/rave-chord-stab",
+   "titre": "How to create a classic rave chord stab",
+   "auteur": "Si Truss, MusicRadar",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Hoover_sound",
+   "titre": "Hoover sound",
+   "auteur": "Wikipédia",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.melodigging.com/genre/neo-rave",
+   "titre": "Neo Rave",
+   "auteur": "Melodigging",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://underowl.net/en/genre/neo-rave",
+   "titre": "Neo Rave",
+   "auteur": "UnderOwl",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://mixmag.net/feature/dj-heartstring-interview-cover-feature-berlin-trance-techno-dance-music",
+   "titre": "The cupids of clubland: DJ HEARTSTRING",
+   "auteur": "Mixmag",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://mixmag.net/feature/marlon-hoffstadt-dj-daddy-trance-cover-feature-interview-berlin",
+   "titre": "Superstar DJ, here we go: Marlon Hoffstadt is locking in",
+   "auteur": "Mixmag",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=bBPobZ5rHTQ",
+   "titre": "Producing Trance Like Marlon Hoffstadt [FL Studio tutorial]",
+   "type": "video",
+   "langue": "en",
+   "acces": "resume"
+  },
+  {
+   "url": "https://theproducerschool.com/blogs/featured-blogs/master-fun-tribus-hypnotic-techno-style-essential-production-techniques",
+   "titre": "Master Funk Tribu's Hypnotic Hard Trance: Essential Production Techniques",
+   "auteur": "Niek, The Producer School",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://beatkey.pages.dev/how-to-make-hardstyle-music",
+   "titre": "How to Make Hardstyle Music: Production Guide",
+   "auteur": "BeatKey",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://musicradar.com/tuition/tech/24-happy-hardcore-tips-33701",
+   "titre": "24 happy hardcore tips",
+   "auteur": "MusicRadar",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.kvraudio.com/forum/viewtopic.php?p=7124765",
+   "titre": "Hard Techno/Schranz kicks",
+   "auteur": "KVR Audio, _al_ et jaybush",
+   "type": "forum",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://deeptechmagazine.com/features/schranz-techno-under-steroids/",
+   "titre": "SCHRANZ: Techno under steroids",
+   "auteur": "Deep Tech Mag",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://usb.unitedsb.de/topic/16477-schranz-howto/",
+   "titre": "Schranz-Howto",
+   "auteur": "USB, The Hardtechno Family",
+   "type": "forum",
+   "langue": "de",
+   "acces": "lue"
+  },
+  {
+   "url": "https://usb.unitedsb.de/topic/23851-chris-liebing-im-interview-auf-technode/",
+   "titre": "Chris Liebing im Interview auf techno.de",
+   "auteur": "USB, The Hardtechno Family",
+   "type": "interview",
+   "langue": "de",
+   "acces": "lue"
+  },
+  {
+   "url": "https://groove.de/2026/03/26/chris-liebing-ueber-sein-neues-album-evolver-ich-bin-da-schon-ziemlich-fanatisch-rangegangen/",
+   "titre": "Chris Liebing über sein neues Album Evolver",
+   "auteur": "Groove",
+   "type": "interview",
+   "langue": "de",
+   "acces": "lue"
+  },
+  {
+   "url": "http://partyflock.nl/topic/1121830:Schranz-Percussion",
+   "titre": "Schranz Percussion",
+   "auteur": "Partyflock, Meiosis, Mr Mindsynth, Hungry",
+   "type": "forum",
+   "langue": "nl",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.melodigging.com/genre/schranz-3770",
+   "titre": "Schranz",
+   "auteur": "Melodigging",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://mixmag.net/feature/10-essential-schranz-tracks-selected-by-nikolina",
+   "titre": "Schranz Will Never Die: NIKOLINA's guide in 10 tracks",
+   "auteur": "Mixmag, NIKOLINA",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://thehardcoreoverdogs.blogspot.com/2024/08/production-tutorial-how-to-create-90s.html",
+   "titre": "Production tutorial: how to create 90s gabber kicks",
+   "auteur": "Low Entropy, The Hardcore Overdogs",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://forum.renoise.com/t/old-school-gabber-kicks-production-method/43338",
+   "titre": "Old school gabber kicks production method",
+   "auteur": "Renoise Forums",
+   "type": "forum",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.synthforum.nl/threads/161147/",
+   "titre": "Hoe werd de eerste gabberhouse gemaakt?",
+   "auteur": "Synthforum.nl",
+   "type": "forum",
+   "langue": "nl",
+   "acces": "lue"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Gabber",
+   "titre": "Gabber",
+   "auteur": "Wikipédia",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Rotterdam_Records",
+   "titre": "Rotterdam Records",
+   "auteur": "Wikipédia",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.melodigging.com/genre/gabber",
+   "titre": "Gabber",
+   "auteur": "Melodigging",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.rijnmond.nl/tv/programma/174/Party-People/aflevering/17115",
+   "titre": "Party People, Paul Elstak dans son studio",
+   "auteur": "RTV Rijnmond",
+   "type": "video",
+   "langue": "nl",
+   "acces": "resume"
+  },
+  {
+   "url": "https://www.musicradar.com/how-to/tips-for-processing-roland-tr-909-drum-sounds",
+   "titre": "Gritty tips for processing Roland TR-909 drum sounds",
+   "auteur": "MusicRadar",
+   "type": "article",
+   "langue": "en",
+   "acces": "resume"
+  },
+  {
+   "url": "https://www.soundonsound.com/people/generations-part2-surgeon",
+   "titre": "Generations Part 2: Surgeon",
+   "auteur": "Sound on Sound",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://xlr8r.com/features/ask-the-experts-surgeon/",
+   "titre": "Ask the Experts: Surgeon",
+   "auteur": "XLR8R",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://xlr8r.com/?p=57316",
+   "titre": "In the Studio: Surgeon",
+   "auteur": "XLR8R",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/news/surgeon-interview",
+   "titre": "Surgeon interview (Crash Recoil)",
+   "auteur": "MusicRadar",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://ra.co/reviews/23874",
+   "titre": "Rewind: Surgeon, Surgeon EP",
+   "auteur": "Resident Advisor",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://thequietus.com/?p=13898",
+   "titre": "Knights Of Wrongness: The Strange World Of Regis & Downwards",
+   "auteur": "The Quietus",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://wesleydoylewrites.substack.com/p/we-didnt-think-it-was-going-to-last",
+   "titre": "\"We didn't think it was going to last\"",
+   "auteur": "Wesley Doyle",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Birmingham_sound",
+   "titre": "Birmingham sound",
+   "auteur": "Wikipédia",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://musicradar.com/news/perc-5-things-ive-learned-in-music-production",
+   "titre": "Perc: 5 things I've learned about music production",
+   "auteur": "MusicRadar",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.kvraudio.com/forum/viewtopic.php?p=8989615",
+   "titre": "How to program EBM basslines?",
+   "auteur": "KVR Audio, Synthman2000, andymcbain, mjolnir",
+   "type": "forum",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.bitwig.com/artists/bon-harris-nitzer-ebb-2/",
+   "titre": "Bon Harris / Nitzer Ebb",
+   "auteur": "Bitwig",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.muzines.co.uk/articles/front-242/12768",
+   "titre": "Front 242",
+   "auteur": "Phaze 1, archives mu:zines",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.muzines.co.uk/articles/front-line/93",
+   "titre": "Front Line (Front 242)",
+   "auteur": "archives mu:zines, 1989",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.gearnews.com/front-242-most-used-synths-drum-machines-and-sounds",
+   "titre": "Front 242: most used synths, drum machines and sounds",
+   "auteur": "Gearnews",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://daily.redbullmusicacademy.com/2017/07/front-242-interview/",
+   "titre": "Punish Your Machine: Front 242's Mental Electronics",
+   "auteur": "Red Bull Music Academy Daily",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://redbullmusicacademy.com/lectures/daf-lecture",
+   "titre": "DAF lecture",
+   "auteur": "Red Bull Music Academy, Hanna Bächer",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://landolt-c.com/?p=10639",
+   "titre": "DAF, Alles ist gut",
+   "auteur": "landolt-c",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Electronic_body_music",
+   "titre": "Electronic body music",
+   "auteur": "Wikipédia",
+   "type": "article",
+   "langue": "en",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://onlytechno.net/interviews/interview-terence-fixmer/",
+   "titre": "Interview: Terence Fixmer",
+   "auteur": "Only Techno",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://technomotz.wixsite.com/motz/single-post/2019/06/14/motz-terence-fixmer-interview",
+   "titre": "'Everything is cyclic', Terence Fixmer Interview",
+   "auteur": "MOTZ",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.side-line.com/fixmer-invasion-ep-bite/",
+   "titre": "Fixmer, Invasion (EP, Bite)",
+   "auteur": "Side-Line",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://daily.bandcamp.com/2017/07/20/new-ebm-list",
+   "titre": "13 Striking Contemporary EBM Releases",
+   "auteur": "Andi Harriman, Bandcamp Daily",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/tutorials/warehouse-rolling-techno-bass/",
+   "titre": "Warehouse rolling techno bass",
+   "auteur": "Attack Magazine",
+   "type": "article",
+   "langue": "en",
+   "acces": "resume"
+  },
+  {
+   "url": "https://www.myloops.net/creating-hard-techno-kicks",
+   "titre": "How to Build a Hard Techno Kick From Scratch",
+   "auteur": "Myloops",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://futureproofmusicschool.com/blog/making-hard-techno-a-path-to-unique-sound-design",
+   "titre": "How to Make Hard Techno: Kick Design, Rumble, and Club Mixing",
+   "auteur": "John von Seggern, Futureproof Music School",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://we-tweak.com/hard-techno-kick-tutorial-2026/",
+   "titre": "Hard techno Kick Tutorial 2026",
+   "auteur": "We-Tweak",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://theproducerschool.com/blogs/featured-blogs/how-to-create-hard-techno-a-step-by-step-guide",
+   "titre": "How to Create Hard Techno: A Step-by-Step Guide",
+   "auteur": "Niek, The Producer School",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://blog.minimal.audio/beat-breakdown-hard-techno-tutorial/",
+   "titre": "Beat Breakdown: hard techno",
+   "auteur": "Minimal Audio",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://mrflicktechno.com/blogs/hard-as-nails/making-hard-dark-industrial-rolling-techno",
+   "titre": "Making Hard Dark Industrial Rolling Techno",
+   "auteur": "Mr. Flick",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://maximschunk.com/news/how-to-make-hardtekk-guide",
+   "titre": "How to Make Hardtekk: Kick, Tempo and Arrangement",
+   "auteur": "Maxim Schunk",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://genre-ai.app/genre/hard-techno",
+   "titre": "Hard Techno: History, Sound & Key Artists",
+   "auteur": "Genre AI",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.beatportal.com/articles/783088-step-by-step-guide-to-producing-techno-peak-time-driving-in-the-style-of-layton-giordani-eli-brown-and-adam-beyer",
+   "titre": "Step-by-Step Guide to Producing Peak Time Techno",
+   "auteur": "donsergioalonso, Beatportal",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.edmprod.com/how-to-make-techno/",
+   "titre": "How to Make Techno",
+   "auteur": "Aden Russell, EDMProd",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/tuition/tech/umeks-guide-to-breakdowns-510309",
+   "titre": "UMEK's guide to breakdowns",
+   "auteur": "UMEK, MusicRadar",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/how-to/how-to-create-the-ultimate-snare-roll-build-up",
+   "titre": "How to create the ultimate snare roll build-up",
+   "auteur": "MusicRadar",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/tutorials/10-snare-rolls-for-the-drop/",
+   "titre": "10 snare rolls for the drop",
+   "auteur": "Attack Magazine",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/beat-dissected/dark-techno-rumble/",
+   "titre": "Beat Dissected: Dark Techno Rumble",
+   "auteur": "Attack Magazine",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://musicradar.com/how-to/rumbling-techno-kick",
+   "titre": "Create a rumbling techno kick in 10 easy steps",
+   "auteur": "MusicRadar",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/tutorials/processing-berghain-kicks-with-multiband-distortion/",
+   "titre": "Processing Berghain kicks with multiband distortion",
+   "auteur": "Attack Magazine",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://mixmag.net/feature/20-best-techno-tracks-2011-2019",
+   "titre": "20 of the best techno tracks released this decade",
+   "auteur": "Mixmag",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.technoairlines.com/blog/best-techno-songs",
+   "titre": "Best Techno Songs of All Time: 30 Tracks",
+   "auteur": "Techno Airlines",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  }
+ ],
+ "conseils": [
+  {
+   "niches": [
+    "neoRave"
+   ],
+   "axe": "basse",
+   "conseil": "Placer une basse inversée distordue sur chaque contretemps et la faire jouer contre le kick, jamais avec lui.",
+   "parametres": {
+    "position": "croche entre deux kicks"
+   },
+   "pourquoi": "C’est le trait que la source retient pour séparer le neo-rave de la hard techno et de son rumble continu.",
+   "tripudium": "bass \"[~ 0]*4\" dist .35 cut 420",
+   "sources": [
+    "https://underowl.net/en/genre/neo-rave"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "neoRave"
+   ],
+   "axe": "basse",
+   "conseil": "Construire la basse inversée avec une attaque lente, presque sans tenue.",
+   "parametres": {
+    "onde": "scie",
+    "attaque": "100-150 ms",
+    "decay": "50 ms",
+    "sustain": "0",
+    "passe_bas": "200-400 Hz",
+    "passe_haut": "30 Hz"
+   },
+   "pourquoi": "Le son gonfle vers le kick suivant au lieu de frapper. Valeurs données pour le hardstyle à 150 BPM, source directe de ce geste.",
+   "sources": [
+    "https://beatkey.pages.dev/how-to-make-hardstyle-music"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "neoRave"
+   ],
+   "axe": "basse",
+   "conseil": "Pour une basse hard house, descendre une scie de deux octaves et fermer son filtre plus vite que son volume.",
+   "parametres": {
+    "octave": "-2",
+    "filtre": "passe-bas 24 dB avec drive",
+    "distorsion": "environ 15 %"
+   },
+   "pourquoi": "L’enveloppe de filtre plus courte donne le rebond sans raccourcir la note.",
+   "tripudium": "bass \"[~ 0]*4\" cut 600 decay .16 dist .15",
+   "sources": [
+    "https://theproducerschool.com/blogs/music-production/best-hard-house-trance-serum-presets-2025-complete-guide"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "neoRave"
+   ],
+   "axe": "basse",
+   "conseil": "Écrire une basse d’une seule hauteur sur chaque croche de contretemps, sans chorus ni écho.",
+   "parametres": {
+    "bpm": "150",
+    "note": "sol dièse",
+    "effets": "compression seule"
+   },
+   "pourquoi": "La basse reste un moteur rythmique et laisse l’harmonie aux voix aiguës.",
+   "exemple": "Dans le style de Funk Tribu",
+   "tripudium": "bass \"[~ 0]*4\" decay .14",
+   "sources": [
+    "https://theproducerschool.com/blogs/featured-blogs/master-fun-tribus-hypnotic-techno-style-essential-production-techniques"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "neoRave"
+   ],
+   "axe": "rythme",
+   "conseil": "Rester entre 140 et 155 BPM quand le morceau penche vers la trance ou la hard house.",
+   "parametres": {
+    "bpm": "140-155"
+   },
+   "pourquoi": "Fourchette de Melodigging, plus lente que celle d’autres sources.",
+   "tripudium": "bpm 146",
+   "sources": [
+    "https://www.melodigging.com/genre/neo-rave"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "neoRave"
+   ],
+   "axe": "rythme",
+   "conseil": "Monter jusqu’à 170 BPM quand la basse inversée mène et que le morceau regarde vers le hardcore.",
+   "parametres": {
+    "bpm": "140-170"
+   },
+   "pourquoi": "UnderOwl donne un plafond plus haut que Melodigging. Les deux fourchettes coexistent.",
+   "sources": [
+    "https://underowl.net/en/genre/neo-rave"
+   ],
+   "nature": "avis",
+   "controle": "Tempo non retrouvé dans le texte brut de la page."
+  },
+  {
+   "niches": [
+    "neoRave"
+   ],
+   "axe": "synthese",
+   "conseil": "Empiler trois oscillateurs en scie modulée par largeur d’impulsion, les deux premiers désaccordés en sens contraire et le troisième une octave plus bas.",
+   "parametres": {
+    "desaccord": "40 cents de part et d’autre",
+    "oscillateur_3": "-12 demi-tons",
+    "unisson": "3 voix, jeu mono"
+   },
+   "pourquoi": "Le battement large et l’octave basse font le corps du hoover.",
+   "tripudium": "lead \"0 ~ ~ 3 ~ ~ 5 ~\" hoover .85 width .8",
+   "sources": [
+    "https://musicradar.com/how-to/how-to-create-a-classic-90s-hoover-sound"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "neoRave"
+   ],
+   "axe": "synthese",
+   "conseil": "Faire glisser la hauteur du hoover avec une enveloppe commune à tous les oscillateurs.",
+   "parametres": {
+    "profondeur": "8 demi-tons"
+   },
+   "pourquoi": "Le mouvement de hauteur au début et à la fin de la note fait reconnaître le son.",
+   "sources": [
+    "https://musicradar.com/how-to/how-to-create-a-classic-90s-hoover-sound"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "neoRave"
+   ],
+   "axe": "synthese",
+   "conseil": "Donner au hoover une montée, un sommet puis une chute de hauteur plus lente, avec une largeur d’impulsion modulée rapidement.",
+   "parametres": {
+    "L1": "90",
+    "L2": "127",
+    "L3": "environ 100",
+    "temps_T1_T4": "environ 50 sur 127",
+    "plage": "une octave",
+    "vitesse_PWM": "environ 100 sur 127"
+   },
+   "pourquoi": "Quatre segments imitent mieux l’Alpha Juno qu’une simple chute.",
+   "sources": [
+    "https://www.musicradar.com/how-to/how-to-design-a-dominator-style-hoover-sound-with-audiorealisms-redominator"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "neoRave"
+   ],
+   "axe": "synthese",
+   "conseil": "Passer le hoover dans un chorus épais avant toute autre couche.",
+   "parametres": {
+    "chorus": "vitesse environ 60 sur 127"
+   },
+   "pourquoi": "Le concepteur de ReDominator rappelle que le chorus intégré de l’Alpha Juno servait sur la plupart des hoovers.",
+   "sources": [
+    "https://www.musicradar.com/how-to/how-to-design-a-dominator-style-hoover-sound-with-audiorealisms-redominator",
+    "https://en.wikipedia.org/wiki/Hoover_sound"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "neoRave"
+   ],
+   "axe": "harmonie",
+   "conseil": "Plaquer un accord mineur septième à forme fixe et le déplacer avec une seule note.",
+   "parametres": {
+    "accord": "mineur 7",
+    "oscillateur_2": "+12 demi-tons, +10 cents"
+   },
+   "pourquoi": "Le parallélisme strict rappelle l’accord échantillonné des années 1990.",
+   "tripudium": "stab \"[0,2,4,6] ~ ~ [0,2,4,6] ~ ~ [2,4,6,8] ~\" decay .18 room .3",
+   "sources": [
+    "https://musicradar.com/how-to/rave-chord-stab"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "neoRave"
+   ],
+   "axe": "synthese",
+   "conseil": "Ouvrir brièvement le filtre de l’accord rave à chaque attaque.",
+   "parametres": {
+    "filtre": "passe-bas 12 dB, 150 Hz",
+    "enveloppe": "attaque 0, decay court, modulation 60 %"
+   },
+   "pourquoi": "L’attaque brille puis l’accord se referme, ce qui libère la place du kick.",
+   "sources": [
+    "https://musicradar.com/how-to/rave-chord-stab"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "neoRave"
+   ],
+   "axe": "texture",
+   "conseil": "Rendre l’accord avec sa réverbération, puis rejouer ce rendu comme un échantillon légèrement dégradé.",
+   "parametres": {
+    "traitement": "réduction de bits discrète, coupe des graves et des aigus"
+   },
+   "pourquoi": "La queue transposée avec l’accord signe le son des vieux échantillonneurs.",
+   "sources": [
+    "https://musicradar.com/how-to/rave-chord-stab"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "neoRave"
+   ],
+   "axe": "harmonie",
+   "conseil": "Écrire un pas de deux scies séparées d’une quinte juste et laisser la longueur des notes faire le rythme.",
+   "parametres": {
+    "intervalle": "+7 demi-tons",
+    "derive": "LFO 0,9 Hz sur l’accord fin"
+   },
+   "pourquoi": "La quinte reste forte sous distorsion et la dérive évite un son figé.",
+   "tripudium": "stab \"[0,4] ~ [0,4] [0,4] ~ [0,4] ~ ~\" decay .12 dist .2",
+   "sources": [
+    "https://theproducerschool.com/blogs/music-production/best-hard-house-trance-serum-presets-2025-complete-guide"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "neoRave"
+   ],
+   "axe": "texture",
+   "conseil": "Hacher une nappe de scies avec une porte rythmique sur le volume.",
+   "parametres": {
+    "attaque": "1 s",
+    "relachement": "environ 200 ms",
+    "unisson": "12 et 6 voix"
+   },
+   "pourquoi": "La nappe devient une percussion harmonique dans le break.",
+   "tripudium": "pad \"[0,2,4]*16\" decay .08 attack .005 room .35",
+   "sources": [
+    "https://theproducerschool.com/blogs/music-production/best-hard-house-trance-serum-presets-2025-complete-guide"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "neoRave"
+   ],
+   "axe": "arrangement",
+   "conseil": "Entrer dans l’ordre batterie et basse, cloche et acid, montée, puis thème. Garder la porte trance pour la seconde moitié du retour.",
+   "parametres": {
+    "ordre": "batterie-basse, cloche-acid, thème noyé, retour 1, cloche, retour 2 avec porte trance"
+   },
+   "pourquoi": "Retenir le thème jusqu’au retour rend l’arrivée franche, et la seconde phrase a encore une couche à offrir.",
+   "sources": [
+    "https://theproducerschool.com/blogs/featured-blogs/master-fun-tribus-hypnotic-techno-style-essential-production-techniques"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "neoRave"
+   ],
+   "axe": "melodie",
+   "conseil": "Écrire un crochet de quelques notes, doublé à l’octave, sur une progression mineure simple et lumineuse.",
+   "parametres": {
+    "mode": "mineur",
+    "registre": "octaves"
+   },
+   "pourquoi": "La source décrit un mineur euphorique, pas sombre. C’est la différence avec la hard techno.",
+   "tripudium": "lead \"0 ~ 2 4 ~ 2 5 4\" hoover .4 width .8 room .25",
+   "sources": [
+    "https://www.melodigging.com/genre/neo-rave"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "neoRave"
+   ],
+   "axe": "mixage",
+   "conseil": "Comprimer la réverbération du synthé trance par le synthé lui-même, puis l’ensemble par le kick.",
+   "parametres": {
+    "compresseur_1": "ratio 4,34, attaque 0,01 ms, retour environ 60 ms, seuil -40 dB",
+    "compresseur_2": "ratio environ 4:1, attaque 0,01 ms, retour 13,6 ms",
+    "reverberation": "pré-délai 22 ms, durée 2,5 s"
+   },
+   "pourquoi": "La queue remplit les trous de la mélodie sans voiler ses attaques.",
+   "sources": [
+    "https://musicradar.com/how-to/rave-techno-track-ableton-live"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "neoRave"
+   ],
+   "axe": "voix",
+   "conseil": "Accélérer et hausser une voix pour qu’elle semble courir après le rythme.",
+   "pourquoi": "Mixmag relève ce traitement sur l’EP de DJ Heartstring. Il apporte la mélancolie que le tempo seul n’a pas.",
+   "exemple": "DJ Heartstring, You Are The Sun, I Am The Sky",
+   "sources": [
+    "https://mixmag.net/feature/dj-heartstring-interview-cover-feature-berlin-trance-techno-dance-music"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "neoRave"
+   ],
+   "axe": "methode",
+   "conseil": "Attendre un élément porteur avant d’arranger : une progression, une boucle de batterie ou un simple tintement.",
+   "pourquoi": "DJ Heartstring construit autour de cette trouvaille et suit l’émotion du premier échantillon ou de la première mélodie.",
+   "sources": [
+    "https://mixmag.net/feature/dj-heartstring-interview-cover-feature-berlin-trance-techno-dance-music"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "neoRave"
+   ],
+   "axe": "arrangement",
+   "conseil": "Raccourcir l’élan. Viser des phrases brillantes de durée pop au lieu d’un groove qui se construit longtemps.",
+   "pourquoi": "Marlon Hoffstadt décrit ce glissement vers des morceaux plus rapides et plus directs.",
+   "sources": [
+    "https://mixmag.net/feature/marlon-hoffstadt-dj-daddy-trance-cover-feature-interview-berlin"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "neoRave"
+   ],
+   "axe": "percussion",
+   "conseil": "Faire rouler un charley fermé en doubles croches avec des vélocités variées et poser une cloche sur le rythme du clap.",
+   "parametres": {
+    "bpm": "150",
+    "charley": "1/16"
+   },
+   "pourquoi": "Le roulement porte la vitesse, la cloche apporte la couleur rave.",
+   "tripudium": "hat \"x*16\" gain \"[.45 .2 .32 .2]*4\" decay .04",
+   "sources": [
+    "https://theproducerschool.com/blogs/featured-blogs/master-fun-tribus-hypnotic-techno-style-essential-production-techniques"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "schranz"
+   ],
+   "axe": "kick",
+   "conseil": "Creuser la basse et la traîne avec une enveloppe de volume dessinée, pas avec un compresseur externe.",
+   "pourquoi": "Le souffle grave entre les kicks fait le schranz selon l’auteur. Une enveloppe dessinée le rend identique à chaque temps.",
+   "tripudium": "duck .7",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?p=7124765"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "schranz"
+   ],
+   "axe": "texture",
+   "conseil": "Remplacer la réverbération de la traîne par du bruit blanc filtré, rejoué sur chaque kick.",
+   "pourquoi": "Le bruit donne la même masse avec une coupure nette et un grave plus serré.",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?p=7124765"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "schranz"
+   ],
+   "axe": "kick",
+   "conseil": "Superposer au kick une copie de lui-même distordue et filtrée dans le grave, puis pousser le tout dans un limiteur.",
+   "pourquoi": "Les deux couches partagent la même enveloppe et restent en phase.",
+   "tripudium": "kick \"x*4\" punch .8 dist .5 decay .34",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?p=7124765"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "schranz"
+   ],
+   "axe": "percussion",
+   "conseil": "Programmer l’open hat sur chaque contretemps et un fermé plus serré autour.",
+   "parametres": {
+    "ouvert": "--x---x---x---x-",
+    "ferme": "x---xx---xx---xx---x (motif du forum)"
+   },
+   "pourquoi": "Le contretemps stable tient la boucle pendant que le charley fermé déborde du temps.",
+   "tripudium": "open \"[~ x]*4\" decay .12 dist .3",
+   "sources": [
+    "http://partyflock.nl/topic/1121830:Schranz-Percussion"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "schranz"
+   ],
+   "axe": "kick",
+   "conseil": "Ajouter un second kick plus discret entre les temps pour obtenir le galop.",
+   "parametres": {
+    "motif": "x-xx-x-xx-x-xx-x-xx",
+    "velocite": "une frappe sur deux plus faible"
+   },
+   "pourquoi": "Le galop naît des vélocités alternées. Sans elles, la couche devient un roulement.",
+   "tripudium": "tom \"[x ~ x x]*4\" gain \"[.5 0 .25 .4]*4\" dist .45 decay .07",
+   "sources": [
+    "http://partyflock.nl/topic/1121830:Schranz-Percussion"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "schranz"
+   ],
+   "axe": "kick",
+   "conseil": "Accorder les couches de kick sur trois zones séparées.",
+   "parametres": {
+    "kick_1": "environ 60 Hz",
+    "kick_2": "environ 90 Hz",
+    "kick_3": "environ 120 Hz"
+   },
+   "pourquoi": "Chaque couche garde sa place avant la saturation commune.",
+   "sources": [
+    "http://partyflock.nl/topic/1121830:Schranz-Percussion"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "schranz"
+   ],
+   "axe": "groove",
+   "conseil": "Avancer légèrement la basse et quelques charleys par rapport à la grille.",
+   "parametres": {
+    "avance": "3 à 10 ms"
+   },
+   "pourquoi": "Le forum l’emploie pour donner une sensation de poussée sans accélérer.",
+   "sources": [
+    "http://partyflock.nl/topic/1121830:Schranz-Percussion"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "schranz"
+   ],
+   "axe": "basse",
+   "conseil": "Ne laisser presque rien sur le kick et construire la basse en quatre pas, puis la copier avec une petite différence.",
+   "parametres": {
+    "boucle": "4 pas puis 8 pas",
+    "position": "premier pas libre"
+   },
+   "pourquoi": "La boucle d’un temps révèle tout de suite si la basse gêne le kick.",
+   "tripudium": "bass \"[~ 0 0 0]*4\" decay .08 dist .4 cut 300",
+   "sources": [
+    "http://partyflock.nl/topic/1121830:Schranz-Percussion"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "schranz"
+   ],
+   "axe": "basse",
+   "conseil": "Filtrer le grave du son de basse distordu et laisser le sub au kick.",
+   "parametres": {
+    "passe_haut": "jusqu’à environ 150 Hz"
+   },
+   "pourquoi": "La basse devient une matière de bas-médium et le bas du spectre reste lisible.",
+   "sources": [
+    "http://partyflock.nl/topic/1121830:Schranz-Percussion"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "schranz"
+   ],
+   "axe": "mixage",
+   "conseil": "Distordre une couche de percussions désordonnée, puis la faire pomper fortement par le kick.",
+   "parametres": {
+    "compression_kick": "ratio environ 4:1, attaque et retour les plus rapides"
+   },
+   "pourquoi": "La compression remet en ordre une masse qui serait confuse sans respiration.",
+   "sources": [
+    "http://partyflock.nl/topic/1121830:Schranz-Percussion"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "schranz"
+   ],
+   "axe": "arrangement",
+   "conseil": "Laisser seize mesures de rythme mixable au début et placer le break au milieu du morceau.",
+   "parametres": {
+    "intro": "16 mesures",
+    "break": "milieu"
+   },
+   "pourquoi": "Le morceau est pensé comme un outil de DJ.",
+   "exemple": "Johannes Heil, Paranoid Dancer",
+   "sources": [
+    "https://usb.unitedsb.de/topic/16477-schranz-howto/"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "schranz"
+   ],
+   "axe": "harmonie",
+   "conseil": "Se passer de nappes et de mélodie traditionnelle.",
+   "pourquoi": "Le guide allemand définit le style par la percussion. Les exceptions existent mais restent des exceptions.",
+   "sources": [
+    "https://usb.unitedsb.de/topic/16477-schranz-howto/"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "schranz"
+   ],
+   "axe": "voix",
+   "conseil": "Pour la branche émotionnelle actuelle, poser une voix allemande courte et la laisser seule dans un break plus calme.",
+   "pourquoi": "Cette branche contredit l’interdit ancien de toute mélodie. Cloudy et Klangkuenstler en sont les noms cités.",
+   "exemple": "RYX, Alles Brennt (Nachtigaller Remix)",
+   "sources": [
+    "https://deeptechmagazine.com/features/schranz-techno-under-steroids/",
+    "https://www.melodigging.com/genre/schranz-3770"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "schranz"
+   ],
+   "axe": "rythme",
+   "conseil": "Choisir le tempo selon la matière. La vitesse ne fait pas le schranz.",
+   "parametres": {
+    "bpm": "140-160"
+   },
+   "pourquoi": "Liebing rappelle des morceaux très lents qui portaient déjà ce son raclé et saturé.",
+   "sources": [
+    "https://deeptechmagazine.com/features/schranz-techno-under-steroids/"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "schranz"
+   ],
+   "axe": "mixage",
+   "conseil": "Garder le kick et le mixage final propres même si les boucles sont sales.",
+   "pourquoi": "Le guide allemand rejette les morceaux écrêtés en sortie. Cela contredit le conseil KVR de pousser fort le limiteur.",
+   "sources": [
+    "https://usb.unitedsb.de/topic/16477-schranz-howto/"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "schranz"
+   ],
+   "axe": "arrangement",
+   "conseil": "Faire évoluer une boucle continue par petites automations de filtre et d’effet, en retirant et rendant des couches.",
+   "parametres": {
+    "bpm": "environ 150"
+   },
+   "pourquoi": "Le mouvement vient de la percussion et des filtres, la boucle reste reconnaissable.",
+   "tripudium": "tom \"{x ~ x x ~ x}%16\" dist .45 decay .07 cut 900..4200/32:tri",
+   "sources": [
+    "https://www.melodigging.com/genre/schranz-3770"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "schranz"
+   ],
+   "axe": "methode",
+   "conseil": "Décider d’abord du degré de saleté, puis de l’harmonie s’il reste de la place.",
+   "pourquoi": "Liebing résume sa démarche par l’élan plutôt que l’harmonie, avec distorsion, saturation et compression comme outils principaux.",
+   "sources": [
+    "https://groove.de/2026/03/26/chris-liebing-ueber-sein-neues-album-evolver-ich-bin-da-schon-ziemlich-fanatisch-rangegangen/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "gabberTek"
+   ],
+   "axe": "kick",
+   "conseil": "Partir d’un 909 et pousser son niveau très loin au-delà de l’écrêtage.",
+   "parametres": {
+    "depassement": "+40 dB comme point de départ"
+   },
+   "pourquoi": "Le gabber vient de la surcharge. Une distorsion légère n’atteint pas le carré.",
+   "tripudium": "kick \"x*4\" punch .95 dist .9 decay .34",
+   "sources": [
+    "https://thehardcoreoverdogs.blogspot.com/2024/08/production-tutorial-how-to-create-90s.html"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "gabberTek"
+   ],
+   "axe": "kick",
+   "conseil": "Choisir un 909 à decay long avant de saturer.",
+   "parametres": {
+    "gain": "+12,04 dB dans l’éditeur, puis à l’oreille"
+   },
+   "pourquoi": "La saturation remonte la fin du son. Un kick court ne laisse rien à transformer en note.",
+   "sources": [
+    "https://forum.renoise.com/t/old-school-gabber-kicks-production-method/43338"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "gabberTek"
+   ],
+   "axe": "kick",
+   "conseil": "Intercaler un égaliseur entre deux étages de distorsion.",
+   "parametres": {
+    "egalisation": "creuser les médiums, renforcer le grave",
+    "ordre": "surcharge, EQ, effets, surcharge"
+   },
+   "pourquoi": "Le second étage réagit à la courbe choisie et donne un autre grain.",
+   "sources": [
+    "https://thehardcoreoverdogs.blogspot.com/2024/08/production-tutorial-how-to-create-90s.html"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "gabberTek"
+   ],
+   "axe": "kick",
+   "conseil": "Retirer la boue avant la saturation et remonter la fondamentale après.",
+   "parametres": {
+    "coupes": "120-250 Hz et 400-500 Hz"
+   },
+   "pourquoi": "La distorsion amplifie les bas-médiums et mange le poids.",
+   "sources": [
+    "https://www.musicradar.com/how-to/tips-for-processing-roland-tr-909-drum-sounds"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "gabberTek"
+   ],
+   "axe": "basse",
+   "conseil": "Confier la basse au kick et n’ajouter qu’un sub tenu ou doublé à l’octave si nécessaire.",
+   "pourquoi": "Une ligne de basse indépendante affaiblit l’élément qui porte le style.",
+   "tripudium": "kick \"x*4\" tune \"<0 0 3 -2>\" dist .9 decay .36",
+   "sources": [
+    "https://www.melodigging.com/genre/gabber"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "gabberTek"
+   ],
+   "axe": "rythme",
+   "conseil": "Pour un jeu moderne et droit, viser 170 à 190 BPM sans swing.",
+   "parametres": {
+    "bpm": "170-190+",
+    "swing": "0"
+   },
+   "pourquoi": "L’élan vient de la régularité totale.",
+   "tripudium": "swing 0",
+   "sources": [
+    "https://www.melodigging.com/genre/gabber"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "gabberTek"
+   ],
+   "axe": "rythme",
+   "conseil": "Pour une couleur ancienne, descendre jusqu’à 140 BPM.",
+   "parametres": {
+    "bpm": "140-190"
+   },
+   "pourquoi": "Wikipédia donne une fourchette bien plus large que les guides actuels. Les premiers disques sont plus lents.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Gabber"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "gabberTek"
+   ],
+   "axe": "synthese",
+   "conseil": "Écrire des riffs de hoover courts et percussifs, d’une à quatre mesures, en mineur.",
+   "parametres": {
+    "longueur": "1-4 mesures"
+   },
+   "pourquoi": "Le riff doit rester lisible derrière un kick qui occupe presque tout le spectre.",
+   "tripudium": "lead \"0 ~ 0 3 ~ 0 ~ -1\" hoover 1 decay .14",
+   "sources": [
+    "https://www.melodigging.com/genre/gabber"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "gabberTek"
+   ],
+   "axe": "synthese",
+   "conseil": "Utiliser le hoover en mono avec un portamento bref.",
+   "parametres": {
+    "glissando": "environ 0,1 s",
+    "resonance": "assez basse"
+   },
+   "pourquoi": "Le glissé relie les notes sans ralentir le riff.",
+   "sources": [
+    "https://musicradar.com/tuition/tech/24-happy-hardcore-tips-33701"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "gabberTek"
+   ],
+   "axe": "synthese",
+   "conseil": "Creuser une encoche étroite dans le hoover pour le rendre plus méchant, puis ajouter une sinusoïde sous lui si le grave est libre.",
+   "parametres": {
+    "Q": "élevé"
+   },
+   "pourquoi": "L’encoche crée un creux audible dans une matière trop dense.",
+   "sources": [
+    "https://musicradar.com/tuition/tech/24-happy-hardcore-tips-33701"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "gabberTek"
+   ],
+   "axe": "transition",
+   "conseil": "Doubler les frappes de kick dans la relance et faire balayer un passe-haut pendant ce temps.",
+   "pourquoi": "Le grave disparaît puis revient sur le premier temps. Le geste est donné précisément pour les kicks gabber.",
+   "tripudium": "kick \"x*4\" every 8 ply dist .9",
+   "sources": [
+    "https://musicradar.com/tuition/tech/24-happy-hardcore-tips-33701"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "gabberTek"
+   ],
+   "axe": "arrangement",
+   "conseil": "Alterner blocs de kick seul et blocs complets, par phrases de 16 ou 32 mesures, avec des breaks courts.",
+   "parametres": {
+    "phrases": "16 ou 32 mesures"
+   },
+   "pourquoi": "Le kick nu redonne de la force au retour des synthés.",
+   "tripudium": "form \"<A!16 B!16>\"",
+   "sources": [
+    "https://www.melodigging.com/genre/gabber"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "gabberTek"
+   ],
+   "axe": "percussion",
+   "conseil": "Tenir la percussion à trois rôles droits : charley ouvert sur le contretemps, clap sur 2 et 4, cymbale inversée aux changements.",
+   "parametres": {
+    "swing": "nul ou presque"
+   },
+   "pourquoi": "Le kick occupe déjà le grave et le médium. La percussion marque seulement la grille et les reprises.",
+   "tripudium": "open \"[~ x]*4\" decay .1 gain .5",
+   "sources": [
+    "https://www.melodigging.com/genre/gabber"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "gabberTek"
+   ],
+   "axe": "texture",
+   "conseil": "Balayer le hoover avec un égaliseur médium semi-paramétrique au lieu d’un filtre de synthé.",
+   "pourquoi": "Un membre de Synthforum dit avoir vu Ruffneck le faire sur un son d’Alpha Juno. Le témoignage n’a pas été vérifié.",
+   "sources": [
+    "https://www.synthforum.nl/threads/161147/"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "gabberTek"
+   ],
+   "axe": "kick",
+   "conseil": "Sur une console, augmenter le gain d’entrée avant d’ajouter une pédale.",
+   "parametres": {
+    "exemples": "Mackie, Behringer, Soundcraft ; ProCo Rat en autre voie"
+   },
+   "pourquoi": "Plusieurs membres attribuent l’épaisseur à la surcharge du préampli. Elstak aurait découvert le geste par hasard, selon un souvenir indirect.",
+   "sources": [
+    "https://www.synthforum.nl/threads/161147/"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "hardTek"
+   ],
+   "axe": "kick",
+   "conseil": "Donner à chaque couche de kick une bande et un traitement différents.",
+   "parametres": {
+    "sub": "40-80 Hz",
+    "punch": "100-250 Hz",
+    "medium_distordu": "300 Hz-2 kHz",
+    "clic": "2-8 kHz"
+   },
+   "pourquoi": "Le sub reste propre pendant que le médium encaisse la distorsion.",
+   "sources": [
+    "https://www.myloops.net/creating-hard-techno-kicks"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hardTek"
+   ],
+   "axe": "kick",
+   "conseil": "Faire tomber la hauteur du sub très vite, puis laisser une traîne longue.",
+   "parametres": {
+    "depart": "2 à 3 octaves au-dessus",
+    "chute": "20-40 ms",
+    "amplitude": "300-700 ms"
+   },
+   "pourquoi": "À 150 BPM un temps dure 400 ms. Les valeurs hautes demandent donc une coupure avant le kick suivant.",
+   "tripudium": "kick \"x*4\" punch .9 dist .6 decay .38",
+   "sources": [
+    "https://www.myloops.net/creating-hard-techno-kicks"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hardTek"
+   ],
+   "axe": "kick",
+   "conseil": "Enchaîner deux distorsions différentes avec un passe-haut avant et une bosse médium entre les deux.",
+   "parametres": {
+    "passe_haut": "150 Hz",
+    "bosse": "+3 à +6 dB de 800 Hz à 1,5 kHz",
+    "passe_bas": "3-4 kHz",
+    "niveau": "6-10 dB sous le médium propre"
+   },
+   "pourquoi": "L’égalisation intermédiaire choisit ce qui crie au second étage.",
+   "sources": [
+    "https://www.myloops.net/creating-hard-techno-kicks"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hardTek"
+   ],
+   "axe": "mixage",
+   "conseil": "Réaccorder le kick après saturation.",
+   "parametres": {
+    "derive": "un quart de ton ou plus",
+    "notes": "fa, sol ou la graves"
+   },
+   "pourquoi": "La saturation déplace la hauteur perçue. Un kick juste avant traitement peut sonner faux après.",
+   "sources": [
+    "https://www.myloops.net/creating-hard-techno-kicks"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hardTek"
+   ],
+   "axe": "basse",
+   "conseil": "Fabriquer le rumble sur un retour parallèle : réverbération, distorsion, égaliseur, puis pompage.",
+   "parametres": {
+    "reverberation": "3-5 s, 100 % traitée",
+    "passe_haut": "30 Hz",
+    "coupe_haute": "150-200 Hz"
+   },
+   "pourquoi": "Le kick sec garde son attaque.",
+   "tripudium": "bass \"0*4\" rumble .9 dist .4 cut 180",
+   "sources": [
+    "https://futureproofmusicschool.com/blog/making-hard-techno-a-path-to-unique-sound-design"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hardTek"
+   ],
+   "axe": "mixage",
+   "conseil": "Régler la respiration du rumble pour qu’elle se termine avant le kick suivant.",
+   "parametres": {
+    "retour": "80-150 ms",
+    "zone_a_surveiller": "100-150 Hz"
+   },
+   "pourquoi": "Un retour trop long colle les temps et fait disparaître le grave.",
+   "tripudium": "duck .62",
+   "sources": [
+    "https://we-tweak.com/hard-techno-kick-tutorial-2026/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hardTek"
+   ],
+   "axe": "arrangement",
+   "conseil": "Réserver le kick complet aux sections fortes et utiliser une version sans médium distordu aux extrémités.",
+   "parametres": {
+    "intro_outro": "16 premières et dernières mesures",
+    "pic": "32 mesures avec envoi de distorsion parallèle",
+    "ecretage": "environ 2 dB d’écart"
+   },
+   "pourquoi": "L’énergie monte par le timbre du kick sans changer son motif.",
+   "tripudium": "kick \"x*4\" dist \"<.35!16 .6!16 .75!32>\"",
+   "sources": [
+    "https://www.myloops.net/creating-hard-techno-kicks"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hardTek"
+   ],
+   "axe": "transition",
+   "conseil": "Écrire une fausse chute : impact, fragments du thème sans grave, crochet vocal bref, puis vrai retour.",
+   "pourquoi": "Le public identifie le thème avant de récupérer le kick. Le second impact paraît plus fort.",
+   "sources": [
+    "https://theproducerschool.com/blogs/featured-blogs/how-to-create-hard-techno-a-step-by-step-guide"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hardTek"
+   ],
+   "axe": "synthese",
+   "conseil": "Moduler une scie par du bruit pour obtenir un thème sale, puis le passer en filtre de bande et distorsion.",
+   "parametres": {
+    "unisson": "16 et 15 voix",
+    "FM_bruit": "environ 133 %",
+    "note": "fa dièse"
+   },
+   "pourquoi": "La modulation par bruit donne un cri instable que la seule saturation n’apporte pas.",
+   "tripudium": "lead \"0 ~ 0 ~ 1 ~ 0 ~\" hoover .55 dist .45 cut 3200",
+   "sources": [
+    "https://theproducerschool.com/blogs/featured-blogs/how-to-create-hard-techno-a-step-by-step-guide"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hardTek"
+   ],
+   "axe": "arrangement",
+   "conseil": "Développer sur la longueur avec des retours de 32 à 64 mesures.",
+   "parametres": {
+    "intro": "16-32",
+    "premiere_section": "32-64",
+    "break": "16-32",
+    "retour": "32-64",
+    "outro": "16-32",
+    "duree": "6-8 min"
+   },
+   "pourquoi": "Le format club laisse les couches se relayer.",
+   "tripudium": "form \"<A!16 B!32 C!16 D!32>\"",
+   "sources": [
+    "https://futureproofmusicschool.com/blog/making-hard-techno-a-path-to-unique-sound-design"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hardTek"
+   ],
+   "axe": "arrangement",
+   "conseil": "Pour l’impact actuel, réduire les montées et tomber brusquement dans le retour.",
+   "pourquoi": "Genre AI décrit des montées courtes et des chutes abruptes, à l’opposé du format de 6 à 8 minutes.",
+   "sources": [
+    "https://genre-ai.app/genre/hard-techno"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "hardTek"
+   ],
+   "axe": "rythme",
+   "conseil": "Rester entre 145 et 160 BPM, avec le centre festival vers 150 à 155.",
+   "parametres": {
+    "bpm": "145-160"
+   },
+   "pourquoi": "Au-delà, la source parle d’uptempo. En dessous, de techno industrielle.",
+   "tripudium": "bpm 152",
+   "sources": [
+    "https://futureproofmusicschool.com/blog/making-hard-techno-a-path-to-unique-sound-design"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "hardTek"
+   ],
+   "axe": "harmonie",
+   "conseil": "Automatiser une acid courte au lieu d’ajouter des notes.",
+   "parametres": {
+    "sequence": "8 ou 16 pas",
+    "filtre": "balayage sur 8-16 mesures",
+    "passe_haut": "environ 150 Hz"
+   },
+   "pourquoi": "Le grave reste au kick et la tension vient du timbre.",
+   "tripudium": "acid \"0 0 7 0 1 0 0 8\" cut 300..3000/16:up reso 14 hpf 150",
+   "sources": [
+    "https://futureproofmusicschool.com/blog/making-hard-techno-a-path-to-unique-sound-design"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hardTek"
+   ],
+   "axe": "groove",
+   "conseil": "Garder une rumeur continue sous les kicks. La couper net ferait glisser le morceau vers le hardtekk.",
+   "parametres": {
+    "kick_hardtekk": "environ 200 ms sur 375 ms à 160 BPM"
+   },
+   "pourquoi": "Le hardtekk allemand laisse un vide avant chaque temps et n’a pas de basse séparée. La hard techno garde ses longues traînes.",
+   "sources": [
+    "https://maximschunk.com/news/how-to-make-hardtekk-guide"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "hardTek"
+   ],
+   "axe": "mixage",
+   "conseil": "Faire plonger brièvement le sub avec le clic du kick.",
+   "parametres": {
+    "attaque": "0,01-0,1 ms",
+    "retour": "30-50 ms",
+    "ratio": "4:1",
+    "reduction": "3-5 dB"
+   },
+   "pourquoi": "Les 10 à 20 premières millisecondes reviennent au clic, donc l’attaque perce sans monter le niveau.",
+   "sources": [
+    "https://www.myloops.net/creating-hard-techno-kicks"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hardTek"
+   ],
+   "axe": "texture",
+   "conseil": "Répartir la saturation en petites doses sur plusieurs processeurs.",
+   "pourquoi": "Chaque étage ajoute une couleur et aucun n’écrase seul la dynamique.",
+   "sources": [
+    "https://blog.minimal.audio/beat-breakdown-hard-techno-tutorial/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hardTek"
+   ],
+   "axe": "melodie",
+   "conseil": "Faire entrer une ligne minimale filtrée, puis ouvrir la coupure au lieu de changer ses notes.",
+   "pourquoi": "Le thème existe déjà quand le retour arrive, il n’a plus qu’à s’ouvrir.",
+   "tripudium": "lead \"0 ~ ~ 1 ~ 0 ~ ~\" cut 400..4200/16:up dist .3",
+   "sources": [
+    "https://blog.minimal.audio/beat-breakdown-hard-techno-tutorial/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "peakTek"
+   ],
+   "axe": "rythme",
+   "conseil": "Utiliser 126 à 132 BPM pour la version grand public du style.",
+   "parametres": {
+    "bpm": "126-132",
+    "depart": "128"
+   },
+   "pourquoi": "La fourchette Beatportal vise le son de Layton Giordani, Eli Brown et Adam Beyer.",
+   "tripudium": "bpm 130",
+   "sources": [
+    "https://www.beatportal.com/articles/783088-step-by-step-guide-to-producing-techno-peak-time-driving-in-the-style-of-layton-giordani-eli-brown-and-adam-beyer"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "peakTek"
+   ],
+   "axe": "rythme",
+   "conseil": "Aller jusqu’à 135 BPM si le groove reste aéré.",
+   "parametres": {
+    "bpm": "120-135",
+    "exemple": "132"
+   },
+   "pourquoi": "EDMProd étend la zone vers le haut. Le réglage actuel de 136 se trouve juste au-dessus.",
+   "sources": [
+    "https://www.edmprod.com/how-to-make-techno/"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "peakTek"
+   ],
+   "axe": "transition",
+   "conseil": "Balayer la coupure basse de la ligne de basse pendant une petite rupture, puis la rendre d’un coup.",
+   "parametres": {
+    "passe_haut": "25 Hz vers 174 Hz, retour à 25 Hz sur le temps suivant"
+   },
+   "pourquoi": "Le premier temps semble plus fort sans augmentation de niveau.",
+   "tripudium": "bass \"[~ 0 0 0]*4\" hpf 25..174/4:up",
+   "sources": [
+    "https://www.musicradar.com/tuition/tech/umeks-guide-to-breakdowns-510309"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "peakTek"
+   ],
+   "axe": "arrangement",
+   "conseil": "Enlever un seul kick après 16 ou 32 mesures et faire entrer le nouveau son dans ce trou.",
+   "parametres": {
+    "periode": "16 ou 32 mesures"
+   },
+   "pourquoi": "Le manque attire l’attention sur la nouveauté.",
+   "tripudium": "kick \"<[x x x x]!15 [x x x ~]>\"",
+   "sources": [
+    "https://www.musicradar.com/tuition/tech/umeks-guide-to-breakdowns-510309"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "peakTek"
+   ],
+   "axe": "arrangement",
+   "conseil": "Annoncer la mélodie filtrée seize mesures avant de l’ouvrir.",
+   "parametres": {
+    "duree": "16 mesures"
+   },
+   "pourquoi": "Le thème est déjà familier au moment du break.",
+   "tripudium": "lead \"0 ~ ~ 2 ~ ~ 1 ~\" cut 350..3600/16:up",
+   "sources": [
+    "https://www.musicradar.com/tuition/tech/umeks-guide-to-breakdowns-510309"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "peakTek"
+   ],
+   "axe": "kick",
+   "conseil": "Commencer avec un kick plus court et plus faible, puis introduire le gros.",
+   "pourquoi": "La progression de puissance se joue au premier changement de phrase.",
+   "tripudium": "kick \"x*4\" punch \"<.5!16 .82!16>\" decay \"<.18!16 .34!16>\"",
+   "sources": [
+    "https://www.musicradar.com/tuition/tech/umeks-guide-to-breakdowns-510309"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "peakTek"
+   ],
+   "axe": "arrangement",
+   "conseil": "Construire par blocs et réserver les huit dernières mesures du break à la montée.",
+   "parametres": {
+    "intro": "16-32",
+    "break": "16-32",
+    "retour": "16-32",
+    "variation": "16-32",
+    "montee": "8 dernières mesures"
+   },
+   "pourquoi": "Deux retours encadrent un second break et le morceau reste mixable.",
+   "tripudium": "form \"<A!16 B!16 C!16 D!16>\"",
+   "sources": [
+    "https://www.edmprod.com/how-to-make-techno/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "peakTek"
+   ],
+   "axe": "transition",
+   "conseil": "Accélérer la subdivision de la caisse claire sans toucher au tempo.",
+   "parametres": {
+    "suite": "4 noires, 4 croches, 8 doubles croches"
+   },
+   "pourquoi": "L’oreille entend une accélération et la danse garde son appui.",
+   "tripudium": "snare \"<x*4 [x*2 x*2 x*4 x*4]>\" gain .5",
+   "sources": [
+    "https://www.attackmagazine.com/technique/tutorials/10-snare-rolls-for-the-drop/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "peakTek"
+   ],
+   "axe": "transition",
+   "conseil": "Arrêter le roulement avant la fin de la mesure et laisser le reste vide.",
+   "parametres": {
+    "arret": "position 2.4"
+   },
+   "pourquoi": "Le silence crée l’élan mieux qu’un dernier coup de volume.",
+   "tripudium": "snare \"[x*4 x*4 ~ ~]\" gain 0.1..0.7/1:up",
+   "sources": [
+    "https://www.attackmagazine.com/technique/tutorials/10-snare-rolls-for-the-drop/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "peakTek"
+   ],
+   "axe": "transition",
+   "conseil": "Monter la vélocité du roulement et allonger progressivement chaque frappe.",
+   "parametres": {
+    "velocite": "16 vers le maximum",
+    "decay": "666 ms vers le maximum",
+    "longueur": "8 mesures",
+    "fin": "quatre dernières frappes retirées"
+   },
+   "pourquoi": "Le roulement se change en souffle et laisse un espace pour une voix.",
+   "sources": [
+    "https://www.musicradar.com/how-to/how-to-create-the-ultimate-snare-roll-build-up"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "peakTek"
+   ],
+   "axe": "transition",
+   "conseil": "Réduire le pompage des pistes à l’approche du break, puis le rétablir juste avant le kick.",
+   "parametres": {
+    "ratio": "descente progressive vers 1:1"
+   },
+   "pourquoi": "Le mur sonore s’épaissit sans souffle ajouté. Perc le propose comme solution de rechange aux montées habituelles.",
+   "tripudium": "duck .5",
+   "sources": [
+    "https://musicradar.com/news/perc-5-things-ive-learned-in-music-production"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "peakTek"
+   ],
+   "axe": "percussion",
+   "conseil": "Programmer la ride 909 en croches avec une frappe sur deux plus courte et plus faible.",
+   "parametres": {
+    "coupe_basse": "sous 1000 Hz",
+    "swing": "50-54 %"
+   },
+   "pourquoi": "La ride porte l’énergie en gardant un balancement.",
+   "tripudium": "open \"x*8\" gain \"[.4 .22]*4\" decay \"[.2 .12]*4\" hpf 1000",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/dark-techno-rumble/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "peakTek"
+   ],
+   "axe": "kick",
+   "conseil": "Couper le rumble très bas et retirer le grave des côtés.",
+   "parametres": {
+    "filtre_reverberation": "96,6 Hz",
+    "encoche": "135 Hz",
+    "mono": "sous 120 Hz"
+   },
+   "pourquoi": "Le rumble reste une pression et ne brouille pas la fondamentale.",
+   "tripudium": "bass \"0*4\" rumble .75 cut 100",
+   "sources": [
+    "https://musicradar.com/how-to/rumbling-techno-kick"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "peakTek"
+   ],
+   "axe": "basse",
+   "conseil": "Donner à la basse un saut d’octave toutes les deux répétitions au lieu d’un riff.",
+   "parametres": {
+    "grille": "1/16",
+    "longueur": "99 %",
+    "notes": "fa et la graves"
+   },
+   "pourquoi": "L’élan vient du registre et la hauteur reste stable.",
+   "tripudium": "bass \"[0 0 7 7]*4\" decay .09 dist .2",
+   "sources": [
+    "https://www.edmprod.com/how-to-make-techno/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "peakTek"
+   ],
+   "axe": "melodie",
+   "conseil": "Limiter le riff à une ou deux mesures et faire bouger filtre et résonance.",
+   "parametres": {
+    "boucle": "1-2 mesures"
+   },
+   "pourquoi": "Le motif tient le break et le retour sans se fatiguer.",
+   "tripudium": "lead \"0 ~ 0 ~ ~ 1 ~ 0\" cut 600..3600/32:up loop 2",
+   "sources": [
+    "https://www.beatportal.com/articles/783088-step-by-step-guide-to-producing-techno-peak-time-driving-in-the-style-of-layton-giordani-eli-brown-and-adam-beyer"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "peakTek"
+   ],
+   "axe": "texture",
+   "conseil": "Allonger un impact sur presque toute une phrase et poser un balayage métallique à mi-parcours.",
+   "parametres": {
+    "impact": "presque 16 mesures",
+    "balayage": "toutes les 8 mesures"
+   },
+   "pourquoi": "Ces repères larges font entendre la forme dans une grande salle.",
+   "sources": [
+    "https://www.edmprod.com/how-to-make-techno/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "brumTek"
+   ],
+   "axe": "methode",
+   "conseil": "Faire un motif de batterie unique par morceau et composer au moyen des faders, de l’égaliseur et des effets.",
+   "parametres": {
+    "prises": "une ou deux, en stéréo"
+   },
+   "pourquoi": "Les premiers morceaux de Surgeon étaient joués à la console, d’après l’exemple du dub.",
+   "sources": [
+    "https://www.soundonsound.com/people/generations-part2-surgeon"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "brumTek"
+   ],
+   "axe": "texture",
+   "conseil": "Dupliquer un même synthé : une version égalisée en basse, l’autre retardée avec un médium balayé.",
+   "parametres": {
+    "retard": "environ un quart de mesure"
+   },
+   "pourquoi": "Deux rôles sortent d’une seule séquence, donc la matière reste unie.",
+   "tripudium": "wire \"0 ~ ~ 1 ~ 0 ~ ~\" off 1/4 0 .6 cut 500..2600/8:tri",
+   "sources": [
+    "https://www.soundonsound.com/people/generations-part2-surgeon"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "brumTek"
+   ],
+   "axe": "arrangement",
+   "conseil": "Laisser une boucle tourner sept minutes avec un filtrage à peine perceptible.",
+   "parametres": {
+    "duree": "7 min"
+   },
+   "pourquoi": "La durée rend audible une évolution minuscule.",
+   "exemple": "Regis, Speak to Me",
+   "tripudium": "oxide \"0 ~ 0 0 ~ 0 ~ 1\" cut 500..900/64:tri",
+   "sources": [
+    "https://wesleydoylewrites.substack.com/p/we-didnt-think-it-was-going-to-last"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "brumTek"
+   ],
+   "axe": "basse",
+   "conseil": "Retirer le funk de la ligne de basse et tenir une masse minimale qui change peu.",
+   "pourquoi": "Wikipédia place là l’écart avec Detroit et Berlin.",
+   "tripudium": "bass \"0*8\" decay .1 dist .35",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Birmingham_sound"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "brumTek"
+   ],
+   "axe": "groove",
+   "conseil": "Garder une trace de funk et de swing sous le voile industriel.",
+   "pourquoi": "Le portrait de Surgeon dans XLR8R nuance l’image d’un style entièrement droit.",
+   "tripudium": "swing .06",
+   "sources": [
+    "https://xlr8r.com/features/ask-the-experts-surgeon/"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "brumTek"
+   ],
+   "axe": "mixage",
+   "conseil": "Conserver de petites erreurs de mixage quand la prise a de la violence.",
+   "pourquoi": "Regis a mixé un titre en direct alors que l’ampli coupait, sans toujours entendre la sortie.",
+   "exemple": "Regis, Careless Pedestrian",
+   "sources": [
+    "https://thequietus.com/?p=13898"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "brumTek"
+   ],
+   "axe": "groove",
+   "conseil": "Garder les séquences centrales strictes et placer l’aléatoire autour.",
+   "pourquoi": "Surgeon trouve que la techno fonctionne mieux ainsi. La variation vient des couches mobiles.",
+   "tripudium": "tom \"{x ~ ~ x ~ x ~}%16\" rarely ply",
+   "sources": [
+    "https://www.musicradar.com/news/surgeon-interview"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "brumTek"
+   ],
+   "axe": "arrangement",
+   "conseil": "Jouer les entrées par mutes de groupes de batterie, une main sur les coupures et l’autre sur le son.",
+   "parametres": {
+    "materiau": "huit ensembles de motifs ouverts"
+   },
+   "pourquoi": "Les blocs changent d’un coup et l’auteur reste dans le geste.",
+   "sources": [
+    "https://www.musicradar.com/news/surgeon-interview"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "brumTek"
+   ],
+   "axe": "percussion",
+   "conseil": "Sculpter les charleys à l’égaliseur et les envoyer dans beaucoup d’écho.",
+   "parametres": {
+    "reference": "égalisation à la King Tubby"
+   },
+   "pourquoi": "La percussion aiguë devient la part spatiale d’un mixage presque sans accords.",
+   "tripudium": "hat \"x(5,16)\" hpf 2500 delay .4 cut 3000..8000/16:tri",
+   "sources": [
+    "https://www.musicradar.com/news/surgeon-interview"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "brumTek"
+   ],
+   "axe": "kick",
+   "conseil": "Faire varier légèrement la hauteur du kick pendant le set.",
+   "pourquoi": "Surgeon garde un réglage manuel de hauteur pour éviter un accordage figé d’un bout à l’autre.",
+   "tripudium": "kick \"x*4\" tune \"<0!16 -1!16>\" dist .34",
+   "sources": [
+    "https://www.musicradar.com/news/surgeon-interview"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "brumTek"
+   ],
+   "axe": "texture",
+   "conseil": "Enregistrer plusieurs passages par-dessus le premier en changeant d’instrument, puis retirer au mixage.",
+   "parametres": {
+    "pistes": "environ 18 par morceau"
+   },
+   "pourquoi": "Les accidents entre prises remplacent l’écriture d’un arrangement.",
+   "sources": [
+    "https://xlr8r.com/features/ask-the-experts-surgeon/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "brumTek"
+   ],
+   "axe": "texture",
+   "conseil": "Utiliser des boucles de bande, des lectures inversées et un écho placé avant la réverbération.",
+   "pourquoi": "Ces essais sur cassette précèdent les disques techno de Surgeon et expliquent l’aspect de matière retournée.",
+   "tripudium": "oxide \"0 ~ ~ ~\" room .5 delay .35 dist .3",
+   "sources": [
+    "https://www.soundonsound.com/people/generations-part2-surgeon"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "brumTek"
+   ],
+   "axe": "kick",
+   "conseil": "Limiter le kick à deux ou trois couches en phase et emprunter son attaque à un charley 909 fermé.",
+   "parametres": {
+    "couches": "2-3",
+    "transitoire": "charley 909 filtré dans l’aigu"
+   },
+   "pourquoi": "L’attaque perce et le grave garde une seule source. Méthode de Perc, artiste industriel voisin de Birmingham.",
+   "sources": [
+    "https://musicradar.com/news/perc-5-things-ive-learned-in-music-production"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "brumTek"
+   ],
+   "axe": "kick",
+   "conseil": "Descendre un 909 et distordre séparément grave, médium et aigu.",
+   "parametres": {
+    "hauteur": "-8 demi-tons"
+   },
+   "pourquoi": "Les médiums peuvent devenir rugueux sans détruire le sub.",
+   "tripudium": "kick \"x*4\" tune -8 dist .34 decay .3",
+   "sources": [
+    "https://www.attackmagazine.com/technique/tutorials/processing-berghain-kicks-with-multiband-distortion/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "brumTek"
+   ],
+   "axe": "melodie",
+   "conseil": "Utiliser bips et accords comme signal inquiet, sur une base qui garde le rebond de Chicago.",
+   "pourquoi": "RA entend Detroit et Chicago dans le premier EP de Surgeon, avec même un sens pop.",
+   "exemple": "Surgeon, Atol",
+   "sources": [
+    "https://ra.co/reviews/23874"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "brumTek"
+   ],
+   "axe": "methode",
+   "conseil": "S’imposer un matériel minuscule.",
+   "parametres": {
+    "exemple": "Korg Poly-800 et boîte à rythmes Cheetah"
+   },
+   "pourquoi": "Le premier EP de Surgeon est né de ces deux machines. La contrainte concentre l’écriture.",
+   "sources": [
+    "https://ra.co/reviews/23874",
+    "https://www.soundonsound.com/people/generations-part2-surgeon"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "ebmTek"
+   ],
+   "axe": "basse",
+   "conseil": "Remplir les doubles croches entre les kicks et faire le groove avec les vélocités.",
+   "parametres": {
+    "grille": "1/16",
+    "boucle": "1 ou 4 mesures"
+   },
+   "pourquoi": "La hauteur peut presque rester fixe si chaque note a son poids.",
+   "tripudium": "bass \"[~ 0 0 7]*4\" gain \"[0 .6 .9 .7]*4\" decay .08",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?p=8989615"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "ebmTek"
+   ],
+   "axe": "basse",
+   "conseil": "Doubler la basse par une couche de scie dans le médium, jouée par un second synthé.",
+   "pourquoi": "Le grave garde la frappe et la seconde couche rend la ligne lisible sur petites enceintes.",
+   "tripudium": "zap \"[~ 0 0 7]*4\" color .5 decay .07 dist .15",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?p=8989615"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "ebmTek"
+   ],
+   "axe": "kick",
+   "conseil": "Raccourcir le kick pour laisser la basse rapide respirer.",
+   "pourquoi": "Les deux se touchent à chaque double croche.",
+   "tripudium": "kick \"x*4\" punch .9 decay .16",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?p=8989615"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "ebmTek"
+   ],
+   "axe": "basse",
+   "conseil": "Laisser vide la première double croche de chaque temps et couper le bas de la ligne.",
+   "parametres": {
+    "passe_haut": "environ 65 Hz"
+   },
+   "pourquoi": "Le kick arrive seul. La source parle de basse techno roulante.",
+   "tripudium": "bass \"[~ 0 0 0]*4\" hpf 65",
+   "sources": [
+    "https://www.attackmagazine.com/technique/tutorials/warehouse-rolling-techno-bass/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "ebmTek"
+   ],
+   "axe": "texture",
+   "conseil": "Tirer la basse d’une réverbération et ne garder que le son traité.",
+   "parametres": {
+    "mix": "100 % traité"
+   },
+   "pourquoi": "Front 242 dit que la basse de Headhunter est uniquement sa réverbération.",
+   "exemple": "Front 242, Headhunter",
+   "sources": [
+    "https://www.muzines.co.uk/articles/front-242/12768",
+    "https://www.muzines.co.uk/articles/front-line/93"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "ebmTek"
+   ],
+   "axe": "texture",
+   "conseil": "Faire passer les synthés dans des amplis de guitare et de basse, puis reprendre le son au micro.",
+   "pourquoi": "Conny Plank réchauffait ainsi les signaux froids de DAF.",
+   "exemple": "DAF, Alles ist gut",
+   "tripudium": "bass \"0*16\" dist .25 room .06",
+   "sources": [
+    "https://redbullmusicacademy.com/lectures/daf-lecture"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "ebmTek"
+   ],
+   "axe": "arrangement",
+   "conseil": "Tenir un morceau avec une séquence, un rythme et une voix.",
+   "parametres": {
+    "couches": "3"
+   },
+   "pourquoi": "Görl résume ainsi les enregistrements de DAF. Chaque retrait devient un événement.",
+   "sources": [
+    "https://redbullmusicacademy.com/lectures/daf-lecture"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "ebmTek"
+   ],
+   "axe": "voix",
+   "conseil": "Écrire des ordres ou des constats et les interpréter comme un acteur.",
+   "pourquoi": "DAF refuse de parler de chant ou de rap pour ces phrases.",
+   "tripudium": "throat \"x ~ ~ x ~ ~ x ~\" decay .2",
+   "sources": [
+    "https://redbullmusicacademy.com/lectures/daf-lecture"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "ebmTek"
+   ],
+   "axe": "voix",
+   "conseil": "Couper des phrases entières et laisser les trous.",
+   "pourquoi": "Front 242 traitait la voix comme un instrument et reconstruisait le texte autour des coupes.",
+   "sources": [
+    "https://daily.redbullmusicacademy.com/2017/07/front-242-interview/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "ebmTek"
+   ],
+   "axe": "voix",
+   "conseil": "Laisser la voix presque propre, avec réverbération ou écho.",
+   "pourquoi": "La page Wikipédia décrit des cris de commandement peu distordus. Le contraste avec la basse les rend intelligibles.",
+   "tripudium": "throat \"~ x ~ x\" dist .05 room .18 delay .15",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Electronic_body_music"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "ebmTek"
+   ],
+   "axe": "methode",
+   "conseil": "Commencer par la basse ou le rythme, jamais par la voix.",
+   "pourquoi": "Daniel B affirme que Front 242 n’a pas commencé de morceau par le chant.",
+   "sources": [
+    "https://www.muzines.co.uk/articles/front-line/93"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "ebmTek"
+   ],
+   "axe": "percussion",
+   "conseil": "Employer des chocs métalliques, marteaux et alarmes comme percussions accordées au rythme.",
+   "pourquoi": "Les bruits d’usine créent le lieu du morceau sans nappe.",
+   "tripudium": "rim \"~ ~ x ~ ~ ~ ~ x\" dist .35 room .2 tune -5",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Electronic_body_music"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "ebmTek"
+   ],
+   "axe": "rythme",
+   "conseil": "Caler le tempo sur une voix parlée échantillonnée.",
+   "parametres": {
+    "bpm": "120"
+   },
+   "pourquoi": "Front 242 a choisi 120 BPM pour suivre un prédicateur.",
+   "exemple": "Front 242, Welcome To Paradise",
+   "tripudium": "bpm 120",
+   "sources": [
+    "https://www.muzines.co.uk/articles/front-line/93"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "ebmTek"
+   ],
+   "axe": "rythme",
+   "conseil": "Pour une version club actuelle, monter vers 134 BPM.",
+   "parametres": {
+    "bpm": "128 vers 134+"
+   },
+   "pourquoi": "Fixmer parle de l’évolution des tempos techno en général. Ce n’est pas une règle EBM.",
+   "sources": [
+    "https://technomotz.wixsite.com/motz/single-post/2019/06/14/motz-terence-fixmer-interview"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "ebmTek"
+   ],
+   "axe": "arrangement",
+   "conseil": "Pour basculer de l’EBM vers la techno, retirer de la voix et alourdir le kick.",
+   "pourquoi": "Fixmer décrit ce trajet : EBM, new beat puis techno, avec plus de piste et moins de chant.",
+   "sources": [
+    "https://onlytechno.net/interviews/interview-terence-fixmer/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "ebmTek"
+   ],
+   "axe": "arrangement",
+   "conseil": "Garder la ligne de basse originale et la faire muter par groupes de variations parallèles.",
+   "parametres": {
+    "exemple": "quatre coins d’un contrôle XY"
+   },
+   "pourquoi": "Nitzer Ebb conserve la signature du morceau et change son habillage sur scène.",
+   "exemple": "Nitzer Ebb, Join In The Chant",
+   "sources": [
+    "https://www.bitwig.com/artists/bon-harris-nitzer-ebb-2/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "ebmTek"
+   ],
+   "axe": "basse",
+   "conseil": "Accepter une seule séquence mémorisée comme contrainte d’écriture.",
+   "parametres": {
+    "memoire": "un emplacement sur SH-101"
+   },
+   "pourquoi": "Le premier album de Nitzer Ebb a été séquencé sur SH-101, avec des sons FM ajoutés en studio.",
+   "exemple": "Nitzer Ebb, That Total Age",
+   "sources": [
+    "https://www.bitwig.com/artists/bon-harris-nitzer-ebb-2/"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "peakTek",
+    "hardTek"
+   ],
+   "axe": "mixage",
+   "conseil": "Éviter le passe-haut automatique sur toutes les pistes et couper seulement ce qui gêne le kick.",
+   "pourquoi": "Perc garde ainsi le poids des autres sons et réagit à un conflit entendu.",
+   "sources": [
+    "https://musicradar.com/news/perc-5-things-ive-learned-in-music-production"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "neoRave",
+    "gabberTek"
+   ],
+   "axe": "texture",
+   "conseil": "Échantillonner le hoover et redéclencher la note avant la fin de son enveloppe si l’on veut une phrase figée.",
+   "parametres": {
+    "limite": "la machine d’origine repart de la dernière valeur d’enveloppe"
+   },
+   "pourquoi": "Le synthé garde la dynamique et l’échantillon donne la répétition mécanique. Les deux sonnent différemment.",
+   "sources": [
+    "https://www.musicradar.com/how-to/how-to-design-a-dominator-style-hoover-sound-with-audiorealisms-redominator"
+   ],
+   "nature": "fait"
+  }
+ ],
+ "ecoutes": [
+  {
+   "niches": [
+    "neoRave"
+   ],
+   "artiste": "Creeds",
+   "titre": "Push Up",
+   "annee": 2022,
+   "ecouter": "La basse inversée sur le contretemps. X&Trick y voit peut-être le premier titre neo-rave passé au grand public.",
+   "sources": [
+    "https://underowl.net/en/genre/neo-rave"
+   ]
+  },
+  {
+   "niches": [
+    "neoRave"
+   ],
+   "artiste": "X&Trick",
+   "titre": "What Does That Mean",
+   "annee": 2020,
+   "ecouter": "Un repère de la compilation The Definition of Neorave, pour comparer basse et kick à la hard techno.",
+   "sources": [
+    "https://underowl.net/en/genre/neo-rave"
+   ]
+  },
+  {
+   "niches": [
+    "neoRave"
+   ],
+   "artiste": "Marlon Hoffstadt",
+   "titre": "It’s That Time",
+   "annee": 2023,
+   "ecouter": "L’échantillon vocal punk posé sur une énergie trance directe.",
+   "sources": [
+    "https://mixmag.net/feature/marlon-hoffstadt-dj-daddy-trance-cover-feature-interview-berlin"
+   ]
+  },
+  {
+   "niches": [
+    "neoRave"
+   ],
+   "artiste": "DJ Heartstring & SWIM",
+   "titre": "Stay Awake",
+   "ecouter": "La tristesse mélodique sous un tempo rapide.",
+   "sources": [
+    "https://mixmag.net/feature/dj-heartstring-interview-cover-feature-berlin-trance-techno-dance-music"
+   ]
+  },
+  {
+   "niches": [
+    "neoRave"
+   ],
+   "artiste": "Marlon Hoffstadt",
+   "titre": "Planet Love",
+   "ecouter": "Arpèges et accords de synthé façon années 1990, avant le virage DJ Daddy Trance.",
+   "sources": [
+    "https://mixmag.net/feature/marlon-hoffstadt-dj-daddy-trance-cover-feature-interview-berlin"
+   ]
+  },
+  {
+   "niches": [
+    "neoRave",
+    "gabberTek"
+   ],
+   "artiste": "Human Resource",
+   "titre": "Dominator",
+   "annee": 1991,
+   "ecouter": "Le hoover : montée de hauteur, sommet puis chute plus lente.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Hoover_sound",
+    "https://www.musicradar.com/how-to/how-to-design-a-dominator-style-hoover-sound-with-audiorealisms-redominator"
+   ]
+  },
+  {
+   "niches": [
+    "neoRave",
+    "gabberTek"
+   ],
+   "artiste": "Second Phase",
+   "titre": "Mentasm",
+   "annee": 1991,
+   "ecouter": "Le timbre qui a d’abord donné son nom au hoover, avec largeur d’impulsion et chorus.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Hoover_sound"
+   ]
+  },
+  {
+   "niches": [
+    "neoRave"
+   ],
+   "artiste": "Tony De Vit",
+   "titre": "Are You All Ready?",
+   "annee": 1996,
+   "ecouter": "Le passage du hoover dans la hard house.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Hoover_sound"
+   ]
+  },
+  {
+   "niches": [
+    "schranz"
+   ],
+   "artiste": "Johannes Heil",
+   "titre": "Paranoid Dancer",
+   "ecouter": "La version originale et ses seize mesures d’entrée mixables.",
+   "sources": [
+    "https://usb.unitedsb.de/topic/16477-schranz-howto/"
+   ]
+  },
+  {
+   "niches": [
+    "schranz"
+   ],
+   "artiste": "INSTIGATOR",
+   "titre": "Blue Foot (Original Mix)",
+   "ecouter": "Un schranz à l’ancienne selon NIKOLINA. Suivre la continuité de la boucle.",
+   "sources": [
+    "https://mixmag.net/feature/10-essential-schranz-tracks-selected-by-nikolina"
+   ]
+  },
+  {
+   "niches": [
+    "schranz"
+   ],
+   "artiste": "Marco Leckbert",
+   "titre": "I Don’t Care Who’s Next",
+   "ecouter": "Le rapport entre groove et pointe d’agressivité.",
+   "sources": [
+    "https://mixmag.net/feature/10-essential-schranz-tracks-selected-by-nikolina"
+   ]
+  },
+  {
+   "niches": [
+    "schranz"
+   ],
+   "artiste": "RYX",
+   "titre": "Alles Brennt (Nachtigaller Remix)",
+   "ecouter": "La voix allemande qui porte la branche émotionnelle.",
+   "sources": [
+    "https://mixmag.net/feature/10-essential-schranz-tracks-selected-by-nikolina"
+   ]
+  },
+  {
+   "niches": [
+    "schranz"
+   ],
+   "artiste": "SNTØ",
+   "titre": "In Your Face",
+   "ecouter": "La profondeur physique de la basse.",
+   "sources": [
+    "https://mixmag.net/feature/10-essential-schranz-tracks-selected-by-nikolina"
+   ]
+  },
+  {
+   "niches": [
+    "schranz"
+   ],
+   "artiste": "Chris Liebing & André Walter",
+   "titre": "American Madness",
+   "annee": 2003,
+   "ecouter": "Un extrait d’Evolution, période où le duo mêlait machines analogiques et logiciels.",
+   "sources": [
+    "https://www.melodigging.com/genre/schranz-3770",
+    "https://usb.unitedsb.de/topic/23851-chris-liebing-im-interview-auf-technode/"
+   ]
+  },
+  {
+   "niches": [
+    "schranz"
+   ],
+   "artiste": "Speedy J",
+   "titre": "Reenter",
+   "annee": 2002,
+   "ecouter": "Un titre de Loudboxer rangé parmi les repères du style. Comparer sa boucle à celle des titres allemands.",
+   "sources": [
+    "https://www.melodigging.com/genre/schranz-3770"
+   ]
+  },
+  {
+   "niches": [
+    "gabberTek"
+   ],
+   "artiste": "Distortion",
+   "titre": "Frantic Thigh",
+   "annee": 1992,
+   "ecouter": "Un des premiers kicks gabber selon Low Entropy.",
+   "sources": [
+    "https://thehardcoreoverdogs.blogspot.com/2024/08/production-tutorial-how-to-create-90s.html"
+   ]
+  },
+  {
+   "niches": [
+    "gabberTek"
+   ],
+   "artiste": "Pilldriver",
+   "titre": "Pitch-Hiker",
+   "ecouter": "Le kick obtenu par gain de console.",
+   "sources": [
+    "https://thehardcoreoverdogs.blogspot.com/2024/08/production-tutorial-how-to-create-90s.html"
+   ]
+  },
+  {
+   "niches": [
+    "gabberTek"
+   ],
+   "artiste": "Rob Gee",
+   "titre": "909 Hit Me One Time",
+   "ecouter": "Le 909 au premier plan, proposé en écoute dans le tutoriel.",
+   "sources": [
+    "https://thehardcoreoverdogs.blogspot.com/2024/08/production-tutorial-how-to-create-90s.html"
+   ]
+  },
+  {
+   "niches": [
+    "gabberTek"
+   ],
+   "artiste": "Low Entropy",
+   "titre": "The Rotterdam Sound",
+   "ecouter": "Des kicks fabriqués par l’auteur du tutoriel, pour relier méthode et résultat.",
+   "sources": [
+    "https://thehardcoreoverdogs.blogspot.com/2024/08/production-tutorial-how-to-create-90s.html"
+   ]
+  },
+  {
+   "niches": [
+    "gabberTek"
+   ],
+   "artiste": "Rotterdam Termination Source",
+   "titre": "Poing",
+   "ecouter": "Un des premiers titres de Rotterdam Records, numéro 2 aux Pays-Bas.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Rotterdam_Records"
+   ]
+  },
+  {
+   "niches": [
+    "gabberTek"
+   ],
+   "artiste": "T99",
+   "titre": "Anasthasia",
+   "annee": 1991,
+   "ecouter": "Un précurseur de la couleur rave reprise par le gabber et le hardcore naissant.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Gabber",
+    "https://en.wikipedia.org/wiki/Hoover_sound"
+   ]
+  },
+  {
+   "niches": [
+    "hardTek"
+   ],
+   "artiste": "I Hate Models",
+   "titre": "Daydream",
+   "annee": 2016,
+   "ecouter": "Le rythme dur joint à une longue mélodie émotive. Une autre source date le titre de 2018.",
+   "sources": [
+    "https://www.technoairlines.com/blog/best-techno-songs",
+    "https://futureproofmusicschool.com/blog/making-hard-techno-a-path-to-unique-sound-design"
+   ]
+  },
+  {
+   "niches": [
+    "hardTek"
+   ],
+   "artiste": "Sara Landry",
+   "titre": "Legacy",
+   "annee": 2023,
+   "ecouter": "La distorsion rapide pensée pour de très grandes salles.",
+   "sources": [
+    "https://www.technoairlines.com/blog/best-techno-songs"
+   ]
+  },
+  {
+   "niches": [
+    "hardTek"
+   ],
+   "artiste": "Mr. Flick",
+   "titre": "Nails",
+   "annee": 2022,
+   "ecouter": "Le stab pulsé, les roulements de tom et la traîne filtrée décrits par son auteur.",
+   "sources": [
+    "https://mrflicktechno.com/blogs/hard-as-nails/making-hard-dark-industrial-rolling-techno"
+   ]
+  },
+  {
+   "niches": [
+    "hardTek"
+   ],
+   "artiste": "Paula Temple",
+   "titre": "Joshua & Goliath (Techno Version)",
+   "annee": 2019,
+   "ecouter": "Le caractère menaçant du kick.",
+   "sources": [
+    "https://mixmag.net/feature/20-best-techno-tracks-2011-2019"
+   ]
+  },
+  {
+   "niches": [
+    "hardTek"
+   ],
+   "artiste": "Randomer",
+   "titre": "Bring",
+   "annee": 2013,
+   "ecouter": "Le barrage de kick continu.",
+   "sources": [
+    "https://mixmag.net/feature/20-best-techno-tracks-2011-2019"
+   ]
+  },
+  {
+   "niches": [
+    "peakTek"
+   ],
+   "artiste": "Adam Beyer & Bart Skils",
+   "titre": "Your Mind",
+   "annee": 2018,
+   "ecouter": "L’échantillon vocal et le son Drumcode écrit pour les grandes foules.",
+   "sources": [
+    "https://mixmag.net/feature/20-best-techno-tracks-2011-2019",
+    "https://www.technoairlines.com/blog/best-techno-songs"
+   ]
+  },
+  {
+   "niches": [
+    "peakTek"
+   ],
+   "artiste": "DJ Hyperactive",
+   "titre": "Wide Open (Len Faki DJ Edit)",
+   "annee": 2012,
+   "ecouter": "Le kick martelé d’une version heure de pointe.",
+   "sources": [
+    "https://mixmag.net/feature/20-best-techno-tracks-2011-2019"
+   ]
+  },
+  {
+   "niches": [
+    "peakTek"
+   ],
+   "artiste": "George Lanham",
+   "titre": "Fullbourn Haze",
+   "annee": 2012,
+   "ecouter": "La force du retour dans un morceau rapide.",
+   "sources": [
+    "https://mixmag.net/feature/20-best-techno-tracks-2011-2019"
+   ]
+  },
+  {
+   "niches": [
+    "peakTek"
+   ],
+   "artiste": "Age Of Love",
+   "titre": "The Age Of Love (Charlotte de Witte & Enrico Sangiuliano Remix)",
+   "ecouter": "Le break cité vers 0:35 dans l’extrait d’EDMProd.",
+   "sources": [
+    "https://www.edmprod.com/how-to-make-techno/"
+   ]
+  },
+  {
+   "niches": [
+    "peakTek"
+   ],
+   "artiste": "Deetron",
+   "titre": "Blue Bird (DJ Bone Remix)",
+   "annee": 2018,
+   "ecouter": "Une montée d’environ trois minutes et demie avant le retour.",
+   "sources": [
+    "https://mixmag.net/feature/20-best-techno-tracks-2011-2019"
+   ]
+  },
+  {
+   "niches": [
+    "brumTek"
+   ],
+   "artiste": "Regis",
+   "titre": "Speak to Me",
+   "annee": 1995,
+   "ecouter": "Une boucle de sept minutes à peine filtrée.",
+   "sources": [
+    "https://wesleydoylewrites.substack.com/p/we-didnt-think-it-was-going-to-last"
+   ]
+  },
+  {
+   "niches": [
+    "brumTek"
+   ],
+   "artiste": "Regis",
+   "titre": "Careless Pedestrian",
+   "ecouter": "Le mixage direct sur bande et ses petites erreurs.",
+   "sources": [
+    "https://thequietus.com/?p=13898"
+   ]
+  },
+  {
+   "niches": [
+    "brumTek"
+   ],
+   "artiste": "Surgeon",
+   "titre": "Atol",
+   "annee": 1994,
+   "ecouter": "Un techno percussif avec un sens pop, enregistré avec très peu de matériel.",
+   "sources": [
+    "https://ra.co/reviews/23874",
+    "https://thequietus.com/?p=13898"
+   ]
+  },
+  {
+   "niches": [
+    "brumTek"
+   ],
+   "artiste": "Surgeon",
+   "titre": "Magneze",
+   "annee": 1994,
+   "ecouter": "Les bips et accords de Detroit sur un rebond de Chicago.",
+   "sources": [
+    "https://ra.co/reviews/23874"
+   ]
+  },
+  {
+   "niches": [
+    "brumTek"
+   ],
+   "artiste": "British Murder Boys",
+   "titre": "Learn Your Lesson",
+   "ecouter": "La matière bruitiste de Whitehouse amenée vers la piste.",
+   "sources": [
+    "https://thequietus.com/?p=13898"
+   ]
+  },
+  {
+   "niches": [
+    "brumTek"
+   ],
+   "artiste": "Surgeon",
+   "titre": "Dinah’s Dream",
+   "ecouter": "L’emploi de l’Eventide H3000 sur l’album Balance.",
+   "sources": [
+    "https://www.soundonsound.com/people/generations-part2-surgeon"
+   ]
+  },
+  {
+   "niches": [
+    "brumTek"
+   ],
+   "artiste": "Surgeon",
+   "titre": "Oak Bank",
+   "ecouter": "Une séquence qui peut partir dans plusieurs directions, issue du live puis de Crash Recoil.",
+   "sources": [
+    "https://www.musicradar.com/news/surgeon-interview"
+   ]
+  },
+  {
+   "niches": [
+    "ebmTek"
+   ],
+   "artiste": "Nitzer Ebb",
+   "titre": "Join In The Chant",
+   "ecouter": "La ligne de basse et l’attitude vocale, conservées dans les versions de scène.",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?p=8989615",
+    "https://www.bitwig.com/artists/bon-harris-nitzer-ebb-2/"
+   ]
+  },
+  {
+   "niches": [
+    "ebmTek"
+   ],
+   "artiste": "DAF",
+   "titre": "Der Mussolini",
+   "annee": 1981,
+   "ecouter": "Séquence analogique et batterie jouée. La voix commande au-dessus.",
+   "sources": [
+    "https://landolt-c.com/?p=10639",
+    "https://redbullmusicacademy.com/lectures/daf-lecture"
+   ]
+  },
+  {
+   "niches": [
+    "ebmTek"
+   ],
+   "artiste": "Front 242",
+   "titre": "Headhunter",
+   "ecouter": "La basse issue du seul signal de réverbération.",
+   "sources": [
+    "https://www.muzines.co.uk/articles/front-242/12768",
+    "https://www.muzines.co.uk/articles/front-line/93"
+   ]
+  },
+  {
+   "niches": [
+    "ebmTek"
+   ],
+   "artiste": "Front 242",
+   "titre": "Welcome To Paradise",
+   "ecouter": "Les extraits de prédicateur qui ont fixé le tempo à 120 BPM.",
+   "sources": [
+    "https://www.muzines.co.uk/articles/front-line/93"
+   ]
+  },
+  {
+   "niches": [
+    "ebmTek"
+   ],
+   "artiste": "Fixmer",
+   "titre": "Invasion",
+   "annee": 2020,
+   "ecouter": "Boucles répétées, basse EBM solide et voix parlée fantomatique.",
+   "sources": [
+    "https://www.side-line.com/fixmer-invasion-ep-bite/"
+   ]
+  },
+  {
+   "niches": [
+    "ebmTek"
+   ],
+   "artiste": "Schwefelgelb",
+   "titre": "Fokus",
+   "ecouter": "Les éclats de voix face à une basse autoritaire.",
+   "sources": [
+    "https://daily.bandcamp.com/2017/07/20/new-ebm-list"
+   ]
+  },
+  {
+   "niches": [
+    "ebmTek"
+   ],
+   "artiste": "Rhys Fulber",
+   "titre": "Effigy",
+   "ecouter": "L’entrée en biais d’une basse à l’ancienne.",
+   "sources": [
+    "https://daily.bandcamp.com/2017/07/20/new-ebm-list"
+   ]
+  }
+ ],
+ "materiel": [
+  {
+   "niches": [
+    "neoRave",
+    "gabberTek"
+   ],
+   "nom": "Roland Alpha Juno-1, Alpha Juno-2 et MKS-50",
+   "type": "synthe",
+   "gratuit": false,
+   "licence": "Commercial",
+   "usage": "Hoover d’origine : scie à largeur modulée, enveloppe à plusieurs segments, chorus et son What the.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Hoover_sound",
+    "https://www.musicradar.com/how-to/how-to-design-a-dominator-style-hoover-sound-with-audiorealisms-redominator"
+   ]
+  },
+  {
+   "niches": [
+    "neoRave",
+    "gabberTek"
+   ],
+   "nom": "AudioRealism ReDominator",
+   "type": "plugin",
+   "gratuit": false,
+   "licence": "Commercial",
+   "usage": "Émulation d’Alpha Juno, avec un réglage de hoover décrit pas à pas.",
+   "sources": [
+    "https://www.musicradar.com/how-to/how-to-design-a-dominator-style-hoover-sound-with-audiorealisms-redominator"
+   ]
+  },
+  {
+   "niches": [
+    "gabberTek",
+    "schranz",
+    "brumTek"
+   ],
+   "nom": "Roland TR-909",
+   "type": "boite",
+   "gratuit": false,
+   "licence": "Commercial",
+   "usage": "Source du kick à saturer, des charleys et des attaques ajoutées.",
+   "sources": [
+    "https://thehardcoreoverdogs.blogspot.com/2024/08/production-tutorial-how-to-create-90s.html",
+    "https://www.soundonsound.com/people/generations-part2-surgeon",
+    "https://musicradar.com/news/perc-5-things-ive-learned-in-music-production"
+   ]
+  },
+  {
+   "niches": [
+    "gabberTek"
+   ],
+   "nom": "ProTracker sur Amiga",
+   "type": "logiciel",
+   "licence": "Non précisée par la source",
+   "usage": "Séquenceur à échantillons attribué à Neophyte et à d’autres producteurs néerlandais.",
+   "sources": [
+    "https://www.synthforum.nl/threads/161147/",
+    "https://forum.renoise.com/t/old-school-gabber-kicks-production-method/43338"
+   ]
+  },
+  {
+   "niches": [
+    "gabberTek"
+   ],
+   "nom": "Consoles Mackie 24.8 et 32.8, Behringer MX2642",
+   "type": "effet",
+   "gratuit": false,
+   "licence": "Commercial",
+   "usage": "Surcharge du préampli pour épaissir le kick.",
+   "sources": [
+    "https://www.synthforum.nl/threads/161147/"
+   ]
+  },
+  {
+   "niches": [
+    "gabberTek"
+   ],
+   "nom": "Low Entropy Sample Pack 2",
+   "type": "echantillons",
+   "gratuit": true,
+   "licence": "Téléchargement gratuit, licence à vérifier avant usage",
+   "usage": "Kicks doomcore, gabber et speedcore. À utiliser comme référence, sans intégrer les fichiers au moteur.",
+   "sources": [
+    "https://thehardcoreoverdogs.blogspot.com/2024/08/production-tutorial-how-to-create-90s.html"
+   ]
+  },
+  {
+   "niches": [
+    "hardTek"
+   ],
+   "nom": "Sonic Academy Kick 2",
+   "type": "plugin",
+   "gratuit": false,
+   "licence": "Commercial",
+   "usage": "Dessiner séparément hauteur et volume du kick.",
+   "sources": [
+    "https://futureproofmusicschool.com/blog/making-hard-techno-a-path-to-unique-sound-design",
+    "https://maximschunk.com/news/how-to-make-hardtekk-guide",
+    "https://musicradar.com/how-to/rumbling-techno-kick"
+   ]
+  },
+  {
+   "niches": [
+    "hardTek"
+   ],
+   "nom": "Camel Crusher",
+   "type": "plugin",
+   "gratuit": true,
+   "licence": "Donné comme gratuit par la source, licence non précisée",
+   "usage": "Distorsion et compression de couches de kick.",
+   "sources": [
+    "https://futureproofmusicschool.com/blog/making-hard-techno-a-path-to-unique-sound-design"
+   ]
+  },
+  {
+   "niches": [
+    "peakTek"
+   ],
+   "nom": "D16 Frontier",
+   "type": "plugin",
+   "licence": "Non précisée par la source",
+   "usage": "Limiteur posé sur le master pendant la construction du roulement.",
+   "sources": [
+    "https://www.musicradar.com/how-to/how-to-create-the-ultimate-snare-roll-build-up"
+   ]
+  },
+  {
+   "niches": [
+    "brumTek"
+   ],
+   "nom": "Korg Poly-800 et Cheetah MD16",
+   "type": "synthe",
+   "gratuit": false,
+   "licence": "Commercial",
+   "usage": "Le couple minimal des premiers enregistrements de Surgeon.",
+   "sources": [
+    "https://www.soundonsound.com/people/generations-part2-surgeon",
+    "https://ra.co/reviews/23874"
+   ]
+  },
+  {
+   "niches": [
+    "brumTek"
+   ],
+   "nom": "SOMA Pulsar-23",
+   "type": "boite",
+   "gratuit": false,
+   "licence": "Commercial",
+   "usage": "Kick à hauteur mobile, voix acid, claps, charleys et boucles de tension non quantifiées.",
+   "sources": [
+    "https://www.musicradar.com/news/surgeon-interview"
+   ]
+  },
+  {
+   "niches": [
+    "brumTek"
+   ],
+   "nom": "Torso Electronics T-1",
+   "type": "controleur",
+   "gratuit": false,
+   "licence": "Commercial",
+   "usage": "Séquences strictes avec variation aléatoire, mutes par groupes.",
+   "sources": [
+    "https://www.musicradar.com/news/surgeon-interview"
+   ]
+  },
+  {
+   "niches": [
+    "brumTek"
+   ],
+   "nom": "Eventide H3000 D/SE",
+   "type": "effet",
+   "gratuit": false,
+   "licence": "Commercial",
+   "usage": "Traitement de Dinah’s Dream et des sorties modulaires.",
+   "sources": [
+    "https://www.soundonsound.com/people/generations-part2-surgeon",
+    "https://xlr8r.com/?p=57316"
+   ]
+  },
+  {
+   "niches": [
+    "ebmTek"
+   ],
+   "nom": "Roland SH-101",
+   "type": "synthe",
+   "gratuit": false,
+   "licence": "Commercial",
+   "usage": "Son principal et séquenceur du premier album de Nitzer Ebb.",
+   "sources": [
+    "https://www.bitwig.com/artists/bon-harris-nitzer-ebb-2/"
+   ]
+  },
+  {
+   "niches": [
+    "ebmTek"
+   ],
+   "nom": "Korg MS-20, ARP Odyssey et séquenceur Korg SQ-10",
+   "type": "synthe",
+   "gratuit": false,
+   "licence": "Commercial",
+   "usage": "Ensemble attribué à DAF pour Alles ist gut.",
+   "sources": [
+    "https://landolt-c.com/?p=10639"
+   ]
+  },
+  {
+   "niches": [
+    "ebmTek"
+   ],
+   "nom": "E-mu Emulator II",
+   "type": "synthe",
+   "gratuit": false,
+   "licence": "Commercial",
+   "usage": "Voix, bruits et phrases courtes chez Front 242.",
+   "sources": [
+    "https://www.gearnews.com/front-242-most-used-synths-drum-machines-and-sounds",
+    "https://www.muzines.co.uk/articles/front-line/93"
+   ]
+  },
+  {
+   "niches": [
+    "ebmTek"
+   ],
+   "nom": "Alesis Quadraverb",
+   "type": "effet",
+   "gratuit": false,
+   "licence": "Commercial",
+   "usage": "Réverbération utilisée comme source sonore par Front 242.",
+   "sources": [
+    "https://www.muzines.co.uk/articles/front-242/12768",
+    "https://www.muzines.co.uk/articles/front-line/93"
+   ]
+  },
+  {
+   "niches": [
+    "ebmTek"
+   ],
+   "nom": "Yamaha DX7",
+   "type": "synthe",
+   "gratuit": false,
+   "licence": "Commercial",
+   "usage": "Attaques FM ajoutées au SH-101 chez Nitzer Ebb, parties jouées chez Front 242.",
+   "sources": [
+    "https://www.bitwig.com/artists/bon-harris-nitzer-ebb-2/",
+    "https://www.gearnews.com/front-242-most-used-synths-drum-machines-and-sounds"
+   ]
+  }
+ ],
+ "createurs": [
+  {
+   "niches": [
+    "gabberTek"
+   ],
+   "nom": "Low Entropy",
+   "plateforme": "site",
+   "url": "https://thehardcoreoverdogs.blogspot.com/2024/08/production-tutorial-how-to-create-90s.html",
+   "apport": "Méthode de kick des années 1990 avec exemples et pack gratuit.",
+   "sources": [
+    "https://thehardcoreoverdogs.blogspot.com/2024/08/production-tutorial-how-to-create-90s.html"
+   ]
+  },
+  {
+   "niches": [
+    "gabberTek"
+   ],
+   "nom": "Paul Elstak, dans Party People",
+   "plateforme": "autre",
+   "url": "https://www.rijnmond.nl/tv/programma/174/Party-People/aflevering/17115",
+   "apport": "Démonstration de la TR-909 poussée en saturation dans son studio. Seul le résumé a été vu.",
+   "sources": [
+    "https://www.rijnmond.nl/tv/programma/174/Party-People/aflevering/17115"
+   ]
+  },
+  {
+   "niches": [
+    "neoRave",
+    "hardTek"
+   ],
+   "nom": "The Producer School (Niek)",
+   "plateforme": "site",
+   "url": "https://theproducerschool.com/blogs/music-production/best-hard-house-trance-serum-presets-2025-complete-guide",
+   "apport": "Sons hard house et trance détaillés, puis analyses de Funk Tribu et de la hard techno.",
+   "sources": [
+    "https://theproducerschool.com/blogs/music-production/best-hard-house-trance-serum-presets-2025-complete-guide",
+    "https://theproducerschool.com/blogs/featured-blogs/master-fun-tribus-hypnotic-techno-style-essential-production-techniques",
+    "https://theproducerschool.com/blogs/featured-blogs/how-to-create-hard-techno-a-step-by-step-guide"
+   ]
+  },
+  {
+   "niches": [
+    "neoRave"
+   ],
+   "nom": "Tutoriel FL Studio à la manière de Marlon Hoffstadt",
+   "plateforme": "YouTube",
+   "url": "https://www.youtube.com/watch?v=bBPobZ5rHTQ",
+   "apport": "Piste vidéo à visionner. Seul le résultat de recherche a été vu.",
+   "sources": [
+    "https://www.youtube.com/watch?v=bBPobZ5rHTQ"
+   ]
+  },
+  {
+   "niches": [
+    "hardTek"
+   ],
+   "nom": "Mr. Flick",
+   "plateforme": "site",
+   "url": "https://mrflicktechno.com/blogs/hard-as-nails/making-hard-dark-industrial-rolling-techno",
+   "apport": "Décomposition d’un de ses propres morceaux, couche par couche.",
+   "sources": [
+    "https://mrflicktechno.com/blogs/hard-as-nails/making-hard-dark-industrial-rolling-techno"
+   ]
+  },
+  {
+   "niches": [
+    "hardTek",
+    "peakTek"
+   ],
+   "nom": "Myloops",
+   "plateforme": "site",
+   "url": "https://www.myloops.net/creating-hard-techno-kicks",
+   "apport": "Valeurs complètes pour un kick à quatre couches et ses variantes d’arrangement.",
+   "sources": [
+    "https://www.myloops.net/creating-hard-techno-kicks"
+   ]
+  },
+  {
+   "niches": [
+    "schranz"
+   ],
+   "nom": "The Hardtechno Family (USB)",
+   "plateforme": "autre",
+   "url": "https://usb.unitedsb.de/topic/16477-schranz-howto/",
+   "apport": "Archive allemande avec guide schranz et entretien de Chris Liebing.",
+   "sources": [
+    "https://usb.unitedsb.de/topic/16477-schranz-howto/",
+    "https://usb.unitedsb.de/topic/23851-chris-liebing-im-interview-auf-technode/"
+   ]
+  },
+  {
+   "niches": [
+    "schranz"
+   ],
+   "nom": "NIKOLINA",
+   "plateforme": "autre",
+   "url": "https://mixmag.net/feature/10-essential-schranz-tracks-selected-by-nikolina",
+   "apport": "Sélection commentée de dix titres pour entendre le schranz actuel.",
+   "sources": [
+    "https://mixmag.net/feature/10-essential-schranz-tracks-selected-by-nikolina"
+   ]
+  },
+  {
+   "niches": [
+    "brumTek"
+   ],
+   "nom": "Surgeon",
+   "plateforme": "autre",
+   "url": "https://www.musicradar.com/news/surgeon-interview",
+   "apport": "Explique son live compact, ses mutes et le passage de la scène à l’album.",
+   "sources": [
+    "https://www.musicradar.com/news/surgeon-interview",
+    "https://www.soundonsound.com/people/generations-part2-surgeon"
+   ]
+  },
+  {
+   "niches": [
+    "ebmTek"
+   ],
+   "nom": "Bon Harris et Nitzer Ebb",
+   "plateforme": "autre",
+   "url": "https://www.bitwig.com/artists/bon-harris-nitzer-ebb-2/",
+   "apport": "Reconstruction scénique détaillée, des basses d’origine aux variations.",
+   "sources": [
+    "https://www.bitwig.com/artists/bon-harris-nitzer-ebb-2/"
+   ]
+  },
+  {
+   "niches": [
+    "peakTek"
+   ],
+   "nom": "UMEK",
+   "plateforme": "autre",
+   "url": "https://www.musicradar.com/tuition/tech/umeks-guide-to-breakdowns-510309",
+   "apport": "Gestes précis pour les petits breaks et le retour du kick.",
+   "sources": [
+    "https://www.musicradar.com/tuition/tech/umeks-guide-to-breakdowns-510309"
+   ]
+  }
+ ]
+}

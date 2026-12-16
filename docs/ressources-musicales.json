@@ -1,0 +1,3315 @@
+{
+  "version": 2,
+  "collecte": "2026-12-15",
+  "profil": "https://www.instagram.com/deconstruct_lab/",
+  "compteur": 109,
+  "visibles": 108,
+  "portee": "Notices originales et idées d’expériences. Les fiches Instagram s’appuient sur les légendes visibles. Les programmes de cours se limitent aux aperçus publics. Les mesures proviennent du pack fourni localement. Le champ emploi dit ce que chaque fiche est devenue dans le studio.",
+  "fiches": [
+    {
+      "id": "DL001",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "TUNNEL, six séquenceurs",
+      "piste": "Dissocier longueur et sens de lecture des six pistes. Conserver un point de retour commun.",
+      "tags": [
+        "séquence",
+        "rythme",
+        "live"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DguvMhQMdHI/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "comet",
+          "wheel",
+          "odd"
+        ],
+        "note": "Chaque voix garde sa longueur, le point de retour dépend des deux cycles."
+      }
+    },
+    {
+      "id": "DL002",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Retour de club",
+      "piste": "Faire de la place à la basse courte, puis comparer ce que le filtre et la pièce ajoutent à l’accord.",
+      "tags": [
+        "grave",
+        "espace",
+        "dub"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgkGOuXO0El/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "dip",
+          "room",
+          "delay"
+        ]
+      }
+    },
+    {
+      "id": "DL003",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Undertow, une seule racine",
+      "piste": "Garder l’assise de ré mineur et faire répondre la onzième à la neuvième par une seule voix mobile.",
+      "tags": [
+        "harmonie",
+        "dub"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgDecjCDJ-f/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "pair"
+        ],
+        "note": "Seule la tierce monte à la quarte, la basse ne bouge pas."
+      }
+    },
+    {
+      "id": "DL004",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Rally, version phrygienne",
+      "piste": "Associer les impacts visibles au kick et réserver la couleur modale au premier plan.",
+      "tags": [
+        "VJ",
+        "rythme",
+        "harmonie"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Dg9uuNqugnB/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "rebond",
+          "lean"
+        ],
+        "note": "La balle suit l’attaque écrite, pas le niveau sonore."
+      }
+    },
+    {
+      "id": "DL005",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Rally, version mineure",
+      "piste": "Tester le même geste de balle sur un tapis continu plutôt que sur une ligne soliste.",
+      "tags": [
+        "VJ",
+        "rythme",
+        "texture"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Dg7qx2svs3_/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "rebond"
+        ]
+      }
+    },
+    {
+      "id": "DL006",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "La machine à coudre",
+      "piste": "Faire avancer l’aiguille sur le temps et découpler le contour de hauteur du filtrage de l’accord.",
+      "tags": [
+        "VJ",
+        "séquence",
+        "dub"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Dg7W2VAOZyS/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "delay",
+          "cut"
+        ],
+        "note": "Sub sur une note pendant que l’accord change de racine : conduite des voix existante."
+      }
+    },
+    {
+      "id": "DL007",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "La scierie",
+      "piste": "Ouvrir lentement les dents de scie filtrées. Écouter ce qui reste de la basse au maximum de l’ouverture.",
+      "tags": [
+        "timbre",
+        "grave",
+        "dub"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Dg5AKXHulDm/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "cut"
+        ]
+      }
+    },
+    {
+      "id": "DL008",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Écoute dans le tunnel",
+      "piste": "Comparer l’accord avant et après écho et réverbération. Repérer la dernière attaque qui reste lisible.",
+      "tags": [
+        "espace",
+        "dub"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Dg3HkixMDt1/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "dip",
+          "room",
+          "delay"
+        ]
+      }
+    },
+    {
+      "id": "DL009",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "049 · Horizon",
+      "piste": "Dissocier la pulsation du sub, de l’accord et de sa réponse. Présenter la boucle complète avant de la démonter.",
+      "tags": [
+        "arrangement",
+        "espace"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Dg1z7kNpznu/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "three",
+          "floor"
+        ]
+      }
+    },
+    {
+      "id": "DL010",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Écoute en festival",
+      "piste": "Vérifier le poids de la fondamentale et la lisibilité des renvois dans une grande pièce.",
+      "tags": [
+        "grave",
+        "mix",
+        "dub"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgzY1v1OQ6a/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Écoute sur grand système. Aucun réglage à reprendre."
+      }
+    },
+    {
+      "id": "DL011",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "008 · Machine dub",
+      "piste": "Superposer une nappe qui s’efface au kick et une ponctuation envoyée vers un écho à bande.",
+      "tags": [
+        "espace",
+        "dub",
+        "grave"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgwpBnWOKDf/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "dip",
+          "delay",
+          "grain"
+        ]
+      }
+    },
+    {
+      "id": "DL012",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "FLASH.FWD.02",
+      "piste": "Annonce de sortie. Repère discographique.",
+      "tags": [
+        "catalogue"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Dgr1tNiOsBS/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Annonce ou interlude, sans technique décrite."
+      }
+    },
+    {
+      "id": "DL013",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Le retrait avant le retour",
+      "piste": "Enlever des couches, ouvrir le filtre, envoyer une seule frappe dans le délai puis rétablir le motif.",
+      "tags": [
+        "arrangement",
+        "dub",
+        "live"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgqE_SYuzYJ/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "floor",
+          "cross",
+          "throw"
+        ],
+        "note": "Le grave revient deux mesures avant le kick."
+      }
+    },
+    {
+      "id": "DL014",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Le chantier hydraulique",
+      "piste": "Relier différents cycles mécaniques aux accents d’une ligne acid et à son appui régulier.",
+      "tags": [
+        "VJ",
+        "séquence"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DghHdCRSRIB/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "odd",
+          "horloge"
+        ]
+      }
+    },
+    {
+      "id": "DL015",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Le phare de Fresnel",
+      "piste": "Distribuer les fonctions entre cloche, corne, accords et fondation. Une lumière par geste audible.",
+      "tags": [
+        "VJ",
+        "timbre"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgeKciBvHJS/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "phare"
+        ],
+        "note": "Un faisceau par geste audible."
+      }
+    },
+    {
+      "id": "DL016",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "004 · Une note sous le tunnel",
+      "piste": "Changer le contour et l’enveloppe sur hauteur fixe. Faire respirer le fond derrière cette note.",
+      "tags": [
+        "timbre",
+        "rythme"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgeEVZKukMM/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "cut"
+        ],
+        "note": "S’écrit avec trois valeurs de filtre sur douze notes."
+      }
+    },
+    {
+      "id": "DL017",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Accélération",
+      "piste": "Extrait de sortie. Piste de mise en scène sans paramètres de production vérifiables.",
+      "tags": [
+        "catalogue",
+        "VJ"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgdYpODybl2/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Annonce ou interlude, sans technique décrite."
+      }
+    },
+    {
+      "id": "DL018",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "002 · Pression",
+      "piste": "Comparer l’impact sec au retour saturé dans les intervalles. Écarter la densité hard techno du dub léger.",
+      "tags": [
+        "grave",
+        "timbre"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgdGI8vuW2U/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "rumble",
+          "dist",
+          "acid"
+        ]
+      }
+    },
+    {
+      "id": "DL019",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "001 · Courant",
+      "piste": "Écouter la forme rythmique gagnée par un accord lorsqu’on enchaîne filtre, délai et réverbération.",
+      "tags": [
+        "espace",
+        "dub"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgcmL2Qu8Ym/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "undertow",
+          "delay"
+        ]
+      }
+    },
+    {
+      "id": "DL020",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Le soufflet",
+      "piste": "Faire respirer une mécanique à l’échelle de la mesure et utiliser une résonance courte en réponse.",
+      "tags": [
+        "VJ",
+        "espace"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Dgb7SAMy_Db/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "pipes"
+        ],
+        "note": "Deux rangs à sept centièmes, attaque soufflée. L’image du soufflet n’est pas reprise."
+      }
+    },
+    {
+      "id": "DL021",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Oracle",
+      "piste": "Extrait de promotion. À classer avec la discographie.",
+      "tags": [
+        "catalogue"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgaUPcpJyTv/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Annonce ou interlude, sans technique décrite."
+      }
+    },
+    {
+      "id": "DL022",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "La citerne",
+      "piste": "Associer le niveau d’un réservoir à l’accumulation puis au retrait des événements dans le grave.",
+      "tags": [
+        "VJ",
+        "grave"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgZtjR8SNj2/",
+      "emploi": {
+        "etat": "ecartee",
+        "note": "Une hauteur qui baisse à chaque répétition demande des lignes de retard instables. Incompatible avec un écho calé sur la platine."
+      }
+    },
+    {
+      "id": "DL023",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "La transmission",
+      "piste": "Animer séparément la roue du kick et les frappes intermédiaires des charleys et claps.",
+      "tags": [
+        "VJ",
+        "rythme"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgZfLorsjJt/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "horloge"
+        ]
+      }
+    },
+    {
+      "id": "DL024",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "L’horlogerie",
+      "piste": "Exposer le rapport entre la rotation de plusieurs roues et une mesure qui recommence.",
+      "tags": [
+        "VJ",
+        "séquence"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgXRXvGOHXp/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "horloge",
+          "three",
+          "comet"
+        ]
+      }
+    },
+    {
+      "id": "DL025",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Le raffinage du mix",
+      "piste": "Comparer à niveau égal filtrage, grave mono, compression, écrêtage et limiteur. La sonie annoncée décrit un exemple.",
+      "tags": [
+        "mix",
+        "grave"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgXRB1Ru1V-/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "crush"
+        ],
+        "note": "Voir les profils de master Pur, Live et Club."
+      }
+    },
+    {
+      "id": "DL026",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "La chaudière",
+      "piste": "Partir du kick sec et modeler seulement son retour pour faire entendre la pièce entre les impacts.",
+      "tags": [
+        "grave",
+        "espace"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgW0bKquW3K/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "undertow",
+          "rumble"
+        ],
+        "note": "Réservé à București et au jeu manuel : les autres niches ont déjà leur basse dans ces intervalles."
+      }
+    },
+    {
+      "id": "DL027",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "La presse à piston",
+      "piste": "Séparer chute de hauteur, attaque et corps d’un kick avant de juger la saturation et l’égalisation.",
+      "tags": [
+        "grave",
+        "timbre"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgWeJKcM52c/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "punch",
+          "decay",
+          "tune"
+        ]
+      }
+    },
+    {
+      "id": "DL028",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "048 · Turbine",
+      "piste": "Partager l’élan entre un rim, un tom et les charleys sans charger le couple kick et basse.",
+      "tags": [
+        "rythme",
+        "VJ"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgUezi9Tz-v/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "throw"
+        ]
+      }
+    },
+    {
+      "id": "DL029",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "047 · Rotor",
+      "piste": "Faire varier une phrase au filtre pendant que le rim et les charleys balisent la rotation.",
+      "tags": [
+        "séquence",
+        "timbre",
+        "VJ"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgSAD1DSBiE/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "three",
+          "comet"
+        ]
+      }
+    },
+    {
+      "id": "DL030",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "046 · Cascade",
+      "piste": "Faire décroître les échos d’accord et ménager une suspension autour du tom.",
+      "tags": [
+        "espace",
+        "arrangement"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgR53q9MaAc/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "throw",
+          "rebond"
+        ]
+      }
+    },
+    {
+      "id": "DL031",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "045 · Sans fin",
+      "piste": "Comparer la durée du dernier écho au vide qui précède le retour de la basse.",
+      "tags": [
+        "arrangement",
+        "espace"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgRjGQpudyV/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "throw",
+          "rebond"
+        ]
+      }
+    },
+    {
+      "id": "DL032",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Conscience",
+      "piste": "Extrait de sortie accompagné d’un concept narratif.",
+      "tags": [
+        "catalogue",
+        "VJ"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgQWP16uBtX/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Annonce ou interlude, sans technique décrite."
+      }
+    },
+    {
+      "id": "DL033",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "043 · Trou de ver",
+      "piste": "Réserver un envoi d’écho marqué pour la charnière de phrase.",
+      "tags": [
+        "espace",
+        "live",
+        "dub"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgQUURNOzWF/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "throw"
+        ]
+      }
+    },
+    {
+      "id": "DL034",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "044 · Câblage croisé",
+      "piste": "Installer le bourdon, ponctuer le mode phrygien et ne faire voyager que la couche de détail.",
+      "tags": [
+        "harmonie",
+        "espace",
+        "VJ"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgQM1AXu-AV/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "lean"
+        ]
+      }
+    },
+    {
+      "id": "DL035",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "040 · Rebond",
+      "piste": "Distribuer le tom et les retards de l’accord comme les rebonds d’un même impact.",
+      "tags": [
+        "VJ",
+        "rythme",
+        "espace"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgP4WPZAOa0/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "rebond",
+          "throw",
+          "pair"
+        ],
+        "note": "La hauteur de l’arche vient de l’écart entre deux attaques."
+      }
+    },
+    {
+      "id": "DL036",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "039 · Le tour",
+      "piste": "Préparer la remontée avec des renvois filtrés, en laissant le tom marquer la fin du tour.",
+      "tags": [
+        "arrangement",
+        "VJ"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgO9ViruuNf/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "throw",
+          "pair"
+        ]
+      }
+    },
+    {
+      "id": "DL037",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "038 · Sillon fermé",
+      "piste": "Confier la variation spatiale à la cloche tout en gardant le sillon répétitif identifiable.",
+      "tags": [
+        "timbre",
+        "espace"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgNXbWuu52d/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "lock"
+        ],
+        "note": "Le coupe-bas monte pendant que l’accord tient la salle."
+      }
+    },
+    {
+      "id": "DL038",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "037 · Expiration",
+      "piste": "Comparer l’anticipation de l’accord à une réponse alternant entre gauche et droite.",
+      "tags": [
+        "espace",
+        "dub"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgMzq_iOxBX/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "preecho",
+          "announce"
+        ]
+      }
+    },
+    {
+      "id": "DL039",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "036 · Inspiration",
+      "piste": "Faire précéder l’appui par une queue inversée et déplacer seulement ce reflet.",
+      "tags": [
+        "espace",
+        "arrangement"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgMcp3Cu9jU/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "inhale"
+        ]
+      }
+    },
+    {
+      "id": "DL040",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "033 · Champ profond",
+      "piste": "Doser le bruit fin derrière le rythme au lieu de doubler les attaques aiguës.",
+      "tags": [
+        "texture",
+        "espace"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgMGpIdOpk_/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "grain"
+        ]
+      }
+    },
+    {
+      "id": "DL041",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "026 · Eau calme",
+      "piste": "Construire des cercles de durées différentes autour d’un accord tenu et d’un kick discret.",
+      "tags": [
+        "séquence",
+        "harmonie",
+        "VJ"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgLQzzVs1y4/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "horloge"
+        ]
+      }
+    },
+    {
+      "id": "DL042",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "029 · Baie de brassage",
+      "piste": "Introduire une tension d’un demi-ton sur une assise de ré et vérifier la résolution.",
+      "tags": [
+        "harmonie",
+        "grave"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgKy-BgM5Hh/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "lean"
+        ]
+      }
+    },
+    {
+      "id": "DL043",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "La tempête",
+      "piste": "Interlude visuel. Idée de ponctuation entre deux séquences.",
+      "tags": [
+        "catalogue",
+        "VJ"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgKiOKgyC78/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Annonce ou interlude, sans technique décrite."
+      }
+    },
+    {
+      "id": "DL044",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "022 · Couloir",
+      "piste": "Mettre un bourdon de do en perspective par des doubles croches et une note voisine.",
+      "tags": [
+        "harmonie",
+        "rythme"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgKexofOA9A/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "lean"
+        ]
+      }
+    },
+    {
+      "id": "DL045",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "020 · Lanterne",
+      "piste": "Révéler la sixte dorienne dans la basse et laisser deux accords tardifs l’éclairer.",
+      "tags": [
+        "harmonie",
+        "grave",
+        "dub"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgJw_SIMzMo/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "lean"
+        ],
+        "note": "Sixte dorienne sous la fondamentale."
+      }
+    },
+    {
+      "id": "DL046",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "019 · Sillage",
+      "piste": "Écouter le poids du kick une fois entouré de ses autres couches, puis isoler sa queue.",
+      "tags": [
+        "grave",
+        "mix"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgJvhTNMe0j/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "pair",
+          "floor"
+        ]
+      }
+    },
+    {
+      "id": "DL047",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "018 · Rémanence",
+      "piste": "Retarder les accords sur la mesure et faire entendre la sixte dans une autre voix.",
+      "tags": [
+        "harmonie",
+        "rythme",
+        "dub"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgITre7jFtd/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "lean"
+        ]
+      }
+    },
+    {
+      "id": "DL048",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Sortie sur Spotify",
+      "piste": "Lien discographique. Aucune recette à en déduire.",
+      "tags": [
+        "catalogue"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgH-PtQSsRN/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Annonce ou interlude, sans technique décrite."
+      }
+    },
+    {
+      "id": "DL049",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "017 · Tension",
+      "piste": "Partir de quatre mesures achevées et retrancher les modules pour identifier le rôle de chaque couche.",
+      "tags": [
+        "arrangement"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgHysOijpqh/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "DL050",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "016 · Transit",
+      "piste": "Garder un bourdon mineur pour donner un sens à l’écart chromatique de la basse.",
+      "tags": [
+        "harmonie",
+        "grave"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgHRN29CWXa/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "lean"
+        ]
+      }
+    },
+    {
+      "id": "DL051",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "015 · Contre-courant",
+      "piste": "Sur une fondamentale de mi, alterner les couleurs neuvième et onzième et laisser un écho de trois doubles croches.",
+      "tags": [
+        "harmonie",
+        "espace",
+        "dub"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgHIx3OD7WL/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "pair",
+          "throw",
+          "cross"
+        ]
+      }
+    },
+    {
+      "id": "DL052",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "014 · Corrosion",
+      "piste": "Sur une ligne acid courte, dissocier glissements, accent et ouverture du filtre sur quatre mesures.",
+      "tags": [
+        "timbre",
+        "séquence"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgHE7mDj_1y/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "bend",
+          "reso"
+        ]
+      }
+    },
+    {
+      "id": "DL053",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "013 · Couleur dorienne",
+      "piste": "Faire reconnaître le mode par une seule sixte majeure dans la basse, en tenant les autres repères.",
+      "tags": [
+        "harmonie",
+        "grave"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgFqvTIibZN/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "lean"
+        ]
+      }
+    },
+    {
+      "id": "DL054",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "The Bone Collector",
+      "piste": "Annonce de sortie musicale.",
+      "tags": [
+        "catalogue"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgFDA-3iZnz/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Annonce ou interlude, sans technique décrite."
+      }
+    },
+    {
+      "id": "DL055",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "012 · Sonde",
+      "piste": "Chercher le poids d’un kick doux sous une harmonie économique. Contrôler la longueur du retour.",
+      "tags": [
+        "grave",
+        "dub"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgE13IGDDiu/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "dubsend",
+          "rumble"
+        ]
+      }
+    },
+    {
+      "id": "DL056",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Rêve de machine",
+      "piste": "Séquence promotionnelle à consulter pour la relation image et son.",
+      "tags": [
+        "catalogue",
+        "VJ"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgCURxQjuvV/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Annonce ou interlude, sans technique décrite."
+      }
+    },
+    {
+      "id": "DL057",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "009 · Immersion",
+      "piste": "Tenir un accord mineur enrichi et réduire le clic du kick pour faire entendre le brouillard derrière lui.",
+      "tags": [
+        "texture",
+        "harmonie"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgB_nmvDH_5/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "room",
+          "cut"
+        ]
+      }
+    },
+    {
+      "id": "DL058",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "008 · Hypnose",
+      "piste": "Construire une mesure avec un fond grave qui recule à chaque impact. Comparer sans le retour.",
+      "tags": [
+        "grave",
+        "rythme"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgBCRqhjGEB/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "inhale"
+        ],
+        "note": "Les deux derniers pas restent vides avant le retour."
+      }
+    },
+    {
+      "id": "DL059",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Sillon de sortie",
+      "piste": "Adoucir l’attaque de la basse pour la faire émerger derrière le kick et écouter le résultat en mono.",
+      "tags": [
+        "grave",
+        "mix"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgA_vBCDGXg/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "late",
+          "attack"
+        ]
+      }
+    },
+    {
+      "id": "DL060",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Construire la pièce",
+      "piste": "Comparer une frappe sèche à sa diffusion mono puis à ses réflexions latérales et à son retour filtré.",
+      "tags": [
+        "espace",
+        "dub",
+        "mix"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgASsi7DhPG/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "bloom"
+        ],
+        "note": "Réflexions à 19 et 31 ms, attente de 32 ms, ouverture en 109 ms."
+      }
+    },
+    {
+      "id": "DL061",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "La morsure de l’accent",
+      "piste": "Sur une ligne inchangée, coupler accent et ouverture du filtre, puis comparer à gain égal.",
+      "tags": [
+        "timbre",
+        "rythme"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DgAAGjvjlHP/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "pickup"
+        ],
+        "note": "Ouvert à tous les styles dont la partition le permet."
+      }
+    },
+    {
+      "id": "DL062",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "La basse et le bois",
+      "piste": "Doubler une attaque, puis en faire une réponse de bois plus courte une double croche après.",
+      "tags": [
+        "rythme",
+        "grave"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Df_UjyADOTA/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "hocket"
+        ],
+        "note": "Une ligne partagée entre deux instruments."
+      }
+    },
+    {
+      "id": "DL063",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Le poids de la deuxième mesure",
+      "piste": "Décaler l’appui de basse, insérer une note fantôme et étirer une seule réponse vers la mesure suivante.",
+      "tags": [
+        "rythme",
+        "grave"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Df-h_L6jL9W/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "pickup"
+        ],
+        "note": "Ouvert à tous les styles dont la partition le permet."
+      }
+    },
+    {
+      "id": "DL064",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Une phrase à deux voix",
+      "piste": "Répartir les frappes d’une même phrase entre bois sec et tube creux, sans doubler la densité.",
+      "tags": [
+        "rythme",
+        "timbre"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Df-EhxYj1aL/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "hocket"
+        ],
+        "note": "Une ligne partagée entre deux instruments."
+      }
+    },
+    {
+      "id": "DL065",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Le plancher entre les kicks",
+      "piste": "Vérifier ce qu’une pièce filtrée apporte au grave et comment elle se retire à l’impact.",
+      "tags": [
+        "grave",
+        "espace"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Df9nYg2jpqz/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "undertow",
+          "rumble"
+        ],
+        "note": "Réservé à București et au jeu manuel : les autres niches ont déjà leur basse dans ces intervalles."
+      }
+    },
+    {
+      "id": "DL066",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "11 · Undertow, pièce du kick",
+      "piste": "Comparer le retour issu du kick avec et sans atténuation commandée par la piste sèche.",
+      "tags": [
+        "grave",
+        "espace",
+        "mix"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Df88S9oDHQf/",
+      "lecon": "11",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "undertow",
+          "rumble"
+        ],
+        "note": "Réservé à București et au jeu manuel : les autres niches ont déjà leur basse dans ces intervalles."
+      }
+    },
+    {
+      "id": "DL067",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "10 · Isobar, accord mobile",
+      "piste": "Modifier la fréquence du filtre sur huit mesures en gardant les notes de la nappe.",
+      "tags": [
+        "texture",
+        "espace",
+        "harmonie"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Df75E1LCYTu/",
+      "lecon": "10",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "sweep"
+        ],
+        "note": "Ouvert à tous les styles dont la partition le permet."
+      }
+    },
+    {
+      "id": "DL068",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "09 · Escapement, deux charleys",
+      "piste": "Retarder et adoucir une famille de doubles croches en gardant les appuis en place.",
+      "tags": [
+        "rythme",
+        "mix"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Df7zCPGj6vg/",
+      "lecon": "09",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "shuttle"
+        ],
+        "note": "Ouvert à tous les styles dont la partition le permet."
+      }
+    },
+    {
+      "id": "DL069",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "08 · Afterimage, réponses de rim",
+      "piste": "Faire chanter deux frappes par des échos filtrés et alterner la présence latérale.",
+      "tags": [
+        "espace",
+        "dub",
+        "rythme"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Df7yci6j0EN/",
+      "lecon": "08",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "dubsend"
+        ],
+        "note": "Ouvert à tous les styles dont la partition le permet."
+      }
+    },
+    {
+      "id": "DL070",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "07 · Pocket, réponse de basse",
+      "piste": "Dissocier durée, emplacement et accent de basse en gardant un kick identique.",
+      "tags": [
+        "grave",
+        "rythme"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Df7cckmDK7w/",
+      "lecon": "07",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "pickup"
+        ],
+        "note": "Ouvert à tous les styles dont la partition le permet."
+      }
+    },
+    {
+      "id": "DL071",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Marche sur sept pas",
+      "piste": "Contraindre la marche aléatoire dans une petite cellule FM impaire. Donner au motif une limite et un retour.",
+      "tags": [
+        "séquence",
+        "timbre"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Df6pH3EDDn3/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "cross"
+        ]
+      }
+    },
+    {
+      "id": "DL072",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Masse suspendue",
+      "piste": "Placer le retour grave derrière le kick et réserver le métal au contour rythmique.",
+      "tags": [
+        "grave",
+        "texture"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Df6aBp6jp1B/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "cross"
+        ]
+      }
+    },
+    {
+      "id": "DL073",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Sous pression",
+      "piste": "Distinguer le noyau grave soutenu et l’air dans le haut. Tester la pièce coupée puis dosée.",
+      "tags": [
+        "grave",
+        "mix"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Df6MihQDHpA/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "dip",
+          "delay"
+        ]
+      }
+    },
+    {
+      "id": "DL074",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Quinze contre seize",
+      "piste": "Laisser une séquence phrygienne perdre un pas par tour sur la mesure régulière.",
+      "tags": [
+        "séquence",
+        "harmonie"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Df5z2UqAp4-/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "comet"
+        ]
+      }
+    },
+    {
+      "id": "DL075",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Treize contre seize",
+      "piste": "Faire dériver un accord coupé sur treize pas sans réinitialiser son cycle au premier temps.",
+      "tags": [
+        "séquence",
+        "harmonie"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Df4tkWDDh-T/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "wheel",
+          "cross"
+        ]
+      }
+    },
+    {
+      "id": "DL076",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Neuf pas et sept reflets",
+      "piste": "Comparer la cellule monophonique à sa prolongation par des répétitions dégradées.",
+      "tags": [
+        "séquence",
+        "espace"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Df4hLfhjPBS/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "swarm",
+          "comet",
+          "cross"
+        ]
+      }
+    },
+    {
+      "id": "DL077",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Accorder la résonance",
+      "piste": "Composer les hauteurs en excitant une banque de résonateurs avec une impulsion courte.",
+      "tags": [
+        "timbre",
+        "séquence"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Df4Ec8OSsYl/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "plate",
+          "comet"
+        ],
+        "note": "Dix modes au lieu de seize. La résonance sympathique n’est pas reprise."
+      }
+    },
+    {
+      "id": "DL078",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Métal liquide",
+      "piste": "Écouter comment les silences d’une boucle de cinq pas découpent la résonance métallique.",
+      "tags": [
+        "timbre",
+        "séquence"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Df3lG93AvFB/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "lpg"
+        ]
+      }
+    },
+    {
+      "id": "DL079",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Du sinus à l’acier",
+      "piste": "Construire une percussion à deux opérateurs FM. Régler séparément la durée de l’attaque métallique et du corps.",
+      "tags": [
+        "timbre"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Df2zlX7jle9/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "steel"
+        ]
+      }
+    },
+    {
+      "id": "DL080",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Trois notes en mouvement",
+      "piste": "Limiter le vocabulaire et faire travailler les silences d’une séquence de sept pas.",
+      "tags": [
+        "séquence",
+        "harmonie"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Df2pZZpjjAl/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "comet"
+        ]
+      }
+    },
+    {
+      "id": "DL081",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "909 et assise mono",
+      "piste": "Mesurer la fin de la chute avant d’accorder la basse. À 440 Hz pour le la4, 41,2 Hz donne mi1 et ré1 vaut 36,71 Hz.",
+      "tags": [
+        "grave",
+        "contrôle"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Df1qxJSDPgS/",
+      "emploi": {
+        "etat": "ecartee",
+        "note": "Ré1 vaut 36,71 Hz, pas 41,2 Hz. Le reste de l’étude recoupe les fiches DL071 et DL085."
+      }
+    },
+    {
+      "id": "DL082",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "909 en fa",
+      "piste": "Comparer le kick seul au retour grave en gardant le centre mono. Fa1 vaut environ 43,65 Hz.",
+      "tags": [
+        "grave",
+        "mix"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Df1ncYXSxZC/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "rumble"
+        ]
+      }
+    },
+    {
+      "id": "DL083",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "La ligne divisée",
+      "piste": "Ancrer le kick sur quatre temps et découpler la période de la ligne de onze pas.",
+      "tags": [
+        "grave",
+        "séquence"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Dfz-_Z2jKoZ/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "odd",
+          "comet"
+        ]
+      }
+    },
+    {
+      "id": "DL084",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Impulsion FM et pliage",
+      "piste": "Suivre le spectre d’une impulsion à cinq pas pendant le pliage d’onde. Faire réagir les anneaux à ce mouvement.",
+      "tags": [
+        "VJ",
+        "timbre"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Dfz-qekjLZE/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "pli"
+        ],
+        "note": "Repliement repris. Les deux coupures mobiles ne le sont pas."
+      }
+    },
+    {
+      "id": "DL085",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Acid sur neuf pas",
+      "piste": "Opposer une ligne acid de longueur impaire à une batterie qui indique encore la mesure.",
+      "tags": [
+        "séquence",
+        "rythme"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Dfze59-DmYW/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "odd"
+        ]
+      }
+    },
+    {
+      "id": "DL086",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Résonance métallique en image",
+      "piste": "Faire évoluer l’inharmonicité sur deux sinus et dessiner les modes dominants de la plaque.",
+      "tags": [
+        "VJ",
+        "timbre"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DfzRu3WDMPn/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "plaque",
+          "plate"
+        ],
+        "note": "Figures de Chladni tirées de deux hauteurs de la partition."
+      }
+    },
+    {
+      "id": "DL087",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Sept pas sous le shuffle",
+      "piste": "Décaler une cellule à trois impacts par rapport à un sol régulier. Laisser les charleys porter le balancement.",
+      "tags": [
+        "séquence",
+        "rythme"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Dfyb0FMDM1N/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "wheel"
+        ]
+      }
+    },
+    {
+      "id": "DL088",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "La boucle raccourcie",
+      "piste": "Comparer le retour d’une mélodie de seize pas à sa réduction sur sept, kick identique.",
+      "tags": [
+        "séquence"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DfySr3MjAjv/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "odd"
+        ]
+      }
+    },
+    {
+      "id": "DL089",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Deux horloges proches",
+      "piste": "Réserver le frottement d’un demi-ton à une couche limitée et garder la référence du grave.",
+      "tags": [
+        "harmonie",
+        "séquence"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Dfx7RbajlD1/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "cut"
+        ],
+        "note": "Carte « Deux horloges presque d’accord »."
+      }
+    },
+    {
+      "id": "DL090",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Une courbe de dix-sept mesures",
+      "piste": "Ne changer que la couleur d’une note pendant que trois autres couches restent stables.",
+      "tags": [
+        "timbre",
+        "arrangement"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DfxfWo0D4Ih/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "cut"
+        ],
+        "note": "Une seule couleur bouge, sur dix-sept mesures, à București."
+      }
+    },
+    {
+      "id": "DL091",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Cinq pas sur quatre",
+      "piste": "Dissocier la cellule tournante de l’assise. Vérifier le grave à l’accordeur, car 41 Hz est voisin de mi1, pas de ré1.",
+      "tags": [
+        "séquence",
+        "contrôle"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DfxAYZzjJ1k/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "odd",
+          "horloge"
+        ]
+      }
+    },
+    {
+      "id": "DL092",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Battement lent",
+      "piste": "Comparer la période d’un filtre libre et celle d’une cellule en trois doubles croches. Surveiller la fatigue du demi-ton tenu.",
+      "tags": [
+        "timbre",
+        "harmonie"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Dfwc39VSBL6/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "cut"
+        ],
+        "note": "Carte « Deux horloges presque d’accord »."
+      }
+    },
+    {
+      "id": "DL093",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Mémoire derrière le verre",
+      "piste": "Piste visuelle pour faire réapparaître un même objet avec un contour différent à chaque rappel.",
+      "tags": [
+        "VJ"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DfwVTwPDlEh/",
+      "emploi": {
+        "etat": "ecartee",
+        "note": "Films générés image par image. Le moteur dessine, il ne rejoue pas de séquence filmée."
+      }
+    },
+    {
+      "id": "DL094",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "La spirale qui compte",
+      "piste": "Idée visuelle pour mapper une série périodique sur des motifs qui changent de support.",
+      "tags": [
+        "VJ"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Dfu7O-2jPlA/",
+      "emploi": {
+        "etat": "ecartee",
+        "note": "Films générés image par image. Le moteur dessine, il ne rejoue pas de séquence filmée."
+      }
+    },
+    {
+      "id": "DL095",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "SYNTH.MEM.07 · This Mortal Coil",
+      "piste": "Référence de narration audiovisuelle autour de la prédiction et du geste humain.",
+      "tags": [
+        "VJ"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DfRiA5dCb16/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Œuvre audiovisuelle, sans technique décrite."
+      }
+    },
+    {
+      "id": "DL096",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "SUB.FRAME.03 · Deuxième fragment",
+      "piste": "Étudier le raccord avec le premier fragment en conservant une silhouette reconnaissable.",
+      "tags": [
+        "VJ"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/De5tXt_DtkC/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Œuvre audiovisuelle, sans technique décrite."
+      }
+    },
+    {
+      "id": "DL097",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Intermittence · Troisième fragment",
+      "piste": "Comparer le retour du thème en contexte collectif aux deux premiers fragments.",
+      "tags": [
+        "VJ"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/De4nZYME9JM/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Œuvre audiovisuelle, sans technique décrite."
+      }
+    },
+    {
+      "id": "DL098",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Intermittence · Deuxième fragment",
+      "piste": "Repérer quel détail permet de relier deux extraits séparés.",
+      "tags": [
+        "VJ"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/De3-v4Tj3v0/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Œuvre audiovisuelle, sans technique décrite."
+      }
+    },
+    {
+      "id": "DL099",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Intermittence · Premier fragment",
+      "piste": "Définir un signal image qui reprend vie au retour d’un motif musical.",
+      "tags": [
+        "VJ"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/De3Zb7Yj9Zz/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "visu"
+        ],
+        "note": "La direction visuelle retrouve la même scène au retour du motif."
+      }
+    },
+    {
+      "id": "DL100",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Tallow and Tungsten · Premier fragment",
+      "piste": "Référence pour le contraste entre matière tangible et mémoire reconstruite.",
+      "tags": [
+        "VJ"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/De0iNWPjMIq/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Œuvre audiovisuelle, sans technique décrite."
+      }
+    },
+    {
+      "id": "DL101",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Cognitive Drift",
+      "piste": "Associer les interruptions d’une image au silence d’une seule voix.",
+      "tags": [
+        "VJ"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DecF_UFy_jX/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "phare"
+        ],
+        "note": "Un faisceau s’éteint quand sa voix se tait."
+      }
+    },
+    {
+      "id": "DL102",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "SYNTH.MEM en collection",
+      "piste": "Annonce en collaboration avec la Fondazione Aversano. Conserver le lien du compte qui héberge la publication.",
+      "tags": [
+        "catalogue",
+        "VJ"
+      ],
+      "url": "https://www.instagram.com/fondazioneaversano/reel/DeQANzsSBF_/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Annonce, sans technique décrite."
+      }
+    },
+    {
+      "id": "DL103",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "The Acoustic Shadow · Annonce balisée",
+      "piste": "Référence narrative sur la relation entre souvenir et écoute.",
+      "tags": [
+        "catalogue",
+        "VJ"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DeOKJbjB8JS/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Annonce, sans technique décrite."
+      }
+    },
+    {
+      "id": "DL104",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "The Acoustic Shadow · Autre notice",
+      "piste": "Même œuvre avec une seconde publication. Grouper pour l’analyse musicale.",
+      "tags": [
+        "catalogue",
+        "VJ"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DeOFYKbBrk9/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Annonce, sans technique décrite."
+      }
+    },
+    {
+      "id": "DL105",
+      "source": "Deconstruct Lab",
+      "type": "photo",
+      "titre": "Frontline DSPCH",
+      "piste": "Annonce de sortie avec date et label. Repère discographique.",
+      "tags": [
+        "catalogue"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/p/DVNsD1sgVMq/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Annonce, sans technique décrite."
+      }
+    },
+    {
+      "id": "DL106",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Transmission · Première notice",
+      "piste": "Annonce de lancement. Texte commun avec la publication suivante.",
+      "tags": [
+        "catalogue"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DUit3tYAVMy/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Annonce, sans technique décrite."
+      }
+    },
+    {
+      "id": "DL107",
+      "source": "Deconstruct Lab",
+      "type": "photo",
+      "titre": "Transmission · Seconde notice",
+      "piste": "Autre permalien du même texte de lancement. Aucun poids supplémentaire dans la sélection.",
+      "tags": [
+        "catalogue"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/p/DUhx0YagQjg/",
+      "texteIdentique": "DL106",
+      "emploi": {
+        "etat": "repere",
+        "note": "Annonce, sans technique décrite."
+      }
+    },
+    {
+      "id": "DL108",
+      "source": "Deconstruct Lab",
+      "type": "reel",
+      "titre": "Compte à rebours",
+      "piste": "Annonce initiale du projet.",
+      "tags": [
+        "catalogue"
+      ],
+      "url": "https://www.instagram.com/deconstruct_lab/reel/DUH87j4AViW/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Annonce, sans technique décrite."
+      }
+    },
+    {
+      "id": "LAB07",
+      "source": "Techno Lessons 001",
+      "type": "mesure",
+      "titre": "07 · Pocket",
+      "mesure": "L’exemple A aligne huit notes sur les temps en deux mesures. B en place dix entre les appuis, avec des portes de 45,93 à 154,83 ms et une médiane de 85,23 ms.",
+      "piste": "Écrire la basse dans les intervalles du kick. Évaluer d’abord le placement, puis les durées et l’accent. Garder la possibilité de ne jouer aucune note fantôme.",
+      "tags": [
+        "grave",
+        "rythme"
+      ],
+      "publication": "DL070",
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Df7cckmDK7w/",
+      "bpm": 132,
+      "mesures": 50,
+      "attaques": 813,
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "pickup"
+        ]
+      }
+    },
+    {
+      "id": "LAB08",
+      "source": "Techno Lessons 001",
+      "type": "mesure",
+      "titre": "08 · Afterimage",
+      "mesure": "La boucle ne porte que deux impacts de rim en deux mesures. À 132 BPM, un retard de trois doubles croches vaut 340,91 ms. Les deux frappes fournies durent 370 ms.",
+      "piste": "Créer les réponses sur le retour filtré. Réduire ce retour à l’arrivée du kick. Vérifier que l’espace libéré reste audible en mono.",
+      "tags": [
+        "espace",
+        "rythme",
+        "dub"
+      ],
+      "publication": "DL069",
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Df7yci6j0EN/",
+      "bpm": 132,
+      "mesures": 50,
+      "attaques": 555,
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "dubsend"
+        ]
+      }
+    },
+    {
+      "id": "LAB09",
+      "source": "Techno Lessons 001",
+      "type": "mesure",
+      "titre": "09 · Escapement",
+      "mesure": "À 133 BPM, les seize frappes intermédiaires reculent chacune de 48 ticks sur 960 par noire, soit 22,56 ms. Les seize ancrages restent identiques, de même que les vélocités entre les deux clips.",
+      "piste": "Séparer accent et retard. Adapter le retard à la double croche du tempo local et réserver la grille droite aux appuis.",
+      "tags": [
+        "rythme",
+        "contrôle"
+      ],
+      "publication": "DL068",
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Df7zCPGj6vg/",
+      "bpm": 133,
+      "mesures": 50,
+      "attaques": 1007,
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "shuttle"
+        ]
+      }
+    },
+    {
+      "id": "LAB10",
+      "source": "Techno Lessons 001",
+      "type": "mesure",
+      "titre": "10 · Isobar",
+      "mesure": "Les cinq notes de la nappe tiennent ensemble pendant huit mesures, soit 14,328 s à 134 BPM. Le guide propose un cycle de filtre sur cette durée, environ 0,070 Hz.",
+      "piste": "Garder l’accord et moduler sa couleur à l’échelle de la phrase. Comparer mono et stéréo en surveillant la place de la basse.",
+      "tags": [
+        "texture",
+        "espace",
+        "harmonie"
+      ],
+      "publication": "DL067",
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Df75E1LCYTu/",
+      "bpm": 134,
+      "mesures": 50,
+      "attaques": 706,
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "sweep"
+        ]
+      }
+    },
+    {
+      "id": "LAB11",
+      "source": "Techno Lessons 001",
+      "type": "mesure",
+      "titre": "11 · Undertow",
+      "mesure": "À 48 kHz, le maximum spectral du kick vaut 52,78 Hz et celui du retour traité 52,40 Hz. Le fichier de retour contient 99,8 % de son énergie spectrale fenêtrée entre 35 et 190 Hz.",
+      "piste": "Comparer le retour seul, le kick seul puis les deux. Contrôler la somme et l’extinction du retour avant l’impact suivant. Éviter de cumuler ce procédé et une basse continue.",
+      "tags": [
+        "grave",
+        "espace",
+        "contrôle"
+      ],
+      "publication": "DL066",
+      "url": "https://www.instagram.com/deconstruct_lab/reel/Df88S9oDHQf/",
+      "bpm": 131,
+      "mesures": 50,
+      "attaques": 704,
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "undertow",
+          "rumble"
+        ],
+        "note": "Réservé à București et au jeu manuel : les autres niches ont déjà leur basse dans ces intervalles."
+      }
+    },
+    {
+      "id": "WEB001",
+      "source": "Minimal Improvements",
+      "type": "programme",
+      "titre": "Mihai Pol, séquences et textures",
+      "piste": "Le programme décrit un séquenceur pour les petites percussions et une pièce commandée par la frappe sèche. Tester une seule voix de fond générative, puis en retenir deux variations pour l’arrangement.",
+      "tags": [
+        "rythme",
+        "texture",
+        "sélection"
+      ],
+      "url": "https://minimalimprovements.com/posts/track-breakdown-100379829",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "undertow"
+        ]
+      }
+    },
+    {
+      "id": "WEB002",
+      "source": "Minimal Improvements",
+      "type": "programme",
+      "titre": "Silat Beksi, batterie et basse",
+      "piste": "Le descriptif associe expression, percussions générées et propositions de basse. Écouter chaque basse avec le même kick avant de développer la meilleure.",
+      "tags": [
+        "grave",
+        "rythme",
+        "sélection"
+      ],
+      "url": "https://minimalimprovements.com/posts/silat-beksi-bass-130091937",
+      "emploi": {
+        "etat": "presente",
+        "note": "Plusieurs candidats sont écoutés avant de choisir un titre."
+      }
+    },
+    {
+      "id": "WEB003",
+      "source": "Minimal Improvements",
+      "type": "programme",
+      "titre": "Okain, idées mélodiques et matières",
+      "piste": "Le programme distingue génération de fragments et sélection après enregistrement. Faire concourir plusieurs prises sur le même accompagnement et mémoriser la meilleure.",
+      "tags": [
+        "harmonie",
+        "texture",
+        "sélection"
+      ],
+      "url": "https://minimalimprovements.com/posts/okain-melodies-113078646",
+      "emploi": {
+        "etat": "presente",
+        "note": "Plusieurs candidats sont écoutés avant de choisir un titre."
+      }
+    },
+    {
+      "id": "WEB004",
+      "source": "Minimal Improvements",
+      "type": "programme",
+      "titre": "Brawther, architecture d’un remix",
+      "piste": "Étudier le plan d’un arrangement deep à l’échelle des fonctions. Dessiner entrées, retraits et changements d’accent sans reprendre les notes.",
+      "tags": [
+        "arrangement",
+        "sélection"
+      ],
+      "url": "https://minimalimprovements.com/posts/track-breakdown-89966552",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "WEB005",
+      "source": "Minimal Improvements",
+      "type": "programme",
+      "titre": "Ponctuation de batterie en house et minimal",
+      "piste": "Comparer, sur la dernière demi-mesure, une frappe absente, une anticipation et un rappel. Garder le silence comme candidat.",
+      "tags": [
+        "rythme",
+        "arrangement"
+      ],
+      "url": "https://minimalimprovements.com/posts/how-to-make-drum-161413184",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "every",
+          "mask"
+        ]
+      }
+    },
+    {
+      "id": "WEB006",
+      "source": "Minimal Improvements",
+      "type": "programme",
+      "titre": "Démarrer par le groove et les accords",
+      "piste": "Seul le thème de l’épisode est exploitable publiquement. Comparer deux accords sur la même boucle avant d’écrire un titre complet.",
+      "tags": [
+        "harmonie",
+        "rythme"
+      ],
+      "url": "https://minimalimprovements.com/posts/track-from-1-1-123537524",
+      "emploi": {
+        "etat": "repere",
+        "note": "Seul le thème de l’épisode est public."
+      }
+    },
+    {
+      "id": "WEB007",
+      "source": "Minimal Improvements",
+      "type": "programme",
+      "titre": "Mother’s Love, mouvement de basse",
+      "piste": "Le descriptif mentionne cloche transposée, dent de scie grave et boucle longue. Tester un transitoire de cloche sur une basse stable sans doubler le sub.",
+      "tags": [
+        "grave",
+        "timbre"
+      ],
+      "url": "https://minimalimprovements.com/posts/track-breakdown-144457414",
+      "emploi": {
+        "etat": "ecartee",
+        "note": "Une cloche échantillonnée sur la basse. Aucun échantillon tiers n’entre dans le projet."
+      }
+    },
+    {
+      "id": "WEB008",
+      "source": "Attack Magazine",
+      "type": "atelier",
+      "titre": "Démonter une boucle de minimal house",
+      "piste": "Découper la batterie par fonctions. Conserver l’impulsion et faire varier longueur et accent des percussions intermédiaires.",
+      "tags": [
+        "rythme"
+      ],
+      "url": "https://www.attackmagazine.com/technique/beat-dissected/minimal-house/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "vary",
+          "every"
+        ]
+      }
+    },
+    {
+      "id": "WEB009",
+      "source": "Attack Magazine",
+      "type": "atelier",
+      "titre": "Dub techno dans la filiation de Basic Channel",
+      "piste": "Comparer les couches sèches au rythme perçu avec les retours. Vérifier que l’écho occupe une place laissée libre.",
+      "tags": [
+        "dub",
+        "espace",
+        "rythme"
+      ],
+      "url": "https://www.attackmagazine.com/technique/beat-dissected/basic-channel-style-dub-techno/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "delay",
+          "dubsend"
+        ]
+      }
+    },
+    {
+      "id": "WEB010",
+      "source": "Ableton",
+      "type": "atelier",
+      "titre": "El Choop et Pizza Hotline, concevoir l’accord dub",
+      "piste": "Faire porter l’identité du stab par son enveloppe et le traitement de l’espace. Évaluer si l’on reconnaît encore le geste après les répétitions.",
+      "tags": [
+        "timbre",
+        "harmonie",
+        "dub"
+      ],
+      "url": "https://www.ableton.com/en/blog/designing-dub-chords-in-ableton-live-with-el-chooppizza-hotline/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "dubstab"
+        ]
+      }
+    },
+    {
+      "id": "WEB011",
+      "source": "Attack Magazine",
+      "type": "atelier",
+      "titre": "Mixer la microhouse par groupes",
+      "piste": "Équilibrer le squelette de batterie et la percussion de détail séparément. Réintroduire le rim en contrôlant le poids de son décalage.",
+      "tags": [
+        "mix",
+        "rythme"
+      ],
+      "url": "https://www.attackmagazine.com/technique/tutorials/mixing-microhouse/",
+      "emploi": {
+        "etat": "presente",
+        "note": "Correction de niveau par piste après la préécoute."
+      }
+    },
+    {
+      "id": "WEB012",
+      "source": "Attack Magazine",
+      "type": "atelier",
+      "titre": "Synthétiser l’accord dub",
+      "piste": "Comparer deux articulations de filtre sur les mêmes notes puis fixer la durée audible au milieu de la batterie.",
+      "tags": [
+        "harmonie",
+        "timbre",
+        "dub"
+      ],
+      "url": "https://www.attackmagazine.com/technique/synth-secrets/dub-techno-synth-chords/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "dubstab"
+        ]
+      }
+    },
+    {
+      "id": "WEB013",
+      "source": "Attack Magazine",
+      "type": "atelier",
+      "titre": "Délai dub avec effets standards",
+      "piste": "Installer un renvoi distinct du signal sec. Tester la décroissance du spectre à chaque tour et borner le gain de boucle.",
+      "tags": [
+        "espace",
+        "dub",
+        "mix"
+      ],
+      "url": "https://www.attackmagazine.com/technique/tutorials/creating-dub-delays-with-standard-plugins/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "cross",
+          "delay"
+        ],
+        "note": "Les deux têtes limitent et assombrissent chaque tour. Elles n’étaient ouvertes qu’à Berlin."
+      }
+    },
+    {
+      "id": "WEB014",
+      "source": "Attack Magazine",
+      "type": "atelier",
+      "titre": "Techno minimale dépouillée",
+      "piste": "Tester si la transformation d’une seule percussion apporte davantage qu’une voix supplémentaire.",
+      "tags": [
+        "timbre",
+        "rythme"
+      ],
+      "url": "https://www.attackmagazine.com/technique/beat-dissected/sub-zero-minimal-techno/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "iter",
+          "vary"
+        ]
+      }
+    },
+    {
+      "id": "WEB015",
+      "source": "MusicRadar",
+      "type": "atelier",
+      "titre": "Percussions pour le dub techno",
+      "piste": "Traiter le tom comme une note de basse secondaire. Écourter sa résonance si la fondamentale disparaît.",
+      "tags": [
+        "rythme",
+        "grave",
+        "dub"
+      ],
+      "url": "https://www.musicradar.com/how-to/dub-techno-percussion",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "throw"
+        ],
+        "note": "Le tom répond une mesure sur deux, dans l’écho."
+      }
+    },
+    {
+      "id": "WEB016",
+      "source": "MusicRadar",
+      "type": "atelier",
+      "titre": "Rapports rythmiques dans Live",
+      "piste": "Écouter le rapport trois contre quatre sur deux instruments. Comparer à une simple boucle raccourcie, qui produit un déplacement différent.",
+      "tags": [
+        "rythme",
+        "séquence"
+      ],
+      "url": "https://www.musicradar.com/how-to/how-to-perfect-your-polyrhythms-in-ableton-live",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "three"
+        ]
+      }
+    },
+    {
+      "id": "WEB017",
+      "source": "Ableton Learning Music",
+      "type": "atelier",
+      "titre": "Banc interactif de lignes de basse",
+      "piste": "Changer la position d’un seul événement et écouter la relation au temps, à hauteur inchangée.",
+      "tags": [
+        "grave",
+        "rythme"
+      ],
+      "url": "https://learningmusic.ableton.com/make-basslines/play-with-basslines.html",
+      "emploi": {
+        "etat": "repere",
+        "note": "Banc interactif à pratiquer."
+      }
+    },
+    {
+      "id": "WEB018",
+      "source": "Ableton Learning Music",
+      "type": "atelier",
+      "titre": "Banc interactif de structure",
+      "piste": "Comparer plusieurs distributions des mêmes blocs. Nommer le point de bascule à l’oreille.",
+      "tags": [
+        "arrangement"
+      ],
+      "url": "https://learningmusic.ableton.com/song-structure/song-structure.html",
+      "emploi": {
+        "etat": "repere",
+        "note": "Banc interactif à pratiquer."
+      }
+    },
+    {
+      "id": "WEB019",
+      "source": "Ableton Making Music",
+      "type": "atelier",
+      "titre": "Cycles asynchrones",
+      "piste": "Laisser une boucle secondaire franchir la barre de mesure. Calculer sa première coïncidence avec la batterie pour programmer un rappel.",
+      "tags": [
+        "séquence",
+        "arrangement"
+      ],
+      "url": "https://makingmusic.ableton.com/asynchronous-or-polyrhythmic-loops",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "comet",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "id": "WEB020",
+      "source": "Ableton Loop",
+      "type": "entretien",
+      "titre": "Répétition, variation et échantillonnage",
+      "piste": "Comparer les passages dont le sens change par le contexte. Prévoir une occasion de revenir au geste d’origine sans le modifier.",
+      "tags": [
+        "arrangement",
+        "sélection"
+      ],
+      "url": "https://www.ableton.com/en/blog/repetition-variation-and-sampling/",
+      "emploi": {
+        "etat": "presente",
+        "note": "Rappel du thème à la demande ou par l’agent."
+      }
+    },
+    {
+      "id": "WEB021",
+      "source": "XLR8R",
+      "type": "scène",
+      "titre": "Rhadoo, Raresh, Petre Inspirescu et le collectif [a:rpia:r]",
+      "piste": "Le reportage relie sélection, temps long et projections de la scène roumaine. Déclencher un changement visuel au changement de relation musicale, en laissant vivre les motifs.",
+      "tags": [
+        "VJ",
+        "live",
+        "arrangement"
+      ],
+      "url": "https://xlr8r.com/features/romania-exquisitely-elusive/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "visu"
+        ]
+      }
+    },
+    {
+      "id": "WEB022",
+      "source": "Soundwall",
+      "type": "entretien",
+      "titre": "Raresh et Praslea, jeu en duo",
+      "piste": "Étudier leur pratique du dos-à-dos. Organiser les deux platines pour que la seconde réponde à la première avant de prendre le rôle principal.",
+      "tags": [
+        "live",
+        "arrangement"
+      ],
+      "url": "https://www.soundwall.it/raresh-qualcosa-di-ma-non-troppo/",
+      "emploi": {
+        "etat": "presente",
+        "note": "Deux platines et deux éditeurs qui se répondent."
+      }
+    },
+    {
+      "id": "WEB023",
+      "source": "fabric",
+      "type": "entretien",
+      "titre": "Petre Inspirescu, chambre et fin de nuit",
+      "piste": "Distinguer la retenue d’une fin de set du langage de chambre. Essayer des silences longs et une seule ligne acoustique articulée.",
+      "tags": [
+        "harmonie",
+        "timbre",
+        "live"
+      ],
+      "url": "https://www.fabriclondon.com/posts/in-conversation-petre-inspirescu-speaks",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "inhale"
+        ]
+      }
+    },
+    {
+      "id": "WEB024",
+      "source": "XLR8R",
+      "type": "entretien",
+      "titre": "Ricardo Villalobos, espace enregistré",
+      "piste": "Traiter la distance au son comme un paramètre de composition. Comparer une prise proche et son reflet sur une seule source.",
+      "tags": [
+        "espace",
+        "texture"
+      ],
+      "url": "https://xlr8r.com/features/ricardo-villalobos-sacred-art/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "bloom"
+        ]
+      }
+    },
+    {
+      "id": "WEB025",
+      "source": "fabric",
+      "type": "scène",
+      "titre": "Barac, contrastes de climat",
+      "piste": "La sélection du club traverse plusieurs couleurs émotionnelles. Faire changer la lumière harmonique à densité constante, puis écouter si la différence survit en mono.",
+      "tags": [
+        "harmonie",
+        "sélection"
+      ],
+      "url": "https://www.fabriclondon.com/posts/crate-diggin-our-favourite-tracks-from-baracs-back-catalogue",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "scale"
+        ]
+      }
+    },
+    {
+      "id": "WEB026",
+      "source": "XLR8R",
+      "type": "scène",
+      "titre": "Priku, mix de club 477",
+      "piste": "Point d’écoute pour relever les changements de fonction du grave et la durée des relais. Aucune durée de transition n’est déduite de la présentation du mix.",
+      "tags": [
+        "live",
+        "sélection"
+      ],
+      "url": "https://xlr8r.com/podcasts/podcast-477-priku/",
+      "emploi": {
+        "etat": "repere",
+        "note": "À écouter."
+      }
+    },
+    {
+      "id": "WEB027",
+      "source": "Trommel",
+      "type": "entretien",
+      "titre": "Cezar, Understand et Sunwaves",
+      "piste": "Penser le set en fonction de la salle et de la circulation entre styles. Garder une issue discrète si le public répond au groove en place.",
+      "tags": [
+        "live",
+        "arrangement"
+      ],
+      "url": "https://trommelmusic.com/featured/trommel-on-site/cezar-djing-as-storytelling/",
+      "emploi": {
+        "etat": "presente",
+        "note": "Durées de relais et fenêtres sans voix dominante."
+      }
+    },
+    {
+      "id": "WEB028",
+      "source": "XLR8R",
+      "type": "entretien",
+      "titre": "Cristi Cons, formation classique et Amphia",
+      "piste": "Faire dialoguer des lignes indépendantes en gardant un point commun entre les accords. Évaluer la conduite des voix hors batterie.",
+      "tags": [
+        "harmonie",
+        "arrangement"
+      ],
+      "url": "https://xlr8r.com/features/cristi-cons-a-man-of-two-worlds/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "follow"
+        ]
+      }
+    },
+    {
+      "id": "WEB029",
+      "source": "XLR8R",
+      "type": "entretien",
+      "titre": "Vlad Caia, outils de studio",
+      "piste": "Organiser les gestes d’effets jouables séparément du générateur de notes. Réserver une marge à l’interprétation.",
+      "tags": [
+        "live",
+        "espace"
+      ],
+      "url": "https://xlr8r.com/features/studio-essentials-vlad-caia/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "cross",
+          "bloom",
+          "inhale"
+        ],
+        "note": "Les retours se jouent séparément des notes."
+      }
+    },
+    {
+      "id": "WEB030",
+      "source": "fabric",
+      "type": "entretien",
+      "titre": "SIT, deux musiciens sur des boucles",
+      "piste": "Distribuer les rôles et laisser le second interprète déplacer une boucle sans refaire tout l’arrangement.",
+      "tags": [
+        "live",
+        "séquence"
+      ],
+      "url": "https://www.fabriclondon.com/posts/introducing-sit-cristi-cons-and-vlad-caiai",
+      "emploi": {
+        "etat": "presente",
+        "note": "Deux platines et deux éditeurs qui se répondent."
+      }
+    },
+    {
+      "id": "WEB031",
+      "source": "Trommel",
+      "type": "scène",
+      "titre": "Arapu sur Atipic, Slower et Blues",
+      "piste": "Comparer deux climats sur un même disque du catalogue de Priku. Concevoir un contraste de toucher avant de changer de palette.",
+      "tags": [
+        "timbre",
+        "sélection"
+      ],
+      "url": "https://trommelmusic.com/music/review-arapu-atipic-lab-001/",
+      "emploi": {
+        "etat": "repere",
+        "note": "À écouter."
+      }
+    },
+    {
+      "id": "WEB032",
+      "source": "MEOKO",
+      "type": "entretien",
+      "titre": "Nu Zau, la place pour superposer",
+      "piste": "Tester une forme allongée avec des fenêtres sans voix dominante pour qu’une deuxième platine puisse entrer.",
+      "tags": [
+        "live",
+        "arrangement"
+      ],
+      "url": "https://meoko.net/interviews/nu-zau-growing-up-in-bucharest-music-production-and-2014-exclusive-music",
+      "emploi": {
+        "etat": "presente",
+        "note": "Durées de relais et fenêtres sans voix dominante."
+      }
+    },
+    {
+      "id": "WEB033",
+      "source": "Exclaim!",
+      "type": "scène",
+      "titre": "Margaret Dygas chez Perlon",
+      "piste": "Traiter une ponctuation de piano comme une percussion. Déplacer l’attaque et laisser une partie du registre vide.",
+      "tags": [
+        "rythme",
+        "timbre",
+        "harmonie"
+      ],
+      "url": "https://exclaim.ca/music/article/margaret_dygas-margaret_dygas",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "piano"
+        ]
+      }
+    },
+    {
+      "id": "WEB034",
+      "source": "Strudel",
+      "type": "documentation",
+      "titre": "Construire et transformer un motif",
+      "piste": "Séparer la définition d’un motif et ses transformations réversibles. Rejouer la même source après une variation pour en juger la parenté.",
+      "tags": [
+        "séquence",
+        "live"
+      ],
+      "url": "https://strudel.cc/learn/factories/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "iter",
+          "fast",
+          "slow"
+        ]
+      }
+    },
+    {
+      "id": "WEB035",
+      "source": "Strudel",
+      "type": "documentation",
+      "titre": "Déplacer les pas à une échelle choisie",
+      "piste": "Indiquer l’échelle métrique de l’opération. Vérifier qu’un déplacement de détail conserve la durée du cycle principal.",
+      "tags": [
+        "séquence",
+        "rythme"
+      ],
+      "url": "https://strudel.cc/learn/stepwise/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "iter",
+          "fast",
+          "slow"
+        ]
+      }
+    },
+    {
+      "id": "WEB036",
+      "source": "TidalCycles",
+      "type": "documentation",
+      "titre": "Ajouter un instrument à SuperDirt",
+      "piste": "Isoler génération des événements et définition de la voix. Garder des unités et des plages musicales communes aux synthés.",
+      "tags": [
+        "live",
+        "timbre"
+      ],
+      "url": "https://tidalcycles.org/docs/configuration/adding_synthesizers/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "sound"
+        ]
+      }
+    },
+    {
+      "id": "WEB037",
+      "source": "TidalCycles",
+      "type": "documentation",
+      "titre": "Ajouter un effet à SuperDirt",
+      "piste": "Rendre les paramètres d’effet adressables depuis le motif. Définir une position neutre et un retour sûr avant une modulation live.",
+      "tags": [
+        "espace",
+        "live"
+      ],
+      "url": "https://tidalcycles.org/docs/configuration/adding_effects/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "cross",
+          "bloom",
+          "inhale",
+          "pli"
+        ]
+      }
+    },
+    {
+      "id": "WEB038",
+      "source": "Cycling ’74",
+      "type": "documentation",
+      "titre": "Max MSP, séquencer au rythme du signal",
+      "piste": "Comparer l’horloge audio et l’ordonnanceur des messages. Mesurer les écarts d’attaque avant de déplacer du calcul dans le traitement audio.",
+      "tags": [
+        "séquence",
+        "contrôle"
+      ],
+      "url": "https://docs.cycling74.com/learn/articles/12_sequencingchapter01/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Documentation d’un autre logiciel."
+      }
+    },
+    {
+      "id": "WEB039",
+      "source": "SuperCollider",
+      "type": "documentation",
+      "titre": "Composer des motifs en couches",
+      "piste": "Faire varier une propriété dans un flux séparé et préciser quel motif a priorité sur les autres.",
+      "tags": [
+        "séquence",
+        "live"
+      ],
+      "url": "https://doc.sccode.org/Tutorials/A-Practical-Guide/PG_06c_Composition_of_Patterns.html",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "add",
+          "struct"
+        ]
+      }
+    },
+    {
+      "id": "WEB040",
+      "source": "Cycling ’74",
+      "type": "documentation",
+      "titre": "Max MSP, boucles de retard",
+      "piste": "Écouter l’amortissement d’une impulsion isolée. Fixer une limite de réinjection et amortir les aigus avant chaque retour.",
+      "tags": [
+        "espace",
+        "contrôle"
+      ],
+      "url": "https://docs.cycling74.com/legacy/max5/tutorials/msp-tut/mspchapter28.html",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "cross",
+          "delay"
+        ],
+        "note": "Les deux têtes limitent et assombrissent chaque tour. Elles n’étaient ouvertes qu’à Berlin."
+      }
+    },
+    {
+      "id": "WEB041",
+      "source": "Cycling ’74",
+      "type": "extension",
+      "titre": "FlowSwing, grilles inégales",
+      "piste": "Faire suivre une même grille mobile à plusieurs accents apparentés. Garder une grille fixe pour les appuis.",
+      "tags": [
+        "rythme",
+        "live"
+      ],
+      "url": "https://cycling74.com/packages/flowswing",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "shuttle",
+          "pocket"
+        ]
+      }
+    },
+    {
+      "id": "WEB042",
+      "source": "Bitwig",
+      "type": "documentation",
+      "titre": "Note FX, répétition et longueur",
+      "piste": "Donner une durée propre à chaque famille avant de décider du nombre d’attaques. Contrôler le chevauchement des notes.",
+      "tags": [
+        "rythme",
+        "séquence"
+      ],
+      "url": "https://www.bitwig.com/userguide/latest/note_fx/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "gate",
+          "decay"
+        ]
+      }
+    },
+    {
+      "id": "WEB043",
+      "source": "Bitwig",
+      "type": "documentation",
+      "titre": "Operators, récurrences conditionnelles",
+      "piste": "Associer une ponctuation à un tour précis de la boucle. Préserver une répétition exacte lorsque la phrase en a besoin.",
+      "tags": [
+        "séquence",
+        "arrangement"
+      ],
+      "url": "https://www.bitwig.com/userguide/latest/operators/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "every",
+          "mask"
+        ]
+      }
+    },
+    {
+      "id": "WEB044",
+      "source": "Elektron",
+      "type": "documentation",
+      "titre": "Digitakt, paramètres par pas",
+      "piste": "Changer une articulation sur une seule frappe et revenir aux valeurs de base à la suivante.",
+      "tags": [
+        "timbre",
+        "rythme"
+      ],
+      "url": "https://www.elektron.se/media/2024/09/Digitakt_Quick_Guide_ENG_230308.pdf#page=27",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "gain",
+          "cut"
+        ],
+        "note": "Chaque réglage accepte un motif, donc une valeur par pas."
+      }
+    },
+    {
+      "id": "WEB045",
+      "source": "VCV Community",
+      "type": "discussion",
+      "titre": "SEQ 3, portes et déclencheurs",
+      "piste": "Cette proposition communautaire aide à distinguer la hauteur tenue, le front d’attaque et la durée. Vérifier les options sur la version du module utilisée.",
+      "tags": [
+        "séquence",
+        "timbre"
+      ],
+      "url": "https://community.vcvrack.com/t/proposed-documentation-for-the-vcv-fundamental-seq-3-module/16484",
+      "emploi": {
+        "etat": "repere",
+        "note": "Documentation d’un autre logiciel."
+      }
+    },
+    {
+      "id": "WEB046",
+      "source": "VCV Rack",
+      "type": "documentation",
+      "titre": "Modules gratuits et fonctions de base",
+      "piste": "Monter un banc de comparaison entre séquenceur, enveloppe, filtre et mélangeur à partir des modules documentés.",
+      "tags": [
+        "séquence",
+        "timbre"
+      ],
+      "url": "https://vcvrack.com/Free",
+      "emploi": {
+        "etat": "repere",
+        "note": "Documentation d’un autre logiciel."
+      }
+    },
+    {
+      "id": "WEB047",
+      "source": "Resolume",
+      "type": "documentation",
+      "titre": "Étalonner l’entrée d’analyse",
+      "piste": "Tester le gain FFT en régie, avec la bonne entrée, sur le passage le plus dense avant de mapper une image.",
+      "tags": [
+        "VJ",
+        "contrôle"
+      ],
+      "url": "https://resolume.com/support/preferences",
+      "emploi": {
+        "etat": "repere",
+        "note": "Réglage du logiciel vidéo externe."
+      }
+    },
+    {
+      "id": "WEB048",
+      "source": "Resolume",
+      "type": "documentation",
+      "titre": "Animer un paramètre par bande",
+      "piste": "Borner la bande FFT et la course du paramètre. Éviter que tous les éléments de l’image suivent le niveau du master.",
+      "tags": [
+        "VJ",
+        "live"
+      ],
+      "url": "https://resolume.com/support/en/parameter-animation",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "rebond",
+          "horloge",
+          "phare",
+          "plaque"
+        ],
+        "note": "L’image lit la partition. Aucune détection de frappe."
+      }
+    },
+    {
+      "id": "WEB049",
+      "source": "Derivative",
+      "type": "documentation",
+      "titre": "TouchDesigner, spectre du signal",
+      "piste": "Distinguer le mode de visualisation du spectre et la mesure d’énergie. Comparer les deux avec un signal stable avant le spectacle.",
+      "tags": [
+        "VJ",
+        "contrôle"
+      ],
+      "url": "https://derivative.ca/UserGuide/Audio_Spectrum_CHOP",
+      "emploi": {
+        "etat": "repere",
+        "note": "Réglage du logiciel vidéo externe."
+      }
+    },
+    {
+      "id": "WEB050",
+      "source": "Forum TouchDesigner",
+      "type": "discussion",
+      "titre": "Quand la détection des frappes échoue",
+      "piste": "Le fil documente un cas de niveaux présents sans déclenchement de coups. Tester un retour aux événements du séquenceur en cas de détection ambiguë.",
+      "tags": [
+        "VJ",
+        "contrôle"
+      ],
+      "url": "https://forum.derivative.ca/t/audio-analysis-not-detecting-kick-snare-and-rhythm/293931",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "rebond",
+          "horloge",
+          "phare",
+          "plaque"
+        ],
+        "note": "L’image lit la partition. Aucune détection de frappe."
+      }
+    },
+    {
+      "id": "WEB051",
+      "source": "Hydra",
+      "type": "documentation",
+      "titre": "FFT dans un programme visuel",
+      "piste": "Calibrer le nombre de bandes et leur sensibilité. Faire dépendre une seule propriété visuelle de chaque bande utile.",
+      "tags": [
+        "VJ",
+        "live"
+      ],
+      "url": "https://hydra.ojack.xyz/docs/docs/learning/sequencing-and-interactivity/audio/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "visu"
+        ]
+      }
+    },
+    {
+      "id": "WEB052",
+      "source": "Deconstruct Lab",
+      "type": "catalogue",
+      "titre": "Label et discographie",
+      "piste": "Recouper les annonces de sorties avec le catalogue du studio. Écarter les doublons des comptes de techniques.",
+      "tags": [
+        "catalogue"
+      ],
+      "url": "https://www.deconstruct-lab.net/record-label",
+      "emploi": {
+        "etat": "repere",
+        "note": "Pages du studio."
+      }
+    },
+    {
+      "id": "WEB053",
+      "source": "Deconstruct Lab",
+      "type": "catalogue",
+      "titre": "Séries audiovisuelles",
+      "piste": "Repérer les différences entre les séries de films, les fragments et les monologues pour construire des familles de scènes.",
+      "tags": [
+        "VJ",
+        "catalogue"
+      ],
+      "url": "https://www.deconstruct-lab.net/work/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Pages du studio."
+      }
+    },
+    {
+      "id": "WEB054",
+      "source": "Deconstruct Lab",
+      "type": "catalogue",
+      "titre": "Atelier et méthode",
+      "piste": "Distinguer le rôle du cadre préparé, des propositions générées et du choix des prises. Documenter qui sélectionne et pourquoi.",
+      "tags": [
+        "VJ",
+        "sélection"
+      ],
+      "url": "https://www.deconstruct-lab.net/studio/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Pages du studio."
+      }
+    },
+    {
+      "id": "WEB055",
+      "source": "Deconstruct Lab",
+      "type": "catalogue",
+      "titre": "Recherches du studio",
+      "piste": "Points de départ déclarés par le studio pour sa démarche artistique. Garder une trace des hypothèses mises à l’essai.",
+      "tags": [
+        "VJ",
+        "sélection"
+      ],
+      "url": "https://www.deconstruct-lab.net/research/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Pages du studio."
+      }
+    },
+    {
+      "id": "WEB056",
+      "source": "Studio Brootle",
+      "type": "atelier",
+      "titre": "Dub techno avec Operator",
+      "piste": "Comparer un stab de synthèse court à sa version passée dans un réseau de retards, sur la même batterie.",
+      "tags": [
+        "timbre",
+        "dub"
+      ],
+      "url": "https://www.studiobrootle.com/dub-techno-tutorial-ableton/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "dubstab"
+        ]
+      }
+    },
+    {
+      "id": "WEB057",
+      "source": "Studio Brootle",
+      "type": "atelier",
+      "titre": "Carte des ateliers de production dub",
+      "piste": "Classer les éléments du morceau par leur source puis par ce que construit la chaîne d’effets. Utiliser le guide pour retrouver les ateliers spécialisés.",
+      "tags": [
+        "dub",
+        "sélection"
+      ],
+      "url": "https://www.studiobrootle.com/dub-techno-production/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Sommaire d’ateliers."
+      }
+    },
+    {
+      "id": "WEB058",
+      "source": "Studio Brootle",
+      "type": "atelier",
+      "titre": "Supermassive, trois plans de percussion",
+      "piste": "Comparer une pièce de kick, une réponse sur le tom et un écho ternaire de caisse claire. N’en garder qu’un au premier plan.",
+      "tags": [
+        "espace",
+        "rythme"
+      ],
+      "url": "https://www.studiobrootle.com/valhalla-supermassive-tutorial-with-presets/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "bloom",
+          "throw",
+          "cross"
+        ],
+        "note": "Une seule idée au premier plan par titre."
+      }
+    },
+    {
+      "id": "WEB059",
+      "source": "Studio Brootle",
+      "type": "atelier",
+      "titre": "VCV Rack et pièce de kick",
+      "piste": "Observer une construction modulaire de grave industriel. Tester la découpe du retour sur un passage dense avant toute adaptation à la microhouse.",
+      "tags": [
+        "grave",
+        "contrôle"
+      ],
+      "url": "https://www.studiobrootle.com/vcv-rack-techno-rumble-kick/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "rumble",
+          "undertow"
+        ]
+      }
+    },
+    {
+      "id": "WEB060",
+      "source": "Studio Brootle",
+      "type": "atelier",
+      "titre": "Gestes de studio dub",
+      "piste": "Tester l’ordre des effets standards et confier au musicien le moment où une frappe déclenche la traîne.",
+      "tags": [
+        "dub",
+        "live"
+      ],
+      "url": "https://www.studiobrootle.com/dub-techno-tips/",
+      "emploi": {
+        "etat": "jouee",
+        "par": [
+          "throw"
+        ]
+      }
+    },
+    {
+      "id": "WEB061",
+      "source": "Studio Brootle",
+      "type": "atelier",
+      "titre": "Construire les chaînes de renvois dub",
+      "piste": "Comparer les réponses d’un délai suivi de réverbération avec celles d’une pièce renvoyée dans le délai. Relever le temps de disparition.",
+      "tags": [
+        "espace",
+        "dub",
+        "mix"
+      ],
+      "url": "https://www.studiobrootle.com/dub-techno-effects-chains/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "cross",
+          "room"
+        ],
+        "note": "L’écho nourrit la salle, l’inverse n’est pas câblé."
+      }
+    },
+    {
+      "id": "WEB062",
+      "source": "Studio Brootle",
+      "type": "atelier",
+      "titre": "Resampler une queue grave courte",
+      "piste": "Fabriquer sa propre résonance longue puis la découper en une réponse courte, contrôlable indépendamment du kick.",
+      "tags": [
+        "grave",
+        "timbre"
+      ],
+      "url": "https://www.studiobrootle.com/how-to-make-a-sampled-techno-rumble-sub-like-shed-head-high/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "surge",
+          "undertow"
+        ]
+      }
+    },
+    {
+      "id": "WEB063",
+      "source": "Ableton",
+      "type": "entretien",
+      "titre": "Robert Henke, Monolake et l’instrument live",
+      "piste": "Témoignage historique sur la conception d’outils. Évaluer chaque paramètre de synthèse par le geste musical qu’il rend possible.",
+      "tags": [
+        "live",
+        "timbre"
+      ],
+      "url": "https://www.ableton.com/en/pages/artists/monolake/",
+      "emploi": {
+        "etat": "repere",
+        "note": "Témoignage."
+      }
+    },
+    {
+      "id": "WEB064",
+      "source": "Ableton",
+      "type": "produit",
+      "titre": "Dub Machines pour Max for Live",
+      "piste": "Présentation du fabricant. Comparer le comportement des répétitions façon bande et analogiques à une ligne de délai propre.",
+      "tags": [
+        "dub",
+        "espace"
+      ],
+      "url": "https://www.ableton.com/en/packs/dub-machines/",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "cross",
+          "delay"
+        ],
+        "note": "Les deux têtes limitent et assombrissent chaque tour. Elles n’étaient ouvertes qu’à Berlin."
+      }
+    },
+    {
+      "id": "WEB065",
+      "source": "Ableton",
+      "type": "produit",
+      "titre": "PitchLoop89 avec Robert Henke",
+      "piste": "Présentation du fabricant. Tester une copie granuleuse transposée sur une seule fin de phrase et revenir au son direct.",
+      "tags": [
+        "texture",
+        "live"
+      ],
+      "url": "https://www.ableton.com/en/packs/pitchloop89/",
+      "emploi": {
+        "etat": "ecartee",
+        "note": "Copie granulaire de la sortie en direct. Aucun processeur du studio ne capte le son joué pour le relire."
+      }
+    },
+    {
+      "id": "WEB066",
+      "source": "MusicRadar",
+      "type": "atelier",
+      "titre": "Programmer une batterie au toucher crédible",
+      "piste": "Réserver des nuances d’accent à une famille précise. Comparer le résultat à une dispersion de toutes les frappes.",
+      "tags": [
+        "rythme",
+        "contrôle"
+      ],
+      "url": "https://www.musicradar.com/tutorials/music-production-tutorials/midi-drums-program-drum-week",
+      "emploi": {
+        "etat": "presente",
+        "par": [
+          "shuttle",
+          "pocket"
+        ]
+      }
+    },
+    {
+      "id": "WEB067",
+      "source": "MusicRadar",
+      "type": "entretien",
+      "titre": "Huit méthodes de producteurs techno",
+      "piste": "Comparer leurs processus de production. Enregistrer les décisions et garder un fragment rejouable avant de faire évoluer le motif.",
+      "tags": [
+        "live",
+        "sélection"
+      ],
+      "url": "https://www.musicradar.com/music-tech/record-everything-all-the-time-and-keep-it-all-8-pro-techno-producers-explain-how-they-create-their-tracks",
+      "emploi": {
+        "etat": "presente",
+        "note": "Prises de code rejouables."
+      }
+    }
+  ]
+}

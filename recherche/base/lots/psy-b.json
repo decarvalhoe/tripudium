@@ -1,0 +1,3384 @@
+{
+ "sources": [
+  {
+   "url": "https://www.psymusic.co.uk/forum/threads/how-to-create-forest-psy.71664/",
+   "titre": "How to create forest psy?",
+   "auteur": "PsycheDanic, Full Lotus, nionn, GoneWest, Continuum",
+   "type": "forum",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.psymusic.co.uk/forum/threads/how-to-create-this-dark-prog-forest-like-bassline-with-serum.79915/",
+   "titre": "How to create this Dark Prog/Forest like Bassline with Serum?",
+   "auteur": "PP_RhuM",
+   "type": "forum",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.psymusic.co.uk/forum/threads/kick-bass-modulation-and-fx-in-darkpsy-hitech.76972/",
+   "titre": "kick/bass modulation and fx in darkpsy/hitech",
+   "auteur": "ancient child, koozin",
+   "type": "forum",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.psymusic.co.uk/forum/threads/experience-with-fm-bass.73701/",
+   "titre": "Experience with FM bass",
+   "auteur": "Speakafreaka, psyfi, nab",
+   "type": "forum",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.psymusic.co.uk/forum/threads/bass.30242/",
+   "titre": "Bass (méthode Speakafreaka)",
+   "auteur": "Speakafreaka",
+   "type": "forum",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.psymusic.co.uk/forum/threads/bass.30242/page-3",
+   "titre": "Bass, page 3",
+   "auteur": "Speakafreaka, saf, MonasticSquid",
+   "type": "forum",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.psymusic.co.uk/forum/threads/how-do-you-get-that-full-bass-sound.23347/",
+   "titre": "How do you get that full bass sound",
+   "auteur": "AEON, Faction, ChrisCabbage",
+   "type": "forum",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.psymusic.co.uk/forum/threads/kick-bassline-eq.19457/",
+   "titre": "Kick/Bassline EQ",
+   "auteur": "BeatNik, ichabod, Continuum",
+   "type": "forum",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.psymusic.co.uk/forum/threads/kick-kick-kick.32004/",
+   "titre": "Kick kick kick",
+   "auteur": "trancetheory, groundforce",
+   "type": "forum",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.psymusic.co.uk/forum/threads/making-pads-atmospheric-sounds.46840/",
+   "titre": "Making Pads & Atmospheric Sounds",
+   "auteur": "AEON, Speakafreaka, soulfood",
+   "type": "forum",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.psymusic.co.uk/forum/threads/psykovsky-interview-ahead-of-shattered-barriers-christmas-chill-17-12-11.66117/",
+   "titre": "Psykovsky Interview ahead of Shattered Barriers",
+   "auteur": "Vasily Markelov (Psykovsky)",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.kvraudio.com/forum/viewtopic.php?t=432360",
+   "titre": "How to make darkpsy hi-tech FM leads",
+   "auteur": "PurpleSunray, chaosWyrM",
+   "type": "forum",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.kvraudio.com/forum/viewtopic.php?t=402558",
+   "titre": "Darkpsy rumbling monotone squelch",
+   "auteur": "Clusterfrog, Baernelin",
+   "type": "forum",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.kvraudio.com/forum/viewtopic.php?t=248959",
+   "titre": "How would you make the bright, sweepy \"Darkpsy lead\" sound?",
+   "auteur": "ZenPunkHippy, nickn",
+   "type": "forum",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.kvraudio.com/forum/viewtopic.php?t=230052",
+   "titre": "How do I make fullon/goa/psy bass sounds?",
+   "auteur": "ZenPunkHippy",
+   "type": "forum",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.kvraudio.com/forum/viewtopic.php?p=7519788",
+   "titre": "How is this kick made?",
+   "auteur": "Auplant, Ari-S, BlitBit",
+   "type": "forum",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://forum.loopypro.com/discussion/57321/the-psy-trance-learning-potentially-mega-thread",
+   "titre": "The Psy Trance Learning (potentially Mega-) Thread",
+   "auteur": "dendy, shinyisshiny",
+   "type": "forum",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://djkadenbr.online/blog/producao-musical-darkpsy-psytrance-tutorial/",
+   "titre": "Como Produzir Darkpsy e Psytrance em 2026: Guia Técnico Completo",
+   "auteur": "DJ Kaden BR",
+   "type": "article",
+   "langue": "pt",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.myloops.net/mixing-psytrance-kick-and-bass",
+   "titre": "Mixing Psytrance Kick and Bass: Lock the Low End Without Mud",
+   "auteur": "Myloops",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.myloops.net/creating-a-psychedelic-atmosphere-in-psytrance",
+   "titre": "Psychedelic Atmospheres in Psytrance: 10 Sound Design Techniques",
+   "auteur": "Myloops",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.bonedo.de/artikel/psytrance-produzieren-workshop-1-kick-bass-percussion/",
+   "titre": "Psytrance produzieren Workshop #1: Kick, Bass, Percussion",
+   "auteur": "Bonedo",
+   "type": "article",
+   "langue": "de",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.bonedo.de/artikel/psytrance-produzieren-2-synths-melodien-und-sounddesign",
+   "titre": "Psytrance produzieren #2: Synths, Melodien und Sounddesign",
+   "auteur": "Bonedo",
+   "type": "article",
+   "langue": "de",
+   "acces": "lue"
+  },
+  {
+   "url": "https://psytranceguide.com/",
+   "titre": "Psytrance Guide",
+   "auteur": "Psytrance Guide",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://psymedia.co.za/guide-to-psytrance-sub-genres/",
+   "titre": "Guide to Psytrance Subgenres",
+   "auteur": "Psymedia",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://timbr.music/blog/psytrance-subgenres",
+   "titre": "Psytrance Subgenres: A Guide to Every Sound",
+   "auteur": "TIMBR Radio",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://tipworld.co.uk/psytrance-bpm",
+   "titre": "Psytrance BPM Explained: Tempo Ranges by Subgenre",
+   "auteur": "Tipworld",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://microgenremusic.com/genres/trance/what-is-forest-psytrance/",
+   "titre": "What is Forest Psytrance?",
+   "auteur": "Micro Genre Music",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.melodigging.com/genre/dark-psytrance",
+   "titre": "Dark Psytrance",
+   "auteur": "Melodigging",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.melodigging.com/genre/forest-psytrance",
+   "titre": "Forest Psytrance",
+   "auteur": "Melodigging",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.melodigging.com/genre/psycore",
+   "titre": "Psycore",
+   "auteur": "Melodigging",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Psychedelic_trance",
+   "titre": "Psychedelic trance",
+   "auteur": "Wikipedia",
+   "type": "doc",
+   "langue": "en",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://www.trancegoa.org/en/forum/trance/39248_hi-tech",
+   "titre": "Hi-Tech",
+   "auteur": "Psyrograph, Grin, Technobyl",
+   "type": "forum",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://undergroundsound.eu/all-music/trance/psy-trance-wizard-delves-into-rituals-tips-on-music-production",
+   "titre": "Psy-trance wizard delves into rituals & tips on music production",
+   "auteur": "Interconnekted (Gilly)",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://idmmag.com/tech/tutorials/what-makes-the-vini-vici-and-astrix-bass-so-huge/",
+   "titre": "What makes the Vini Vici and Astrix bass so huge",
+   "auteur": "IDM Mag",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://feelyoursound.com/articles/psytrance-basslines",
+   "titre": "Psytrance basslines",
+   "auteur": "FeelYourSound",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://psykovsky.com/harmonic.html",
+   "titre": "HarmonicDAW",
+   "auteur": "Vasily Psykovsky",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://psykovsky.com/discography.html",
+   "titre": "Psykovsky: discographie et logiciels",
+   "auteur": "Vasily Psykovsky",
+   "type": "doc",
+   "langue": "en",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://psykovsky.com",
+   "titre": "Psykovsky",
+   "auteur": "Vasily Psykovsky",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://future-media.academy/online/nano-synthesis-psykovsky",
+   "titre": "Nano-Synthesis in Chromatic Scale w/ Psykovsky",
+   "auteur": "Future Media Academy",
+   "type": "cours",
+   "langue": "en",
+   "acces": "resume"
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=bMUxMXf_kNo",
+   "titre": "Nano-Synthesis in Chromatic Scale w/ Psykovsky",
+   "auteur": "Future Media Academy",
+   "type": "video",
+   "langue": "en",
+   "acces": "resume"
+  },
+  {
+   "url": "https://trancentral.tv/2015/11/kindzadza-exclusive-interview-for-goa-freaks-com-tv/",
+   "titre": "Kindzadza Exclusive Interview for Goa-Freaks.Com TV",
+   "auteur": "Trancentral",
+   "type": "interview",
+   "langue": "en",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://labyrinthine-crew.org/blogs/tutorials/basic-darkpsy-kick-and-bass-tutorial-for-beginners",
+   "titre": "Basic DarkPsy Kick and Bass Tutorial for Beginners",
+   "auteur": "Labyrinthine Crew",
+   "type": "video",
+   "langue": "en",
+   "acces": "resume"
+  },
+  {
+   "url": "https://www.kvraudio.com/forum/viewtopic.php?t=520581",
+   "titre": "Darkpsy Beat + Bass tutorial, FREE 50 min",
+   "auteur": "G-Sonique",
+   "type": "video",
+   "langue": "en",
+   "acces": "resume"
+  },
+  {
+   "url": "https://m.youtube.com/watch?v=TzlBxieX-QA",
+   "titre": "How to make Hi Tech Psytrance Kick & Bass in Serum!",
+   "type": "video",
+   "langue": "en",
+   "acces": "resume"
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=BDdY8tIPVW4",
+   "titre": "Hitech Psytrance Tutorial (Sound Design - Riser / Sweep)",
+   "type": "video",
+   "langue": "en",
+   "acces": "resume"
+  },
+  {
+   "url": "https://www.kvraudio.com/video/darkpsy-psytrance-psycore-bassline-and-kick-tutorial-with-vst-plugin-synthesizer-hbs1-by-eplex7-dsp-14599",
+   "titre": "Darkpsy psycore Bassline + Kick tutorial with HBS1",
+   "auteur": "Eplex7 DSP",
+   "type": "video",
+   "langue": "en",
+   "acces": "resume"
+  },
+  {
+   "url": "https://olliepsy.gumroad.com/l/kickcourse",
+   "titre": "Twilight / Forest Kick design crash course with Kick2",
+   "auteur": "Ollie",
+   "type": "cours",
+   "langue": "en",
+   "acces": "resume"
+  },
+  {
+   "url": "https://www.psynews.org/forums/topic/74790-kick-bass-same-note-or-different-thoughts/",
+   "titre": "Kick & Bass same note or different, thoughts?",
+   "auteur": "Psynews",
+   "type": "forum",
+   "langue": "en",
+   "acces": "resume"
+  },
+  {
+   "url": "https://muteproduction.gumroad.com/l/NightBass",
+   "titre": "Webinar recording: Night Fullon/Twilight Bass",
+   "auteur": "Mute Production",
+   "type": "cours",
+   "langue": "en",
+   "acces": "resume"
+  },
+  {
+   "url": "https://psytrance-blueprint.com/guides/kick-and-bass-levels-psytrance/",
+   "titre": "How loud should your kick and bass be in psytrance?",
+   "auteur": "Psiger",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://psytrance-blueprint.com/guides/psytrance-melody/",
+   "titre": "How to write a psytrance melody",
+   "auteur": "Psiger",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://psytrance-blueprint.com/guides/build-up-to-the-drop/",
+   "titre": "How to build up to a psytrance drop",
+   "auteur": "Psiger",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://psytrance-blueprint.com/guides/snare-psytrance/",
+   "titre": "How to make a psytrance snare cut through",
+   "auteur": "Psiger",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://psytrance-blueprint.com/tutorials/laser-zap-snare/",
+   "titre": "Psytrance FX: Laser Zaps and Snare Hits",
+   "auteur": "Psiger",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://psytrance-blueprint.com/tutorials/gritty-fm-fullon-serum2/",
+   "titre": "6 Ways to Make Gritty FM in Serum 2",
+   "auteur": "Psiger",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://psytrance-blueprint.com/tutorials/nasty-fm-serum/",
+   "titre": "How to Make Nasty FM in Serum",
+   "auteur": "Psiger",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://psytrance-blueprint.com/tutorials/crawling-sample-hold-bleeps/",
+   "titre": "Crawling Sample-and-Hold Bleeps in Serum",
+   "auteur": "Psiger",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://psytrance-blueprint.com/tutorials/triplet-bass/",
+   "titre": "Psytrance Triplet Bassline: Groove and Swing",
+   "auteur": "Psiger",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://psytrance-blueprint.com/tutorials/psytrance-kick-serum/",
+   "titre": "Psytrance Kick in Serum 2: Phase and Tuning",
+   "auteur": "Psiger",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://psytrance-blueprint.com/tutorials/sidechain-bass/",
+   "titre": "Psytrance Sidechain: Duck Only the Sub",
+   "auteur": "Psiger",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://psytrance-blueprint.com/tutorials/glitchy-psychedelic-loops/",
+   "titre": "Easy Glitchy Psychedelic Loops for Psytrance",
+   "auteur": "Psiger",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://psytrance-blueprint.com/tutorials/better-psytrance-arrangement/",
+   "titre": "Psytrance Arrangement: The 7 Rules of Structure",
+   "auteur": "Psiger",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://psytrance-blueprint.com/tutorials/groovy-psytrance-glide/",
+   "titre": "Groovy Psytrance Glide Bass in Serum",
+   "auteur": "Psiger",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://psytrance-blueprint.com/tutorials/psytrance-drum-fills/",
+   "titre": "How to Make Psytrance Drum Fills",
+   "auteur": "Psiger",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://ektoplazm.com/style/twilight",
+   "titre": "Ektoplazm, style twilight",
+   "auteur": "Ektoplazm (Basilisk)",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://ektoplazm.com/style/darkpsy",
+   "titre": "Ektoplazm, style darkpsy",
+   "auteur": "Ektoplazm (Basilisk)",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://ektoplazm.com/style/hi-tech",
+   "titre": "Ektoplazm, style hi-tech",
+   "auteur": "Ektoplazm (Basilisk)",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://ektoplazm.com/style/psycore",
+   "titre": "Ektoplazm, style psycore",
+   "auteur": "Ektoplazm (Basilisk)",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://ektoplazm.com/style/twilight/page/3",
+   "titre": "Ektoplazm, style twilight, page 3",
+   "auteur": "Ektoplazm (Basilisk)",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://ektoplazm.com/style/forest/page/2",
+   "titre": "Ektoplazm, style forest, page 2",
+   "auteur": "Ektoplazm (Basilisk)",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://ektoplazm.com/style/hi-tech/page/2",
+   "titre": "Ektoplazm, style hi-tech, page 2",
+   "auteur": "Ektoplazm (Basilisk)",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://ektoplazm.com/style/psycore/page/2",
+   "titre": "Ektoplazm, style psycore, page 2",
+   "auteur": "Ektoplazm (Basilisk)",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://ektoplazm.com/style/psycore/page/3",
+   "titre": "Ektoplazm, style psycore, page 3",
+   "auteur": "Ektoplazm (Basilisk)",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://ektoplazm.com/free-music/mascalito-the-twilight-zone",
+   "titre": "Mascalito - The Twilight Zone",
+   "auteur": "Ektoplazm (Basilisk)",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://ektoplazm.com/free-music/psydewise-genetic-expression",
+   "titre": "Psydewise - Genetic Expression",
+   "auteur": "Ektoplazm (Basilisk)",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://ektoplazm.com/free-music/schizoid-bears-dictator-of-silence",
+   "titre": "Schizoid Bears - Dictator Of Silence",
+   "auteur": "Ektoplazm (Basilisk)",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://ektoplazm.com/free-music/parasect-treespeak",
+   "titre": "Parasect - Treespeak",
+   "auteur": "Ektoplazm (Basilisk)",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://ektoplazm.com/free-music/voices-of-the-trees",
+   "titre": "Voices Of The Trees",
+   "auteur": "Ektoplazm (Basilisk)",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://ektoplazm.com/free-music/intra-frekish-void-synthetik-innards",
+   "titre": "Intra Frekish Void - Synthetik Innards",
+   "auteur": "Ektoplazm (Basilisk)",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://ektoplazm.com/free-music/trismegisto-singularity",
+   "titre": "Trismegisto - Singularity",
+   "auteur": "Ektoplazm (Basilisk)",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://ektoplazm.com/free-music/straight-outta-space",
+   "titre": "Straight Outta Space",
+   "auteur": "Ektoplazm (Basilisk)",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://ektoplazm.com/free-music/rose-red-flechette-inutilis",
+   "titre": "Rose Red Flechette - Inutilis",
+   "auteur": "Ektoplazm (Basilisk)",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://ektoplazm.com/free-music/khorshid-manizheh",
+   "titre": "Khorshid - Manizheh",
+   "auteur": "Ektoplazm (Basilisk)",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://ektoplazm.com/free-music/gurgamesh-droplets-of-the-divine",
+   "titre": "Gurgamesh - Droplets Of The Divine",
+   "auteur": "Ektoplazm (Basilisk)",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  }
+ ],
+ "conseils": [
+  {
+   "niches": [
+    "twilightPsy",
+    "forestPsy",
+    "darkPsy",
+    "hiTechPsy",
+    "psycore"
+   ],
+   "axe": "kick",
+   "conseil": "Fabriquer le kick avec un seul sinus, une chute de hauteur très rapide et une enveloppe de volume. Creuser ensuite vers 300 Hz.",
+   "parametres": {
+    "egaliseur": "creux autour de 300 Hz"
+   },
+   "pourquoi": "Le clic vient de la vitesse de la chute, pas d'une couche ajoutée.",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?p=7519788"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "twilightPsy",
+    "forestPsy",
+    "darkPsy",
+    "hiTechPsy",
+    "psycore"
+   ],
+   "axe": "kick",
+   "conseil": "Faire retomber le volume juste après l'attaque puis le laisser remonter : ce creux retire la zone 200 à 600 Hz sans égaliseur.",
+   "parametres": {
+    "zone_creusee": "200-600 Hz"
+   },
+   "pourquoi": "Pendant la chute de hauteur, chaque instant correspond à une fréquence. L'enveloppe agit donc comme un égaliseur et enlève le côté « bois ».",
+   "sources": [
+    "https://www.bonedo.de/artikel/psytrance-produzieren-workshop-1-kick-bass-percussion/",
+    "https://www.kvraudio.com/forum/viewtopic.php?p=7519788"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "twilightPsy",
+    "forestPsy",
+    "darkPsy",
+    "hiTechPsy",
+    "psycore"
+   ],
+   "axe": "kick",
+   "conseil": "Caler la fin du kick exactement sur le début de la première note de basse.",
+   "parametres": {
+    "fin": "première double croche après le temps"
+   },
+   "pourquoi": "Aucun creux ni recouvrement dans le grave.",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?t=230052"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "twilightPsy",
+    "darkPsy"
+   ],
+   "axe": "kick",
+   "conseil": "Variante contraire : laisser la queue du kick mordre sur la première double croche et creuser la basse dessous, plutôt que de couper net.",
+   "parametres": {
+    "attaque_compresseur": "assez rapide, sans clic",
+    "retard_piste_basse": "-1 à -5 ms"
+   },
+   "pourquoi": "Le grave paraît plus gras et le dosage varie d'une note à l'autre.",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/kick-bassline-eq.19457/"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "darkPsy",
+    "hiTechPsy"
+   ],
+   "axe": "kick",
+   "conseil": "Raccourcir le kick par rapport aux autres psytrances : la première double croche, plus quelques millisecondes seulement dans la deuxième.",
+   "parametres": {
+    "longueur": "1/16 + quelques ms"
+   },
+   "pourquoi": "La basse occupe les trois doubles croches suivantes. À 154 BPM, une double croche dure 97 ms (calcul du projet).",
+   "tripudium": "kick \"x*4\" punch .9 decay .1",
+   "sources": [
+    "https://forum.loopypro.com/discussion/57321/the-psy-trance-learning-potentially-mega-thread"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hiTechPsy"
+   ],
+   "axe": "kick",
+   "conseil": "Descendre le kick hi-tech autour de 90 ms.",
+   "parametres": {
+    "duree": "environ 90 ms"
+   },
+   "pourquoi": "À 188 BPM la double croche dure 80 ms (calcul du projet). Un kick de 130 ms recouvrirait plus de la moitié de la première note de basse.",
+   "tripudium": "kick \"x*4\" punch .95 decay .09",
+   "sources": [
+    "https://djkadenbr.online/blog/producao-musical-darkpsy-psytrance-tutorial/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "darkPsy",
+    "hiTechPsy",
+    "psycore"
+   ],
+   "axe": "kick",
+   "conseil": "Figer le kick en audio avant de mixer et ne plus lui appliquer de traitement en temps réel. L'accorder par transposition.",
+   "pourquoi": "Une attaque identique à chaque coup évite les décalages de phase avec la basse, très audibles dans les styles rapides.",
+   "sources": [
+    "https://forum.loopypro.com/discussion/57321/the-psy-trance-learning-potentially-mega-thread"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "twilightPsy",
+    "darkPsy"
+   ],
+   "axe": "kick",
+   "conseil": "Décaler la phase de la basse par rapport au kick au lieu de viser l'alignement parfait, puis vérifier la corrélation entre 40 et 80 Hz.",
+   "parametres": {
+    "decalage": "20 à 40 ms",
+    "zone": "40-80 Hz",
+    "annulations": "surtout 30-80 Hz"
+   },
+   "pourquoi": "L'alignement parfait est le plus fort mais sature le limiteur.",
+   "sources": [
+    "https://psytrance-blueprint.com/tutorials/psytrance-kick-serum/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "twilightPsy",
+    "darkPsy",
+    "hiTechPsy"
+   ],
+   "axe": "kick",
+   "conseil": "Méthode par calcul : lire la fréquence de la fondamentale de la basse, générer un sinus à cette hauteur, puis appliquer trois fois une chute droite de 24 demi-tons et couper le tout à une double croche.",
+   "parametres": {
+    "exemple": "basse en sol1, kick vers 49 Hz",
+    "chute": "+24 demi-tons vers 0, trois passes",
+    "duree": "1/16"
+   },
+   "pourquoi": "Chaque passe rend le clic plus aigu sans changer la note de repos.",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/kick-kick-kick.32004/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "twilightPsy",
+    "forestPsy",
+    "darkPsy",
+    "hiTechPsy",
+    "psycore"
+   ],
+   "axe": "kick",
+   "conseil": "Accorder le kick une octave sous la ligne de basse.",
+   "parametres": {
+    "exemple": "kick fa1 vers 43 Hz, basse fa2 vers 87 Hz"
+   },
+   "pourquoi": "Les deux fondamentales ne se partagent pas la même zone.",
+   "tripudium": "scale f phrygian",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?t=230052",
+    "https://www.myloops.net/mixing-psytrance-kick-and-bass"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "twilightPsy",
+    "forestPsy",
+    "darkPsy",
+    "hiTechPsy",
+    "psycore"
+   ],
+   "axe": "kick",
+   "conseil": "Position opposée : donner la même fréquence au kick et à la basse.",
+   "parametres": {
+    "exemple": "fa#1 pour les deux, vers 46 Hz"
+   },
+   "pourquoi": "Le bas du spectre reste une ligne continue. Demande alors un creux marqué sous le kick.",
+   "sources": [
+    "https://feelyoursound.com/articles/psytrance-basslines",
+    "https://djkadenbr.online/blog/producao-musical-darkpsy-psytrance-tutorial/"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "darkPsy"
+   ],
+   "axe": "kick",
+   "conseil": "Autre choix cité par les forums : kick et basse à une quinte juste l'un de l'autre, avec un coupe-bas de 12 ou 24 dB par octave sur la basse.",
+   "parametres": {
+    "intervalle": "quinte juste",
+    "pente": "12 ou 24 dB/oct"
+   },
+   "sources": [
+    "https://www.psynews.org/forums/topic/74790-kick-bass-same-note-or-different-thoughts/"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "twilightPsy",
+    "forestPsy",
+    "darkPsy",
+    "hiTechPsy",
+    "psycore"
+   ],
+   "axe": "basse",
+   "conseil": "Partir d'une seule scie dans un passe-bas 24 dB. Enveloppe de filtre à attaque nulle, déclin d'un peu plus de 100 ms à 145 BPM, maintien moyen, relâchement minimal. Résonance à zéro.",
+   "parametres": {
+    "declin_filtre": "un peu plus de 100 ms à 145 BPM",
+    "resonance": "0",
+    "maintien": "moyen"
+   },
+   "pourquoi": "Le caractère vient de l'enveloppe du filtre, l'ampli reste ouvert.",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?t=230052",
+    "https://www.psymusic.co.uk/forum/threads/bass.30242/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "twilightPsy",
+    "forestPsy",
+    "darkPsy",
+    "hiTechPsy",
+    "psycore"
+   ],
+   "axe": "basse",
+   "conseil": "Version plus sèche : ampli et filtre avec le même déclin de 60 à 90 ms, maintien à zéro, relâchement de 10 à 30 ms, filtre entre 400 et 700 Hz.",
+   "parametres": {
+    "declin": "60-90 ms",
+    "relachement": "10-30 ms",
+    "coupure": "400-700 Hz",
+    "tempo": "145 BPM"
+   },
+   "pourquoi": "Contredit le maintien moyen de l'autre recette. Le choix règle la quantité d'aigu qui reste entre les notes.",
+   "tripudium": "bass \"[~ 0 0 0]*4\" psy .9 decay .07 cut 600",
+   "sources": [
+    "https://www.myloops.net/mixing-psytrance-kick-and-bass"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "darkPsy",
+    "hiTechPsy",
+    "psycore"
+   ],
+   "axe": "basse",
+   "conseil": "Quand le tempo monte, ne remplir que deux des quatre quadruples croches (1/64) de chaque double croche et laisser le relâchement combler le reste.",
+   "parametres": {
+    "grille": "1/64",
+    "remplissage": "2 sur 4"
+   },
+   "pourquoi": "Le silence entre deux notes garde le roulement lisible. Le réglage complet de l'auteur vaut pour 135 BPM.",
+   "tripudium": "bass \"[~ 0 0 0]*4\" psy 1 gate .5",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/bass.30242/page-3",
+    "https://www.psymusic.co.uk/forum/threads/bass.30242/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "darkPsy"
+   ],
+   "axe": "basse",
+   "conseil": "Raccourcir les notes dès 155 BPM.",
+   "parametres": {
+    "seuil": "155 BPM"
+   },
+   "pourquoi": "Sinon le grave devient une rumeur sans attaques.",
+   "sources": [
+    "https://tipworld.co.uk/psytrance-bpm"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "twilightPsy",
+    "darkPsy"
+   ],
+   "axe": "basse",
+   "conseil": "Tirer la ligne de basse légèrement en avance sur la grille.",
+   "parametres": {
+    "avance": "-2 à -5 ms selon les auteurs, jusqu’à -8 pour l’un d’eux"
+   },
+   "pourquoi": "Rend l'attaque de basse plus nette. Un participant précise que cela ne sert que si le premier transitoire du synthé arrive en retard.",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/bass.30242/page-3",
+    "https://www.psymusic.co.uk/forum/threads/kick-bassline-eq.19457/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "twilightPsy",
+    "darkPsy",
+    "hiTechPsy"
+   ],
+   "axe": "basse",
+   "conseil": "Baisser la première note de basse après le kick.",
+   "parametres": {
+    "baisse": "environ 7 dB, 5 à 6 dB dans les tonalités basses comme ré#"
+   },
+   "pourquoi": "C'est ce creux qui donne le roulement. La première note est aussi celle qui touche la queue du kick.",
+   "tripudium": "bass \"[~ 0 0 0]*4\" gain \"[1 .45 1 1]*4\"",
+   "sources": [
+    "https://psytrance-blueprint.com/guides/kick-and-bass-levels-psytrance/",
+    "https://www.bonedo.de/artikel/psytrance-produzieren-workshop-1-kick-bass-percussion/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "twilightPsy",
+    "darkPsy"
+   ],
+   "axe": "basse",
+   "conseil": "Automatiser un coupe-bas sur la basse pendant la seule queue du kick.",
+   "parametres": {
+    "pente": "12 à 24 dB/oct",
+    "frequence": "100-200 Hz"
+   },
+   "pourquoi": "Le médium de la première note reste audible et le sous-grave appartient au kick.",
+   "sources": [
+    "https://forum.loopypro.com/discussion/57321/the-psy-trance-learning-potentially-mega-thread"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "twilightPsy",
+    "hiTechPsy"
+   ],
+   "axe": "basse",
+   "conseil": "Ne creuser que la bande sous 120 Hz, et seulement où une note chevauche le kick.",
+   "parametres": {
+    "bande": "sous 120 Hz"
+   },
+   "pourquoi": "Un creux sur toute la basse vide les médiums et casse le roulement.",
+   "sources": [
+    "https://psytrance-blueprint.com/tutorials/sidechain-bass/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "darkPsy",
+    "hiTechPsy",
+    "twilightPsy"
+   ],
+   "axe": "basse",
+   "conseil": "Remplacer le compresseur par une porte déclenchée par le kick.",
+   "parametres": {
+    "attaque": "0,01-0,1 ms",
+    "maintien": "100-130 ms",
+    "relachement": "15-40 ms",
+    "tempo": "145 BPM"
+   },
+   "pourquoi": "À recalculer au tempo : le maintien vaut environ une double croche, soit 80 ms à 188 BPM (calcul du projet).",
+   "sources": [
+    "https://www.myloops.net/mixing-psytrance-kick-and-bass"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "darkPsy",
+    "hiTechPsy"
+   ],
+   "axe": "basse",
+   "conseil": "Changer le timbre de la basse à chaque double croche avec un LFO sur la coupure et sur la forme d'onde, la hauteur restant fixe.",
+   "parametres": {
+    "vitesse": "1/16"
+   },
+   "pourquoi": "La ligne semble parler alors qu'elle ne joue qu'une note.",
+   "tripudium": "bass \"[~ 0 0 0]*4\" psy 1 cut \"[400 700 1400 900]*4\" reso 6",
+   "sources": [
+    "https://djkadenbr.online/blog/producao-musical-darkpsy-psytrance-tutorial/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "darkPsy",
+    "twilightPsy"
+   ],
+   "axe": "synthese",
+   "conseil": "Basse FM : porteuse en scie une octave plus haut que d'habitude, modulateur triangle ou sinus une octave sous la porteuse. La vélocité règle le volume du modulateur.",
+   "parametres": {
+    "porteuse": "scie, +1 octave",
+    "modulateur": "sinus ou triangle, une octave sous la porteuse"
+   },
+   "pourquoi": "Le modulateur grave ajoute un vrai bas et la vélocité remplace l'enveloppe de filtre.",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/experience-with-fm-bass.73701/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "darkPsy",
+    "hiTechPsy"
+   ],
+   "axe": "synthese",
+   "conseil": "Ajouter à la basse FM un second modulateur parallèle à rapport très élevé, avec une enveloppe très brève.",
+   "parametres": {
+    "rapport": "9:1 ou plus",
+    "suivi_clavier": "oui"
+   },
+   "pourquoi": "Il imite le coup de filtre au début de la note et donne l'attaque.",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/experience-with-fm-bass.73701/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "darkPsy"
+   ],
+   "axe": "synthese",
+   "conseil": "Basse FM minimale : un seul oscillateur en rétroaction, dont la profondeur suit l'enveloppe d'ampli, plus une seconde onde à enveloppe très serrée pour l'attaque.",
+   "pourquoi": "L'onde devient une rampe. Simple à recréer avec Web Audio.",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/experience-with-fm-bass.73701/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "darkPsy",
+    "twilightPsy"
+   ],
+   "axe": "basse",
+   "conseil": "Faire passer la basse FM dans une simulation d'ampli et de baffle, sans aller jusqu'à 100 % de signal traité, puis retirer le grave des côtés.",
+   "parametres": {
+    "cotes": "sans grave"
+   },
+   "tripudium": "bass \"[~ 0 0 0]*4\" psy .9 dist .25",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/experience-with-fm-bass.73701/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "darkPsy",
+    "forestPsy"
+   ],
+   "axe": "basse",
+   "conseil": "Tenir la même note de basse sur presque tout le morceau, avec quelques sauts de quelques notes ou d'une octave.",
+   "parametres": {
+    "notes_citees": "ré, mi ou fa"
+   },
+   "pourquoi": "Sur l'album cité, un auditeur relève que la note de basse ne change pas dans la plupart des titres.",
+   "exemple": "Schizoid Bears, Dictator Of Silence",
+   "tripudium": "bass \"[~ 0 0 0]*3 [~ 0 0 <0!7 7>]\" psy .9",
+   "sources": [
+    "https://forum.loopypro.com/discussion/57321/the-psy-trance-learning-potentially-mega-thread",
+    "https://ektoplazm.com/free-music/schizoid-bears-dictator-of-silence"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "darkPsy",
+    "forestPsy"
+   ],
+   "axe": "basse",
+   "conseil": "Passer par moments la basse en triolets ou en figures plus syncopées.",
+   "pourquoi": "Le triolet laisse plus de place à chaque note pour se remplir et casse la marche droite.",
+   "tripudium": "bass \"<[~ 0 0 0]*4!3 [~ 0 0]*4>\" psy .8",
+   "sources": [
+    "https://www.myloops.net/mixing-psytrance-kick-and-bass",
+    "https://psytrance-blueprint.com/tutorials/triplet-bass/",
+    "https://www.psymusic.co.uk/forum/threads/experience-with-fm-bass.73701/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "twilightPsy"
+   ],
+   "axe": "basse",
+   "conseil": "Riffer la basse twilight plus bas et plus fort que le full-on.",
+   "parametres": {
+    "tempo": "145-150 BPM"
+   },
+   "pourquoi": "Les trois sources retiennent la même distinction : notes plus graves et plus appuyées, riffs plus accrocheurs.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Psychedelic_trance",
+    "https://psymedia.co.za/guide-to-psytrance-sub-genres/",
+    "https://tipworld.co.uk/psytrance-bpm"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "twilightPsy"
+   ],
+   "axe": "basse",
+   "conseil": "Annuler la fondamentale de la scie avec un sinus en opposition de phase, puis la remplacer par un sinus séparé.",
+   "parametres": {
+    "phase": "180°"
+   },
+   "pourquoi": "Le niveau et la hauteur du fondement se règlent sans toucher aux harmoniques.",
+   "sources": [
+    "https://idmmag.com/tech/tutorials/what-makes-the-vini-vici-and-astrix-bass-so-huge/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "twilightPsy"
+   ],
+   "axe": "basse",
+   "conseil": "Couper l'attaque de la basse derrière le kick et relier seulement certaines notes par un glissé.",
+   "pourquoi": "Une scie unique légèrement déformée suffit. Le motif porte le groove.",
+   "tripudium": "bass \"[~ 0 0 0]*3 [~ 0 1 0]\" psy .85 bend \"0 0 0 -1\"",
+   "sources": [
+    "https://psytrance-blueprint.com/tutorials/groovy-psytrance-glide/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "twilightPsy"
+   ],
+   "axe": "mixage",
+   "conseil": "Régler le kick 1 à 1,5 dB au-dessus de la basse, sans dépasser 2 dB dans les tonalités basses.",
+   "parametres": {
+    "ecart": "1 à 3 dB, plutôt 1 à 1,5",
+    "piege": "2 dB en tonalité basse"
+   },
+   "pourquoi": "Au-delà, le kick semble détaché de la basse.",
+   "sources": [
+    "https://psytrance-blueprint.com/guides/kick-and-bass-levels-psytrance/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "darkPsy",
+    "hiTechPsy"
+   ],
+   "axe": "mixage",
+   "conseil": "Doubler la basse, couper la copie sous 300 Hz, la saturer fortement et la remettre très bas sous l'original.",
+   "parametres": {
+    "coupe_bas": "300 Hz",
+    "niveau": "-10 à -15 dB"
+   },
+   "pourquoi": "La ligne reste audible sur petites enceintes sans salir le grave.",
+   "sources": [
+    "https://www.myloops.net/mixing-psytrance-kick-and-bass"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "darkPsy",
+    "twilightPsy"
+   ],
+   "axe": "mixage",
+   "conseil": "Nettoyer la basse par des creux étroits entre 200 et 500 Hz.",
+   "parametres": {
+    "zone": "200-500 Hz",
+    "profondeur": "-3 à -5 dB",
+    "facteur_q": "élevé"
+   },
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?t=230052",
+    "https://www.psymusic.co.uk/forum/threads/bass.30242/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "darkPsy",
+    "hiTechPsy",
+    "psycore"
+   ],
+   "axe": "mixage",
+   "conseil": "Garder toute la zone sous 120 Hz en mono et retirer l'unisson large des voix qui portent la fondamentale.",
+   "parametres": {
+    "mono": "sous 120 Hz"
+   },
+   "sources": [
+    "https://www.myloops.net/mixing-psytrance-kick-and-bass",
+    "https://djkadenbr.online/blog/producao-musical-darkpsy-psytrance-tutorial/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "twilightPsy"
+   ],
+   "axe": "harmonie",
+   "conseil": "Choisir mineur ou phrygien et une fondamentale entre ré et la#. Éviter do, do# et si.",
+   "parametres": {
+    "sol#_a_la#": "plus de poussée",
+    "fa_a_sol": "fort",
+    "re_a_mi": "profond, plus difficile à mixer"
+   },
+   "tripudium": "scale f phrygian",
+   "sources": [
+    "https://psytrance-blueprint.com/tutorials/better-psytrance-arrangement/"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "twilightPsy"
+   ],
+   "axe": "melodie",
+   "conseil": "Commencer par une seule note en boucle jusqu'à ce que le rythme tienne, puis ajouter deux ou trois notes.",
+   "parametres": {
+    "notes_hautes": "3 à 5, avec des silences",
+    "ambitus": "deux octaves"
+   },
+   "tripudium": "lead \"0 ~ 0 0 ~ 0 1 ~ 0 ~ 0 0 ~ 3 1 ~\" gate .5",
+   "sources": [
+    "https://psytrance-blueprint.com/guides/psytrance-melody/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "twilightPsy"
+   ],
+   "axe": "melodie",
+   "conseil": "Créer la tension avec la note un demi-ton au-dessus de la fondamentale et la résoudre au premier temps de la mesure suivante.",
+   "pourquoi": "Le demi-ton donne la couleur sombre sans abandonner l'accroche.",
+   "tripudium": "lead \"<[0 ~ 0 3 ~ 0 ~ 1] [0 ~ 0 3 ~ 4 ~ 0]>\" gate .6",
+   "sources": [
+    "https://psytrance-blueprint.com/guides/psytrance-melody/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "twilightPsy"
+   ],
+   "axe": "melodie",
+   "conseil": "Donner au motif une longueur impaire en doubles croches.",
+   "parametres": {
+    "longueurs": "3, 5, 7 ou 9 doubles croches"
+   },
+   "pourquoi": "Le départ se déplace sur la mesure et pousse vers l'avant.",
+   "tripudium": "lead \"{0 ~ 3 1 0}%16\" gate .5",
+   "sources": [
+    "https://psytrance-blueprint.com/guides/psytrance-melody/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "twilightPsy"
+   ],
+   "axe": "melodie",
+   "conseil": "Superposer trois rôles : pédale de fondamentale, ligne intermédiaire et mélodie mobile. La phrase grave pose, les notes hautes répondent.",
+   "sources": [
+    "https://psytrance-blueprint.com/guides/psytrance-melody/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "twilightPsy"
+   ],
+   "axe": "melodie",
+   "conseil": "Varier une boucle de deux mesures aux mesures 2, 4 et 8, pas ailleurs.",
+   "tripudium": "lead \"0 ~ 3 1 0 ~ 4 ~\" every 4 rev",
+   "sources": [
+    "https://psytrance-blueprint.com/guides/psytrance-melody/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "twilightPsy"
+   ],
+   "axe": "synthese",
+   "conseil": "Utiliser le sous-oscillateur comme modulateur FM pour un grain sombre avec du corps. Le filtre vient après la FM.",
+   "parametres": {
+    "limite": "baisser la profondeur dès que la fondamentale disparaît"
+   },
+   "tripudium": "fm \"0 ~ 0 1 ~ 0 3 ~\" color .5 squelch .5 dist .12",
+   "sources": [
+    "https://psytrance-blueprint.com/tutorials/gritty-fm-fullon-serum2/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "twilightPsy"
+   ],
+   "axe": "synthese",
+   "conseil": "Faire passer un son FM du propre au sale sur toute une section en montant ensemble la profondeur et le filtre.",
+   "tripudium": "fm \"x(9,16)\" walk 0..5 loop 2 color .2..0.8/16:up cut 900..4200/16:up",
+   "sources": [
+    "https://psytrance-blueprint.com/tutorials/nasty-fm-serum/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "twilightPsy"
+   ],
+   "axe": "arrangement",
+   "conseil": "Construire par couches de 8 ou 16 mesures : 16 mesures de kick et basse, charleston fermé à la mesure 17, caisse claire vers la mesure 33, puis charleston ouvert.",
+   "parametres": {
+    "changements": "toutes les 8 mesures, les grands toutes les 16",
+    "duree": "7 à 7,5 minutes"
+   },
+   "sources": [
+    "https://psytrance-blueprint.com/tutorials/better-psytrance-arrangement/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "twilightPsy"
+   ],
+   "axe": "percussion",
+   "conseil": "Limiter le charleston ouvert à environ 64 mesures avant une remise à zéro.",
+   "parametres": {
+    "maximum": "64 mesures"
+   },
+   "tripudium": "hat \"~ o ~ o ~ o ~ o\" mask \"<x!15 ~>\"",
+   "sources": [
+    "https://psytrance-blueprint.com/tutorials/better-psytrance-arrangement/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "twilightPsy",
+    "hiTechPsy"
+   ],
+   "axe": "transition",
+   "conseil": "Monter un coupe-bas sur le kick et la basse seuls pendant la montée et le rouvrir d'un coup au retour.",
+   "parametres": {
+    "duree": "2, 4 ou 8 mesures"
+   },
+   "pourquoi": "On garde exactement le kick et la basse du retour. Le contraste vient du grave retiré.",
+   "sources": [
+    "https://psytrance-blueprint.com/guides/build-up-to-the-drop/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "twilightPsy"
+   ],
+   "axe": "transition",
+   "conseil": "Baisser kick et basse dans les 2 à 4 dernières mesures, puis couper une demi-mesure à deux mesures avant le retour.",
+   "parametres": {
+    "baisse": "2 à 12 dB",
+    "silence": "1/2, 1 ou 2 mesures"
+   },
+   "tripudium": "bass \"[~ 0 0 0]*4\" psy .9 mask \"<x!7 ~>\"",
+   "sources": [
+    "https://psytrance-blueprint.com/guides/build-up-to-the-drop/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "twilightPsy",
+    "hiTechPsy"
+   ],
+   "axe": "transition",
+   "conseil": "Annoncer le changement par un zap un ou deux temps avant, jamais sur le changement.",
+   "parametres": {
+    "avance": "1 ou 2 temps"
+   },
+   "pourquoi": "Chute de hauteur rapide sur un oscillateur brillant. Plus elle est courte, plus le zap est agressif.",
+   "tripudium": "zap \"<~!7 [~ ~ ~ x]>\" decay .12 delay .3",
+   "sources": [
+    "https://psytrance-blueprint.com/tutorials/laser-zap-snare/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "twilightPsy"
+   ],
+   "axe": "percussion",
+   "conseil": "Placer le claquant de la caisse claire entre 1 et 2 kHz, couper sous 200 Hz et garder une queue égale à la moitié de l'espace jusqu'au coup suivant.",
+   "parametres": {
+    "claquant": "1-2 kHz",
+    "coupe_bas": "environ 200 Hz",
+    "anneau_a_eviter": "200-300 Hz"
+   },
+   "sources": [
+    "https://psytrance-blueprint.com/guides/snare-psytrance/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "twilightPsy"
+   ],
+   "axe": "texture",
+   "conseil": "Épaissir l'atmosphère par accumulation de sons fabriqués soi-même plutôt que par un réglage d'usine.",
+   "parametres": {
+    "couches": "jusqu’à 50"
+   },
+   "pourquoi": "Le producteur décrit sa musique comme faite pour le crépuscule, et plutôt mélodique.",
+   "exemple": "Interconnekted",
+   "sources": [
+    "https://undergroundsound.eu/all-music/trance/psy-trance-wizard-delves-into-rituals-tips-on-music-production"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "twilightPsy"
+   ],
+   "axe": "rythme",
+   "conseil": "Tenir le tempo entre 145 et 150 BPM.",
+   "parametres": {
+    "guide": "145-150",
+    "tipworld": "145-148"
+   },
+   "sources": [
+    "https://psytranceguide.com/",
+    "https://psymedia.co.za/guide-to-psytrance-sub-genres/",
+    "https://tipworld.co.uk/psytrance-bpm"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "twilightPsy"
+   ],
+   "axe": "rythme",
+   "conseil": "Accepter plus lent ou plus rapide : les disques étiquetés twilight relevés sur Ektoplazm se tiennent surtout entre 145 et 153, mais un album sud-africain va de 137 à 150.",
+   "parametres": {
+    "Mascalito": "148-153",
+    "Psydewise": "137-150"
+   },
+   "sources": [
+    "https://ektoplazm.com/style/twilight",
+    "https://ektoplazm.com/free-music/psydewise-genetic-expression",
+    "https://ektoplazm.com/free-music/mascalito-the-twilight-zone"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "forestPsy"
+   ],
+   "axe": "kick",
+   "conseil": "Adoucir l'aigu du kick jusqu'à ce qu'il disparaisse presque dans le mix complet et laisser la basse dominer.",
+   "parametres": {
+    "aigus": "très bas"
+   },
+   "pourquoi": "Les deux sources décrivent un kick retenu plutôt que percutant.",
+   "tripudium": "kick \"x*4\" punch .35 decay .13 cut 2500",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/how-to-create-forest-psy.71664/",
+    "https://microgenremusic.com/genres/trance/what-is-forest-psytrance/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "forestPsy"
+   ],
+   "axe": "kick",
+   "conseil": "Donner au kick et aux percussions un caractère mouillé, proche du squelch.",
+   "pourquoi": "Avis d'un autre participant du même fil. Il rapproche le kick des textures au lieu de l'effacer.",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/how-to-create-forest-psy.71664/"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "forestPsy"
+   ],
+   "axe": "basse",
+   "conseil": "Faire la basse forest avec un synthé minimal, pluck au minimum et aucun relâchement, puis travailler à l'égaliseur et renforcer le sous-grave sans toucher à l'attaque.",
+   "parametres": {
+    "synthe": "VB-1",
+    "relachement": "0"
+   },
+   "tripudium": "bass \"[~ 0 0 0]*4\" psy .6 decay .05 reso 1",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/how-to-create-this-dark-prog-forest-like-bassline-with-serum.79915/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "forestPsy"
+   ],
+   "axe": "basse",
+   "conseil": "Réserver le creux sous le kick aux basses à long déclin. Pour une basse courte et riche en attaques, doser par la vélocité.",
+   "pourquoi": "Le moteur applique aujourd'hui un creux de 0,14 alors que la basse est très courte.",
+   "tripudium": "duck .04",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/how-to-create-forest-psy.71664/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "forestPsy"
+   ],
+   "axe": "basse",
+   "conseil": "Creuser le bas-médium de la basse et faire bouger lentement la largeur de ce creux.",
+   "parametres": {
+    "traitement": "saturation multibande, bas-médium retiré"
+   },
+   "pourquoi": "Le timbre respire sans changer de note ni ouvrir le filtre.",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/how-to-create-forest-psy.71664/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "forestPsy"
+   ],
+   "axe": "basse",
+   "conseil": "Laisser la basse glisser ou bégayer, avec moins de poussée qu'en darkpsy.",
+   "tripudium": "bass \"[~ 0 0 0]*4\" psy .6 bend \"0 0 0 <0!3 -2>\" rarely ply",
+   "sources": [
+    "https://microgenremusic.com/genres/trance/what-is-forest-psytrance/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "forestPsy"
+   ],
+   "axe": "melodie",
+   "conseil": "Retirer toute trace de mélodie et de structure harmonique.",
+   "pourquoi": "Formulé avec humour sur le forum, mais rejoint la description des mélodies enfouies et désaccordées.",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/how-to-create-forest-psy.71664/"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "forestPsy"
+   ],
+   "axe": "melodie",
+   "conseil": "À l'opposé, tenir une courte mélodie mineure répétée avec insistance.",
+   "pourquoi": "Contredit l'effacement total de la mélodie. Les disques à motifs fixes existent aussi.",
+   "tripudium": "wood \"0 ~ 2 ~ ~ 1 ~ ~\" loop 4 room .4",
+   "sources": [
+    "https://www.melodigging.com/genre/forest-psytrance"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "forestPsy"
+   ],
+   "axe": "melodie",
+   "conseil": "Écrire leads et effets dans les octaves graves.",
+   "pourquoi": "La hauteur devient ambiguë et le son se lit comme une créature plutôt que comme une note.",
+   "tripudium": "fm \"x(7,16)\" walk -7..2 loop 4 oct -1 squelch .9",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/how-to-create-forest-psy.71664/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "forestPsy"
+   ],
+   "axe": "synthese",
+   "conseil": "Donner aux squelches en scie plus d'écho et de réverbération que dans les autres psytrances.",
+   "tripudium": "fm \"x(5,16,3)\" squelch 1 delay .45 room .5",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/how-to-create-forest-psy.71664/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "forestPsy"
+   ],
+   "axe": "texture",
+   "conseil": "Découper des sons naturels en grains et les remonter en textures, en modulant position et hauteur par deux LFO lents séparés.",
+   "parametres": {
+    "grain": "50-200 ms",
+    "dispersion": "environ 30 %",
+    "matieres": "eau, bois, insectes, animaux"
+   },
+   "pourquoi": "Enregistrer deux à trois minutes de mouvement puis n'en garder que des passages de 8 à 16 mesures.",
+   "sources": [
+    "https://microgenremusic.com/genres/trance/what-is-forest-psytrance/",
+    "https://www.myloops.net/creating-a-psychedelic-atmosphere-in-psytrance",
+    "https://djkadenbr.online/blog/producao-musical-darkpsy-psytrance-tutorial/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "forestPsy"
+   ],
+   "axe": "texture",
+   "conseil": "Balayer très lentement une table d'ondes pour des nappes graves, larges et atonales.",
+   "tripudium": "haze \"<[0,1,4]!8 [0,1,5]!8>\" cut 350..1100/64:tri width 1 room .6",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/how-to-create-forest-psy.71664/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "forestPsy",
+    "darkPsy"
+   ],
+   "axe": "texture",
+   "conseil": "Passer un bruit dans la chaîne réverbérer, figer, inverser, réverbérer de nouveau.",
+   "pourquoi": "Méthode des « quatre R ». L'attaque disparaît et la queue devient le début du son.",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/making-pads-atmospheric-sounds.46840/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "forestPsy",
+    "darkPsy"
+   ],
+   "axe": "texture",
+   "conseil": "Inverser et étirer un coup de tom pour obtenir une texture fantomatique accordable.",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/making-pads-atmospheric-sounds.46840/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "forestPsy",
+    "darkPsy"
+   ],
+   "axe": "texture",
+   "conseil": "Moduler presque rien : deux ou trois crans de profondeur sur plusieurs paramètres plutôt qu'un grand mouvement.",
+   "parametres": {
+    "profondeur": "2 ou 3 incréments"
+   },
+   "pourquoi": "En FM, une légère instabilité donne une dérive organique.",
+   "tripudium": "haze \"[0,4]\" color .3..0.36/7:sin cut 700..780/11:tri",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/making-pads-atmospheric-sounds.46840/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "forestPsy",
+    "darkPsy"
+   ],
+   "axe": "texture",
+   "conseil": "Filtre coupe-bande mû par un LFO lent et aléatoire.",
+   "pourquoi": "Donne un souffle proche du flanger sans cycle reconnaissable.",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/making-pads-atmospheric-sounds.46840/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "forestPsy"
+   ],
+   "axe": "percussion",
+   "conseil": "Prendre des coups isolés de bongo, tom ou rim et leur donner un écho et une réverbération, sans boucler simplement la percussion.",
+   "exemple": "Encephalopaticys, Athma",
+   "tripudium": "conga \"{x ~ ~ x ~ ~ ~}%16\" delay .35 room .4 sometimes mute",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/how-to-create-forest-psy.71664/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "forestPsy"
+   ],
+   "axe": "groove",
+   "conseil": "Alterner doubles croches roulantes et remplissages en triolets, ou assumer un placement irrégulier.",
+   "tripudium": "conga \"<[x ~ x x]*4!3 [x x x]*4>\" gain .5 sometimes mute",
+   "sources": [
+    "https://microgenremusic.com/genres/trance/what-is-forest-psytrance/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "forestPsy"
+   ],
+   "axe": "arrangement",
+   "conseil": "Éviter les découpes prévisibles et les grands breaks : faire entrer et sortir les couches peu à peu.",
+   "pourquoi": "Trois sources concordent sur l'absence ou la rareté des breaks.",
+   "exemple": "Atriohm & Encephalopaticys, Ukalen",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/how-to-create-forest-psy.71664/",
+    "https://psytranceguide.com/",
+    "https://www.melodigging.com/genre/forest-psytrance"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "forestPsy"
+   ],
+   "axe": "rythme",
+   "conseil": "Viser 148 à 152 BPM.",
+   "parametres": {
+    "plafond_cite": "152",
+    "Schizoid_Bears": "148-152",
+    "Voices_Of_The_Trees": "148-152",
+    "Parasect": "148-150"
+   },
+   "pourquoi": "Les tempos affichés des disques resserrent la fourchette de 150 à 160 donnée par les guides.",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/how-to-create-forest-psy.71664/",
+    "https://ektoplazm.com/free-music/schizoid-bears-dictator-of-silence",
+    "https://ektoplazm.com/free-music/voices-of-the-trees",
+    "https://ektoplazm.com/free-music/parasect-treespeak"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "forestPsy"
+   ],
+   "axe": "rythme",
+   "conseil": "Repère plus lent : 144 à 148 BPM, l'espace donnant une impression de lenteur.",
+   "parametres": {
+    "bpm": "144-148"
+   },
+   "pourquoi": "Contredit les guides qui annoncent 150 à 160.",
+   "sources": [
+    "https://timbr.music/blog/psytrance-subgenres"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "forestPsy"
+   ],
+   "axe": "groove",
+   "conseil": "Proposition marginale : ralentir entre 115 et 134 BPM pour une forest plus dansante.",
+   "parametres": {
+    "bpm": "115-134"
+   },
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/how-to-create-forest-psy.71664/"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "forestPsy"
+   ],
+   "axe": "espace",
+   "conseil": "Pousser écho et réverbération au-delà du réaliste, jusqu'à déformer l'espace.",
+   "tripudium": "wood \"<0 ~ 3 ~>\" room .75 delay .55",
+   "sources": [
+    "https://microgenremusic.com/genres/trance/what-is-forest-psytrance/",
+    "https://www.psymusic.co.uk/forum/threads/how-to-create-forest-psy.71664/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "darkPsy"
+   ],
+   "axe": "synthese",
+   "conseil": "Squelch grave sur une note : deux scies synchronisées, unisson de deux, modulation en anneau complète, passe-bande très résonant. Jouer une note très basse et ne bouger que la coupure.",
+   "parametres": {
+    "unisson": "x2",
+    "filtre": "passe-bande, résonance haute"
+   },
+   "pourquoi": "Les battements graves deviennent un grésillement et la coupure donne l'impression de hauteur.",
+   "tripudium": "fm \"[0 0 0 0]*4\" oct -1 squelch 1 reso 18 cut 250..1800/2:tri",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?t=402558"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "darkPsy",
+    "hiTechPsy"
+   ],
+   "axe": "synthese",
+   "conseil": "Cri psychédélique : un LFO sur la hauteur et un second de même vitesse, inversé, sur la coupure.",
+   "pourquoi": "La coupure descend quand la hauteur monte. Les deux mouvements opposés donnent le couinement.",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?t=402558"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "darkPsy"
+   ],
+   "axe": "synthese",
+   "conseil": "Lead balayé : moduler en FM et balayer la fréquence du modulateur, pas le filtre.",
+   "pourquoi": "L'auteur de la question essayait une scie saturée et filtrée. Il confirme que la FM était la bonne réponse.",
+   "tripudium": "fm \"x(7,16)\" walk 0..4 loop 2 color .1..0.9/2:up",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?t=248959"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "darkPsy",
+    "hiTechPsy"
+   ],
+   "axe": "synthese",
+   "conseil": "Lead FM métallique : deux scies, la première désaccordée de 2 à 4 octaves vers le bas et modulant la seconde, passe-bas résonant saturé puis coupe-bas.",
+   "parametres": {
+    "desaccord": "-2, -3 ou -4 octaves"
+   },
+   "pourquoi": "Un écrêtage à angles vifs fournit l'aigu métallique.",
+   "tripudium": "fm \"x(11,16)\" walk 0..7 loop 2 color .7 dist .3 hpf 300",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?t=432360"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "darkPsy",
+    "hiTechPsy",
+    "psycore"
+   ],
+   "axe": "synthese",
+   "conseil": "Produire la fausse FM par relance : arpégiateur à 1/64 qui redéclenche une enveloppe descendante sur la hauteur générale. Deux LFO libres la font varier.",
+   "parametres": {
+    "relance": "1/64 de mesure pour les rafales, plus lent pour un lead"
+   },
+   "pourquoi": "À 188 BPM, 1/64 vaut 20 ms, soit 50 relances par seconde (calcul du projet) : le rythme devient timbre.",
+   "tripudium": "zap \"<[~ ~ ~ 0*16] ~ [~ 0*16 ~ ~] ~>\" decay .03",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?t=432360"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "darkPsy",
+    "hiTechPsy"
+   ],
+   "axe": "methode",
+   "conseil": "Jouer un seul synthé au clavier sur une boucle de 64 mesures, figer en audio, garder les meilleurs fragments, les traiter, figer de nouveau. Recommencer avec trois autres sons.",
+   "parametres": {
+    "boucle": "64 mesures",
+    "sons": "FM en scie, FM sinus grave, FM sinus aigu, squelch"
+   },
+   "pourquoi": "La gamme ne sert que de guide. Les micro-hauteurs trouvées par accident sont conservées.",
+   "tripudium": "fm \"x(11,16)\" walk 0..9 loop 4 seed 12",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?t=432360"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "darkPsy",
+    "hiTechPsy",
+    "psycore"
+   ],
+   "axe": "texture",
+   "conseil": "Isoler une parcelle de n'importe quel son, la répéter en motif et transposer chaque copie.",
+   "tripudium": "zap \"0 ~ 5 ~ ~ 2 9 ~\" decay .03 pan rand",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?t=432360"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "darkPsy"
+   ],
+   "axe": "texture",
+   "conseil": "Faire varier la couche plutôt que l'air : motifs courts et inquiétants, changements de matière au lieu d'un thème.",
+   "sources": [
+    "https://www.melodigging.com/genre/dark-psytrance",
+    "https://timbr.music/blog/psytrance-subgenres"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "darkPsy"
+   ],
+   "axe": "voix",
+   "conseil": "Traiter une voix jusqu'à la limite du reconnaissable : phrases de 1 à 4 mots descendues de 1 à 3 demi-tons, coupées sous 150 Hz, légèrement saturées.",
+   "parametres": {
+    "mots": "1-4",
+    "transposition": "-1 à -3 demi-tons",
+    "coupe_bas": "150 Hz",
+    "echo": "croche pointée, retour 30 %"
+   },
+   "pourquoi": "Le seuil de reconnaissance vient du guide darkpsy, les valeurs d'un tutoriel psytrance général.",
+   "sources": [
+    "https://timbr.music/blog/psytrance-subgenres",
+    "https://www.myloops.net/creating-a-psychedelic-atmosphere-in-psytrance"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "darkPsy"
+   ],
+   "axe": "voix",
+   "conseil": "Prendre l'imaginaire de l'horreur là où la psytrance courante prend la science-fiction.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Psychedelic_trance",
+    "https://www.melodigging.com/genre/dark-psytrance"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "darkPsy"
+   ],
+   "axe": "arrangement",
+   "conseil": "Alterner sections menées par la basse et passages clairsemés, en changeant rythme et son plutôt que niveau d'énergie.",
+   "sources": [
+    "https://www.melodigging.com/genre/dark-psytrance"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "darkPsy"
+   ],
+   "axe": "percussion",
+   "conseil": "Utiliser la place offerte par le tempo pour des roulements de charleston et des ornements de caisse claire courts.",
+   "parametres": {
+    "tempo": "autour de 150 BPM"
+   },
+   "tripudium": "hat \"x*16\" gain .25 chunk 4 ply",
+   "sources": [
+    "https://tipworld.co.uk/psytrance-bpm"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "darkPsy"
+   ],
+   "axe": "kick",
+   "conseil": "Doubler certains kicks.",
+   "tripudium": "kick \"<[x x x x]!7 [x x x [x x]]>\" punch .88",
+   "sources": [
+    "https://tipworld.co.uk/psytrance-bpm"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "darkPsy"
+   ],
+   "axe": "texture",
+   "conseil": "Faire descendre un bourdon d'un demi-ton sur 64 mesures puis revenir.",
+   "parametres": {
+    "derive": "-1 demi-ton",
+    "duree": "64 mesures"
+   },
+   "pourquoi": "Trop lent pour être entendu comme une mélodie, assez pour défaire le repère tonal.",
+   "tripudium": "oxide \"[0,4]\" tune 0..-1/64:tri gain .3",
+   "sources": [
+    "https://www.myloops.net/creating-a-psychedelic-atmosphere-in-psytrance"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "darkPsy"
+   ],
+   "axe": "rythme",
+   "conseil": "Situer la darkpsy entre 148 et 160 BPM.",
+   "parametres": {
+    "timbr": "148-160",
+    "tipworld": "150-155 courant",
+    "Dar_Kapo": "150-156",
+    "Intra_Frekish_Void": "161,80"
+   },
+   "sources": [
+    "https://timbr.music/blog/psytrance-subgenres",
+    "https://tipworld.co.uk/psytrance-bpm",
+    "https://ektoplazm.com/style/darkpsy"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "darkPsy"
+   ],
+   "axe": "rythme",
+   "conseil": "Borne basse divergente : 140 à 155 BPM selon le Psytrance Guide, à partir de 150 selon Psymedia.",
+   "parametres": {
+    "guide": "140-155",
+    "psymedia": "150 et plus"
+   },
+   "sources": [
+    "https://psytranceguide.com/",
+    "https://psymedia.co.za/guide-to-psytrance-sub-genres/"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "darkPsy"
+   ],
+   "axe": "arrangement",
+   "conseil": "Tenir un album ou un set entier sur un seul tempo et faire porter l'évolution par des variantes proches du même son.",
+   "parametres": {
+    "bpm": "161,80 sur les huit titres"
+   },
+   "pourquoi": "La notice parle de sons semblables mais variés, en structure fractale.",
+   "exemple": "Intra Frekish Void, Synthetik Innards",
+   "sources": [
+    "https://ektoplazm.com/free-music/intra-frekish-void-synthetik-innards"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hiTechPsy"
+   ],
+   "axe": "harmonie",
+   "conseil": "Ne pas assombrir par réflexe : le hi-tech peut être enjoué, funky et positif.",
+   "pourquoi": "C'est ce qui le distingue du psycore selon le guide. Ses racines darkpsy n'imposent pas la couleur.",
+   "exemple": "Kashyyyk, Universus a Um",
+   "sources": [
+    "https://psytranceguide.com/",
+    "https://www.trancegoa.org/en/forum/trance/39248_hi-tech"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hiTechPsy"
+   ],
+   "axe": "arrangement",
+   "conseil": "Déjouer le schéma montée puis relâchement : changer de ligne de basse, de son et de structure plus souvent que dans les autres psytrances.",
+   "sources": [
+    "https://www.trancegoa.org/en/forum/trance/39248_hi-tech"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hiTechPsy"
+   ],
+   "axe": "groove",
+   "conseil": "Tout quantifier serré et chercher le mouvement dans le choix des sons et des silences.",
+   "pourquoi": "À cette vitesse le kick tend vers un son tenu. La précision sert à garder une attaque.",
+   "sources": [
+    "https://timbr.music/blog/psytrance-subgenres"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hiTechPsy"
+   ],
+   "axe": "transition",
+   "conseil": "Pour un bégaiement de break, réunir d'abord les sons à figer sur une seule piste audio, puis appliquer l'effet à cette piste.",
+   "pourquoi": "Le bégaiement touche tout le tableau en même temps, sans effet sur chaque piste.",
+   "tripudium": "fm \"x(13,16)\" walk 0..7 loop 2 every 8 ply",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/kick-bass-modulation-and-fx-in-darkpsy-hitech.76972/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hiTechPsy",
+    "darkPsy"
+   ],
+   "axe": "kick",
+   "conseil": "Étirer ou comprimer à la main quelques échantillons de kick pour des ruptures, ou passer par un découpeur aléatoire.",
+   "parametres": {
+    "outils": "Glitch2, Effectrix, Looperator, LiveCut en mode warp"
+   },
+   "tripudium": "kick \"x*4\" every 8 roll",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/kick-bass-modulation-and-fx-in-darkpsy-hitech.76972/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hiTechPsy",
+    "darkPsy"
+   ],
+   "axe": "synthese",
+   "conseil": "Sons cloche et bip : un sinus nu en arpège très rapide, plus un second oscillateur en FM pour l'enrichir.",
+   "tripudium": "zap \"x\" arp updown 16 decay .04 gain .35",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/kick-bass-modulation-and-fx-in-darkpsy-hitech.76972/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hiTechPsy",
+    "twilightPsy"
+   ],
+   "axe": "synthese",
+   "conseil": "Bips rampants : échantillonneur-bloqueur calé sur la grille vers la hauteur, source saturée et filtrée, puis figer, découper, inverser et garder les meilleurs passages.",
+   "tripudium": "zap \"x*16\" alea 0..12 loop 2 chance .6 decay .04",
+   "sources": [
+    "https://psytrance-blueprint.com/tutorials/crawling-sample-hold-bleeps/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hiTechPsy",
+    "darkPsy"
+   ],
+   "axe": "synthese",
+   "conseil": "Son fractal de base : scie dans un passe-bande résonant dont la coupure saute au hasard à chaque double croche.",
+   "parametres": {
+    "cadence": "1/16"
+   },
+   "tripudium": "acid \"0*16\" cut 300..4000/1:rand reso 16 gate .5",
+   "sources": [
+    "https://www.bonedo.de/artikel/psytrance-produzieren-2-synths-melodien-und-sounddesign"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hiTechPsy"
+   ],
+   "axe": "texture",
+   "conseil": "Remonter une boucle à partir de plusieurs prises d'effets. Remettre chaque éclat au même rang dans la mesure que celui où il fonctionnait, et les sons inversés en fin de section.",
+   "parametres": {
+    "boucle": "1 ou 2 mesures",
+    "forme": "trois mesures égales et une différente, ou A B"
+   },
+   "pourquoi": "Le tutoriel travaille à 110 BPM. La méthode de placement ne dépend pas du tempo.",
+   "sources": [
+    "https://psytrance-blueprint.com/tutorials/glitchy-psychedelic-loops/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hiTechPsy"
+   ],
+   "axe": "percussion",
+   "conseil": "Penser un remplissage en trois couches : rythme, timbre, traitement. S'il ne marche pas, une seule des trois est fautive.",
+   "sources": [
+    "https://psytrance-blueprint.com/tutorials/psytrance-drum-fills/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hiTechPsy"
+   ],
+   "axe": "transition",
+   "conseil": "Construire le roulement avec le kick du morceau : croches, puis doubles croches, puis jusqu'au 1/64, entre deux filtres qui ferment grave et aigu.",
+   "parametres": {
+    "grille": "1/8, 1/16, jusqu’à 1/64"
+   },
+   "pourquoi": "À réserver aux retours les plus intenses. Couper les nappes pendant le roulement.",
+   "tripudium": "kick \"<[x*4]!6 [x*8] [x*16]>\" punch .9 hpf 30..400/8:up",
+   "sources": [
+    "https://psytrance-blueprint.com/guides/build-up-to-the-drop/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hiTechPsy"
+   ],
+   "axe": "harmonie",
+   "conseil": "Emprunter un vocabulaire mélodique savant est possible à 185 BPM.",
+   "pourquoi": "Un auditeur y reconnaît la Fantaisie et fugue en la mineur de Bach.",
+   "exemple": "Trismegisto, Tesla",
+   "sources": [
+    "https://ektoplazm.com/free-music/trismegisto-singularity"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "hiTechPsy"
+   ],
+   "axe": "rythme",
+   "conseil": "Régler le hi-tech entre 170 et 200 BPM, et 180 à 190 pour le cœur.",
+   "parametres": {
+    "guide": "170-200",
+    "timbr": "180 à plus de 200",
+    "Utu": "175-191"
+   },
+   "sources": [
+    "https://psytranceguide.com/",
+    "https://psymedia.co.za/guide-to-psytrance-sub-genres/",
+    "https://timbr.music/blog/psytrance-subgenres",
+    "https://ektoplazm.com/style/hi-tech",
+    "https://ektoplazm.com/style/hi-tech/page/2"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "hiTechPsy"
+   ],
+   "axe": "rythme",
+   "conseil": "Fourchette plus basse à connaître : 155 à 170 BPM.",
+   "parametres": {
+    "tipworld": "155-170",
+    "FX23": "163,7-164",
+    "Cyclome": "160-172"
+   },
+   "pourquoi": "Des disques étiquetés hi-tech en 2018 y correspondent. Le nom couvre aussi un palier entre darkpsy et 180.",
+   "sources": [
+    "https://tipworld.co.uk/psytrance-bpm",
+    "https://ektoplazm.com/style/hi-tech"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "hiTechPsy"
+   ],
+   "axe": "arrangement",
+   "conseil": "Faire monter le tempo de morceau en morceau dans un set.",
+   "parametres": {
+    "suite": "170, 175, 180, 185, 190, 195, 200, 205, puis 162"
+   },
+   "pourquoi": "L'album gagne 5 BPM par titre puis retombe au dernier. Ce plan convient à un parcours de set live.",
+   "exemple": "Trismegisto, Singularity",
+   "sources": [
+    "https://ektoplazm.com/free-music/trismegisto-singularity"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "hiTechPsy",
+    "darkPsy"
+   ],
+   "axe": "methode",
+   "conseil": "Travailler la séquence au niveau du grain dans la gamme chromatique, en mêlant FM, granulaire et montage audio fin.",
+   "parametres": {
+    "logiciel": "Cubase"
+   },
+   "exemple": "Psykovsky",
+   "sources": [
+    "https://future-media.academy/online/nano-synthesis-psykovsky"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hiTechPsy",
+    "darkPsy"
+   ],
+   "axe": "methode",
+   "conseil": "Transposer des fragments audio par degrés chromatiques de 0 à 11 tout en gardant leur durée calée sur le projet, puis les découper, remplacer ou transposer au hasard.",
+   "parametres": {
+    "degres": "0-11"
+   },
+   "exemple": "Psykovsky, HarmonicDAW",
+   "tripudium": "scale e chroma\nfm \"x(13,16)\" alea 0..11 loop 4 decay .04",
+   "sources": [
+    "https://psykovsky.com/harmonic.html"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "hiTechPsy",
+    "psycore"
+   ],
+   "axe": "mixage",
+   "conseil": "Régler le creux sous le kick sur le modèle de l'outil de Psykovsky : coupure d'environ 2 ms, retour en une croche environ.",
+   "parametres": {
+    "coupure": "environ 2 ms",
+    "retour": "environ 1/8"
+   },
+   "sources": [
+    "https://psykovsky.com/harmonic.html"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "psycore"
+   ],
+   "axe": "kick",
+   "conseil": "Garder un kick en sinus simple.",
+   "pourquoi": "À 212 BPM, la double croche dure 71 ms (calcul du projet).",
+   "tripudium": "kick \"x*4\" punch .45 decay .075",
+   "sources": [
+    "https://www.melodigging.com/genre/psycore"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "psycore"
+   ],
+   "axe": "basse",
+   "conseil": "Répéter une seule hauteur en subdivisions très rapides jusqu'à ce qu'elle devienne une rumeur continue.",
+   "tripudium": "bass \"[~ 0 0 0]*4\" psy .9 decay .045",
+   "sources": [
+    "https://www.melodigging.com/genre/psycore"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "psycore"
+   ],
+   "axe": "percussion",
+   "conseil": "Retirer la caisse claire et alléger la batterie.",
+   "pourquoi": "La place libérée revient aux nappes.",
+   "tripudium": "hat \"~ x ~ x ~ x ~ x\" gain .25",
+   "sources": [
+    "https://www.melodigging.com/genre/psycore"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "psycore"
+   ],
+   "axe": "percussion",
+   "conseil": "Ou l'inverse : poser un contretemps hip-hop à mi-vitesse et des rythmes polymétriques sur le tempo extrême.",
+   "pourquoi": "Contredit la batterie clairsemée. Le corps suit le demi-tempo pendant que le haut court.",
+   "exemple": "Rose Red Flechette, Chassis",
+   "tripudium": "snare \"~ ~ x ~\" dist .3\ntom \"{x ~ ~ x ~ x ~}%16\" dist .25",
+   "sources": [
+    "https://ektoplazm.com/free-music/rose-red-flechette-inutilis"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "psycore"
+   ],
+   "axe": "rythme",
+   "conseil": "Écrire le morceau pour deux lectures du tempo, lente et double.",
+   "parametres": {
+    "exemples": "123/246, 129/258, 109/175/219, 178/356"
+   },
+   "pourquoi": "Les tempos sont affichés ainsi par les notices. On peut passer de l'un à l'autre sans changer l'horloge.",
+   "exemple": "Rose Red Flechette, Let Bleed The Nectars Of Distortion",
+   "sources": [
+    "https://ektoplazm.com/style/psycore",
+    "https://ektoplazm.com/style/hi-tech"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "psycore"
+   ],
+   "axe": "rythme",
+   "conseil": "Faire changer le tempo à l'intérieur d'un titre.",
+   "parametres": {
+    "exemples": "80/175/190/160 et 160/195"
+   },
+   "exemple": "Gurgamesh, Feathers On My Breath",
+   "sources": [
+    "https://ektoplazm.com/style/psycore/page/3"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "psycore"
+   ],
+   "axe": "rythme",
+   "conseil": "Ne pas supposer que tout psycore dépasse 200 : sur les trois pages Ektoplazm lues, la plupart des titres étiquetés psycore vont de 150 à 195 BPM.",
+   "parametres": {
+    "Khorshid": "185",
+    "Gurgamesh": "176-180",
+    "maximum_simple": "234"
+   },
+   "pourquoi": "Le moteur est réglé à 212. L'étiquette partage souvent les mêmes disques que darkpsy et hi-tech.",
+   "sources": [
+    "https://ektoplazm.com/style/psycore",
+    "https://ektoplazm.com/style/psycore/page/2",
+    "https://ektoplazm.com/style/psycore/page/3"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "psycore"
+   ],
+   "axe": "rythme",
+   "conseil": "Pour la forme extrême, 200 BPM et plus, avec des pointes à 400.",
+   "parametres": {
+    "melodigging": "souvent plus de 200, jusqu’à 400",
+    "guide": "170-250"
+   },
+   "sources": [
+    "https://www.melodigging.com/genre/psycore",
+    "https://psytranceguide.com/"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "psycore"
+   ],
+   "axe": "texture",
+   "conseil": "Poser des nappes très réverbérées et tournantes au-dessus du flux rapide.",
+   "pourquoi": "L'album cité oppose sons profonds de cinéma et leads tranchants à 185 BPM.",
+   "exemple": "Khorshid, Manizheh",
+   "tripudium": "haze \"<[0,1,4]!8 [0,1,3]!8>\" width 1 room .7 cut 350..1400/32:tri",
+   "sources": [
+    "https://www.melodigging.com/genre/psycore",
+    "https://ektoplazm.com/free-music/khorshid-manizheh"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "psycore"
+   ],
+   "axe": "harmonie",
+   "conseil": "Garder une couche harmonique rêveuse sous la vitesse.",
+   "pourquoi": "Un auditeur juge cette ambiance mélodique rare dans le style. Un autre reproche au même disque un grave faible et un mélange encombré.",
+   "exemple": "Gurgamesh, Droplets Of The Divine",
+   "sources": [
+    "https://ektoplazm.com/free-music/gurgamesh-droplets-of-the-divine"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "psycore"
+   ],
+   "axe": "mixage",
+   "conseil": "Choisir quelle couche perd du grave avant d'en ajouter une autre.",
+   "pourquoi": "La critique du grave faible et du fouillis vise un disque dense. La recette de genre conseille de vider la batterie pour faire place aux nappes.",
+   "sources": [
+    "https://ektoplazm.com/free-music/gurgamesh-droplets-of-the-divine",
+    "https://www.melodigging.com/genre/psycore"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "psycore"
+   ],
+   "axe": "synthese",
+   "conseil": "Se passer d'échantillons : tout synthétiser et laisser les rythmes sans résolution.",
+   "pourquoi": "Le projet est décrit comme un son industriel psychédélique brisé et polymétrique. Directement compatible avec Tripudium.",
+   "exemple": "Rose Red Flechette, Inutilis",
+   "sources": [
+    "https://ektoplazm.com/free-music/rose-red-flechette-inutilis"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "psycore"
+   ],
+   "axe": "arrangement",
+   "conseil": "Ouvrir par un passage sans pulsation avant la course.",
+   "parametres": {
+    "exemple": "premier titre affiché à 0 BPM"
+   },
+   "exemple": "Rose Red Flechette, Sentient Scourge",
+   "tripudium": "form \"<A!8 B!24 C!8>\"",
+   "sources": [
+    "https://ektoplazm.com/free-music/rose-red-flechette-inutilis",
+    "https://ektoplazm.com/style/psycore"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "psycore"
+   ],
+   "axe": "voix",
+   "conseil": "Enregistrer voix et chants rituels et les faire tenir sur un flux hi-tech ou psycore.",
+   "exemple": "Radice, Erat Olim",
+   "sources": [
+    "https://ektoplazm.com/style/psycore"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "psycore"
+   ],
+   "axe": "harmonie",
+   "conseil": "Chercher la tension par la compression du temps plutôt que par l'ambiance : c'est ce qui sépare hi-tech et dark de la psytrance atmosphérique.",
+   "sources": [
+    "https://www.trancegoa.org/en/forum/trance/39248_hi-tech"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "twilightPsy",
+    "forestPsy",
+    "darkPsy",
+    "hiTechPsy",
+    "psycore"
+   ],
+   "axe": "arrangement",
+   "conseil": "Faire évoluer une ligne simple par des balayages très longs.",
+   "parametres": {
+    "duree": "64 ou 128 temps, soit 16 ou 32 mesures"
+   },
+   "tripudium": "fm \"x(7,16)\" walk 0..5 loop 2 cut 600..3200/32:tri",
+   "sources": [
+    "https://forum.loopypro.com/discussion/57321/the-psy-trance-learning-potentially-mega-thread"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "twilightPsy",
+    "forestPsy",
+    "darkPsy",
+    "hiTechPsy",
+    "psycore"
+   ],
+   "axe": "espace",
+   "conseil": "Espacer les coups d'effet : un toutes les 8 à 16 mesures en régime stable, un toutes les deux mesures dans une montée.",
+   "parametres": {
+    "stable": "8-16 mesures",
+    "montee": "2 mesures",
+    "coupe_bas": "100 Hz"
+   },
+   "tripudium": "zap \"<~!7 [~ ~ ~ x]>\" delay .4",
+   "sources": [
+    "https://www.myloops.net/creating-a-psychedelic-atmosphere-in-psytrance"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "twilightPsy",
+    "forestPsy",
+    "darkPsy",
+    "hiTechPsy",
+    "psycore"
+   ],
+   "axe": "espace",
+   "conseil": "Automatiser l'envoi de réverbération sur la moitié du morceau plutôt que le son direct.",
+   "parametres": {
+    "envoi": "20 à 60 %"
+   },
+   "tripudium": "haze \"[0,1,4]\" room .2..0.6/64:up",
+   "sources": [
+    "https://www.myloops.net/creating-a-psychedelic-atmosphere-in-psytrance"
+   ],
+   "nature": "pratique"
+  }
+ ],
+ "ecoutes": [
+  {
+   "niches": [
+    "twilightPsy"
+   ],
+   "artiste": "Mascalito",
+   "titre": "The Crack Between The World",
+   "annee": 2018,
+   "ecouter": "À 153 BPM, la matière forest et nocturne portée par la poussée du full-on. Écouter comment la basse reste devant.",
+   "sources": [
+    "https://ektoplazm.com/free-music/mascalito-the-twilight-zone",
+    "https://ektoplazm.com/style/twilight"
+   ]
+  },
+  {
+   "niches": [
+    "twilightPsy"
+   ],
+   "artiste": "Psydewise",
+   "titre": "Marble Theory",
+   "annee": 2017,
+   "ecouter": "Fin d'album à 150 BPM par un artiste de la Garden Route : basse caoutchouteuse et percussions à contretemps superposées.",
+   "sources": [
+    "https://ektoplazm.com/free-music/psydewise-genetic-expression"
+   ]
+  },
+  {
+   "niches": [
+    "twilightPsy"
+   ],
+   "artiste": "Antithesis",
+   "titre": "Amniotic",
+   "annee": 2018,
+   "ecouter": "Basse groovy sous des textures proches de signaux de machines, à 150 BPM.",
+   "sources": [
+    "https://ektoplazm.com/style/twilight"
+   ]
+  },
+  {
+   "niches": [
+    "twilightPsy"
+   ],
+   "artiste": "Kalumet",
+   "titre": "Mithocondrium",
+   "annee": 2017,
+   "ecouter": "Nuit lourde à 148 BPM avec sitar : une couleur orientale sur une basse sombre.",
+   "sources": [
+    "https://ektoplazm.com/style/twilight/page/3"
+   ]
+  },
+  {
+   "niches": [
+    "twilightPsy"
+   ],
+   "artiste": "Azax Syndrom",
+   "titre": "Flawless Victory",
+   "ecouter": "Exemple retenu par le Psytrance Guide pour le night full-on : leads plus tordus et synthétiques que le full-on de jour.",
+   "sources": [
+    "https://psytranceguide.com/"
+   ]
+  },
+  {
+   "niches": [
+    "twilightPsy"
+   ],
+   "artiste": "Absolum & Outer Signal",
+   "titre": "Get Up Now",
+   "ecouter": "Autre exemple du guide. Comparer vitesse de basse et couleur des leads avec un full-on clair.",
+   "sources": [
+    "https://psytranceguide.com/"
+   ]
+  },
+  {
+   "niches": [
+    "forestPsy"
+   ],
+   "artiste": "Atriohm & Encephalopaticys",
+   "titre": "Ukalen",
+   "annee": 2009,
+   "ecouter": "Structure sans découpe prévisible et percussions organiques, citées comme modèle par un producteur du forum.",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/how-to-create-forest-psy.71664/",
+    "https://www.melodigging.com/genre/forest-psytrance"
+   ]
+  },
+  {
+   "niches": [
+    "forestPsy"
+   ],
+   "artiste": "Encephalopaticys",
+   "titre": "Athma",
+   "ecouter": "Les percussions en coups isolés, réverbérées et jamais simplement bouclées.",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/how-to-create-forest-psy.71664/"
+   ]
+  },
+  {
+   "niches": [
+    "forestPsy"
+   ],
+   "artiste": "Derango",
+   "titre": "Tumult",
+   "annee": 2005,
+   "ecouter": "Album suédois de référence du style selon deux guides.",
+   "sources": [
+    "https://microgenremusic.com/genres/trance/what-is-forest-psytrance/",
+    "https://www.melodigging.com/genre/forest-psytrance"
+   ]
+  },
+  {
+   "niches": [
+    "forestPsy"
+   ],
+   "artiste": "Parasect",
+   "titre": "Naturspective",
+   "annee": 2013,
+   "ecouter": "Sons sombres, profonds et organiques de marécage, à 150 BPM.",
+   "sources": [
+    "https://ektoplazm.com/free-music/parasect-treespeak"
+   ]
+  },
+  {
+   "niches": [
+    "forestPsy"
+   ],
+   "artiste": "Schizoid Bears",
+   "titre": "Analogue Woods",
+   "annee": 2017,
+   "ecouter": "Atmosphère hypnotique à 150 BPM. Vérifier combien de temps la note de basse reste fixe.",
+   "sources": [
+    "https://ektoplazm.com/free-music/schizoid-bears-dictator-of-silence"
+   ]
+  },
+  {
+   "niches": [
+    "forestPsy"
+   ],
+   "artiste": "DoHm",
+   "titre": "Lost Engineers",
+   "annee": 2011,
+   "ecouter": "Piste à 152 BPM distinguée par plusieurs auditeurs. Forest ludique et organique, moins sèche que la darkpsy.",
+   "sources": [
+    "https://ektoplazm.com/free-music/voices-of-the-trees"
+   ]
+  },
+  {
+   "niches": [
+    "forestPsy"
+   ],
+   "artiste": "Skydda Skogen",
+   "titre": "Oneiro",
+   "ecouter": "Exemple du guide pour le grouillement d'effets et l'arrangement presque sans break.",
+   "sources": [
+    "https://psytranceguide.com/"
+   ]
+  },
+  {
+   "niches": [
+    "darkPsy"
+   ],
+   "artiste": "Dar Kapo",
+   "titre": "Hypnotic Ritual",
+   "annee": 2018,
+   "ecouter": "Marche trouble et hypnotique à 153 BPM, terreuse et rituelle.",
+   "sources": [
+    "https://ektoplazm.com/style/darkpsy"
+   ]
+  },
+  {
+   "niches": [
+    "darkPsy"
+   ],
+   "artiste": "Intra Frekish Void",
+   "titre": "Quantum Tunneling",
+   "annee": 2018,
+   "ecouter": "Sons proches mais toujours variés, en structure fractale, à 161,80 BPM.",
+   "sources": [
+    "https://ektoplazm.com/free-music/intra-frekish-void-synthetik-innards",
+    "https://ektoplazm.com/style/darkpsy"
+   ]
+  },
+  {
+   "niches": [
+    "darkPsy"
+   ],
+   "artiste": "Nibana",
+   "titre": "In The Hall Of Despair (Part 1)",
+   "annee": 2016,
+   "ecouter": "Ambiances lentes et gothiques contre leads agressifs, à 154 BPM.",
+   "sources": [
+    "https://ektoplazm.com/style/forest/page/2",
+    "https://ektoplazm.com/style/twilight"
+   ]
+  },
+  {
+   "niches": [
+    "darkPsy"
+   ],
+   "artiste": "Fungus Funk",
+   "titre": "Duck The Mechwarrior",
+   "ecouter": "Lasers et effets artificiels de l'école russe selon le guide.",
+   "sources": [
+    "https://psytranceguide.com/"
+   ]
+  },
+  {
+   "niches": [
+    "darkPsy"
+   ],
+   "artiste": "Psykovsky",
+   "titre": "Da Budet",
+   "annee": 2009,
+   "ecouter": "Album cité parmi les repères du style.",
+   "sources": [
+    "https://www.melodigging.com/genre/dark-psytrance",
+    "https://psykovsky.com/discography.html"
+   ]
+  },
+  {
+   "niches": [
+    "darkPsy"
+   ],
+   "artiste": "Derango",
+   "titre": "Confusion Is Next",
+   "ecouter": "Frontière darkpsy et forest : le titre figure dans les deux listes.",
+   "sources": [
+    "https://www.melodigging.com/genre/dark-psytrance",
+    "https://www.melodigging.com/genre/forest-psytrance"
+   ]
+  },
+  {
+   "niches": [
+    "hiTechPsy"
+   ],
+   "artiste": "Trismegisto",
+   "titre": "Tesla",
+   "annee": 2017,
+   "ecouter": "Matériau attribué à Bach par un auditeur, sur basse technique à 185 BPM.",
+   "sources": [
+    "https://ektoplazm.com/free-music/trismegisto-singularity"
+   ]
+  },
+  {
+   "niches": [
+    "hiTechPsy"
+   ],
+   "artiste": "Trismegisto",
+   "titre": "Cordiceps",
+   "annee": 2017,
+   "ecouter": "Le point le plus rapide de l'album, 205 BPM. Écouter ce qui reste lisible de la basse.",
+   "sources": [
+    "https://ektoplazm.com/free-music/trismegisto-singularity"
+   ]
+  },
+  {
+   "niches": [
+    "hiTechPsy"
+   ],
+   "artiste": "Utu",
+   "titre": "Fermis Paradox",
+   "annee": 2017,
+   "ecouter": "Funk spatial énergique à 175 BPM : un hi-tech de groove plus que de noirceur.",
+   "sources": [
+    "https://ektoplazm.com/free-music/straight-outta-space",
+    "https://ektoplazm.com/style/hi-tech/page/2"
+   ]
+  },
+  {
+   "niches": [
+    "hiTechPsy"
+   ],
+   "artiste": "Kashyyyk",
+   "titre": "Universus a Um",
+   "ecouter": "Décrit sur le forum comme un tournant mélodique du hi-tech.",
+   "sources": [
+    "https://www.trancegoa.org/en/forum/trance/39248_hi-tech"
+   ]
+  },
+  {
+   "niches": [
+    "hiTechPsy"
+   ],
+   "artiste": "Yuxibu",
+   "titre": "New Civilization",
+   "ecouter": "Exemple du guide pour l'énergie haute et enjouée.",
+   "sources": [
+    "https://psytranceguide.com/"
+   ]
+  },
+  {
+   "niches": [
+    "hiTechPsy"
+   ],
+   "artiste": "Zis0ky",
+   "titre": "Brain Trip",
+   "annee": 2018,
+   "ecouter": "Piste technique à 190 BPM avec échantillons de voix de séries.",
+   "sources": [
+    "https://ektoplazm.com/style/hi-tech"
+   ]
+  },
+  {
+   "niches": [
+    "psycore"
+   ],
+   "artiste": "Khorshid",
+   "titre": "Noor",
+   "annee": 2014,
+   "ecouter": "Nappes de cinéma et leads tranchants à 185 BPM. Un auditeur y voit l'une des productions psycore les plus détaillées.",
+   "sources": [
+    "https://ektoplazm.com/free-music/khorshid-manizheh"
+   ]
+  },
+  {
+   "niches": [
+    "psycore"
+   ],
+   "artiste": "Rose Red Flechette",
+   "titre": "Chassis",
+   "annee": 2017,
+   "ecouter": "Contretemps hip-hop et polymétrie à 205 BPM, sans échantillons.",
+   "sources": [
+    "https://ektoplazm.com/free-music/rose-red-flechette-inutilis"
+   ]
+  },
+  {
+   "niches": [
+    "psycore"
+   ],
+   "artiste": "Rose Red Flechette",
+   "titre": "Let Bleed The Nectars Of Distortion",
+   "annee": 2018,
+   "ecouter": "Double lecture affichée à 123 et 246 BPM.",
+   "sources": [
+    "https://ektoplazm.com/style/psycore",
+    "https://www.melodigging.com/genre/psycore"
+   ]
+  },
+  {
+   "niches": [
+    "psycore"
+   ],
+   "artiste": "Gurgamesh",
+   "titre": "Dreaming Awake",
+   "annee": 2015,
+   "ecouter": "Ambiance rêveuse et harmonique à 177 BPM.",
+   "sources": [
+    "https://ektoplazm.com/free-music/gurgamesh-droplets-of-the-divine"
+   ]
+  },
+  {
+   "niches": [
+    "psycore"
+   ],
+   "artiste": "AMANoYAKH",
+   "titre": "Lupin The 7th",
+   "annee": 2016,
+   "ecouter": "Nappes d'atmosphère sur basse énergique à 195 BPM.",
+   "sources": [
+    "https://ektoplazm.com/style/psycore"
+   ]
+  },
+  {
+   "niches": [
+    "psycore"
+   ],
+   "artiste": "Xianzai",
+   "titre": "Rito Ri-Anima",
+   "ecouter": "Exemple du guide pour le psycore et ses effets brisés.",
+   "sources": [
+    "https://psytranceguide.com/"
+   ]
+  }
+ ],
+ "materiel": [
+  {
+   "niches": [
+    "darkPsy",
+    "hiTechPsy",
+    "psycore"
+   ],
+   "nom": "HarmonicDAW",
+   "type": "logiciel",
+   "gratuit": false,
+   "licence": "démonstration de 14 jours, licence payante",
+   "usage": "Station de travail de Psykovsky : audio transposé sur 12 degrés, découpe et transposition au hasard, synthés de kick et de basse. Référence d'idées plus qu'achat nécessaire.",
+   "sources": [
+    "https://psykovsky.com/harmonic.html"
+   ]
+  },
+  {
+   "niches": [
+    "darkPsy",
+    "hiTechPsy",
+    "psycore"
+   ],
+   "nom": "SAM, Sparx, Pulsarets et NamaSteps",
+   "type": "plugin",
+   "gratuit": true,
+   "usage": "Instruments et outils de Psykovsky listés comme gratuits sur son site.",
+   "sources": [
+    "https://psykovsky.com/discography.html"
+   ]
+  },
+  {
+   "niches": [
+    "forestPsy"
+   ],
+   "nom": "TranceDrive",
+   "type": "plugin",
+   "gratuit": true,
+   "usage": "Synthé FM pour sons forest. L'utilisateur le juge instable et fige chaque son.",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/how-to-create-forest-psy.71664/"
+   ]
+  },
+  {
+   "niches": [
+    "forestPsy",
+    "darkPsy"
+   ],
+   "nom": "Steinberg VB-1",
+   "type": "synthe",
+   "usage": "Basse courte et simple, pluck au minimum et sans relâchement.",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/how-to-create-this-dark-prog-forest-like-bassline-with-serum.79915/",
+    "https://www.psymusic.co.uk/forum/threads/how-do-you-get-that-full-bass-sound.23347/"
+   ]
+  },
+  {
+   "niches": [
+    "forestPsy",
+    "darkPsy"
+   ],
+   "nom": "Quadrafuzz",
+   "type": "effet",
+   "usage": "Saturation multibande placée sur la basse pour creuser le bas-médium.",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/how-to-create-forest-psy.71664/",
+    "https://www.psymusic.co.uk/forum/threads/how-do-you-get-that-full-bass-sound.23347/"
+   ]
+  },
+  {
+   "niches": [
+    "darkPsy",
+    "twilightPsy"
+   ],
+   "nom": "Ableton Operator",
+   "type": "synthe",
+   "usage": "Basse FM pour psytrance, préférée ici à FM8 et Zebra pour ses enveloppes.",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/experience-with-fm-bass.73701/"
+   ]
+  },
+  {
+   "niches": [
+    "forestPsy"
+   ],
+   "nom": "FM8, Octopus, Zebra",
+   "type": "synthe",
+   "usage": "Synthés FM à quatre opérateurs ou plus, conseillés pour les textures forest.",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/how-to-create-forest-psy.71664/"
+   ]
+  },
+  {
+   "niches": [
+    "darkPsy",
+    "hiTechPsy"
+   ],
+   "nom": "Albino 3",
+   "type": "synthe",
+   "usage": "Synthé utilisé pour les leads par arpégiateur à 1/64 et enveloppe de hauteur.",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?t=432360",
+    "https://www.kvraudio.com/forum/viewtopic.php?t=230052"
+   ]
+  },
+  {
+   "niches": [
+    "darkPsy",
+    "hiTechPsy"
+   ],
+   "nom": "LiveCut",
+   "type": "effet",
+   "usage": "Découpeur aléatoire. Le mode warp est recommandé pour les kicks brisés.",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/kick-bass-modulation-and-fx-in-darkpsy-hitech.76972/"
+   ]
+  },
+  {
+   "niches": [
+    "darkPsy",
+    "hiTechPsy"
+   ],
+   "nom": "Effectrix, Looperator, Glitch2",
+   "type": "effet",
+   "usage": "Inversions, répétitions et gels de breaks.",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/kick-bass-modulation-and-fx-in-darkpsy-hitech.76972/"
+   ]
+  },
+  {
+   "niches": [
+    "darkPsy",
+    "hiTechPsy",
+    "psycore"
+   ],
+   "nom": "Eplex7 Hitech Bass HBS1",
+   "type": "synthe",
+   "usage": "Synthé de lignes de basse présenté pour le hi-tech vers 180 BPM et la darkpsy.",
+   "sources": [
+    "https://www.kvraudio.com/video/darkpsy-psytrance-psycore-bassline-and-kick-tutorial-with-vst-plugin-synthesizer-hbs1-by-eplex7-dsp-14599"
+   ]
+  },
+  {
+   "niches": [
+    "twilightPsy"
+   ],
+   "nom": "Elektron Analog Four et Eventide GTR4000",
+   "type": "reference",
+   "usage": "Matériel d'un producteur qui décrit sa musique comme faite pour le crépuscule.",
+   "sources": [
+    "https://undergroundsound.eu/all-music/trance/psy-trance-wizard-delves-into-rituals-tips-on-music-production"
+   ]
+  },
+  {
+   "niches": [
+    "twilightPsy"
+   ],
+   "nom": "MFreqShifter (MeldaProduction)",
+   "type": "plugin",
+   "gratuit": true,
+   "usage": "Montée droite de 0 à +12 demi-tons avant un retour, activée pour cette seule section.",
+   "sources": [
+    "https://psytrance-blueprint.com/guides/build-up-to-the-drop/"
+   ]
+  },
+  {
+   "niches": [
+    "twilightPsy",
+    "forestPsy",
+    "darkPsy",
+    "hiTechPsy",
+    "psycore"
+   ],
+   "nom": "Catalogue Ektoplazm",
+   "type": "reference",
+   "gratuit": true,
+   "licence": "Creative Commons, variante propre à chaque album, souvent sans usage commercial",
+   "usage": "Écoute légale en WAV, FLAC ou MP3 avec le tempo de chaque titre. Sert à vérifier les tempos par niche. Pas un fonds d'échantillons.",
+   "sources": [
+    "https://ektoplazm.com/free-music/mascalito-the-twilight-zone",
+    "https://ektoplazm.com/free-music/parasect-treespeak",
+    "https://ektoplazm.com/free-music/gurgamesh-droplets-of-the-divine",
+    "https://ektoplazm.com/style/darkpsy"
+   ]
+  }
+ ],
+ "createurs": [
+  {
+   "niches": [
+    "darkPsy",
+    "hiTechPsy",
+    "psycore"
+   ],
+   "nom": "Psykovsky (Vasily Markelov)",
+   "plateforme": "site",
+   "url": "https://psykovsky.com",
+   "apport": "Cité parmi les premières figures du psycore. Publie ses outils de synthèse et sa discographie. Un entretien de 2011 ne donne presque rien sur sa méthode.",
+   "sources": [
+    "https://psykovsky.com",
+    "https://psykovsky.com/discography.html",
+    "https://www.psymusic.co.uk/forum/threads/psykovsky-interview-ahead-of-shattered-barriers-christmas-chill-17-12-11.66117/",
+    "https://www.melodigging.com/genre/psycore"
+   ]
+  },
+  {
+   "niches": [
+    "darkPsy",
+    "hiTechPsy"
+   ],
+   "nom": "Future Media Academy",
+   "plateforme": "YouTube",
+   "url": "https://www.youtube.com/watch?v=bMUxMXf_kNo",
+   "apport": "Conférence de Psykovsky sur la nano-synthèse en gamme chromatique.",
+   "sources": [
+    "https://www.youtube.com/watch?v=bMUxMXf_kNo",
+    "https://future-media.academy/online/nano-synthesis-psykovsky"
+   ]
+  },
+  {
+   "niches": [
+    "darkPsy",
+    "hiTechPsy"
+   ],
+   "nom": "Kindzadza",
+   "plateforme": "site",
+   "url": "https://trancentral.tv/2015/11/kindzadza-exclusive-interview-for-goa-freaks-com-tv/",
+   "apport": "Annonce d'un entretien filmé sur les racines du dark hi-tech. À visionner, aucune méthode dans le texte.",
+   "sources": [
+    "https://trancentral.tv/2015/11/kindzadza-exclusive-interview-for-goa-freaks-com-tv/"
+   ]
+  },
+  {
+   "niches": [
+    "darkPsy"
+   ],
+   "nom": "Labyrinthine Crew",
+   "plateforme": "site",
+   "url": "https://labyrinthine-crew.org/blogs/tutorials/basic-darkpsy-kick-and-bass-tutorial-for-beginners",
+   "apport": "Tutoriel kick et basse darkpsy sans plugin externe, avec projet à télécharger. Valeurs non affichées dans le texte.",
+   "sources": [
+    "https://labyrinthine-crew.org/blogs/tutorials/basic-darkpsy-kick-and-bass-tutorial-for-beginners"
+   ]
+  },
+  {
+   "niches": [
+    "darkPsy",
+    "forestPsy"
+   ],
+   "nom": "G-Sonique",
+   "plateforme": "autre",
+   "url": "https://www.kvraudio.com/forum/viewtopic.php?t=520581",
+   "apport": "Tutoriel gratuit de 50 minutes sur rythme et basse dark et forest.",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?t=520581"
+   ]
+  },
+  {
+   "niches": [
+    "hiTechPsy"
+   ],
+   "nom": "Chaîne du tutoriel Hi Tech Kick & Bass in Serum",
+   "plateforme": "YouTube",
+   "url": "https://m.youtube.com/watch?v=TzlBxieX-QA",
+   "apport": "Kick et basse hi-tech dans Serum. Seul le titre a été vu.",
+   "sources": [
+    "https://m.youtube.com/watch?v=TzlBxieX-QA"
+   ]
+  },
+  {
+   "niches": [
+    "hiTechPsy"
+   ],
+   "nom": "Chaîne du tutoriel Hitech Riser / Sweep",
+   "plateforme": "YouTube",
+   "url": "https://www.youtube.com/watch?v=BDdY8tIPVW4",
+   "apport": "Conception d'une montée hi-tech. Seul le titre a été vu.",
+   "sources": [
+    "https://www.youtube.com/watch?v=BDdY8tIPVW4"
+   ]
+  },
+  {
+   "niches": [
+    "twilightPsy",
+    "forestPsy"
+   ],
+   "nom": "Ollie",
+   "plateforme": "autre",
+   "url": "https://olliepsy.gumroad.com/l/kickcourse",
+   "apport": "Cours payant sur le kick twilight et forest avec Kick 2. Contenu non consulté.",
+   "sources": [
+    "https://olliepsy.gumroad.com/l/kickcourse"
+   ]
+  },
+  {
+   "niches": [
+    "twilightPsy"
+   ],
+   "nom": "Mute Production",
+   "plateforme": "autre",
+   "url": "https://muteproduction.gumroad.com/l/NightBass",
+   "apport": "Webinaire enregistré sur la basse night full-on et twilight. Contenu non consulté.",
+   "sources": [
+    "https://muteproduction.gumroad.com/l/NightBass"
+   ]
+  },
+  {
+   "niches": [
+    "twilightPsy"
+   ],
+   "nom": "Psiger",
+   "plateforme": "site",
+   "url": "https://psytrance-blueprint.com/tutorials/",
+   "apport": "Plus de 70 tutoriels psytrance, avec articles écrits. Orientation full-on, peu de valeurs chiffrées en FM.",
+   "sources": [
+    "https://psytrance-blueprint.com/tutorials/gritty-fm-fullon-serum2/",
+    "https://psytrance-blueprint.com/guides/psytrance-melody/",
+    "https://psytrance-blueprint.com/guides/build-up-to-the-drop/"
+   ]
+  },
+  {
+   "niches": [
+    "darkPsy",
+    "hiTechPsy"
+   ],
+   "nom": "PurpleSunray",
+   "plateforme": "autre",
+   "url": "https://www.kvraudio.com/forum/viewtopic.php?t=432360",
+   "apport": "Méthode détaillée des leads darkpsy et hi-tech sur KVR.",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?t=432360"
+   ]
+  },
+  {
+   "niches": [
+    "forestPsy"
+   ],
+   "nom": "PsycheDanic",
+   "plateforme": "autre",
+   "url": "https://www.psymusic.co.uk/forum/threads/how-to-create-forest-psy.71664/",
+   "apport": "La réponse la plus complète trouvée sur la fabrication de la forest.",
+   "sources": [
+    "https://www.psymusic.co.uk/forum/threads/how-to-create-forest-psy.71664/"
+   ]
+  }
+ ]
+}

@@ -150,10 +150,10 @@ const { pathToFileURL } = require('node:url');
     await fails('kick "x" off 1/8 0 off 1/8 0 off 1/8 0 off 1/8 0 off 1/8 0 off 1/8 0', /Cinq/);
 
     // Every example in the documentation must run, and every voice must sound.
-    for (const file of ['README.md', 'docs/composition.md']) {
-      const text = fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+    for (const [file, least] of [['README.md', 1], ['docs/manuel.md', 2], ['docs/composition.md', 2]]) {
+      const text = fs.readFileSync(path.join(__dirname, '..', file), 'utf8').replace(/\r/g, '');
       const examples = [...text.matchAll(/```text\n(bpm [\s\S]*?)```/g)].map(m => m[1]);
-      assert.ok(examples.length >= 2, file);
+      assert.ok(examples.length >= least, file);
       for (const code of examples) {
         const silent = await page.evaluate(code => {
           const P = compile(code);

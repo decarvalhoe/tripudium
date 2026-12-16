@@ -52,6 +52,21 @@ const { start, overlay } = require('../src/regie.cjs'),
       assert.equal(r.status, 204);
       await new Promise(ok => setTimeout(ok, 75));
     };
+    // Les images qui lisent la partition : numéros 9 à 12, huit voix de huit nombres. Une page plus ancienne n'envoie pas les voix.
+    const frame = async (mode, lanes) =>
+      (
+        await fetch(new URL('frame', sender.url), {
+          method: 'POST',
+          headers: { origin: new URL(sender.url).origin, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ signal: { ...signal, mode, auto: 0, black: 1 }, view: { ...view, mode, ...(lanes && { lanes }) } })
+        })
+      ).status;
+    assert.deepEqual(
+      [await frame(12, Array(64).fill(1.5)), await frame(14, Array(64).fill(0)), await frame(9, [1, 2]), await frame(10, Array(64).fill(null))],
+      [204, 400, 400, 400]
+    );
+    await new Promise(ok => setTimeout(ok, 120));
+    seen.length = 0;
     await post({});
     await post({});
     assert.ok(seen[0] > 0 && seen[1] > seen[0] && seen[1] < 0.62);

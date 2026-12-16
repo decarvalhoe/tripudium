@@ -1,0 +1,3768 @@
+{
+ "sources": [
+  {
+   "url": "https://daily.redbullmusicacademy.com/2016/06/london-acid-techno-feature",
+   "titre": "London Acid Techno",
+   "auteur": "Harry Sword",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/news/producers-guide-roland-tb-303",
+   "titre": "The producer's guide to the Roland TB-303 (and its clones)",
+   "auteur": "Future Music",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://articles.roland.com/beyond-acid-pushing-the-tb-303-into-new-sonic-territory/",
+   "titre": "Beyond Acid: Pushing the TB-303 Into New Sonic Territory",
+   "auteur": "Christian Moraga",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.firstpr.com.au/rwi/dfish/303-unique.html",
+   "titre": "What makes the TB-303 unique",
+   "auteur": "Robin Whittle",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.firstpr.com.au/rwi/dfish/",
+   "titre": "Devil Fish modifications for the TB-303",
+   "auteur": "Robin Whittle",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.kvraudio.com/forum/viewtopic.php?p=7443648",
+   "titre": "Open303, projet d’émulation (accent, oscillateur)",
+   "auteur": "mystran, aciddose",
+   "type": "forum",
+   "langue": "en",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://www.kvraudio.com/forum/viewtopic.php?p=3757177",
+   "titre": "Open303, projet d’émulation (porte, glissé)",
+   "auteur": "antto, Music Engineer",
+   "type": "forum",
+   "langue": "en",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://www.kvraudio.com/forum/viewtopic.php?p=8644925",
+   "titre": "How to make acid sound from Emmanuel Top - Turkish Bazar",
+   "auteur": "syncopath",
+   "type": "forum",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://tunaryinstruments.com/guides/how-to-make-acid-techno/",
+   "titre": "How to make acid techno",
+   "auteur": "Tunary Instruments",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://note.com/soundwitches/n/n89be59fb9113?hl=en",
+   "titre": "What is Acid Techno? Features, History, and Recommended Songs",
+   "auteur": "soundwitches",
+   "type": "article",
+   "langue": "ja",
+   "acces": "lue"
+  },
+  {
+   "url": "https://theransomnote.com/?p=9851",
+   "titre": "Gone To A Rave #13: Acid Techno",
+   "auteur": "Ian McQuaid",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.native-instruments.com/blogs/blog/acid-house",
+   "titre": "What is acid house? How to make a euphoric acid house track",
+   "auteur": "Tim Cant",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/tuition/tech/how-to-make-a-303-style-acid-bassline-in-ableton-live-218788",
+   "titre": "How to make a 303-style acid bassline in Ableton Live",
+   "auteur": "Computer Music",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/how-to/make-acid-bassline-fatboy-slim-303",
+   "titre": "How to make an acid bassline like Fatboy Slim's Everybody Needs A 303",
+   "auteur": "Jon Musgrave, Simon Truss",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.audiotool.com/help/manuals/plugins/synthesizer/bassline.html",
+   "titre": "Bassline, manuel Audiotool",
+   "auteur": "Audiotool",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Roland_TB-303",
+   "titre": "Roland TB-303",
+   "auteur": "Wikipédia",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/news/tech/classic-album-richie-hawtin-on-plastikmans-sheet-one-633433",
+   "titre": "Classic album: Richie Hawtin on Plastikman's Sheet One",
+   "auteur": "Future Music",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.muzines.co.uk/articles/kracked-plastik/8290",
+   "titre": "Kracked Plastik (The Mix, décembre 1994)",
+   "auteur": "Roger Brown",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.soundonsound.com/techniques/classic-tracks-plastikman-consumed",
+   "titre": "Classic Tracks: Plastikman, Consumed",
+   "auteur": "Tom Doyle",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.redbullmusicacademy.com/lectures/richie-hawtin-2013-lecture",
+   "titre": "Richie Hawtin, conférence 2013",
+   "auteur": "Red Bull Music Academy",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/tutorials/music-production-tutorials/its-tougher-and-faster-than-ever-jump-aboard-the-modern-hardgroove-train-and-learn-to-build-a-club-ready-beat",
+   "titre": "Jump aboard the modern hardgroove train and learn to build a club-ready beat",
+   "auteur": "Jon Musgrave",
+   "type": "article",
+   "langue": "en",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://musicradar.com/tutorials/music-production-tutorials/calling-anything-with-a-loop-or-sample-in-it-hardgroove-is-kinda-annoying-and-often-misunderstands-what-the-sound-actually-is-exploring-the-hardgroove-genre",
+   "titre": "Exploring the hardgroove genre",
+   "auteur": "Andy Price",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://daily.bandcamp.com/lists/the-second-coming-of-hardgroove",
+   "titre": "The Second Coming of Hardgroove",
+   "auteur": "Henry Ivry",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.melodigging.com/genre/hardgroove-techno",
+   "titre": "Hardgroove Techno",
+   "auteur": "Melodigging",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://xlr8r.com/?p=55056",
+   "titre": "Q&A: Ben Sims",
+   "auteur": "Bruce Tantum",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://fourfourmag.com/in-conversation-with-ben-sims-ill-be-representing-hardgroove-in-its-original-form/",
+   "titre": "In Conversation with Ben Sims",
+   "auteur": "Max Heyraud",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://fourfourmag.com/mark-broom-throwing-in-a-bongo-sample-and-calling-it-hardgroove-totally-misses-the-point/",
+   "titre": "Mark Broom: throwing in a bongo sample and calling it hardgroove totally misses the point",
+   "auteur": "Max Heyraud",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://15questions.net/interview/mark-broom-about-production-technology-and-creativity/",
+   "titre": "Mark Broom about production, technology and creativity",
+   "auteur": "15 Questions",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://909originals.com/2024/12/04/ben-sims-unveils-new-series-hardgroove-originals/",
+   "titre": "Ben Sims unveils new series, Hardgroove Originals",
+   "auteur": "909originals",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://daily.redbullmusicacademy.com/2016/03/modern-approaches-processing-rhythms",
+   "titre": "Modern Approaches: Processing Rhythms",
+   "auteur": "Glenn Jackson",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/tutorials/going-off-grid-what-is-swing-and-how-to-add-it/",
+   "titre": "Going Off Grid: What Is Swing And How To Add It",
+   "auteur": "Matt Donald",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/?p=75290",
+   "titre": "Beat Dissected: Joy Orbison",
+   "auteur": "Attack Magazine",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.myloops.net/programming-hypnotic-techno-sequences",
+   "titre": "Programming Hypnotic Techno Sequences",
+   "auteur": "Myloops",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.studiobrootle.com/movement-in-techno-sequences/",
+   "titre": "Movement In Techno Sequences",
+   "auteur": "Studio Brootle",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://rustypawz.github.io/fm1-HYP1/manual/",
+   "titre": "HYP-1 Manual",
+   "auteur": "rustypawz",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://orion-musica.github.io/3310_FM-1/",
+   "titre": "Hypnotic Mike, firmware de techno hypnotique pour M-VAVE FM-1",
+   "auteur": "orion-musica",
+   "type": "doc",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.soundonsound.com/techniques/intersecting-sequences",
+   "titre": "Intersecting Sequences",
+   "auteur": "Alex Ball",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://makingmusic.ableton.com/asynchronous-or-polyrhythmic-loops",
+   "titre": "Asynchronous or Polyrhythmic Loops",
+   "auteur": "Ableton, Making Music",
+   "type": "livre",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.mind-flux.com/news-1/2023/3/15/synth-hacker-rhythmic-techno-lead-lines-with-diva",
+   "titre": "Techno Rhythmic Lead with u-he Diva",
+   "auteur": "Michael L Penman",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.orbmag.com/?p=10602",
+   "titre": "Donato Dozzy: Decoding a musical language",
+   "auteur": "Cédric Finkbeiner, Gent Gjonbalaj",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://arturia.com/stories/donato-dozzy",
+   "titre": "Donato Dozzy: worlds between the waves",
+   "auteur": "Arturia",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://ra.co/reviews/10529",
+   "titre": "Voices From the Lake, critique",
+   "auteur": "Will Lynch",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://thequietus.com/?p=8257",
+   "titre": "Donato Dozzy & Neel: Voices From The Lake",
+   "auteur": "Rory Gibb",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://metalmagazine.eu/en/post/voices-from-the-lake",
+   "titre": "Voices From The Lake",
+   "auteur": "Matt Reed",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://dekmantel.com/editorial/voices-from-the-lake-with-every-listen-a-new-discovery",
+   "titre": "Voices From The Lake: With Every Listen, a New Discovery",
+   "auteur": "Mathis Neuhaus",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://hypnotictechno.com/review-voices-from-the-lake/",
+   "titre": "Voices From the Lake, critique",
+   "auteur": "Richard Csizmazia",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://dancewax.net/2026/09/04/voices-from-the-lake-neel-on-improvisation-patience-and-keeping-techno-live/",
+   "titre": "Neel on improvisation, patience and keeping techno live",
+   "auteur": "Joe Hale",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://daily.redbullmusicacademy.com/2019/05/robert-hood-minimal-nation-track-by-track",
+   "titre": "The Making of Minimal Nation",
+   "auteur": "Ethan Holben",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://redbullmusicacademy.com/lectures/robert-hood",
+   "titre": "Robert Hood, conférence",
+   "auteur": "Red Bull Music Academy",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://ra.co/reviews/25097",
+   "titre": "Rewind: Robert Hood - Minimal Nation",
+   "auteur": "Andrew Ryce",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Minimal_Nation",
+   "titre": "Minimal Nation",
+   "auteur": "Wikipédia",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Internal_Empire",
+   "titre": "Internal Empire",
+   "auteur": "Wikipédia",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/beat-dissected/sub-zero-minimal-techno/",
+   "titre": "Sub-Zero Minimal Techno",
+   "auteur": "Attack Magazine",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/beat-dissected/spastik-style-percussive-techno/",
+   "titre": "Spastik-Style Percussive Techno",
+   "auteur": "Aykan Esen",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://musicradar.com/how-to/less-is-more-the-beginners-guide-to-minimal-dance-music",
+   "titre": "Less is more: the beginner's guide to minimal dance music",
+   "auteur": "Future Music",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://15questions.net/interview/daniel-bell-dbx-cybersonik-about-early-inspiration-detroit-90s-and-less-more/",
+   "titre": "Daniel Bell (DBX, Cybersonik)",
+   "auteur": "15 Questions",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://ra.co/reviews/24402",
+   "titre": "Rewind: DBX - Losing Control",
+   "auteur": "Mark Smith",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/?p=140051",
+   "titre": "Lars Huismann: Instead Of Writing A Melody, I Use Filters",
+   "auteur": "Attack Magazine",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/artists/dont-get-trapped-by-writing-all-your-loops-on-a-four-bar-cycle-7-great-house-and-techno-tips-from-dont-be-afraid-boss-semtek-aka-dj-persuasion",
+   "titre": "7 great house and techno tips from Semtek",
+   "auteur": "Si Truss",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/beat-dissected/ethereal-techno/",
+   "titre": "Ethereal Techno",
+   "auteur": "Attack Magazine",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/beat-dissected/deep-melodic-progressive-techno/",
+   "titre": "Deep, Melodic, Progressive Techno",
+   "auteur": "Attack Magazine",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://arcana.fm/2022/10/07/talking-heads-deepchord/",
+   "titre": "Talking Heads: Deepchord",
+   "auteur": "Arcana.fm",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://xlr8r.com/features/rod-modell-4-a-m-techno/",
+   "titre": "Rod Modell: 4 A.M. Techno",
+   "auteur": "Cameron Macdonald",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://vice.com/en/article/deepchord-interview-unsound-brooklyn",
+   "titre": "DeepChord Doesn't Care About Your Fancy New Synthesizer",
+   "auteur": "Patrick Russell",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.textura.org/archives/interviews/tenquestions_deepchord_soultek.htm",
+   "titre": "Ten Questions: Deepchord & Soultek",
+   "auteur": "textura",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/how-to/techno-ambience-atmosphere",
+   "titre": "How to create an ambient techno atmosphere",
+   "auteur": "Sara Simms",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.musicradar.com/news/the-breakdown-richard-fearless-ambient-techno",
+   "titre": "The Breakdown: Richard Fearless on how to produce ambient techno",
+   "auteur": "Future Music",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/?p=85913",
+   "titre": "Sculpting Warehouse-Style Rolling Techno Basslines",
+   "auteur": "Aykan Esen",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.bonedo.de/artikel/bass-drum-rumble-rattle-for-techno",
+   "titre": "Bass Drum Rumble & Rattle for Techno",
+   "auteur": "Julian Schmauch",
+   "type": "article",
+   "langue": "de",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/beat-dissected/basic-channel-style-dub-techno/",
+   "titre": "Basic Channel-Style Dub Techno",
+   "auteur": "Aykan Esen",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.attackmagazine.com/technique/synth-secrets/dub-techno-synth-chords/",
+   "titre": "Synth Secrets: Dub Techno Synth Chords",
+   "auteur": "Adam Douglas",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.ableton.com/en/blog/designing-dub-chords-in-ableton-live-with-el-chooppizza-hotline/",
+   "titre": "Designing Dub Chords in Ableton Live with El Choop/Pizza Hotline",
+   "auteur": "Joseph Joyce",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://attackmagazine.com/?p=86844",
+   "titre": "Creating Dub Delays With Standard Plugins",
+   "auteur": "Adam Douglas",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://blog.imseankim.com/dub-techno-delay-reverb-processing-tutorial/",
+   "titre": "Dub techno delay and reverb processing",
+   "auteur": "Sean Kim",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.elektronauts.com/t/dub-techno-production-tips/200440",
+   "titre": "Dub Techno Production Tips",
+   "auteur": "Elektronauts",
+   "type": "forum",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://cs.uwaterloo.ca/~plragde/flane/TM8C/Dub_techno_with_the_FM_Synth.html",
+   "titre": "Dub techno with the FM Synth (Dirtywave M8)",
+   "auteur": "plragde",
+   "type": "cours",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://musicradar.com/how-to/dub-techno-percussion",
+   "titre": "How to program a dub techno-style percussion line",
+   "auteur": "Electronic Musician, Computer Music, Future Music",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://www.delamar.de/producing/house-chords-programmieren-19562/",
+   "titre": "House Chords programmieren",
+   "auteur": "Felix Baarß",
+   "type": "article",
+   "langue": "de",
+   "acces": "partielle"
+  },
+  {
+   "url": "https://www.redbullmusicacademy.com/lectures/moritz-von-oswald-early-morning-freestyles",
+   "titre": "Moritz von Oswald, conférence",
+   "auteur": "Red Bull Music Academy",
+   "type": "interview",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://ra.co/reviews/24143",
+   "titre": "Rewind: Basic Channel - Phylyps Trak",
+   "auteur": "Kirk Degiorgio",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://somewhererightnowinthefuture.substack.com/p/the-dance-never-ends-basic-channel",
+   "titre": "The Dance Never Ends: Basic Channel / Chain Reaction",
+   "auteur": "James Meyer",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://optimisticunderground.com/2017/04/24/basic-channel-quadrant-dub/",
+   "titre": "Basic Channel – Quadrant Dub",
+   "auteur": "David James",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Dub_techno",
+   "titre": "Dub techno",
+   "auteur": "Wikipédia",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  },
+  {
+   "url": "https://ra.co/reviews/35930",
+   "titre": "Various - Federation Of Rytm III",
+   "auteur": "Niamh O'Connor",
+   "type": "article",
+   "langue": "en",
+   "acces": "lue"
+  }
+ ],
+ "conseils": [
+  {
+   "niches": [
+    "acidTek",
+    "acid"
+   ],
+   "axe": "synthese",
+   "conseil": "Faire agir l’accent sur trois choses à la fois : volume, ouverture du filtre et durée d’enveloppe. Sur la 303, une note accentuée prend une décroissance fixe et courte, égale au bouton Decay à fond à gauche, quel que soit le réglage des autres notes.",
+   "parametres": {
+    "decay_note_normale": "réglable",
+    "decay_accent": "fixe, minimum du bouton"
+   },
+   "pourquoi": "Un accent réduit à du volume ne produit pas le claquement nasal de la machine.",
+   "tripudium": "acid \"0 0 7 0 3 0 0 7\" fast 2 gain \"[.5 .5 .9 .5 .5 .9 .5 .5]*2\" cut \"[600 600 1500 600 600 1500 600 600]*2\" decay \"[.3 .3 .12 .3 .3 .12 .3 .3]*2\" reso 15",
+   "sources": [
+    "https://www.firstpr.com.au/rwi/dfish/303-unique.html",
+    "https://www.musicradar.com/news/producers-guide-roland-tb-303"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "acidTek",
+    "acid"
+   ],
+   "axe": "synthese",
+   "conseil": "Faire monter la crête du filtre à chaque accent d’une suite rapprochée. Le condensateur de 1 µF n’a pas le temps de se vider entre deux accents, donc chaque balayage culmine plus haut que le précédent.",
+   "parametres": {
+    "condensateur": "1 µF",
+    "charge": "diode et 147 kΩ, bouton à fond"
+   },
+   "pourquoi": "Deux ou trois accents consécutifs fabriquent une montée sans toucher au bouton de filtre.",
+   "tripudium": "acid \"0*16\" gain \"[.5!4 .9!3 .5!9]\" cut \"[600!4 1100 1500 1900 600!9]\" reso 16",
+   "sources": [
+    "https://www.firstpr.com.au/rwi/dfish/303-unique.html",
+    "https://www.kvraudio.com/forum/viewtopic.php?p=7443648"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "acidTek",
+    "acid"
+   ],
+   "axe": "synthese",
+   "conseil": "Lier l’effet d’accumulation des accents au tempo : plus le morceau est rapide, moins le circuit se décharge entre deux notes et plus les accents successifs poussent le filtre.",
+   "pourquoi": "Une même ligne sonne plus agressive à 145 qu’à 125 BPM sans changer un réglage.",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?p=7443648"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "acidTek",
+    "acid"
+   ],
+   "axe": "synthese",
+   "conseil": "Augmenter la résonance renforce aussi le balayage d’accent, car le potentiomètre d’accent sweep est la seconde section de celui de résonance. Coupler les deux dans un macro plutôt que de les régler séparément.",
+   "parametres": {
+    "potentiometre": "100 kΩ double"
+   },
+   "sources": [
+    "https://www.firstpr.com.au/rwi/dfish/303-unique.html"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "acidTek",
+    "acid"
+   ],
+   "axe": "synthese",
+   "conseil": "Garder une attaque d’environ 3 ms sur les notes normales et l’adoucir légèrement sur les notes accentuées.",
+   "parametres": {
+    "attaque_ms": "environ 3"
+   },
+   "pourquoi": "L’accent passe par 47 kΩ et 0,033 µF, ce qui arrondit l’attaque du VCA.",
+   "tripudium": "acid \"0 0 7 0\" attack .003",
+   "sources": [
+    "https://www.firstpr.com.au/rwi/dfish/",
+    "https://www.firstpr.com.au/rwi/dfish/303-unique.html"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "acidTek",
+    "acid"
+   ],
+   "axe": "groove",
+   "conseil": "Fermer la porte des notes non glissées à la moitié du pas et laisser ouvertes celles qui glissent vers la suivante.",
+   "parametres": {
+    "porte": "0,5 pas"
+   },
+   "pourquoi": "Le contraste entre notes piquées et notes liées donne le rebond de la 303.",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?p=3757177"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "acidTek",
+    "acid"
+   ],
+   "axe": "melodie",
+   "conseil": "Terminer le glissé dans la première moitié du pas d’arrivée, avec une courbe exponentielle.",
+   "parametres": {
+    "courbe": "type filtre passe-bas un pôle"
+   },
+   "pourquoi": "La hauteur cible doit être installée avant la note suivante.",
+   "tripudium": "acid \"0 0 7 0 3 0 0 7\" fast 2 bend \"[0 0 -7 0 0 -5 0 0]*2\"",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?p=3757177"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "acidTek",
+    "acid"
+   ],
+   "axe": "melodie",
+   "conseil": "Combiner glissé et saut d’octave : c’est ce couple qui produit les torsions typiques. Rester avare de liaisons, de glissés et de sauts.",
+   "parametres": {
+    "glisses_par_mesure": "peu nombreux"
+   },
+   "sources": [
+    "https://www.musicradar.com/news/producers-guide-roland-tb-303"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "acidTek"
+   ],
+   "axe": "melodie",
+   "conseil": "Écrire une cellule de 3 à 5 notes en mineur dans une octave, avec 3 ou 4 accents et deux glissés environ par mesure. Le saut d’octave reste un événement.",
+   "parametres": {
+    "notes": "3-5",
+    "accents": "3-4 par mesure",
+    "glisses": "2 environ par mesure",
+    "bpm": "130-150"
+   },
+   "sources": [
+    "https://tunaryinstruments.com/guides/how-to-make-acid-techno/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "acidTek"
+   ],
+   "axe": "groove",
+   "conseil": "Laisser vide ou sans accent le pas où tombe le kick et placer les accents de la 303 sur les contretemps.",
+   "pourquoi": "Kick et 303 forts au même endroit brouillent le bas du mix.",
+   "tripudium": "acid \"[~ 0 7 0]*4\" gain \"[0 .5 .9 .5]*4\" cut 500..1900/16 reso 15",
+   "sources": [
+    "https://tunaryinstruments.com/guides/how-to-make-acid-techno/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "acidTek"
+   ],
+   "axe": "arrangement",
+   "conseil": "Étaler un seul mouvement de filtre sur 8, 16 ou 32 mesures et ne pas bouger filtre, distorsion et arrangement en même temps.",
+   "parametres": {
+    "mesures": "8-32"
+   },
+   "pourquoi": "La ligne reste fixe, l’oreille suit un seul changement.",
+   "tripudium": "acid \"0 0 7 0 3 0 0 7\" fast 2 cut 300..2000/32 reso 15",
+   "sources": [
+    "https://tunaryinstruments.com/guides/how-to-make-acid-techno/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "acidTek",
+    "acid"
+   ],
+   "axe": "mixage",
+   "conseil": "Placer la distorsion après le filtre. Avant le filtre, elle trouble le grave.",
+   "tripudium": "acid \"0 0 7 0\" fast 2 reso 15 dist .35",
+   "sources": [
+    "https://tunaryinstruments.com/guides/how-to-make-acid-techno/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "acidTek",
+    "acid"
+   ],
+   "axe": "synthese",
+   "conseil": "Contre-indication à la règle précédente : la modification Devil Fish pousse l’oscillateur à l’entrée du filtre jusqu’à 66,6 fois le niveau normal. Un léger excès avant le filtre est donc aussi une couleur acid reconnue.",
+   "parametres": {
+    "niveau_entree_filtre": "0 à 66,6 fois"
+   },
+   "pourquoi": "Les deux positions donnent deux timbres distincts, à proposer séparément.",
+   "sources": [
+    "https://www.firstpr.com.au/rwi/dfish/"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "acidTek",
+    "acid"
+   ],
+   "axe": "synthese",
+   "conseil": "Partir du filtre fermé et laisser l’enveloppe l’ouvrir, résonance aux deux tiers ou plus.",
+   "parametres": {
+    "resonance": "2/3 à 3/4 de la course"
+   },
+   "pourquoi": "La couleur vient de la profondeur d’enveloppe plus que de la position du filtre.",
+   "sources": [
+    "https://www.musicradar.com/news/producers-guide-roland-tb-303",
+    "https://tunaryinstruments.com/guides/how-to-make-acid-techno/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "acidTek",
+    "acid"
+   ],
+   "axe": "synthese",
+   "conseil": "Pour plus de brillance, monter la profondeur d’enveloppe à fond au lieu d’ouvrir le filtre. Réglage de départ proposé : decay 36 %, résonance 70 %.",
+   "parametres": {
+    "env": "100 %",
+    "decay": "36 %",
+    "resonance": "70 %"
+   },
+   "sources": [
+    "https://www.musicradar.com/tuition/tech/how-to-make-a-303-style-acid-bassline-in-ableton-live-218788"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "acidTek",
+    "acid"
+   ],
+   "axe": "synthese",
+   "conseil": "Traiter le filtre comme une échelle de diodes à 18 dB/octave qui résonne fort sans auto-osciller.",
+   "parametres": {
+    "pente": "18 dB/octave"
+   },
+   "sources": [
+    "https://www.musicradar.com/news/producers-guide-roland-tb-303"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "acidTek",
+    "acid"
+   ],
+   "axe": "synthese",
+   "conseil": "Contradiction relevée : Wikipédia donne un passe-bas à 24 dB/octave, sans auto-oscillation. Comparer les deux pentes à l’oreille plutôt que d’en imposer une.",
+   "parametres": {
+    "pente": "24 dB/octave"
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Roland_TB-303"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "acidTek",
+    "acid"
+   ],
+   "axe": "rythme",
+   "conseil": "Boucler la 303 sur 12 pas contre un kick à quatre temps.",
+   "parametres": {
+    "pas": "12"
+   },
+   "pourquoi": "Le motif se décale à chaque mesure et revient en phase après trois mesures.",
+   "tripudium": "acid \"{0 0 7 0 3 0 0 10 0 7 0 3}%16\" reso 15 cut 400..1800/32",
+   "sources": [
+    "https://www.musicradar.com/news/producers-guide-roland-tb-303"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "acidTek"
+   ],
+   "axe": "rythme",
+   "conseil": "Essayer des longueurs de 13 ou 15 pas pour une ligne instable.",
+   "parametres": {
+    "pas": "13 ou 15"
+   },
+   "tripudium": "acid \"{0 0 7 0 3 0 0 10 0 7 0 3 0}%16\" reso 15",
+   "sources": [
+    "https://note.com/soundwitches/n/n89be59fb9113?hl=en"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "acidTek"
+   ],
+   "axe": "arrangement",
+   "conseil": "Plan pour DJ : intro 32 à 64 mesures, montée 32, break 16, sommet 32 à 64, second sommet 32, sortie 32 à 64. Un ajout ou un retrait toutes les 16 à 32 mesures.",
+   "parametres": {
+    "mesures": "32-64 / 32 / 16 / 32-64 / 32 / 32-64"
+   },
+   "sources": [
+    "https://note.com/soundwitches/n/n89be59fb9113?hl=en"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "acidTek"
+   ],
+   "axe": "arrangement",
+   "conseil": "Retirer le kick sur un passage puis le remettre, et changer une seule note de la cellule de temps en temps.",
+   "pourquoi": "Le retour du kick relance l’énergie sans élément nouveau.",
+   "sources": [
+    "https://tunaryinstruments.com/guides/how-to-make-acid-techno/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "acidTek"
+   ],
+   "axe": "arrangement",
+   "conseil": "Ce qui distingue Londres de la techno en boucles de la même époque : synthés montants et structures fluides, avec plusieurs 303 superposées.",
+   "exemple": "Hardcore Disco, SUF001",
+   "sources": [
+    "https://daily.redbullmusicacademy.com/2016/06/london-acid-techno-feature"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "acidTek"
+   ],
+   "axe": "percussion",
+   "conseil": "Charley fermé sur les doubles croches entre les kicks, un charley ouvert en contretemps, clap sur 2 et 4. Ajouter ou enlever une seule couche à la fois.",
+   "tripudium": "hat \"[~ x x x]*4\" gain .3",
+   "sources": [
+    "https://tunaryinstruments.com/guides/how-to-make-acid-techno/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "acidTek"
+   ],
+   "axe": "methode",
+   "conseil": "Écouter kick et 303 seuls pendant une minute. Si la boucle ne tient pas, corriger le motif et les accents avant d’ajouter quoi que ce soit.",
+   "parametres": {
+    "duree": "1 minute"
+   },
+   "sources": [
+    "https://tunaryinstruments.com/guides/how-to-make-acid-techno/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "acid"
+   ],
+   "axe": "percussion",
+   "conseil": "Batterie 909 autour de l’acid : kick sur chaque temps, ride entre les temps, charley fermé sur les deux premières doubles croches de chaque temps, clap sur 2 et 4, rimshots sur les 3e et 4e doubles croches des temps 1 et 3.",
+   "parametres": {
+    "velocite_ride": "85",
+    "velocite_charley": "88"
+   },
+   "tripudium": "rim \"[~ ~ x x ~ ~ x ~]*2\" gain .35",
+   "sources": [
+    "https://www.native-instruments.com/blogs/blog/acid-house"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "acid"
+   ],
+   "axe": "arrangement",
+   "conseil": "Sur un morceau court, casser à la mesure 17 en ne gardant que la ligne acid, puis relancer à la mesure 25.",
+   "parametres": {
+    "break": "mesure 17",
+    "retour": "mesure 25"
+   },
+   "sources": [
+    "https://www.native-instruments.com/blogs/blog/acid-house"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "acidTek",
+    "acid"
+   ],
+   "axe": "arrangement",
+   "conseil": "Superposer quatre 303 par rôle : sub en onde carrée filtre fermé, meneuse en dents de scie avec glissés, clics à décroissance courte, tenues lointaines réverbérées.",
+   "pourquoi": "Chaque instance garde un registre au lieu de doubler la même ligne.",
+   "tripudium": "bass \"0 ~ 0 ~\" cut 180",
+   "sources": [
+    "https://articles.roland.com/beyond-acid-pushing-the-tb-303-into-new-sonic-territory/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "acidTek",
+    "acid"
+   ],
+   "axe": "percussion",
+   "conseil": "Transformer la 303 en percussion : dents de scie, décroissance courte, filtre haut, résonance basse, notes très courtes dispersées sur la grille.",
+   "tripudium": "acid \"x(5,16,3)\" decay .04 cut 4000 reso 3 gain .35",
+   "sources": [
+    "https://articles.roland.com/beyond-acid-pushing-the-tb-303-into-new-sonic-territory/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "acidTek",
+    "acid"
+   ],
+   "axe": "texture",
+   "conseil": "Faire bouger la coupure avec un LFO aléatoire libre et très peu profond, en plus des accents et de l’enveloppe.",
+   "pourquoi": "Deux passages de la boucle ne sonnent plus à l’identique.",
+   "sources": [
+    "https://www.musicradar.com/how-to/make-acid-bassline-fatboy-slim-303"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "acidTek",
+    "acid"
+   ],
+   "axe": "synthese",
+   "conseil": "Épaissir en doublant la même ligne : une instance en dents de scie, une en carré, légèrement désaccordées.",
+   "sources": [
+    "https://www.musicradar.com/tuition/tech/how-to-make-a-303-style-acid-bassline-in-ableton-live-218788"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "acidTek",
+    "acid"
+   ],
+   "axe": "espace",
+   "conseil": "Utiliser un délai ping-pong réglé sur la noire et la croche avec peu de retours.",
+   "parametres": {
+    "temps": "1/4 et 1/8",
+    "retour": "faible"
+   },
+   "sources": [
+    "https://www.musicradar.com/how-to/make-acid-bassline-fatboy-slim-303"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "acidTek",
+    "acid"
+   ],
+   "axe": "melodie",
+   "conseil": "Transposer certaines notes d’une ou deux octaves vers le haut, voire trois si le reste de la ligne est très grave.",
+   "exemple": "Emmanuel Top, Turkish Bazar",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?p=8644925"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "acid"
+   ],
+   "axe": "melodie",
+   "conseil": "Transposer des lignes 303 entières une octave plus haut afin de les sortir du registre de basse et de laisser la place au kick.",
+   "exemple": "Plastikman, Plasticity",
+   "tripudium": "acid \"0 0 7 0 3 0 0 7\" fast 2 oct 1 reso 14",
+   "sources": [
+    "https://www.musicradar.com/news/tech/classic-album-richie-hawtin-on-plastikmans-sheet-one-633433"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "acid"
+   ],
+   "axe": "espace",
+   "conseil": "Arrondir la ligne acid par un délai chargé et retarder aussi les rimshots.",
+   "exemple": "Plastikman, Glob",
+   "tripudium": "rim \"x(3,16,6)\" delay .45 gain .35",
+   "sources": [
+    "https://www.musicradar.com/news/tech/classic-album-richie-hawtin-on-plastikmans-sheet-one-633433"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "acid",
+    "minimalTek",
+    "hypnotic"
+   ],
+   "axe": "groove",
+   "conseil": "Laisser chaque machine tourner sur son propre séquenceur, seulement déclenchée par l’horloge de la boîte à rythmes.",
+   "pourquoi": "Les longueurs et les débuts de boucle diffèrent, donc les rencontres changent.",
+   "exemple": "Plastikman, Gak",
+   "sources": [
+    "https://www.musicradar.com/news/tech/classic-album-richie-hawtin-on-plastikmans-sheet-one-633433"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "acid",
+    "minimalTek"
+   ],
+   "axe": "espace",
+   "conseil": "Créer de petites boucles de retour sur la console, délai dans la réverbération et réverbération dans le délai.",
+   "exemple": "Plastikman, Vokx",
+   "sources": [
+    "https://www.musicradar.com/news/tech/classic-album-richie-hawtin-on-plastikmans-sheet-one-633433"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hardgroove"
+   ],
+   "axe": "rythme",
+   "conseil": "Construire sur une boucle d’une ou deux mesures à 138 BPM, kick sur chaque noire, charley ouvert 909 un peu lâche sur les croches intermédiaires.",
+   "parametres": {
+    "bpm": "138",
+    "boucle": "1-2 mesures"
+   },
+   "sources": [
+    "https://www.musicradar.com/tutorials/music-production-tutorials/its-tougher-and-faster-than-ever-jump-aboard-the-modern-hardgroove-train-and-learn-to-build-a-club-ready-beat"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hardgroove"
+   ],
+   "axe": "kick",
+   "conseil": "Choisir un kick déjà dur et pas trop court. Un 909 nu demande beaucoup de traitement.",
+   "sources": [
+    "https://www.musicradar.com/tutorials/music-production-tutorials/its-tougher-and-faster-than-ever-jump-aboard-the-modern-hardgroove-train-and-learn-to-build-a-club-ready-beat"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hardgroove"
+   ],
+   "axe": "kick",
+   "conseil": "Contradiction relevée : un autre dossier de MusicRadar recommande une décroissance courte, une attaque serrée en avant et un corps vers 30-80 Hz, avec peu de saturation.",
+   "parametres": {
+    "hz": "30-80"
+   },
+   "pourquoi": "Le kick tourne pendant tout le morceau, une saturation forte fatigue.",
+   "tripudium": "kick \"x*4\" punch .85 decay .28 dist .12",
+   "sources": [
+    "https://musicradar.com/tutorials/music-production-tutorials/calling-anything-with-a-loop-or-sample-in-it-hardgroove-is-kinda-annoying-and-often-misunderstands-what-the-sound-actually-is-exploring-the-hardgroove-genre"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hardgroove"
+   ],
+   "axe": "percussion",
+   "conseil": "Écrire un court motif de conga qui se répète toutes les deux noires, puis raccourcir la seconde occurrence.",
+   "pourquoi": "La répétition à la blanche reste stable, la coupe crée la respiration.",
+   "tripudium": "conga \"[x ~ x x ~ x ~ ~]*2\" decay .14 gain .45",
+   "sources": [
+    "https://www.musicradar.com/tutorials/music-production-tutorials/its-tougher-and-faster-than-ever-jump-aboard-the-modern-hardgroove-train-and-learn-to-build-a-club-ready-beat"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hardgroove"
+   ],
+   "axe": "percussion",
+   "conseil": "Monter trois couches de boucles : deux qui alternent en question et réponse, une troisième répétée toutes les deux noires qui porte le clap sur les temps 2 et 4.",
+   "tripudium": "conga \"<[x ~ ~ x ~ x x ~]*2 [~ x x ~ x ~ ~ x]*2>\"",
+   "sources": [
+    "https://www.musicradar.com/tutorials/music-production-tutorials/its-tougher-and-faster-than-ever-jump-aboard-the-modern-hardgroove-train-and-learn-to-build-a-club-ready-beat"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hardgroove"
+   ],
+   "axe": "groove",
+   "conseil": "Programmer un shaker en doubles croches avec des vélocités variées et un swing appliqué aux seules doubles croches.",
+   "tripudium": "hat2 \"x*16\" gain \"[.3 .12 .2 .14]*4\" cut 9000",
+   "sources": [
+    "https://www.musicradar.com/tutorials/music-production-tutorials/its-tougher-and-faster-than-ever-jump-aboard-the-modern-hardgroove-train-and-learn-to-build-a-club-ready-beat"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hardgroove"
+   ],
+   "axe": "groove",
+   "conseil": "Échelle de swing pour régler la niche : 50 % droit, 52 % à peine perceptible, 64 % franc, 73 % très marqué.",
+   "parametres": {
+    "swing": "50 / 52 / 64 / 73 %"
+   },
+   "pourquoi": "Dans Tripudium, swing .26 déplace la double croche paire à environ 56,5 %. 64 % demanderait environ .56.",
+   "tripudium": "swing .4",
+   "sources": [
+    "https://www.attackmagazine.com/technique/tutorials/going-off-grid-what-is-swing-and-how-to-add-it/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hardgroove"
+   ],
+   "axe": "percussion",
+   "conseil": "Découper des passages courts dans plusieurs boucles de house latine, les étirer au tempo puis les salir avec un peu de distorsion.",
+   "pourquoi": "Les boucles d’origine sont plus lentes, l’étirement ajoute du grain.",
+   "sources": [
+    "https://www.musicradar.com/tutorials/music-production-tutorials/its-tougher-and-faster-than-ever-jump-aboard-the-modern-hardgroove-train-and-learn-to-build-a-club-ready-beat"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hardgroove"
+   ],
+   "axe": "arrangement",
+   "conseil": "Doubler un kick à la fin de chaque groupe de 8 mesures et ajouter un coup de tom une mesure sur deux.",
+   "parametres": {
+    "kick": "toutes les 8 mesures",
+    "tom": "toutes les 2 mesures"
+   },
+   "tripudium": "kick \"x*4\" every 8 roll",
+   "sources": [
+    "https://www.musicradar.com/tutorials/music-production-tutorials/its-tougher-and-faster-than-ever-jump-aboard-the-modern-hardgroove-train-and-learn-to-build-a-club-ready-beat"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hardgroove"
+   ],
+   "axe": "mixage",
+   "conseil": "Poser une ride 909 sur les noires ou les croches et faire pomper sa queue par une compression déclenchée par le kick.",
+   "pourquoi": "La ride avance avec le kick au lieu de le couvrir.",
+   "sources": [
+    "https://www.musicradar.com/tutorials/music-production-tutorials/its-tougher-and-faster-than-ever-jump-aboard-the-modern-hardgroove-train-and-learn-to-build-a-club-ready-beat"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hardgroove"
+   ],
+   "axe": "arrangement",
+   "conseil": "Éviter les breaks et garder l’élan. Les passages tiennent par des batteries qui s’entrecroisent, comme deux copies d’un disque de funk.",
+   "sources": [
+    "https://musicradar.com/tutorials/music-production-tutorials/calling-anything-with-a-loop-or-sample-in-it-hardgroove-is-kinda-annoying-and-often-misunderstands-what-the-sound-actually-is-exploring-the-hardgroove-genre",
+    "https://xlr8r.com/?p=55056"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "hardgroove"
+   ],
+   "axe": "basse",
+   "conseil": "Écrire une basse simple, collée à la percussion principale, placée dans les bas-médiums plutôt que dans le sub, avec de petites variations funk.",
+   "parametres": {
+    "kick_hz": "30-80"
+   },
+   "pourquoi": "Le kick occupe seul le grave.",
+   "tripudium": "bass \"[~ ~ 0 ~ ~ 0 ~ 0]*2\" hpf 90 cut 620 gate .5",
+   "sources": [
+    "https://musicradar.com/tutorials/music-production-tutorials/calling-anything-with-a-loop-or-sample-in-it-hardgroove-is-kinda-annoying-and-often-misunderstands-what-the-sound-actually-is-exploring-the-hardgroove-genre"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hardgroove"
+   ],
+   "axe": "harmonie",
+   "conseil": "Garder peu d’harmonie, mais avec des accords de 7e à 13e et de brèves interventions de piano électrique.",
+   "parametres": {
+    "accords": "7e, 9e, 11e, 13e"
+   },
+   "tripudium": "chank \"~ [0,2,4,6] ~ ~\" decay .13 gain .4",
+   "sources": [
+    "https://musicradar.com/tutorials/music-production-tutorials/calling-anything-with-a-loop-or-sample-in-it-hardgroove-is-kinda-annoying-and-often-misunderstands-what-the-sound-actually-is-exploring-the-hardgroove-genre"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hardgroove"
+   ],
+   "axe": "voix",
+   "conseil": "Traiter les voix comme une percussion et les placer en contraste d’accent avec les autres frappes.",
+   "sources": [
+    "https://www.melodigging.com/genre/hardgroove-techno"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hardgroove"
+   ],
+   "axe": "methode",
+   "conseil": "Ne pas réduire la niche à une boucle ou à un bongo ajoutés. Ben Sims et Mark Broom rejettent tous deux cette définition.",
+   "pourquoi": "Le critère reste l’élan funk de l’ensemble, pas la présence d’un échantillon.",
+   "sources": [
+    "https://fourfourmag.com/in-conversation-with-ben-sims-ill-be-representing-hardgroove-in-its-original-form/",
+    "https://fourfourmag.com/mark-broom-throwing-in-a-bongo-sample-and-calling-it-hardgroove-totally-misses-the-point/"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "hardgroove"
+   ],
+   "axe": "methode",
+   "conseil": "Commencer par une esquisse de groove sur une 909, enregistrer de longues prises de synthé, puis ne garder que les meilleurs passages.",
+   "sources": [
+    "https://15questions.net/interview/mark-broom-about-production-technology-and-creativity/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hardgroove"
+   ],
+   "axe": "methode",
+   "conseil": "Faire varier longueurs de notes, mesures et motifs dans un séquenceur pas à pas pour trouver les idées.",
+   "sources": [
+    "https://15questions.net/interview/mark-broom-about-production-technology-and-creativity/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hardgroove",
+    "deepTek"
+   ],
+   "axe": "groove",
+   "conseil": "Retarder légèrement une double croche sur deux et décaler gauche et droite de quelques millisecondes pour élargir les percussions.",
+   "parametres": {
+    "decalage": "quelques ms"
+   },
+   "exemple": "Méthode de Max Cooper",
+   "sources": [
+    "https://daily.redbullmusicacademy.com/2016/03/modern-approaches-processing-rhythms"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hardgroove"
+   ],
+   "axe": "percussion",
+   "conseil": "Couper sous 400 Hz environ les boucles échantillonnées avant de les empiler.",
+   "parametres": {
+    "coupe_bas_hz": "environ 400"
+   },
+   "pourquoi": "Le grave des boucles ne concurrence plus le kick.",
+   "exemple": "Méthode de Danny Daze",
+   "tripudium": "conga \"x(5,16,2)\" hpf 400",
+   "sources": [
+    "https://daily.redbullmusicacademy.com/2016/03/modern-approaches-processing-rhythms"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hardgroove"
+   ],
+   "axe": "percussion",
+   "conseil": "Réassembler une boucle de congas par tranches, puis la resserrer avec un résonateur de type tube, une petite réverbération de pièce et une saturation douce.",
+   "parametres": {
+    "bpm": "132"
+   },
+   "pourquoi": "La source vise Joy Orbison à 132 BPM, la chaîne reste transposable.",
+   "sources": [
+    "https://www.attackmagazine.com/?p=75290"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hardgroove"
+   ],
+   "axe": "rythme",
+   "conseil": "Zone de tempo à respecter : 130 à 140 BPM, percussif et balancé.",
+   "parametres": {
+    "bpm": "130-140"
+   },
+   "sources": [
+    "https://daily.bandcamp.com/lists/the-second-coming-of-hardgroove",
+    "https://www.melodigging.com/genre/hardgroove-techno"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "hypnotic"
+   ],
+   "axe": "rythme",
+   "conseil": "Cellule de départ sur une seule hauteur : pas 1, 4, 7, 11 et 14, porte à 50 %. Descendre le pas 7 d’une octave et monter le pas 14 d’une quinte.",
+   "parametres": {
+    "pas": "1 4 7 11 14",
+    "porte": "50 %, 25 % au pas 11",
+    "velocites": "90 70 110 60 85",
+    "bpm": "130-138"
+   },
+   "pourquoi": "Cinq attaques sur seize évitent le kick et donnent un contour sans mélodie.",
+   "tripudium": "fm \"0 ~ ~ 0 ~ ~ -7 ~ ~ ~ 0 ~ ~ 4 ~ ~\" gain \"[.55 0 0 .43 0 0 .67 0 0 0 .37 0 0 .52 0 0]\" gate .5 decay .15",
+   "sources": [
+    "https://www.myloops.net/programming-hypnotic-techno-sequences"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hypnotic"
+   ],
+   "axe": "groove",
+   "conseil": "Remplacer l’humanisation aléatoire par des décalages fixes et asymétriques : pas 4 en retard de 5 ticks à 480 PPQN, pas 11 en avance de la moitié, le reste sur la grille.",
+   "parametres": {
+    "ticks": "+5 et environ -2,5 à 480 PPQN"
+   },
+   "pourquoi": "Le même décalage à chaque tour devient une signature.",
+   "sources": [
+    "https://www.myloops.net/programming-hypnotic-techno-sequences"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hypnotic"
+   ],
+   "axe": "groove",
+   "conseil": "Limiter le swing des charleys à 54 %. Au-delà de 56 % entre 130 et 138 BPM, le groove tire vers la house.",
+   "parametres": {
+    "swing": "54 %, plafond 56 %"
+   },
+   "pourquoi": "54 % correspond à swing .16 dans Tripudium.",
+   "tripudium": "swing .16",
+   "sources": [
+    "https://www.myloops.net/programming-hypnotic-techno-sequences"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hypnotic"
+   ],
+   "axe": "rythme",
+   "conseil": "N’utiliser qu’un seul élément de longueur impaire à la fois, 7, 9, 11 ou 15 pas, mixé 10 à 15 dB sous la séquence principale.",
+   "parametres": {
+    "pas": "7, 9, 11 ou 15",
+    "niveau": "-10 à -15 dB"
+   },
+   "pourquoi": "Un cycle de 7 pas revient en phase toutes les 7 mesures. Deux cycles impairs brouillent le repère.",
+   "tripudium": "ping \"{4 ~ ~ 0 ~ ~ ~}%16\" gain .18 room .35",
+   "sources": [
+    "https://www.myloops.net/programming-hypnotic-techno-sequences"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hypnotic"
+   ],
+   "axe": "synthese",
+   "conseil": "Moduler trois paramètres sur trois durées différentes : coupure sur 32 mesures, résonance sur 64, envoi de délai à la main sur un bloc de 8.",
+   "parametres": {
+    "coupure": "400 Hz vers presque ouvert, 32 mesures",
+    "resonance": "20-60 %, 64 mesures"
+   },
+   "pourquoi": "Synchroniser les trois donne un simple trémolo lent.",
+   "tripudium": "fm \"0 ~ ~ 0\" fast 4 cut 400..5000/32:tri reso 2..9/64:tri delay 0..0.3/8:tri",
+   "sources": [
+    "https://www.myloops.net/programming-hypnotic-techno-sequences"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hypnotic"
+   ],
+   "axe": "synthese",
+   "conseil": "Dessiner une rampe de vélocité sur 8 mesures, de 70 à 110 vers la mesure 6, puis 60 pour les mesures 7 et 8. Envoyer aussi cette vélocité vers le filtre à 15 % environ.",
+   "parametres": {
+    "velocite": "70 → 110 → 60",
+    "vers_filtre": "15 %"
+   },
+   "sources": [
+    "https://www.myloops.net/programming-hypnotic-techno-sequences"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hypnotic"
+   ],
+   "axe": "texture",
+   "conseil": "Placer un bourdon une quinte sous la tonique : deux scies désaccordées de 8 cents, passe-bas vers 500 Hz, coupure bougée de ±100 Hz à 0,05 Hz.",
+   "parametres": {
+    "desaccord": "8 cents",
+    "hz": "500 ±100",
+    "lfo": "0,05 Hz"
+   },
+   "tripudium": "pad \"-3\" cut 400..600/10:sin gain .25 room .4",
+   "sources": [
+    "https://www.myloops.net/programming-hypnotic-techno-sequences"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hypnotic"
+   ],
+   "axe": "arrangement",
+   "conseil": "Plan sur 9 minutes à 134 BPM : kick et bourdon 32 mesures, séquence à la 33, contre-motif à la 65, sommet de 129 à 160, repli de 161 à 224, puis kick et bourdon.",
+   "parametres": {
+    "bpm": "134",
+    "mesures": "1-32 / 33-64 / 65-128 / 129-160 / 161-224 / 225-fin"
+   },
+   "sources": [
+    "https://www.myloops.net/programming-hypnotic-techno-sequences"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hypnotic"
+   ],
+   "axe": "arrangement",
+   "conseil": "Garder la cellule identique pendant au moins 64 mesures et fondre les éléments sur 16 à 32 mesures au lieu de les couper.",
+   "parametres": {
+    "mesures": "64 et plus, fondus 16-32"
+   },
+   "pourquoi": "Changer les notes toutes les 8 mesures casse l’état d’écoute.",
+   "sources": [
+    "https://www.myloops.net/programming-hypnotic-techno-sequences"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hypnotic"
+   ],
+   "axe": "mixage",
+   "conseil": "Limiter le pompage à 2 ou 3 dB, relâchement de 80 à 120 ms. Au-dessus, la piste glisse vers la tech house.",
+   "parametres": {
+    "reduction": "2-3 dB",
+    "relachement_ms": "80-120"
+   },
+   "tripudium": "duck .25",
+   "sources": [
+    "https://www.myloops.net/programming-hypnotic-techno-sequences"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hypnotic"
+   ],
+   "axe": "espace",
+   "conseil": "Préférer une réverbération courte, plaque de 1,2 s, prédélai 20 ms, envoi de 15 à 20 %, aigus coupés à 6 kHz.",
+   "parametres": {
+    "s": "1,2",
+    "predelai_ms": "20",
+    "coupe_haut_hz": "6000"
+   },
+   "pourquoi": "Au-delà de 2 s sur la séquence, les attaques se noient.",
+   "sources": [
+    "https://www.myloops.net/programming-hypnotic-techno-sequences"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hypnotic",
+    "berlinArc"
+   ],
+   "axe": "rythme",
+   "conseil": "Utiliser des longueurs de piste de 48 et 64 pas : les deux ne se réalignent que tous les 192 pas. Garder le kick sur 16 pas comme ancre.",
+   "parametres": {
+    "pas": "48 contre 64, retour à 192"
+   },
+   "sources": [
+    "https://orion-musica.github.io/3310_FM-1/"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "hypnotic",
+    "deepTek"
+   ],
+   "axe": "arrangement",
+   "conseil": "Faire entrer une couche toutes les 8 ou 16 mesures et décaler une mélodie d’un ou deux pas toutes les 16 mesures.",
+   "tripudium": "fm \"0 ~ ~ 0 ~ 0 ~ ~\" iter 16",
+   "sources": [
+    "https://orion-musica.github.io/3310_FM-1/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hypnotic"
+   ],
+   "axe": "harmonie",
+   "conseil": "Poser un sol de la mineur et laisser le bourdon tirer contre lui par un demi-ton phrygien, une quarte ou une septième mineure.",
+   "tripudium": "haze \"<0 1 3 6>/4\" gain .25 room .5",
+   "sources": [
+    "https://orion-musica.github.io/3310_FM-1/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hypnotic"
+   ],
+   "axe": "rythme",
+   "conseil": "Superposer des boucles de 3, 4 et 5 doubles croches. 4 contre 5 revient après 20 pas, les trois ensemble après 60.",
+   "parametres": {
+    "pas": "3, 4, 5",
+    "retour": "20 puis 60"
+   },
+   "tripudium": "ping \"{4 ~ ~ ~ ~}%16\" gain .25",
+   "sources": [
+    "https://makingmusic.ableton.com/asynchronous-or-polyrhythmic-loops"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "hypnotic"
+   ],
+   "axe": "synthese",
+   "conseil": "Boucler une enveloppe de paramètre, par exemple la coupure, sur une durée indépendante de celle des notes.",
+   "tripudium": "fm \"{0 ~ 3 ~ 0}%16\" cut 500..2200/7:tri",
+   "sources": [
+    "https://makingmusic.ableton.com/asynchronous-or-polyrhythmic-loops"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hypnotic"
+   ],
+   "axe": "rythme",
+   "conseil": "Faire tourner quatre séquences de 16 pas en parallèle et n’en laisser passer qu’une à la croche grâce à une porte tournante. Donner à cette porte une autre longueur pour éviter le retour exact.",
+   "parametres": {
+    "pas": "16",
+    "porte": "croches"
+   },
+   "pourquoi": "Une nouvelle ligne apparaît sans écrire de nouvelles notes.",
+   "sources": [
+    "https://www.soundonsound.com/techniques/intersecting-sequences"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hypnotic"
+   ],
+   "axe": "synthese",
+   "conseil": "Avec une séquence de 5 notes, envoyer la vélocité vers la quantité et la durée de FM, puis laisser trois LFO non synchronisés modifier un pas chacun.",
+   "parametres": {
+    "notes": "5",
+    "lfo": "3, non synchronisés"
+   },
+   "pourquoi": "Le mouvement rapide vient des pas, le mouvement lent des LFO.",
+   "sources": [
+    "https://www.studiobrootle.com/movement-in-techno-sequences/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hypnotic",
+    "minimalTek"
+   ],
+   "axe": "methode",
+   "conseil": "Enregistrer une longue prise et choisir ensuite. Des motifs cycliques de 5 et 12 notes pilotent les filtres pendant que le rythme reste en 16 pas.",
+   "parametres": {
+    "notes": "5 et 12"
+   },
+   "exemple": "Plastikman, Consumed",
+   "sources": [
+    "https://www.soundonsound.com/techniques/classic-tracks-plastikman-consumed"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hypnotic",
+    "minimalTek"
+   ],
+   "axe": "espace",
+   "conseil": "Ouvrir puis fermer une très grosse réverbération sur la même ligne de percussion toutes les 8 mesures.",
+   "parametres": {
+    "mesures": "8"
+   },
+   "pourquoi": "Le plan change de profondeur sans changer de note.",
+   "exemple": "Plastikman, Consumed",
+   "tripudium": "tom \"x(5,16,2)\" room \"<0 .7>/8\" gain .4",
+   "sources": [
+    "https://www.soundonsound.com/techniques/classic-tracks-plastikman-consumed"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hypnotic"
+   ],
+   "axe": "espace",
+   "conseil": "Ajouter de la syncope par des délais en triolet plutôt que par de nouvelles frappes.",
+   "tripudium": "rim \"~ x ~ ~\" echo 3 1/12 .5 gain .35",
+   "sources": [
+    "https://www.soundonsound.com/techniques/classic-tracks-plastikman-consumed"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hypnotic"
+   ],
+   "axe": "synthese",
+   "conseil": "Moduler une basse séquencée par une coupure générale, puis transposer un second oscillateur pour créer une réponse.",
+   "exemple": "Session de Donato Dozzy sur PolyBrute 12",
+   "sources": [
+    "https://arturia.com/stories/donato-dozzy"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hypnotic"
+   ],
+   "axe": "methode",
+   "conseil": "Chercher une répétition confortable et le maximum d’expression avec le minimum d’instruments.",
+   "sources": [
+    "https://www.orbmag.com/?p=10602"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "hypnotic"
+   ],
+   "axe": "synthese",
+   "conseil": "Déclencher un LFO en dent descendante à chaque note, synchronisé en triolets de doubles croches, pour hacher le filtre.",
+   "parametres": {
+    "lfo": "1/16T"
+   },
+   "sources": [
+    "https://www.mind-flux.com/news-1/2023/3/15/synth-hacker-rhythmic-techno-lead-lines-with-diva"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hypnotic",
+    "deepTek"
+   ],
+   "axe": "methode",
+   "conseil": "Construire les sons en direct et attendre : une partie peut n’apparaître pleinement que deux minutes après son départ.",
+   "parametres": {
+    "duree": "environ 2 minutes"
+   },
+   "sources": [
+    "https://dancewax.net/2026/09/04/voices-from-the-lake-neel-on-improvisation-patience-and-keeping-techno-live/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "minimalTek"
+   ],
+   "axe": "harmonie",
+   "conseil": "Bâtir le morceau sur un seul son d’accord et un seul motif. Minimal Nation est né d’un accord du Roland Juno 2.",
+   "pourquoi": "Une signature suffit si le rythme la fait travailler.",
+   "exemple": "Robert Hood, Minimal Nation",
+   "sources": [
+    "https://ra.co/reviews/25097",
+    "https://en.wikipedia.org/wiki/Minimal_Nation"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "minimalTek"
+   ],
+   "axe": "harmonie",
+   "conseil": "Transposer un accord à intervalles fixes d’un bloc au lieu de l’adapter à la gamme. Les frottements qui en résultent font partie du style.",
+   "pourquoi": "Le déplacement parallèle évoque le jazz sans progression.",
+   "tripudium": "stab \"[0,3,7] ~ ~ [0,3,7] ~ ~ [0,3,7] ~\" decay .1 tune \"<0 0 3 -2>\"",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Minimal_Nation"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "minimalTek"
+   ],
+   "axe": "mixage",
+   "conseil": "Essayer le morceau sans réverbération, sans compression et sans effets. L’album a été enregistré ainsi, avec un peu de réverbération ajoutée au mastering.",
+   "exemple": "Robert Hood, Minimal Nation",
+   "sources": [
+    "https://daily.redbullmusicacademy.com/2019/05/robert-hood-minimal-nation-track-by-track"
+   ],
+   "nature": "fait"
+  },
+  {
+   "niches": [
+    "minimalTek"
+   ],
+   "axe": "rythme",
+   "conseil": "Chercher des rythmes cachés : placer l’accent de chaque voix sur un cycle différent pour qu’une seconde pulsation se forme entre elles.",
+   "pourquoi": "Hood parle de rythmes à l’intérieur de rythmes.",
+   "tripudium": "stab \"{[0,2,4] ~ ~ 0 ~}%16\" gain \"{.6 .3 .3 .4 .3}%16\" decay .1",
+   "sources": [
+    "https://redbullmusicacademy.com/lectures/robert-hood",
+    "https://ra.co/reviews/25097"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "minimalTek"
+   ],
+   "axe": "percussion",
+   "conseil": "Faire du charley le copilote : c’est lui qui ajoute et retranche pendant que kick et riff restent en place.",
+   "tripudium": "hat \"~ x ~ x\" fast 2 mask \"<x x x ~ x x ~ x>\"",
+   "sources": [
+    "https://redbullmusicacademy.com/lectures/robert-hood"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "minimalTek"
+   ],
+   "axe": "arrangement",
+   "conseil": "Composer par soustraction et sans hâte : tout poser, puis retirer.",
+   "sources": [
+    "https://redbullmusicacademy.com/lectures/robert-hood"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "minimalTek"
+   ],
+   "axe": "methode",
+   "conseil": "Préparer sept ou huit versions du même morceau avec des densités rythmiques différentes et garder celle qui raconte le mieux.",
+   "parametres": {
+    "versions": "7-8"
+   },
+   "exemple": "Monobox, Realm 02",
+   "sources": [
+    "https://redbullmusicacademy.com/lectures/robert-hood"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "minimalTek"
+   ],
+   "axe": "arrangement",
+   "conseil": "Laisser le kick et la note de clavier sembler entrer et sortir de phase, puis faire entrer tard un petit charley soufflé comme seul événement.",
+   "exemple": "Robert Hood, Unix",
+   "sources": [
+    "https://ra.co/reviews/25097"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "minimalTek"
+   ],
+   "axe": "groove",
+   "conseil": "Tempo de 125 à 130 BPM et swing fort, de 55 à 70 %.",
+   "parametres": {
+    "bpm": "125-130",
+    "swing": "55-70 %"
+   },
+   "pourquoi": "Dans Tripudium, 55 % vaut swing .2 et 70 % vaut swing .8. Le réglage actuel est donc au bas de la fourchette.",
+   "tripudium": "swing .4",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/sub-zero-minimal-techno/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "minimalTek"
+   ],
+   "axe": "percussion",
+   "conseil": "Placer une caisse claire fantôme juste avant chaque nouvelle mesure et laisser le swing la retarder.",
+   "tripudium": "snare \"~ ~ ~ ~ x ~ ~ ~ ~ ~ ~ ~ x ~ ~ o\" decay .1",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/sub-zero-minimal-techno/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "minimalTek"
+   ],
+   "axe": "percussion",
+   "conseil": "Séparer deux charleys : un serré droit sur les contretemps, un brossé avec un coup faible sur la huitième division de la mesure.",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/sub-zero-minimal-techno/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "minimalTek"
+   ],
+   "axe": "kick",
+   "conseil": "Garder un kick 808 coupé sous 82 Hz pendant deux mesures et rendre le grave d’un coup à la mesure 3.",
+   "parametres": {
+    "coupe_bas_hz": "82",
+    "mesures": "1-2 sur 4",
+    "bpm": "127"
+   },
+   "pourquoi": "Le retour du grave sert de chute sans break.",
+   "tripudium": "kick \"x*4\" hpf \"<82 82 20 20>\"",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/spastik-style-percussive-techno/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "minimalTek"
+   ],
+   "axe": "percussion",
+   "conseil": "Roulement de caisse claire en triples croches : retarder le sixième coup du groupe et caler la quatrième double croche du charley sur ce retard.",
+   "parametres": {
+    "grille": "1/32"
+   },
+   "pourquoi": "Le retard partagé par deux voix crée le boitement.",
+   "exemple": "D’après Plastikman, Spastik",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/spastik-style-percussive-techno/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "minimalTek"
+   ],
+   "axe": "percussion",
+   "conseil": "Jouer un morceau entier avec deux ou trois boîtes en ne touchant qu’aux décroissances, accordages, EQ et sourdines pendant 30 à 45 minutes, puis couper début et fin.",
+   "parametres": {
+    "duree": "30-45 minutes"
+   },
+   "exemple": "Plastikman, Spastik",
+   "sources": [
+    "https://www.redbullmusicacademy.com/lectures/richie-hawtin-2013-lecture"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "minimalTek"
+   ],
+   "axe": "arrangement",
+   "conseil": "Créer l’élan avec un paramètre ordinaire, par exemple enlever la décroissance du charley puis la rendre.",
+   "pourquoi": "L’événement ne demande aucun son nouveau.",
+   "tripudium": "open \"[~ x]*4\" decay .03..0.25/16",
+   "sources": [
+    "https://15questions.net/interview/daniel-bell-dbx-cybersonik-about-early-inspiration-detroit-90s-and-less-more/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "minimalTek"
+   ],
+   "axe": "voix",
+   "conseil": "Faire sortir une voix de la basse : la transposer très bas, la passer dans un passe-bas résonant, puis balayer la coupure vers les médiums.",
+   "exemple": "DBX, Losing Control",
+   "tripudium": "vowel \"0 ~ 0 0\" oct -2 cut 120..1400/32 reso 14",
+   "sources": [
+    "https://ra.co/reviews/24402",
+    "https://15questions.net/interview/daniel-bell-dbx-cybersonik-about-early-inspiration-detroit-90s-and-less-more/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "minimalTek"
+   ],
+   "axe": "arrangement",
+   "conseil": "Tenir une seule boucle ou un seul riff pendant 4 à 10 minutes et ne faire évoluer que coupure, résonance ou enveloppe.",
+   "parametres": {
+    "minutes": "4-10"
+   },
+   "sources": [
+    "https://musicradar.com/how-to/less-is-more-the-beginners-guide-to-minimal-dance-music"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "minimalTek"
+   ],
+   "axe": "basse",
+   "conseil": "Écrire une basse de deux ou trois notes et n’accentuer qu’un ou deux temps par mesure.",
+   "parametres": {
+    "notes": "2-3",
+    "accents": "1-2 par mesure"
+   },
+   "sources": [
+    "https://musicradar.com/how-to/less-is-more-the-beginners-guide-to-minimal-dance-music"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "minimalTek",
+    "hypnotic"
+   ],
+   "axe": "melodie",
+   "conseil": "Écrire la mélodie avec le filtre : accord tenu ou motif rythmique fixe, puis second motif pour la coupure et la résonance.",
+   "pourquoi": "La résonance fait ressortir des harmoniques que l’oreille entend comme des notes.",
+   "tripudium": "stab \"[0,2,4] ~ ~ [0,2,4] ~ [0,2,4] ~ ~\" cut \"{500 900 1600 700 2400}%16\" reso 12 decay .15",
+   "sources": [
+    "https://www.attackmagazine.com/?p=140051"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "minimalTek",
+    "hypnotic"
+   ],
+   "axe": "arrangement",
+   "conseil": "Ne pas écrire toutes les boucles sur quatre mesures et commencer l’arrangement dès deux ou trois éléments.",
+   "sources": [
+    "https://www.musicradar.com/artists/dont-get-trapped-by-writing-all-your-loops-on-a-four-bar-cycle-7-great-house-and-techno-tips-from-dont-be-afraid-boss-semtek-aka-dj-persuasion"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "minimalTek"
+   ],
+   "axe": "groove",
+   "conseil": "Régler soi-même le décalage des doubles croches plutôt que reprendre un shuffle d’usine.",
+   "exemple": "Richie Hawtin, 1994",
+   "sources": [
+    "https://www.muzines.co.uk/articles/kracked-plastik/8290"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "minimalTek"
+   ],
+   "axe": "groove",
+   "conseil": "Variante du même artiste : sur Consumed, il garde le plus souvent le shuffle numéro 3 de la 909.",
+   "parametres": {
+    "shuffle_909": "3"
+   },
+   "sources": [
+    "https://www.soundonsound.com/techniques/classic-tracks-plastikman-consumed"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "deepTek"
+   ],
+   "axe": "rythme",
+   "conseil": "Tempo plus lent que le réglage actuel : 118 à 124 BPM avec 10 % de swing Maschine.",
+   "parametres": {
+    "bpm": "118-124",
+    "swing": "10 % (échelle Maschine)"
+   },
+   "tripudium": "bpm 122",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/ethereal-techno/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "deepTek"
+   ],
+   "axe": "rythme",
+   "conseil": "Repère voisin pour une version plus mélodique : 120 à 123 BPM, 808 douce et peu de frappes.",
+   "parametres": {
+    "bpm": "120-123",
+    "swing": "10 % (échelle Maschine)"
+   },
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/deep-melodic-progressive-techno/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "deepTek"
+   ],
+   "axe": "kick",
+   "conseil": "Accorder le kick sur la tonique et creuser les bas-médiums. L’exemple remonte un kick en fa d’un demi-ton pour fa dièse mineur.",
+   "parametres": {
+    "tonalite": "fa dièse mineur",
+    "transposition": "+1 demi-ton"
+   },
+   "tripudium": "kick \"x*4\" punch .4 tune 1",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/ethereal-techno/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "deepTek"
+   ],
+   "axe": "kick",
+   "conseil": "Garder le kick bas, doux et assez discret. Le traiter comme un métronome qui aligne des éléments flous.",
+   "pourquoi": "Un kick fort efface les détails.",
+   "exemple": "Méthode de Rod Modell",
+   "tripudium": "kick \"x*4\" punch .3 gain .62 cut 900",
+   "sources": [
+    "https://arcana.fm/2022/10/07/talking-heads-deepchord/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "deepTek"
+   ],
+   "axe": "percussion",
+   "conseil": "Ne laisser entendre que la queue d’un charley ouvert posé sur les temps : attaque réduite, relâchement long, niveau creusé par un LFO.",
+   "tripudium": "open \"x*4\" attack .06 decay .3 gain .2 room .2",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/ethereal-techno/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "deepTek"
+   ],
+   "axe": "percussion",
+   "conseil": "Avancer le rimshot de 4 ms pour que son attaque ne tombe pas sur celle du kick, le filtrer dans l’aigu puis le réverbérer.",
+   "parametres": {
+    "avance_ms": "4"
+   },
+   "pourquoi": "Le détail garde sa netteté à faible niveau.",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/ethereal-techno/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "deepTek"
+   ],
+   "axe": "percussion",
+   "conseil": "Descendre une caisse claire de 14 demi-tons, la raccourcir et lui donner une longue réverbération. Un seul coup par mesure, sur le premier contretemps.",
+   "parametres": {
+    "transposition": "-14 demi-tons"
+   },
+   "tripudium": "snare \"~ x ~ ~ ~ ~ ~ ~\" tune -12 decay .08 room .7 gain .3",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/ethereal-techno/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "deepTek"
+   ],
+   "axe": "percussion",
+   "conseil": "Espacer les événements graves : deux coups de tom toutes les deux mesures, un clap réverbéré sur la dernière croche une mesure sur deux.",
+   "parametres": {
+    "mesures": "2"
+   },
+   "tripudium": "clap \"<~ [~ ~ ~ ~ ~ ~ ~ x]>\" room .7 gain .25",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/ethereal-techno/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "deepTek"
+   ],
+   "axe": "percussion",
+   "conseil": "Placer les congas par deux coups syncopés toutes les deux mesures et les accorder sur la tonique.",
+   "parametres": {
+    "mesures": "2"
+   },
+   "tripudium": "conga \"<[~ ~ ~ x ~ ~ x ~] ~>\" tune -2 room .25 gain .35",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/deep-melodic-progressive-techno/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "deepTek"
+   ],
+   "axe": "texture",
+   "conseil": "Faire une percussion de bruit : doubles croches à enveloppe de filtre serrée, coupure automatisée, panoramique mobile, grande réverbération et coupe-bas à 300 Hz.",
+   "parametres": {
+    "coupe_bas_hz": "300"
+   },
+   "tripudium": "hat2 \"x*16\" hpf 300 cut 1200..6000/32:tri decay .04 gain .12 room .5",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/ethereal-techno/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "deepTek",
+    "berlinArc"
+   ],
+   "axe": "texture",
+   "conseil": "Faire frapper de vrais bruits d’orage ou de pluie avec les rimshots jusqu’à ne plus distinguer l’origine.",
+   "exemple": "Rod Modell, Aloeswood",
+   "sources": [
+    "https://xlr8r.com/features/rod-modell-4-a-m-techno/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "deepTek",
+    "berlinArc"
+   ],
+   "axe": "texture",
+   "conseil": "Accorder des sons de terrain sur la tonalité et donner à chacun une durée de vie limitée dans le mix.",
+   "pourquoi": "Retirer un bruit avant qu’on l’identifie garde le mystère.",
+   "sources": [
+    "https://www.textura.org/archives/interviews/tenquestions_deepchord_soultek.htm"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "deepTek"
+   ],
+   "axe": "texture",
+   "conseil": "Transformer des grillons en chœur : baisser l’enregistrement et lui donner une réverbération très large.",
+   "exemple": "Donato Dozzy, Il Canto Della Maga",
+   "sources": [
+    "https://www.orbmag.com/?p=10602"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "deepTek"
+   ],
+   "axe": "espace",
+   "conseil": "Geler une réverbération à 100 % au moment choisi, enregistrer la queue, puis lui redonner un rythme par une enveloppe de volume avant de couper graves et aigus.",
+   "parametres": {
+    "boucle": "8 mesures"
+   },
+   "pourquoi": "La nappe sort du morceau lui-même, donc dans sa tonalité.",
+   "sources": [
+    "https://www.musicradar.com/how-to/techno-ambience-atmosphere"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "deepTek",
+    "hypnotic"
+   ],
+   "axe": "arrangement",
+   "conseil": "Penser l’ensemble en chapitres : groupes de trois ou quatre morceaux vers un seul sommet, kick régulier seulement au troisième, éclaircie harmonique vers 30 minutes.",
+   "parametres": {
+    "duree_morceau": "4-9 minutes",
+    "sommet": "environ 30 minutes"
+   },
+   "exemple": "Voices From the Lake",
+   "sources": [
+    "https://ra.co/reviews/10529"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "deepTek"
+   ],
+   "axe": "melodie",
+   "conseil": "Faire naître la mélodie du bavardage des percussions et n’installer le thème que très tard. Ajouter une ou deux pièces par morceau.",
+   "exemple": "Voices From the Lake",
+   "sources": [
+    "https://thequietus.com/?p=8257"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "deepTek"
+   ],
+   "axe": "percussion",
+   "conseil": "Se passer presque entièrement de charleys et de caisses claires reconnaissables.",
+   "exemple": "Voices From the Lake",
+   "sources": [
+    "https://ra.co/reviews/10529"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "deepTek"
+   ],
+   "axe": "methode",
+   "conseil": "Accumuler bien plus de matière que nécessaire, puis réorganiser et retirer jusqu’à savoir ce qui appartient au morceau.",
+   "sources": [
+    "https://dekmantel.com/editorial/voices-from-the-lake-with-every-listen-a-new-discovery",
+    "https://metalmagazine.eu/en/post/voices-from-the-lake"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "deepTek"
+   ],
+   "axe": "espace",
+   "conseil": "Laisser un délai hors tempo et l’ajuster à l’oreille jusqu’à ce que les répétitions forment une seconde ligne.",
+   "exemple": "Richard Fearless",
+   "sources": [
+    "https://www.musicradar.com/news/the-breakdown-richard-fearless-ambient-techno"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "deepTek"
+   ],
+   "axe": "methode",
+   "conseil": "Enregistrer chaque ligne en une passe d’environ sept minutes sans plan, puis bâtir la structure à partir des passes.",
+   "parametres": {
+    "minutes": "7"
+   },
+   "sources": [
+    "https://www.musicradar.com/news/the-breakdown-richard-fearless-ambient-techno"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "deepTek",
+    "berlinArc"
+   ],
+   "axe": "arrangement",
+   "conseil": "N’introduire le second accord dub que toutes les 8 mesures, avec beaucoup de réverbération et une coupure automatisée.",
+   "parametres": {
+    "mesures": "8"
+   },
+   "exemple": "Lars Huismann, Grid",
+   "tripudium": "dub2 \"<~!7 [~ [2,4,6] ~ ~]>\" room .7 cut 500..1800/16:tri",
+   "sources": [
+    "https://www.attackmagazine.com/?p=140051"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "berlinArc"
+   ],
+   "axe": "rythme",
+   "conseil": "Tempo de référence le plus cité : 110 à 125 BPM.",
+   "parametres": {
+    "bpm": "110-125"
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Dub_techno"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "berlinArc"
+   ],
+   "axe": "rythme",
+   "conseil": "Contradiction relevée : la reconstruction de Basic Channel par Attack est à 145 BPM sans swing. Le premier style du duo est rapide et chargé.",
+   "parametres": {
+    "bpm": "145",
+    "swing": "0"
+   },
+   "pourquoi": "Deux sous-profils se dégagent : Phylyps rapide, Quadrant lent et profond.",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/basic-channel-style-dub-techno/",
+    "https://ra.co/reviews/24143"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "berlinArc"
+   ],
+   "axe": "harmonie",
+   "conseil": "Se contenter d’une triade mineure renversée, jouée à quatre voix avec une note doublée.",
+   "parametres": {
+    "notes": "1, b3, 5 et une doublure"
+   },
+   "tripudium": "dub \"~ [2,4,7,9] ~ ~\" cut 700 delay .45",
+   "sources": [
+    "https://www.ableton.com/en/blog/designing-dub-chords-in-ableton-live-with-el-chooppizza-hotline/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "berlinArc"
+   ],
+   "axe": "harmonie",
+   "conseil": "Variante plus ouverte : quatre scies sur tonique, tierce mineure et quinte, plus une quatrième voix dans l’aigu que le tutoriel nomme neuvième.",
+   "parametres": {
+    "demi_tons": "0, 3, 7, 14"
+   },
+   "pourquoi": "Le réglage affiché par la source (0D, 13 demi-tons) ne concorde pas avec son texte (14, une neuvième). Vérifier à l’oreille.",
+   "tripudium": "dub \"~ [0,2,4,8] ~ ~\" cut 800 delay .4",
+   "sources": [
+    "https://cs.uwaterloo.ca/~plragde/flane/TM8C/Dub_techno_with_the_FM_Synth.html"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "berlinArc"
+   ],
+   "axe": "synthese",
+   "conseil": "Filtrer l’accord en passe-bande à 12 dB/octave vers 450 Hz, résonance à peine relevée, LFO lent de faible profondeur et automation par-dessus.",
+   "parametres": {
+    "hz": "450",
+    "pente": "12 dB/octave"
+   },
+   "pourquoi": "Le passe-bande enlève le corps et laisse l’espace au kick.",
+   "tripudium": "dub \"~ x ~ ~\" hpf 260 cut 450..900/16:tri reso 3",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/basic-channel-style-dub-techno/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "berlinArc"
+   ],
+   "axe": "synthese",
+   "conseil": "Creuser 600 Hz d’environ 7 dB en bande large, puis couper au-dessus de 4,5 kHz et sous 100 Hz.",
+   "parametres": {
+    "hz": "600 à -7 dB, 100 et 4500"
+   },
+   "pourquoi": "Donne le son creux caractéristique.",
+   "sources": [
+    "https://www.attackmagazine.com/technique/synth-secrets/dub-techno-synth-chords/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "berlinArc"
+   ],
+   "axe": "synthese",
+   "conseil": "Empiler trois à cinq filtres, un passe-bande et plusieurs coupe-bande étroits, dont les cycles diffèrent : une mesure, deux mesures et un triolet.",
+   "parametres": {
+    "cycles": "1 mesure, 2 mesures, triolet"
+   },
+   "pourquoi": "Les croisements produisent un peigne mouvant sans phaser.",
+   "sources": [
+    "https://www.ableton.com/en/blog/designing-dub-chords-in-ableton-live-with-el-chooppizza-hotline/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "berlinArc"
+   ],
+   "axe": "synthese",
+   "conseil": "Moduler la coupure à la double croche avec un LFO aléatoire adouci.",
+   "parametres": {
+    "lfo": "1/16 aléatoire lissé"
+   },
+   "tripudium": "dub \"~ x ~ ~\" cut 400..1400/1:walk delay .4",
+   "sources": [
+    "https://www.ableton.com/en/blog/designing-dub-chords-in-ableton-live-with-el-chooppizza-hotline/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "berlinArc"
+   ],
+   "axe": "espace",
+   "conseil": "Faire dialoguer deux délais à bande : l’un en croche pointée avec 20 % de retour, l’autre libre à 264 ms avec 85 % de retour.",
+   "parametres": {
+    "delai_1": "1/8 pointée, 20 %",
+    "delai_2": "264 ms, 85 %"
+   },
+   "pourquoi": "Le second n’est pas calé sur le tempo et évite l’effet de grille.",
+   "sources": [
+    "https://www.attackmagazine.com/technique/synth-secrets/dub-techno-synth-chords/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "berlinArc"
+   ],
+   "axe": "espace",
+   "conseil": "Filtrer le retour de délai en coupe-bas vers 280 Hz, avec un LFO lent de 0,25 Hz.",
+   "parametres": {
+    "hz": "280",
+    "lfo": "0,25 Hz"
+   },
+   "sources": [
+    "https://www.attackmagazine.com/technique/synth-secrets/dub-techno-synth-chords/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "berlinArc"
+   ],
+   "axe": "espace",
+   "conseil": "Donner un second délai de 5/16 à la nappe quand l’accord utilise la croche pointée.",
+   "parametres": {
+    "temps": "3/16 et 5/16"
+   },
+   "pourquoi": "Les deux réseaux se croisent au lieu de se doubler.",
+   "tripudium": "haze \"0\" echo 2 5/16 .4 gain .25",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/basic-channel-style-dub-techno/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "berlinArc"
+   ],
+   "axe": "espace",
+   "conseil": "Ajouter une instabilité de bande : petit changeur de hauteur irrégulier après le délai, saturation sans toucher au grave, aigus coupés à 5 kHz et graves à 200 Hz.",
+   "parametres": {
+    "retour": "30 %",
+    "hz": "200-5000"
+   },
+   "sources": [
+    "https://attackmagazine.com/?p=86844"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "berlinArc"
+   ],
+   "axe": "arrangement",
+   "conseil": "Jouer l’emballement du délai : montée rapide du renvoi puis descente douce sur 8 mesures, limiteur à 0 dB en fin de chaîne.",
+   "parametres": {
+    "mesures": "8",
+    "plafond": "0 dB"
+   },
+   "tripudium": "dub \"~ x ~ ~\" delay .3..0.85/8:up room .4",
+   "sources": [
+    "https://attackmagazine.com/?p=86844"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "berlinArc"
+   ],
+   "axe": "arrangement",
+   "conseil": "Piloter les retours par section : environ 60 % en régime, 85 % en montée, 95 % brièvement à la transition, puis retour.",
+   "parametres": {
+    "retour": "60 / 85 / 95 %"
+   },
+   "sources": [
+    "https://blog.imseankim.com/dub-techno-delay-reverb-processing-tutorial/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "berlinArc"
+   ],
+   "axe": "espace",
+   "conseil": "Envoyer le même accord dans trois réverbérations, grande, moyenne et petite salle de bains, et filtrer chaque envoi. Creuser le centre de la grande pour y placer la petite.",
+   "sources": [
+    "https://www.ableton.com/en/blog/designing-dub-chords-in-ableton-live-with-el-chooppizza-hotline/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "berlinArc"
+   ],
+   "axe": "mixage",
+   "conseil": "Couper graves et aigus du délai avant de le saturer et resserrer toujours la largeur du ping-pong.",
+   "sources": [
+    "https://www.ableton.com/en/blog/designing-dub-chords-in-ableton-live-with-el-chooppizza-hotline/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "berlinArc"
+   ],
+   "axe": "percussion",
+   "conseil": "Écrire une ligne de tom synthétique à 141 BPM, puis doubler avec un son métallique dont le filtre tourne sur 5 mesures au lieu de 4.",
+   "parametres": {
+    "bpm": "141",
+    "cycles": "4 contre 5 mesures",
+    "delai": "1/8 pointée"
+   },
+   "tripudium": "tom \"x(5,16,3)\" cut 500..2400/5:tri delay .35",
+   "sources": [
+    "https://musicradar.com/how-to/dub-techno-percussion"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "berlinArc"
+   ],
+   "axe": "groove",
+   "conseil": "Laisser le délai créer le balancement sur des batteries droites, sans swing.",
+   "parametres": {
+    "swing": "0"
+   },
+   "pourquoi": "Le réglage actuel ajoute un peu de swing, à comparer avec une version à zéro.",
+   "tripudium": "swing 0",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/basic-channel-style-dub-techno/",
+    "https://blog.imseankim.com/dub-techno-delay-reverb-processing-tutorial/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "berlinArc"
+   ],
+   "axe": "arrangement",
+   "conseil": "Écrire des éléments qui changent sans cesse en semblant immobiles, et mixer en direct à la main.",
+   "exemple": "Rhythm & Sound, Mango Drive",
+   "sources": [
+    "https://www.redbullmusicacademy.com/lectures/moritz-von-oswald-early-morning-freestyles"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "berlinArc"
+   ],
+   "axe": "basse",
+   "conseil": "Traiter la basse comme une pulsation plus que comme une ligne.",
+   "pourquoi": "Moritz von Oswald décrit ainsi la basse de Wackies.",
+   "tripudium": "bass \"0 ~ ~ ~ ~ ~ 0 ~\" cut 160 gain .7",
+   "sources": [
+    "https://www.redbullmusicacademy.com/lectures/moritz-von-oswald-early-morning-freestyles"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "berlinArc"
+   ],
+   "axe": "basse",
+   "conseil": "Donner deux hauteurs au sub, séparées d’une quarte, et couper le master sous 37 Hz.",
+   "parametres": {
+    "notes": "ré dièse et sol dièse",
+    "coupe_bas_hz": "37"
+   },
+   "tripudium": "bass \"<0 0 0 3>\" cut 140",
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/basic-channel-style-dub-techno/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "berlinArc"
+   ],
+   "axe": "texture",
+   "conseil": "Mettre souffle et craquement dans la composition dès le départ. Attack place le craquement à 0,14 environ sur une seule percussion, pas sur tout le mix.",
+   "parametres": {
+    "craquement": "0,14"
+   },
+   "sources": [
+    "https://www.attackmagazine.com/technique/beat-dissected/basic-channel-style-dub-techno/",
+    "https://somewhererightnowinthefuture.substack.com/p/the-dance-never-ends-basic-channel"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "berlinArc"
+   ],
+   "axe": "mixage",
+   "conseil": "Déclencher l’accord environ 80 % du temps et le varier par renversement plutôt que par progression.",
+   "parametres": {
+    "probabilite": "80 %"
+   },
+   "tripudium": "dub \"~ x ~ ~\" chance .8 delay .4",
+   "sources": [
+    "https://cs.uwaterloo.ca/~plragde/flane/TM8C/Dub_techno_with_the_FM_Synth.html"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "berlinArc"
+   ],
+   "axe": "groove",
+   "conseil": "Décaler l’écho hors de la grille et changer temps, retour et filtre pendant la prise.",
+   "sources": [
+    "https://www.elektronauts.com/t/dub-techno-production-tips/200440"
+   ],
+   "nature": "avis"
+  },
+  {
+   "niches": [
+    "berlinArc"
+   ],
+   "axe": "synthese",
+   "conseil": "Recette gratuite : deux oscillateurs à -12 et -19 demi-tons, passe-bas 18 dB presque fermé, relâchement de filtre au maximum, délai en triolets de croches filtré de 230 Hz à 2,5 kHz.",
+   "parametres": {
+    "demi_tons": "-12 et -19",
+    "hz": "230-2500",
+    "delai": "1/8T"
+   },
+   "pourquoi": "Le relâchement long évite que l’accord se ferme d’un coup.",
+   "sources": [
+    "https://www.delamar.de/producing/house-chords-programmieren-19562/"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hypnotic",
+    "deepTek",
+    "berlinArc"
+   ],
+   "axe": "basse",
+   "conseil": "Rumble : délai, réverbération, puis passe-bas vers 250 Hz, en parallèle du kick sec et 8 dB plus bas. Faire varier l’envoi de 1 ou 2 dB seulement.",
+   "parametres": {
+    "hz": "250",
+    "niveau": "-8 dB",
+    "variation": "1-2 dB"
+   },
+   "tripudium": "bass \"0*4\" rumble .4 cut 140..230/32:tri",
+   "sources": [
+    "https://www.bonedo.de/artikel/bass-drum-rumble-rattle-for-techno"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hypnotic",
+    "deepTek",
+    "berlinArc"
+   ],
+   "axe": "basse",
+   "conseil": "Distorsion avant le délai : traîne floue. Distorsion après le délai : rythme du délai lisible.",
+   "pourquoi": "L’ordre choisit entre masse et pulsation.",
+   "sources": [
+    "https://www.bonedo.de/artikel/bass-drum-rumble-rattle-for-techno"
+   ],
+   "nature": "pratique"
+  },
+  {
+   "niches": [
+    "hypnotic",
+    "minimalTek"
+   ],
+   "axe": "basse",
+   "conseil": "Laisser vide la première double croche de chaque temps, garder presque toutes les notes sur la tonique et couper la basse sous 65 Hz et au-dessus de 350 Hz.",
+   "parametres": {
+    "hz": "65-350",
+    "sub": "passe-bas à 80 Hz"
+   },
+   "tripudium": "bass \"[~ 0 0 0]*4\" hpf 65 cut 350 gate .6",
+   "sources": [
+    "https://www.attackmagazine.com/?p=85913"
+   ],
+   "nature": "pratique"
+  }
+ ],
+ "ecoutes": [
+  {
+   "niches": [
+    "acidTek"
+   ],
+   "artiste": "Lochi",
+   "titre": "London Acid City",
+   "annee": 1996,
+   "ecouter": "La ligne de 303 très simple, portée par une boucle de voix. Une autre source date le titre de 1997.",
+   "sources": [
+    "https://theransomnote.com/?p=9851",
+    "https://note.com/soundwitches/n/n89be59fb9113?hl=en"
+   ]
+  },
+  {
+   "niches": [
+    "acidTek"
+   ],
+   "artiste": "Dynamo City",
+   "titre": "One Night in Hackney",
+   "ecouter": "Une acid massive et sombre, sans éclaircie, en parodie d’un titre de The Horrorist.",
+   "sources": [
+    "https://theransomnote.com/?p=9851",
+    "https://daily.redbullmusicacademy.com/2016/06/london-acid-techno-feature"
+   ]
+  },
+  {
+   "niches": [
+    "acidTek"
+   ],
+   "artiste": "Dynamo City",
+   "titre": "Urban & Free",
+   "ecouter": "L’acid bondissante et lumineuse, à comparer au titre précédent.",
+   "sources": [
+    "https://theransomnote.com/?p=9851"
+   ]
+  },
+  {
+   "niches": [
+    "acidTek"
+   ],
+   "artiste": "D.A.V.E. The Drummer",
+   "titre": "Worldwide Acid",
+   "annee": 2006,
+   "ecouter": "Un timbre de 303 dur et sombre.",
+   "sources": [
+    "https://note.com/soundwitches/n/n89be59fb9113?hl=en"
+   ]
+  },
+  {
+   "niches": [
+    "acidTek"
+   ],
+   "artiste": "Choci",
+   "titre": "Mesmerised Children Playing",
+   "ecouter": "Les longs breaks et des arpèges joués sur d’autres synthés que la 303.",
+   "sources": [
+    "https://theransomnote.com/?p=9851"
+   ]
+  },
+  {
+   "niches": [
+    "acidTek",
+    "acid"
+   ],
+   "artiste": "Hardfloor",
+   "titre": "Acperience 1",
+   "annee": 1992,
+   "ecouter": "Plusieurs 303 simultanées et poussées en saturation.",
+   "sources": [
+    "https://note.com/soundwitches/n/n89be59fb9113?hl=en",
+    "https://en.wikipedia.org/wiki/Roland_TB-303"
+   ]
+  },
+  {
+   "niches": [
+    "acid"
+   ],
+   "artiste": "Phuture",
+   "titre": "Acid Tracks",
+   "annee": 1987,
+   "ecouter": "Le point de départ : la 303 devient le sujet du morceau.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Roland_TB-303",
+    "https://www.native-instruments.com/blogs/blog/acid-house"
+   ]
+  },
+  {
+   "niches": [
+    "acid"
+   ],
+   "artiste": "Emmanuel Top",
+   "titre": "Acid Phase",
+   "annee": 1994,
+   "ecouter": "L’acid techno française, référence citée du genre.",
+   "sources": [
+    "https://note.com/soundwitches/n/n89be59fb9113?hl=en"
+   ]
+  },
+  {
+   "niches": [
+    "acid"
+   ],
+   "artiste": "Plastikman",
+   "titre": "Plasticity",
+   "ecouter": "Lignes 303 transposées d’une octave, deux claps et de petits rimshots. Prise d’origine d’environ 40 minutes.",
+   "sources": [
+    "https://www.musicradar.com/news/tech/classic-album-richie-hawtin-on-plastikmans-sheet-one-633433"
+   ]
+  },
+  {
+   "niches": [
+    "acid"
+   ],
+   "artiste": "Josh Wink",
+   "titre": "Higher State of Consciousness",
+   "annee": 1995,
+   "ecouter": "La 303 distordue et traitée comme meneuse.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Roland_TB-303"
+   ]
+  },
+  {
+   "niches": [
+    "hardgroove"
+   ],
+   "artiste": "Jeff Mills",
+   "titre": "The Alarms",
+   "annee": 1998,
+   "ecouter": "La percussion à la main mêlée à la techno.",
+   "sources": [
+    "https://daily.bandcamp.com/lists/the-second-coming-of-hardgroove"
+   ]
+  },
+  {
+   "niches": [
+    "hardgroove"
+   ],
+   "artiste": "DJ Rolando",
+   "titre": "Jaguar",
+   "ecouter": "La ligne de synthé qui se balance à travers le morceau.",
+   "sources": [
+    "https://daily.bandcamp.com/lists/the-second-coming-of-hardgroove"
+   ]
+  },
+  {
+   "niches": [
+    "hardgroove"
+   ],
+   "artiste": "Regal86",
+   "titre": "La Onda",
+   "annee": 2023,
+   "ecouter": "Techno vers 135 BPM, stabs de rave, accords rêveurs et percussions denses.",
+   "sources": [
+    "https://daily.bandcamp.com/lists/the-second-coming-of-hardgroove",
+    "https://www.melodigging.com/genre/hardgroove-techno"
+   ]
+  },
+  {
+   "niches": [
+    "hardgroove"
+   ],
+   "artiste": "1Morning",
+   "titre": "CYCLES",
+   "ecouter": "Basse élastique sous des percussions à la main détendues, large image stéréo.",
+   "sources": [
+    "https://daily.bandcamp.com/lists/the-second-coming-of-hardgroove"
+   ]
+  },
+  {
+   "niches": [
+    "hardgroove"
+   ],
+   "artiste": "Mark Broom",
+   "titre": "W.W.W.W.W.W.W.WORK",
+   "annee": 2024,
+   "ecouter": "Les stabs comme moteur du groove.",
+   "sources": [
+    "https://909originals.com/2024/12/04/ben-sims-unveils-new-series-hardgroove-originals/"
+   ]
+  },
+  {
+   "niches": [
+    "hardgroove"
+   ],
+   "artiste": "Truncate",
+   "titre": "The Drill",
+   "ecouter": "Batterie sèche et balancée, mélodies fines, basse élastique.",
+   "sources": [
+    "https://daily.bandcamp.com/lists/the-second-coming-of-hardgroove"
+   ]
+  },
+  {
+   "niches": [
+    "hypnotic"
+   ],
+   "artiste": "Plastikman",
+   "titre": "Consumed",
+   "annee": 1998,
+   "ecouter": "Près de 12 minutes. La réverbération de la percussion s’ouvre et se ferme toutes les 8 mesures, la résonance finit par craquer vers la dixième.",
+   "sources": [
+    "https://www.soundonsound.com/techniques/classic-tracks-plastikman-consumed"
+   ]
+  },
+  {
+   "niches": [
+    "hypnotic",
+    "deepTek"
+   ],
+   "artiste": "Voices From the Lake",
+   "titre": "Vega",
+   "annee": 2012,
+   "ecouter": "L’urgence qui vient des percussions, sans charley ni caisse claire ordinaires.",
+   "sources": [
+    "https://ra.co/reviews/10529"
+   ]
+  },
+  {
+   "niches": [
+    "hypnotic",
+    "deepTek"
+   ],
+   "artiste": "Voices From the Lake",
+   "titre": "S.T. (VFTL Rework)",
+   "annee": 2012,
+   "ecouter": "Les accords majeurs qui éclairent l’album après 30 minutes de tension, avec la percussion précédente dessous.",
+   "sources": [
+    "https://ra.co/reviews/10529",
+    "https://hypnotictechno.com/review-voices-from-the-lake/"
+   ]
+  },
+  {
+   "niches": [
+    "hypnotic"
+   ],
+   "artiste": "Donato Dozzy",
+   "titre": "Il Canto Della Maga",
+   "ecouter": "Les grillons baissés et réverbérés qui deviennent un chœur lointain.",
+   "sources": [
+    "https://www.orbmag.com/?p=10602"
+   ]
+  },
+  {
+   "niches": [
+    "hypnotic"
+   ],
+   "artiste": "William Arist",
+   "titre": "Form",
+   "annee": 2023,
+   "ecouter": "Boucle dépouillée à 139 BPM, nappes scintillantes sur une batterie des années 90.",
+   "sources": [
+    "https://ra.co/reviews/35930"
+   ]
+  },
+  {
+   "niches": [
+    "minimalTek"
+   ],
+   "artiste": "Robert Hood",
+   "titre": "One Touch",
+   "annee": 1994,
+   "ecouter": "Le charley nerveux placé au premier plan. Tout est entré en direct dans un petit séquenceur Yamaha QY.",
+   "sources": [
+    "https://ra.co/reviews/25097",
+    "https://daily.redbullmusicacademy.com/2019/05/robert-hood-minimal-nation-track-by-track"
+   ]
+  },
+  {
+   "niches": [
+    "minimalTek"
+   ],
+   "artiste": "Robert Hood",
+   "titre": "Unix",
+   "annee": 1994,
+   "ecouter": "L’accord unique modulé, le déphasage apparent avec le kick et l’entrée tardive du charley.",
+   "sources": [
+    "https://ra.co/reviews/25097"
+   ]
+  },
+  {
+   "niches": [
+    "minimalTek"
+   ],
+   "artiste": "Robert Hood",
+   "titre": "Acrylic",
+   "annee": 1994,
+   "ecouter": "Une ligne de type acid sans 303, faite au Juno-106.",
+   "sources": [
+    "https://daily.redbullmusicacademy.com/2019/05/robert-hood-minimal-nation-track-by-track"
+   ]
+  },
+  {
+   "niches": [
+    "minimalTek"
+   ],
+   "artiste": "Robert Hood",
+   "titre": "Minus",
+   "annee": 1994,
+   "ecouter": "Quatre temps ordinaires et un squelette de machines.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Internal_Empire"
+   ]
+  },
+  {
+   "niches": [
+    "minimalTek"
+   ],
+   "artiste": "DBX",
+   "titre": "Losing Control",
+   "annee": 1994,
+   "ecouter": "La voix filtrée très bas tient lieu de basse puis siffle dans les médiums. Les éléments s’ajoutent sans sections marquées.",
+   "sources": [
+    "https://ra.co/reviews/24402",
+    "https://15questions.net/interview/daniel-bell-dbx-cybersonik-about-early-inspiration-detroit-90s-and-less-more/"
+   ]
+  },
+  {
+   "niches": [
+    "minimalTek"
+   ],
+   "artiste": "Plastikman",
+   "titre": "Spastik",
+   "annee": 1993,
+   "ecouter": "Les mouvements de faders et d’accordage qui font l’arrangement.",
+   "sources": [
+    "https://www.redbullmusicacademy.com/lectures/richie-hawtin-2013-lecture"
+   ]
+  },
+  {
+   "niches": [
+    "deepTek"
+   ],
+   "artiste": "Voices From the Lake",
+   "titre": "Circe",
+   "annee": 2012,
+   "ecouter": "La percussion proche d’une fontaine de bambou, puis la transition sans coupure vers S.T.",
+   "sources": [
+    "https://hypnotictechno.com/review-voices-from-the-lake/",
+    "https://ra.co/reviews/10529"
+   ]
+  },
+  {
+   "niches": [
+    "deepTek"
+   ],
+   "artiste": "Voices From The Lake",
+   "titre": "Ian",
+   "ecouter": "Une pulsation dub rapide, comparée à un cœur à 110 BPM.",
+   "sources": [
+    "https://metalmagazine.eu/en/post/voices-from-the-lake"
+   ]
+  },
+  {
+   "niches": [
+    "deepTek"
+   ],
+   "artiste": "Rod Modell",
+   "titre": "Aloeswood",
+   "ecouter": "Les rimshots fondus dans de vrais coups de tonnerre.",
+   "sources": [
+    "https://xlr8r.com/features/rod-modell-4-a-m-techno/"
+   ]
+  },
+  {
+   "niches": [
+    "deepTek",
+    "berlinArc"
+   ],
+   "artiste": "Porter Ricks",
+   "titre": "Biokinetics",
+   "annee": 1996,
+   "ecouter": "La pression sous-marine appliquée au dub techno.",
+   "sources": [
+    "https://somewhererightnowinthefuture.substack.com/p/the-dance-never-ends-basic-channel"
+   ]
+  },
+  {
+   "niches": [
+    "deepTek",
+    "berlinArc"
+   ],
+   "artiste": "Echospace",
+   "titre": "Empyrean",
+   "ecouter": "Le rythme teinté de reggae sous le souffle et la pluie.",
+   "sources": [
+    "https://xlr8r.com/features/rod-modell-4-a-m-techno/"
+   ]
+  },
+  {
+   "niches": [
+    "berlinArc"
+   ],
+   "artiste": "Basic Channel",
+   "titre": "Phylyps Trak",
+   "annee": 1993,
+   "ecouter": "La 909 rapide, la piste de congas et les accords granuleux couverts de souffle.",
+   "sources": [
+    "https://ra.co/reviews/24143"
+   ]
+  },
+  {
+   "niches": [
+    "berlinArc"
+   ],
+   "artiste": "Basic Channel",
+   "titre": "Axis",
+   "annee": 1993,
+   "ecouter": "Les caisses claires très en avant et les stabs qui tiennent le rôle de la guitare reggae.",
+   "sources": [
+    "https://ra.co/reviews/24143"
+   ]
+  },
+  {
+   "niches": [
+    "berlinArc"
+   ],
+   "artiste": "Basic Channel",
+   "titre": "Quadrant Dub",
+   "annee": 1994,
+   "ecouter": "La basse profonde sous des arpèges froids, et l’intensité qui monte et redescend à niveau constant.",
+   "sources": [
+    "https://optimisticunderground.com/2017/04/24/basic-channel-quadrant-dub/"
+   ]
+  },
+  {
+   "niches": [
+    "berlinArc"
+   ],
+   "artiste": "Rhythm & Sound",
+   "titre": "Mango Drive",
+   "ecouter": "La basse simplifiée à partir d’un morceau de Wackies et le mix fait entièrement en direct.",
+   "sources": [
+    "https://www.redbullmusicacademy.com/lectures/moritz-von-oswald-early-morning-freestyles"
+   ]
+  },
+  {
+   "niches": [
+    "berlinArc"
+   ],
+   "artiste": "Vainqueur",
+   "titre": "Elevations",
+   "annee": 1997,
+   "ecouter": "Le son de Chain Reaction à l’état concentré.",
+   "sources": [
+    "https://somewhererightnowinthefuture.substack.com/p/the-dance-never-ends-basic-channel"
+   ]
+  },
+  {
+   "niches": [
+    "berlinArc"
+   ],
+   "artiste": "Monolake",
+   "titre": "Hongkong",
+   "annee": 1997,
+   "ecouter": "Les sons de ville employés comme texture.",
+   "sources": [
+    "https://somewhererightnowinthefuture.substack.com/p/the-dance-never-ends-basic-channel"
+   ]
+  }
+ ],
+ "materiel": [
+  {
+   "niches": [
+    "acidTek",
+    "acid"
+   ],
+   "nom": "Roland TB-303",
+   "type": "synthe",
+   "gratuit": false,
+   "usage": "Modèle d’origine : un oscillateur scie ou carré, filtre résonant, séquenceur avec accent et glissé. Produite de 1981 à 1984.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Roland_TB-303"
+   ]
+  },
+  {
+   "niches": [
+    "acidTek",
+    "acid"
+   ],
+   "nom": "TAL-BassLine-101",
+   "type": "plugin",
+   "usage": "Émulation citée pour l’acid. La source la dit gratuite, à vérifier avant de le répéter.",
+   "sources": [
+    "https://note.com/soundwitches/n/n89be59fb9113?hl=en"
+   ]
+  },
+  {
+   "niches": [
+    "acidTek",
+    "acid"
+   ],
+   "nom": "Open303",
+   "type": "logiciel",
+   "gratuit": true,
+   "usage": "Projet d’émulation ouvert de la 303. Les fils KVR documentent accent, porte et glissé.",
+   "sources": [
+    "https://www.kvraudio.com/forum/viewtopic.php?p=7443648",
+    "https://www.kvraudio.com/forum/viewtopic.php?p=3757177"
+   ]
+  },
+  {
+   "niches": [
+    "acidTek",
+    "acid"
+   ],
+   "nom": "Devil Fish",
+   "type": "reference",
+   "gratuit": false,
+   "usage": "Modification de 303. La documentation sépare les décroissances normales et accentuées, de 16 ms à 3 s pour le volume.",
+   "sources": [
+    "https://www.firstpr.com.au/rwi/dfish/",
+    "https://www.firstpr.com.au/rwi/dfish/303-unique.html"
+   ]
+  },
+  {
+   "niches": [
+    "acidTek",
+    "acid"
+   ],
+   "nom": "Audiotool Bassline",
+   "type": "logiciel",
+   "usage": "Séquenceur de 1 à 99 pas, coupure de 220 à 12 000 Hz, accent et glissé par pas.",
+   "sources": [
+    "https://www.audiotool.com/help/manuals/plugins/synthesizer/bassline.html"
+   ]
+  },
+  {
+   "niches": [
+    "acidTek",
+    "acid"
+   ],
+   "nom": "Pédale de type Tube Screamer",
+   "type": "effet",
+   "gratuit": false,
+   "usage": "Saturation préférée de l’auteur du guide 303 de MusicRadar.",
+   "sources": [
+    "https://www.musicradar.com/news/producers-guide-roland-tb-303"
+   ]
+  },
+  {
+   "niches": [
+    "acidTek",
+    "hardgroove",
+    "minimalTek"
+   ],
+   "nom": "Roland TR-909",
+   "type": "boite",
+   "gratuit": false,
+   "usage": "Kick, ride et charley de référence. Hawtin la garde surtout comme séquenceur sur Consumed.",
+   "sources": [
+    "https://www.soundonsound.com/techniques/classic-tracks-plastikman-consumed",
+    "https://www.musicradar.com/tutorials/music-production-tutorials/its-tougher-and-faster-than-ever-jump-aboard-the-modern-hardgroove-train-and-learn-to-build-a-club-ready-beat"
+   ]
+  },
+  {
+   "niches": [
+    "hardgroove"
+   ],
+   "nom": "Surge",
+   "type": "plugin",
+   "gratuit": true,
+   "licence": "code ouvert selon la source",
+   "usage": "Synthé libre que Mark Broom cite dans son matériel.",
+   "sources": [
+    "https://15questions.net/interview/mark-broom-about-production-technology-and-creativity/"
+   ]
+  },
+  {
+   "niches": [
+    "hardgroove"
+   ],
+   "nom": "Elektron Octatrack",
+   "type": "boite",
+   "gratuit": false,
+   "usage": "Carnet d’esquisses et boucles préparées de Mark Broom.",
+   "sources": [
+    "https://fourfourmag.com/mark-broom-throwing-in-a-bongo-sample-and-calling-it-hardgroove-totally-misses-the-point/",
+    "https://15questions.net/interview/mark-broom-about-production-technology-and-creativity/"
+   ]
+  },
+  {
+   "niches": [
+    "hardgroove"
+   ],
+   "nom": "D16 Drumazon",
+   "type": "plugin",
+   "gratuit": false,
+   "usage": "909 logicielle utilisée pour poser le premier groove.",
+   "sources": [
+    "https://15questions.net/interview/mark-broom-about-production-technology-and-creativity/"
+   ]
+  },
+  {
+   "niches": [
+    "hypnotic"
+   ],
+   "nom": "Hypnotic Mike pour M-VAVE FM-1",
+   "type": "logiciel",
+   "usage": "Huit couches en la mineur, pistes de 16 à 64 pas. Bon modèle pour des règles génératives.",
+   "sources": [
+    "https://orion-musica.github.io/3310_FM-1/"
+   ]
+  },
+  {
+   "niches": [
+    "hypnotic"
+   ],
+   "nom": "HYP-1",
+   "type": "logiciel",
+   "usage": "Micrologiciel avec dérive d’accords de 20 s à 5 min et changements de batterie de 4 à 64 mesures.",
+   "sources": [
+    "https://rustypawz.github.io/fm1-HYP1/manual/"
+   ]
+  },
+  {
+   "niches": [
+    "hypnotic"
+   ],
+   "nom": "Arturia PolyBrute 12",
+   "type": "synthe",
+   "gratuit": false,
+   "usage": "Arpégiateur et coupure générale dans une session de Donato Dozzy.",
+   "sources": [
+    "https://arturia.com/stories/donato-dozzy"
+   ]
+  },
+  {
+   "niches": [
+    "hypnotic",
+    "minimalTek"
+   ],
+   "nom": "Doepfer MAQ16/3",
+   "type": "controleur",
+   "gratuit": false,
+   "usage": "Séquenceur de 16 pas qui pilotait les filtres du Serge sur Consumed.",
+   "sources": [
+    "https://www.soundonsound.com/techniques/classic-tracks-plastikman-consumed"
+   ]
+  },
+  {
+   "niches": [
+    "minimalTek"
+   ],
+   "nom": "Roland Alpha Juno 2",
+   "type": "synthe",
+   "gratuit": false,
+   "usage": "Source de l’accord fondateur de Minimal Nation.",
+   "sources": [
+    "https://ra.co/reviews/25097",
+    "https://en.wikipedia.org/wiki/Minimal_Nation"
+   ]
+  },
+  {
+   "niches": [
+    "minimalTek"
+   ],
+   "nom": "Yamaha QY",
+   "type": "controleur",
+   "gratuit": false,
+   "usage": "Séquenceur de poche où Robert Hood entrait ses motifs en direct.",
+   "sources": [
+    "https://daily.redbullmusicacademy.com/2019/05/robert-hood-minimal-nation-track-by-track",
+    "https://redbullmusicacademy.com/lectures/robert-hood"
+   ]
+  },
+  {
+   "niches": [
+    "deepTek"
+   ],
+   "nom": "Enregistreur portable (Sony PCM-D50)",
+   "type": "reference",
+   "gratuit": false,
+   "usage": "Prise de sons de terrain chez Rod Modell.",
+   "sources": [
+    "https://vice.com/en/article/deepchord-interview-unsound-brooklyn"
+   ]
+  },
+  {
+   "niches": [
+    "deepTek",
+    "berlinArc"
+   ],
+   "nom": "Sequential Prophet VS",
+   "type": "synthe",
+   "gratuit": false,
+   "usage": "Synthé cité par Rod Modell pour ses particularités.",
+   "sources": [
+    "https://vice.com/en/article/deepchord-interview-unsound-brooklyn",
+    "https://www.textura.org/archives/interviews/tenquestions_deepchord_soultek.htm"
+   ]
+  },
+  {
+   "niches": [
+    "berlinArc"
+   ],
+   "nom": "TAL-NoiseMaker",
+   "type": "plugin",
+   "gratuit": true,
+   "usage": "Synthé gratuit utilisé dans une recette allemande d’accord filtré.",
+   "sources": [
+    "https://www.delamar.de/producing/house-chords-programmieren-19562/"
+   ]
+  },
+  {
+   "niches": [
+    "berlinArc"
+   ],
+   "nom": "Valhalla Supermassive",
+   "type": "effet",
+   "gratuit": true,
+   "usage": "Réverbération et délai gratuits conseillés pour les longues traînes.",
+   "sources": [
+    "https://blog.imseankim.com/dub-techno-delay-reverb-processing-tutorial/"
+   ]
+  },
+  {
+   "niches": [
+    "berlinArc"
+   ],
+   "nom": "u-he Diva",
+   "type": "plugin",
+   "gratuit": false,
+   "usage": "Accord creux en modèle Jupe-6, filtre passe-haut et phaser.",
+   "sources": [
+    "https://www.attackmagazine.com/technique/synth-secrets/dub-techno-synth-chords/"
+   ]
+  },
+  {
+   "niches": [
+    "berlinArc"
+   ],
+   "nom": "AudioThing Outer Space",
+   "type": "effet",
+   "gratuit": false,
+   "usage": "Émulation d’écho à bande RE-201.",
+   "sources": [
+    "https://www.attackmagazine.com/technique/synth-secrets/dub-techno-synth-chords/"
+   ]
+  }
+ ],
+ "createurs": [
+  {
+   "niches": [
+    "acidTek",
+    "acid"
+   ],
+   "nom": "Robin Whittle",
+   "plateforme": "site",
+   "url": "https://www.firstpr.com.au/rwi/dfish/303-unique.html",
+   "apport": "Analyse des circuits qui rendent la 303 singulière, par l’auteur de la modification Devil Fish.",
+   "sources": [
+    "https://www.firstpr.com.au/rwi/dfish/303-unique.html"
+   ]
+  },
+  {
+   "niches": [
+    "acidTek"
+   ],
+   "nom": "soundwitches",
+   "plateforme": "autre",
+   "url": "https://note.com/soundwitches/n/n89be59fb9113?hl=en",
+   "apport": "Guide japonais avec tempos, plan de morceau et cinq écoutes.",
+   "sources": [
+    "https://note.com/soundwitches/n/n89be59fb9113?hl=en"
+   ]
+  },
+  {
+   "niches": [
+    "hardgroove"
+   ],
+   "nom": "Ben Sims",
+   "plateforme": "site",
+   "url": "https://fourfourmag.com/in-conversation-with-ben-sims-ill-be-representing-hardgroove-in-its-original-form/",
+   "apport": "Explique ce que recouvre le nom hardgroove et ce qu’il exclut.",
+   "sources": [
+    "https://fourfourmag.com/in-conversation-with-ben-sims-ill-be-representing-hardgroove-in-its-original-form/"
+   ]
+  },
+  {
+   "niches": [
+    "hardgroove"
+   ],
+   "nom": "Mark Broom",
+   "plateforme": "site",
+   "url": "https://15questions.net/interview/mark-broom-about-production-technology-and-creativity/",
+   "apport": "Décrit son flux de travail, de la 909 logicielle au séquenceur Snake.",
+   "sources": [
+    "https://15questions.net/interview/mark-broom-about-production-technology-and-creativity/"
+   ]
+  },
+  {
+   "niches": [
+    "hypnotic"
+   ],
+   "nom": "Studio Brootle",
+   "plateforme": "site",
+   "url": "https://www.studiobrootle.com/movement-in-techno-sequences/",
+   "apport": "Tutoriels Ableton sur le mouvement dans les séquences techno.",
+   "sources": [
+    "https://www.studiobrootle.com/movement-in-techno-sequences/"
+   ]
+  },
+  {
+   "niches": [
+    "hypnotic"
+   ],
+   "nom": "Myloops",
+   "plateforme": "site",
+   "url": "https://www.myloops.net/programming-hypnotic-techno-sequences",
+   "apport": "Recette chiffrée très complète, sans auteur nommé.",
+   "sources": [
+    "https://www.myloops.net/programming-hypnotic-techno-sequences"
+   ]
+  },
+  {
+   "niches": [
+    "hypnotic"
+   ],
+   "nom": "Michael L Penman (Mind Flux)",
+   "plateforme": "site",
+   "url": "https://www.mind-flux.com/news-1/2023/3/15/synth-hacker-rhythmic-techno-lead-lines-with-diva",
+   "apport": "Programmation de Diva pour lignes techno rythmiques.",
+   "sources": [
+    "https://www.mind-flux.com/news-1/2023/3/15/synth-hacker-rhythmic-techno-lead-lines-with-diva"
+   ]
+  },
+  {
+   "niches": [
+    "minimalTek"
+   ],
+   "nom": "Lars Huismann",
+   "plateforme": "site",
+   "url": "https://www.attackmagazine.com/?p=140051",
+   "apport": "Remplace la mélodie par des motifs de filtre.",
+   "sources": [
+    "https://www.attackmagazine.com/?p=140051"
+   ]
+  },
+  {
+   "niches": [
+    "berlinArc"
+   ],
+   "nom": "El Choop / Pizza Hotline (Harvey Jones)",
+   "plateforme": "site",
+   "url": "https://www.ableton.com/en/blog/designing-dub-chords-in-ableton-live-with-el-chooppizza-hotline/",
+   "apport": "Empilement de filtres, trois réverbérations et délai filtré.",
+   "sources": [
+    "https://www.ableton.com/en/blog/designing-dub-chords-in-ableton-live-with-el-chooppizza-hotline/"
+   ]
+  },
+  {
+   "niches": [
+    "berlinArc"
+   ],
+   "nom": "plragde",
+   "plateforme": "site",
+   "url": "https://cs.uwaterloo.ca/~plragde/flane/TM8C/Dub_techno_with_the_FM_Synth.html",
+   "apport": "Morceau de dub techno en FM construit piste par piste sur Dirtywave M8.",
+   "sources": [
+    "https://cs.uwaterloo.ca/~plragde/flane/TM8C/Dub_techno_with_the_FM_Synth.html"
+   ]
+  },
+  {
+   "niches": [
+    "deepTek"
+   ],
+   "nom": "Sara Simms",
+   "plateforme": "site",
+   "url": "https://www.musicradar.com/how-to/techno-ambience-atmosphere",
+   "apport": "Atmosphères tirées d’une réverbération gelée.",
+   "sources": [
+    "https://www.musicradar.com/how-to/techno-ambience-atmosphere"
+   ]
+  }
+ ]
+}
