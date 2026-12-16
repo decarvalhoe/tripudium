@@ -140,6 +140,8 @@ const { pathToFileURL } = require('node:url'),
       worker?.terminate();
       clearInterval(timer);
       marks = [];
+      // The picture may show the first bar up to 25 ms before the recorder notes it. Freeze after both.
+      codeTakes.tick();
       const samples = [];
       let secondTitle;
       const dur = 240 / live.P.bpm;
