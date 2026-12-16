@@ -200,7 +200,13 @@ async function main() {
     await p.waitForFunction(
       () => showRun.entries[1].external && showRun.flow.requests === 0 && !showRun.flow.remote
     );
-    assert.deepEqual(await p.evaluate(() => showRun.entries[1].recipe.hook), [0, 1, null, 4, 2, 2, 4, null]);
+    // A crowded proposal is brought back to a singable motif, here as in every other style.
+    const [written, expected, judged] = await p.evaluate(() => {
+      const r = showRun.entries[1].recipe, sent = [0, 1, null, 4, 2, 2, 4, null];
+      return [r.hook, songCraft.polish({ ...r, hook: sent }).hook, r.hook.filter(d => d !== null).length];
+    });
+    assert.deepEqual(written, expected);
+    assert.ok(judged >= 2 && judged < 6, 'the proposal keeps its silences');
     reply = 'wrong';
     await p.click('#lcEnable');
     await p.waitForFunction(() => showRun.flow.message.includes('hors cadre'));

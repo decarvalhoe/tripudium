@@ -7686,7 +7686,7 @@ body:has(#firstMix:not([hidden])) .tourTarget {
   <p>Une ligne qui commence par | continue la voix du dessus. Alt+Maj+F range le code, Ctrl+/ met une voix en commentaire, Alt+↑ ou ↓ la déplace, Tab complète un mot. Un clic sur une valeur ouvre son curseur.</p>
   <h3>Motifs</h3><dl><dt>x ~ x o</dt><dd>coup, silence, coup, coup doux</dd><dt>0 2 4 / a2 c3</dt><dd>degrés de la gamme, ou notes</dd><dt>[a b]</dt><dd>groupe dans un seul temps</dd><dt>[0,2,4]</dt><dd>accord</dd><dt>&lt;a b&gt;</dt><dd>un élément différent par mesure</dd><dt>x*4 &nbsp; x/2</dt><dd>accélérer, ralentir</dd><dt>x!3 &nbsp; x@3</dt><dd>répéter, allonger</dd><dt>x(3,8) &nbsp; x(3,8,2)</dt><dd>rythme euclidien, avec rotation. x(-3,8) joue ses silences, x(&lt;3 5&gt;,8) alterne</dd><dt>x? &nbsp; x?.2</dt><dd>absent une fois sur deux, ou une fois sur cinq</dd><dt>[a | b]</dt><dd>choix au hasard à chaque mesure</dd><dt>0..7</dt><dd>suite de degrés</dd><dt>a _ b</dt><dd>prolonger la note précédente</dd><dt>{a b c}%4</dt><dd>boucle de 3 pas jouée sur une grille de 4</dd><dt>Am7 F^7</dt><dd>accord nommé, en majuscule. La basse joue la fondamentale</dd></dl>
 <h3>Set live</h3><p>Choisis un parcours, le nombre de titres et leur durée. Lancer le set compose puis mixe les deux platines. En lecture, Prendre le relais utilise le tempo de A. La touche M, Manuel, BEAT SYNC sur la FLX4 ou un mouvement de tranche fige les phrases au mix actuel. Maj + M ou Shift + BEAT SYNC rend le mix à l’agent. Il poursuit le titre dominant à la prochaine phrase puis prépare le suivant. Le casque et le master restent libres. Aucun appel réseau sans demande explicite dans Agent.</p><h3>Studio audio</h3><p>Les deux platines de Mix live sont synchronisées. Studio ouvre les réglages audio. B suit le tempo de A. Charge B puis déplace le fondu vers la droite. Choisis Pan, Coupe-bas, Écho ou Réverb. pour les potentiomètres d’une banque. Clique sur un nom pour ouvrir la tranche. Les réglages fins se font en glissant avec Maj. Double-clique pour réinitialiser un réglage. Dans Composer, choisis un exemple puis écoute une section de huit mesures à l’arrêt. Les cadenas gardent des parties lors du prochain tirage. Tu peux modifier les accords et les degrés du motif. L’évolution automatique développe 64, 128 ou 256 mesures. Les exports WAV et MIDI commencent à l’intro. Manuel fige le morceau en cours.</p><h3>Voix</h3><p>kick snare clap hat open rim tom cow riser conga acid bass lead fm stab pad keys pluck tine wood prism dub haze vowel chank satin oxide wire mutehorn throat chime felt reed brass ping reel aerial cipher zap clav. Ajoute un chiffre pour doubler une voix, comme fm2.</p>
-<h3>Réglages</h3><dl><dt>gain pan cut reso dist delay room decay hpf oct tune width attack punch</dt><dd>un nombre, un balayage 300..2000/8 (sur 8 mesures), rand, ou un motif "&lt;400 900&gt;". Ajoute :up, :down, :tri, :sq, :walk ou :rand pour changer la forme du balayage</dd><dt>bass psy .9 &nbsp; bass rumble .7</dt><dd>basse psytrance en notes courtes, ou traîne grave entre les kicks</dd><dt>lead hoover .8 &nbsp; fm squelch .8</dt><dd>hoover à chute de hauteur, ou balayage résonant alterné</dd><dt>pad hold 1 &nbsp; pluck hold .4</dt><dd>tenir la note aussi longtemps qu’elle est écrite, au niveau choisi. Nappes, cordes, voix, leads et basses tiennent d’elles-mêmes une note longue sans decay. hold 0 rend l’extinction naturelle</dd><dt>acid bend 5</dt><dd>glisser depuis cinq demi-tons au-dessus. Accepte un motif pas à pas</dd><dt>cross .4 &nbsp; bloom .5 &nbsp; inhale .6</dt><dd>écho croisé 3/16 et 5/16, pièce qui s’ouvre après la note, réverbération inversée qui s’arrête sur l’attaque</dd><dt>pli .4</dt><dd>onde repliée, harmoniques impaires</dd><dt>chop 8 &nbsp; fit 1</dt><dd>sample chargé : jouer sa tranche 0 à 7 selon le numéro écrit, et le caler sur une mesure</dd><dt>fast 2, slow 2, late .25</dt><dd>temps de la ligne</dd><dt>chance .7</dt><dd>probabilité de chaque note</dd></dl>
+<h3>Réglages</h3><dl><dt>gain pan cut reso dist delay room decay hpf oct tune width attack punch</dt><dd>un nombre, un balayage 300..2000/8 (sur 8 mesures), rand, ou un motif "&lt;400 900&gt;". Ajoute :up, :down, :tri, :sq, :walk ou :rand pour changer la forme du balayage</dd><dt>bass psy .9 &nbsp; bass rumble .7</dt><dd>basse psytrance en notes courtes, ou traîne grave entre les kicks</dd><dt>lead hoover .8 &nbsp; fm squelch .8</dt><dd>hoover à chute de hauteur, ou balayage résonant alterné</dd><dt>pad hold 1 &nbsp; pluck hold .4</dt><dd>tenir la note aussi longtemps qu’elle est écrite, au niveau choisi. Nappes, cordes, voix, leads et basses tiennent d’elles-mêmes une note longue sans decay. hold 0 rend l’extinction naturelle</dd><dt>haze alive .8</dt><dd>mouvement propre d’une note tenue, de 0 à 1 : justesse, timbre, volume et place dérivent lentement. 0.6 par défaut, 0 l’immobilise. cut, gain et pan continuent de suivre la partition</dd><dt>acid bend 5</dt><dd>glisser depuis cinq demi-tons au-dessus. Accepte un motif pas à pas</dd><dt>cross .4 &nbsp; bloom .5 &nbsp; inhale .6</dt><dd>écho croisé 3/16 et 5/16, pièce qui s’ouvre après la note, réverbération inversée qui s’arrête sur l’attaque</dd><dt>pli .4</dt><dd>onde repliée, harmoniques impaires</dd><dt>chop 8 &nbsp; fit 1</dt><dd>sample chargé : jouer sa tranche 0 à 7 selon le numéro écrit, et le caler sur une mesure</dd><dt>fast 2, slow 2, late .25</dt><dd>temps de la ligne</dd><dt>chance .7</dt><dd>probabilité de chaque note</dd></dl>
 <h3>Transformations</h3><p>Elles s’appliquent dans l’ordre écrit. Les effets possibles sont rev, fast, ply, mute, roll, stut, half, shift, up, down, thin et lock.</p><dl><dt>every 4 rev</dt><dd>un effet toutes les quatre mesures</dd><dt>chunk 4 ply</dt><dd>un effet sur un quart de la mesure, qui avance à chaque mesure</dd><dt>sometimes ply</dt><dd>au hasard. often et rarely sont plus ou moins fréquents</dd><dt>jux rev</dt><dd>original à gauche, transformé à droite</dd><dt>off 1/8 2 .6</dt><dd>copie décalée d’une croche, deux degrés plus haut, à 60 %</dd><dt>echo 3 1/8 .6</dt><dd>trois répétitions qui s’éteignent</dd><dt>preecho 3 3/16 .6</dt><dd>trois répétitions avant la note, de plus en plus fortes</dd><dt>every 8 lock</dt><dd>sillon fermé : la mesure se bloque sur une boucle de plus en plus courte</dd><dt>hocket 1/2</dt><dd>garder une attaque sur deux, l’autre part va sur une autre voix avec hocket 2/2</dd><dt>iter 4</dt><dd>décaler le départ d’un quart à chaque mesure</dd><dt>struct "x(5,8)"</dt><dd>donner ce rythme aux notes du motif</dd><dt>walk 0..7 &nbsp; alea 0..7</dt><dd>remplacer les notes par une ligne sinueuse, ou par des degrés au hasard</dd><dt>loop 4 12</dt><dd>répéter quatre mesures à partir de la treizième, hasard compris</dd><dt>seed 3</dt><dd>un autre tirage, toujours reproductible</dd></dl>
 <h3>Harmonie et forme</h3><dl><dt>chords "&lt;0 5 2 6&gt;"</dt><dd>progression commune, en degrés ou en accords nommés. Une ligne à part</dd><dt>follow</dt><dd>suivre la progression. x joue l’accord, 0 1 2 ses notes</dd><dt>arp updown 16</dt><dd>arpéger par doubles croches. up, down, alea, ou des rangs "0 2 1 3"</dd><dt>strum .4</dt><dd>égrener l’accord</dd><dt>add "&lt;0 2&gt;"</dt><dd>transposer le motif en degrés</dd><dt>form "&lt;A!8 B!8&gt;"</dt><dd>sections du morceau. Une ligne à part</dd><dt>in AB</dt><dd>jouer seulement dans ces sections</dd><dt>mask "&lt;x!7 ~&gt;"</dt><dd>couper la voix une mesure sur huit</dd></dl>
 <h3>Global</h3><dl><dt>bpm 134</dt><dd>tempo, de 40 à 240</dd><dt>scale a phrygian</dt><dd>minor, major, dorian, phrygian, harmonic, penta, lydian, mixolydian, locrian, melodic, hijaz, pentamaj, blues, hirajoshi, tons, chroma</dd><dt>seed 12</dt><dd>changer tous les tirages au hasard du morceau</dd><dt>swing .3 &nbsp; duck .7</dt><dd>swing, et creux des synthés sous le kick</dd><dt>feel .15</dt><dd>jeu humain commun à toutes les voix</dd><dt>texte glitch .6</dt><dd>le code dans l’image : net, neon, onde, glitch, pluie, tunnel, miroir, zoom ou pochoir. Intensité fixe ou balayée, 0..1/8:up</dd><dt>visu "&lt;tunnel!8 code!8&gt;" rouge</dt><dd>une image par mesure. texte accepte aussi un motif</dd><dt>visu tunnel rouge</dt><dd>flux, orbite, tunnel, kaleido, ondes, moire, damier, code ou noir. Palettes disponibles en lime, bleu, rose, rouge, jaune, blanc, ambre et glacier</dd></dl>
@@ -10188,8 +10188,17 @@ function playCraft(id, { x, t, amp, osc, noi, mix, fil, o, dur, hz, V, e, pos, R
           breath.connect(fil('bandpass', Math.min(9000, hz * ratio * (side > 0 ? 1.004 : 1)), Q)).connect(gainNode(x, level)).connect(pan);
         pan.connect(mix);
       }
+      if (span > 1.2) {
+        // Held, the wind needs a body: the note itself, hollow, coming and going under the air.
+        const k = living.seedOf(V, hz), s0 = pos * ((240 / P.bpm));
+        for (const [ratio, level] of [[1, 0.36], [2, 0.13], [3, 0.07]]) {
+          const tone = gainNode(x, 0);
+          living.draw(tone.gain, t, span, at => level * (0.62 + 0.38 * living.wave(s0 + at, k + 13 * ratio)), 0.5);
+          osc('sine', hz * ratio, ratio * 2 - 3).connect(tone).connect(mix);
+        }
+      }
       amp.setValueAtTime(0, t);
-      amp.linearRampToValueAtTime(0.3, t + Math.min(span * 0.4, o.attack ?? 0.35));
+      amp.linearRampToValueAtTime(0.3, t + Math.min(span * 0.4, o.attack ?? (span > 2 ? 1.1 : 0.35)));
       amp.setValueAtTime(0.3, t + span * 0.7);
       amp.linearRampToValueAtTime(0, t + span + 0.2);
       return span + 0.2;
@@ -11211,7 +11220,7 @@ const orchestration = (() => {
   return { design, assign, rank, select, override };
 })();
 const NUM =
-    'gain pan cut reso dist delay room decay hpf oct tune width attack punch feel color swell gate pocket organ pick phase slice upright sub bend rate shell beads logdrum caja rasp bajo coro rewind brush boom motor snap thumb psy rumble hoover squelch chop fit dip sway vary crush pickup dubsend shuttle sweep undertow cross bloom inhale pli hold'.split(
+    'gain pan cut reso dist delay room decay hpf oct tune width attack punch feel color swell gate pocket organ pick phase slice upright sub bend rate shell beads logdrum caja rasp bajo coro rewind brush boom motor snap thumb psy rumble hoover squelch chop fit dip sway vary crush pickup dubsend shuttle sweep undertow cross bloom inhale pli hold alive'.split(
       ' '
     ),
   LIM = {
@@ -11275,6 +11284,7 @@ const NUM =
     inhale: [0, 1],
     pli: [0, 1],
     hold: [0, 1],
+    alive: [0, 1],
     texte: [0, 1]
   };
 const SC = {
@@ -11751,7 +11761,7 @@ const shortNumber = t =>
   /^-?\d*\.?\d+$/.test(t) ? t.replace(/^(-?)0+(?=\.\d)/, '$1').replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '') || '0' : t;
 // Sound first, then space. Transformations stay in the order they were written.
 const SETTINGS =
-  'sound gain psy rumble hoover squelch hold decay attack gate punch tune oct bend color vary width cut reso pli dist crush hpf swell dip room delay pan feel pocket sway pickup dubsend shuttle sweep undertow cross bloom inhale'.split(' ');
+  'sound gain psy rumble hoover squelch hold alive decay attack gate punch tune oct bend color vary width cut reso pli dist crush hpf swell dip room delay pan feel pocket sway pickup dubsend shuttle sweep undertow cross bloom inhale'.split(' ');
 const ARITY = { hocket: 1, every: 2, chunk: 2, sometimes: 1, often: 1, rarely: 1, jux: 1, iter: 1, struct: 1, walk: 1, alea: 1, seed: 1, in: 1, mask: 1, add: 1, strum: 1, fast: 1, slow: 1, late: 1, chance: 1 };
 function settings(tk) {
   const sound = [],
@@ -13834,6 +13844,60 @@ function reelTake(x) {
 // Held notes. Most instruments here are written as strokes: their own length ends them long
 // before a two or four bar note does. This one body carries a written length for all of them.
 // Each family keeps its spectrum, its breath, its register and its way of starting.
+// What keeps a long note from standing still. Every movement is read from the clock and the
+// voice, so two renders agree and a tied chord goes on where the last one was.
+const living = (() => {
+  const TAU = 6.2831853;
+  // Two slow waves that never meet: between six and thirty seconds, from -1 to 1.
+  const wave = (s, k) => {
+    const f = Math.abs(Math.sin(k * 12.9898) * 43.7585) % 1;
+    return (Math.sin(TAU * (s * (0.034 + 0.03 * f) + f)) + 0.6 * Math.sin(TAU * (s * (0.091 + 0.06 * f) + 3.7 * f))) / 1.6;
+  };
+  const seedOf = (V, hz) => ((V.seed ?? 0) % 97) + Math.round(12 * Math.log2(hz / 16)) * 1.37;
+  const amount = o => o.alive ?? 0.6;
+  // Draw a curve of time on a parameter, from t to t + len.
+  function draw(param, t, len, f, pace = 0.35) {
+    const n = clamp(Math.ceil(len / pace), 2, 120);
+    param.setValueAtTime(f(0), t);
+    for (let i = 1; i <= n; i++) param.linearRampToValueAtTime(f((len * i) / n), t + (len * i) / n);
+  }
+  // A setting is read once for a short note. A held one follows the score while it sounds.
+  function follow(V, key, o, pos, bar, dur) {
+    const read = V.p[key], first = o[key];
+    if (!read || first == null) return () => first;
+    return at => {
+      const v = read(pos + Math.min(at, dur * 0.98) / bar);
+      return Number.isFinite(v) ? v : first;
+    };
+  }
+  const long = (V, o, e, dur, end) => SY.includes(V.kind) && V.kind !== 'bass' && !e.breath && !e.shuttle && !e.pickup && Math.min(dur, end) >= 1.2;
+  // The last stage of a long note: level, light and place move, and a slow ensemble blurs the edges.
+  function stage(x, last, g, pn, { t, end, dur, V, o, hz, pos, bar, g0, own, osc, fil }) {
+    const a = amount(o), s0 = pos * bar, k = seedOf(V, hz);
+    const gain = follow(V, 'gain', o, pos, bar, dur), g1 = g.gain.value, base = Math.max(0.01, o.gain ?? 1);
+    draw(g.gain, t, end, at => g1 * ((gain(at) ?? base) / base) * 10 ** ((a * 3.4 * wave(s0 + at, k)) / 20));
+    const pan = follow(V, 'pan', o, pos, bar, dur), home = pn.pan.value, shift = o.pan ?? 0;
+    draw(pn.pan, t, end, at => clamp(home + (pan(at) ?? shift) - shift + a * 0.2 * wave(s0 + at, k + 5), -1, 1), 0.5);
+    if (!own) {
+      // These instruments fix their own filter at the attack: the score's movement happens here.
+      const cut = follow(V, 'cut', o, pos, bar, dur), lp = fil('lowpass', 3000, 0.3);
+      draw(lp.frequency, t, end, at => clamp(1.7 * (cut(at) ?? 2600) * 2 ** (a * 0.75 * wave(s0 + at, k + 9)), 180, x.sampleRate * 0.42));
+      last = last.connect(lp);
+    }
+    if (!a) return last;
+    const out = gainNode(x, 1);
+    last.connect(gainNode(x, 1 - 0.22 * a)).connect(out);
+    for (const side of [-1, 1]) {
+      const wait = x.createDelay(0.05), place = x.createStereoPanner(), deep = gainNode(x, 0.0021);
+      wait.delayTime.value = side < 0 ? 0.0117 : 0.0163;
+      osc('sine', side < 0 ? 0.13 + (k % 5) * 0.011 : 0.19 + (k % 7) * 0.009).connect(deep).connect(wait.delayTime);
+      place.pan.value = side * clamp(0.4 + 0.5 * (o.width ?? 0.6), 0, 0.9);
+      last.connect(wait).connect(gainNode(x, 0.42 * a)).connect(place).connect(out);
+    }
+    return out;
+  }
+  return { wave, seedOf, amount, draw, follow, long, stage };
+})();
 const heldVoice = (() => {
   const saw = (n, slope) => Array.from({ length: n }, (_, i) => +(1 / (i + 1) ** slope).toFixed(4));
   const odd = (n, slope, even = 0.04) => saw(n, slope).map((v, i) => (i % 2 ? v * even : v));
@@ -13904,19 +13968,18 @@ const heldVoice = (() => {
     const velocity = clamp(e.velocity ?? 1, 0.3, 1.28);
     const long = clamp(len / 4, 0.25, 1);
     // A long chord needs a longer door than a lead note. The release overlaps the next attack.
-    const a = Math.min(o.attack ?? b.shape[0] * (low ? 1 : long * 1.6), len * 0.45);
+    // Nobody enters a long chord at the same instant: each note takes its own time.
+    const late = low || len < 2.4 ? 1 : 1.1 + 1.5 * (Math.abs(Math.sin(hz * 1.731)) % 1);
+    const a = Math.min(o.attack ?? b.shape[0] * (low ? 1 : long * 1.6 * late), len * 0.45);
     const r = clamp(o.decay ?? b.shape[1] * (low ? 1 : long * 1.3), 0.02, 4);
     const ceiling = x.sampleRate * 0.42;
     const open = clamp((o.cut ?? clamp(hz * b.open * tint, low ? 260 : 900, 5200)) * (0.75 + 0.25 * velocity), 60, ceiling);
     const lp = fil('lowpass', open, o.reso ?? 0.4);
-    // The filter breathes on its own clock: about eleven to forty seconds, never the bar.
-    const seed = (V.seed ?? 0) % 97, tide = t0 => Math.sin(6.2831853 * t0 * (0.027 + seed * 0.0006) + seed);
-    lp.frequency.setValueAtTime(clamp(open * (low ? 1.5 : 0.62 + 0.1 * tide(pos * bar)), 60, ceiling), t);
-    const steps = Math.max(2, Math.ceil(len / 1.5));
-    for (let i = 1; i <= steps; i++) {
-      const at = (len * i) / steps;
-      lp.frequency.exponentialRampToValueAtTime(clamp(open * (1 + (low ? 0.06 : 0.24) * tide(pos * bar + at)), 60, ceiling), t + at);
-    }
+    // The filter follows the score while the note lasts, and breathes on its own clock.
+    const alive = low ? 0.15 : living.amount(o), key = living.seedOf(V, hz), s0 = pos * bar;
+    const cut = living.follow(V, 'cut', o, pos, bar, dur), from0 = o.cut ?? 1;
+    living.draw(lp.frequency, t, len + r, at => clamp(open * ((cut(at) ?? from0) / from0) * 2 ** (alive * 0.9 * living.wave(s0 + at, key)) *
+      (low ? 1 + 0.5 * Math.exp(-at * 6) : 1 - 0.36 * Math.exp((-3 * at) / Math.max(a, 0.02))), 60, ceiling));
     const bus = gainNode(x, 1), width = low ? 0 : (o.width ?? 0.6);
     const voices = b.voices;
     voices.forEach((cents, i) => {
@@ -13931,9 +13994,16 @@ const heldVoice = (() => {
         const depth = gainNode(x, 0);
         depth.gain.setValueAtTime(0, t + Math.min(0.35, len * 0.3));
         depth.gain.linearRampToValueAtTime(b.vibrato, t + Math.min(1.4, len * 0.8));
-        osc('sine', 4.6 + (seed % 7) * 0.13).connect(depth).connect(s.detune);
+        osc('sine', 4.6 + (Math.abs(key) % 7) * 0.13).connect(depth).connect(s.detune);
       }
       const g = gainNode(x, 1 / Math.sqrt(voices.length));
+      if (!low && len > 1.2) {
+        // Each player leans in and out, and is never quite in tune for long.
+        const part = g.gain.value;
+        living.draw(g.gain, t, len + r, at => part * (1 + 0.55 * alive * living.wave(s0 + at, key + 17 * (i + 1))), 0.5);
+        const cents0 = s.detune.value;
+        living.draw(s.detune, t, len + r, at => cents0 + 6 * alive * living.wave(s0 + at, key + 31 * (i + 1)), 0.5);
+      }
       if (width && voices.length > 1) {
         const pan = x.createStereoPanner();
         pan.pan.value = clamp(((2 * i) / (voices.length - 1) - 1) * width, -1, 1);
@@ -13941,7 +14011,18 @@ const heldVoice = (() => {
       } else s.connect(g).connect(bus);
     });
     if (low) osc('sine', hz * (hz < 37 ? 2 : 1)).connect(gainNode(x, 4 * 0.2 * (TRIM[id] ?? TRIM[V.kind] ?? 1))).connect(mix);
-    if (b.air) noi().connect(fil('bandpass', clamp(hz * 3, 300, 5200), 1.1)).connect(gainNode(x, b.air * 6)).connect(bus);
+    if (b.air) {
+      const air = gainNode(x, b.air * 6);
+      if (len > 1.2) living.draw(air.gain, t, len + r, at => b.air * 6 * (1 + 0.7 * alive * living.wave(s0 + at, key + 53)), 0.5);
+      noi().connect(fil('bandpass', clamp(hz * 3, 300, 5200), 1.1)).connect(air).connect(bus);
+    }
+    // Two harmonics come forward in turn and leave again, like a bow or a hand on the stops.
+    if (!low && len > 2 && alive) for (const [ratio, level] of [[2, 0.2], [3, 0.14]]) {
+      if (hz * ratio > 4200) continue;
+      const bloom = gainNode(x, 0);
+      living.draw(bloom.gain, t, len + r, at => level * alive * Math.max(0, living.wave(s0 + at, key + 71 * ratio)) ** 1.4, 0.4);
+      osc('sine', hz * ratio, ratio).connect(bloom).connect(bus);
+    }
     let tail = bus;
     for (const [f, boost] of b.formants ?? []) {
       const peak = fil('peaking', f, 3.2);
@@ -15677,6 +15758,7 @@ function hit(R, P, V, e, t, bar, pos, track) {
   } else pn.pan.value = place;
   let last = out.connect(g);
   if (body) body.connect(g);
+  if (living.long(V, o, e, dur, end)) last = living.stage(x, last, g, pn, { t, end, dur, V, o, hz, pos, bar, own: held > 0, osc, fil });
   if (o.crush) {
     // After the envelope, like an old sampler: the tail falls onto fewer and fewer steps.
     const w = x.createWaveShaper();
@@ -24798,6 +24880,8 @@ const songCraft = (() => {
   };
   const families = new Map(Object.entries(book).flatMap(([k, ids]) => ids.split(' ').map(id => [id, k])));
   const manner = style => families.get(style) ?? 'riff';
+  // A București title writes for its signature: an arpeggio runs, a phrase answers, the rest loops.
+  const bearing = r => (r.style === 'roDub' && Number.isInteger(r.seed) && { arpege: 'run', phrase: 'call' }[roCraft.identity(r.seed).sign]) || manner(r.style);
   // Attacks on the eight eighths of the motif, pitches wanted, span in semitones, share of steps.
   const habits = {
     loop: { cells: '036 035 146 025 136 37 026 057 14 047 236 0367 135 257 016 046', pitches: [2, 3], span: [2, 8], steps: 0.5, change: 0.35 },
@@ -24864,14 +24948,15 @@ const songCraft = (() => {
     return { score, faults, unique, span };
   }
   // Two hundred candidates, one motif. The draw only breaks ties between good ones.
-  function hook(r, offset = 0) {
-    const kind = manner(r.style), h = habits[kind], scale = SC[r.mode], S = scale.length;
+  // "rhythm" keeps the attacks a study has already placed and only chooses the notes.
+  function hook(r, offset = 0, rhythm = null) {
+    const kind = bearing(r), h = habits[kind], scale = SC[r.mode], S = scale.length;
     const roll = streamFor(r, 3, (niches[r.style] ? nicheSalt(r.style) : 0) + 1900 + offset);
     const own = niches[r.style]?.hook, tint = tintOf(r.mode);
     const homes = (own?.from ?? (r.style === 'acid' ? [0, 0, S] : [0, 2, 4, 4])).map(d => (S === 5 ? Math.round(d * 5 / 7) : d));
     const steps = [...(own?.moves ?? [2, -2, 3, 4]), 1, -1, 1, -1, ...(kind === 'loop' ? [0, 0, 0] : [0])];
     const line = orchestration.design(r.style, r.seed)?.band?.line ?? null;
-    const cells = h.cells.split(' ');
+    const cells = rhythm ? [rhythm] : h.cells.split(' ');
     let best = null;
     for (let i = 0; i < 160; i++) {
       const places = [...rollOf(roll, cells)].map(Number), home = rollOf(roll, homes);
@@ -24890,9 +24975,10 @@ const songCraft = (() => {
       places.forEach((t, j) => (out[t] = row[j]));
       const verdict = judge(out, { scale, mode: r.mode, kind, line }), score = verdict.score + roll(1000) / 450;
       // One pitch is a drum, and nobody follows a scatter: neither wins on luck.
-      if (verdict.unique < 2 || verdict.unique > h.pitches[1] + 1 || verdict.score < -1) continue;
+      if (verdict.unique < 2 || verdict.unique > h.pitches[1] + 1 || verdict.score < (rhythm ? -3 : -1)) continue;
       if (!best || score > best.score) best = { score, out };
     }
+    if (!best && rhythm) return Array.from({ length: 8 }, (_, i) => (rhythm.includes(String(i)) ? (rhythm.indexOf(String(i)) % 2 ? (S === 5 ? 1 : 2) : 0) : null));
     return best?.out ?? [0, null, null, S === 5 ? 1 : 2, null, null, 0, null];
   }
   // Four harmonies, two bars each. Lists a player would recognise, never four drawn degrees.
@@ -25055,11 +25141,12 @@ const songCraft = (() => {
   function bed(r, kind, low, count = 3, floor = null) {
     const scale = SC[r.mode], S = scale.length, base = (REGISTER[kind] || 48) + pc(r.root);
     const pitch = d => base + scalePitch(scale, d), roll = streamFor(r, 2, 6100);
+    const pure = r.style === 'peakTek';
     const fixed = niches[r.style] ? !niches[r.style].bass.follow : false;
     const still = r.chords.every(c => c === r.chords[0]);
-    const rub = (a, b) => [1, 11].includes(mod(a - b, 12)), need = Math.min(count, 4);
+    const rub = (a, b) => [1, 11].includes(mod(a - b, 12)), need = Math.min(count, pure ? 2 : 4);
     const layers = r.chords.map((c, i) => {
-      const colours = S === 5 ? [0, 1, 2, 3, 4] : [0, 2, 4, 6, 1];
+      const colours = pure ? [0, 2, 4] : S === 5 ? [0, 1, 2, 3, 4] : [0, 2, 4, 6, 1];
       const keys = [];
       for (let d = register(scale, 0, low - base - 12); pitch(d) <= low + 21; d++) {
         const k = colours.indexOf(mod(d - c, S));
@@ -25108,10 +25195,12 @@ const songCraft = (() => {
       const order = [need - 1, Math.max(0, need - 2)];
       for (const v of order) {
         const d = rows[v][0], others = rows.filter((_, j) => j !== v).map(row => pitch(row[0]));
-        const next = [1, -1].map(k => d + k).find(x => Math.abs(pitch(x) - pitch(d)) <= 2 &&
+        // A peak-time chord stays a plain triad: its voice moves to the next note of the chord.
+        const next = pure ? [-2, 2, 3, -3].map(k => d + k).find(x => [0, 2, 4].includes(mod(x - r.chords[2], S)) && others.every(n => Math.abs(pitch(x) - n) > 2))
+          : [1, -1].map(k => d + k).find(x => Math.abs(pitch(x) - pitch(d)) <= 2 &&
           others.every(n => !rub(pitch(x), n) && Math.abs(pitch(x) - n) > 2) && !(fixed && rub(pitch(x), base)));
         if (next == null) continue;
-        for (const i of roll(2) ? [4, 5] : [4, 5, 6]) rows[v][i] = next;
+        for (const i of pure || roll(2) ? [4, 5] : [4, 5, 6]) rows[v][i] = next;
         break;
       }
     }
@@ -25120,7 +25209,10 @@ const songCraft = (() => {
   }
   // A voice stays at most eight bars. "on" silences bars, "cut" lists the bars where all speak again.
   function spellBed(rows, on = Array(8).fill(true), cut = []) {
-    const lines = rows.map(row => {
+    const all = on;
+    const lines = rows.map((row, i) => {
+      // After a silence the top voice joins a bar late: a bed grows, it is not switched on.
+      const on = all.map((v, b) => v && !(i && i === rows.length - 1 && !all[(b + 7) % 8] && all[(b + 1) % 8] && all[(b + 2) % 8]));
       const out = [];
       for (let b = 0; b < 8; b++) {
         const v = on[b] ? row[b] : '~', z = out.at(-1);
@@ -25210,7 +25302,8 @@ const songCraft = (() => {
   // and the tuning come from here, for every style and every deck.
   const sustained = new Set(['pad', 'haze', 'satin', 'reel', 'oxide', 'aerial', 'dub']);
   const voiceOf = style => artDirection.portraits[style]?.voice ?? grooves[style]?.lead;
-  const open = new Set(['peakTek', 'roDub']);
+  // These two place the motif themselves, by signature. Everything else applies to them too.
+  const placed = new Set(['peakTek', 'roDub']);
   const plainBars = '"<(\\[[^"<>{}]*\\] ?){8}>"';
   function finish(r, code, section = 1) {
     const rows = code.split('\n');
@@ -25223,17 +25316,23 @@ const songCraft = (() => {
       heard.delete(v.name);
     };
     const simple = v => new RegExp('^' + v.name + ' ' + plainBars).test(rows[v.line]);
-    if (!open.has(r.style)) for (const v of P.v) if (v.kind === 'tom') {
+    for (const v of P.v) if (v.kind === 'tom') {
       const row = rows[v.line], tuning = skins(r);
       rows[v.line] = / tune (?:"[^"]*"|\S+)/.test(row) ? row.replace(/ tune (?:"[^"]*"|\S+)/, () => ' tune ' + tuning) : row + ' tune ' + tuning;
     }
-    const theme = voiceOf(r.style), lead = !open.has(r.style) && P.v.find(v => v.kind === theme);
+    const theme = voiceOf(r.style), voice = P.v.find(v => v.kind === theme) ?? (r.style === 'peakTek' ? P.v[5] : null), lead = !placed.has(r.style) && voice;
+    // Peak time shows one thing at a time: its chord never sounds under the signal.
+    const alone = r.style === 'peakTek', chordal = v => sustained.has(v.kind) || (alone && v.kind === 'stab');
+    const speaks = Array.from({ length: 8 }, (_, b) => Boolean(voice) && read(voice).some(e => e.b === b));
     // Beds first: the tune listens to them.
     for (const v of P.v) {
-      if (v === lead || !sustained.has(v.kind) || !simple(v) || open.has(r.style) || / (?:arp|follow|every|slow) /.test(rows[v.line])) continue;
+      if (v === voice || !chordal(v) || !simple(v) || / (?:arp|follow|every|slow) /.test(rows[v.line])) continue;
       const list = read(v);
       if (!list.length || list.reduce((s, e) => s + e.d, 0) / list.length < 0.7) continue;
       const on = Array.from({ length: 8 }, (_, b) => list.some(e => e.b === b || (e.t < b && e.end > b + 0.01)));
+      // A bed does not blink: one empty bar between two sounding ones is filled.
+      const holes = on.map((v, b) => !v && b > 0 && b < 7 && on[b - 1] && on[b + 1] && !(alone && speaks[b]));
+      holes.forEach((v, b) => v && (on[b] = true));
       const bars = new Map();
       for (const e of list) bars.set(e.t, (bars.get(e.t) ?? 0) + 1);
       const low = clamp(Math.min(...list.map(e => e.n)), 46, 62), rowsOf = bed(r, v.kind, low, Math.max(...bars.values()) < 2 ? 2 : clamp(Math.max(...bars.values()) + 1, 3, 4));
@@ -25241,10 +25340,10 @@ const songCraft = (() => {
       write(v, spellBed(rowsOf, on, / swell /.test(rows[v.line]) ? [3, 4, 5, 6, 7] : []), ' slow 8');
       // The bed holds by its own length. A stroke's decay would end it early.
       rows[v.line] = rows[v.line].replace(/ decay (?:"[^"]*"|\S+)/, '');
+      if (alone) rows[v.line] = rows[v.line].replace(/ attack \S+/, '');
       // The tape and the oxide decay on their own: here they are asked to stay.
       if (['reel', 'oxide'].includes(v.kind)) rows[v.line] += ' hold .8';
-      // Four tied voices weigh more than a chord struck once a bar. Give back what they gained.
-      if (v.kind === 'pad') rows[v.line] = rows[v.line].replace(/ gain (\d*\.?\d+)(?= |$)/, (_, g) => ' gain ' + +(g * 0.58).toFixed(3));
+      settle(rows, v, on, speaks, holes.filter(Boolean).length);
       heard.set(v.name, rowsOf.flatMap(row => row.flatMap((d, b) => (on[b] ? [{ b, t: b, end: b + 1, n: (REGISTER[v.kind] || 48) + P.root + scalePitch(P.scale, d) }] : []))));
     }
     if (lead && simple(lead) && !/ (?:walk|arp|follow) /.test(rows[lead.line])) {
@@ -25262,10 +25361,28 @@ const songCraft = (() => {
         if (spec?.type === 'sequence') text = tune.map(bar => weave(r, bar));
         else text = tune;
         write(lead, '<' + text.map(spell).join(' ') + '>');
+        // The score and the live set agree on how loud the tune is.
+        const wanted = artDirection.portraits[r.style]?.gain, said = rows[lead.line].match(/ gain (?:"<([\d. ]+)>"|(\d*\.?\d+))(?= |$)/);
+        if (wanted && said) {
+          const list = (said[1] ?? said[2]).split(' ').map(Number), ratio = (1.1 * wanted) / (list.reduce((x, y) => x + y, 0) / list.length);
+          if (ratio < 1) rows[lead.line] = rows[lead.line].replace(said[0], () => ' gain ' + (said[1] ? '"<' + list.map(g => (g * ratio).toFixed(2)).join(' ') + '>"' : +(list[0] * ratio).toFixed(3)));
+        }
         if (/ bend "</.test(rows[lead.line])) rows[lead.line] = rows[lead.line].replace(/ bend "[^"]*"/, () => ' bend ' + glides(r, text));
       }
     }
     return rows.join('\n');
+  }
+  // Sit the bed behind the rest. Four tied voices weigh more than a chord struck once a bar: give
+  // back what they gained, step back a little where the tune speaks, and bend under the kick.
+  function settle(rows, v, on, speaks, filled) {
+    const share = (v.kind === 'pad' ? 0.5 : v.kind === 'haze' ? 0.62 : 0.85) * (/ sound wind /.test(rows[v.line]) ? 0.75 : 1) * (filled > 1 ? 0.8 : 1);
+    let row = rows[v.line];
+    row = row.replace(/ gain (\d*\.?\d+)(?= |$)/, (_, g) => {
+      const at = b => +(g * share * (speaks[b] ? 0.8 : 1)).toFixed(3);
+      return ' gain ' + (speaks.some(Boolean) && !speaks.every(Boolean) ? '"<' + speaks.map((_, b) => at(b)).join(' ') + '>"' : at(0));
+    });
+    if (!/ dip /.test(row) && rows.some(line => /^kick /.test(line))) row += ' dip .35';
+    rows[v.line] = row;
   }
   // Two drums, the tonic and its fifth, in the low octave. The figure is two bars long and stays.
   function skins(r) {
@@ -25306,7 +25423,7 @@ const songCraft = (() => {
     'N’écris ni gamme montante ni degrés au hasard. Le moteur répète, répond et conclut le motif sur huit mesures : donne une idée courte, pas un solo. ';
   // Returns the proposal, or the nearest version of it that can be sung.
   function repair(r) {
-    const scale = SC[r.mode], kind = manner(r.style), opts = { scale, mode: r.mode, kind };
+    const scale = SC[r.mode], kind = bearing(r), opts = { scale, mode: r.mode, kind };
     const start = judge(r.hook, opts);
     if (start.score >= -1.2) return { hook: r.hook, faults: [], changed: false };
     let best = { hook: r.hook.slice(), score: start.score };
@@ -25333,10 +25450,10 @@ const songCraft = (() => {
   // A model's recipe or set plan. Hooks written by hand in the editor never come through here.
   function polish(item) {
     if (item.tracks) return { ...item, tracks: item.tracks.map(polish) };
-    if (!item.hook || open.has(item.style)) return item;
+    if (!item.hook) return item;
     return { ...item, hook: repair({ ...item, mode: item.mode ?? styles[item.style].mode }).hook };
   }
-  return { manner, judge, hook, harmony, phrase, sing, spell, bed, spellBed, isBed, part, orbit, ladder, pivot, trail, weave, finish, brief, repair, polish, habits };
+  return { manner, bearing, judge, hook, harmony, phrase, sing, spell, bed, spellBed, isBed, part, orbit, ladder, pivot, trail, weave, finish, brief, repair, polish, habits };
 })();
 
 function nicheHarmony(r) {
@@ -25797,33 +25914,41 @@ const peakVoice = (() => {
       Math.abs(midiOf(d) - goal) < Math.abs(midiOf(best) - goal) ? d : best);
     const first = near(target, tones);
     const index = tones.indexOf(first);
+    // The title's own motif, read as steps between the notes of the chord: its repeats stay repeats.
+    // Each note is read against the first one only: trying another ending must not move the opening.
+    const song = hook.map(d => Math.sign(d - hook[0]) * (Math.abs(d - hook[0]) >= 3 ? 2 : d === hook[0] ? 0 : 1));
     const direction = Math.sign(hook[1] - hook[0]) || Math.sign(shape[1]) || 1;
     const invert = direction * (Math.sign(shape[1]) || 1);
+    // A call may be cut down to three notes, the last one closing on the first: the second must move,
+    // and the same way in every section, or the opening would change with the length of the call.
+    if (!song[1]) song[1] = direction;
     const arpeggio = id.sign === 'arp';
     let last = first;
     const history = [];
     return grid.map((t, i) => {
-      let step = shape[i % shape.length] * invert;
-      if (i === 1 && !acid && Math.abs(hook[1] - hook[0]) >= 3) step = direction * 2;
+      let step = acid ? shape[i % shape.length] * invert : song[i % song.length];
       if (i >= 2) {
-        const reply = Math.sign(hook[i % hook.length] - hook[0]) || direction;
+        const reply = acid ? Math.sign(hook[i % hook.length] - hook[0]) || direction : step + direction;
         if (i === grid.length - 1) {
           // Resolve the second statement. Leave space for an answer the first time.
           step = b >= 4 ? 0 : [step, reply, 0, -direction][variation % 4];
-        } else if (variation && (i + variation) % 3 === 0) step = reply;
+        } else if (acid && variation && (i + variation) % 3 === 0) step = reply;
       }
       // Fold at the edge of the register, never clamp a rising phrase to a drone.
       let k = index + step;
       if (k < 0 || k >= tones.length) k = index - step;
-      const goal = tones[clamp(k, 0, tones.length - 1)];
+      k = clamp(k, 0, tones.length - 1);
+      // Never further than a fifth from the opening note, so that the phrase can come home.
+      while (!acid && k !== index && Math.abs(midiOf(tones[k]) - midiOf(first)) > 7) k += Math.sign(index - k);
+      const goal = tones[k];
       const available = tones.filter(d => Math.abs(midiOf(d) - midiOf(last)) <= 7);
       const different = available.filter(d => d !== last);
       const choices = i && step && different.length ? different : available;
       last = near(midiOf(goal), choices);
       // At a register edge a folded arpeggio can get stuck in A-B-A-B.
       // Take the other adjacent chord tone, keeping the final resolution.
-      if (!acid && i >= 3 && last === history[i - 2] && history[i - 1] === history[i - 3] &&
-          (arpeggio || b < 4) && !(b >= 4 && i === grid.length - 1)) {
+      if (!acid && arpeggio && i >= 3 && last === history[i - 2] && history[i - 1] === history[i - 3] &&
+          !(b >= 4 && i === grid.length - 1)) {
         const other = different.filter(d => d !== last);
         if (other.length) last = near(midiOf(first), other);
       }
@@ -25847,7 +25972,7 @@ const peakVoice = (() => {
     const notes = ctx.lines[ctx.signal], sequence = [];
     // A deliberate quote borrows the contour of the requested title, voiced
     // over the current chords. The ordinary live set keeps its own opener.
-    const song = !ctx.band || ctx.recall ? { ...ctx.r, hook: ctx.fingerprint } : ctx.r;
+    const song = ctx.recall ? { ...ctx.r, hook: ctx.original.hook } : ctx.r;
     let previous;
     for (let b = 0; b < 8; b++) {
       const grid = notes.filter(x => Math.floor(x.t) === b).map(x => Math.round((x.t - b) * 16));
@@ -26178,7 +26303,7 @@ function peakHarmony(r) {
   const phrygian = ['0530', '0053', '0350', '0100', '0510', '0031', '0531', '0231', '0310', '0153'];
   const held = ['0000', '0000', '0030', '0530', '0050', '0020', '0300', '0500', '0200', '0003', '0005', '0002'];
   const answer = ['0303', '0505', '0202', '0330', '0550', '0220', '0033', '0055', '0022', '0305', '0503', '0205'];
-  const turn = ['0230', '0320', '0250', '0520', '0350', '0530', '0235', '0325', '0523', '0352', '0532', '0253'];
+  const turn = ['0230', '0320', '0250', '0520', '0350', '0530'];
   const phrase = id.follow ? (r.mode === 'phrygian' ? phrygian : minor)
     : rollOf(roll, [held, held, answer, turn]);
   return Array.from(rollOf(roll, phrase), degree => Number(degree) % S);
@@ -26544,7 +26669,7 @@ function peakPhrase(r, part, cycle, pass) {
     'rim',
     skins
       ? 'sound ' + id.skinSound + ' gain ' + num(PEAK_GAIN.skin * (PEAK_TRIM[id.skinSound] ?? 1)) +
-          (id.skin === 'toms' ? ' tune "[0 0 -5 0 3 0 -5 -2]*2" decay .16' : id.skin === 'metal' ? ' decay .09 delay .06' : ' decay .12') +
+          (id.skin === 'toms' ? ' tune "' + ['<[0 0 -5 0]*2 [0 -5 0 -5]*2>', '<[0 -5 0 0]*2 [0 0 -5 -5]*2>', '[0 0 0 -5 0 0 -5 -5]*2'][fig[19] % 3] + '" decay .16' : id.skin === 'metal' ? ' decay .09 delay .06' : ' decay .12') +
           ' vary .4 pan ' + (fig[19] % 2 ? 0.32 : -0.32) + ' room .1' + mask(bars(b => rows[b].skin && (!here[b] || b % 2) && (!L.pause.includes(b) || rising(b) > 0.5)))
       : 'gain 0.1'
   );
@@ -27309,10 +27434,9 @@ function roHarmony(r) {
     return [0, 0, other, other];
   }
   const roots = [0, 0, 0, 2, fourth, Math.min(4, s - 1), seventh];
-  const pedal = roll(4) ? 0 : rollOf(roll, [fourth, seventh]);
-  const p = [pedal, rollOf(roll, roots), rollOf(roll, roots), rollOf(roll, [0, seventh, fourth, 0, 2])];
-  if (p.every(n => n === pedal)) p[2] = pedal === 0 ? fourth : 0;
-  return p;
+  // Four supports: leave home, visit one or two places, be heard coming back.
+  const path = songCraft.harmony(r, [roots]);
+  return path.every(n => !n) ? [0, 0, rollOf(roll, roots.filter(Boolean)), 0] : path;
 }
 function roHook(r) {
   const id = roCraft.identity(r.seed),
@@ -28083,7 +28207,15 @@ function roPhrase(r, part, cycle, pass, probe) {
     tones.push(Math.round((1000 + energy * 200 + 2300 * open) * (1 + 0.3 * Math.sin(0.44 * z + id.voicing)) + (throwIt ? 660 : 210)));
     // Signature : l'élément dont on se souvient. Il laisse la place à l'accord qui vient de sonner.
     let lead = [];
-    const high = v => register(scale, chord + v, -5 - pitch),
+    // The motif is placed once, as a line. Folding each note into the octave would break its curve.
+    const semi = d => scalePitch(scale, d) + pitch, low = Math.min(...set), top = Math.max(...set);
+    const up = register(scale, low, -5 - pitch) - low, roof = id.sign === 'tambours' ? 8 : 14;
+    const off = k => Math.abs((semi(low + k) + semi(top + k)) / 2 - 2), lift = off(up - s) < off(up) ? up - s : up;
+    const onChord = v => [0, 1, -1].find(k => [0, third, fifth].some(t => (((v + k - chord - t) % s) + s) % s === 0)) ?? 0;
+    const high = v => {
+      const d = v + lift + (chord ? onChord(v) : 0);
+      return semi(d) > roof ? d - s : d;
+    },
       busy = n => stabs.some(([t]) => Math.abs(t - n) < 2);
     if (leadOn && !thin && !hole) {
       if (id.sign === 'ostinato') {
@@ -31851,8 +31983,8 @@ function progression(r) {
   return songCraft.harmony(r, styles[r.style].chords);
 }
 function writeHook(r) {
-  // București and peak time keep the writing that their own studies describe.
-  if (['roDub', 'peakTek'].includes(r.style)) return studies[r.style].melody(r);
+  // București places its attacks by signature. Its notes go through the same judge as the others.
+  if (r.style === 'roDub') return songCraft.hook(r, 0, roHook(r).flatMap((d, i) => (d == null ? [] : [i])).join(''));
   return songCraft.hook(r);
 }
 function checkRecipe(r) {

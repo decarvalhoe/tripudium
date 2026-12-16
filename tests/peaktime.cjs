@@ -183,7 +183,9 @@ async function main() {
                 stat.breaks++;
                 ok(['halo', 'smoke'].includes(P.v[4].sound) && P.v[4].sound !== P.v[5].sound, 'break response timbre');
                 for (let b = 0; b < 8; b++) {
-                  ok(cyc(P.v[4], P, b).length || cyc(P.v[5], P, b).length, 'empty bar in main break ' + r.seed);
+                  const sounding = v => Array.from({ length: b + 1 }, (_, k) => cyc(v, P, k).some(e => k + e.b + e.d > b + 0.01)).some(Boolean);
+                  ok(sounding(P.v[4]) || sounding(P.v[5]), 'empty bar in main break ' + r.seed);
+                  ok(!sounding(P.v[4]) || !sounding(P.v[5]), 'chord held under the signal ' + r.seed);
                 }
                 ok(L.rows.every(row => !row.bass && !row.kick), 'main break');
                 if (L.build >= 0) {

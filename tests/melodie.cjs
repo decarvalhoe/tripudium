@@ -18,14 +18,13 @@ async function main() {
 
       // Motifs: few pitches, a stable landing, the same one for the same title.
       for (const style of Object.keys(styles)) {
-        if (['peakTek', 'roDub'].includes(style)) continue;
-        const kind = C.manner(style), mode = niches[style]?.mode ?? styles[style].mode ?? 'minor';
+        const mode = niches[style]?.mode ?? styles[style].mode ?? 'minor';
         for (let seed = 1; seed <= 24; seed++) {
           const r = { style, seed, bpm: styles[style].bpm, root: 'd', mode, energy: 3, variation: 3, length: 64 };
-          const hook = C.hook(r), tones = new Set(hook.filter(d => d != null).map(d => scalePitch(SC[mode], d)));
-          check(hook.join() === C.hook(structuredClone(r)).join(), 'reproducible ' + style);
+          const kind = C.bearing(r), hook = writeHook(r), tones = new Set(hook.filter(d => d != null).map(d => scalePitch(SC[mode], d)));
+          check(hook.join() === writeHook(structuredClone(r)).join(), 'reproducible ' + style);
           check(hook.length === 8 && tones.size >= 2 && tones.size <= C.habits[kind].pitches[1] + 1, 'pitches ' + style + ' ' + hook);
-          check(C.judge(hook, { scale: SC[mode], mode, kind }).score > -1.2, 'weak motif ' + style + ' ' + hook);
+          check(C.judge(hook, { scale: SC[mode], mode, kind }).score > (style === 'roDub' ? -3 : -1.2), 'weak motif ' + style + ' ' + hook);
           report.hooks++;
         }
       }
@@ -100,10 +99,27 @@ async function main() {
         check(at(7) > -45 && at(2) - at(7) < 9 && at(9.6) < at(7) - 12, 'not held ' + line + ' ' + [at(2), at(7), at(9.6)].map(v => v.toFixed(1)));
       }
       for (const line of ['pluck "0" slow 4', 'pad "0" slow 4 sound silk hold 0', 'lead "0" slow 4 decay .3']) check((await level(line))(6) < -80, 'should decay ' + line);
+      // A held note follows the score while it sounds, and moves by itself unless told not to.
+      const spread = at => { const l = Array.from({ length: 11 }, (_, i) => at(2 + i * 0.5)); return Math.max(...l) - Math.min(...l); };
+      const fade = await level('pad "0" slow 4 sound silk alive 0 gain "<.8 .8 .2 .2>"');
+      check(fade(2.5) - fade(6) > 8, 'held gain follows the score ' + (fade(2.5) - fade(6)));
+      const still = spread(await level('pad "0" slow 4 sound silk alive 0')), moving = spread(await level('pad "0" slow 4 sound silk alive 1'));
+      check(moving > still + 1, 'alive moves the note ' + still + ' ' + moving);
+
+      // In the score, a bed bends under the kick and never blinks for one bar.
+      for (const style of ['vienna', 'berlinArc', 'croydon']) {
+        const run = liveLab.create(style, 128, 5327, 'story');
+        for (const bar of [16, 40, 56]) for (const line of writeSetPhrase(run.entries[0], bar, true).code.split('\n').filter(songCraft.isBed)) {
+          check(/ dip /.test(line), 'bed under the kick ' + line);
+          check(!/[\d] ~ [-\d]/.test(line), 'blinking bed ' + line);
+          report.settled = (report.settled ?? 0) + 1;
+        }
+      }
       return report;
     });
     assert.ok(result.tied >= result.beds / 2, 'common notes are tied');
     assert.ok(result.quoted >= result.phrases * 0.8, 'titles keep their theme ' + JSON.stringify(result));
+    assert.ok(result.settled > 3, 'beds in the scores');
     assert.deepEqual(errors, []);
     console.log('mélodie', result);
   } finally {
