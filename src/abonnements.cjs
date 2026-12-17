@@ -12,7 +12,7 @@ const host = '127.0.0.1',
   port = 17855;
 const origins = new Set([
   'https://decarvalhoe.github.io',
-  ...[17848, 17849, 17850, 17851, 17852, 17853].map((n) => 'http://' + host + ':' + n)
+  ...[17848, 17849, 17850, 17851, 17852, 17853, 17856].map((n) => 'http://' + host + ':' + n)
 ]);
 const token = () => randomBytes(24).toString('hex');
 const problem = (status) => Object.assign(Error('Tripudium'), { status });
@@ -386,7 +386,7 @@ const agents = {
 
 // The authorisation page is served only to a top-level navigation. It releases
 // a short-lived one-time nonce to its verified opener after a local click.
-function approval(res, grant) {
+function approval(res, grant, remember) {
   const key = token();
   res.writeHead(200, {
     'Content-Type': 'text/html; charset=utf-8',
@@ -406,6 +406,7 @@ function approval(res, grant) {
  <code id="site">Ouvre ce relais depuis Composition → Agent → Abonnements.</code>
  <p>Cet onglet pourra demander des plans musicaux et des thèmes à tes clients Codex et Claude Code. Les demandes utilisent les limites ou crédits du compte choisi. Le mode continu peut les consommer rapidement.</p>
  <p>Les consignes et les paramètres musicaux partiront au fournisseur choisi. Les identifiants restent dans les clients officiels.</p>
+ ${remember ? '<p><label><input type="checkbox" id="remember"> Autoriser aussi la reconnexion de ce navigateur au départ des mix pendant 30 jours. Déconnecter retire cette autorisation.</label></p>' : ''}
  <button disabled id="yes">Autoriser cet onglet</button> <button id="no">Annuler</button>
  <p><small>Accès valable huit heures après la dernière demande. Pour le retirer, utilise Déconnecter dans Tripudium ou ferme le relais local.</small></p>
  <script nonce="${key}">
@@ -418,7 +419,9 @@ function approval(res, grant) {
    yes.onclick=evt=>{
      if(!evt.isTrusted||yes.disabled)return;
      yes.disabled=true;
-     e.source.postMessage({type:'tripudium-grant',value:'${grant}'},e.origin);
+     const keep=document.getElementById('remember')?.checked;
+     e.source.postMessage(keep ? {type:'tripudium-grant',remember:true,value:'${remember}'} :
+       {type:'tripudium-grant',value:'${grant}'},e.origin);
      setTimeout(()=>window.close(),160);
    };
  });
@@ -427,7 +430,29 @@ function approval(res, grant) {
  </script></html>`);
 }
 const lifetime = 8 * 3600000;
-function createServer(provider = agents) {
+// Only an explicit click in the loopback window can enrol a browser. The relay
+// stores its PUBLIC key only. Each new tab proves possession on a fresh nonce.
+function createServer(provider = agents, directory = null) {
+  const fs = require('node:fs/promises');
+  const { subtle, createHash } = require('node:crypto');
+  const file = origin => path.join(directory, createHash('sha256').update(origin).digest('hex') + '.json');
+  const keyOf = async origin => {
+    if (!directory) return;
+    try {
+      const record = JSON.parse(await fs.readFile(file(origin), 'utf8'));
+      if (record.origin === origin && record.until > Date.now()) return record.key;
+    } catch {}
+  };
+  const importKey = async key => {
+    check(typeof key === 'string' && /^04[a-f0-9]{128}$/.test(key), 403);
+    return subtle.importKey('raw', Buffer.from(key, 'hex'), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
+  };
+  function ticket(kind, origin) {
+    if (tickets.size >= 24) tickets.delete(tickets.keys().next().value);
+    const id = token();
+    tickets.set(id, { kind, origin, until: Date.now() + 90000 });
+    return id;
+  }
   const tickets = new Map(),
     sessions = new Map();
   let busy = false;
@@ -445,18 +470,15 @@ function createServer(provider = agents) {
     try {
       check(req.headers.host === host + ':' + req.socket.localPort, 403);
       const now = Date.now();
-      for (const [id, until] of tickets) if (until < now) tickets.delete(id);
+      for (const [id, { until }] of tickets) if (until < now) tickets.delete(id);
       for (const [id, s] of sessions) if (s.until < now) sessions.delete(id);
       if (req.method === 'GET' && req.url === '/autoriser') {
         check(!req.headers['sec-fetch-dest'] || req.headers['sec-fetch-dest'] === 'document', 403);
-        const id = token();
-        if (tickets.size >= 12) tickets.delete(tickets.keys().next().value);
-        tickets.set(id, now + 90000);
-        return approval(res, id);
+        return approval(res, ticket('once'), directory ? ticket('remember') : '');
       }
       const origin = req.headers.origin;
       check(origins.has(origin), 403);
-      check(['/pair', '/plan', '/theme', '/close'].includes(req.url), 404);
+      check(['/challenge', '/pair', '/linked', '/plan', '/theme', '/close'].includes(req.url), 404);
       res.setHeader('Access-Control-Allow-Origin', origin);
       if (req.method === 'OPTIONS') {
         res.setHeader('Access-Control-Allow-Methods', 'POST');
@@ -479,22 +501,51 @@ function createServer(provider = agents) {
         throw problem(400);
       }
       check(body && typeof body === 'object' && !Array.isArray(body));
+      if (req.url === '/challenge') {
+        check(id === 'challenge' && await keyOf(origin), 403);
+        return reply(200, { nonce: ticket('resume', origin) });
+      }
       if (req.url === '/pair') {
-        check(tickets.delete(id), 403);
+        const grant = tickets.get(id);
+        check(grant && tickets.delete(id), 403);
+        let key;
+        if (grant.kind === 'resume') {
+          check(grant.origin === origin && typeof body.proof === 'string' && /^[a-f0-9]{128}$/.test(body.proof), 403);
+          key = await keyOf(origin);
+          check(await subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, await importKey(key),
+            Buffer.from(body.proof, 'hex'), Buffer.from('Tripudium/1 ' + origin + ' ' + id)), 403);
+        } else if (grant.kind === 'remember') {
+          key = body.key;
+          await importKey(key);
+        }
         const choices = await provider.list(AbortSignal.any([ctrl.signal, AbortSignal.timeout(24000)]));
+        ctrl.signal.throwIfAborted();
+        if (key && !choices.some(c => c.models.length)) return reply(200, { choices: [] });
+        if (grant.kind === 'remember') {
+          await fs.mkdir(directory, { recursive: true, mode: 0o700 });
+          await fs.writeFile(file(origin), JSON.stringify({ origin, key, until: now + 30 * 86400000 }), { mode: 0o600 });
+        } else if (key) check(key === await keyOf(origin), 403);
         const session = token();
         if (sessions.size >= 8) {
           const idle = [...sessions].filter(([, entry]) => !entry.active).sort((a, b) => a[1].until - b[1].until);
           sessions.delete(idle[0][0]);
         }
-        sessions.set(session, { origin, choices, until: now + lifetime });
-        return reply(200, { session, choices });
+        sessions.set(session, { origin, choices, key, until: now + lifetime });
+        return reply(200, { session, choices, remembered: !!key });
       }
       const s = sessions.get(id);
       check(s && s.origin === origin, 403);
+      if (req.url === '/linked') return reply(200);
       if (req.url === '/close') {
         s.active?.abort();
         sessions.delete(id);
+        if (s.key && s.key === await keyOf(origin)) {
+          await fs.rm(file(origin), { force: true });
+          for (const [other, entry] of sessions) if (entry.origin === origin && entry.key === s.key) {
+            entry.active?.abort();
+            sessions.delete(other);
+          }
+        }
         return reply(200);
       }
       const { client, model } = body;
@@ -525,7 +576,7 @@ function createServer(provider = agents) {
   return server;
 }
 if (require.main === module) {
-  const server = createServer();
+  const server = createServer(agents, path.join(require('node:os').homedir(), '.tripudium', 'agents'));
   let last = Date.now();
   server.on('request', () => {
     last = Date.now();

@@ -6889,6 +6889,13 @@ html[data-da] #liveState strong::after {
 #lcDesk { width: min(560px,96vw); }
 #lcDesk .body { overflow-wrap: anywhere; }
 #lcDesk select { min-width: min(160px,100%); max-width: 100%; }
+#mixBoot {
+  display: flex; gap: 6px 10px; flex-wrap: wrap; align-items: center;
+  margin: 12px 0; color: #c1d5df; font-size: 12px;
+}
+#lcDesk #mixStart { flex: 1 1 210px; min-width: 0; text-overflow: ellipsis; }
+#mixNote { flex-basis: 100%; line-height: 1.45; color: #98dce3; overflow-wrap: anywhere; }
+#mixNote:empty { display: none; }
 #lcDesk #pilotState { padding: 10px 12px; border: 1px solid #355256; background:#102124; border-radius: 9px; }
 #pilotName { color: #91eae2; letter-spacing: .02em; }
 #lcDesk .pilotRow, #pilotTabs { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
@@ -8043,6 +8050,18 @@ body:has(#firstMix:not([hidden])) .tourTarget {
      <div class="pilotRow" id="pilotTheme" hidden><span id="pilotHead"></span><button id="pilotNoTheme">Refuser le thème</button></div>
      <div class="pilotRow"><span id="pilotFeedback"></span><button id="pilotMemory">Mémoire des refus</button></div>
    </div>
+   <div id="mixBoot" hidden>
+     <label for="mixStart">Au départ du mix</label>
+     <select id="mixStart">
+       <option value="">Sans connexion automatique</option>
+       <option value="ready">Connecter les agents uniquement</option>
+       <option value="local">Connecter et diriger avec Ollama</option>
+       <option value="sub">Reprendre mon abonnement · quota</option>
+       <option value="cloud">Reprendre Claude API · facturable</option>
+     </select>
+     <button id="mixRetry" hidden>Réessayer</button>
+     <div id="mixNote" role="status"></div>
+   </div>
    <div id="pilotTabs" role="group" aria-label="Configurer la direction artistique">
      <button id="pilotAuto" aria-pressed="true">Autonome</button>
      <button id="pilotLocal" aria-pressed="false">IA locale</button>
@@ -8067,7 +8086,7 @@ body:has(#firstMix:not([hidden])) .tourTarget {
       <button id="subConnect" class="go">Connecter mes agents</button>
       <span id="subLinked" hidden></span><button id="subOff" hidden>Déconnecter</button>
      </div>
-     <p id="subMsg" role="status">Autorise cet onglet dans la fenêtre locale. La connexion seule ne demande aucune musique.</p>
+     <p id="subMsg" role="status">Dans la fenêtre locale, autorise cet onglet ou mémorise ce navigateur. La connexion seule ne demande aucune musique.</p>
      <div id="subOptions" hidden>
       <div class="lcForm">
        <label>Agent<select id="subAccount"><option value="codex">ChatGPT · Codex</option><option value="claude">Claude Code</option></select></label>
@@ -21534,6 +21553,7 @@ async function play(fileSide = null) {
     transport();
     schedule();
     clockOn();
+    liveLab.mixStarted();
     say(auto || duo.active() ? 'Évaluer garde tes lignes · bouton Reprendre pour le mode manuel.' : 'Lecture en cours');
     if (initial >= 0) {
       const ok = await crates.start(initial, true);
@@ -21553,6 +21573,7 @@ async function play(fileSide = null) {
   }
 }
 function stop(panic = false) {
+  liveLab.cancelBoot();
   sentAt.clear();
   wear.clear();
   playedCode.clear();
@@ -21843,7 +21864,10 @@ function setAuto(on) {
   paint();
   if (on) {
     ta.blur();
-    if (playing) pilot();
+    if (playing) {
+      liveLab.mixStarted();
+      pilot();
+    }
   }
 }
 async function pilot() {
@@ -37096,6 +37120,7 @@ function takeControl(reason = 'Manuel') {
   if (codeTakes.playing) return codeTakes.release(false);
   if (!isDirecting()) return false;
   const run = showRun;
+  liveLab.cancelBoot();
   run.active = false;
   if (run.flow) liveLab.dispose(run);
   if (run.hybrid) { hybrid.releaseFX(); hybrid.stopLoop(); hybrid.stopCue(); crates.unplan(); applySound(); }
@@ -37182,7 +37207,7 @@ function startSet() {
       consoleMix[0] = { ...newDeck(true), cue: consoleMix[0].cue };
       consoleMix[1].on = false;
       play();
-    }
+    } else liveLab.mixStarted();
     refreshStudio();
     updateSetView(true);
     studioNote(
@@ -45880,6 +45905,7 @@ const hybrid = (() => {
     pickup.clear();
     flxStrip.fill(null);
     run.active = true;
+    liveLab.mixStarted();
     preload(run, time);
     draw(run);
     refreshStudio();
@@ -47257,6 +47283,7 @@ const liveLab = (() => {
   }
   function dispose(run) {
     if (!run?.flow) return;
+    if (run === showRun) cancelBoot();
     duo.pause(run);
     clear(run);
     detach(run);
@@ -47548,7 +47575,11 @@ const liveLab = (() => {
       consoleMix[0] = { ...newDeck(true), cue: consoleMix[0].cue };
       consoleMix[1].on = false;
       play();
-    } else prepare(run, join.until);
+    } else {
+      prepare(run, join.until);
+      // Shift+M and FLX4 resume an existing set in autonomous mode.
+      if (!existing) mixStarted();
+    }
     drawSetList();
     refreshStudio();
     syncEditor(true);
@@ -47586,8 +47617,7 @@ const liveLab = (() => {
     discovering = false,
     connecting = false,
     lastRefusal;
-  // An access grant lives in this tab only. A fresh pairing needs a click
-  // on the loopback companion and never starts a model turn by itself.
+  // Sessions live in this tab. Reconnection requires a separate local approval.
   const subOrigin = 'http://127.0.0.1:17855';
   let subAccess = null,
     pairing = false;
@@ -47599,9 +47629,20 @@ const liveLab = (() => {
   }
   function askCompanion() {
     return new Promise((resolve, reject) => {
-      const popup = window.open(subOrigin + '/autoriser', '_blank', 'popup,width=520,height=570');
+      const wake = canBoot && !temporaryStudio && $('mixStart').value;
+      const address = subOrigin + '/autoriser';
+      const popup = window.open(wake ? 'about:blank' : address, '_blank', 'popup,width=520,height=600');
       if (!popup) return reject(Error('Autorise les fenêtres de Tripudium puis réessaie.'));
-      let ready = false;
+      let ready = false, loading = !!wake, then = Date.now();
+      if (wake) {
+        popup.document.body.textContent = 'Tripudium · ouverture du relais local…';
+        wakeRelays().catch(() => {}).then(() => {
+          if (popup.closed) return;
+          loading = false;
+          then = Date.now();
+          popup.location.replace(address);
+        });
+      }
       const listen = e => {
         if (e.origin !== subOrigin || e.source !== popup) return;
         if (e.data === 'tripudium-ready') {
@@ -47611,16 +47652,15 @@ const liveLab = (() => {
         }
         if (ready && e.data?.type === 'tripudium-grant' && /^[a-f0-9]{48}$/.test(e.data.value)) {
           finish();
-          resolve(e.data.value);
+          resolve({ value: e.data.value, remember: e.data.remember === true });
         }
       };
       const finish = () => {
         removeEventListener('message', listen);
         clearInterval(tick);
       };
-      const then = Date.now();
       const tick = setInterval(() => {
-        if (popup.closed || Date.now() - then > (ready ? 91000 : 6500)) {
+        if (popup.closed || Date.now() - then > (loading ? 34000 : ready ? 91000 : 6500)) {
           finish();
           if (!popup.closed) popup.close();
           reject(
@@ -47690,8 +47730,82 @@ const liveLab = (() => {
         : ''
     );
   }
+  // IndexedDB can keep a non-exportable private key without serialising it in
+  // a set, a URL or localStorage. No client secret or session survives a reload.
+  const hex = bytes => Array.from(new Uint8Array(bytes), n => n.toString(16).padStart(2, '0')).join('');
+  function browserKey(value) {
+    return new Promise((resolve, reject) => {
+      const open = indexedDB.open('tripudium-agent', 1);
+      open.onupgradeneeded = () => open.result.createObjectStore('keys');
+      open.onerror = open.onblocked = () => reject(Error('Stockage navigateur indisponible.'));
+      open.onsuccess = () => {
+        const db = open.result;
+        const tx = db.transaction('keys', value === undefined ? 'readonly' : 'readwrite');
+        const store = tx.objectStore('keys');
+        const req = value === undefined ? store.get('sub') : value ? store.put(value, 'sub') : store.delete('sub');
+        tx.oncomplete = () => resolve(req.result);
+        tx.onabort = () => reject(tx.error);
+        db.close();
+      };
+    });
+  }
+  async function pairAgent(grant) {
+    const body = {};
+    let keys;
+    if (grant.remember) {
+      keys = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign', 'verify']);
+      body.key = hex(await crypto.subtle.exportKey('raw', keys.publicKey));
+    }
+    const result = await postSubscription('pair', grant.value, body, AbortSignal.timeout(27000));
+    if (keys && result.remembered) {
+      try {
+        await browserKey(keys.privateKey);
+        if (!temporaryStudio && !$('mixStart').value) setStartup('ready');
+      } catch {
+        bootNote('Onglet connecté. Impossible de mémoriser ce navigateur.');
+      }
+    }
+    return result;
+  }
+  function showAccounts(result) {
+    const choices = result.choices.filter(a => ['codex', 'claude'].includes(a.client) && a.models.length > 0);
+    if (!choices.length || !result.session) return false;
+    subAccess = { session: result.session, choices, remembered: result.remembered };
+    const menu = $('subAccount');
+    for (const o of menu.options) o.disabled = !choices.some(a => a.client === o.value);
+    menu.value = choices[0].client;
+    $('subMode').value = 'ask';
+    subModels();
+    const available = choices.map(a => subscriptionName(a)).join(' et ');
+    put('subLinked', available + (result.remembered ? ' · navigateur autorisé' : ' · onglet autorisé'));
+    return true;
+  }
+  async function resumeAccounts(signal) {
+    if (pairing) return;
+    if (subAccess) {
+      try {
+        await postSubscription('linked', subAccess.session, {}, AbortSignal.any([signal, AbortSignal.timeout(4000)]));
+        return true;
+      } catch (e) {
+        if (e.status === 404) return true; // Companion before browser pairing.
+        if (signal.aborted) return;
+        subAccess = null;
+      }
+    }
+    const key = await browserKey();
+    if (!key || signal.aborted || pairing) return false;
+    const timeout = AbortSignal.any([signal, AbortSignal.timeout(29000)]);
+    const { nonce } = await postSubscription('challenge', 'challenge', {}, timeout);
+    if (!/^[a-f0-9]{48}$/.test(nonce)) return false;
+    const msg = new TextEncoder().encode('Tripudium/1 ' + location.origin + ' ' + nonce);
+    const proof = hex(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, msg));
+    const result = await postSubscription('pair', nonce, { proof }, timeout);
+    if (signal.aborted || pairing || subAccess) return;
+    return showAccounts(result);
+  }
   async function linkSubscriptions() {
     if (pairing || subAccess) return;
+    cancelBoot();
     pairing = true;
     put('subMsg', 'Confirme l’accès dans la fenêtre locale…');
     cloudButtons();
@@ -47704,23 +47818,13 @@ const liveLab = (() => {
         return;
       }
       put('subMsg', 'Vérification des connexions et des modèles disponibles…');
-      const result = await postSubscription('pair', grant, {}, AbortSignal.timeout(27000));
-      const choices = result.choices.filter(a => ['codex', 'claude'].includes(a.client) && a.models.length > 0);
-      if (!choices.length) {
+      if (!showAccounts(await pairAgent(grant))) {
         put(
           'subMsg',
           'Aucun client connecté par abonnement. Vérifie codex login ou claude auth login, puis réessaie.'
         );
         return;
       }
-      subAccess = { session: result.session, choices };
-      const menu = $('subAccount');
-      for (const o of menu.options) o.disabled = !choices.some(a => a.client === o.value);
-      menu.value = choices[0].client;
-      $('subMode').value = 'ask';
-      subModels();
-      const available = choices.map(a => subscriptionName(a)).join(' et ');
-      put('subLinked', available + ' · onglet autorisé');
     } catch {
       put('subMsg', 'Connexion impossible. Vérifie le relais et autorise le réseau local dans ton navigateur.');
     } finally {
@@ -47729,7 +47833,10 @@ const liveLab = (() => {
     }
   }
   function unlinkSubscriptions() {
+    cancelBoot();
     const last = subAccess;
+    if (last?.remembered) browserKey(null).catch(() => {});
+    if ($('mixStart').value === 'sub') setStartup('');
     if (byPlan(active()?.flow.pilot || armed)) autonomous();
     subAccess = null;
     $('subModel').replaceChildren();
@@ -47754,6 +47861,7 @@ const liveLab = (() => {
         session: subAccess.session,
         hints: true
       };
+      rememberPilot(next);
       armed = null;
       if (run?.active) {
         detach(run);
@@ -47970,7 +48078,157 @@ const liveLab = (() => {
     if (!res.ok) throw Object.assign(Error('Relais · ' + res.status), { status: res.status });
     return res.json();
   }
-  async function listLocal() {
+  // Keep transport, launcher and paid activation separate. Automatic connections
+  // belong to a single run. A later DJ action always cancels the pending handoff.
+  const bootKey = 'tripudium.agents.mix.1';
+  const bootOrigin = 'http://127.0.0.1:17856/';
+  const canBoot = location.href.startsWith(publicStudio) ||
+    /^http:\/\/127\.0\.0\.1:178(?:48|49|5[0-36])$/.test(location.origin);
+  const bootNote = text => put('mixNote', text);
+  let bootJob, chosen;
+  function cancelBoot() {
+    bootJob?.abort();
+    bootJob = null;
+    $('mixRetry').hidden = true;
+    bootNote('');
+  }
+  function setStartup(mode, selection) {
+    $('mixStart').value = mode;
+    chosen = selection?.kind === mode ? {
+      kind: mode, model: selection.model, client: selection.client, mode: selection.mode, bridge: selection.bridge
+    } : undefined;
+    if (temporaryStudio || !canBoot) return;
+    // Whitelist preferences. Session tokens, live prompts and plans stay in memory.
+    const saved = { mode };
+    if (chosen) {
+      saved.model = chosen.model;
+      if (mode === 'sub') Object.assign(saved, { client: chosen.client, intervention: chosen.mode });
+      if (mode === 'cloud') saved.bridge = chosen.bridge;
+    }
+    try { localStorage.setItem(bootKey, JSON.stringify(saved)); } catch {}
+  }
+  function rememberPilot(next) {
+    cancelBoot();
+    if ($('mixStart').value === next.kind) setStartup(next.kind, next);
+  }
+  function describeStartup() {
+    const mode = $('mixStart').value;
+    bootNote(mode === 'sub'
+      ? chosen ? chosen.model + (chosen.mode === 'ask' ? ' · une demande par consigne' : ' · en continu, sur ton quota à chaque set')
+        : 'Active ton agent une fois et autorise la reconnexion. Le mode continu utilise ton quota à chaque set.'
+      : mode === 'cloud'
+        ? chosen ? chosen.model + ' · appels facturables à chaque set continu'
+          : 'Active Claude en continu une fois. Les prochains sets continus feront des appels facturables.'
+        : mode ? 'Le lanceur de ce PC démarrera les relais. La musique part immédiatement.' : '');
+  }
+  function bindStartup() {
+    if (!canBoot) return;
+    $('mixBoot').hidden = temporaryStudio;
+    let saved;
+    try { saved = JSON.parse(localStorage.getItem(bootKey)); } catch {}
+    if (saved && ['', 'ready', 'local', 'sub', 'cloud'].includes(saved.mode)) {
+      $('mixStart').value = saved.mode;
+      if (typeof saved.model === 'string')
+        chosen = { kind: saved.mode, model: saved.model, client: saved.client, mode: saved.intervention, bridge: saved.bridge };
+    } else if (location.hash === '#agents' && !temporaryStudio) {
+      // A local shortcut can request Ollama. Links cannot opt into a paid director.
+      $('mixStart').value = 'local';
+    }
+    describeStartup();
+    $('mixStart').onchange = () => {
+      cancelBoot();
+      const state = active()?.flow.pilot || armed;
+      setStartup($('mixStart').value, state && { ...state, bridge: active()?.flow.bridge });
+      describeStartup();
+      if (playing && $('mixStart').value) mixStarted();
+    };
+    $('mixRetry').onclick = () => mixStarted();
+  }
+  async function wakeRelays(signal) {
+    const timeout = AbortSignal.timeout(32000);
+    const data = await localPost('start', 'start', {}, signal ? AbortSignal.any([signal, timeout]) : timeout, bootOrigin);
+    if (data.launcher !== 1) throw Error('Lanceur incompatible');
+    return data;
+  }
+  async function mixStarted() {
+    const run = showRun, mode = $('mixStart').value;
+    if (!playing || !canBoot || !mode || temporaryStudio || codeTakes.playing || (run && !run.active)) return;
+    cancelBoot();
+    const job = bootJob = new AbortController();
+    const { signal } = job;
+    const valid = () => !signal.aborted && playing && showRun === run && (!run || run.active);
+    const free = () => valid() && run?.flow && !run.flow.pilot && !run.flow.requests && !run.flow.remote && !armed;
+    const target = chosen;
+    const ready = [];
+    const report = (message, retry = false) => {
+      if (!valid()) return;
+      bootNote(message);
+      $('mixRetry').hidden = !retry;
+    };
+    report('Démarrage des relais sur ce PC…');
+    try {
+      const result = await wakeRelays(signal);
+      if (!valid()) return;
+      report(result.ollama || result.subscriptions || result.api ? 'Relais lancés · connexion des modèles…' : 'Vérification des relais…');
+    } catch {
+      if (!valid()) return;
+      report('Lanceur inaccessible · vérification des relais déjà ouverts…');
+    }
+    // The fastest director can start before the other catalogues finish loading.
+    const attach = next => {
+      if (!free() || mode !== next.kind) return;
+      replan(run);
+      pilot(run, next);
+      $('lcLimit').value = next.kind === 'cloud' ? 'live' : '1';
+      render(true);
+    };
+    const local = async () => {
+      if (run?.flow?.pilot?.kind === 'local' || armed?.kind === 'local') return ready.push('Ollama');
+      if (!await listLocal(signal) || !valid()) return;
+      const model = $('localModel').value;
+      ready.push('Ollama');
+      if (mode === 'local') {
+        if (target?.model && target.model !== model) return;
+        setStartup('local', { kind: 'local', model });
+      }
+      attach({ kind: 'local', model, ...localSession });
+    };
+    const sub = async () => {
+      if (byPlan(run?.flow?.pilot || armed)) return ready.push('Abonnements');
+      if (!await resumeAccounts(signal) || !valid()) return;
+      ready.push('Abonnements');
+      if (mode !== 'sub' || !target || !['ask', 'live', 'themes'].includes(target.mode)) return;
+      const client = subAccess.choices.find(a => a.client === target.client);
+      if (!client?.models.some(m => m.id === target.model)) return;
+      $('subAccount').value = target.client;
+      subModels();
+      $('subModel').value = target.model;
+      $('subMode').value = target.mode;
+      attach({ kind: 'sub', client: target.client, mode: target.mode, model: target.model, session: subAccess.session, hints: true });
+    };
+    const api = async () => {
+      if (mode !== 'cloud' || !target || !free()) return;
+      $('lcBridge').value = target.bridge === 'duo' ? 'duo' : 'default';
+      await connect(signal);
+      if (!cloud || !free()) return;
+      ready.push('Claude API');
+      if (![...$('lcModel').options].some(o => o.value === target.model)) return;
+      $('lcModel').value = target.model;
+      Object.assign(run.flow, cloud, { model: target.model });
+      attach({ kind: 'cloud', model: target.model });
+    };
+    await Promise.allSettled([local(), sub(), api()]);
+    if (!valid()) return;
+    const summary = 'Connecté · ' + ready.join(' · ');
+    if (free() && mode !== 'ready') {
+      const action = mode === 'sub' ? 'Autorise et active ton abonnement.' :
+        mode === 'cloud' ? 'Vérifie le pont et active Claude en continu.' :
+        ready.includes('Ollama') ? 'Sélectionne un modèle local disponible.' : 'Ouvre le lanceur et vérifie Ollama et l’accès au réseau local.';
+      report('Mix autonome · ' + action, true);
+    } else report(ready.length ? summary : 'Ouvre le lanceur et autorise le réseau local.', !ready.length);
+    cloudButtons();
+  }
+  async function listLocal(signal) {
     if (discovering) return;
     discovering = true;
     localSession = null;
@@ -47980,7 +48238,10 @@ const liveLab = (() => {
     menu.replaceChildren(new Option('Recherche…', ''));
     cloudButtons();
     try {
-      const { session, models, hints } = await localPost('local-models', 'models', {}, AbortSignal.timeout(23000));
+      if (!signal && canBoot && !temporaryStudio && $('mixStart').value) await wakeRelays().catch(() => {});
+      const timeout = AbortSignal.timeout(23000);
+      const { session, models, hints } = await localPost('local-models', 'models', {}, signal ? AbortSignal.any([timeout, signal]) : timeout);
+      if (signal?.aborted) return;
       const list = models.filter(m => typeof m.id === 'string' && /^[-\w.][-\w.:/]{0,159}$/.test(m.id));
       if (!session || !list.length) throw Error('empty');
       let saved;
@@ -47989,7 +48250,8 @@ const liveLab = (() => {
           saved = localStorage.getItem(modelKey);
         } catch {}
       menu.replaceChildren(...list.map(m => new Option(m.id, m.id)));
-      menu.value = [previous, saved, 'lfm2.5:8b', list[0].id].find(id => list.some(m => m.id === id));
+      const preferred = signal && chosen?.kind === 'local' ? chosen.model : undefined;
+      menu.value = [preferred, previous, saved, 'lfm2.5:8b', list[0].id].find(id => list.some(m => m.id === id));
       localSession = { session, hints: hints === true };
       put(
         'localMsg',
@@ -47997,8 +48259,13 @@ const liveLab = (() => {
           (list.length > 1 ? ' modèles' : ' modèle') +
           (hints ? ' sur ce poste. Le premier chargement peut prendre une minute.' : ' · télécharge et relance le dernier relais pour activer les consignes.')
       );
+      return true;
     } catch (e) {
       menu.replaceChildren(new Option('Non connecté', ''));
+      if (signal?.aborted) {
+        put('localMsg', 'Connexion interrompue.');
+        return;
+      }
       put(
         'localMsg',
         e.message === 'empty'
@@ -48025,6 +48292,8 @@ const liveLab = (() => {
     f.model = f.session = f.bridge = '';
   }
   function autonomous() {
+    cancelBoot();
+    setStartup('');
     armed = null;
     const run = active();
     if (run) {
@@ -48320,6 +48589,7 @@ const liveLab = (() => {
     put('localStart', run?.active ? 'Activer en continu' : 'Préparer l’autopilote');
   }
   function initPilot() {
+    bindStartup();
     bindBrief();
     bindSubscriptions();
     $('pilotAuto').onclick = autonomous;
@@ -48331,7 +48601,7 @@ const liveLab = (() => {
     $('duoMemory').addEventListener('close', () => {
       if ($('lcDesk').open) cloudButtons();
     });
-    $('localList').onclick = listLocal;
+    $('localList').onclick = () => { cancelBoot(); listLocal(); };
     $('localModel').onchange = cloudButtons;
     $('localStart').onclick = () => {
       if (!localSession || $('localStart').disabled) return;
@@ -48342,6 +48612,7 @@ const liveLab = (() => {
           localStorage.setItem(modelKey, model);
         } catch {}
       const next = { kind: 'local', model, ...localSession };
+      rememberPilot(next);
       armed = null;
       if (run?.active) {
         detach(run);
@@ -48374,7 +48645,7 @@ const liveLab = (() => {
     f.remote = null;
     f.message = '';
   }
-  async function connect() {
+  async function connect(signal) {
     const menu = $('lcModel');
     $('lcConnect').disabled = true;
     connecting = true;
@@ -48384,7 +48655,10 @@ const liveLab = (() => {
     cloud = null;
     putText('lcCloudMsg', 'Recherche des modèles…');
     try {
-      const { models, session, live: unmetered } = await (await modelDesk.call('models', {}, 'models', undefined, bridge)).json();
+      if (!signal && canBoot && !temporaryStudio && $('mixStart').value) await wakeRelays().catch(() => {});
+      const clock = signal && AbortSignal.any([signal, AbortSignal.timeout(25000)]);
+      const { models, session, live: unmetered } = await (await modelDesk.call('models', {}, 'models', clock, bridge)).json();
+      if (signal?.aborted) return;
       const options = models.filter(m => /^claude-[\w.-]+$/.test(m.id));
       if (!session || !options.length) throw Error('Aucun modèle disponible.');
       menu.replaceChildren(...options.map(m => new Option(m.label, m.id)));
@@ -48637,7 +48911,8 @@ const liveLab = (() => {
     lastDeck = D.P;
     if ($('lcDesk').open) cloudButtons();
     $('lcAgent').toggleAttribute('data-pilot', !!(f?.pilot || f?.remote || f?.requests || armed));
-    $('lcAgent').title = f?.pilot ? nameOf(f.pilot) + ' · ' + f.pilot.model : 'Autonome, IA locale, abonnements ou Claude API';
+    $('lcAgent').title = f?.pilot ? nameOf(f.pilot) + ' · ' + f.pilot.model
+      : $('mixNote').textContent || 'Autonome, IA locale, abonnements ou Claude API';
     briefView(f?.pilot);
     $('editor').toggleAttribute('data-lc', !!run);
     $('editor').toggleAttribute('data-writing', state);
@@ -49105,6 +49380,7 @@ const liveLab = (() => {
         return;
       }
       practice = temporaryStudio = false;
+      $('mixBoot').hidden = !canBoot;
       demoQuery.delete('tuto');
       canSave = true;
       if (!$('firstMix').hidden) $('tourExit').click();
@@ -49352,6 +49628,7 @@ const liveLab = (() => {
       put('lcThesis', [thesis, harmonicDirector.profiles[style.value]?.cue].filter(Boolean).join(' '));
       $('lcDeskStop').hidden = !active();
       const f = active()?.flow;
+      if (!$('mixNote').textContent) describeStartup();
       showPane(f?.pilot?.kind || armed?.kind || (f?.requests || f?.remote ? 'cloud' : pane));
       $('lcDesk').showModal();
     };
@@ -49372,7 +49649,7 @@ const liveLab = (() => {
         );
     };
     initPilot();
-    $('lcConnect').onclick = connect;
+    $('lcConnect').onclick = () => { cancelBoot(); connect(); };
     $('lcEnable').onclick = () => {
       const run = active(), f = run?.flow;
       if (!cloud || !run?.active || f.remote || f.requests || f.pilot?.kind === 'cloud') return;
@@ -49381,8 +49658,12 @@ const liveLab = (() => {
       replan(run);
       f.model = $('lcModel').value;
       Object.assign(f, cloud);
-      if ($('lcLimit').value === 'live') pilot(run, { kind: 'cloud', model: f.model });
-      else {
+      if ($('lcLimit').value === 'live') {
+        rememberPilot({ kind: 'cloud', model: f.model, bridge: cloud.bridge });
+        pilot(run, { kind: 'cloud', model: f.model });
+      } else {
+        cancelBoot();
+        if ($('mixStart').value === 'cloud') setStartup('ready');
         f.requests = +option('lcLimit', ['1', '4', '8'], '1');
         requestTheme(run);
       }
@@ -49408,7 +49689,7 @@ const liveLab = (() => {
     }
     render(true);
   }
-  return { init, frameView, create, extend, score, commitPhrase, steer, dispose, launch, clear, prepare, refresh: () => render(true) };
+  return { init, mixStarted, cancelBoot, frameView, create, extend, score, commitPhrase, steer, dispose, launch, clear, prepare, refresh: () => render(true) };
 })();
 
 // Keep the lesson outside the transport. It follows the same controls as the DJ.
