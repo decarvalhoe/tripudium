@@ -163,7 +163,7 @@ async function engine(fiches) {
       (used[pick.idea.name] ??= new Set()).add(style);
       if (pick.ending) (closed[pick.ending.name] ??= new Set()).add(style);
       const plain = scoreCode({ ...r, lab: false }, 3, 0, 0);
-      check(scoreCode({ ...r, lab: false }, 0, 0, 0) === scoreCode(r, 0, 0, 0), 'L’entrée doit rester celle du compositeur · ' + where);
+      check(scoreCode({ ...r, lab: false }, 0, 0, 0) === scoreCode({ ...r, matter: false }, 0, 0, 0), 'L’entrée doit rester celle du compositeur · ' + where);
       for (const name of names) {
         const c = labCraft.read(plain, r, 3, 0),
           write = labCraft.play[name](c, { n: seed, strip: null });

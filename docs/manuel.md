@@ -506,7 +506,7 @@ Le bouton **?** décrit les voix, les motifs, les rythmes euclidiens, les notes 
 
 Huit générateurs réagissent au son : Flux, Orbite, Tunnel, Prisme, Ondes, Moiré, Damier et Code. Leurs identifiants dans le code sont `flux`, `orbite`, `tunnel`, `kaleido`, `ondes`, `moire`, `damier` et `code`.
 
-Quatre autres [lisent la partition](recolte.md#ce-que-limage-montre) de la platine que la salle entend : `rebond`, `horloge`, `phare` et `plaque`. Une voix coupée disparaît de l’image. Pour les envoyer vers Spout ou NDI, mets aussi le pont à jour.
+Cinq autres [lisent la partition](recolte.md#ce-que-limage-montre) de la platine que la salle entend : `rebond`, `horloge`, `phare`, `plaque` et [`fractale`](psychedelie.md#la-fractale). Une voix coupée disparaît de l’image. Pour les envoyer vers Spout ou NDI, mets aussi le pont à jour.
 
  La commande `visu noir blanc` charge un fond noir. Le bouton **Noir** masque aussi les mires et le code sur toutes les sorties.
 

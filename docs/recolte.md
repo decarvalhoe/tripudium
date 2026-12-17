@@ -111,7 +111,7 @@ Pour l’image, la scène principale d’une niche ne change pas. Deux titres su
 
 ## Ce que l’image montre
 
-Quatre générateurs lisent la partition au lieu d’écouter le son. Une attaque n’apparaît que si elle est écrite, audible et sur la platine que la salle entend. Il n’y a donc ni seuil à régler ni frappe manquée.
+Cinq générateurs lisent la partition au lieu d’écouter le son. Une attaque n’apparaît que si elle est écrite, audible et sur la platine que la salle entend. Il n’y a donc ni seuil à régler ni frappe manquée.
 
 | `visu` | Image |
 | --- | --- |
@@ -119,10 +119,11 @@ Quatre générateurs lisent la partition au lieu d’écouter le son. Une attaqu
 | `horloge` | Une roue par piste, une dent par attaque. Celle de midi est en train de sonner. Les boucles impaires glissent entre les autres |
 | `phare` | Un faisceau par geste. L’attaque l’allume, la hauteur de la note l’oriente, une voix qui se tait l’éteint |
 | `plaque` | Du sable sur une plaque vibrante. Deux hauteurs de la partition choisissent la figure, le kick soulève les grains |
+| `fractale` | Une spirale qui s’enfonce d’un cran à chaque kick et s’ouvre en miroir quand le groupe est au complet. Ajoutée avec la [passe psytrance](psychedelie.md#la-fractale) |
 
 Sans lecture en cours, ces images suivent un motif de démonstration. Avec une entrée audio externe, il n’y a pas de partition à lire : elles gardent ce motif et seule leur lumière suit le son.
 
-Les numéros des anciennes images ne changent pas, donc les affectations MIDI et OSC non plus. Les nouvelles occupent les places 9 à 12. Vers Spout et NDI, il faut le pont de cette version. Un pont plus ancien reçoit Ondes à la place.
+Les numéros des anciennes images ne changent pas, donc les affectations MIDI et OSC non plus. Les nouvelles occupent les places 9 à 12, `fractale` la place 14. Vers Spout et NDI, il faut le pont de cette version. Un pont plus ancien reçoit Ondes, ou Prisme s’il connaît déjà les autres.
 
 ## Mesures
 
