@@ -12,7 +12,7 @@ Chaque choix porte une mention :
 | Constat | Source | Dans Tripudium |
 | --- | --- | --- |
 | Triolets, percussions du monde, voix, 136 à 140 BPM | [Psytrance Guide](https://psytranceguide.com) | 138 BPM, toutes les voix sur douze pulsations |
-| La basse se loge entre les kicks, avec de petites variations | [Psytrance Blueprint, basse en triolets](https://psytrance-blueprint.com/tutorials/triplet-bass/) | Basse `[~ 0 0]`, seconde mineure aux mesures 4 et 7, octave en fin de phrase au sommet |
+| La basse se loge entre les kicks, avec de petites variations | [Psytrance Blueprint, basse en triolets](https://psytrance-blueprint.com/tutorials/triplet-bass/) | Basse `[~ 0 0]`, qui suit la route harmonique de la nappe, octave en fin de phrase au sommet |
 | Le changement arrive toutes les huit mesures, par couches | [Psytrance Blueprint, arrangement](https://psytrance-blueprint.com/better-psytrance-arrangement/) | Les couches entrent par huit, la flûte change d’appel à chaque passage |
 | De longues improvisations de tambours, ensuite découpées en motifs d’une ou deux mesures | [Mabi Thobejane et Juno Reactor, *Mail & Guardian*](https://mg.co.za/article/1997-08-08-thobejane-in-a-trance/) | Les mains jouent des motifs de deux mesures et répondent quand le vent respire |
 
@@ -24,8 +24,8 @@ Avant cette passe, la mélodie était écrite en doubles croches alors que tambo
 | --- | --- | --- |
 | 0 à 15 | **Appel** | Kick, puis tambour grave, mains et bourdon. Le vent pose deux phrases courtes. |
 | 16 à 31 | **Le cercle** | La basse et le charley entrent, puis la cloche et la calebasse. Les mains chauffent avant le thème. |
-| 32 à 47 | **Thème** | Deux mesures d’appel, deux mesures de réponse des tambours, puis l’appel et sa chute. |
-| 48 à 63 | **Montée** | L’appel reste ouvert sur le deuxième degré. Sur la dernière mesure, le vent se tait et les mains serrent. |
+| 32 à 47 | **Thème** | L’appel du titre, des mesures libres où les tambours répondent, puis la chute. L’ordre change d’un titre à l’autre. |
+| 48 à 63 | **Montée** | L’appel reste le plus souvent ouvert. Le vent se tait avant la fin et les mains serrent. |
 | 64 à 79 | **Moment suspendu** | Plus de kick ni de basse. Vent seul, bourdon, battement de cœur au tambour grave, puis les mains reviennent. |
 | 80 à 111 | **Transe** | Seconde boucle : castagnettes de métal, cloche, tambour sur cadre. Un trait descendant ramène le thème. |
 | 112 à 127 | **Retour** | Les phrases s’espacent, le bourdon s’éteint. |
@@ -51,7 +51,7 @@ Ces traditions ont chacune leur contexte. Les nommer dans une annonce ou sur une
 
 ## Le vent
 
-Deux instruments enregistrés remplacent l’anche de synthèse dans cette niche : `flute` et `hautbois`, pris dans [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE), domaine public CC0. La graine choisit. Ce sont une flûte traversière et un hautbois d’orchestre, joués avec des gestes inspirés du ney. Ce ne sont ni un ney ni une zurna.
+Deux instruments enregistrés remplacent l’anche de synthèse dans cette niche : `flute` et `hautbois`, pris dans [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE), domaine public CC0. Le titre choisit. Ce sont une flûte traversière et un hautbois d’orchestre, joués avec des gestes inspirés du ney. Ce ne sont ni un ney ni une zurna.
 
 | Geste | Réglage | Origine |
 | --- | --- | --- |
@@ -60,7 +60,40 @@ Deux instruments enregistrés remplacent l’anche de synthèse dans cette niche
 | Note d’ornement avant une longue | 48 ms depuis le degré supérieur | [Çarpma](https://dergipark.org.tr/en/download/article-file/4235623) |
 | Souffle à l’attaque, son qui enfle et s’éclaircit | Selon la force de la note | **Déduit** |
 
-Le silence fait partie de la phrase : après deux mesures d’appel, les tambours répondent.
+Le silence fait partie de la phrase : quand le vent laisse des mesures libres, les tambours répondent.
+
+## Les phrases : trois corpus
+
+La première version tirait ses phrases de cinq appels, cinq réponses et deux solos écrits à la main. Sur trois sets, 68 à 91 % des mesures de vent d’un titre avaient déjà servi dans les précédents, et la nappe était la même partout. Les phrases viennent maintenant d’un vocabulaire compté dans des partitions ouvertes.
+
+| Corpus | Ce qui a été lu | Licence |
+| --- | --- | --- |
+| [SymbTr](https://github.com/MTG/SymbTr), musique turque de makam ([Karaosmanoğlu, 2012](https://ismir2012.ismir.net/event/papers/223_ISMIR_2012.pdf)) | 341 pièces de la famille hicaz et 150 de la famille kürdi pour les degrés ; 295 pièces ternaires, tous makams, pour les rythmes | CC BY-NC-SA 4.0 |
+| [Arab-Andalusian Music](https://zenodo.org/records/1291776), nouba marocaine, [partitions](https://github.com/MTG/arab-andalusian-music) | 138 partitions avec des passages ternaires, pour les rythmes | CC BY-NC 4.0 |
+| [Radif Corpus](https://github.com/maziarkanani/RadifCorpus), musique classique iranienne ([Kanani et al., 2025](https://doi.org/10.5281/zenodo.16270318)) | 229 fichiers non mesurés, pour la respiration | CC BY 4.0 |
+
+`outils/corpus.py` en tire des décomptes, rangés dans [corpus-tribal.json](corpus-tribal.json) :
+
+- **770 cellules rythmiques** de douze pulsations, chacune présente dans au moins quatre pièces. Leurs attaques donnent 352 dessins utilisables.
+- **Les pas** qui suivent chaque degré du hijaz, selon qu’on y arrive en montant ou en descendant.
+- **Les chutes** de quatre notes qui finissent une phrase. La plus fréquente, `1 1 0 0`, se trouve dans 159 pièces.
+- **La respiration du Radif** : quatre notes avant une tenue en médiane, et une tenue quatre fois plus longue que la note courante. Ces chiffres sont un repère. Le moteur ne les lit pas.
+
+Aucune mélodie n’est enregistrée. Le générateur marche de degré en degré avec ces probabilités, essaie soixante lignes et garde celle qui a le meilleur contour.
+
+| Ce qui change avec le titre | Choix |
+| --- | --- |
+| Caractère, attaché au nom du titre | Douze : dansant, tenu, insistant, grave, tournoyant, en marche, en levée, aigu, coulé… |
+| Phrases | Deux thèmes de deux mesures, deux réponses avec fin ouverte ou fermée, trois traits, deux solos de huit mesures |
+| Place du vent | Quatre à six formes par partie |
+| Nappe : tissage | Accord tenu, quinte sous une voix qui bouge, pulsations, sol tenu et réponse, voix qui entrent l’une après l’autre |
+| Nappe : route | Huit routes de huit mesures entre tonique, seconde mineure, quarte et septième ; une pour le sol, une autre pour la montée et le sommet |
+
+Les notes longues du vent se posent sur l’harmonie de la mesure, et la basse suit la même route. Ces choix sont **déduits**.
+
+Mesures sur les graines 7001 à 7003 : 28 à 34 mesures de vent différentes par titre, contre 22 ; 3 à 10 % déjà entendues dans un titre précédent. Sur 48 titres, 48 appels différents. Sur 192 phrases comparées à SymbTr, la plus longue suite commune de degrés et de durées compte onze notes, et trois phrases atteignent dix. Ce sont des montées et descentes de gamme, presque toutes en valeurs égales.
+
+Examinés et laissés de côté : [danses grecques de l’Égée](https://zenodo.org/records/15470305) (CC BY 4.0, syrtos et balos, non analysées) et [Saraga](https://mtg.github.io/saraga), Inde, surtout de l’audio. Aucun corpus ouvert de mélodies de psytrance tribale n’a été trouvé.
 
 ## 432 Hz et solfège
 
@@ -152,4 +185,6 @@ Garder **Limiter les flashs** actif. Ce réglage ne couvre pas les projecteurs d
 
 - Les sources sur la scène sont des entretiens et des comptes rendus, pas des fiches techniques. Les conseils de micro sont des pratiques générales non vérifiées sur une sono.
 - Le bourdon a été mesuré sur un mélange mono calculé, pas dans une salle.
+- Le corpus est écrit et savant pour l’essentiel. Les quarts de ton du makam sont ramenés aux douze demi-tons, et le vent reste en hijaz dans tous les titres.
+- SymbTr et le corpus andalou interdisent l’usage commercial. Seuls des décomptes en sont tirés, mais la question est à vérifier avant une exploitation commerciale.
 - Flûte et hautbois restent des instruments européens. Un ney ou une zurna libres de droits seraient un meilleur choix.
