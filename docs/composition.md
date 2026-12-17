@@ -189,7 +189,8 @@ Pendant la lecture, **Ripple** montre jusqu’à six voix récemment entendues, 
 | Accentuer une 303 | `accent "[1 0 0 0 0 0 1 1]"` | La note s’ouvre davantage et se referme plus vite. Des accents rapprochés montent de plus en plus haut |
 | Découper un sample | `hat "0 3 <5 7> 2" chop 8 fit 1` | Après chargement du son dans la tranche. Le motif donne les numéros de tranche |
 | Jouer de l’image | `texte glitch 0..1/8:up` | Le code se déchire jusqu’à la reprise |
-| Montrer le rythme | `visu horloge ambre` | `rebond`, `horloge`, `phare` et `plaque` [lisent la partition](recolte.md#ce-que-limage-montre) |
+| Montrer le rythme | `visu horloge ambre` | `rebond`, `horloge`, `phare`, `plaque` et `fractale` [lisent la partition](recolte.md#ce-que-limage-montre) |
+| Tordre une ligne sans changer ses notes | `cut 480..3400/4:arc` | Le filtre parcourt ses octaves à vitesse égale. Voir [Psytrance](psychedelie.md) |
 | Changer de salle | `space bois` | `studio`, `bois`, `plaque`, `ressort`, `cave`. En tête de programme |
 | Poser une matière de fond | `grain vinyle .4` | `vinyle`, `bande`, `piece`, `pluie`, `atelier`. Retirer la ligne la coupe net |
 | Réchauffer la batterie | `heat .3` | Une copie saturée du bus batterie |

@@ -62,7 +62,7 @@ const { start, overlay } = require('../src/regie.cjs'),
         })
       ).status;
     assert.deepEqual(
-      [await frame(12, Array(64).fill(1.5)), await frame(14, Array(64).fill(0)), await frame(9, [1, 2]), await frame(10, Array(64).fill(null))],
+      [await frame(12, Array(64).fill(1.5)), await frame(15, Array(64).fill(0)), await frame(9, [1, 2]), await frame(10, Array(64).fill(null))],
       [204, 400, 400, 400]
     );
     await new Promise(ok => setTimeout(ok, 120));

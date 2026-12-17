@@ -21,7 +21,7 @@ const scalars = {
   auto: 1,
   black: 1,
   running: 1,
-  mode: 13,
+  mode: 14,
   palette: 7
 };
 const fields = ['T', 'speed', 'light', 'detail', 'fadeT', 'mode', 'prevMode'],

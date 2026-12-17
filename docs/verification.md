@@ -74,6 +74,7 @@ Le relais de break est couvert par `set.cjs` et `balance.cjs`, y compris lorsque
 | `boogie.cjs` | New York : neuvièmes, anticipations, dialogue clavinet et cuivres, relâchement des cordes |
 | `slices.cjs` | Bristol : découpe de batterie à 106, 166 et 190 BPM, notes fantômes |
 | `accent.cjs` | Accent 303 mesuré sur le rendu : ouverture, fermeture, montée des accents voisins. Cinquillo, kick 2-step et swing house |
+| `psychedelie.cjs` | [Huit reels psytrance](psychedelie.md) : arc en octaves, torsion sans note changée, places de la basse, 303 qui respire, mesure en ternaire, peaux, raccord et miroir de la Fractale, pont plus ancien |
 | `objets.cjs` | Image Objets : une forme par note, place limitée à 32, rendu identique |
 | `flashs.cjs` | Flashs de toutes les images et des traitements du texte à 212 BPM, avec et sans la limite. Mesure inspirée du critère WCAG 2.3.1, sans le rouge saturé. Elle ne remplace pas un essai en salle |
 | `echo.cjs` | Berlin : deux lignes de délai à trois tempos, séparation des platines, décroissance |

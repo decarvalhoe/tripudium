@@ -30,6 +30,8 @@ VECTORS = {
     "colA": 3, "colB": 3, "oldA": 3, "oldB": 3, "amp": 3,
     "code": 4, "page": 4, "hits": 96, "lanes": 64, "objs": 128,
 }
+# The last picture of the shader. The page reads it in the greeting and never asks for more.
+LAST_MODE = 14
 # A page from before the code became a picture, or before the pictures read the score, omits these.
 # An object whose age is 1 is an empty slot.
 CODE = {"code": [0, 0, 0, 0], "page": [0.05, 0, 0.5, 0.5], "hits": [0] * 96, "lanes": [0] * 64, "objs": [0, 0, 0, 1] * 32,
@@ -74,7 +76,7 @@ def validate_frame(frame):
     for key in FLAGS:
         if type(frame.get(key)) is not bool:
             raise ValueError("Indicateur invalide · " + key)
-    for key, end in (("turn", 3), ("mode", 13), ("prevMode", 13)):
+    for key, end in (("turn", 3), ("mode", LAST_MODE), ("prevMode", LAST_MODE)):
         if type(frame.get(key)) is not int or not (0 <= frame[key] <= end):
             raise ValueError("Mode invalide.")
     return frame
@@ -250,7 +252,7 @@ class Output:
 
 
 def stream(ws, output, fps):
-    ws.send(json.dumps({"type": "ready", "audio": "AUD1", "lanes": VECTORS["lanes"]}))
+    ws.send(json.dumps({"type": "ready", "audio": "AUD1", "lanes": VECTORS["lanes"], "modes": LAST_MODE}))
     last_state = report = deadline = time.monotonic()
     frame = None
     count = 0

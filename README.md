@@ -237,6 +237,7 @@ Les tests demandent Node.js 22 et Chrome. [Vérifier Tripudium](docs/verificatio
 | --- | --- |
 | [Manuel](docs/manuel.md) | Toutes les commandes, surface par surface |
 | [Composer en live coding](docs/composition.md) | Le langage, les techniques, le set continu, les modèles |
+| [Huit reels psytrance](docs/psychedelie.md) | Filtre en octaves, cellules en ternaire, peaux du forest et image Fractale |
 | [Techniques algorave](docs/algorave.md) | Les gestes de DJ_Dave et des autres live codeurs, leur code ici, ce qui reste à faire |
 | [Identité des morceaux](docs/identites.md) | Solistes, réponses, mémoire du thème et relevé par niche |
 | [Choisir le son d’un titre](docs/timbres.md) | Les 99 instruments et la commande `sound` |
