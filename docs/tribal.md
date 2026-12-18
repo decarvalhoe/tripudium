@@ -32,6 +32,8 @@ Avant cette passe, la mélodie était écrite en doubles croches alors que tambo
 
 Dans un set, la boucle jouée se retire quand le titre suivant entre.
 
+Le retour des mains et du tambour grave coupait le sillon fermé et les deux pas de silence. L’agent choisit désormais entre une montée du filtre par quatre paliers et une annonce en écho. Il place l’écho sur le vent ou le bourdon en lisant les notes du rite, une fois leurs phrases écrites.
+
 L’échauffement reprend un principe mesuré dans le jeu du djembé : le flux continu de la pulsation la plus rapide mène au point culminant, puis le jeu se rouvre ([Polak, *Music Theory Online* 16.4](https://mtosmt.org/issues/mto.10.16.4/mto.10.16.4.polak.html)). **Sourcé** pour le principe. **Déduit** pour les motifs et les crescendos.
 
 ## Les traditions dont le style s’inspire

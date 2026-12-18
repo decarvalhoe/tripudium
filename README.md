@@ -243,6 +243,8 @@ Les tests demandent Node.js 22 et Chrome. [Vérifier Tripudium](docs/verificatio
 | [Techniques algorave](docs/algorave.md) | Les gestes de DJ_Dave et des autres live codeurs, leur code ici, ce qui reste à faire |
 | [Identité des morceaux](docs/identites.md) | Solistes, réponses, mémoire du thème et relevé par niche |
 | [Choisir le son d’un titre](docs/timbres.md) | Les 99 instruments et la commande `sound` |
+| [La matière sonore](docs/matiere.md) | Doublures, boucles jouées, gestes de transition, accord et bourdon |
+| [Tribal](docs/tribal.md) | Le rite en douze temps, ses sources, ses mesures et ses limites |
 | [Ce que le catalogue a donné](docs/recolte.md) | Douze études à ouvrir, les idées de l’agent et le sort des 180 fiches |
 | [Mixer des disques et des créations](docs/mix-automatique.md) | Le set hybride et les gestes de mix automatiques |
 | [Bibliothèque de composition](recherche/base/README.md) | 53 repères dans Composition → Techniques, 1 481 conseils, 403 écoutes référencées et 794 exemples de code |

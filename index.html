@@ -12385,10 +12385,13 @@ const labCraft = (() => {
         }
       };
     },
-    announce(c, s) {
+    announce(c, s, score = c) {
       const [bed, solo, answer] = slots(c.r.style),
-        x = c.first([s.strip, bed, solo, answer], x => !x.low && SY.includes(x.kind) && !x.v.steps.length && !x.v.arp && x.all.length >= 2 && x.density <= 4 && x.span <= 8);
-      return x ? () => c.add(x, 'preecho 3 3/16 .64') : null;
+        x = score.first([s.strip, bed, solo, answer], x => !x.low && SY.includes(x.kind) && !x.v.steps.length && !x.v.arp && x.all.length >= 2 && x.density <= 4 && x.span <= 8);
+      // Tribal rewrites the wind and the drone. Choose on the notes it will play,
+      // then attach the echo to that same voice in the source.
+      const voice = x && c.strips.find(y => y.v.name === x.v.name);
+      return voice ? () => c.add(voice, 'preecho 3 3/16 .64') : null;
     },
     // Heard in DJ_Dave's "Fail-safe" (bar 40) and measured by Solberg and Dibben on the drop that moved their
     // listeners most: one voice owns the downbeat of the return, the band lands on the second beat.
@@ -12659,7 +12662,11 @@ const labCraft = (() => {
     try {
       const c = read(code, r, part, pass);
       if (s?.idea && !s.own) play[s.idea](c, s)?.(s.depth);
-      if (s?.ending) close[s.ending](c, { ...s, strip: s.at })?.();
+      if (s?.ending) {
+        const score = s.ending === 'announce' && r.style === 'tribalPsy'
+          ? read(rite.write(c.text(), r, part, pass), r, part, pass) : c;
+        close[s.ending](c, { ...s, strip: s.at }, score)?.();
+      }
       let text = c.text();
       if (text !== code) compile(text);
       if (!keeps(r, c, text)) text = code;
@@ -35950,8 +35957,9 @@ const rite = (() => {
   }
   const num = v => String(+v.toFixed(3));
   // The art direction may thin, filter or turn the drums. It leaves the words of the wind alone, and
-  // never asks the hands for sixteenths.
-  const OWN = ['theme', 'walk', 'steps', 'ghost', 'echo', 'space', 'holes', 'pulse', 'thread', 'late'];
+  // never asks the hands for sixteenths. The suspended part ends as it is written: the hands and the
+  // low drum come back before the turn, so a locked bar or two empty steps would only half survive.
+  const OWN = ['theme', 'walk', 'steps', 'ghost', 'echo', 'space', 'holes', 'pulse', 'thread', 'late', 'lock', 'inhale'];
   const keeps = (style, gesture) => style === 'tribalPsy' && OWN.includes(gesture);
   return { write, keeps, title, HANDS, LOW };
 })();

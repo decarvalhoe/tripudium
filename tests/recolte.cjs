@@ -239,6 +239,23 @@ async function engine(fiches) {
     }
     check(open.size >= 6, 'Trop peu d’idées ouvertes · ' + style + ' ' + [...open]);
   }
+  // The wind is rewritten before the echo sounds. A preecho token alone is not proof of an attack.
+  for (const seed of [1, 7, 21, 22, 26, 71]) {
+    const style = 'tribalPsy', spec = styles[style],
+      r = { ...setRecipe({ length: 128, bpm: spec.bpm }, { style, seed, root: spec.root, energy: 3 }), directed: true },
+      name = labCraft.choose(r).ending?.name, code = scoreCode(r, 4, 0, 1), P = compile(code);
+    if (name === 'ladder') {
+      check(P.v.filter(v => v.p.veil).length >= 2, 'Paliers du rite · ' + seed);
+      continue;
+    }
+    const wind = P.v.find(v => v.steps.some(step => step.k === 'preecho'));
+    check(name === 'announce' && wind, 'Annonce du rite · ' + seed);
+    const dry = compile(code.replace(' preecho 3 3/16 .64', '')), voice = dry.v.find(v => v.name === wind.name);
+    check(Array.from({ length: 8 }, (_, b) => b + 72).some(b => {
+      const before = cyc(voice, dry, b);
+      return cyc(wind, P, b).some(e => (e.velocity ?? 1) > 0 && !before.some(x => Math.abs(x.b - e.b) < .001));
+    }), 'Annonce muette · ' + seed);
+  }
   check(names.every(k => used[k]?.size > 5), 'Idée confinée · ' + names.map(k => k + ' ' + (used[k]?.size ?? 0)));
   check(names.every(k => carried[k]?.size > 24), 'Idée refusée par trop de styles · ' + names.map(k => k + ' ' + (carried[k]?.size ?? 0)));
   check(Object.keys(labCraft.endings).every(k => closed[k]?.size > 20), 'Fin de break confinée');
