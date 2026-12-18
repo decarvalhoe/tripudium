@@ -108,7 +108,10 @@ const { chromium } = require('playwright-core');
     const { catalogue, ...checks } = report;
     assert.equal(new Set(catalogue.map((x) => x.id)).size, 53);
     assert.equal(catalogue.filter((x) => x.scope === 'niche').length, 45);
-    assert.equal(catalogue.filter((x) => x.reply !== 'Variation de la phrase').length, 4);
+    const niches = catalogue.filter(x => x.scope === 'niche');
+    assert.ok(niches.every(x => x.reply && x.reply !== 'Variation de la phrase'));
+    assert.equal(new Set(niches.map(x => x.reply)).size, 45);
+    assert.ok(catalogue.filter(x => x.scope === 'general').every(x => x.reply === 'Variation de la phrase'));
     console.log(JSON.stringify(checks));
     assert.ok(
       report.compact &&
@@ -166,7 +169,7 @@ const { chromium } = require('playwright-core');
     assert.equal(await veto(), undefined);
     assert.deepEqual(errors, []);
     console.log(
-      'OK · accords, respiration, contours, quatre profils, avis du DJ, refus distinct de la coupure, oubli et portée par niche'
+      'OK · accords, respiration, contours, 45 profils, avis du DJ, refus distinct de la coupure, oubli et portée par niche'
     );
   } finally {
     await browser.close();

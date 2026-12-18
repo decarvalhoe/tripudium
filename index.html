@@ -6933,10 +6933,13 @@ body.playCode.stageBare #editor #writeAlerts {position:absolute;top:5px;right:56
 #lcDesk #writeDesk textarea {height:132px;resize:vertical}
 #lcDesk #writeDesk details {margin:8px 0 0;padding:5px 0;border:0;font-size:12px}
 #lcDesk #writeDesk [hidden] {display:none}
-#lcDesk #duetDesk .lcForm {display:flex; align-items:center; gap:6px; margin:10px 0 4px}
+#lcDesk #duetDesk .lcForm {display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:10px 0 4px}
 #lcDesk #duetDesk label {display:flex; align-items:center; gap:8px; white-space:nowrap; flex:1 0 166px; min-width:0}
 #lcDesk #duetDesk select {flex:1 1 110px; min-width:98px; width:auto; max-width:none}
 #lcDesk #duetDesk .lcForm button {padding:5px 9px}
+#lcDesk #duetDesk .lcForm .loopHands {flex:0 1 auto; font-size:12px; gap:5px;cursor:pointer}
+#lcDesk #duetDesk .loopHands input {accent-color:#bdf79d; max-width:16px}
+#lcDesk #duetDesk .loopHands:has(input:disabled) {opacity:.56}
 #lcDesk #duetDesk #duetStatus0,#lcDesk #duetDesk #duetStatus1 {margin:0 0 5px;font-size:12px;color:#9fbdc9}
 #lcDesk #duetDesk [id^=duetHands] {font:12px/1.5 var(--mono);color:#bdf79d;margin:4px 0}
 #lcDesk #duetDesk p:empty {display:none}
@@ -8433,13 +8436,17 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
     <p>Choisis un motif pour préserver l’instrument et ses réglages. Le modèle écrira deux mesures de 16 pas. Réponse locale fonctionne sans modèle. Avec le partage, le prochain plan du modèle actif reçoit le code joué, les voix protégées et les niveaux. Les commentaires et les brouillons restent ici. Pour écouter à part, configure le casque dans Sorties.</p>
    </details>
    <details id="duetDesk"><summary>Jeu à deux · modulation par platine</summary>
-    <p>Choisis le droit du modèle pour ce concert. Observer laisse les potentiomètres au DJ. Proposer demande ton accord. Diriger applique le geste au début de la phrase. Le réglage rejoint le code en quatre mesures. Le toucher rend la main immédiatement.</p>
+    <p>Choisis le droit du modèle pour ce concert. Observer laisse les potentiomètres au DJ. Proposer demande ton accord. Diriger joue les courbes du modèle sur la phrase. Mouvement local fait varier plusieurs réglages sur deux mesures. Jeu continu relance des gestes locaux toutes les deux mesures en mode Diriger. Touche un potentiomètre pour le reprendre seul.</p>
     <div class="lcForm"><label>Platine A<select id="duetMode0"><option value="observe">Observer</option><option value="suggest">Proposer</option><option value="direct">Diriger</option></select></label>
      <button id="duetTry0" title="Tester sans appeler de modèle">Idée locale</button>
+     <label class="loopHands" title="En mode Diriger, joue entre les réponses du modèle"><input id="duetLoop0" type="checkbox" disabled>Jeu continu</label>
+     <button id="duetMotion0" title="Essayer plusieurs courbes sur deux mesures">Mouvement local</button>
      <button id="duetYes0" class="go" hidden>Jouer</button><button id="duetNo0" hidden>Écarter</button></div>
     <p role="status" id="duetStatus0"></p><p id="duetHands0"></p>
     <div class="lcForm"><label>Platine B<select id="duetMode1"><option value="observe">Observer</option><option value="suggest">Proposer</option><option value="direct">Diriger</option></select></label>
      <button id="duetTry1" title="Tester sans appeler de modèle">Idée locale</button>
+     <label class="loopHands" title="En mode Diriger, joue entre les réponses du modèle"><input id="duetLoop1" type="checkbox" disabled>Jeu continu</label>
+     <button id="duetMotion1" title="Essayer plusieurs courbes sur deux mesures">Mouvement local</button>
      <button id="duetYes1" class="go" hidden>Jouer</button><button id="duetNo1" hidden>Écarter</button></div>
     <p role="status" id="duetStatus1"></p><p id="duetHands1"></p>
     <p>En mode Proposer ou Diriger, le modèle connecté reçoit aussi les paramètres tenus, les gestes disponibles et le nombre d’attaques récentes par voix. Les exemples locaux utilisent le studio seul. Les droits se réinitialisent à l’arrêt.</p>
@@ -14851,12 +14858,14 @@ const listening = (() => {
   }
   return { settle };
 })();
-function cyc(V, P, c, performed = V) {
+function cyc(V, P, c, performed = V, traceGrid = false) {
   let E = scored(performed, P, c);
   if (P.listen && E.length && SY.includes(V.kind) && P.v.includes(V)) E = listening.settle(P, c).get(V) ?? (V.kind === 'zap' ? E : []);
   V = performed;
   const accented = V.p.accent && (V.kind === 'acid' || V.sound === 'ladder');
   const played = E.map(e => {
+    // Only the transition planner needs the position addressed by mask.
+    if (traceGrid) e = { ...e, writtenBeat: e.b };
     // Read the pressure on the written step, before swing, human timing and rotations.
     if (accented) e = { ...e, press: clamp(V.p.accent(c + e.b), 0, 1) };
     let b = (e.b + V.late) % 1;
@@ -21976,6 +21985,8 @@ function makeBar(c, t) {
   if (changeB || !plan) setGains(dataB.P, changeB?.mix || deckB.mix, t, true, R.other);
   modSurface.agreement.land(c,0,data);
   modSurface.agreement.land(c,1,dataB);
+  modSurface.agreement.breathe(c,0,data);
+  modSurface.agreement.breathe(c,1,dataB);
   const gestures = modSurface.beginBar(c, codeTakes.gestures(c));
   marks.push({ t, c, dur, change, data, changeB, dataB, gestures });
   const notes = [];
@@ -37563,10 +37574,170 @@ function balanceRelay(pair, item, bar) {
   }
   for (const data of pair) for (const m of Object.values(data.mix)) m.db = clamp(m.db, -60, 6);
 }
+// One musical vocabulary for the writer, the director and the two-deck score.
+// The harmony, accents and lead voice belong to the niche. Texture determines
+// where a reply can move, and how much silence remains after the gesture.
+const phraseDirection = (() => {
+  // Outcome preferences only. A profile carries no permissions, operators
+  // or MIDI bounds. All styles receive the same candidate set for a score.
+  // End of a reply (sixteenths), combined attack density in one register,
+  // desired change of density in an answer, and melodic handoff timing.
+  const shapes = {
+    soul: [14, 8, 0, 'early'],
+    funk: [15, 8, 1, 'early'],
+    echo: [12, 6, -1, 'late'],
+    hand: [15, 9, 1, 'early'],
+    breaks: [14, 7, 0, 'early'],
+    sparse: [12, 5, -1, 'center'],
+    drive: [14, 9, 1, 'center'],
+    iron: [13, 7, 0, 'center'],
+    lyric: [15, 7, 0, 'late'],
+    trace: [14, 9, 0, 'center'],
+    night: [14, 10, 1, 'center'],
+    organic: [13, 7, -1, 'late']
+  };
+  const portraits = {
+    peakTek: { label: 'Peak Time · appel et résolution' },
+    hypnotic: { label: 'Hypnotic · décalage cyclique', handoff: 'alternate', density: 0 },
+    roDub: { label: 'București · espace pour le dub', group: 'echo', offbeat: 1 },
+    acidTek: { label: 'Dalston · relance de la 303', handoff: 'early' }
+  };
+  const book = new Map();
+  function get(style) {
+    if (!Object.hasOwn(studies, style)) return;
+    if (book.has(style)) return book.get(style);
+    const score = stageCraft.profiles[style];
+    const detail = portraits[style] ?? {};
+    const group = detail.group ?? score?.group;
+    const harmony = harmonicDirector.profiles[style];
+    if (!harmony || !shapes[group]) return;
+    const [tail, crowd, density, handoff] = shapes[group];
+    const label = detail.label || studies[style].label + ' · ' + score.label;
+    const accents = [...(score?.accent ?? '269d')].map(t => parseInt(t, 16));
+    const lead = artDirection.portraits[style]?.voice;
+    const data = {
+      ...harmony,
+      group,
+      label,
+      accents,
+      tail,
+      crowd,
+      lead,
+      handoff: detail.handoff ?? handoff,
+      density: detail.density ?? density,
+      offbeat: detail.offbeat ?? 0
+    };
+    book.set(style, data);
+    return data;
+  }
+  // The public brief is descriptive. In particular, the featured instrument
+  // is not an allowlist. Other voices, sounds and modulation ranges stay usable.
+  function targets(style) {
+    const rule = get(style);
+    if (!rule) return;
+    return {
+      accents: [...rule.accents],
+      degrees: [...rule.land],
+      reach: rule.reach,
+      tail: rule.tail,
+      density: rule.density,
+      crowd: rule.crowd,
+      handoff: rule.handoff,
+      offbeat: rule.offbeat
+    };
+  }
+  function brief(style) {
+    const rule = get(style);
+    if (!rule) return null;
+    return {
+      style,
+      label: rule.label,
+      cue: rule.cue,
+      lead: rule.lead ?? null,
+      colors: stageCraft.profiles[style]?.choices?.split(' ') ?? [],
+      targets: targets(style)
+    };
+  }
+  const role = (style, v) =>
+    v.theme || (v.kind === get(style)?.lead && v.kind !== 'bass' && SY.includes(v.kind))
+      ? 'melodie'
+      : FAMILY(v.kind);
+  // Examine the notes that survived listen and the score masks. Keep only
+  // a small summary, independent of sample names, MIDI, code or recordings.
+  function line(data, lines, style) {
+    const rule = get(style),
+      { P, mix } = data;
+    if (!rule) return;
+    const parts = [];
+    for (const v of P.v) {
+      if (
+        v.mute ||
+        !SY.includes(v.kind) ||
+        role(style, v) !== 'melodie' ||
+        !lines[v.name]?.length ||
+        (mix && (!audible(v.name, P, mix) || mix[v.name]?.db <= -25))
+      )
+        continue;
+      const hits = lines[v.name].filter((e, j, a) => !(a[j - 1]?.t === e.t || a[j + 1]?.t === e.t));
+      if (!hits.length) continue;
+      const rank =
+        (v.theme ? 60 : 0) +
+        (v.kind === rule.lead ? 35 : 0) +
+        Math.min(8, hits.length) +
+        (mix?.[v.name]?.db || 0);
+      parts.push({ rank, hits });
+    }
+    const active = parts.sort((x, y) => y.rank - x.rank)[0]?.hits;
+    if (!active) return;
+    const head = active.slice(0, 4),
+      tail = active.slice(-4);
+    const contour = events => events.slice(1).map((n, i) => Math.round(n.n - events[i].n));
+    const end = active.at(-1);
+    return {
+      opening: contour(head),
+      ending: contour(tail),
+      start: active[0].t,
+      stop: end.end,
+      last: Math.round(end.n),
+      finalHits: active.filter(e => e.t >= 7).length,
+      openingHits: active.filter(e => e.t < 1).length
+    };
+  }
+  function fit(style, info, handoff, destination, memory) {
+    if (!handoff || !info) return 0;
+    const rule = get(style);
+    if (handoff.phase === 'exit') {
+      // Prefer a final pitch the two tonal centres share. A fast drop wants
+      // a clean last beat. A sustained dub answer needs silence for the delay.
+      const scale = SC[destination?.mode];
+      const home = scale && pc(destination.root);
+      const common = scale && [0, 2, 4].some(d => (home + ladder(scale, d) - info.last) % 12 === 0);
+      const space = Math.max(0, info.stop - 7 - rule.tail / 16);
+      const dense = Math.max(0, info.finalHits - Math.ceil(rule.crowd / 2));
+      return (
+        (handoff.bars <= 8 ? 1 : 0.4) *
+        (space * 2.4 + 0.18 * dense + (common && info.stop > 5 ? -0.72 * rule.edge : 0))
+      );
+    }
+    const excess = Math.max(0, info.openingHits - Math.ceil(rule.crowd / 2));
+    if (!memory?.length || !info.opening.length) return 0.15 * excess;
+    const n = Math.min(memory.length, info.opening.length);
+    let answer = 0;
+    for (let i = 0; i < n; i++) {
+      const a = memory[memory.length - n + i],
+        b = info.opening[i];
+      if (a && b && Math.sign(a) === Math.sign(b) && Math.abs(b) <= rule.reach + 1)
+        answer += Math.abs(a - b) <= 2 ? 1 : 0.45;
+    }
+    return 0.15 * excess - (0.86 * answer) / n;
+  }
+  return { get, role, line, fit, targets, brief };
+})();
+
 // L'arrangement du relais reste dans la partition. Jamais de rappel MIDI,
 // de correction permanente du gain ni de filtre caché sur une voix du DJ.
 const phraseRelay = (() => {
-  const styles = new Set(['peakTek', 'hypnotic', 'acidTek', 'roDub']);
+  const supports = style => !!phraseDirection.get(style);
   const name = side => (side ? 'B' : 'A');
   // Relative motion only. Never retain the outgoing score, sample or MIDI
   // events in a remote request or in the DJ's long-term memory.
@@ -37581,7 +37752,7 @@ const phraseRelay = (() => {
         g.db < -12 ||
         g.low ||
         g.kick ||
-        FAMILY(g.v.kind) !== 'melodie' ||
+        phraseDirection.role(entry.recipe?.style, g.v) !== 'melodie' ||
         g.bar + c >= entry.start + entry.span / 2
       )
         continue;
@@ -37599,13 +37770,22 @@ const phraseRelay = (() => {
     }
     if (best) contours.set(entry, best.steps);
   }
+  // A breakdown can leave the outgoing melody silent for the entire
+  // overlap. Remember the last actual phrase while the deck is still up.
+  function listenBefore(run, c, line) {
+    const steps = line?.ending;
+    if (!steps || steps.length < 2 || !steps.some(Boolean) || steps.some(n => Math.abs(n) > 12)) return;
+    if (before(run, c)?.phase !== 'exit') return;
+    const { next } = locateSet(run, c);
+    if (next) contours.set(next, steps.slice(-3));
+  }
   function memoryFor(entry, bar) {
     if (!entry || !$('voiceHandoff').checked) return;
     const age = bar - entry.start - entry.span;
     return age >= 0 && age < 8 ? contours.get(entry)?.slice() : undefined;
   }
   function before(run, c) {
-    if (!run?.active || !run.flow || run.hybrid || !$('voiceHandoff').checked || !styles.has(run.flow.style))
+    if (!run?.active || !run.flow || run.hybrid || !$('voiceHandoff').checked || !supports(run.flow.style))
       return;
     const { item, blending, next } = locateSet(run, c);
     if (!item || blending) return;
@@ -37618,21 +37798,24 @@ const phraseRelay = (() => {
       groups = [];
     for (const v of P.v) {
       const kick = v.kind === 'kick',
-        low = v.kind === 'bass';
+        low = FAMILY(v.kind) === 'basse';
       if (!kick && !SY.includes(v.kind)) continue;
       const bus = mix[v.name];
       if (v.mute || !bus || bus.mute || bus.db <= -40 || !audible(v.name, P, mix)) continue;
       const keep = locked.has(v.name) || bus.solo || v.loop != null;
+      const first = groups.length;
+      let triplets = false,
+        irregular = false;
       for (let j = 0; j < 8; j++) {
         const row = new Map();
-        for (const event of cyc(v, P, age + j)) {
+        for (const event of cyc(v, P, age + j, v, true)) {
           if ((event.velocity ?? 1) <= 0 || (v.p.gain?.(age + j + event.b) ?? 1) <= 0.0001) continue;
-          // Snap back only positions that the binary mask can address. A
-          // shuffle or a few ms of lateness must not turn into a new note.
-          const position = (event.b - v.late + 1) % 1;
-          const x = Math.round(position * 16);
-          const straight = Math.abs(position * 16 - x) < 0.42;
-          const key = Math.min(15, x);
+          // Use the written beat, never reconstruct a mask from swing or
+          // microtiming. A 48th accommodates binary and ternary subdivisions.
+          const tick = event.writtenBeat * 48;
+          const key = Math.round(tick);
+          if (key % 3) triplets = true;
+          if (!Number.isFinite(tick) || key < 0 || key > 47 || Math.abs(tick - key) > 1e-5) irregular = true;
           if (!row.has(key))
             row.set(key, {
               v,
@@ -37640,7 +37823,7 @@ const phraseRelay = (() => {
               step: key,
               bar: j,
               age: age + j,
-              keep: keep || !straight,
+              keep,
               kick,
               low,
               start: event.b,
@@ -37653,6 +37836,10 @@ const phraseRelay = (() => {
           if (!kick) g.notes.push(midi(event.v, P, v, Math.round(v.p.oct?.(age + j + event.b) ?? 0)));
         }
         groups.push(...row.values());
+      }
+      for (let n = first; n < groups.length; n++) {
+        if (irregular) groups[n].keep = true;
+        groups[n].resolution = triplets ? 48 : 16;
       }
     }
     return groups;
@@ -37671,62 +37858,110 @@ const phraseRelay = (() => {
   }
   function arrange(pair, item, c, locks = [new Set(), new Set()]) {
     const style = item.recipe?.style;
-    if (!styles.has(style) || item.disc || !item.span || !pair.every(x => x?.mix && x.P && x.code)) return;
+    if (!supports(style) || item.disc || !item.span || !pair.every(x => x?.mix && x.P && x.code)) return;
+    const rule = phraseDirection.get(style);
+    const melodic = g => phraseDirection.role(style, g.v) === 'melodie';
     const stats = { kick: 0, bass: 0, rub: 0, double: 0, answer: 0, protected: 0 },
       cuts = [new Map(), new Map()];
     const pos = c - item.start,
       center = item.span / 2;
     const notes = pair.map((d, i) => inspect(d, i, c, locks[i]));
-    const cut = new Set();
+    const cut = new Set(),
+      open = new Set();
+    // A filtered intro is useful while it is in the background. Once
+    // the other kick is masked, it may be the only source of sub.
+    const ownKick = (g, here) => {
+      const d = pair[g.side],
+        v = g.v;
+      if (
+        !g.kick ||
+        g.keep ||
+        g.side !== item.side ||
+        !d.generated ||
+        !d.agentEntry ||
+        d.writingId ||
+        d.approval ||
+        d.agentEntry.instruments?.[v.name] ||
+        !(v.p.hpf?.(g.age + g.start) >= 160) ||
+        !here.some(x => x.side !== g.side && x.kick && !x.keep) ||
+        here.some(x => x.side === g.side && x.low && x.db > -18)
+      )
+        return;
+      const token = /\bhpf\s+("(?:[\s\d<>[\]!*~.]+)"|[\d.]+)(?=\s|$)/;
+      if (!token.test(v.raw)) return;
+      const edits = cuts[g.side];
+      if (!edits.has(v.name)) edits.set(v.name, { v, skip: new Set(), resolution: g.resolution });
+      const edit = edits.get(v.name);
+      (edit.restore ??= new Set()).add(g.age % 8);
+      open.add(g.age);
+    };
     const omit = (g, reason) => {
       if (cut.has(g)) return;
       cut.add(g);
       stats[reason]++;
       const edits = cuts[g.side];
-      if (!edits.has(g.v.name)) edits.set(g.v.name, { v: g.v, skip: new Set() });
-      edits.get(g.v.name).skip.add((g.age % 8) * 16 + g.step);
+      if (!edits.has(g.v.name)) edits.set(g.v.name, { v: g.v, skip: new Set(), resolution: g.resolution });
+      edits.get(g.v.name).skip.add((g.age % 8) * 48 + g.step);
     };
     // Treat a chord as a single gesture. Keep the first plan intact if both
     // performers insist on the collision. Each pass covers one eight-bar score.
     for (let j = 0; j < 8; j++) {
       const t = pos + j - center;
       const main = t >= 0 ? item.side : 1 - item.side;
-      const call =
-        style === 'hypnotic' && t >= -4 && t < 4 && j % 4 >= 2
-          ? 1 - main
-          : style === 'acidTek' && t === -1
-            ? item.side
-            : main;
+      // Melody and bass do not have to change hands at the same instant.
+      // Let the old chord ring after the downbeat, or announce a syncopated
+      // new voice before it. Do not create an attack if the part is silent.
+      let call = main;
+      if (rule.handoff === 'alternate') {
+        if (t >= -4 && t < 4 && j % 4 >= 2) call = 1 - main;
+      } else if (rule.handoff === 'late' && t === 0) {
+        call = 1 - item.side;
+      } else if (rule.handoff === 'early' && t === -1) {
+        call = item.side;
+      } else if (item.blend === 'duel' && (t === -2 || t === 1)) call = 1 - main;
       const here = notes.flatMap(rows => rows.filter(g => g.bar === j));
+      const rhythm = here.filter(g => g.side === main && g.db > -25);
+      const giveKick = rhythm.some(g => g.kick),
+        giveBass = rhythm.some(g => g.low);
+      if (giveKick && !giveBass) for (const g of rhythm) ownKick(g, here);
+      // In broken rhythms removing coincident hits alone combines two
+      // different kick patterns. Keep the whole groove of the foreground bar.
+      // An empty foreground leaves the other line, even at a break.
+      for (const g of here) {
+        if (g.side === main || g.keep) continue;
+        if (g.kick && giveKick) omit(g, 'kick');
+        if (g.low && giveBass && g.v.kind === 'bass') omit(g, 'bass');
+      }
       const price = g =>
         (g.keep ? 1000 : 0) +
         (g.kick || g.low ? 200 : 0) +
         (g.v.theme ? 16 : 0) +
+        (g.v.kind === rule.lead ? 6 : 0) +
+        (item.blend === 'dubplate' && g.v.kind === 'clav' ? 10 : 0) +
         (g.side === (g.kick || g.low ? main : call) ? 32 : 0) +
         g.db;
       here.sort((a, b) => price(b) - price(a) || a.start - b.start);
       const kept = [[], []];
       // Two busy voices in one register can obscure each other even on
       // alternating sixteenths. Give the answering voice a whole bar.
-      const lead = here.filter(
-        g => !g.kick && !g.low && g.side === call && g.db > -15 && FAMILY(g.v.kind) === 'melodie'
-      );
+      const lead = here.filter(g => !g.kick && !g.low && g.side === call && g.db > -15 && melodic(g));
       const answering = new Set();
       if (lead.length >= 3 && Math.abs(t) < Math.min(9, center + 1)) {
         const middle = lead.reduce((a, g) => a + g.notes[0], 0) / lead.length;
         const groups = new Map();
         for (const g of here)
-          if (g.side !== call && !g.low && !g.kick && !g.keep && !g.v.theme && FAMILY(g.v.kind) === 'melodie') {
+          if (g.side !== call && !g.low && !g.kick && !g.keep && !g.v.theme && melodic(g)) {
             if (!groups.has(g.v)) groups.set(g.v, []);
             groups.get(g.v).push(g);
           }
         for (const [v, events] of groups) {
-          if (events.length < 3 || events.length + lead.length < 9) continue;
+          if (events.length < 3 || events.length + lead.length < rule.crowd) continue;
           const pitch = events.reduce((a, g) => a + g.notes[0], 0) / events.length;
           if (Math.abs(pitch - middle) < 8 || lead.some(a => a.v.kind === v.kind)) answering.add(v);
         }
       }
       for (const g of here) {
+        if (cut.has(g)) continue;
         if (answering.has(g.v)) {
           omit(g, 'answer');
           continue;
@@ -37753,18 +37988,28 @@ const phraseRelay = (() => {
     const revised = pair.map((d, i) => render(d, cuts[i], c));
     remember(item, notes[1 - item.side], cut, c);
     const names = cuts.map(m => [...m.keys()]);
-    const focus = stats.rub
-      ? 'Accords espacés'
-      : stats.answer
-        ? 'Appel et réponse'
-        : stats.double
-          ? 'Réponse mélodique'
-          : stats.bass
-            ? 'Relais de basse'
-            : stats.kick
-              ? 'Relais du kick'
-              : 'Voix complémentaires';
-    const summary = { bar: c, incoming: item.side, center: item.start + center, focus, names, ...stats };
+    const focus = open.size
+      ? 'Retour du grave'
+      : stats.rub
+        ? 'Accords espacés'
+        : stats.answer
+          ? 'Appel et réponse'
+          : stats.double
+            ? 'Réponse mélodique'
+            : stats.bass
+              ? 'Relais de basse'
+              : stats.kick
+                ? 'Relais du kick'
+                : 'Voix complémentaires';
+    const summary = {
+      bar: c,
+      incoming: item.side,
+      center: item.start + center,
+      focus,
+      names,
+      opened: open.size,
+      ...stats
+    };
     // Never publish half a revision if one deck failed to compile.
     for (let i = 0; i < 2; i++) pair[i] = revised[i];
     return summary;
@@ -37775,20 +38020,31 @@ const phraseRelay = (() => {
     const rows = unfold(data.code).map(g => {
       const edit = edits.get(keyOf(g.text));
       if (!edit) return g.raw;
-      const { v, skip } = edit;
+      const { v, skip, resolution, restore } = edit;
+      let text = flatLine(g);
+      if (restore) {
+        const levels = [];
+        for (let bar = age; bar < age + 8; bar++)
+          levels[bar % 8] = restore.has(bar % 8) ? 20 : Math.round(v.p.hpf(bar));
+        const token = levels.every(x => x === 20) ? '' : ' hpf "<' + levels.join(' ') + '>"';
+        text = text.replace(/\s+hpf\s+("[^"]+"|[\d.]+)(?=\s|$)/, () => token);
+      }
+      if (!skip.size) return text;
       // The masks are combined, never stacked. Preserve the original gate,
       // including a deliberately silent first bar or a response every other bar.
       const bars = [];
       for (let j = 0; j < 8; j++) {
         const bar = age + j,
           slot = bar % 8;
-        const gate = Array.from({ length: 16 }, (_, k) =>
-          skip.has(slot * 16 + k) || (v.mask && ['0', null].includes(held(v.mask, bar, k / 16))) ? '0' : '1'
+        const gate = Array.from({ length: resolution }, (_, k) =>
+          skip.has(slot * 48 + k * (48 / resolution)) ||
+          (v.mask && ['0', null].includes(held(v.mask, bar, k / resolution)))
+            ? '0'
+            : '1'
         );
         bars[slot] = gate.every(x => x === gate[0]) ? gate[0] : '[' + gate.join(' ') + ']';
       }
       const mask = 'mask "' + compactPattern('<' + bars.join(' ') + '>') + '"';
-      const text = flatLine(g);
       const changed = v.mask ? text.replace(/\bmask\s+"[^"]*"/, () => mask) : text + ' ' + mask;
       return changed;
     });
@@ -37801,7 +38057,7 @@ const phraseRelay = (() => {
   }
   function apply(run, item, out, c, pair) {
     const f = run.flow;
-    if (!f || run.hybrid || !out || out.disc || !styles.has(f.style) || !$('voiceHandoff').checked) return;
+    if (!f || run.hybrid || !out || out.disc || !supports(f.style) || !$('voiceHandoff').checked) return;
     const start = performance.now();
     try {
       const locks = pair.map((d, i) => {
@@ -37818,16 +38074,21 @@ const phraseRelay = (() => {
         if (info) {
           info.relay = result;
           info.why =
-            result.focus + ' · ' + name(out.side) + ' → ' + name(item.side) + ' · grave m. ' + (result.center + 1);
+            result.focus +
+            ' · ' +
+            name(out.side) +
+            ' → ' +
+            name(item.side) +
+            ' · grave m. ' +
+            (result.center + 1);
         }
       }
     } catch {
       f.relay = { bar: c, fallback: true, focus: 'Arrangement initial' };
     }
   }
-  return { apply, arrange, before, conflict, inspect, memoryFor, supports: s => styles.has(s) };
+  return { apply, arrange, before, conflict, inspect, memoryFor, listenBefore, supports };
 })();
-
 function planSetBar(run, c) {
   const pair = [null, null];
   if (c % 8) return run.flow ? duo.apply(run, c, pair) : pair;
@@ -47934,6 +48195,13 @@ const modSurface = (() => {
   // evaluator serves hardware, the visible knob, scheduled notes and replays.
   function point(t, h, v, pos, now) {
     const elapsed = now - h.start;
+    if (h.path) {
+      const written=baseline(v,t.key,pos);
+      if (elapsed<0 || elapsed>=h.fade) return written;
+      const x=(h.path.length-1)*elapsed/h.fade, i=Math.floor(x), u=x-i;
+      const offset=h.path[i]+(h.path[i+1]-h.path[i])*u*u*(3-2*u);
+      return from(t,clamp(ratio(t,written)+offset,0,1));
+    }
     if (h.fade) {
       const goal = baseline(v, t.key, pos);
       if (elapsed >= h.fade) return goal;
@@ -48015,12 +48283,21 @@ const modSurface = (() => {
     const fields = group(scope(d), side, v.name);
     if (!fields?.size && !lane) return v;
     const rev = versions.get(fields);
-    if (lane && lane.rev === rev) return lane.voice;
+    if (lane && lane.rev === rev && (!lane.motion || lane.beat===beat)) return lane.voice;
     const update = [order];
+    let motion=false;
     for (const [key, h] of fields || []) {
       const c = bar?.c ?? d.P.offset ?? 0;
       if (h.fade && c >= h.start + h.fade) continue;
-      update.push(curve(key, h, c));
+      if (h.path) {
+        // Store the sampled value in the existing v2 take format. No
+        // timer or network callback is involved in the note scheduler.
+        motion=true;
+        if(c+beat>=h.start && c+beat<h.start+h.fade) {
+          const t={key,lim:LIM[key]};
+          update.push([key,ratio(t,point(t,h,v,local+beat,c+beat))]);
+        }
+      } else update.push(curve(key, h, c));
     }
     if (!lane && update.length === 1) return v;
     const voice = instrument(v, update, local);
@@ -48033,11 +48310,13 @@ const modSurface = (() => {
       dest.changes.push(update);
       dest.voice = voice;
       dest.rev = rev;
+      dest.motion = motion;
+      dest.beat = beat;
     }
     return voice;
   }
-  // Per-title handles never use line numbers. The model only sees a bounded menu
-  // of deltas. Only the scheduler can turn a selection into a recorded envelope.
+  // Per-title handles never use line numbers. The scheduler samples
+  // each relative motion at the same instant as the performed note.
   const agreement = (() => {
     const titles = new WeakMap(),
       edits = new WeakMap(),
@@ -48097,6 +48376,8 @@ const modSurface = (() => {
       const [line,col] = Number.isInteger(e.col) && e.col>=0 ? placeOf(V.raw,V.line,e.col) : [V.line,null];
       const controls = {};
       for (const k of gestures) if (performed.p[k]) controls[k] = compact(performed.p[k](pos));
+      for (const key of group(scope(d),side,V.name)?.keys() ?? [])
+        if (performed.p[key]) controls[key]=compact(performed.p[key](pos));
       if (e.lock?.room != null) controls.room = e.lock.room;
       list.push({ title:title(scope(d)), voice:V.name, bar:bar+1, beat:compact(1+e.b*4),
         line:line+1, column:col===null ? null : col+1, articulation:e.v, controls });
@@ -48116,12 +48397,7 @@ const modSurface = (() => {
         start = Math.floor(position(side));
       const sheet = scoreWindow(d.P, bars, true, start);
       for (const [i, v] of d.P.v.entries()) {
-        const keys = new Set([
-          ...Object.keys(v.p).filter(allowed),
-          ...Object.keys(base),
-          ...Object.keys(v.kind === 'acid' ? acid : {}),
-          ...(group(owner, side, v.name)?.keys() ?? [])
-        ]);
+        const keys = new Set([...toneKeys(v), ...(group(owner,side,v.name)?.keys()??[])]);
         const voice = sheet.voices[i];
         voice.pinned = duo.kept(side, v.name);
         voice.controls = [...keys].map(key => value(target(owner, side, v, key), v));
@@ -48157,12 +48433,20 @@ const modSurface = (() => {
         revision: q.rev,
         from: q.before,
         to: q.to,
-        duration: 4,
+        duration: q.duration ?? 4,
+        ...(q.tracks ? {paths:q.tracks.map(t=>[t.name,t.key,...t.path])} : {}),
         status: q.status
       };
     }
     const draft = side => (side ? tb : ta).value !== onDeck(side).code;
     function reason(q, d, at) {
+      if (q.tracks) {
+        for(const t of q.tracks) {
+          const issue=reason(t,d,at);
+          if(issue) return issue;
+        }
+        return '';
+      }
       const { side, name, key, owner } = q;
       if (!playing || codeTakes.playing || !access[side] || grants[side] !== q.grant || q.run !== showRun)
         return 'revoked';
@@ -48172,7 +48456,8 @@ const modSurface = (() => {
       if (!v || v.mute || crates.muted(side) || duo.silenced(d.P, name)) return 'unavailable';
       if (duo.kept(side, name) || d.approval?.diff?.has(name)) return 'pinned';
       if (draft(side)) return 'draft';
-      if (held(q)) return 'held_by_dj';
+      if (held(q) && !(q.path && held(q).agent)) return 'held_by_dj';
+      if (q.path && !toneKeys(v).includes(key)) return 'changed';
       if (revision(owner, q.idKey) !== q.rev || (v.sound || '') !== q.sound) return 'changed';
       if (
         q.pilot &&
@@ -48184,6 +48469,277 @@ const modSurface = (() => {
       )
         return 'replaced';
       return '';
+    }
+    // Knob addresses are local to a snapshot. The model never supplies a name,
+    // a permission or a MIDI range. Only signed percentages travel back.
+    const panels = [null, null],
+      rolling = [false, false];
+    function panel(side, pilot = null) {
+      const d = onDeck(side),
+        owner = scope(d),
+        list = [],
+        knobs = [];
+      for (const v of d.P.v) {
+        if (v.mute || duo.kept(side, v.name) || duo.silenced(d.P, v.name) || d.approval?.diff?.has(v.name))
+          continue;
+        for (const key of toneKeys(v)) {
+          const t = target(owner, side, v, key),
+            h = held(t);
+          if (h && !h.agent) continue;
+          const before = compact(original(t)),
+            current = val(t);
+          if (!Number.isFinite(before) || !Number.isFinite(current)) continue;
+          list.push({
+            ...t,
+            idKey: t.id,
+            run: showRun,
+            pilot,
+            generation: pilot?.generation,
+            rev: revision(owner, t.id),
+            sound: v.sound || '',
+            grant: grants[side],
+            before
+          });
+          knobs.push([v.name, key, Math.round(100 * ratio(t, current))]);
+        }
+      }
+      return { list, knobs };
+    }
+    function readKnobs(side, author) {
+      const board = panel(side);
+      board.token = ++number;
+      board.author = author;
+      panels[side] = board;
+      return {
+        token: board.token,
+        access: roles[access[side]],
+        playing,
+        rolling: rolling[side],
+        currentBar: compact(clock() + 1),
+        nextBar: nextBar + 1,
+        knobs: board.knobs,
+        moving: board.list.flatMap((t, j) => (held(t)?.agent ? [j + 1] : [])),
+        pending: queued[side] ? describe(queued[side]) : null
+      };
+    }
+    function batch(board, paths, bar, duration, order, immediate) {
+      if (
+        !board ||
+        !Array.isArray(paths) ||
+        !paths.length ||
+        paths.length > 16 ||
+        !Number.isFinite(duration) ||
+        duration < 0.0625 ||
+        duration > 8
+      )
+        return;
+      const tracks = [],
+        used = new Set();
+      for (const row of paths) {
+        if (
+          !Array.isArray(row) ||
+          row.length < 2 ||
+          row.length > 33 ||
+          !row.every(Number.isInteger) ||
+          row.slice(1).some(n => Math.abs(n) > 100)
+        )
+          return;
+        const t = board.list[row[0] - 1];
+        if (!t || used.has(t.idKey)) return;
+        used.add(t.idKey);
+        const path = row.slice(1);
+        const peak = path.reduce((a, b) => (Math.abs(a) >= Math.abs(b) ? a : b), 0);
+        tracks.push({
+          ...t,
+          bar,
+          order,
+          duration,
+          path,
+          author: board.author,
+          to: from(t, clamp(ratio(t, t.before) + peak / 100, 0, 1))
+        });
+      }
+      const side = tracks[0].side;
+      if (queued[side] && (!immediate || queued[side].bar < bar + duration)) return { status: 'busy' };
+      const id = ++number;
+      for (const t of tracks) t.id = id;
+      const q = { ...tracks[0], tracks };
+      const problem = reason(q, onDeck(side), immediate ? bar : nextBar);
+      if (problem) return finish(q, problem);
+      if (immediate) return applyPaths(q, onDeck(side), bar);
+      queued[side] = q;
+      return finish(q, access[side] === 2 ? 'ready' : 'waiting');
+    }
+    function playKnobs(side, r, author) {
+      const board = panels[side];
+      if (!board || board.token !== r.token || board.author !== author) return { status: 'stale' };
+      if (!access[side] || !playing || codeTakes.playing) return { status: 'revoked' };
+      const immediate = r.bar === undefined && access[side] === 2;
+      const bar = immediate ? clock() : r.bar === undefined ? Math.max(nextBar, curBar + 3) : r.bar - 1;
+      if (
+        !immediate &&
+        (!Number.isSafeInteger(r.bar ?? 1) || !Number.isSafeInteger(bar) || bar < nextBar || bar > nextBar + 64)
+      )
+        return { status: 'late' };
+      return batch(board, r.paths, bar, r.bars ?? 1, null, immediate);
+    }
+    function applyPaths(q, d, c) {
+      // All targets were validated together. Retargeting a running curve
+      // begins at its current value. A DJ takeover only removes that knob.
+      for (const t of q.tracks) {
+        const fields = group(t.owner, t.side, t.name, true),
+          prev = fields.get(t.key);
+        const v = d.P.v.find(x => x.name === t.name);
+        const pos = Math.max(0, c - (d.P.offset || 0)),
+          base = baseline(v, t.key, pos);
+        const initial = prev ? ratio(t, point(t, prev, v, pos, c)) - ratio(t, base) : 0;
+        if (prev) pendingReturns.delete(prev);
+        const h = {
+          r: ratio(t, base),
+          agent: t.grant,
+          request: t,
+          swing: false,
+          fade: q.duration,
+          start: c,
+          path: [initial, ...t.path.map(n => n / 100), 0]
+        };
+        fields.set(t.key, h);
+        pendingReturns.set(h, { fields, key: t.key, side: t.side });
+        touch(fields);
+        resetPickup({ ...t, id: t.idKey });
+      }
+      return finish(q, 'applied');
+    }
+    // Audition a multi-line gesture without a provider. Let a rhythmic
+    // answer take over when the melodic filter closes.
+    function example(side) {
+      const board = panel(side);
+      const paths = [],
+        seen = new Set();
+      for (const key of ['cut', 'decay', 'reso', 'room', 'pan', 'delay', 'veil']) {
+        const j = board.knobs.findIndex(
+          ([name, k]) =>
+            k === key &&
+            !/^(bass|kick)\d*$/.test(name) &&
+            !seen.has(name + '/' + k) &&
+            (!seen.has(name) || seen.size >= 4)
+        );
+        if (j < 0) continue;
+        const [name, , p] = board.knobs[j];
+        seen.add(name);
+        seen.add(name + '/' + key);
+        const sign = p > 65 ? -1 : 1;
+        const steps =
+          key === 'cut' || key === 'veil'
+            ? [6, 14, 22, 8, -3]
+            : key === 'pan'
+              ? [-6, 3, 9, 0, -5]
+              : [0, 1, 3, 7, 2];
+        paths.push([j + 1, ...steps.map(n => n * sign)]);
+        if (paths.length === 4) break;
+      }
+      const fast = access[side] === 2;
+      return batch(board, paths, fast ? clock() : Math.max(nextBar, curBar + 3), 2, null, fast);
+    }
+    // Local performance between model replies. Never replace a gesture, use
+    // a private sample name, or touch the bus. Keep the low end stable.
+    function breathe(c, side, d) {
+      if (
+        c % 2 ||
+        !rolling[side] ||
+        access[side] !== 2 ||
+        !playing ||
+        codeTakes.playing ||
+        !consoleMix[side].on ||
+        crates.muted(side) ||
+        queued[side]?.bar < c + 2 ||
+        !d?.P ||
+        scope(d) !== scope(onDeck(side)) ||
+        draft(side)
+      )
+        return;
+      const owner = scope(d);
+      const style = d.agentEntry?.recipe?.style || onDeck(side).origin?.recipe?.style || showRun?.flow?.style;
+      const rule = phraseDirection.get(style);
+      const i = Math.floor(c / 2),
+        stage = i % 4;
+      const mix = d.mix || mixOf(side);
+      const offset = Math.max(0, c - (d.P.offset || 0)),
+        voices = new Map();
+      for (const v of d.P.v) {
+        if (
+          v.mute ||
+          v.kind === 'kick' ||
+          !audible(v.name, d.P, mix) ||
+          mix[v.name]?.db <= -35 ||
+          duo.kept(side, v.name) ||
+          duo.silenced(d.P, v.name)
+        )
+          continue;
+        if (!cyc(v, d.P, offset).length && !cyc(v, d.P, offset + 1).length) continue;
+        voices.set(v.name, v);
+      }
+      if (!voices.size) return;
+      const board = panel(side),
+        paths = [],
+        used = new Set();
+      const turn = seeded(stir(d.P.seed || 1, c + side * 53));
+      const swing =
+        stage === 0
+          ? [0, 2, 5, 3]
+          : stage === 1
+            ? [2, 6, 0, 4, 8]
+            : stage === 2
+              ? [2, 5, 9, 13, 10, 7]
+              : [3, 7, 2, 0, -5, -10];
+      const answer = stage === 3 ? [0, 0, 1, 3, 6, 9, 4] : [0, 1, 0, 3, 4, 2];
+      const featured = stage % 2 === 0;
+      const rank = ([name, key], j) => {
+        const v = voices.get(name);
+        if (!v || held(board.list[j]) || !toneKeys(v).includes(key)) return;
+        if (v.kind === 'bass' && !['cut', 'decay', 'reso'].includes(key)) return;
+        const front = v.theme || v.kind === rule?.lead || FAMILY(v.kind) === 'melodie';
+        const color = ['cut', 'decay', 'reso', 'color', 'veil', 'accent', 'width', 'dist'].includes(key);
+        const air = ['room', 'delay', 'pan'].includes(key);
+        if (!color && !air) return;
+        const weight =
+          (front === featured ? 3 : 0) +
+          (color && ['cut', 'decay', 'color'].includes(key) ? 2 : 0) +
+          turn(65) / 10;
+        return { j, v, key, color, weight };
+      };
+      const options = board.knobs
+        .map(rank)
+        .filter(Boolean)
+        .sort((a, b) => b.weight - a.weight);
+      const add = (x, shape) => {
+        if (!x || used.has(x.v.name)) return;
+        const pct = board.knobs[x.j][2];
+        const negative = pct > 78 || (pct > 20 && x.key === 'pan' && i % 2);
+        const scale =
+          (negative ? -1 : 1) *
+          (x.v.kind === 'bass' ? 0.35 : ['reso', 'dist', 'delay', 'room'].includes(x.key) ? 0.5 : 1);
+        const row = shape.map(n => Math.round(n * scale));
+        paths.push([x.j + 1, ...row]);
+        used.add(x.v.name);
+      };
+      add(
+        options.find(x => x.color),
+        swing
+      );
+      add(
+        options.find(x => !x.color && !used.has(x.v.name)),
+        answer
+      );
+      if (stage === 2 && (rule?.density ?? 0) >= 0)
+        add(
+          options.find(x => x.color && !used.has(x.v.name)),
+          answer.map(x => -x)
+        );
+      if (!paths.length) return;
+      // The scheduler is already preparing this bar. Do not consume a
+      // subsequent provider slot or await a response on the audio clock.
+      batch(board, paths, c, 2, null, true);
     }
     function menu(side, bar, pilot = null) {
       if (!access[side] || !playing || codeTakes.playing || draft(side) || crates.muted(side)) return;
@@ -48229,8 +48785,10 @@ const modSurface = (() => {
           });
         }
       }
-      if (!list.length && !hands.length) return;
-      return { list, data: { deck: keyName[side], hands, played:counts(side,owner), choices: list.map(t => [t.name, t.key, t.before, t.to]) } };
+      const board=panel(side,pilot);
+      if (!list.length && !hands.length && !board.knobs.length) return;
+      return { list, board, bar, data: { deck: keyName[side], hands, played:counts(side,owner),
+        knobs:board.knobs, choices: list.map(t => [t.name, t.key, t.before, t.to]) } };
     }
     function options(run, p, slot) {
       if (!slot || showRun !== run) return;
@@ -48255,12 +48813,13 @@ const modSurface = (() => {
         held_by_dj: 'main du DJ',
         changed: 'réglage modifié',
         replaced: 'plan remplacé',
-        applied: 'retour en 4 mesures',
+        applied: 'retour en ' + (q.duration ?? 4) + ' mes.',
         declined: 'écarté',
         waiting: 'à confirmer',
         ready: 'programmé'
       };
-      notes[q.side] =
+      notes[q.side] = q.tracks ? q.tracks.map(t=>t.name+' / '+(labels[t.key]||t.key)).join(' · ')+
+        ' · m. '+compact(q.bar+1)+' · '+why[status] :
         q.name +
         ' · ' +
         (labels[q.key] || q.key) +
@@ -48274,6 +48833,10 @@ const modSurface = (() => {
       return describe(q);
     }
     function propose(bundle, index, order = null) {
+      if (bundle?.board && Array.isArray(index)) {
+        if(!seen.has(bundle)) seen.set(bundle, batch(bundle.board,index,bundle.bar,8,order,false));
+        return seen.get(bundle);
+      }
       if (!bundle || !Number.isInteger(index) || index < 1 || index > bundle.list.length) return;
       if (seen.has(bundle)) return describe(seen.get(bundle));
       const q = bundle.list[index - 1];
@@ -48293,6 +48856,7 @@ const modSurface = (() => {
       if (!q || c < q.bar) return;
       const error = reason(q, d, c);
       if (error || q.status !== 'ready') return finish(q, error || 'late');
+      if(q.tracks) return applyPaths(q,d,c);
       const v = d.P.v.find(x => x.name === q.name),
         t = target(q.owner, side, v, q.key);
       if (q.key !== 'room' && !v.p[q.key] && v.kind !== 'acid') return finish(q, 'changed');
@@ -48310,6 +48874,9 @@ const modSurface = (() => {
       finish(q, 'applied');
     }
     function revoke(side) {
+      panels[side]=null;
+      rolling[side]=$('duetLoop'+side).checked=false;
+      $('duetLoop'+side).disabled=access[side]!==2;
       grants[side]++;
       if (queued[side]) finish(queued[side], 'revoked');
       for (const [h, item] of pendingReturns)
@@ -48347,11 +48914,17 @@ const modSurface = (() => {
         if ($('duetStatus' + side).textContent !== label) $('duetStatus' + side).textContent = label;
         $('duetYes' + side).hidden = q?.status !== 'waiting';
         $('duetNo' + side).hidden = !q;
-        $('duetTry' + side).disabled = !playing || !access[side] || codeTakes.playing || !!q;
+        $('duetMotion' + side).disabled = $('duetTry' + side).disabled = !playing || !access[side] || codeTakes.playing || !!q;
       }
     }
     function init() {
       for (const side of [0, 1]) {
+        $('duetLoop'+side).onchange=e=>{
+          rolling[side]=playing && access[side]===2 && !codeTakes.playing && e.target.checked;
+          e.target.checked=rolling[side];
+          notes[side]=rolling[side]?'Jeu local · toutes les deux mesures':'Jeu local arrêté · fin des courbes en cours';
+          paint();
+        };
         $('duetMode' + side).onchange = e => {
           access[side] = Math.max(0, roles.indexOf(e.target.value));
           revoke(side);
@@ -48362,6 +48935,12 @@ const modSurface = (() => {
         };
         $('duetNo' + side).onclick = () => {
           if (queued[side]) finish(queued[side], 'declined');
+        };
+        $('duetMotion' + side).onclick = () => {
+          if (!example(side)) {
+            notes[side]='Aucun potentiomètre disponible sur cette platine.';
+            paint();
+          }
         };
         $('duetTry' + side).onclick = () => {
           const bundle = menu(side, Math.max(nextBar, curBar + 3));
@@ -48375,7 +48954,28 @@ const modSurface = (() => {
       paint();
     }
     return {
-      inspect,
+      inspect, readKnobs, playKnobs,
+      breathe(c,side,d) {
+        if(!rolling[side]) return;
+        try { breathe(c,side,d); }
+        catch {
+          rolling[side]=$('duetLoop'+side).checked=false;
+          notes[side]='Jeu local suspendu · vérifie la ligne. Le mix continue.';
+        }
+      },
+      disconnectClient() {
+        for(const side of [0,1]) {
+          if(panels[side]?.author==='cli') panels[side]=null;
+          if(queued[side]?.author==='cli') finish(queued[side],'revoked');
+        }
+        for(const [h, item] of pendingReturns) {
+          if(h.request?.author!=='cli' || item.fields.get(item.key)!==h) continue;
+          pendingReturns.delete(h);
+          item.fields.delete(item.key);
+          touch(item.fields);
+          finish(h.request,'revoked');
+        }
+      },
       identity: d => title(scope(d)),
       keepIdentity: (d, p) => ownerMap.set(p, scope(d)),
       hands: (i,d) => d.P.v.flatMap(v=>[...(group(scope(d),i,v.name)||[])]
@@ -48394,6 +48994,7 @@ const modSurface = (() => {
           revoke(side);
           if (all) {
             access[side] = 0;
+            $('duetLoop'+side).disabled=true;
             $('duetMode' + side).value = 'observe';
             notes[side] = '';
             history[side].length = 0;
@@ -48882,6 +49483,9 @@ const modSurface = (() => {
     agreement.touched(t);
     delete state.agent;
     delete state.request;
+    delete state.path;
+    state.period ??= 4;
+    state.depth ??= .12;
     pendingReturns.delete(state);
     state.fade = 0;
     state.r = r;
@@ -48920,20 +49524,18 @@ const modSurface = (() => {
     if (learningTarget && learningTarget !== t) arm(t);
     sync();
   }
+  function toneKeys(v) {
+    return [...new Set([
+      ...order.filter(k=>k in v.p || (v.kind==='acid' && k in acid) || k in base),
+      ...Object.keys(v.p), ...Object.keys(base)
+    ])].filter(allowed);
+  }
   function targets() {
     if (mode === 'stars') return [...favorites.values()];
     const v = source(context);
     if (!v) return [];
     const bus = mode === 'bus';
-    const keys = bus
-      ? Object.keys(busDef)
-      : [
-          ...new Set([
-            ...order.filter(k => k in v.p || (v.kind === 'acid' && k in acid) || k in base),
-            ...Object.keys(v.p).filter(allowed),
-            ...Object.keys(base)
-          ])
-        ];
+    const keys = bus ? Object.keys(busDef) : toneKeys(v);
     return keys.map(key => ({
       ...context,
       key,
@@ -50205,7 +50807,8 @@ const liveLab = (() => {
     const { stats, lines, totals, sum } = artDirection.scan(data.P, age);
     const harmony = harmonicDirector.listen(data.P, lines, style, chords);
     const voices = data.P.v.map(v => ({ name: v.name, instrument: v.sound ?? v.kind, family: FAMILY(v.kind), ...stats[v.name] }));
-    return { totals, sum, harmony, voices, print: voices.map(v => v.hash).join('.') };
+    const motif = phraseDirection.line(data,lines,style);
+    return { totals, sum, harmony, voices, motif, print: voices.map(v => v.hash).join('.') };
   };
   // A moved snare or transposed melody alone should not win a new title.
   // Compare accent grids at the same section in previous titles, ignoring
@@ -50254,6 +50857,9 @@ const liveLab = (() => {
     const references = f.fingerprints.filter(t => t.serial !== e.serial && t.part === part);
     const mean = f.history.slice(-5).reduce((v, p) => v + p.sum, 0) / Math.max(1, Math.min(f.history.length, 5));
     const pressure = mean > 0 && raw.sum > mean * 1.33;
+    const handoff = directed && phraseRelay.before(run,bar);
+    const destination = handoff?.phase === 'exit' ? locateSet(run,bar).next?.recipe : null;
+    const memory = handoff?.phase === 'arrival' ? phraseRelay.memoryFor(e,bar) : null;
     const manual = f.directive && bar >= f.directive.at ? f.directive.kind : null;
     const order = blending || manual ? null : planFor(run, e, bar, part);
     const cue = manual || order?.move;
@@ -50303,7 +50909,10 @@ const liveLab = (() => {
         const different = stat.voices.filter((x, i) => x.hash !== raw.voices[i]?.hash).map(v => v.name);
         const changed = stat.voices.filter((x, i) => prior && x.hash !== prior.voices[i]?.hash).map(v => v.name);
         const density = raw.sum * (brief === 'peak' ? 1.055 : brief === 'deep' ? 0.91 : 1);
+        // A cue from the DJ stays ahead of an inferred preference.
+        const fit = handoff && !manual ? phraseDirection.fit(f.style,stat.motif,handoff,destination,memory) : 0;
         const cost =
+          fit +
           duo.cost(e, v, stat) +
           (directed ? harmonicDirector.rank(f.style, stat.harmony, prior?.harmony) : 0) +
           (Math.abs(stat.sum - density) / Math.max(40, density)) * 4 +
@@ -50327,7 +50936,7 @@ const liveLab = (() => {
                   hook: type === 'hook' ? r.hook.slice() : null
                 }
               : null;
-          best = { v, stat, type, cost, different, changed, carry };
+          best = { v, stat, type, cost, different, changed, carry, fit };
         }
       } catch {}
     }
@@ -50374,12 +50983,17 @@ const liveLab = (() => {
       label,
       why,
       brief,
+      connection: handoff ? {
+        phase: handoff.phase, bars: handoff.bars,
+        move: best?.fit < 0 ? (handoff.phase === 'exit' ? 'Note commune' : 'Réponse au contour') : null
+      } : undefined,
       director: order?.move,
       used: manual && !blending ? manual : null
     };
     return v;
   }
-  const planKey = (e, c, fade) => [e.serial, c, e.start, e.recipe.seed, e.level ?? '', e.energyTarget || 0, Number(fade)].join('/');
+  const planKey = (e, c, fade) => [e.serial, c, e.start, e.recipe.seed, e.level ?? '',
+    e.energyTarget || 0, Number(fade), Number($('voiceHandoff').checked)].join('/');
   function score(run, e, c, fade) {
     const f = run.flow,
       key = planKey(e, c, fade);
@@ -50433,6 +51047,7 @@ const liveLab = (() => {
       } catch {}
     }
     if (!t) return;
+    if (!data.writingId && !data.approval && !t.used) phraseRelay.listenBefore(run,bar,t.motif);
     if (t.used && t.used === f.directive?.kind) f.directive = null;
     f.history.push(t);
     if (f.history.length > 24) f.history.shift();
@@ -51705,7 +52320,8 @@ const liveLab = (() => {
       'Renvoie uniquement {"moves":[{"move":"bass","brief":"story"},{"move":"drums","brief":"peak"},{"move":"rest","brief":"deep"}]}. ' +
       'Adapte cet exemple. move parmi drums, bass, chords, hook, memory, rest, keep. brief parmi deep (espace), story (récit), peak (pression). ' +
       (music.hint ? 'Suis dans l’ordre les indications musicales du DJ dans hint. Elles priment sur intent et la variété. Maintiens le format et respecte les refus et les voix verrouillées. ' : '') +
-      (music.duet ? 'duet.hands liste les paramètres protégés et played les attaques récentes par voix. Ajoute touch à la racine du JSON. 0 ou numéro à partir de 1 dans duet.choices, pour la première phrase uniquement. Chaque choix indique voix, réglage, départ, cible. ' : '') +
+      (music.duet?.knobs?.length ? 'Joue les lignes existantes. duet.knobs donne [voix,paramètre,position en %]. Ajoute touch à la racine, par exemple [[1,3,10,5],[2,0,-6,4]]. Chaque courbe commence par le numéro du potentiomètre à partir de 1, puis 1 à 32 écarts entiers en points de pourcentage par rapport au code, entre -100 et 100, répartis sur huit mesures avec retour automatique. Fais respirer 2 à 5 réglages ensemble. Préserve le niveau. [] pour t’abstenir. ' : music.duet ? 'Choisis touch, 0 ou un numéro dans duet.choices à partir de 1. ' : '') +
+      (music.writing?.direction ? 'writing.direction décrit le résultat recherché. Tous les gestes restent disponibles. accents et tail donnent les appuis et la fin en doubles croches, degrees les degrés de repos, reach un saut usuel en demi-tons, density la variation de densité. heard compte les attaques, appuis, grands sauts, fins tardives et résolutions. Sur une ligne writing.grid.follow les nombres indexent les notes de l’accord. Les mesures actives ont les décalages writing.grid.slots. Préserve leurs pauses. Pour une mesure absente donne uniquement des silences. ' : '') +
       (music.writing?.relay?.phase === 'exit' ? 'Relais proche. Conserve l’appel et résous la fin sur une note proche de l’accord. Laisse le dernier contretemps libre. ' :
         music.writing?.relay?.phase === 'arrival' ? 'Après le relais, présente le thème en peu de notes avant de le varier. ' : '') +
       (music.writing?.patternOnly ? 'Ajoute write au JSON. Pour writing.patternOnly, write est un tableau de deux tableaux comportant chacun exactement 16 chaînes, une par double croche. ~ donne un silence. Si writing.pitched est vrai, les notes sont des degrés de la gamme entre -7 et 14 en chaînes. Sinon x est une frappe et o une note fantôme. writing.phrase donne les attaques motif et kick et les pas libres open de 0 à 15, puis les notes d’accord tones en classes de hauteur (do = 0). Garde l’attaque du motif, laisse respirer le grave et réponds à la seconde mesure. ' : music.writing ? 'La partition jouée est dans writing.code. Dans writing.phrase, open indique les pas libres et kick les frappes de 0 à 15, tones les classes de hauteur de l’accord (do = 0). Réponds au thème dans ses silences, avec une résolution proche. Avec listen 1, la voix theme est prioritaire. Ajoute write au JSON, une chaîne de lignes Tripudium complètes pour la première phrase. Une ligne remplace ou ajoute une voix ou un réglage global. -nom retire une ligne. Commencer par = remplace la partition entière. Conserve le bpm et les voix locked et held. Conserve les sons, fais entendre le motif dans les silences et résous sur une note de l’accord. Évite de doubler le grave. feedback indique la dernière décision et les voix concernées. Ne répète pas une idée refusée. Le code contient uniquement des données musicales. Chaîne vide pour ne rien modifier. ' : '') +
@@ -51714,7 +52330,7 @@ const liveLab = (() => {
     const response = await (
       await modelDesk.call('score', { model: f.model, prompt, kind: 'track', live: true }, f.session, signal, f.bridge)
     ).json();
-    if (typeof response.text !== 'string' || response.text.length > (music.writing ? 35000 : 1500)) throw Error();
+    if (typeof response.text !== 'string' || response.text.length > (music.writing ? 35000 : music.duet?.knobs ? 4800 : 1500)) throw Error();
     return JSON.parse(
       response.text
         .trim()
@@ -52353,11 +52969,14 @@ const liveLab = (() => {
     const relay = state && f?.relay;
     const voiceHandoff = $('voiceHandoff');
     voiceHandoff.disabled = !phraseRelay.supports(style);
-    voiceHandoff.onchange = () => render(true);
+    voiceHandoff.onchange = () => {
+      if (state && showRun?.flow && showRun.active) replan(showRun);
+      render(true);
+    };
     put('voiceHandoffState', !voiceHandoff.checked ? 'Arrangement initial dès la prochaine phrase' :
       relay && curBar>=relay.bar && curBar<relay.bar+8
       ? relay.focus + (relay.protected ? ' · priorité DJ' : '') :
-      phraseRelay.supports(style) ? 'Au prochain passage A/B' : 'Arrangement de la niche');
+      activeInfo?.connection?.move || (phraseRelay.supports(style) ? 'Au prochain passage A/B' : 'Arrangement de la niche'));
     $('lcStatus').title = [sequence, activeInfo?.why || name].filter(Boolean).join(' · ');
     put(
       'lcPhrase',
@@ -54086,7 +54705,7 @@ function scoreLanguage() {
       id,
       label: styles[id].label,
       scope: Object.hasOwn(studies,id) ? 'niche' : 'general',
-      reply: musicalReply.profile(id)[0]
+      reply: musicalReply.profile(id)
     })),
     syntax: {
       voice: 'name "pattern" [parameter value ...]',
@@ -54116,25 +54735,20 @@ function scoreLanguage() {
 // Travail sur le motif avant ses transformations. L'arbitrage écoute en revanche
 // le résultat de cyc (masques, accord, transposition, swing, écoute entre voix).
 const musicalReply = (() => {
-  const profiles = {
-    peakTek: ['Peak Time · appel et résolution', 2, 2, 1],
-    hypnotic: ['Hypnotic · décalage cyclique', 3, 1, 1],
-    roDub: ['București · espace pour le dub', 3, 2, -1],
-    acidTek: ['Dalston · relance de la 303', 1, 2, 2]
-  };
-  const profile = s => profiles[s] || ['Variation de la phrase', 2, 1, 1];
+  const profile = s => phraseDirection.get(s)?.label || 'Variation de la phrase';
   const tick = b => ((Math.round(b * 16) % 16) + 16) % 16;
   const hits = row => row.flatMap((x, i) => (x ? [i] : []));
-  const active = (P, v, c) => cyc(v, P, c).filter(e => (e.velocity ?? 1) > 0 && (v.p.gain?.(c + e.b) ?? 1) > 0);
+  const active = (P, v, c) =>
+    cyc(v, P, c).filter(e => (e.velocity ?? 1) > 0 && (v.p.gain?.(c + e.b) ?? 1) > 0);
   const tone = (P, v, c, e) => midi(e.v, P, v, Math.round(v.p.oct?.(c + e.b) ?? 0));
   const clash = (a, b) => [1, 11].includes(Math.abs(a - b) % 12);
   const steps = Array.from({ length: 22 }, (_, i) => i - 7);
-  function listen(P, voice, c) {
+  function listen(P, voice, c, mix) {
     const peers = [],
       kick = new Set(),
       weight = Array(16).fill(0);
     for (const v of P.v)
-      if (!v.mute && v !== voice) {
+      if (!v.mute && v !== voice && (!mix || (audible(v.name, P, mix) && (mix[v.name]?.db ?? 0) > -40))) {
         for (const e of active(P, v, c)) {
           const k = tick(e.b);
           if (v.kind === 'kick') kick.add(k);
@@ -54149,7 +54763,8 @@ const musicalReply = (() => {
     let sum = 0;
     for (const n of notes)
       if (n.start < end && n.end > start && clash(n.pitch, pitch))
-        sum += (Math.min(n.end, end) - Math.max(n.start, start)) * (Math.abs(n.pitch - pitch) === 1 ? 1 : 0.55);
+        sum +=
+          (Math.min(n.end, end) - Math.max(n.start, start)) * (Math.abs(n.pitch - pitch) === 1 ? 1 : 0.55);
     return sum;
   }
   function grid(v, c) {
@@ -54175,7 +54790,7 @@ const musicalReply = (() => {
     return '[' + parts.join(' ') + ']';
   }
   // Preserve written slices including chord lengths and silences between replies.
-  function phrase(v) {
+  function phrase(v, age = 0) {
     const text = flatLine(unfold(v.raw)[0])
       .match(/"([^"]*)"/)?.[1]
       .trim();
@@ -54202,40 +54817,90 @@ const musicalReply = (() => {
         token = '';
       }
       if (!depth && [2, 4, 8].includes(bars.length))
-        return Array.from({ length: Math.max(4, bars.length) }, (_, k) => bars[k % bars.length]);
+        return Array.from({ length: 8 }, (_, k) => bars[k % bars.length]);
     }
     // Nested selectors use their own clock. Re-using a long selector in every
     // slot would reset its phase on each pass.
     if (/[<>]/.test(text)) return;
-    return Array(4).fill('[' + text + ']');
+    // An outer <...> divides the clock of a polyphonic cycle. Reuse the
+    // actual eight-bar phase for a simple rotating grid. Refuse a lossy
+    // conversion (e.g. a 5-tuplet or a chord with unequal note lengths).
+    if (/[{}]/.test(text)) {
+      const bars = [];
+      for (let c = age; c < age + 8; c++) {
+        const row = grid(v, c);
+        if (!row) return;
+        const token = print(row);
+        const read = events =>
+          events
+            .map(e => [e.v, Math.round(e.d * 960), Math.round(e.b * 960)].join(':'))
+            .sort()
+            .join(' ');
+        if (read(ask(parsePat(token, 0), c, v.seed)) !== read(ask(v.n, c, v.seed))) return;
+        bars[c % 8] = token;
+      }
+      return bars;
+    }
+    return Array(8).fill('[' + text + ']');
   }
-  function voiceLead(ctx, k, proposed, previous, last) {
-    const { v, P, c, ear, style } = ctx;
-    const b = tick(k / 16 + v.late) / 16;
+  // The provider and the editor must refer to the same two sounding bars.
+  // The intervening rests stay where the musician wrote them.
+  function slots(P, v, age, relay, bars = v && phrase(v, age)) {
+    if (!v || !bars) return [];
+    const leaving = relay?.phase === 'exit';
+    const length = leaving ? Math.min(relay.bars, bars.length) : bars.length;
+    const result = [];
+    for (let n = 0; n < length && result.length < 2; n++) {
+      const c = age + (leaving ? length - n - 1 : n);
+      if (!active(P, v, c).length) continue;
+      const source = grid(v, c);
+      if ((source && hits(source).length) || v.n.t === 's') result.push({ c, source });
+    }
+    return leaving ? result.reverse() : result;
+  }
+  function gridContext(P, name, first, relay) {
+    const v = P.v.find(x => x.name === name);
+    return v ? { follow: !!v.follow, slots: slots(P, v, first, relay).map(s => s.c - first) } : undefined;
+  }
+  function chordTones(P, c, b) {
     const chord = chordAt(P, c, b);
-    const chordNotes = chord
-      ? chord.iv.map(n => (n + chord.root + 12) % 12)
-      : [0, 2, 4].map(n => (P.root + ladder(P.scale, n)) % 12);
-    const bass = v.kind === 'bass';
+    const tones = chord ? chord.iv.map(n => chord.root + n) : [0, 2, 4].map(n => P.root + ladder(P.scale, n));
+    return tones.map(n => ((n % 12) + 12) % 12);
+  }
+  // A number on a follow line indexes the chord, not the scale. Evaluate
+  // the source pitch in exactly the register used by the player.
+  function degreePitch(P, v, c, k, degree) {
+    const b = k / 16;
+    const ev = { v: String(degree), b, d: 1 / 16 };
+    const note = v.follow || v.add ? resolve(ev, v, P, c)[0] : ev;
+    return note ? tone(P, v, c, note) : undefined;
+  }
+  function voiceLead(ctx, k, proposed, previous, last, fromStep = k, duration = 1) {
+    const { v, P, c, ear } = ctx;
+    const b = (k / 16 + v.late + 1) % 1;
+    const chordNotes = chordTones(P, c, k / 16);
+    const bass = FAMILY(v.kind) === 'basse';
     const reference = Number.isFinite(+previous) ? +previous : 0;
-    const oct = Math.round(v.p.oct?.(c + b) ?? 0);
-    const pitch = d => midi(String(d), P, v, oct);
-    const intended = pitch(proposed),
-      from = pitch(reference);
+    const pitch = d => degreePitch(P, v, c, k, d);
+    const intended = pitch(proposed);
+    if (!Number.isFinite(intended)) return String(reference);
+    const from = degreePitch(P, v, c, fromStep, reference) ?? intended;
+    const reach = bass ? 5 : 7;
     let best = reference,
       cost = Infinity;
     for (const d of steps) {
-      const p = pitch(d),
-        leap = Math.abs(p - from),
+      const p = pitch(d);
+      if (!Number.isFinite(p)) continue;
+      const leap = Math.abs(p - from),
         common = chordNotes.includes(p % 12);
-      const octave = leap === 12 && style === 'acidTek' && v.kind === 'acid';
+      const octave = leap === 12 && v.kind === 'acid';
       const price =
         0.47 * Math.abs(p - intended) +
         0.23 * leap +
-        (octave ? 0 : Math.max(0, leap - (bass ? 5 : 7)) * 3) +
+        (octave ? 0 : Math.max(0, leap - reach) * 3) +
         (common ? 0 : last || k % 4 === 0 || bass ? 5 : 0.7) +
         (bass && p % 12 !== chordNotes[0] ? 1.5 : 0) +
-        120 * friction(ear.peers, b, b + 0.0625, p);
+        120 * friction(ear.peers, b, Math.min(1, b + duration / 16), p);
       if (price < cost) {
         cost = price;
         best = d;
@@ -54244,19 +54909,24 @@ const musicalReply = (() => {
     return String(best);
   }
   function change(ctx, input, variant) {
-    const { v, source, ear, style, roll } = ctx;
-    const [, stride, move, extra] = profile(style);
+    const { v, source, ear, roll } = ctx;
+    // Vary placement and contour independently of the listener's taste.
+    const stride = 1 + (variant % 3),
+      move = 1 + (Math.floor(variant / 2) % 2);
+    const extra = variant % 4 === 0 ? 0 : 1;
     const row = source.slice(),
       on = hits(row),
       melodic = SY.includes(v.kind),
       bass = v.kind === 'bass';
-    const fixed = new Set(on.slice(0, (melodic && on.length > 2) || ['clap', 'snare'].includes(v.kind) ? 2 : 1));
+    const fixed = new Set(
+      on.slice(0, (melodic && on.length > 2) || ['clap', 'snare'].includes(v.kind) ? 2 : 1)
+    );
     for (const k of on)
       if (row[k].notes.length > 1 || row[k].notes.some(t => melodic && !/^-?\d+$/.test(t))) fixed.add(k);
     const ringing = new Set();
     // An extra attack between the first two pitches changes the hook, even
     // if both original notes still occur at the correct time.
-    if (melodic && input) {
+    if (melodic) {
       const opening = on.length > 2 ? on[1] : on[0];
       for (let i = 0; i < opening; i++) if (!row[i]) ringing.add(i);
     }
@@ -54270,11 +54940,13 @@ const musicalReply = (() => {
     // Anchor a four-on-the-floor kick. Only a light pickup may vary.
     if (v.kind === 'kick') {
       if (variant % 2 === 0) return row;
-      const k = [15, 14, 7, 11].filter(k => !row[k] && (!input || input[k] !== '~'))[Math.floor(variant / 2) % 4];
+      const k = [15, 14, 7, 11].filter(k => !row[k] && (!input || input[k] !== '~'))[
+        Math.floor(variant / 2) % 4
+      ];
       if (k != null) row[k] = { notes: ['o'], d: 1 };
       return row;
     }
-    const room = !melodic && input ? Math.min(1, extra) : extra + (bass ? 0 : variant % 2);
+    const room = !melodic && input ? Math.min(1, extra) : extra + (bass || extra < 1 ? 0 : variant % 2);
     const cap = Math.max(fixed.size, Math.min(14, on.length + room));
     if (input && input.some(t => t !== '~')) {
       // Keep the model's positions and contour. Excess notes lose priority on
@@ -54288,26 +54960,29 @@ const musicalReply = (() => {
       const keep = selected.sort((a, b) => a.price - b.price).slice(0, Math.max(0, cap - fixed.size));
       for (const { k } of keep) row[k] = { notes: [input[k]], d: source[k]?.d || 1 };
       for (const k of on)
-        if (hits(row).length < Math.max(1, Math.floor(on.length * 0.6)) && space(k) < 100) row[k] ??= source[k];
+        if (hits(row).length < Math.max(1, Math.floor(on.length * 0.6)) && space(k) < 100)
+          row[k] ??= source[k];
     }
     const movable = hits(row).filter(k => !fixed.has(k));
     if (!input || input.every(t => t === '~') || variant >= 2) {
       const end = movable.at(-1 - (variant % Math.min(2, movable.length || 1)));
       const pivot = end ?? hits(row).at(-1);
       const shift = (variant % 2 ? 1 : -1) * stride;
-      const options = [pivot + shift, pivot - shift, pivot + stride * 2, pivot - stride * 2, 15, 11, 9, 7, 13]
+      const options = [
+        pivot + shift,
+        pivot - shift,
+        pivot + stride * 2,
+        pivot - stride * 2,
+        ...Array.from({ length: 16 }, (_, i) => i)
+      ]
         .filter(k => available(k) && k > on[0] && !fixed.has(k))
         .map(k => ({
           k,
-          cost:
-            space(k) +
-            0.22 * Math.abs(k - pivot - shift) +
-            roll(65) / 100 +
-            (style === 'roDub' && k % 4 === 0 ? 4 : 0)
+          cost: space(k) + 0.22 * Math.abs(k - pivot - shift) + roll(65) / 100
         }))
         .sort((a, b) => a.cost - b.cost);
       const dest = options[0]?.k;
-      if (end != null && (variant % 4 === 0 || (style === 'roDub' && movable.length > 1))) row[end] = null;
+      if (end != null && variant % 4 === 0) row[end] = null;
       else if (dest != null) {
         const base = row[pivot].notes.at(-1);
         if (end != null && (hits(row).length >= cap || variant % 3 !== 1)) row[end] = null;
@@ -54322,10 +54997,19 @@ const musicalReply = (() => {
       }
     }
     if (melodic) {
-      let past;
+      let past, fromStep;
       for (const k of hits(row)) {
         if (row[k] !== source[k])
-          row[k].notes[0] = voiceLead(ctx, k, row[k].notes[0], past, k === hits(row).at(-1));
+          row[k].notes[0] = voiceLead(
+            ctx,
+            k,
+            row[k].notes[0],
+            past,
+            k === hits(row).at(-1),
+            fromStep,
+            row[k].d
+          );
+        fromStep = k;
         past = row[k].notes.at(-1);
       }
     }
@@ -54358,7 +55042,8 @@ const musicalReply = (() => {
   // articulation and rests, then find a nearby note in the new harmony.
   function recall(row, ctx, contour) {
     const on = hits(row);
-    if (on.length < 3 || on.some(k => row[k].notes.length !== 1 || !/^-?\d+$/.test(row[k].notes[0]))) return false;
+    if (on.length < 3 || on.some(k => row[k].notes.length !== 1 || !/^-?\d+$/.test(row[k].notes[0])))
+      return false;
     let changed = false;
     for (let i = Math.max(2, on.length - contour.length); i < on.length; i++) {
       const k = on[i],
@@ -54367,36 +55052,222 @@ const musicalReply = (() => {
       const interval = contour[contour.length - on.length + i];
       const destination = ladder(ctx.P.scale, previous) + interval;
       const degree = steps.reduce((a, b) =>
-        Math.abs(ladder(ctx.P.scale, a) - destination) <= Math.abs(ladder(ctx.P.scale, b) - destination) ? a : b
+        Math.abs(ladder(ctx.P.scale, a) - destination) <= Math.abs(ladder(ctx.P.scale, b) - destination)
+          ? a
+          : b
       );
-      const next = voiceLead(ctx, k, degree, previous, i === on.length - 1);
+      const next = voiceLead(ctx, k, degree, previous, i === on.length - 1, on[i - 1], cell.d);
       if (cell.notes[0] === next) continue;
       row[k] = { ...cell, notes: [next] };
       changed = true;
     }
     return changed;
   }
-  function candidates(P, v, { style, age = 0, seed = 0, take = 0, input = null, relay, contour } = {}) {
+  // Observe the performed notes, not the words used to produce them.
+  // The same listener is used by the ranker and the read-only API.
+  function observeBar(P, v, c, events, rule) {
+    const pitched = SY.includes(v.kind);
+    const last = events.at(-1);
+    const mono = pitched && !!last && events.every((e, i) => !i || events[i - 1].b !== e.b);
+    const pitches = mono ? events.map(e => tone(P, v, c, e)) : [];
+    const leaps = pitches.slice(1).map((n, i) => Math.abs(n - pitches[i]));
+    const pc = pitches.at(-1) % 12;
+    return {
+      attacks: events.length,
+      accents: events.filter(e => rule.accents.includes(tick(e.b))).length,
+      late: !!last && Math.max(...events.map(e => e.b + e.d)) * 16 > rule.tail + 0.001,
+      wide: leaps.filter(n => n > rule.reach).length,
+      chord: mono ? chordTones(P, c, last.b).includes(pc) : null,
+      home: mono ? rule.land.some(d => (P.root + ladder(P.scale, d)) % 12 === pc) : null
+    };
+  }
+  function assess(P, style, bars = 2, age = 0, mix = null) {
+    const rule = phraseDirection.get(style);
+    if (!rule) return null;
+    const heard = { attacks: 0, accents: 0, sounding: 0, late: 0, wide: 0, endings: 0, chord: 0, home: 0 };
+    for (const v of P.v) {
+      if (v.mute || (mix && (!audible(v.name, P, mix) || mix[v.name]?.db <= -40))) continue;
+      for (let c = age; c < age + bars; c++) {
+        const events = active(P, v, c);
+        if (!events.length) continue;
+        const x = observeBar(P, v, c, events, rule);
+        heard.attacks += x.attacks;
+        heard.accents += x.accents;
+        if (!SY.includes(v.kind) || v.kind === 'bass') continue;
+        heard.sounding++;
+        heard.late += +x.late;
+        heard.wide += x.wide;
+        if (x.chord !== null) {
+          heard.endings++;
+          heard.chord += +x.chord;
+          heard.home += +x.home;
+        }
+      }
+    }
+    return { brief: phraseDirection.brief(style), bars, heard };
+  }
+  // Resolve the candidate through the actual voice (including follow, octave
+  // and listen). A pair is one gesture: the end of bar one affects bar two.
+  function phrasing(P, v, ctx, heard, prior, leaving) {
+    const { rule, source, c, ear } = ctx;
+    if (!rule || !heard.length) return 0;
+    const role = phraseDirection.role(ctx.style, v);
+    const tones = SY.includes(v.kind);
+    const melody = role === 'melodie';
+    const goal = rule.tail - (leaving ? 1 : 0);
+    const result = observeBar(P, v, c, heard, rule);
+    const growth = result.attacks - ctx.base.count;
+    let previous = prior,
+      cost = 0.64 * Math.abs(growth - (leaving ? -1 : rule.density));
+    if (rule.density < 0) cost += 1.1 * Math.max(0, growth);
+    if (role !== 'basse' && v.kind !== 'kick' && result.late) cost += leaving ? 1.2 : 0.45;
+    for (const e of heard) {
+      const k = tick(e.b - v.late),
+        pitch = tones && tone(P, v, c, e);
+      if (!source[k] && role !== 'basse') {
+        cost += rule.accents.includes(tick(e.b)) ? -1.1 : 0.15;
+        if (tick(e.b) % 4 === 0) cost += rule.offbeat * 1.8;
+        cost += 0.24 * ear.weight[tick(e.b)];
+      }
+      if (melody && previous && previous.at !== c + e.b && c + e.b - previous.at < 1.25) {
+        const leap = Math.abs(previous.pitch - pitch);
+        const slide = v.kind === 'acid' && leap === 12;
+        if (!slide) cost += 0.62 * Math.max(0, leap - rule.reach);
+      }
+      if (tones) previous = { at: c + e.b, pitch };
+    }
+    const last = heard.at(-1);
+    if (result.chord !== null && v.kind !== 'bass') {
+      // Reward a cadence without vetoing a short intentional suspension.
+      if (!result.chord) cost += (result.home ? 1.9 : 4.2) * (0.65 + rule.edge);
+      if (result.home) cost -= melody ? 1.25 : 0.65;
+    }
+    if (role !== 'basse' && v.kind !== 'kick')
+      cost += Math.max(0, (last.b + last.d) * 16 - goal) * (leaving ? 0.55 : 0.19);
+    return cost;
+  }
+  // A slow pad can span the entire phrase. Change a single inner voice at
+  // its written location. Replacing this row with an eight-bar grid would
+  // apply slow a second time on recompilation and move every release.
+  function sustained(P, v, { style, age, mix, take, input, relay }) {
+    if (
+      v.n.t !== 's' ||
+      v.n.k !== 8 ||
+      !SY.includes(v.kind) ||
+      v.steps.length ||
+      v.arp ||
+      v.add ||
+      v.follow ||
+      v.chance !== 1
+    )
+      return [];
+    const match = flatLine(unfold(v.raw)[0]).match(/"([^"]+)"/);
+    if (!match || !/^[\d\s,\[\]@~-]+$/.test(match[1])) return [];
+    const source = match[1],
+      timed = pattern => ({ ...v.n, n: parsePat(pattern, 0) });
+    const n = timed(source),
+      bars = [],
+      pool = [];
+    const rule = phraseDirection.get(style);
+    const attacks = (p, x, c) => active(p, x, c).map(e => ({ b: e.b, d: e.d, pitch: tone(p, x, c, e) }));
+    for (let c = age; c < age + 8; c++) bars.push({ c, ear: listen(P, v, c, mix), group: attacks(P, v, c) });
+    const sounding = bars.filter(row => row.group.length);
+    if (sounding.length < 2) return [];
+    const region = relay?.phase === 'exit' ? sounding.slice(-2) : sounding.slice(0, 2);
+    const target = region.at(-1);
+    const up = input?.[1]?.find(t => t !== '~');
+    for (const event of ask(n, target.c, v.seed)) {
+      if (!/^-?\d+$/.test(event.v)) continue;
+      const k = event.col;
+      for (const delta of [-1, 1, -2, 2]) {
+        const degree = +event.v + delta;
+        if (degree < -14 || degree > 21 || pool.length >= 8) continue;
+        const pattern = source.slice(0, k) + degree + source.slice(k + event.v.length);
+        const voice = { ...v, n: timed(pattern) },
+          trial = { ...P, v: P.v.map(x => (x === v ? voice : x)) };
+        let price = 0,
+          changes = 0,
+          reject = false;
+        for (const { c, ear, group } of bars) {
+          const out = attacks(trial, voice, c);
+          if (group.length !== out.length) {
+            reject = true;
+            break;
+          }
+          for (let i = 0; i < out.length; i++) {
+            const a = group[i],
+              b = out[i];
+            if (a.b !== b.b || a.d !== b.d) {
+              reject = true;
+              break;
+            }
+            if (a.pitch === b.pitch) continue;
+            if (c !== target.c || ++changes > 1 || Math.abs(a.pitch - b.pitch) > 4) {
+              reject = true;
+              break;
+            }
+            const neighbors = out.filter(q => q !== b && q.b < b.b + b.d && q.b + q.d > b.b);
+            if (neighbors.some(q => Math.abs(q.pitch - b.pitch) < 3)) {
+              reject = true;
+              break;
+            }
+            const pcs = chordTones(P, c, b.b);
+            if (!pcs.includes(b.pitch % 12)) {
+              reject = true;
+              break;
+            }
+            for (let bar = c; bar < Math.min(age + 8, c + b.b + b.d); bar++) {
+              const peers = bars[bar - age].ear.peers;
+              const low = Math.max(0, c + b.b - bar),
+                high = Math.min(1, c + b.b + b.d - bar);
+              if (friction(peers, low, high, b.pitch) > friction(peers, low, high, a.pitch) + 0.001)
+                reject = true;
+            }
+            price += Math.abs(delta) + (up !== undefined ? Math.abs(+up - degree) * 0.35 : 0);
+            if (rule?.land.some(d => (P.root + ladder(P.scale, d)) % 12 === b.pitch % 12)) price -= 0.6;
+          }
+          if (reject) break;
+        }
+        if (reject || changes !== 1) continue;
+        const notes = region.reduce((sum, a) => sum + a.group.length, 0);
+        const summary = [
+          profile(style),
+          v.name,
+          'une note de l’accord · tenues conservées',
+          ...(input ? ['grille du modèle adaptée'] : [])
+        ].join(' · ');
+        pool.push({ pattern, summary, penalty: price, adjusted: !!input, changed: 1, notes, before: notes });
+      }
+    }
+    pool.sort((a, b) => a.penalty - b.penalty);
+    const skip = take % Math.max(1, pool.length);
+    return pool.slice(skip).concat(pool.slice(0, skip));
+  }
+  function candidates(P, v, { style, age = 0, seed = 0, take = 0, input = null, relay, contour, mix } = {}) {
     if (!v || v.mute || v.loop || input?.every(row => row.every(t => t === '~'))) return [];
-    const bars = phrase(v);
+    if (mix && (!audible(v.name, P, mix) || mix[v.name]?.db <= -40)) return [];
+    if (v.n.t === 's') return sustained(P, v, { style, age, mix, take, input, relay });
+    if (v.n.t === 'f') return [];
+    const bars = phrase(v, age);
     if (!bars) return [];
-    const sections = [];
     const leaving = relay?.phase === 'exit',
       arriving = relay?.phase === 'arrival';
-    const length = leaving ? Math.min(relay.bars, bars.length) : bars.length;
-    for (let offset = 0; offset < length && sections.length < 2; offset++) {
-      const c = age + (leaving ? length - 1 - offset : offset),
-        source = grid(v, c);
-      if (!source || !hits(source).length || !active(P, v, c).length) continue;
-      const ear = listen(P, v, c);
-      sections.push({ P, v, c, source, style, ear, base: measure(P, v, c, ear) });
-    }
+    const rule = phraseDirection.get(style);
+    const sections = slots(P, v, age, relay, bars).map(({ c, source }) => {
+      const ear = listen(P, v, c, mix);
+      return { P, v, c, source, style, rule, ear, base: measure(P, v, c, ear) };
+    });
     if (!sections.length) return [];
-    if (leaving) sections.reverse();
-    const random = [v.raw, style]
-      .join('')
-      .split('')
-      .reduce((a, x) => stir(a, x.charCodeAt(0)), stir(seed, age));
+    const random = v.raw.split('').reduce((a, x) => stir(a, x.charCodeAt(0)), stir(seed, age));
+    // Edits are local to the chosen slots. A different time base, a
+    // probability operator or a step effect must not rewrite the rests.
+    const untouched = [];
+    const fingerprint = (score, voice, bar) =>
+      active(score, voice, bar)
+        .map(e => [e.v, Math.round(e.b * 9600), Math.round(e.d * 9600), e.velocity].join(':'))
+        .join(' ');
+    for (let c = age; c < age + 8; c++)
+      if (!sections.some(s => s.c === c)) untouched.push([c, fingerprint(P, v, c)]);
     const pool = new Map();
     for (let j = 0; j < 8; j++) {
       const rolls = seeded(stir(random, j)),
@@ -54410,7 +55281,8 @@ const musicalReply = (() => {
           contour?.length &&
           j >= 4 &&
           b === sections.length - 1 &&
-          FAMILY(v.kind) === 'melodie' &&
+          SY.includes(v.kind) &&
+          v.kind !== 'bass' &&
           !v.follow
         )
           recalled = recall(row, context, contour);
@@ -54434,15 +55306,19 @@ const musicalReply = (() => {
         notes = 0,
         before = 0,
         risk = false;
-      for (const { c, ear, base } of sections) {
+      let previous;
+      for (const ctx of sections) {
+        const { c, ear, base } = ctx;
         const a = measure(trial, voice, c, ear);
         if (!a.count || a.high > base.high || a.unison > base.unison || a.rub > base.rub + 0.06) {
           risk = true;
           break;
         }
+        const heard = active(trial, voice, c);
+        const last = heard.at(-1);
+        penalty += phrasing(trial, voice, ctx, heard, previous, leaving);
+        if (SY.includes(v.kind)) previous = { at: c + last.b, pitch: tone(trial, voice, c, last) };
         if (leaving || arriving) {
-          const heard = active(trial, voice, c);
-          const last = heard.at(-1);
           if (leaving) {
             penalty += Math.max(0, a.count - base.count) * 2.25;
             if (v.kind !== 'kick' && v.kind !== 'bass') penalty += Math.max(0, last.b + last.d - 0.75) * 6;
@@ -54467,11 +55343,12 @@ const musicalReply = (() => {
         penalty += Math.abs(a.count - base.count) * 0.38 + a.rub * 18;
       }
       if (risk || !changed || (input && DR.includes(v.kind) && notes > before + sections.length)) continue;
+      if (untouched.some(([c, before]) => fingerprint(trial, voice, c) !== before)) continue;
       if (recalled) penalty -= 1.9;
       const adjusted = diffs.some(Boolean);
       penalty += diffs.reduce((a, b) => a + b, 0) * 0.45;
       const summary = [
-        style === 'acidTek' && v.kind !== 'acid' ? 'Dalston · relance syncopée' : profile(style)[0],
+        profile(style),
         v.name,
         ...(leaving
           ? ['sortie dans ' + relay.bars + ' mes.']
@@ -54509,24 +55386,21 @@ const musicalReply = (() => {
         played += a.span;
         doubles += a.unison - (b?.unison || 0);
       }
-      if (after - before > 0.38 && after > played * 0.22) issues.push(v.name + ' · frottements de demi-ton tenus');
+      if (after - before > 0.38 && after > played * 0.22)
+        issues.push(v.name + ' · frottements de demi-ton tenus');
       if (doubles >= 6) issues.push(v.name + ' · ' + doubles + ' attaques de plus sur le kick');
     }
     return issues;
   }
   // Only numbers derived from the active deck. No sample IDs, text or refusal notes.
-  function phraseMap(P, name, first, relay) {
+  function phraseMap(P, name, first, relay, mix) {
     const v = P.v.find(x => x.name === name);
     const positions = events => [...new Set(events.map(e => tick(e.b)))].sort((a, b) => a - b);
-    let range = [first, first + 1];
-    if (v && relay?.phase === 'exit') {
-      const n = Math.min(relay.bars, phrase(v)?.length || 2);
-      const sounding = Array.from({ length: n }, (_, k) => first + k).filter(c => active(P, v, c).length);
-      if (sounding.length >= 2) range = sounding.slice(-2);
-      else if (sounding.length) range = [sounding[0], sounding[0] + 1];
-    }
+    const range = slots(P, v, first, relay).map(s => s.c);
+    if (!range.length) range.push(first);
+    if (range.length === 1) range.push(range[0] + 1);
     return range.map(c => {
-      const ear = listen(P, v, c);
+      const ear = listen(P, v, c, mix);
       const chord = chordAt(P, c, 0);
       const tones = (
         chord ? chord.iv.map(n => chord.root + n) : [0, 2, 4].map(n => P.root + ladder(P.scale, n))
@@ -54539,9 +55413,8 @@ const musicalReply = (() => {
       };
     });
   }
-  return { candidates, audit, profile, phraseMap };
+  return { candidates, audit, profile, phraseMap, gridContext, assess };
 })();
-
 // A transaction owns one version of one deck. Neither an id nor a permission
 // received from a model ever determines the author, the target or the clock.
 const writing = (() => {
@@ -54752,7 +55625,9 @@ const writing = (() => {
       protected: duo.writingPins(i),
       held: agreement.hands(i, d),
       pending: waiting[i] ? view(waiting[i]) : null,
+      direction: phraseDirection.brief(d.origin?.recipe?.style ?? showRun?.flow?.style),
       handoff: phraseRelay.before(showRun, nextBar) ?? null,
+      connection: isDirecting() && $('voiceHandoff').checked ? d.P.liveInfo?.connection ?? null : null,
       relay: isDirecting() && showRun?.flow?.relay && curBar >= showRun.flow.relay.bar && curBar < showRun.flow.relay.bar+8
         ? showRun.flow.relay : null,
       last: last[i],
@@ -54839,6 +55714,10 @@ const writing = (() => {
   const operations = [
     'capabilities.list',
     'language.schema',
+    'direction.read',
+    'score.assess',
+    'knobs.read',
+    'knobs.play',
     'session.snapshot',
     'score.read',
     'score.compile',
@@ -54872,9 +55751,21 @@ const writing = (() => {
             ]
           },
           time: 'bar (1-based)',
-          approval: 'DJ only'
+          approval: 'DJ only',
+          modulation: {read:'knobs.read', play:'knobs.play', identity:['session','deck','title','revision','token'],
+            knobs:['voice','parameter','positionPercent'], paths:[[1,5,12,-4],[2,-6,0,8]],
+            units:'relative percentage points, index from 1, return to score', bars:[.0625,8], maxPaths:16,maxPoints:32}
         });
       if (op === 'language.schema') return ok(structuredClone(scoreLanguage()));
+      if (op === 'direction.read' || op === 'score.assess') {
+        check(typeof r.style==='string' && phraseDirection.get(r.style), 'style', 'Niche inconnue.');
+        if (op === 'direction.read') return ok({ brief:phraseDirection.brief(r.style) });
+        const bars=r.bars ?? 2;
+        check(Number.isInteger(bars) && bars>=1 && bars<=16,'bars','Choisis entre 1 et 16 mesures.');
+        const P = parseCode(r.code);
+        scoreWindow(P,bars,false);
+        return ok(musicalReply.assess(P, r.style, bars));
+      }
       if (op === 'session.snapshot')
         return ok(structuredClone({ session, playing, decks: [inspect(0), inspect(1)] }));
       if (op === 'score.compile') return ok(scoreWindow(parseCode(r.code), r.bars ?? 1, r.events !== false));
@@ -54891,6 +55782,14 @@ const writing = (() => {
       const i = sideOf(r.deck);
       if (op === 'score.read') return ok(structuredClone(inspect(i)));
       if (op === 'meters.read') return ok(levels(i));
+      if (op === 'knobs.read') return ok(structuredClone({...identity(i), ...agreement.readKnobs(i,source?.author||'api')}));
+      if (op === 'knobs.play') {
+        verify(i,r);
+        const result=agreement.playKnobs(i,r,source?.author||'api');
+        check(result,'paths','Courbes invalides.');
+        check(['applied','waiting','ready'].includes(result.status), result.status, 'Relis les potentiomètres de la platine.');
+        return ok(structuredClone(result));
+      }
       const preview = op === 'score.diff';
       const replace = op === 'score.replace' || (preview && 'code' in r);
       check(
@@ -55216,7 +56115,10 @@ const writing = (() => {
       deck: labels[i],
       code,
       locked: duo.writingPins(i),
-      phrase: musicalReply.phraseMap(d.P,focus[i],Math.max(0,slot.bar-item.start),relay),
+      phrase: musicalReply.phraseMap(d.P, focus[i], Math.max(0,slot.bar-item.start), relay, i ? d.mix : mix),
+      direction: phraseDirection.targets(run.flow.style),
+      grid: musicalReply.gridContext(d.P, focus[i], Math.max(0,slot.bar-item.start), relay),
+      heard: musicalReply.assess(d.P, run.flow.style, 2, Math.max(0,slot.bar-item.start), i ? d.mix : mix)?.heard,
       relay,
       ...(focus[i]
         ? { patternOnly: focus[i], pitched: SY.includes(d.P.v.find(v => v.name === focus[i]).kind) }
@@ -55306,6 +56208,7 @@ const writing = (() => {
       seed: e?.recipe.seed ?? d.P.seed,
       relay: e && showRun?.entries.includes(e) ? phraseRelay.before(showRun,at) : undefined,
       contour: phraseRelay.memoryFor(e,at),
+      mix: i ? d.mix : mix,
       input
     });
     const pool = ideas.filter((x) => {
@@ -55508,6 +56411,7 @@ const writing = (() => {
     link = null;
     cli.control.abort();
     if (cli.paired) exchange(cli, 'end', {}).catch(() => {});
+    agreement.disconnectClient();
     for (const i of [0, 1]) if (waiting[i]?.author === 'cli') drop(i, 'revoked');
     reflectLink(message);
   }

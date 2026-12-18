@@ -65,7 +65,8 @@ const { createServer } = require('../src/ollama.cjs');
       data.format.properties.write?.type === 'array'
         ? [Array(16).fill('~'), Array(16).fill('o')]
         : 'hat "~ x" gain .31';
-    return Response.json({ message: { content: JSON.stringify({ moves, touch: 1, write }) } });
+    const touch = data.format.properties.touch?.type==='array' ? [[1,-3,7],[2,10,-5]] : 1;
+    return Response.json({ message: { content: JSON.stringify({ moves, touch, write }) } });
   };
   try {
     const list = 'local-models';
@@ -128,6 +129,11 @@ const { createServer } = require('../src/ollama.cjs');
     };
     assert.equal((await post('direct', { ...ctx, duet }, session)).body.touch, 1);
     assert.equal(requests.at(-1).data.format.properties.touch.maximum, 1);
+    const panel = { ...duet, knobs: [['acid', 'reso', 30], ['hat', 'pan', 50]] };
+    const gestures = await post('direct',{...ctx,duet:panel},session);
+    assert.deepEqual(gestures.body.touch,[[1,-3,7],[2,10,-5]]);
+    assert.equal(requests.at(-1).data.format.properties.touch.maxItems,16);
+    assert.equal((await post('direct',{...ctx,duet:{...panel,knobs:[['hat','pan',101]]}},session)).status,400);
     assert.equal(
       (await post('direct', { ...ctx, duet: { ...duet, choices: [['kick', 'master', 1, 2]] } }, session)).status,
       400
@@ -164,7 +170,7 @@ const { createServer } = require('../src/ollama.cjs');
     assert.equal((await post('direct', ctx, session)).status, 422);
     digest = 'changed';
     assert.equal((await post('direct', ctx, session)).status, 409);
-    assert.equal(requests.filter(r => r.url.endsWith('/chat')).length, 6);
+    assert.equal(requests.filter(r => r.url.endsWith('/chat')).length, 7);
     console.log('OK · origines, sessions, modèles locaux, schéma fermé, filtrage, refus, remplacement du modèle');
   } finally {
     global.fetch = realFetch;

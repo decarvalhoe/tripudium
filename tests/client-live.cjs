@@ -116,7 +116,24 @@ async function within(p, ms = 16000) {
       revision: after.revision
     };
     assert.equal((await cmd(req)).status, 'waiting');
+    await p.click('#duetDesk > summary');
+    await p.selectOption('#duetMode0', 'direct');
+    const panel=await cmd({op:'knobs.read',deck:'A'});
+    const {session,title,revision,deck,token:snapshot}=panel;
+    const knob=key=>panel.knobs.findIndex(([v,k])=>v==='acid'&&k===key)+1;
+    const paths=[[knob('cut'),5,12,-5],[knob('reso'),-5,2,4]];
+    const timings=[];
+    for(let j=0;j<20;j++){
+      const start=performance.now();
+      const move=await cmd({op:'knobs.play',session,title,revision,deck,token:snapshot,paths,bars:4});
+      assert.equal(move.status,'applied',JSON.stringify(move));
+      timings.push(performance.now()-start);
+    }
+    timings.sort((a,b)=>a-b);
+    console.log('CLI · 20 lots de 2 courbes · médiane et p95 aller-retour en ms',timings[9].toFixed(2),timings[18].toFixed(2));
+    assert.equal((await cmd({op:'knobs.read',deck:'A'})).moving.length,2);
     await p.click('#writeCliOff');
+    assert.equal(await p.evaluate(()=>TripudiumLive.request({op:'knobs.read',deck:'A'}).moving.length),0);
     assert.equal((await within(closed, 5000))[0], 0);
     assert.deepEqual(
       await p.evaluate(() => [
