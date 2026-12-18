@@ -53,6 +53,7 @@ async function boundary() {
 async function browserTest() {
   const folder = await fs.mkdtemp(path.join(os.tmpdir(), 'tripudium-qa-'));
   let lists = 0, calls = 0, wakes = 0, plans = 0, hold, failed = false, paid = 0;
+  let localKey = 'qa-local-private', localDown = false, probes = 0;
   const moves = ['rest', 'bass', 'drums'].map(move => ({ move, brief: 'deep' }));
   const provider = {
     async list() { lists++; return [{ client: 'codex', models: [{ id: 'qa-one' }, { id: 'qa-two' }] }]; },
@@ -66,6 +67,7 @@ async function browserTest() {
     const context = await browser.newContext({ viewport: { width: 1370, height: 930 } });
     await context.grantPermissions(['local-network-access'], { origin });
     const p = await context.newPage();
+    await p.clock.install();
     const errors = [];
     p.setDefaultTimeout(12000);
     p.on('pageerror', e => errors.push(e.message));
@@ -82,17 +84,31 @@ async function browserTest() {
         assert.equal(req.postData(), '{}');
         if (hold) await hold;
         if (failed) return route.abort();
+        if (localDown) {
+          localDown = false;
+          localKey = 'qa-local-renewed';
+        }
         return send({ launcher: 1, ollama: true, subscriptions: true });
       }
       if (uri.port === '17854') {
-        if (failed) return route.abort();
+        if (failed || localDown) return route.abort();
+        if (uri.pathname === '/linked') {
+          probes++;
+          if (req.headers()['x-tripudium'] !== localKey)
+            return route.fulfill({ status: 403, json: {}, headers: { 'Access-Control-Allow-Origin': origin } });
+          return send({ linked: true });
+        }
         if (uri.pathname === '/local-models')
-          return send({ session: 'qa-local-private', models: [{ id: 'qa:one' }, { id: 'qa:two' }], hints: true });
+          return send({ session: localKey, models: [{ id: 'qa:one' }, { id: 'qa:two' }], hints: true });
         assert.equal(uri.pathname, '/direct');
         plans++;
         return send({ moves });
       }
       if (uri.port === '17848') {
+        if (uri.pathname === '/linked') {
+          assert.equal(req.headers()['x-tripudium'], 'qa-cloud-private');
+          return send({ linked: true });
+        }
         paid++;
         if (uri.pathname === '/models')
           return send({ session: 'qa-cloud-private', models: [{ id: 'claude-test', label: 'Test' }], live: true });
@@ -117,6 +133,29 @@ async function browserTest() {
     await launchSet();
     assert.equal(wakes, 0);
     await stop();
+    await click('lcAgent');
+    await click('mixRetry');
+    await p.waitForFunction(() => !$('mixRetry').disabled && $('mixNote').textContent.includes('Relais ouverts'));
+    assert.equal(wakes, 1);
+    assert.equal(await p.evaluate(() => playing), false);
+    assert.equal(await p.inputValue('#mixStart'), '');
+    await pick('ready');
+    await back();
+    await launchSet();
+    await p.waitForFunction(() => !$('mixRetry').disabled && $('mixNote').textContent.includes('Ollama'));
+    const standby = wakes, startProbes = probes;
+    await p.clock.fastForward(31000);
+    await p.waitForFunction(() => !$('mixRetry').disabled);
+    assert.ok(probes > startProbes);
+    assert.equal(wakes, standby);
+    localDown = true;
+    await p.clock.fastForward(31000);
+    await p.waitForFunction(() => !$('mixRetry').disabled && $('mixNote').textContent.includes('Ollama'));
+    assert.equal(wakes, standby + 1);
+    assert.ok(await p.evaluate(() => playing && isDirecting() && !showRun.flow.pilot));
+    assert.equal(plans, 0);
+    await stop();
+    localKey = 'qa-local-private';
     await click('lcAgent');
     await pick('local');
     await back();
@@ -146,11 +185,27 @@ async function browserTest() {
     await p.reload();
     assert.equal(wakes, before);
     await launchSet();
-    await p.waitForFunction(() => showRun.flow.pilot?.model === 'qa:two');
+    await p.waitForFunction(() => showRun.flow.pilot?.model === 'qa:two' && !$('mixRetry').disabled && !showRun.flow.pilot.job);
+    const atLoss = wakes;
+    await p.evaluate(() => {
+      window.testFlow = showRun.flow;
+      window.testPilot = showRun.flow.pilot;
+      window.testPlan = testPilot.plan;
+    });
+    localDown = true;
+    await p.clock.fastForward(31000);
+    await p.waitForFunction(() => !$('mixRetry').disabled && showRun.flow.pilot.session === 'qa-local-renewed');
+    assert.equal(wakes, atLoss + 1);
+    assert.ok(probes > 0);
+    assert.ok(await p.evaluate(() => playing && isDirecting() && showRun.flow === testFlow &&
+      testFlow.pilot === testPilot && testPilot.plan === testPlan && testPilot.model === 'qa:two'));
     await stop();
+    const still = wakes;
+    await p.clock.fastForward(60000);
+    assert.equal(wakes, still);
     failed = true;
     await launchSet();
-    await p.waitForFunction(() => !$('mixRetry').hidden);
+    await p.waitForFunction(() => !$('mixRetry').disabled && $('mixNote').textContent.includes('Mix autonome'));
     assert.ok(await p.evaluate(() => playing && isDirecting() && !showRun.flow.pilot));
     failed = false;
     await click('lcAgent');
@@ -187,6 +242,18 @@ async function browserTest() {
     assert.equal(await p.evaluate(() => showRun.flow.pilot.model), 'qa-two');
     assert.equal(lists, 2);
     assert.equal(calls, 0);
+    await p.waitForFunction(() => !$('mixRetry').disabled);
+    const previous = await p.evaluate(() => showRun.flow.pilot.session);
+    await close(server);
+    server = accounts.createServer(provider, folder);
+    await listen(server, oldPort);
+    await p.clock.fastForward(31000);
+    await p.waitForFunction(prev => showRun.flow.pilot.session !== prev, previous);
+    assert.equal(lists, 3);
+    assert.equal(calls, 0);
+    assert.ok(await p.evaluate(() => playing && isDirecting() && showRun.flow.pilot.mode === 'ask' &&
+      showRun.flow.pilot.model === 'qa-two' && $('subModel').value === 'qa-two'));
+    console.log('OK · coupures en plein set, session locale et abonnement rétablis, aucun renvoi de consigne');
     assert.equal(await p.evaluate(() => JSON.stringify(localStorage).includes('qa-local-private')), false);
     await click('lcAgent');
     await click('pilotSub');
@@ -198,7 +265,7 @@ async function browserTest() {
     await p.reload();
     await launchSet();
     await p.waitForFunction(() => showRun.flow.pilot?.mode === 'live' && showRun.flow.pilot.plan.size > 0);
-    assert.equal(lists, 3);
+    assert.equal(lists, 4);
     assert.ok(calls >= 2);
     const post = (route, key, data = {}) => fetch(base + '/' + route, {
       method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json', 'X-Tripudium': key }, body: JSON.stringify(data)
@@ -206,7 +273,7 @@ async function browserTest() {
     const { nonce } = await (await post('challenge', 'challenge')).json();
     assert.equal((await post('pair', nonce, { proof: '0'.repeat(128) })).status, 403);
     assert.equal((await post('pair', nonce)).status, 403);
-    assert.equal(lists, 3);
+    assert.equal(lists, 4);
     await click('lcAgent');
     await click('pilotSub');
     await click('subOff');
@@ -216,7 +283,7 @@ async function browserTest() {
     await launchSet();
     assert.equal((await post('challenge', 'challenge')).status, 403);
     assert.ok(await p.evaluate(() => !showRun.flow.pilot));
-    assert.equal(lists, 3);
+    assert.equal(lists, 4);
     await stop();
     assert.equal(paid, 0);
     await click('lcAgent');
@@ -240,6 +307,13 @@ async function browserTest() {
     await launchSet();
     await p.waitForFunction(() => showRun.flow.pilot?.kind === 'cloud' && showRun.flow.pilot.plan.size > 0);
     assert.ok(paid > count);
+    await p.waitForFunction(() => !showRun.flow.remote && !showRun.flow.pilot.job && !$('mixRetry').disabled);
+    await click('lcAgent');
+    const paidBefore = paid;
+    await click('mixRetry');
+    await p.waitForFunction(() => !$('mixRetry').disabled && $('mixNote').textContent.includes('Relais connecté'));
+    assert.equal(paid, paidBefore);
+    await back();
     assert.ok(!(await p.evaluate(() => JSON.stringify(localStorage).includes('qa-cloud-private'))));
     await stop();
     const end = wakes;
@@ -248,6 +322,21 @@ async function browserTest() {
     assert.equal(wakes, end);
     await stop();
     console.log('OK · Claude API sur activation explicite uniquement, aucun départ externe sur un lien partagé');
+    assert.equal(await p.locator('#mixHelp').evaluate(el => el.hidden), true);
+    await p.close();
+    const filePage = await context.newPage();
+    const unexpected = [];
+    await filePage.route(/^https?:/, route => {
+      unexpected.push(new URL(route.request().url()).origin);
+      return route.abort();
+    });
+    await filePage.goto(require('node:url').pathToFileURL(path.join(__dirname, '../index.html')).href + '?live=roDub');
+    await filePage.click('#lcAgent');
+    await filePage.click('#mixHelp summary');
+    assert.ok(await filePage.isVisible('#mixHelp code'));
+    assert.equal(await filePage.isVisible('#mixRetry'), false);
+    assert.deepEqual(unexpected, []);
+    console.log('OK · veille sans direction, secours depuis le fichier HTML, aucun relais sollicité hors contexte');
     assert.deepEqual(errors, []);
     console.log('OK · autorisation, redémarrage du relais, demande seule, mode continu, preuve invalide, révocation');
   } finally {

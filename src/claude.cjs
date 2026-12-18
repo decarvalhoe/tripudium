@@ -115,7 +115,7 @@ function serve({ filename, workspace, root, indexPath, port = 17848, live = fals
         external = source === site || source === 'http://127.0.0.1:17856';
       const music = req.url === '/collection' || req.url === '/record';
       if ((!local && !external) || (music && !local)) throw error(403);
-      if (!music && !['/models', '/score'].includes(req.url)) throw error(404);
+      if (!music && !['/models', '/score', '/linked'].includes(req.url)) throw error(404);
       if (external) {
         res.setHeader('Access-Control-Allow-Origin', source);
         res.setHeader('Vary', 'Origin');
@@ -179,6 +179,7 @@ function serve({ filename, workspace, root, indexPath, port = 17848, live = fals
       }
       const auth = sessions.get(req.headers['x-tripudium']);
       if (!auth || auth.source !== source || auth.expires < Date.now()) throw error(403);
+      if (req.url === '/linked') return end({ linked: true });
       const { model, kind } = body;
       let prompt = body.prompt;
       const prefixes = {

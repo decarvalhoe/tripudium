@@ -265,7 +265,7 @@ function createServer() {
     res.on('close', () => controller.abort());
     try {
       if (req.headers.host !== host + ':' + port || !origins.has(origin)) fail(403);
-      if (!['/local-models', '/direct'].includes(req.url)) fail(404);
+      if (!['/local-models', '/direct', '/linked'].includes(req.url)) fail(404);
       res.setHeader('Access-Control-Allow-Origin', origin);
       if (req.method === 'OPTIONS') {
         res.setHeader('Access-Control-Allow-Methods', 'POST');
@@ -304,6 +304,8 @@ function createServer() {
       }
       const auth = sessions.get(token);
       if (!auth || auth.origin !== origin) fail(403);
+      // Check the relay session without loading a model or extending its lifetime.
+      if (req.url === '/linked') return send(200, { linked: true });
       const { model } = body;
       const selected = auth.entries.find((m) => m.id === model);
       if (!selected) fail(409);

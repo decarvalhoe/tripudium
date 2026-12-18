@@ -6903,6 +6903,8 @@ html[data-da] #liveState strong::after {
 #lcDesk #mixStart { flex: 1 1 210px; min-width: 0; text-overflow: ellipsis; }
 #mixNote { flex-basis: 100%; line-height: 1.45; color: #98dce3; overflow-wrap: anywhere; }
 #mixNote:empty { display: none; }
+#mixHelp { margin: 8px 0; font-size: 12px; line-height: 1.45; color: #c1d5df; overflow-wrap: anywhere; }
+#mixHelp summary { cursor: pointer; }
 #writeAlerts {display:flex;align-items:center;gap:4px;flex:0 1 auto;min-width:0}
 #writeAlerts:not(:has(button:not([hidden]))){display:none}
 #writeAlerts button {min-width:0}
@@ -8355,9 +8357,15 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
        <option value="sub">Reprendre mon abonnement · quota</option>
        <option value="cloud">Reprendre Claude API · facturable</option>
      </select>
-     <button id="mixRetry" hidden>Réessayer</button>
+     <button id="mixRetry" type="button" title="Réveiller les relais sur cet ordinateur, sans arrêter le mix">Relancer les relais</button>
      <div id="mixNote" role="status"></div>
    </div>
+   <details id="mixHelp" hidden><summary>Installer ou dépanner les relais</summary>
+       <p id="mixDownload" hidden><a href="https://github.com/decarvalhoe/tripudium/archive/refs/heads/main.zip" rel="noopener">Télécharge le projet</a> et extrais le ZIP sur le poste du mix.</p>
+       <p>Avec Node.js 22 ou plus récent, ouvre un terminal dans le dossier Tripudium et lance <code>node src/demarrage.cjs --repair</code>. Garde cette fenêtre ouverte. Sous Windows, tu peux aussi double-cliquer sur <strong>Relancer-Tripudium.cmd</strong>.</p>
+       <p>Ouvre le <a href="http://127.0.0.1:17856/?live=1" target="_blank" rel="noopener noreferrer">studio local</a> sur le même ordinateur ou utilise le site officiel avec l’accès au réseau local. Le fichier HTML seul permet de mixer en autonome.</p>
+       <p>Pour une reprise automatique pendant la lecture, choisis une connexion dans « Au départ du mix ». Le son continue si un relais se coupe.</p>
+   </details>
    <div id="pilotTabs" role="group" aria-label="Configurer la direction artistique">
      <button id="pilotAuto" aria-pressed="true">Autonome</button>
      <button id="pilotLocal" aria-pressed="false">IA locale</button>
@@ -8374,7 +8382,8 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
      <div class="lcForm"><button class="go" id="localStart" disabled>Activer en continu</button></div>
      <p id="localMsg" role="status">Lance Ollama et le relais sur cet ordinateur. Autorise le réseau local si Chrome le demande.</p>
      <details><summary>Installer le relais local</summary>
-     <p>Avec Ollama, un modèle de conversation et Node.js 22 ou plus récent, <a href="./src/ollama.cjs" download="ollama.cjs">télécharge le relais</a> puis exécute <code>node ollama.cjs</code> dans son dossier. Garde la fenêtre ouverte pendant le set.</p></details>
+     <p>Lance Ollama avec un modèle de conversation sur ce poste, puis clique sur <strong>Relancer les relais</strong> dans le studio local.</p>
+     <p class="separateRelay">Avec Node.js 22 ou plus récent, tu peux aussi <a href="./src/ollama.cjs" download="ollama.cjs">télécharger le relais seul</a> et lancer <code>node ollama.cjs</code> dans son dossier. Garde la fenêtre ouverte pendant le set.</p></details>
    </div>
     <div id="subPane" hidden>
      <p id="subIntro">Choisis Codex avec ton compte ChatGPT ou Claude Code avec ton compte Claude. Connecte-toi d’abord dans le client officiel de cet ordinateur.</p>
@@ -8398,7 +8407,8 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
      </div>
      <p class="subCost">Tes consignes et le contexte musical partent au fournisseur choisi. Les demandes utilisent ton forfait ou tes crédits. Aucune bascule vers une clé API.</p>
      <details><summary>Installer ou relancer le relais sur ce poste</summary>
-      <p>Avec Node.js 22+ et un client officiel récent connecté avec ton compte, <a href="./src/abonnements.cjs" download="abonnements.cjs">télécharge abonnements.cjs</a> et lance <code>node abonnements.cjs</code> dans son dossier. Laisse le terminal ouvert.</p>
+      <p>Connecte le client officiel sur le poste du mix, puis clique sur <strong>Relancer les relais</strong> dans le studio local.</p>
+      <p class="separateRelay">Avec Node.js 22 ou plus récent, tu peux aussi <a href="./src/abonnements.cjs" download="abonnements.cjs">télécharger le relais seul</a> et lancer <code>node abonnements.cjs</code> dans son dossier. Laisse le terminal ouvert.</p>
       <p>Pour te connecter, utilise <code>codex login</code> avec ChatGPT ou <code>claude auth login</code> dans le terminal. Autorise la fenêtre et l’accès au réseau local pour Tripudium. <a href="https://github.com/decarvalhoe/tripudium/blob/main/docs/composition.md#agents-par-abonnement" target="_blank" rel="noopener">Aide</a></p>
      </details>
     </div>
@@ -51276,7 +51286,9 @@ const liveLab = (() => {
   function cancelBoot() {
     bootJob?.abort();
     bootJob = null;
-    $('mixRetry').hidden = true;
+    clearTimeout(pulse);
+    misses = 0;
+    $('mixRetry').disabled = false;
     bootNote('');
   }
   function setStartup(mode, selection) {
@@ -51306,9 +51318,13 @@ const liveLab = (() => {
       : mode === 'cloud'
         ? chosen ? chosen.model + ' · appels facturables à chaque set continu'
           : 'Active Claude en continu une fois. Les prochains sets continus feront des appels facturables.'
-        : mode ? 'Le lanceur de ce PC démarrera les relais. La musique part immédiatement.' : '');
+        : mode ? 'Le lanceur local démarrera les relais. La musique part immédiatement.' : '');
   }
   function bindStartup() {
+    $('mixHelp').hidden = temporaryStudio;
+    const hosted = location.href.startsWith(publicStudio);
+    $('mixDownload').hidden = !hosted;
+    for (const link of document.querySelectorAll('.separateRelay')) link.hidden = !hosted;
     if (!canBoot) return;
     $('mixBoot').hidden = temporaryStudio;
     let saved;
@@ -51329,7 +51345,7 @@ const liveLab = (() => {
       describeStartup();
       if (playing && $('mixStart').value) mixStarted();
     };
-    $('mixRetry').onclick = () => mixStarted();
+    $('mixRetry').onclick = () => restoreRelays(true);
   }
   async function wakeRelays(signal) {
     const timeout = AbortSignal.timeout(32000);
@@ -51337,22 +51353,161 @@ const liveLab = (() => {
     if (data.launcher !== 1) throw Error('Lanceur incompatible');
     return data;
   }
-  async function mixStarted() {
+  // A heartbeat only verifies a session. It never asks a model to generate,
+  // replays a failed prompt, or replaces a pilot chosen by the DJ.
+  let pulse, misses = 0;
+  const launcherHelp = 'Lance node src/demarrage.cjs --repair depuis le dossier Tripudium et autorise le réseau local.';
+  const watchable = run => canBoot && !temporaryStudio && playing && !codeTakes.playing &&
+    $('mixStart').value && showRun === run && (!run || run.active);
+  function watch(run, delay = 30000) {
+    clearTimeout(pulse);
+    if (!watchable(run)) return;
+    pulse = setTimeout(() => {
+      if (!watchable(run)) return;
+      const f = run?.flow, mode = $('mixStart').value;
+      if (f && !f.pilot && !f.requests && !f.remote && !armed &&
+          (mode === 'local' || (chosen && mode !== 'ready'))) mixStarted(true);
+      else restoreRelays(false);
+    }, delay);
+  }
+  function checkLater(run, failed) {
+    misses = failed ? Math.min(6, misses + 1) : 0;
+    watch(run, failed ? Math.min(90000, 5000 * 2 ** (misses - 1)) : 30000);
+  }
+  async function linked(f, p, signal) {
+    const clock = AbortSignal.any([signal, AbortSignal.timeout(4500)]);
+    try {
+      if (byPlan(p)) await postSubscription('linked', p.session, {}, clock);
+      else if (p.kind === 'cloud') await modelDesk.call('linked', {}, f.session, clock, f.bridge);
+      else await localPost('linked', p.session, {}, clock);
+      return true;
+    } catch (e) {
+      if (e.status === 403) return false;
+      if (e.status === 404) return !p.linkLost; // Earlier companions lack this check.
+      throw e;
+    }
+  }
+  async function renew(f, p, signal) {
+    const currentRun = () => !signal.aborted && active()?.flow === f && f.pilot === p && active().active;
+    const clock = AbortSignal.any([signal, AbortSignal.timeout(29000)]);
+    if (byPlan(p)) {
+      if (!await resumeAccounts(clock) || clock.aborted || !currentRun()) return false;
+      const choices = subAccess.choices.find(a => a.client === p.client);
+      if (!choices?.models.some(m => m.id === p.model)) return false;
+      $('subAccount').value = p.client;
+      subModels();
+      $('subModel').value = p.model;
+      $('subMode').value = p.mode;
+      p.session = subAccess.session;
+    } else if (p.kind === 'local') {
+      const data = await localPost('local-models', 'models', {}, clock);
+      if (!currentRun() || clock.aborted || !data.session || !data.models?.some(m => m.id === p.model)) return false;
+      localSession = { session: data.session, hints: data.hints === true };
+      Object.assign(p, localSession);
+    } else {
+      const data = await (await modelDesk.call('models', {}, 'models', clock, f.bridge)).json();
+      if (!currentRun() || clock.aborted || !data.session || !data.models?.some(m => m.id === f.model)) return false;
+      f.session = data.session;
+      f.connected = Date.now();
+      if (cloud?.bridge === f.bridge) Object.assign(cloud, { session: f.session, connected: f.connected });
+    }
+    return true;
+  }
+  async function restoreRelays(manual) {
+    if (!canBoot || temporaryStudio || $('mixRetry').disabled) return;
+    const run = showRun, f = run?.flow, p = run?.active && f?.pilot;
+    if (manual && !p && watchable(run)) return mixStarted();
+    if (!manual && (p?.job || f?.remote || pairing || discovering || connecting)) return watch(run, 10000);
+    clearTimeout(pulse);
+    bootJob?.abort();
+    const job = bootJob = new AbortController(), { signal } = job;
+    const valid = () => !signal.aborted && bootJob === job && showRun === run &&
+      (p ? current(run, p) : !run?.active || !f?.pilot) && (manual || watchable(run));
+    $('mixRetry').disabled = true;
+    if (manual) bootNote('Vérification des relais…');
+    let failed = false, woke = false;
+    const wake = async () => {
+      woke = true;
+      try { return await wakeRelays(signal); }
+      catch { return null; }
+    };
+    try {
+      // Standby checks only connected sessions. Avoid running a legacy
+      // startup script for an optional, unconfigured provider on every tick.
+      if (!manual && !p && $('mixStart').value === 'ready' && (localSession || subAccess)) {
+        const sessions = [];
+        if (localSession) sessions.push({ kind: 'local', session: localSession.session });
+        if (subAccess) sessions.push({ kind: 'sub', session: subAccess.session });
+        const healthy = await Promise.all(sessions.map(s => linked(f, s, signal).catch(() => false)));
+        if (valid() && !healthy.every(Boolean)) return mixStarted(true);
+        return;
+      }
+      const state = manual || !p ? await wake() : null;
+      if (!valid()) return;
+      if (!p) {
+        const names = [state?.ollama && 'Ollama', state?.subscriptions && 'Abonnements', state?.api && 'Claude API'].filter(Boolean);
+        failed = !names.length;
+        if (manual || failed || misses) bootNote(failed ? launcherHelp : 'Relais ouverts · ' + names.join(' · '));
+        return;
+      }
+      let ok;
+      try { ok = await linked(f, p, signal); }
+      catch (e) {
+        if (manual || !valid()) throw e;
+        bootNote('Relais interrompu · le mix continue pendant la reconnexion…');
+        await wake();
+        if (!valid()) return;
+        ok = await linked(f, p, signal);
+      }
+      if (!valid()) return;
+      if (!ok) {
+        if (p.job || f.remote || pairing || connecting || discovering) {
+          failed = true;
+          bootNote('Relais ouvert · vérification après la demande en cours.');
+          return;
+        }
+        if (!await renew(f, p, signal)) {
+          failed = true;
+          if (valid()) bootNote(byPlan(p) ? 'Autorise à nouveau ton abonnement dans Abonnements.' :
+            'Modèle indisponible · vérifie le modèle choisi dans Agent.');
+          return;
+        }
+      }
+      if (!valid()) return;
+      const restored = p.linkLost;
+      if (restored) {
+        p.linkLost = false;
+        p.error = '';
+        p.misses = p.retry = 0;
+        f.revision++;
+        render(true);
+      }
+      if (restored || woke || !ok || misses) bootNote('Relais connecté · ' + p.model + (p.error ? ' · ' + p.error : ''));
+    } catch {
+      failed = true;
+      if (valid()) bootNote(byPlan(p) && subAccess == null ? 'Reconnecte le client dans Abonnements. ' + launcherHelp : launcherHelp);
+    } finally {
+      if (bootJob === job) {
+        $('mixRetry').disabled = false;
+        if (valid()) checkLater(run, failed);
+      }
+    }
+  }
+  async function mixStarted(again = false) {
     const run = showRun, mode = $('mixStart').value;
     if (!playing || !canBoot || !mode || temporaryStudio || codeTakes.playing || (run && !run.active)) return;
+    const previous = misses;
     cancelBoot();
+    if (again) misses = previous;
     const job = bootJob = new AbortController();
+    $('mixRetry').disabled = true;
     const { signal } = job;
     const valid = () => !signal.aborted && playing && showRun === run && (!run || run.active);
     const free = () => valid() && run?.flow && !run.flow.pilot && !run.flow.requests && !run.flow.remote && !armed;
     const target = chosen;
     const ready = [];
-    const report = (message, retry = false) => {
-      if (!valid()) return;
-      bootNote(message);
-      $('mixRetry').hidden = !retry;
-    };
-    report('Démarrage des relais sur ce PC…');
+    const report = message => { if (valid()) bootNote(message); };
+    report('Démarrage des relais sur cet ordinateur…');
     try {
       const result = await wakeRelays(signal);
       if (!valid()) return;
@@ -51411,8 +51566,10 @@ const liveLab = (() => {
       const action = mode === 'sub' ? 'Autorise et active ton abonnement.' :
         mode === 'cloud' ? 'Vérifie le pont et active Claude en continu.' :
         ready.includes('Ollama') ? 'Sélectionne un modèle local disponible.' : 'Ouvre le lanceur et vérifie Ollama et l’accès au réseau local.';
-      report('Mix autonome · ' + action, true);
-    } else report(ready.length ? summary : 'Ouvre le lanceur et autorise le réseau local.', !ready.length);
+      report('Mix autonome · ' + action);
+    } else report(ready.length ? summary : launcherHelp);
+    $('mixRetry').disabled = false;
+    checkLater(run, !ready.length || (free() && mode !== 'ready'));
     cloudButtons();
   }
   async function listLocal(signal) {
@@ -51504,12 +51661,16 @@ const liveLab = (() => {
       heard: '',
       needTheme: config.kind === 'cloud' || (byPlan(config) && config.mode === 'themes')
     });
+    watch(run);
     queueMicrotask(() => conduct(run, p));
     return p;
   }
   const current = (run, p) => run === active() && run.active && run.flow.pilot === p;
   function retry(p, e) {
     p.misses++;
+    // A refusal, bad score, busy client or exhausted quota is not an outage.
+    p.linkLost = e.status === 403 || e instanceof TypeError || e.name === 'TimeoutError';
+    if (p.linkLost && active()?.flow.pilot === p) watch(active(), 5000);
     if (byPlan(p)) {
       p.error = e.status === 403 || e.status === 409 ? 'Reconnecte ton abonnement.'
         : e.status === 429 ? 'Limite de l’abonnement atteinte.'
@@ -51640,6 +51801,7 @@ const liveLab = (() => {
           first ??= s.bar;
         }
         p.error = '';
+        p.linkLost = false;
         p.misses = 0;
         if (p.hint) {
           p.preview = [...p.plan.values()].map(s => 'Mes. ' + (s.bar + 1) + ' · ' + verbs[s.move]).join(' → ');
@@ -52587,6 +52749,7 @@ const liveLab = (() => {
       }
       practice = temporaryStudio = false;
       $('mixBoot').hidden = !canBoot;
+      $('mixHelp').hidden = false;
       demoQuery.delete('tuto');
       canSave = true;
       if (!$('firstMix').hidden) $('tourExit').click();

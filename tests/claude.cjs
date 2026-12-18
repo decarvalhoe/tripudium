@@ -57,6 +57,9 @@ const send = global.fetch;
     const listing = await post(site, 'models');
     assert.equal(listing.headers.get('access-control-allow-origin'), site);
     const data = await listing.json();
+    assert.deepEqual(await (await post(site, 'linked', data.session)).json(), { linked: true });
+    assert.equal((await post(site, 'linked', 'missing')).status, 403);
+    assert.equal((await post(home, 'linked', data.session)).status, 403);
     assert(!JSON.stringify(data).includes(fake));
     assert.equal((await post(home, 'score', data.session, {})).status, 403);
     assert.equal(
