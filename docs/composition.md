@@ -2,9 +2,15 @@
 
 Ce guide réunit les procédés relevés dans la documentation, les bibliothèques et les récits de musiciens autour de Strudel et TidalCycles, et leur équivalent dans Tripudium. Recherche du 13 décembre 2026.
 
+## Aller directement aux voix
+
+L’en-tête du code généré se replie jusqu’à la première voix. **Généraux** ou **F7** le rappelle. En haut de **Composition**, **Scène** ou **F2** consacre l’écran au code. **F4** alterne entre une et deux platines. **F6** masque la barre, les trois points la rétablissent. **Maj + Échap** arrête immédiatement le son dans Composition.
+
+Clique sur un numéro de voix ou son nom pour ouvrir les potentiomètres. **F3** les masque. Les étoiles réunissent plusieurs commandes A et B dans **Favoris**. Un clic droit sur le numéro ouvre les sons. Avec **Pad MIDI…**, apprends un raccourci vers une voix puis associe un potentiomètre en **CC suivi** pour jouer sans souris. Les gestes d’instrument restent temporaires. Consulte le [mode d’emploi détaillé et les critères de réception](plan-live.md).
+
 ## Jouer un set continu
 
-1. Dans **Composition → Code live**, ouvre **Scène**. [București · deep dub](https://decarvalhoe.github.io/tripudium/?live=roDub) ouvre directement cette vue à 124 BPM. La page reste silencieuse jusqu’à ton départ. Pour retrouver la sélection mémorisée, utilise [la scène sans niche imposée](https://decarvalhoe.github.io/tripudium/?live=1).
+1. Dans **Composition → Code live**, ouvre la vue agrandie avec **Agrandir**. [București · deep dub](https://decarvalhoe.github.io/tripudium/?live=roDub) ouvre directement cette vue à 124 BPM. La page reste silencieuse jusqu’à ton départ. Pour retrouver la sélection mémorisée, utilise [la scène sans niche imposée](https://decarvalhoe.github.io/tripudium/?live=1).
 2. Sélectionne la niche, la direction musicale et la durée d’un titre. Essaie **128 mesures** pour laisser respirer les réponses et les transitions. Sauvegarde les programmes que tu veux garder. Au départ à froid, les deux platines vont recevoir des créations. Pendant une lecture de code, le tempo courant est conservé s’il reste à moins de 9 % du tempo de la niche. Termine d’abord un brouillon ou un set hybride en cours.
 3. Clique sur **Autopilote**. Toutes les huit mesures, l’agent compare des versions des voix, mesure les attaques et les hauteurs, évite les répétitions récentes et écarte les versions trop chargées. Le thème peut revenir sur les accords d’un autre titre. Toutes les quatre créations, un nouveau motif prend le relais. Les deux platines suivent les transitions prévues pour le style. Les titres continuent de se renouveler tant que le transport tourne.
 4. La ligne sous l’éditeur montre un extrait du code préparé avec la platine et la mesure d’entrée. La partition à droite suit les huit mesures du programme actif. Un trait de couleur repère une voix modifiée. Clique sur son nom pour atteindre le code. Désactive **Suivre** pour garder ta place. Sur petit écran, passe de **Code** à **Partition** pour voir les mêmes commandes.

@@ -7379,9 +7379,179 @@ body:has(#firstMix:not([hidden])) .tourTarget {
   #tourText { line-height: 1.3; }
 }
 
+/* Modulation in Composition. Kept outside the editor's scroll and repaint trees. */
+#mrOpen { gap:6px; height:26px; padding:0 9px; font-size:12px; border-radius:5px; }
+#mrOpen svg { width:15px; height:15px; }
+#mrOpen[aria-expanded="true"],#modRack button[aria-pressed="true"] { color:#ccff83; background:#263423; border-color:#52693b; }
+#modRack { --tint:#baf75b; display:flex; flex-direction:column; flex:none; min-width:0; padding:8px 12px;
+  border-top:1px solid #42515b; background:#161c23; font-size:12px; gap:6px; }
+#modRack[data-side="1"] { --tint:#7fd6ff; }
+#modRack [hidden],#modRack[hidden] { display:none!important }
+#modRack :is(button,select) { font-size:12px; min-width:0; padding:0 9px; height:27px; border-radius:5px; white-space:nowrap; }
+#modRack :is(button,select,.knobFace,input):focus-visible { outline:2px solid #99edf2; outline-offset:1px }
+#modRack :disabled { opacity:.48 }
+#modRack .mrRow,#modRack .mrHead,#mrStrip,#modRack .mrFoot,#mrMotion label { display:flex; gap:6px; align-items:center; min-width:0 }
+#modRack .mrHead { gap:12px; }
+#modRack #mrSource { gap:5px; flex:0 1 272px }
+#mrSource #mrSide { font:700 13px var(--mono); padding-inline:9px; color:#172128; background:var(--tint); border-color:var(--tint); }
+#mrSource #mrVoice { font-weight:600; color:#e9f3fc; flex:1; text-overflow:ellipsis; }
+#mrStars b { font-family:var(--mono); color:#a8bbce; font-size:11px }
+#modRack .mrEnd { margin-left:auto }
+#modRack #mrClose { font-size:19px; padding-inline:8px; }
+#mrStrip { gap:0; background:#0e1319; overflow:hidden; border:1px solid #303b47; border-radius:7px }
+#mrStrip>button { font:23px var(--mono); padding:0 4px; height:auto; align-self:stretch; background:#1a232e; border:0; color:#c1d5e5; border-radius:0 }
+#mrStrip>button:disabled { opacity:.3 }
+#mrDials { display:flex; flex:1; min-width:0; align-items:stretch; overflow-x:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:#405063 transparent; min-height:110px; }
+#mrDials .mrDial { --knob-d:54px; position:relative; flex:1 0 94px; max-width:142px; padding:8px 4px 5px; border-right:1px solid #26303c; }
+#mrDials .mrDial[data-selected] { background:linear-gradient(0deg,#23303c,#14212d); box-shadow:inset 0 -2px var(--accent) }
+#mrDials .mrDial[data-sleep] .knob { opacity:.46; pointer-events:none }
+#mrDials .knob { flex-direction:column; gap:4px; height:100%; }
+#mrDials .knobLegend { text-align:center; align-items:center; font-size:12px; font-weight:500; color:#d3dfe8 }
+#mrDials .knobLegend span { max-width:99px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+#mrDials .knobLegend output { font:600 12px var(--mono); color:var(--accent); }
+#mrDials .knobFace i { width:70%; height:70%; background:linear-gradient(165deg,#525e6b 0%,#2e3944 51%,#1c232e 100%); box-shadow:0 2px 5px #000b,inset 0 1px 1px #ffffff45 }
+#mrDials .knobFace svg { stroke-width:2.35; stroke:#384554 }
+#mrDials .knobFace .ring { stroke:var(--accent) }
+#mrDials .mrFav,#mrDials .mrMark { position:absolute; top:2px; z-index:1; }
+#mrDials .mrFav { right:1px; color:#8c9eaf; padding:0 4px; height:23px; line-height:1; border:0; font-size:16px; background:transparent }
+#mrDials .mrFav[aria-pressed="true"],#mrDials .mrFav:hover { color:#ffd68c; background:#382f20 }
+#mrDials .mrMark { left:4px; color:#ffca80; font:600 10px/19px var(--mono); pointer-events:none }
+#mrDials .mrCaption { font:10px/13px var(--mono); color:var(--accent); white-space:nowrap; }
+#mrDials .mrEmpty { margin:auto; max-width:480px; text-align:center; line-height:1.5; color:#bacada; padding:10px }
+#mrInfo { flex:1; font:11px/1.4 var(--mono); color:#b1c8dc; overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+#mrMotion label { gap:3px; font:11px var(--mono); color:#a2c1d7 }
+#mrMotion input { width:78px; margin:0 3px }
+#mrAmount { width:35px }
+#mrRelease { color:#ffcf94 }
+#duoPanes .duoNav button[data-mod] { border-color:var(--voice); box-shadow:inset 0 -2px var(--voice) }
+@container module (max-width:940px) {
+  #mrOpen span,#mrStars span { display:none }
+  #editor #mrOpen { padding:0 5px }
+  #modRack #mrSource { flex:1; max-width:225px }
+  #modRack .mrHead { gap:6px; }
+  #modRack .mrFoot { flex-wrap:wrap }
+  #mrInfo { flex-basis:100% }
+  #mrRelease { margin-left:auto }
+}
+@container module (max-width:635px) {
+  #modRack { padding:5px 6px; gap:4px }
+  #modRack .mrHead { flex-wrap:wrap; gap:4px }
+  #modRack :is(button,select) { font-size:11px; padding-inline:6px }
+  #modRack .mrEnd { order:-1; margin:0 }
+  #modRack .mrHead #mrSource { order:-2; max-width:none; flex:1 0 46% }
+  #modRack .mrHead>.mrRow:nth-child(2) { width:100% }
+  #modRack .mrHead>.mrRow:nth-child(2) button { flex:1 }
+  #mrDials .mrDial { flex-basis:86px; --knob-d:47px }
+  #mrDials { min-height:97px }
+  #mrStrip>button { width:18px; flex:none; padding:0 }
+  #mrMotion input { width:49px }
+  #modRack .mrFoot,#modRack .mrRow { gap:3px }
+  #mrInfo { font-size:10px }
+  #mrAmount { width:29px }
+  #editor #duoBook { display:none }
+}
+@container module (max-height:545px) {
+  #modRack { max-height:52%; overflow-y:auto; padding-block:4px }
+  #modRack>* { flex:none }
+  #mrDials .mrDial { --knob-d:39px; padding-block:5px }
+  #mrDials { min-height:87px }
+  #mrDials .knobLegend { font-size:11px }
+}
+/* Scène keeps the real editors in place. It never moves or reloads a deck. */
+#stageOpen { height:26px; font-size:12px; padding:0 9px; border-radius:5px; color:#aaece5 }
+#stageBar,#stShow { display:none }
+body.playCode { overflow:hidden }
+body.playCode>:is(header,footer,#surfaceBar,#livePlan,#customize) { display:none!important }
+body.playCode #surface { position:fixed; inset:0; height:100dvh; width:100%; display:block; padding:0; overflow:hidden; z-index:10; background:#10151b }
+body.playCode #surface .surfaceLine,body.playCode #surface .dockCell { display:block!important; height:100%!important; padding:0!important; margin:0; width:100%; overflow:hidden; min-width:0!important; min-height:0!important }
+body.playCode #surface .surfaceLine:not(:has(#editor)),body.playCode #surface .dockCell:not(:has(#editor)),body.playCode #surface .resizer { display:none!important }
+body.playCode #surface #editor { margin:0; border:0; border-radius:0; height:100%; min-height:0; width:100% }
+body.playCode #editor>:is(.head,#lcControls,#lcPhraseBar,.bottomLine,#aiLive,#sharedNotice,#studyCompare),body.playCode #editor :is(#lcPanel,.duoHead,#lcPatch) { display:none!important }
+body.playCode #editor #duoFeedback:not([hidden]) { position:absolute;bottom:6px;left:8px;right:8px;z-index:5;border-radius:6px }
+body.playCode #editor #lcWork #lcSource { position:relative; visibility:visible; flex:1; min-width:0; }
+body.playCode:not(.stageRows) #editor .duoNav { display:none }
+body.playCode.stageRows #editor .duoNav { display:flex; padding-block:4px }
+body.playCode #duoPanes .duoPane { box-shadow:inset 0 2px var(--deck); padding-top:2px; }
+body.playCode #stageBar { display:flex; gap:8px; align-items:center; justify-content:space-between; height:32px; flex:none; background:#111820; padding:2px 7px; border-bottom:1px solid #293847 }
+#stageBar .stTools { display:flex; align-items:center; gap:4px; flex:none }
+#stageBar button,#editor #stShow { padding-inline:8px; height:23px; font-size:11px; font-weight:600; min-width:0; color:#c5d5e3; background:#18212b; border-color:#30404f; border-radius:5px }
+#stageBar button:hover,#editor #stShow:hover { color:white; background:#2d414d }
+#stageBar button[aria-pressed=true] { color:#bef96a; background:#233324; border-color:#486442 }
+#duoPanes:has([data-music]) .editor { --top: .08em; border-top: 6px solid transparent }
+#duoPanes .editor[data-music] { --headHeight:calc(var(--headRows) * var(--fs) * var(--lh)); overflow:clip }
+#duoPanes .editor[data-music] :is(#code,#codeB,#hl,#hlB,#gutter,#gutterB,.duoRail) {
+  top:calc(-1 * var(--headHeight)); bottom:auto; height:calc(100% + var(--headHeight));
+}
+@media(max-width:520px) {
+  #stageBar #stGlobals span { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+  #stageBar #stGlobals:after { content:'BPM' }
+  body.playCode #stageBar button { padding-inline:4px }
+}
+@media(max-width:389px) { body.playCode #stageBar button { padding-inline:2px; font-size:10px } }
+#stageBar #stB[aria-pressed=true] { color:#7fd6ff; background:#132e41; border-color:#345b76 }
+#stState { min-width:0; flex:1; text-align:center; color:#9dbbcc; font:11px var(--mono); white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+body.playCode.stageBare #stageBar { display:none }
+body.playCode.stageBare #editor #stShow { display:block; position:absolute; top:5px; right:13px; z-index:8; opacity:.56 }
+body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #stShow:focus-visible { opacity:1 }
+#duoPanes :is(#gutter,#gutterB) { pointer-events:auto; cursor:pointer; z-index:2; overflow:hidden; user-select:none }
+#duoPanes .duoRail { z-index:3 }
+#duoPanes :is(#gutter,#gutterB):hover { color:#a4ccdb; }
+#soundQuick { position:fixed; z-index:60; width:min(292px,95vw); padding:11px; background:#19212b; color:#eaf3fa; border:1px solid #445765; border-radius:9px; box-shadow:0 10px 34px #000a; font-size:12px }
+#soundQuick[hidden] { display:none }
+#soundQuick .sqTop { display:flex; gap:6px; align-items:center; margin-bottom:8px }
+#soundQuick b { flex:1; color:#bff777 }
+#soundQuick button { height:26px; padding:0 7px; font-size:11px }
+#soundQuick select { display:block; width:100%; height:auto; padding:2px; background:#0f161e; font:12px/1.45 var(--mono); color:#cde4f2 }
+#soundQuick input { width:100%; margin-bottom:6px; height:29px; padding:6px }
+#soundQuick option { padding:6px; border-radius:4px }
+#soundQuick option:checked { background:#25392a; color:#c1f586; }
+#soundQuick p { margin:8px 1px 1px; color:#98c0da; line-height:1.45 }
+#modRack #mrPad { width:116px; text-overflow:ellipsis; }
+#modRack #mrLink { width:88px; text-overflow:ellipsis }
+#modRack #mrSound { color:#a6ddd9 }
+@container module (max-width:985px) {
+  #mrOpen span { display:none }
+  #editor .head #duoBook { display:none }
+  #modRack #mrPad { width:88px }
+  #modRack #mrLink { width:68px }
+  #modRack .mrHead { gap:4px }
+}
+@container module (max-width:790px) {
+  #modRack .mrHead { flex-wrap:wrap; gap:4px }
+  #modRack .mrEnd { width:100% }
+  #modRack .mrEnd #mrClose { margin-left:auto }
+  #modRack .mrHead #mrSource { flex:1; max-width:none }
+}
+@container module (max-width:635px) {
+  #modRack .mrHead #mrSource { flex-basis:44%; order:0 }
+  #modRack .mrHead>.mrRow:nth-child(2) { width:auto }
+  #modRack .mrEnd { order:0 }
+  #modRack #mrVoice { width:64px }
+  #modRack #mrSound { padding:0 4px }
+  #modRack :is(button,select) { padding-inline:5px }
+  #modRack .mrHead>.mrRow:nth-child(2) button { flex:none }
+  #stageBar button,#editor #stageOpen { padding-inline:5px;font-size:11px }
+  #stageBar .stTools { gap:2px }
+  body.playCode #stageBar { gap:2px; padding-inline:3px }
+  #stageBar #stState { display:none }
+}
+@container module (max-width:425px) {
+  #modRack .mrHead #mrSource { flex-basis:35% }
+  #modRack #mrVoice { min-width:45px }
+  #modRack .mrHead>.mrRow:nth-child(2) { flex:0 0 auto }
+  #editor #stageOpen { position:relative }
+  #modRack #mrRelease { font-size:10px }
+  #modRack #mrMotion input { width:41px }
+  #editor #mrOpen { padding-inline:4px }
+}
 </style>
 </head>
 <body>
+<div id="soundQuick" hidden role="region" aria-label="Son de la voix">
+ <div class="sqTop"><b id="sqName"></b><button id="sqApply">Choisir</button><button id="sqClose" aria-label="Fermer les sons">×</button></div>
+ <input id="sqFind" placeholder="Chercher un instrument" aria-label="Chercher un instrument" autocomplete="off">
+ <select id="sqList" size="7" aria-label="Sons disponibles"></select><p id="sqHint" role="status"></p>
+</div>
 <header>
   <div class="brand"><svg class="logo" viewBox="0 0 40 32" aria-hidden="true"><path d="M0 26 8 6h8L8 26zm11 4L22 2h8L19 30zm13-4 8-20h8l-8 20z"/></svg><h1>Tripudium</h1></div>
   <div class="clock">
@@ -7509,6 +7679,8 @@ body:has(#firstMix:not([hidden])) .tourTarget {
       <h2><i data-i="code"></i>Code live</h2>
 <select id="editTarget" title="Suivre le mix ou fixer la platine à modifier" aria-label="Platine de l’éditeur"><option value="auto">Mix · A</option><option value="0">A</option><option value="1">B</option></select>
       <button id="duoView" title="Isoler la platine sélectionnée ou afficher les deux" aria-pressed="true">A + B</button>
+      <button id="stageOpen" title="Scène · code seul ou A + B · F2">Scène</button>
+      <button id="mrOpen" aria-label="Modulation" title="Moduler une voix · cliquer aussi sur son nom" aria-expanded="false" aria-controls="modRack"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16a8 8 0 1 1 12 0M10 10l4-4"/></svg><span>Modulation</span></button>
       <button id="duoBook" title="Retraits, préférences et retours du DJ">Mémoire</button>
       <div class="spacer"></div>
       <button id="auto" title="L’autopilote joue et écrit le code" aria-pressed="false" aria-label="Autopilote">Autopilote</button>
@@ -7535,7 +7707,7 @@ body:has(#firstMix:not([hidden])) .tourTarget {
      <div class="lcPick"><span>Niche</span><select id="lcStyle" aria-label="Niche de l’autopilote"></select></div>
      <select id="lcDirection" aria-label="Direction musicale" title="Direction des prochaines phrases"><option value="story">Récit</option><option value="deep">Espace</option><option value="peak">Pression</option></select>
      <select id="lcLength" title="Longueur d’un titre en mesures" aria-label="Longueur d’un titre"><option value="64">64 mes.</option><option value="128" selected>128 mes.</option><option value="256">256 mes.</option></select>
-     <button id="lcFocus" title="Agrandir le code et la partition" aria-label="Vue scène du code"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M12 3v14M5 8l2 2-2 2M8 12h2"/></svg><span>Scène</span></button>
+     <button id="lcFocus" title="Agrandir le code et la partition" aria-label="Agrandir le code et la partition"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M12 3v14M5 8l2 2-2 2M8 12h2"/></svg><span>Agrandir</span></button>
      <button id="lcAgent" title="Autonome, IA locale, abonnements ou Claude API" aria-label="Options de l’agent"><i data-i="spark"></i><span>Agent</span></button>
     </div>
     <form id="aiLive" hidden autocomplete="off">
@@ -7548,6 +7720,24 @@ body:has(#firstMix:not([hidden])) .tourTarget {
      <button type="button" id="aiClear" title="Retirer la consigne et les propositions en attente">Effacer</button>
      <span role="status" id="aiReport"></span>
     </form>
+    <div id="stageBar" aria-label="Commandes de scène">
+      <div class="stTools">
+       <button id="stA" aria-label="Code A seul">A</button>
+       <button id="stBoth" aria-label="Deux éditeurs">A + B</button>
+       <button id="stB" aria-label="Code B seul">B</button>
+       <button id="stGlobals" title="Afficher ou replier les paramètres généraux · F7" aria-pressed="false"><span>Généraux</span></button>
+       <button id="stRows" title="Noms des voix" aria-pressed="false">Voix</button>
+       <button id="stRack" title="Modulation · F3" aria-pressed="false">Knobs</button>
+       <button id="stSound" title="Changer le son de la ligne · clic droit sur son numéro">Son</button>
+      </div>
+      <span id="stState"></span>
+      <div class="stTools">
+       <button id="stStart" title="Démarrer ou suspendre l’autopilote">Auto</button>
+       <button id="stExit" title="Rétablir l’interface · F2">Menus</button>
+       <button id="stFold" title="Code seul · F6" aria-label="Masquer les commandes">⌃</button>
+      </div>
+    </div>
+    <button id="stShow" title="Afficher les outils · F6" aria-label="Rappeler les commandes de scène">•••</button>
     <div id="lcWork">
      <div id="lcSource">
      <div id="duoPanes">
@@ -7617,6 +7807,41 @@ body:has(#firstMix:not([hidden])) .tourTarget {
       <div id="lcNotice"></div>
     </aside>
     </div>
+    <section id="modRack" hidden aria-label="Surface de modulation">
+     <div class="mrHead">
+      <div id="mrSource" class="mrRow">
+       <button id="mrSide" title="Changer de platine">A</button>
+       <select id="mrVoice" aria-label="Instrument à moduler"></select>
+       <button id="mrSound" title="Choisir le son de cette voix">Son</button>
+      </div>
+      <div class="mrRow" role="group" aria-label="Commandes de modulation">
+       <button id="mrTone" aria-pressed="true">Instrument</button>
+       <button id="mrBus" aria-pressed="false">Tranche</button>
+       <button id="mrStars" aria-pressed="false" title="Réunir des réglages de A et B">★ <span>Favoris</span> <b id="mrCount">0</b></button>
+      </div>
+      <div class="mrRow mrEnd">
+       <select id="mrPad" title="Apprendre un raccourci sur un pad MIDI" aria-label="Raccourcis sur les pads"><option value="">Pad MIDI…</option></select>
+       <select id="mrLink" title="Fixer à cette voix ou suivre le même paramètre quand on change de voix" aria-label="Cible du potentiomètre MIDI"><option value="fixed">CC fixe</option><option value="follow">CC suivi</option></select>
+       <button id="mrMidi" aria-pressed="false" title="Associer une commande MIDI au potentiomètre sélectionné">MIDI</button>
+       <button id="mrUnlink" hidden>Oublier</button>
+       <button id="mrClose" aria-label="Fermer la modulation" title="Masquer les commandes, garder le son">×</button>
+      </div>
+     </div>
+     <div id="mrStrip">
+      <button id="mrBack" aria-label="Commandes précédentes">‹</button>
+      <div id="mrDials"></div>
+      <button id="mrNext" aria-label="Commandes suivantes">›</button>
+     </div>
+     <div class="mrFoot">
+      <span id="mrInfo" role="status"></span>
+      <div class="mrRow" id="mrMotion">
+       <button id="mrLfo" aria-pressed="false" title="Faire osciller la valeur autour de sa position">Oscillation</button>
+       <select id="mrPeriod" aria-label="Cycle en mesures" title="Période en mesures"><option value="0.5">½ mes.</option><option value="1">1 mes.</option><option value="2">2 mes.</option><option value="4" selected>4 mes.</option><option value="8">8 mes.</option><option value="16">16 mes.</option><option value="32">32 mes.</option></select>
+       <label title="Profondeur de modulation"><input type="range" min="1" max="50" value="12" id="mrDepth" aria-label="Profondeur de l’oscillation"><output id="mrAmount">12 %</output></label>
+      </div>
+      <button id="mrRelease" title="Relâcher la modulation du paramètre sélectionné">Rendre au code</button>
+     </div>
+    </section>
     <div id="lcPhraseBar">
       <span id="lcIndicator"></span><span id="lcStatus" role="status"></span><div id="lcBeats" aria-hidden="true"></div><span id="lcCount"></span><button id="lcSwitch" aria-pressed="false">Partition</button>
     </div>
@@ -7663,7 +7888,7 @@ body:has(#firstMix:not([hidden])) .tourTarget {
   <button id="midi" class="flat" title="Affectations MIDI"><i data-i="midi"></i>MIDI</button>
   <span class="sep"></span><span id="msg" role="status"></span>
   <button class="flat" id="linkFlag" hidden title="Gérer l’envoi vidéo"><span class="dot"></span><span id="linkFlagText"></span></button>
-  <button id="panic" class="flat" title="Couper le son et tous les effets immédiatement"><kbd>Échap</kbd> Arrêt d’urgence</button>
+  <button id="panic" class="flat" title="Couper le son et tous les effets immédiatement · Maj + Échap dans le code"><kbd>Échap</kbd> Arrêt d’urgence</button>
 </footer>
 <dialog id="boardDlg" data-title="Surface de contrôle">
  <form class="body" id="boardForm">
@@ -13280,6 +13505,11 @@ const blocks = txt => unfold(txt).map(l => l.raw);
 const flatLine = l => l.text.replace(/\s+$/, '').replace(/(\S)\s+/g, '$1 ');
 const flatten = txt => unfold(txt).map(flatLine).join('\n');
 const GLOBALS = ['bpm', 'scale', 'swing', 'feel', 'duck', 'space', 'grain', 'top', 'cues', 'aura', 'tuning', 'heat', 'drift', 'listen', 'seed', 'chords', 'form', 'stall', 'visu', 'texte'];
+const headRows = a => a.foldedRows || 0;
+const firstMusic = text => unfold(text).find(r => {
+  const kind = keyOf(r.text).replace(/\d+$/, '');
+  return DR.includes(kind) || SY.includes(kind);
+})?.line ?? 0;
 const lineNo = (area, row) => unfold(area.value).findIndex(l => l.line === row) + 1;
 const blockAt = (txt, offset) => unfold(txt.slice(0, offset)).length - 1;
 // Shorter spelling of a written pattern. Only plain notes, rests, groups and alternations are
@@ -14365,9 +14595,10 @@ const listening = (() => {
   }
   return { settle };
 })();
-function cyc(V, P, c) {
-  let E = scored(V, P, c);
+function cyc(V, P, c, performed = V) {
+  let E = scored(performed, P, c);
   if (P.listen && E.length && SY.includes(V.kind) && P.v.includes(V)) E = listening.settle(P, c).get(V) ?? (V.kind === 'zap' ? E : []);
+  V = performed;
   const accented = V.p.accent && (V.kind === 'acid' || V.sound === 'ladder');
   const played = E.map(e => {
     // Read the pressure on the written step, before swing, human timing and rotations.
@@ -18661,7 +18892,7 @@ const duo = (() => {
     const focused = document.activeElement === a,
       sy = a.scrollTop,
       sx = a.scrollLeft;
-    const top = prev.findLast(g => g.line <= Math.ceil(sy / metrics.lh)),
+    const top = prev.findLast(g => g.line <= headRows(a) + Math.ceil(sy / metrics.lh)),
       match = peer(top);
     const pos = a.selectionStart,
       end = a.selectionEnd;
@@ -18677,7 +18908,7 @@ const duo = (() => {
         : pos;
     a.value = code;
     if (focused) a.setSelectionRange(Math.max(0, start), Math.max(0, start + end - pos));
-    if (match && sy > 0) a.scrollTop = Math.max(0, sy + (match.line - top.line) * metrics.lh);
+    if (match && sy > 0) a.scrollTop = Math.max(0, sy + (match.line - top.line - (headRows(a) ? firstMusic(code) - headRows(a) : 0)) * metrics.lh);
     else if (sy > 0) a.scrollTop = sy;
     if (sx > 0) a.scrollLeft = sx;
   }
@@ -18689,6 +18920,7 @@ const duo = (() => {
       if (
         !r ||
         !a.clientWidth ||
+        (headRows(a) || modSurface.readingGlobals()) ||
         a.value !== deck(i)?.code ||
         a === document.activeElement ||
         a.scrollTop > 4 ||
@@ -18907,7 +19139,7 @@ const duo = (() => {
       .reduce((n, s) => n + s.length + 1, 0);
     a.focus({ preventScroll: true });
     a.setSelectionRange(start, start);
-    a.scrollTop = Math.max(0, r.line * metrics.lh - a.clientHeight * 0.22);
+    a.scrollTop = Math.max(0, (r.line - headRows(a)) * metrics.lh - a.parentElement.clientHeight * 0.22);
     a.scrollLeft = 0;
     syncScroll();
   }
@@ -18932,7 +19164,7 @@ const duo = (() => {
         ].join(':')
       )
       .join('|');
-    if (el.duoKey === signature) return;
+    if (el.duoKey === signature) return modSurface.frameHead(i, m);
     el.duoKey = signature;
     const pos = nav.scrollLeft;
     nav.replaceChildren();
@@ -18940,12 +19172,13 @@ const duo = (() => {
     let count = 0;
     if (m.rows[0] && !m.rows[0].voice) {
       const header = document.createElement('button');
-      header.textContent = '↑';
-      header.title = 'Revenir au début du code · ' + names[i];
+      header.dataset.head = '';
+      header.title = 'Paramètres généraux · F7 · ' + names[i];
       header.setAttribute('aria-label', header.title);
-      header.onclick = () => jump(i, m.rows[0]);
+      header.onclick = () => modSurface.toggleGlobals(i);
       nav.append(header);
     }
+    modSurface.frameHead(i, m);
     for (const r of m.rows) {
       if (!r.voice) continue;
       const k = r.name,
@@ -18958,7 +19191,11 @@ const duo = (() => {
       b.style.setProperty('--voice', FAMILY_COLOR[FAMILY(r.kind)]);
       b.toggleAttribute('data-pinned', !!pinned);
       b.toggleAttribute('data-muted', !!stop || r.mute);
-      b.onclick = ev => (pinned && ev.shiftKey ? release(i, k) : jump(i, r));
+      b.onclick = ev => {
+        if (pinned && ev.shiftKey) return release(i,k);
+        jump(i,r);
+        modSurface.open(i,k);
+      };
       nav.append(b);
       count++;
       if (e && (stop || deck(i).P.v.some(v => v.name === k && !v.mute))) {
@@ -19085,6 +19322,8 @@ const duo = (() => {
       $('duoView').textContent = solo ? 'Solo' : 'A + B';
       syncEditor(true);
       measureEditor();
+      // A split changes each pane's width without resizing their parent.
+      refold();
     };
     $('duoBook').onclick = () => book();
     $('duoHide').onclick = () => ($('duoFeedback').hidden = true);
@@ -19578,7 +19817,7 @@ function drawSource(editorSide) {
     P = D.P,
     area = editorSide ? tb : ta,
     sx = area.scrollLeft,
-    sy = area.scrollTop,
+    sy = area.scrollTop + headRows(area) * lh,
     pos = playing ? Math.max(0, atBeat / 4 - (P.offset || 0)) : 0,
     bar = Math.floor(pos),
     place = pos - bar,
@@ -19781,7 +20020,7 @@ function openKnob() {
   }
   pop.hidden = false;
   const { cw, lh, top, left, w, h } = metrics,
-    y = top + (k.row + 1) * lh - area.scrollTop + 5;
+    y = top + (k.row + 1 - headRows(area)) * lh - area.scrollTop + 5;
   pop.style.left = clamp(left + k.col * cw - area.scrollLeft - 12, 8, Math.max(8, w - pop.offsetWidth - 8)) + 'px';
   pop.style.top = (y + pop.offsetHeight > h - 4 ? Math.max(4, y - pop.offsetHeight - lh - 8) : y) + 'px';
 }
@@ -19906,7 +20145,7 @@ function help(area) {
     { cw, lh, top, left, w, h } = metrics;
   box.hidden = false;
   showOffers();
-  const y = top + (row + 1) * lh - area.scrollTop + 4;
+  const y = top + (row + 1 - headRows(area)) * lh - area.scrollTop + 4;
   box.style.left = clamp(left + col * cw - area.scrollLeft - 10, 6, Math.max(6, w - box.offsetWidth - 6)) + 'px';
   box.style.top = (y + box.offsetHeight > h ? Math.max(4, y - box.offsetHeight - lh - 8) : y) + 'px';
 }
@@ -21391,7 +21630,7 @@ function makeBar(c, t) {
     const barIndex = Math.max(0, c - (p.offset || 0));
     // Include both timelines so a CUE button can join mid-bar.
     for (const V of p.v)
-      for (const e of cyc(V, p, barIndex)) notes.push({ V, e, t: t + e.b * dur, side, P: p, barIndex });
+      for (const e of cyc(V, p, barIndex, modSurface.play(side ? dataB : data, side, V))) notes.push({ V, e, t: t + e.b * dur, side, P: p, barIndex });
   }
   notes.sort((a, b) => a.t - b.t);
   plan = { c, t, dur, data, dataB, notes, i: 0 };
@@ -21476,7 +21715,8 @@ function schedule() {
           if (crates.muted(side)) continue;
           if (side && !codeTakes.playing && !plan.dataB.arm && !consoleMix[1].on && !consoleMix[1].cue && !cueTrack[1]) continue;
           const unit = side ? R.other : R;
-          const sources = hit(unit, P, V, e, Math.max(now + 0.002, t), plan.dur, barIndex + e.b, bus(V, unit));
+          const performed = modSurface.play(side ? plan.dataB : plan.data, side, V);
+          const sources = hit(unit, P, performed, e, Math.max(now + 0.002, t), plan.dur, barIndex + e.b, bus(V, unit));
           if (sources) events.push({ t, V, e, side, agentSources: isDirecting() || codeTakes.playing ? sources : null });
         } catch (err) {
           say('Note ignorée · ' + err.message, true);
@@ -22559,6 +22799,7 @@ function hotkey(e) {
     return;
   }
   if (e.key === 'Escape') {
+    if (modSurface.escape() || [ta,tb].includes(e.target) || document.body.classList.contains('playCode')) { e.preventDefault(); return; }
     if (!document.querySelector('dialog[open]') && !document.fullscreenElement) stop(true);
     return;
   }
@@ -23463,7 +23704,8 @@ void main(){
 // Coloured by role for the shader: red for names, green for notes, blue for the rest.
 function codePage(g, w, h, text) {
   const all = text.split('\n'),
-    lines = all.slice(0, 48).map(l => (l.length > 120 ? l.slice(0, 119) + '…' : l)),
+    first = firstMusic(text),
+    lines = all.slice(first, first + 48).map(l => (l.length > 120 ? l.slice(0, 119) + '…' : l)),
     size = Math.max(
       11,
       Math.min(64, Math.floor((w * 0.9) / (Math.max(24, ...lines.map(l => l.length)) * 0.602)), Math.floor((h * 0.86) / (lines.length * 1.42)))
@@ -23510,7 +23752,7 @@ function codePage(g, w, h, text) {
       role = next;
     }
   });
-  codeLayout = { text, w, h, cw, step, x0, y0, rows: lines.length };
+  codeLayout = { text, w, h, cw, step, x0, y0, first, rows: lines.length };
 }
 let codeLayout = null,
   codeHits = [];
@@ -23621,7 +23863,7 @@ function flashCode(V, e) {
   clipFlash(V, e);
   if (e.col == null) return;
   const [row, col] = placeOf(V.raw, V.line, e.col);
-  codeHits.unshift({ row, col, n: String(e.v).length, t: performance.now() });
+  codeHits.unshift({ text: onAir().code, row, col, n: String(e.v).length, t: performance.now() });
   if (codeHits.length > 24) codeHits.pop();
 }
 /* A note is an object. The picture is a pure function of the notes that still live, the phase and
@@ -23705,18 +23947,20 @@ function codeState(now) {
   let fx = 0.5,
     fy = 0.5;
   if (L && style) {
+    const inFrame = k => k.text === L.text && k.row >= L.first && k.row < L.first + L.rows;
     codeHits.forEach((k, i) => {
+      if (!inFrame(k)) return;
       const x = (L.x0 + k.col * L.cw) / L.w,
-        y = (L.y0 + k.row * L.step) / L.h;
+        y = (L.y0 + (k.row - L.first) * L.step) / L.h;
       hitData.set([x, y, x + (k.n * L.cw) / L.w, Math.exp(-(now - k.t) / 130)], i * 4);
     });
     // The close-up glides to the row that plays instead of jumping on every note.
-    const k = codeHits[0];
+    const k = codeHits.find(inFrame);
     if (k) {
       const c = codeFocus,
         a = 1 - Math.exp(-Math.min(200, now - c.t) / 420);
       c.x += ((L.x0 + (k.col + 6) * L.cw) / L.w - c.x) * a;
-      c.y += ((L.y0 + (k.row + 0.5) * L.step) / L.h - c.y) * a;
+      c.y += ((L.y0 + (k.row - L.first + 0.5) * L.step) / L.h - c.y) * a;
     }
     codeFocus.t = now;
     fx = clamp(codeFocus.x, 0.2, 0.8);
@@ -25200,6 +25444,7 @@ function midiMessage({ data, target }) {
     saveSoon();
     return;
   }
+  if (modSurface.midi(target, status & 15, key, n, op)) return;
   const action = actions.get(bindings[tag]);
   if (!action) {
     if (/DDJ[- ]?FLX4/i.test(target?.name) && $('flxMode').checked) flxMessage(status, key, n);
@@ -25220,6 +25465,7 @@ function midiMessage({ data, target }) {
   action.run();
 }
 function listenMidi() {
+  modSurface.cancelMidi();
   if (!midiAccess) return;
   for (const p of midiAccess.inputs.values()) p.onmidimessage = midiMessage;
   const select = $('midiInput'),
@@ -25245,6 +25491,7 @@ $('connect').onclick = async () => {
       p.onmidimessage = null;
       p.close();
     }
+    modSurface.cancelMidi();
     midiAccess.onstatechange = null;
     midiAccess = null;
     $('midiInput').replaceChildren(new Option('Tous les contrôleurs', ''));
@@ -25481,8 +25728,7 @@ function flxMessage(status, key, n) {
   const v = n / 127;
   if (ch === 6) {
     if (key === 31) {
-      takeControl('FLX4 · fondu');
-      return pick('A / B', v, cross, crossTo);
+      return pick('A / B', v, cross, x => { takeControl('FLX4 · fondu'); crossTo(x); });
     }
     if (key === 8) return pick('Master', v, +$('vol').value, actions.get('level').run);
     if (key === 12 || key === 13)
@@ -25503,10 +25749,10 @@ function flxMessage(status, key, n) {
   if (!k) return;
   const position = k !== 'level' && (n === 63 || n === 64) ? 0.5 : v;
   if (flxControl(side, k, position)) return;
-  takeControl('FLX4 · ' + names[side] + ' · ' + deckFields[k]);
-  pick(names[side] + ' · ' + deckFields[k], position, norm(k, consoleMix[side][k]), p =>
-    setDeck(side, k, turn(k, p))
-  );
+  pick(names[side] + ' · ' + deckFields[k], position, norm(k, consoleMix[side][k]), p => {
+    takeControl('FLX4 · ' + names[side] + ' · ' + deckFields[k]);
+    setDeck(side, k, turn(k, p));
+  });
 }
 function saveStudio() {
   return {
@@ -25608,6 +25854,7 @@ const flxStrip = [null, null];
 function selectFlx(i, j = -1) {
   const name = onDeck(i).P.v[j]?.name;
   flxStrip[i] = !name || name === flxStrip[i] ? null : name;
+  if (flxStrip[i]) modSurface.focusVoice(i,name);
   pickup.clear();
   refreshStudio();
   const msg =
@@ -39160,6 +39407,7 @@ function addHistory() {
 }
 function switchBoard(i) {
   if (!boards.items[i]) return;
+  if (document.body.classList.contains('playCode')) modSurface.stage(false);
   boards.active = i;
   boardHistory = [];
   panelEdit = false;
@@ -46603,6 +46851,1139 @@ const hybrid = (() => {
     stopCue
   };
 })();
+// Keyboard, pointer and MIDI share the same title / deck / voice / parameter.
+// These performance overrides never recompile a draft or acquire the whole line.
+const modSurface = (() => {
+  const ownerMap = new WeakMap(),
+    overlays = new WeakMap();
+  const scope = d => {
+    const key = d.origin || d.agentEntry || d.P;
+    return ownerMap.get(key) || key;
+  };
+  function prime(entry, program) {
+    if (entry) ownerMap.set(entry, ownerMap.get(program) || program);
+  }
+  function group(owner, side, name, create = false) {
+    let map = overlays.get(owner);
+    if (!map && create) overlays.set(owner, (map = new Map()));
+    if (!map) return;
+    const id = side + '/' + name;
+    if (create && !map.has(id)) map.set(id, new Map());
+    return map.get(id);
+  }
+  // The original voice remains the key of listening.settle() and of the code display.
+  function play(d, side, v) {
+    if (codeTakes.playing) return v;
+    const fields = group(scope(d), side, v.name);
+    if (!fields?.size) return v;
+    const p = { ...v.p };
+    for (const [key, override] of fields) p[key] = override.read;
+    return { ...v, p };
+  }
+  const stageOn = () => document.body.classList.contains('playCode');
+  let previous, lastLine, quickTarget;
+  function view(side) {
+    if (!Number.isInteger(side)) {
+      if ($('duoPanes').hasAttribute('data-solo')) $('duoView').click();
+    } else {
+      editTarget.value = String(side);
+      syncEditor(true);
+      if (!$('duoPanes').hasAttribute('data-solo')) $('duoView').click();
+    }
+    syncStage();
+  }
+  function stage(on) {
+    if (on === stageOn()) return;
+    if (on && (!editorVisible() || panelEdit)) return;
+    if (on) previous = { solo: $('duoPanes').hasAttribute('data-solo'), choice: editTarget.value };
+    document.body.classList.toggle('playCode', on);
+    document.body.classList.remove('stageBare');
+    $('lcWork').removeAttribute('data-score');
+    if (on) {
+      view(editorSide);
+      $('surface').scrollTop = 0;
+    } else {
+      if (previous && previous.solo !== $('duoPanes').hasAttribute('data-solo')) $('duoView').click();
+      if (previous) editTarget.value = previous.choice;
+      syncEditor(true);
+    }
+    measureEditor();
+    requestAnimationFrame(() => {
+      measureEditor();
+      paint();
+    });
+  }
+  function syncStage() {
+    if (!stageOn()) return;
+    const solo = $('duoPanes').hasAttribute('data-solo');
+    pressed('stA', solo && editorSide === 0);
+    pressed('stB', solo && editorSide === 1);
+    pressed('stBoth', !solo);
+    pressed('stRack', !rack.hidden);
+    pressed('stStart', isDirecting() || auto);
+    const txt =
+      (playing ? pad(curBar + 1) + '  ·  ' : '') +
+      (context && source(context)
+        ? names[context.side] + ' / ' + context.name + '  ·  ' + studioTones.label(source(context), context.side)
+        : names[editorSide]);
+    if ($('stState').textContent !== txt) $('stState').textContent = txt;
+  }
+  function quick(side, name, x, y) {
+    const v = onDeck(side).P.v.find(v => v.name === name);
+    if (!v || kits[side].has(name))
+      return say(v ? 'Sample manuel prioritaire.' : 'Évalue la voix avant de choisir son instrument.', true);
+    quickTarget = { side, name, owner: scope(onDeck(side)) };
+    lastLine = quickTarget;
+    const box = $('soundQuick'),
+      list = $('sqList'),
+      filter = $('sqFind');
+    const sounds = [['', (studioTones.originals[v.kind] || v.kind) + ' · origine']];
+    for (const id of studioTones.options(v.kind))
+      if (!studioTones.has(id) || studioTones.available) sounds.push([id, studioTones.names[id]]);
+    for (const s of samples.all()) sounds.push(['@' + s.id, 'Mon sample · ' + s.id]);
+    $('sqName').textContent = names[side] + '  /  ' + name + '  ·  Son';
+    $('sqHint').textContent = isDirecting() ? 'Prochaine phrase · le mix continue' : 'Choisis un timbre · Échap pour fermer';
+    filter.value = '';
+    filter.oninput = () => {
+      list.replaceChildren(
+        ...sounds
+          .filter(([id, label]) => (id + ' ' + label).toLowerCase().includes(filter.value.trim().toLowerCase()))
+          .map(([id, label]) => new Option(label, id))
+      );
+      list.value = v.sound || '';
+    };
+    filter.oninput();
+    const apply = () => {
+      if (list.selectedIndex < 0) return;
+      const current = source(quickTarget);
+      if (!current || current.kind !== v.kind)
+        return ($('sqHint').textContent = 'Le titre a changé. Sélectionne sa nouvelle ligne.');
+      try {
+        const result = liveLab.sound(side, name, list.value);
+        $('sqHint').textContent = result;
+        report(result);
+        $('stState').textContent = result;
+        box.hidden = true;
+      } catch (e) {
+        $('sqHint').textContent = e.message;
+      }
+    };
+    list.onclick = e => {
+      if (e.target.tagName === 'OPTION') apply();
+    };
+    list.onkeydown = e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        apply();
+      }
+    };
+    filter.onkeydown = e => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        list.focus();
+        list.selectedIndex = 0;
+      }
+      if (e.key === 'Enter' && list.options.length === 1) {
+        e.preventDefault();
+        list.selectedIndex = 0;
+        apply();
+      }
+    };
+    $('sqApply').onclick = apply;
+    box.hidden = false;
+    box.style.left = clamp(x, 6, innerWidth - box.offsetWidth - 6) + 'px';
+    box.style.top = clamp(y, 6, innerHeight - box.offsetHeight - 6) + 'px';
+    filter.focus({ preventScroll: true });
+  }
+  function here() {
+    const a = editorSide ? tb : ta;
+    if (document.activeElement === a) {
+      const row = unfold(a.value)[blockAt(a.value, a.selectionStart)];
+      const name = row && keyOf(row.text);
+      if (onDeck(editorSide).P.v.some(v => v.name === name)) return { side: editorSide, name };
+    }
+    if (lastLine && source(lastLine) && lastLine.side === editorSide) return lastLine;
+    if (context && source(context) && context.side === editorSide) return context;
+    return { side: editorSide, name: onDeck(editorSide).P.v.find(v => !v.mute)?.name };
+  }
+  // Crop the viewport only. The textarea remains the complete score, with
+  // physical row positions for wrapped phrases and stable logical line numbers.
+  let showGlobals = null;
+  function frameHead(i, m) {
+    const a = i ? tb : ta,
+      box = a.parentElement,
+      first = m.rows.find(r => r.voice);
+    const hide =
+      showGlobals === null
+        ? stageOn() || (onDeck(i)?.P?.liveInfo && !practice && !liveStudy && $('firstMix').hidden)
+        : !showGlobals;
+    let n = hide && first ? first.line : 0;
+    const old = headRows(a);
+    // Never fold over an unfinished edit at the start of the first instrument.
+    if (old && n > old && document.activeElement === a && m.text === a.value)
+      n = Math.min(n, Math.max(old, a.value.slice(0, a.selectionStart).split('\n').length - 1));
+    if (n && m.bad >= 0 && m.bad < m.rows.indexOf(first)) {
+      n = 0;
+      a.scrollTop = 0;
+    }
+    if (n !== old) {
+      box.style.setProperty('--headRows', String(n));
+      box.toggleAttribute('data-music', !!n);
+      a.foldedRows = n;
+      if (!old || !n) a.scrollTop = 0;
+    }
+    if (n && (a.foldText !== m.text || n !== old)) {
+      a.foldText = m.text;
+      a.musicStart = m.text.split('\n', n).reduce((sum, l) => sum + l.length + 1, 0);
+      if (a.selectionStart < a.musicStart && a.selectionStart === a.selectionEnd)
+        a.setSelectionRange(a.musicStart, a.musicStart);
+    }
+    const btn = $('duo' + i).querySelector('.duoNav [data-head]');
+    if (btn) {
+      const expanded = String(!n);
+      if (btn.getAttribute('aria-expanded') !== expanded) {
+        btn.textContent = n ? '+ Généraux' : '− Généraux';
+        btn.setAttribute('aria-expanded', expanded);
+      }
+    }
+    if (i === editorSide) pressed('stGlobals', !hide);
+  }
+  function globals(show) {
+    showGlobals = show;
+    for (const a of [ta, tb]) a.scrollTop = 0;
+    paint();
+    measureEditor();
+  }
+  function toggleGlobals(i = editorSide) {
+    const a = i ? tb : ta;
+    globals(
+      headRows(a) > 0 || (!duo.maps[i].rows.find(r => r.voice)?.line && $('stGlobals').getAttribute('aria-pressed') !== 'true')
+    );
+  }
+  function launchView() {
+    const target = demoQuery.get('vue');
+    if (
+      !['A', 'B', 'AB'].includes(target) ||
+      !editorVisible() ||
+      liveStudy ||
+      practice ||
+      !$('firstMix').hidden ||
+      document.querySelector('dialog[open]')
+    )
+      return;
+    stage(true);
+    const side = Number(target === 'B');
+    view(target === 'AB' ? null : side);
+    const name = demoQuery.get('mod');
+    if (name && onDeck(side).P.v.some(v => v.name === name)) open(side, name);
+  }
+  function setupStage() {
+    $('stageOpen').onclick = () => stage(true);
+    $('stExit').onclick = () => stage(false);
+    $('stA').onclick = () => view(0);
+    $('stB').onclick = () => view(1);
+    $('stBoth').onclick = () => view();
+    $('stFold').onclick = $('stShow').onclick = () => document.body.classList.toggle('stageBare');
+    $('stGlobals').onclick = () => toggleGlobals();
+    $('stRows').onclick = () => pressed('stRows', document.body.classList.toggle('stageRows'));
+    $('stStart').onclick = () => $('auto').click();
+    $('stRack').onclick = () => $('mrOpen').click();
+    $('sqClose').onclick = () => ($('soundQuick').hidden = true);
+    $('mrSound').onclick = e => {
+      const t = active || context;
+      if (t && source(t)) quick(t.side, t.name, e.currentTarget.getBoundingClientRect().left, innerHeight - 378);
+    };
+    $('stSound').onclick = e => {
+      const t = here();
+      if (t.name) quick(t.side, t.name, e.currentTarget.getBoundingClientRect().left, 33);
+    };
+    for (const [side, a] of [ta, tb].entries()) {
+      const gutter = $(side ? 'gutterB' : 'gutter');
+      const reveal = () => {
+        if (!headRows(a) || document.activeElement !== a) return;
+        if (a.selectionStart < a.musicStart) globals(true);
+        else {
+          const line = a.value.slice(0, a.selectionStart).split('\n').length - 1;
+          const y = (line - headRows(a)) * metrics.lh;
+          if (y < a.scrollTop) a.scrollTop = y;
+        }
+      };
+      a.addEventListener('keyup', reveal);
+      a.addEventListener('select', reveal);
+      a.addEventListener('beforeinput', e => {
+        if (
+          headRows(a) &&
+          (a.selectionStart < a.musicStart || (a.selectionStart === a.musicStart && /Backward$/.test(e.inputType)))
+        ) {
+          // Select-all may be followed by paste before Chrome dispatches
+          // 'select'. Reveal the score and allow that deliberate replacement.
+          // A single backspace at the fold must never join two lines unseen.
+          if (a.selectionStart !== 0 || a.selectionEnd !== a.value.length) e.preventDefault();
+          globals(true);
+        }
+      });
+      gutter.title = 'Moduler la voix · clic droit ou Maj + clic pour choisir un son';
+      const lineAt = ev => {
+        const css = getComputedStyle(a),
+          y = ev.clientY - a.getBoundingClientRect().top + a.scrollTop - parseFloat(css.paddingTop);
+        const row = unfold(a.value).findLast(r => r.line <= Math.floor(y / parseFloat(css.lineHeight)));
+        const name = row && keyOf(row.text);
+        return onDeck(side).P.v.some(v => v.name === name) ? name : null;
+      };
+      gutter.onwheel = e => {
+        e.preventDefault();
+        a.scrollTop += e.deltaY;
+      };
+      gutter.onclick = e => {
+        const name = lineAt(e);
+        if (name) e.shiftKey ? quick(side, name, e.clientX + 5, e.clientY) : open(side, name);
+      };
+      a.oncontextmenu = gutter.oncontextmenu = e => {
+        const name = lineAt(e);
+        if (name && (e.target === gutter || (!e.shiftKey && a.selectionStart === a.selectionEnd))) {
+          e.preventDefault();
+          quick(side, name, e.clientX + 5, e.clientY);
+        }
+      };
+      a.addEventListener('click', e => {
+        const name = lineAt(e);
+        if (!name) return;
+        lastLine = { side, name, owner: scope(onDeck(side)) };
+        const line = a.value.slice(0, a.selectionStart).split('\n').pop();
+        const start = a.selectionStart - line.length;
+        const raw = a.value.slice(start).split('\n')[0];
+        const snd = /\bsound\s+\S+/.exec(raw);
+        if (
+          (e.shiftKey && a.selectionStart === a.selectionEnd) ||
+          (snd && line.length >= snd.index && line.length <= snd.index + snd[0].length && a.selectionStart === a.selectionEnd)
+        )
+          quick(side, name, e.clientX + 5, e.clientY);
+      });
+    }
+    addEventListener(
+      'pointerdown',
+      e => {
+        if (!$('soundQuick').contains(e.target)) $('soundQuick').hidden = true;
+      },
+      true
+    );
+    addEventListener(
+      'keydown',
+      e => {
+        if (e.shiftKey && e.key === 'Escape' && editorVisible()) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          stop(true);
+          return;
+        }
+        if (
+          e.defaultPrevented ||
+          e.repeat ||
+          e.isComposing ||
+          e.ctrlKey ||
+          e.metaKey ||
+          e.altKey ||
+          document.querySelector('dialog[open]') ||
+          !editorVisible()
+        )
+          return;
+        if (!$('soundQuick').hidden) {
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            $('soundQuick').hidden = true;
+          }
+          if (
+            e.key === 'Escape' ||
+            ($('soundQuick').contains(e.target) && !['Tab', 'Enter', 'ArrowDown', 'ArrowUp'].includes(e.key))
+          ) {
+            if (e.key === 'Escape') e.stopImmediatePropagation();
+          }
+          return;
+        }
+        if (!['F2', 'F3', 'F4', 'F6', 'F7'].includes(e.key) || (e.key === 'F6' && !stageOn())) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        if (e.key === 'F2') stage(!stageOn());
+        if (e.key === 'F3') {
+          if (!rack.hidden) hide();
+          else {
+            const t = here();
+            open(t.side, t.name);
+          }
+        }
+        if (e.key === 'F4') view($('duoPanes').hasAttribute('data-solo') ? null : editorSide);
+        if (e.key === 'F6') $('stFold').click();
+        if (e.key === 'F7') toggleGlobals();
+      },
+      true
+    );
+    $('soundQuick').onkeydown = e => e.stopPropagation();
+  }
+  const rack = $('modRack'),
+    strip = $('mrDials'),
+    voiceMenu = $('mrVoice');
+  const labels = {
+    cut: 'Coupure',
+    reso: 'Résonance',
+    decay: 'Déclin',
+    attack: 'Attaque',
+    accent: 'Accent',
+    dist: 'Saturation',
+    gain: 'Gain',
+    pan: 'Panoramique',
+    delay: 'Délai',
+    room: 'Réverb.',
+    hpf: 'Coupe-bas',
+    tune: 'Accordage',
+    oct: 'Octave',
+    gate: 'Durée',
+    color: 'Couleur',
+    width: 'Largeur',
+    dip: 'Ducking',
+    feel: 'Jeu',
+    glide: 'Glissé',
+    crush: 'Grain',
+    veil: 'Voile',
+    punch: 'Impact',
+    vary: 'Variation',
+    pocket: 'Swing',
+    bend: 'Inflexion',
+    sway: 'Décalage',
+    db: 'Niveau',
+    hp: 'Coupe-bas',
+    space: 'Réverb.',
+    echo: 'Écho',
+    rate: 'Vitesse',
+    sub: 'Sous-grave'
+  };
+  const busDef = { db: [-60, 6], pan: [-1, 1], hp: [20, 4000], echo: [0, 1], space: [0, 1] };
+  const acid = { cut: 730, reso: 10, decay: 0.28, accent: 0, dist: 0, attack: 0.003 };
+  const base = { gain: 1, pan: 0, delay: 0, room: 0, dist: 0, veil: 16000, crush: 0 };
+  const order = [
+    'cut',
+    'reso',
+    'decay',
+    'accent',
+    'dist',
+    'attack',
+    'gain',
+    'color',
+    'tune',
+    'punch',
+    'delay',
+    'room',
+    'pan',
+    'width'
+  ];
+  const timed = new Set(['accent', 'glide', 'feel', 'pocket', 'sway', 'shuttle', 'pickup']);
+  const direct = new Set(['dubsend', 'inhale', 'bloom', 'flood', 'cross', 'undertow']);
+  const allowed = key => NUM.includes(key) && LIM[key] && !direct.has(key);
+  const cacheKey = 'tripudium.modulation.midi.1';
+  const devices = new Map(),
+    favorites = new Map();
+  let context,
+    mode = 'tone',
+    cards = [],
+    active,
+    learningTarget,
+    confirmLink,
+    lastTime = 0,
+    tipUntil = 0,
+    menuSig;
+  const identity = (s, name, bus, k) => [s, name, bus ? 'mix' : 'tone', k].join('/');
+  const display = (key, value) => {
+    if (!Number.isFinite(value)) return '—';
+    if (key === 'hp' || isLog(key)) return Math.round(value) + ' Hz';
+    if (key === 'attack' || key === 'decay') return value < 1 ? Math.round(value * 1000) + ' ms' : +value.toFixed(3) + ' s';
+    if (key === 'db') return +value.toFixed(1) + ' dB';
+    return String(+value.toFixed(3));
+  };
+  const position = side => Math.max(0, (playing ? atBeat / 4 : 0) - (onDeck(side).P.offset || 0));
+  const source = t => {
+    const d = onDeck(t.side);
+    return scope(d) === t.owner && d.P.v.find(v => v.name === t.name);
+  };
+  const held = t => (t.bus ? undefined : group(t.owner, t.side, t.name)?.get(t.key));
+  const deviceFor = t => [...devices.values()].find(a => a.id === t.id);
+  function report(text, ms = 3000) {
+    $('mrInfo').textContent = $('mrInfo').title = text;
+    tipUntil = performance.now() + ms;
+  }
+  function original(t) {
+    const v = source(t);
+    if (!v) return NaN;
+    if (t.bus) return mixOf(t.side)[t.name]?.[t.key] ?? freshMix()[t.key];
+    return v.p[t.key]?.(position(t.side)) ?? (v.kind === 'acid' ? acid[t.key] : undefined) ?? base[t.key] ?? t.lim[0];
+  }
+  const val = t => held(t)?.read(position(t.side)) ?? original(t);
+  const ratio = (t, v) => (t.key === 'hp' ? clamp(Math.log(v / 20) / Math.log(200), 0, 1) : ratioOf(v, t));
+  const from = (t, r) => {
+    const value = t.key === 'hp' ? 20 * 200 ** r : valueOf(r, t);
+    return t.key === 'oct' || isLog(t.key) || t.key === 'hp' ? Math.round(value) : +value.toFixed(4);
+  };
+  function resetPickup(t) {
+    const link = deviceFor(t);
+    if (link) {
+      link.caught = false;
+      link.last = undefined;
+    }
+  }
+  let lastGesture;
+  function change(t, r, midi = false) {
+    const v = source(t);
+    if (!v || v.mute || codeTakes.playing) return;
+    if (!midi) resetPickup(t);
+    if (t.bus) {
+      const d = onDeck(t.side);
+      if (isDirecting() && !duo.active(t.side))
+        return report('Cette tranche est en mix automatique · reprends la main avant de la modifier.');
+      deckStrip(t.side, d.P.v.indexOf(v), t.key, from(t, r));
+      return;
+    }
+    // A following CC changes destination on the next pad. Keep the address
+    // of the gesture itself, so a blind release cannot affect another line.
+    if (lastGesture?.id !== t.id || lastGesture.owner !== t.owner) lastGesture = { ...t };
+    const fields = group(t.owner, t.side, t.name, true);
+    let state = fields.get(t.key);
+    if (!state) {
+      state = { r, depth: 0.12, period: 4, swing: false, start: 0 };
+      state.read = pos =>
+        from(
+          t,
+          clamp(state.r + (state.swing ? state.depth * Math.sin((2 * Math.PI * (pos - state.start)) / state.period) : 0), 0, 1)
+        );
+      fields.set(t.key, state);
+    }
+    state.r = r;
+  }
+  function release(t) {
+    if (t.bus) change(t, ratio(t, freshMix()[t.key]));
+    else group(t.owner, t.side, t.name)?.delete(t.key);
+    resetPickup(t);
+    tipUntil = 0;
+    sync();
+  }
+  function select(t) {
+    if (!t) return;
+    if (active !== t) tipUntil = 0;
+    active = t;
+    for (const card of cards) card.box.toggleAttribute('data-selected', card.target === t);
+    if (learningTarget && learningTarget !== t) arm(t);
+    sync();
+  }
+  function targets() {
+    if (mode === 'stars') return [...favorites.values()];
+    const v = source(context);
+    if (!v) return [];
+    const bus = mode === 'bus';
+    const keys = bus
+      ? Object.keys(busDef)
+      : [
+          ...new Set([
+            ...order.filter(k => k in v.p || (v.kind === 'acid' && k in acid) || k in base),
+            ...Object.keys(v.p).filter(allowed),
+            ...Object.keys(base)
+          ])
+        ];
+    return keys.map(key => ({
+      ...context,
+      key,
+      bus,
+      lim: bus ? busDef[key] : LIM[key],
+      id: identity(context.side, context.name, bus, key)
+    }));
+  }
+  function star(t) {
+    if (favorites.has(t.id)) favorites.delete(t.id);
+    else favorites.set(t.id, t);
+    if (mode === 'stars') draw();
+    else sync();
+    $('mrStars').disabled = false;
+  }
+  function make(t) {
+    const box = document.createElement('div');
+    box.className = 'mrDial';
+    box.dataset.key = t.key;
+    box.dataset.address = t.id;
+    box.style.setProperty('--accent', t.side ? '#82d8ff' : '#bef96a');
+    const label = labels[t.key] || t.key;
+    const read = () => {
+      const a = val(t);
+      return Number.isFinite(a) ? ratio(t, a) : 0;
+    };
+    const dial = knob(
+      box,
+      label,
+      0,
+      1,
+      0,
+      read,
+      r => {
+        if (!learningTarget) change(t, r);
+      },
+      r => display(t.key, from(t, r)),
+      0.001
+    );
+    const face = box.querySelector('.knobFace');
+    face.setAttribute('aria-label', names[t.side] + ' · ' + t.name + ' · ' + label);
+    face.addEventListener(
+      'pointerdown',
+      e => {
+        if (learningTarget) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          arm(t);
+        }
+        select(t);
+      },
+      true
+    );
+    face.onfocus = () => select(t);
+    face.ondblclick = () => {
+      if (!learningTarget) release(t);
+    };
+    face.addEventListener(
+      'keydown',
+      e => {
+        if (e.key === 'Enter' || e.key === 'Delete') {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          release(t);
+        }
+      },
+      true
+    );
+    const fav = document.createElement('button'),
+      mark = document.createElement('span');
+    fav.className = 'mrFav';
+    fav.title = 'Épingler ou détacher · ' + names[t.side] + ' · ' + t.name + ' · ' + label;
+    fav.setAttribute('aria-label', fav.title);
+    fav.onclick = () => star(t);
+    mark.className = 'mrMark';
+    if (mode === 'stars') {
+      const caption = document.createElement('small');
+      caption.className = 'mrCaption';
+      caption.textContent = names[t.side] + ' · ' + t.name + (t.bus ? ' / Mix' : '');
+      box.querySelector('.knobLegend').append(caption);
+    }
+    box.append(fav, mark);
+    strip.append(box);
+    return { box, face, dial, fav, mark, target: t };
+  }
+  function draw() {
+    cancelLearn();
+    const previous = active?.id;
+    strip.replaceChildren();
+    cards = targets().map(make);
+    if (!cards.length) {
+      const note = document.createElement('div');
+      note.className = 'mrEmpty';
+      note.textContent =
+        mode === 'stars'
+          ? 'Clique sur ☆ près des potentiomètres de A et B pour les réunir ici.'
+          : 'Voix absente · choisis un instrument de la partition jouée.';
+      strip.append(note);
+    }
+    strip.scrollLeft = 0;
+    active = null;
+    pressed('mrStars', mode === 'stars');
+    pressed('mrTone', mode === 'tone');
+    pressed('mrBus', mode === 'bus');
+    select((cards.find(c => c.target.id === previous) || cards[0])?.target);
+    sync();
+    scrollArrows();
+  }
+  function refreshMenu() {
+    const side = context.side,
+      voices = onDeck(side).P.v;
+    const items = voices.map(v => [v.name, studioTones.label(v, side)]);
+    const sig = JSON.stringify([side, items, !!source(context)]);
+    if (menuSig !== sig && document.activeElement !== voiceMenu) {
+      menuSig = sig;
+      voiceMenu.replaceChildren(...items.map(([name, label]) => new Option(name + ' · ' + label, name)));
+      if (!source(context)) voiceMenu.prepend(new Option('Titre changé · choisir une voix', ''));
+      voiceMenu.value = source(context) ? context.name : '';
+    }
+    for (const el of document.querySelectorAll('.duoNav button[data-voice]')) {
+      const match = mode !== 'stars' && el.dataset.voice === context.name && $('duo' + side).contains(el) && source(context);
+      el.toggleAttribute('data-mod', !!match);
+    }
+  }
+  function sync() {
+    if (rack.hidden) return;
+    $('mrCount').textContent = String(favorites.size);
+    refreshMenu();
+    for (const { face, dial, mark, fav, box, target: t } of cards) {
+      const v = source(t),
+        live = v && !v.mute && !codeTakes.playing;
+      const h = held(t),
+        starred = favorites.has(t.id);
+      const flag = !live ? '—' : h?.swing ? '∿' : h ? 'DJ' : deviceFor(t) ? 'CC' : '';
+      if (mark.textContent !== flag) mark.textContent = flag;
+      if (fav.textContent !== (starred ? '★' : '☆')) {
+        fav.textContent = starred ? '★' : '☆';
+        fav.setAttribute('aria-pressed', String(starred));
+      }
+      box.toggleAttribute('data-sleep', !live);
+      face.setAttribute('aria-disabled', String(!live));
+      face.tabIndex = live ? 0 : -1;
+      if (live) dial();
+    }
+    const t = active,
+      v = t && source(t),
+      h = t && held(t),
+      link = t && deviceFor(t);
+    const available = !!v && !v.mute && !codeTakes.playing;
+    $('mrMotion').hidden = !t || t.bus;
+    $('mrRelease').disabled = !available || (!t.bus && !h);
+    $('mrRelease').textContent = t?.bus ? 'Réinitialiser' : 'Rendre au code';
+    $('mrMidi').disabled = !available;
+    $('mrUnlink').hidden = !link;
+    $('mrLfo').disabled = !available;
+    pressed('mrLfo', !!h?.swing);
+    for (const id of ['mrPeriod', 'mrDepth']) $(id).disabled = !available;
+    if (t && !t.bus) {
+      $('mrPeriod').value = String(h?.period ?? 4);
+      $('mrDepth').value = Math.round((h?.depth ?? 0.12) * 100);
+      $('mrAmount').textContent = $('mrDepth').value + ' %';
+    }
+    if (performance.now() < tipUntil || learningTarget) return;
+    const status = !t
+      ? 'Épingle tes commandes avec ☆'
+      : !available
+        ? codeTakes.playing
+          ? 'Relecture de prise protégée'
+          : v?.mute
+            ? 'Voix désactivée dans le code'
+            : 'En veille · sélectionne la voix du titre actuel'
+        : names[t.side] +
+          ' / ' +
+          t.name +
+          ' / ' +
+          t.key +
+          '   ·   ' +
+          (t.bus ? 'Direct' : timed.has(t.key) ? 'Prochaine mesure' : 'Prochaine note') +
+          (link ? '   ·   CC ' + link.cc : '') +
+          (h ? '   ·   DJ' : '') +
+          '   ·   ' +
+          display(t.key, t.lim[0]) +
+          ' – ' +
+          display(t.key, t.lim[1]);
+    if ($('mrInfo').textContent !== status) report(status, 0);
+  }
+  function open(side, name, view = 'tone') {
+    const d = onDeck(side),
+      v = d.P.v.find(v => v.name === name) || (!name && d.P.v.find(v => !v.mute));
+    if (!v) return say('Évalue cette voix avant de la moduler.', true);
+    context = { side, name: v.name, owner: scope(d) };
+    mode = view;
+    rack.hidden = false;
+    rack.dataset.side = side;
+    $('mrOpen').setAttribute('aria-expanded', 'true');
+    $('mrSide').textContent = names[side];
+    menuSig = null;
+    tipUntil = 0;
+    voiceMenu.blur();
+    for (const [id, t] of favorites) {
+      if (t.side === side && t.name === v.name && t.owner !== context.owner) {
+        const copy = { ...t, owner: context.owner };
+        favorites.set(id, copy);
+      }
+    }
+    retarget();
+    draw();
+  }
+  function hide() {
+    cancelLearn();
+    rack.hidden = true;
+    $('mrOpen').setAttribute('aria-expanded', 'false');
+    for (const el of document.querySelectorAll('.duoNav [data-mod]')) el.removeAttribute('data-mod');
+  }
+  function scrollArrows() {
+    $('mrBack').disabled = strip.scrollLeft < 2;
+    $('mrNext').disabled = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 2;
+  }
+  function oscillate(start) {
+    const t = active;
+    if (!t || t.bus || !source(t)) return;
+    if (!held(t)) change(t, ratio(t, original(t)));
+    const h = held(t);
+    if (!h) return;
+    h.period = +$('mrPeriod').value;
+    h.depth = +$('mrDepth').value / 100;
+    if (start || !h.swing) h.start = position(t.side);
+    h.swing = start ? !h.swing : true;
+    sync();
+  }
+
+  const pads = new Map();
+  const shortcuts = {
+    voice: 'Cette voix',
+    prev: 'Voix précédente',
+    next: 'Voix suivante',
+    A: 'Code A',
+    B: 'Code B',
+    both: 'Code A + B',
+    stage: 'Scène / Menus',
+    fold: 'Code seul',
+    globals: 'Paramètres généraux',
+    rack: 'Montrer / cacher les knobs',
+    soundPrev: 'Timbre précédent',
+    soundNext: 'Timbre suivant',
+    release: 'Rendre le réglage',
+    clear: 'Oublier une commande'
+  };
+  function focusVoice(side, name) {
+    const d = onDeck(side),
+      v = d.P.v.find(v => v.name === name);
+    if (!v) return report('Voix absente sur ' + names[side]);
+    // No modal, editor jump or rack opening when playing from hardware.
+    const hidden = rack.hidden;
+    const next = { side, name, owner: scope(d) };
+    if (stageOn() && $('duoPanes').hasAttribute('data-solo') && editorSide !== side) view(side);
+    if (!hidden) open(side, name, mode === 'bus' ? 'bus' : 'tone');
+    else {
+      context = next;
+      mode = 'tone';
+      retarget();
+    }
+    lastLine = next;
+    const label = names[side] + ' / ' + name + ' · ' + studioTones.label(v, side);
+    report(label, 1200);
+    say(label);
+  }
+  function retarget() {
+    if (!context) return;
+    for (const link of devices.values()) {
+      if (link.follow && (link.side !== context.side || link.name !== context.name)) {
+        link.name = context.name;
+        link.side = context.side;
+        link.id = identity(link.side, link.name, link.bus, link.key);
+        link.owner = null;
+      }
+      if (link.side === context.side && link.name === context.name && link.owner !== context.owner) {
+        link.owner = context.owner;
+        link.caught = false;
+        link.last = undefined;
+      }
+    }
+  }
+  function triggerPad(pad) {
+    const { short } = pad;
+    if (short === 'voice') return focusVoice(pad.side, pad.name);
+    if (short === 'stage') return stage(!stageOn());
+    if (short === 'globals') return toggleGlobals();
+    if (short === 'fold') {
+      if (!stageOn()) stage(true);
+      $('stFold').click();
+      return;
+    }
+    if (short === 'rack') return $('mrOpen').click();
+    if (['A', 'B', 'both'].includes(short)) {
+      if (editorVisible()) view(short === 'both' ? null : Number(short === 'B'));
+      return;
+    }
+    if (short === 'release') {
+      const t = rack.hidden ? lastGesture : active;
+      if (t && source(t) && !codeTakes.playing) release(t);
+      return;
+    }
+    const side = context?.side ?? editorSide,
+      voices = onDeck(side).P.v;
+    if (!voices.length) return;
+    const index = voices.findIndex(v => v.name === context?.name);
+    if (short === 'next' || short === 'prev') {
+      const j = (index + (short === 'next' ? 1 : -1) + voices.length) % voices.length;
+      return focusVoice(side, voices[j].name);
+    }
+    const v = voices[index];
+    if (!v || !source(context) || kits[side].has(v.name)) return;
+    const sounds = ['', ...studioTones.options(v.kind).filter(k => !studioTones.has(k) || studioTones.available)];
+    if (sounds.length < 2) return;
+    const current = onDeck(side).origin?.instruments?.[v.name] ?? v.sound ?? '';
+    const sound = sounds[(sounds.indexOf(current) + (short === 'soundNext' ? 1 : -1) + sounds.length) % sounds.length];
+    try {
+      const msg = liveLab.sound(side, v.name, sound);
+      report(msg);
+      say(msg);
+    } catch (e) {
+      report(e.message);
+      say(e.message, true);
+    }
+  }
+  function learnPads() {
+    const menu = $('mrPad');
+    for (const [id, label] of Object.entries(shortcuts)) menu.add(new Option(label, id));
+    menu.onchange = async () => {
+      const short = menu.value;
+      menu.value = '';
+      if (!short) return;
+      cancelLearn();
+      const t = active || context;
+      if (!t || !source(t)) return report('Choisis une voix active.');
+      learning = false;
+      midiInfo();
+      if (!midiAccess) await $('connect').onclick();
+      if (!midiAccess?.inputs.size) return report($('midiStatus').textContent, 6000);
+      if (rack.hidden) return;
+      arm({ ...t, short });
+    };
+    if (!temporaryStudio)
+      try {
+        for (const [port, pad] of JSON.parse(localStorage.getItem(padKey) || '[]'))
+          if (
+            typeof port === 'string' &&
+            [0, 1].includes(pad?.side) &&
+            typeof pad.name === 'string' &&
+            Object.hasOwn(shortcuts, pad.short)
+          )
+            pads.set(port, pad);
+      } catch {}
+  }
+  const padKey = 'tripudium.modulation.pads.1';
+  function bindPad(port, t) {
+    devices.delete(port);
+    pads.delete(port);
+    if (t.short !== 'clear') pads.set(port, { short: t.short, side: t.side, name: t.name });
+    cancelLearn();
+    remember();
+    report(
+      t.short === 'clear'
+        ? 'Commande oubliée.'
+        : 'Raccourci MIDI · ' + shortcuts[t.short] + ' · ' + names[t.side] + ' / ' + t.name
+    );
+  }
+  // Bind an absolute CC to a specific input, never to the last focused control.
+  function cancelLearn() {
+    learningTarget = confirmLink = null;
+    pressed('mrMidi', false);
+    $('mrMidi').textContent = 'MIDI';
+    tipUntil = 0;
+  }
+  function arm(t) {
+    if (!source(t)) return;
+    learningTarget = t;
+    confirmLink = null;
+    pressed('mrMidi', true);
+    $('mrMidi').textContent = 'Annuler MIDI';
+    report(
+      t.short
+        ? shortcuts[t.short] + ' · appuie sur un pad MIDI…'
+        : names[t.side] + ' / ' + t.name + ' / ' + t.key + ' · tourne un potentiomètre MIDI…',
+      0
+    );
+  }
+  function remember() {
+    if (temporaryStudio) return;
+    try {
+      localStorage.setItem(
+        padKey,
+        JSON.stringify([...pads].map(([port, { short, side, name }]) => [port, { short, side, name }]))
+      );
+      localStorage.setItem(
+        cacheKey,
+        JSON.stringify(
+          [...devices].map(([port, { side, name, key, bus, cc, follow }]) => [port, { side, name, key, bus, cc, follow }])
+        )
+      );
+    } catch {
+      report('Affectation limitée à cet onglet.');
+    }
+  }
+  function bind(port, t, cc) {
+    for (const [key, x] of devices) if (x.id === t.id) devices.delete(key);
+    pads.delete(port);
+    devices.set(port, { ...t, cc, follow: $('mrLink').value === 'follow', caught: false });
+    cancelLearn();
+    remember();
+    report('CC ' + cc + ' → ' + names[t.side] + ' / ' + t.name + ' / ' + t.key + ' · rejoins la valeur affichée.');
+    sync();
+  }
+  function midi(port, ch, cc, value, op) {
+    if (!devices.size && !pads.size && !learningTarget) return false;
+    const key = JSON.stringify([port?.manufacturer || '', port?.name || '', port?.id || '', ch, cc, op]);
+    const t = learningTarget;
+    if (t) {
+      if (!source(t)) {
+        cancelLearn();
+        return true;
+      }
+      if (confirmLink || (op !== 176 && !t.short) || (value === 0 && t.short)) return true;
+      if (t.short === 'clear') {
+        bindPad(key, t);
+        return true;
+      }
+      const occupied =
+        pads.get(key)?.short ||
+        devices.get(key)?.id ||
+        bindings[ch + 1 + (op === 176 ? '/CC/' : '/Note/') + cc] ||
+        (/DDJ[- ]?FLX4/i.test(port?.name) && $('flxMode').checked && 'profil FLX4');
+      if (occupied && occupied !== t.id) {
+        confirmLink = { key, t, cc };
+        $('mrMidi').textContent = 'Remplacer';
+        report('CC ' + cc + ' déjà utilisé · ' + occupied + ' · Échap pour annuler.', 0);
+      } else if (t.short) bindPad(key, t);
+      else bind(key, t, cc);
+      return true;
+    }
+    if (pads.has(key)) {
+      const pad = pads.get(key);
+      if (op === 144 || (value >= 64 && !pad.down)) triggerPad(pad);
+      pad.down = op === 176 && value >= 64;
+      return true;
+    }
+    const dest = devices.get(key);
+    if (!dest) return false;
+    const voice = source(dest);
+    if (
+      !voice ||
+      voice.mute ||
+      codeTakes.playing ||
+      (dest.follow && !dest.bus && !(dest.key in voice.p || dest.key in base || (voice.kind === 'acid' && dest.key in acid)))
+    ) {
+      report('CC ' + cc + ' en veille · ouvre ' + names[dest.side] + ' / ' + dest.name + ' pour le réarmer.');
+      return true;
+    }
+    const r = value / 127,
+      now = ratio(dest, val(dest));
+    if (!dest.caught && Math.abs(r - now) > 0.022 && (dest.last == null || (r - now) * (dest.last - now) > 0)) {
+      dest.last = r;
+      report('CC ' + cc + ' · rejoins ' + Math.round(now * 100) + ' % ' + (r < now ? '↑' : '↓'));
+      return true;
+    }
+    dest.caught = true;
+    change(dest, r, true);
+    tipUntil = 0;
+    return true;
+  }
+  function cancelMidi() {
+    cancelLearn();
+    for (const pad of pads.values()) pad.down = false;
+    for (const link of devices.values()) {
+      link.caught = false;
+      link.last = undefined;
+    }
+  }
+  function init() {
+    setupStage();
+    learnPads();
+    if (!temporaryStudio)
+      try {
+        for (const [port, t] of JSON.parse(localStorage.getItem(cacheKey) || '[]')) {
+          if (
+            typeof port !== 'string' ||
+            ![0, 1].includes(t?.side) ||
+            typeof t.name !== 'string' ||
+            typeof t.bus !== 'boolean' ||
+            !(t.bus ? Object.hasOwn(busDef, t.key) : allowed(t.key))
+          )
+            continue;
+          devices.set(port, {
+            ...t,
+            id: identity(t.side, t.name, t.bus, t.key),
+            lim: t.bus ? busDef[t.key] : LIM[t.key],
+            owner: null,
+            caught: false,
+            last: undefined
+          });
+        }
+      } catch {}
+    $('mrOpen').onclick = () =>
+      rack.hidden ? open(context?.side ?? editorSide, context && source(context) ? context.name : null, mode) : hide();
+    $('mrClose').onclick = hide;
+    $('mrSide').onclick = () => open(1 - context.side, null, mode === 'stars' ? 'tone' : mode);
+    voiceMenu.onchange = () => open(context.side, voiceMenu.value, mode === 'stars' ? 'tone' : mode);
+    for (const [id, view] of [
+      ['mrTone', 'tone'],
+      ['mrBus', 'bus'],
+      ['mrStars', 'stars']
+    ])
+      $(id).onclick = () => {
+        mode = view;
+        draw();
+      };
+    $('mrRelease').onclick = () => active && release(active);
+    $('mrLfo').onclick = () => oscillate(true);
+    $('mrPeriod').onchange = $('mrDepth').oninput = () => oscillate(false);
+    $('mrMidi').onclick = async () => {
+      if (confirmLink) {
+        const { key, t, cc } = confirmLink;
+        if (t.short) bindPad(key, t);
+        else bind(key, t, cc);
+        return;
+      }
+      if (learningTarget) {
+        cancelLearn();
+        sync();
+        return;
+      }
+      if (!active) return;
+      const t = active;
+      learning = false;
+      midiInfo();
+      if (!midiAccess) await $('connect').onclick();
+      if (rack.hidden || active !== t) return;
+      if (!midiAccess?.inputs.size) return report($('midiStatus').textContent, 6500);
+      arm(t);
+    };
+    $('mrUnlink').onclick = () => {
+      for (const [key, t] of devices) if (t.id === active?.id) devices.delete(key);
+      cancelLearn();
+      remember();
+      sync();
+    };
+    $('mrBack').onclick = () => strip.scrollBy({ left: -strip.clientWidth * 0.75, behavior: 'smooth' });
+    $('mrNext').onclick = () => strip.scrollBy({ left: strip.clientWidth * 0.75, behavior: 'smooth' });
+    strip.addEventListener('scroll', scrollArrows, { passive: true });
+    new ResizeObserver(scrollArrows).observe(strip);
+    for (const [side, a] of [ta, tb].entries())
+      a.addEventListener('click', () => {
+        if (a.selectionStart !== a.selectionEnd) return;
+        const line = a.value.slice(0, a.selectionStart).split('\n').pop();
+        const name = a.value.slice(a.selectionStart - line.length).match(/^\s*(_?[a-zA-Z]+\d*)\b/)?.[1];
+        if (
+          name &&
+          line.trim() &&
+          line.trim().length <= name.length &&
+          onDeck(side).P.v.some(v => v.name === name.replace(/^_/, ''))
+        )
+          open(side, name.replace(/^_/, ''));
+      });
+  }
+  function escape() {
+    if (rack.hidden || document.querySelector('dialog[open]')) return false;
+    if (learningTarget) {
+      cancelLearn();
+      sync();
+    } else hide();
+    return true;
+  }
+  function tick(now) {
+    if (now - lastTime > 85) {
+      lastTime = now;
+      syncStage();
+      sync();
+    }
+  }
+  return {
+    init,
+    open,
+    prime,
+    play,
+    midi,
+    cancelMidi,
+    tick,
+    escape,
+    stage,
+    focusVoice,
+    frameHead,
+    toggleGlobals,
+    launchView,
+    readingGlobals: () => showGlobals === true,
+    visible: () => !rack.hidden || stageOn() || showGlobals === true
+  };
+})();
+
 // Live coding agent. One room, one clock, two decks. Keep only the previous
 // title and three future titles. The score is Tripudium text, never JavaScript.
 const liveLab = (() => {
@@ -47297,13 +48678,13 @@ const liveLab = (() => {
   let opening = null;
   // The performer may replace one sound without leaving the set. Changes are
   // scoped to the chosen title, not to the same named strip on the other deck.
-  function openTones() {
+  function openTones(quick) {
     const dlg = $('toneDesk'),
       box = $('toneList'),
       apply = $('toneApply'),
       note = $('toneMsg');
-    const side = editorSide,
-      D = editedDeck(),
+    const side = quick?.side ?? editorSide,
+      D = onDeck(side),
       session = active(),
       run = session?.active ? session : null;
     const fresh = !playing && !starting && !side && opening?.P === D.P;
@@ -47315,20 +48696,60 @@ const liveLab = (() => {
         ? 'Écoute une piste seule. Tes choix accompagnent le premier titre du set.'
         : 'Les changements seront écrits dans le brouillon. Clique ensuite sur Évaluer.';
     const ok = () =>
-      editorSide === side &&
+      (quick || editorSide === side) &&
       !auto &&
       !starting &&
       !crates.inUse() &&
       (run
-        ? active() === run && run.active && entry && run.entries.includes(entry) && editedDeck().origin === entry
+        ? active() === run && run.active && entry && run.entries.includes(entry) && onDeck(side).origin === entry
         : !isDirecting() &&
-          D.P === editedDeck().P &&
+          D.P === onDeck(side).P &&
           area.value === D.code &&
           !pend &&
           !queuedB &&
           !dirtyB &&
           (!fresh || (!playing && opening?.P === D.P)));
     const changes = Object.create(null);
+    function commitSounds() {
+        const now = onDeck(side);
+        if (!ok()) throw Error('La platine a changé. Rouvre Sons sur le titre à modifier.');
+        const code = orchestration.override(now.code, changes);
+        compile(code);
+        if (run) {
+          const bar = Math.max(Math.ceil(nextBar / 8) * 8, run.join?.until || 0);
+          const { item, out, blending } = locateSet(run, bar);
+          if (item !== entry && !(out === entry && blending))
+            throw Error('Ce titre se termine avant la prochaine phrase.');
+          entry.instruments = { ...entry.instruments, ...changes };
+          duo.changeSound(entry, code, changes);
+          clear(run);
+          prepare(run, bar);
+          run.flow.revision++;
+          say('Nouveaux instruments · mesure ' + (bar + 1));
+        } else if (fresh) {
+          entry.instruments = { ...entry.instruments, ...changes };
+          const data = layout(score(opening.run, entry, 0, false));
+          delete data.agentEntry;
+          commit(data);
+          modSurface.prime(live.P, opening.P);
+          opening.P = live.P;
+          syncEditor(true);
+          refreshStudio();
+        } else {
+          hand();
+          if (side) {
+            rememberB();
+            updateDraftB(code);
+          } else draft(code);
+          say('Instrument dans le brouillon · Ctrl+Entrée pour évaluer.');
+        }
+    }
+    if (quick) {
+      changes[quick.name]=quick.sound;
+      commitSounds();
+      render(true);
+      return run ? 'Son programmé pour la prochaine phrase.' : fresh ? 'Instrument chargé.' : 'Son dans le brouillon · évalue pour jouer.';
+    }
     let own;
     function stopTest() {
       if (own && previewingScore === own) endAudition();
@@ -47414,37 +48835,7 @@ const liveLab = (() => {
     }
     apply.onclick = () => {
       try {
-        const now = editedDeck();
-        if (!ok()) throw Error('La platine a changé. Rouvre Sons sur le titre à modifier.');
-        const code = orchestration.override(now.code, changes);
-        compile(code);
-        if (run) {
-          const bar = Math.max(Math.ceil(nextBar / 8) * 8, run.join?.until || 0);
-          const { item, out, blending } = locateSet(run, bar);
-          if (item !== entry && !(out === entry && blending))
-            throw Error('Ce titre se termine avant la prochaine phrase.');
-          entry.instruments = { ...entry.instruments, ...changes };
-          duo.changeSound(entry, code, changes);
-          clear(run);
-          prepare(run, bar);
-          run.flow.revision++;
-          say('Nouveaux instruments · mesure ' + (bar + 1));
-        } else if (fresh) {
-          entry.instruments = { ...entry.instruments, ...changes };
-          const data = layout(score(opening.run, entry, 0, false));
-          delete data.agentEntry;
-          commit(data);
-          opening.P = live.P;
-          syncEditor(true);
-          refreshStudio();
-        } else {
-          hand();
-          if (side) {
-            rememberB();
-            updateDraftB(code);
-          } else draft(code);
-          say('Instrument dans le brouillon · Ctrl+Entrée pour évaluer.');
-        }
+        commitSounds();
         dlg.close();
         render(true);
       } catch (e) {
@@ -47533,6 +48924,7 @@ const liveLab = (() => {
     const run =
       existing ||
       (primed ? opening.run : create(style, +$('lcLength').value, randomSeed(), intention(), bpm, join));
+    if (primed && !existing) modSurface.prime(run.entries[0],live.P);
     if (opening && opening.run !== run) opening.run.flow.abandoned = true;
     opening = null;
     if (existing && !join) throw Error('Attends le démarrage du transport.');
@@ -48848,10 +50240,10 @@ const liveLab = (() => {
     const block = rows.find(r => r.voice && r.name === name);
     if (!block) return;
     const area = editorSide ? tb : ta;
-    if (!manual && ([ta, tb].includes(document.activeElement) || area.value !== editedDeck().code)) return;
-    const y = metrics.top + block.line * metrics.lh;
-    const aim = Math.max(0, y - area.clientHeight * 0.19);
-    if (manual || y < area.scrollTop + metrics.lh || y > area.scrollTop + area.clientHeight - metrics.lh * 3) {
+    if (!manual && (modSurface.visible() || [ta, tb].includes(document.activeElement) || area.value !== editedDeck().code)) return;
+    const y = metrics.top + (block.line - headRows(area)) * metrics.lh;
+    const aim = Math.max(0, y - area.parentElement.clientHeight * 0.19);
+    if (manual || y < area.scrollTop + metrics.lh || y > area.scrollTop + area.parentElement.clientHeight - metrics.lh * 3) {
       area.scrollTo({ top: aim, left: 0, behavior: manual || calm ? 'instant' : 'smooth' });
     }
     const ln = rows.indexOf(block),
@@ -48935,7 +50327,7 @@ const liveLab = (() => {
     const awaitingTitle = state && !run.entries.includes(D.origin);
     $('lcSounds').disabled = $('lcSoundsAlt').disabled = awaitingTitle;
     $('lcDirection').disabled = !spec;
-    $('lcFocus').querySelector('span').textContent = enlarged === 'editor' ? 'Réduire' : 'Scène';
+    $('lcFocus').querySelector('span').textContent = enlarged === 'editor' ? 'Réduire' : 'Agrandir';
     $('lcFocus').title = enlarged === 'editor' ? 'Retour à la surface' : 'Agrandir le code et la partition';
     pressed('lcFocus', enlarged === 'editor');
     pressed('lcRipple', codeLook.style === 'ripple' || (codeLook.style === 'auto' && state && !calm));
@@ -49214,6 +50606,7 @@ const liveLab = (() => {
     lastUITime = 0;
   function frameView(now) {
     if (!ready || !editorVisible() || !live) return;
+    modSurface.tick(now);
     const beat = playing ? Math.floor(atBeat) : 0;
     if (beat !== lastBeat) {
       lastBeat = beat;
@@ -49601,7 +50994,7 @@ const liveLab = (() => {
     };
     $('lcSwitch').onclick = () => showPanel(!$('lcWork').hasAttribute('data-score'));
     $('auto').onclick = toggleAgent;
-    $('lcSounds').onclick = openTones;
+    $('lcSounds').onclick = () => openTones();
     $('lcSoundsAlt').onclick = () => { $('lcDesk').close(); openTones(); };
     $('lcFocus').onclick = () => {
       maximize('editor');
@@ -49689,7 +51082,7 @@ const liveLab = (() => {
     }
     render(true);
   }
-  return { init, mixStarted, cancelBoot, frameView, create, extend, score, commitPhrase, steer, dispose, launch, clear, prepare, refresh: () => render(true) };
+  return { init, sound:(side,name,sound)=>openTones({side,name,sound}), mixStarted, cancelBoot, frameView, create, extend, score, commitPhrase, steer, dispose, launch, clear, prepare, refresh: () => render(true) };
 })();
 
 // Keep the lesson outside the transport. It follows the same controls as the DJ.
@@ -50699,6 +52092,7 @@ hybrid.init();
 modelDesk.init();
 if (nativeDesk) $('clStatus').textContent = 'Sélectionne un fichier de clé avec Connecter. Aucun accès requis pour le live local.';
 liveLab.init();
+modSurface.init();
 if (liveStudy) {
   const i = boards.items.findIndex(b => b.rows.some(r => r.cells.some(c => c.id === 'editor')));
   if (i!==-1) { switchBoard(i); maximize('editor'); }
@@ -50730,5 +52124,6 @@ if (liveStudy) {
   say('Étude '+liveStudy.id+' · '+liveGestures.labels[liveStudy.key]+' · '+liveStudy.key+' · session isolée, exporte pour conserver tes modifications.');
 }
 codeTakes.init();
+modSurface.launchView();
 studioTones.ready.then(() => liveLab.refresh());
 </script></body></html>
