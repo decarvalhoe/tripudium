@@ -10,6 +10,16 @@
 
 Un seul agent reçoit les effets globaux à la fois, y compris lorsque les deux platines jouent. Ils concernent la salle entière. Le casque, le crossfader, le volume de sortie, les commutateurs de piste et les entrées physiques restent sous contrôle du DJ. Les niveaux des voix et de chaque platine, eux, font partie du mandat **Bus + EQ**. La première connexion d’un modèle au set peut reprendre ce mandat. Un changement de modèle impose de le redonner.
 
+## Sortir une section et la préparer au casque
+
+Ouvrir une ligne qui joue puis **Tranche**. Dans le bas du panneau, **Groupe** indique la section de cette voix. Le sélecteur déplace seulement la ligne choisie. Le nombre de voix et la position du fondu apparaissent à côté. Survoler ce nombre pour voir les voix.
+
+- **Sortir** baisse le groupe sur 1, 4, 8 ou 16 mesures à partir du prochain temps. Les envois baissent avec les voix, les répétitions déjà parties peuvent finir. Le fader à 0 % correspond au silence. Le filtre et les proportions de niveau restent propres à chaque voix.
+- **Ramener** fait le trajet inverse. On peut inverser un mouvement en cours. Reprendre le niveau d’une tranche pendant le fondu la détache du mouvement jusqu’au retour. Les autres continuent. Quand le DJ tient le niveau du groupe, l’agent peut encore toucher ses autres paramètres. Le champ `mix.fades` de `knobs.read` donne la position, la cible, la durée et les exceptions.
+- **CUE** envoie le groupe au casque avant le fondu. Pour isoler le groupe, désactiver le CUE de platine et régler le mélange casque côté préécoute. Une préécoute de voix remplace celle du groupe sur cette platine. Préparer les sorties à l’arrêt dans **Sorties**. Utiliser les canaux 3–4 sur une interface adaptée, ou le mode séparé gauche/droite avec le câblage correspondant. En mode master stéréo seul, la commande de groupe signale le casque inactif.
+- Dans **Pad MIDI**, associer **Groupe · sortir ou ramener** et **Groupe · préécouter**. Ces deux raccourcis suivent la voix sélectionnée, même avec le panneau fermé. La durée reste celle choisie dans Tranche. Le changement de titre libère le groupe. Le DJ peut utiliser ces commandes quel que soit le mandat de l’agent.
+- Le fondu est enregistré dans les niveaux de la prise F8. Le choix du casque reste local. Les groupes couvrent les voix du code live. Les disques, le micro et l’entrée ligne gardent leur routage propre.
+
 ## Une commande pour plusieurs gestes
 
 `knobs.read` renvoie les positions de la platine et, dans `mix`, les droits actifs et la composition des groupes. Le modèle reçoit les adresses disponibles dans `duet.knobs`. Un geste prend la forme d’écarts en points de pourcentage par rapport au réglage écrit. L’horloge locale interpole et ramène la commande à sa base. Chaque membre d’un groupe garde son propre point de départ.
@@ -66,6 +76,7 @@ if (first.ok) {
 
 ## Contrôles reproductibles
 
+- `node tests/groupes-live.cjs` vérifie les fondus des quatre durées, le trajet du casque, les pads simulés, les dimensions du panneau et la prise du fondu.
 - `node tests/bus-agent.cjs` vérifie les paramètres Web Audio, les groupes, les prises en main, la conservation du casque et l’export F8.
 - `node tests/gestes-agent.cjs` vérifie la première connexion d’un modèle simulé et quatre mouvements sur la même mesure.
 - `node tests/titres-communs.cjs --reference ancien-index.html` compare les plans et le jeu continu, puis compile les phrases sur trois durées. Sans référence, seule la version courante est nécessaire.

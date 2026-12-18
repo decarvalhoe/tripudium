@@ -6945,6 +6945,15 @@ body.playCode.stageBare #editor #writeAlerts {position:absolute;top:5px;right:56
 #lcDesk #duetDesk p:empty {display:none}
 #lcDesk #duetDesk .mixState {font:12px/1.5 var(--mono);color:#a6dcea;overflow-wrap:anywhere}
 #mrTeam {max-width:110px}
+#mrGroup {font:11px var(--mono);color:#a9bfd0;flex-wrap:wrap}
+#mrGroup #mrFade {min-width:75px;color:var(--tint)}
+#mrGroup #mrMembers {min-width:14ch;text-align:center;color:var(--tint);cursor:help}
+#mrGroup #mrCue[aria-pressed=true] {color:#fece83;border-color:#a47634;background:#33291b}
+@container module (max-width:640px) {
+  #modRack #mrGroup>span {display:none}
+  #modRack #mrGroup {max-width:100%}
+  #modRack #mrGroup #mrFade {min-width:63px}
+}
 #lcDesk #duetDesk .lcForm:nth-of-type(1) label {color:#c9f58d}
 #lcDesk #duetDesk .lcForm:nth-of-type(2) label {color:#96d6ff}
 #lcDesk #pilotState { padding: 10px 12px; border: 1px solid #355256; background:#102124; border-radius: 9px; }
@@ -7889,7 +7898,6 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
       <div class="mrRow" role="group" aria-label="Commandes de modulation">
        <button id="mrTone" aria-pressed="true">Instrument</button>
        <button id="mrBus" aria-pressed="false">Tranche</button>
-       <select id="mrTeam" hidden aria-label="Groupe de cette voix" title="Groupe de cette voix pour le titre"></select>
        <button id="mrStars" aria-pressed="false" title="Réunir des réglages de A et B">★ <span>Favoris</span> <b id="mrCount">0</b></button>
       </div>
       <div class="mrRow mrEnd">
@@ -7907,6 +7915,14 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
      </div>
      <div class="mrFoot">
       <span id="mrInfo" role="status"></span>
+      <div class="mrRow" id="mrGroup" hidden>
+        <span>Groupe</span>
+        <select id="mrTeam" hidden aria-label="Groupe de cette voix" title="Groupe de cette voix pour le titre"></select>
+        <output id="mrMembers" aria-live="off"></output>
+        <select id="mrBars" aria-label="Durée du fondu du groupe en mesures"><option value="1">1 mes.</option><option value="4" selected>4 mes.</option><option value="8">8 mes.</option><option value="16">16 mes.</option></select>
+        <button id="mrFade" title="Sortir ou ramener le groupe sur le prochain temps">Sortir</button>
+        <button id="mrCue" title="Préécouter ce groupe au casque avant le fondu" aria-pressed="false">CUE</button>
+       </div>
       <div class="mrRow" id="mrMotion">
        <button id="mrLfo" aria-pressed="false" title="Faire osciller la valeur autour de sa position">Oscillation</button>
        <select id="mrPeriod" aria-label="Cycle en mesures" title="Période en mesures"><option value="0.5">½ mes.</option><option value="1">1 mes.</option><option value="2">2 mes.</option><option value="4" selected>4 mes.</option><option value="8">8 mes.</option><option value="16">16 mes.</option><option value="32">32 mes.</option></select>
@@ -20992,15 +21008,17 @@ function bus(V, unit = R) {
   }
   return unit.tracks.get(V.name);
 }
-function setGains(P, M, t, scheduled = false, unit = R) {
+function setGains(P, M, t, scheduled = false, unit = R, source = null) {
   if (!unit) return;
   const keys = new Set(),
-    side = unit.side;
+    side = unit.side,
+    onAir = R && (unit === R || unit === R.other) && !codeTakes.playing &&
+      (P === onDeck(side).P || (source && mixMotion.sameTitle(side,source)));
   for (const V of P.v) {
     keys.add(V.name);
     const b = bus(V, unit),
       raw = M[V.name] || freshMix(),
-      a = R && (unit===R||unit===R.other) && P===onDeck(side).P ? mixStrip(side,V.name,raw) : raw;
+      a = onAir ? mixMotion.strip(side, V.name, raw, V) : raw;
     b.audible = audible(V.name, P, M) && !V.mute && !duo.silenced(P, V.name) && raw.db > -60 && a.db > -60;
     const v = b.audible ? dbAmp(a.db) : 0;
     if (b.fx || liveGestures.sends(V.kind, V.p).length) liveGestures.strip(unit,b,V,P.bpm,v,t,scheduled);
@@ -21012,7 +21030,7 @@ function setGains(P, M, t, scheduled = false, unit = R) {
       [b.input.frequency, a.hp ?? 20],
       [b.space.gain, a.space ?? 0],
       [b.echo.gain, a.echo ?? 0],
-      [b.cue.gain, !duo.silenced(P, V.name) && cueTrack[side] === V.name ? 1 : 0]
+      [b.cue.gain, !duo.silenced(P, V.name) && (cueTrack[side] === V.name || (onAir && mixMotion.sections.cue(side, V))) ? 1 : 0]
     ]) {
       if (!scheduled) p.cancelScheduledValues(t);
       p.setTargetAtTime(value, t, 0.006);
@@ -21039,8 +21057,8 @@ function refreshMixGains() {
     setGains(deckB.P, deckB.mix, now, false, R.other);
     for (const m of marks)
       if (m.t > now) {
-        if (m.change) setGains(m.data.P, m.data.mix || mix, m.t, true);
-        if (m.changeB) setGains(m.dataB.P, m.dataB.mix || deckB.mix, m.t, true, R.other);
+        if (m.change) setGains(m.data.P, m.data.mix || mix, m.t, true, R, m.data);
+        if (m.changeB) setGains(m.dataB.P, m.dataB.mix || deckB.mix, m.t, true, R.other, m.dataB);
       }
   }
 }
@@ -21999,10 +22017,10 @@ function makeBar(c, t) {
     P = data.P,
     dur = 240 / P.bpm;
   if (change || !plan) {
-    setGains(P, change?.mix || mix, t, true);
+    setGains(P, change?.mix || mix, t, true, R, data);
     syncEcho(R, P.bpm, t);
   }
-  if (changeB || !plan) setGains(dataB.P, changeB?.mix || deckB.mix, t, true, R.other);
+  if (changeB || !plan) setGains(dataB.P, changeB?.mix || deckB.mix, t, true, R.other, dataB);
   modSurface.agreement.land(c,0,data);
   modSurface.agreement.land(c,1,dataB);
   modSurface.agreement.breathe(c,0,data);
@@ -22108,7 +22126,7 @@ function schedule() {
         if (t < now - 0.022) continue;
         try {
           if (crates.muted(side)) continue;
-          if (side && !codeTakes.playing && !plan.dataB.arm && !consoleMix[1].on && !consoleMix[1].cue && !cueTrack[1]) continue;
+          if (side && !codeTakes.playing && !plan.dataB.arm && !consoleMix[1].on && !consoleMix[1].cue && !cueTrack[1] && !mixMotion.sections.monitoring(1)) continue;
           const unit = side ? R.other : R;
           const performed = modSurface.play(side ? plan.dataB : plan.data, side, V, plan.gestures, ordinal, barIndex, e.b);
           const sources = hit(unit, P, performed, e, Math.max(now + 0.002, t), plan.dur, barIndex + e.b, bus(V, unit));
@@ -25995,6 +26013,7 @@ function deckStrip(i, j, field, value) {
 function soloCue(i, j) {
   const v = onDeck(i).P.v[j];
   if (!v) return;
+  mixMotion.sections.uncue(i);
   cueTrack[i] = cueTrack[i] === v.name ? null : v.name;
   applyMix();
   refreshStudio();
@@ -48508,9 +48527,9 @@ const modSurface = (() => {
             : (mixOf(t.side)[t.name]?.[t.key] ?? freshMix()[t.key]);
       const deck = i => (Object.keys(decks[i]).length ? { ...consoleMix[i], ...decks[i] } : consoleMix[i]);
       const master = () => (Object.keys(main).length ? { ...sound, ...main } : sound);
-      function strip(side, name, base) {
+      function strip(side, name, base, v) {
         const layer = overlay[side].get(name);
-        return layer ? { ...base, ...layer } : base;
+        return sections.row(side,name,layer ? { ...base, ...layer } : base,v);
       }
       function layer(t) {
         if (t.route === 'master') return main;
@@ -48533,7 +48552,150 @@ const modSurface = (() => {
                 : 'tonal')
         );
       }
+      // A DJ can ride a section without changing the balance of its strips.
+      // The monitor branch is pre-fader. Neither a preview nor F8 replay
+      // reads the live section state.
+      const sections = (() => {
+        const fades = [new Map(), new Map()],
+          ears = [null, null];
+        const current = side => scope(onDeck(side));
+        const forVoice = (side, name, voice) => {
+          if (!fades[side].size) return;
+          const v = voice || onDeck(side).P.v.find(x => x.name === name);
+          if (!v) return;
+          const owner = current(side),
+            f = fades[side].get(category(owner, v));
+          return f && f.owner === owner && !f.except.has(name) ? f : null;
+        };
+        function row(side, name, raw, v) {
+          const f = forVoice(side, name, v);
+          if (!f || f.level >= 1) return raw;
+          // Smooth equal-power return with a real silent end, never a boost.
+          const db =
+            f.level <= 0 ? -60 : Math.max(-60, (raw.db ?? 0) + 20 * Math.log10(Math.sin((f.level * Math.PI) / 2)));
+          return { ...raw, db };
+        }
+        function cue(side, voice) {
+          const c = ears[side];
+          return !!c && c.owner === current(side) && category(c.owner, voice) === c.team && !voice.mute;
+        }
+        function toggle(side, v, monitor, bars) {
+          if (!playing || codeTakes.playing || crates.muted(side) || !v) return;
+          const owner = current(side),
+            team = category(owner, v);
+          if (monitor) {
+            if (routeMode === 'main') return report('Casque inactif · configure la sortie dans Sorties.');
+            cueTrack[side] = null;
+            const old = ears[side];
+            ears[side] = old?.owner === owner && old.team === team ? null : { team, owner };
+          } else {
+            if (![1, 4, 8, 16].includes(bars)) return;
+            const old = fades[side].get(team);
+            const prior = old?.owner === owner ? old : null;
+            const start = Math.ceil(4 * clock()) / 4;
+            // Reverse in flight from the actual position, on the next beat.
+            const level = prior?.level ?? 1,
+              end = prior?.end === 0 ? 1 : 0;
+            fades[side].set(team, {
+              owner,
+              start,
+              bars,
+              level,
+              from: level,
+              end,
+              except: prior?.except ?? new Set()
+            });
+            const affects = t => t.side === side && t.route === 'strip' && t.key === 'db' && forVoice(side, t.name);
+            clearWhere(affects, 'interrupted');
+            if (queued[side]?.tracks?.some(affects)) finish(queued[side], 'held_by_dj');
+            panels[side] = null;
+          }
+          refreshMixGains();
+          refreshStudio();
+        }
+        function tick(now) {
+          for (const side of [0, 1]) {
+            if (!fades[side].size && !ears[side]) continue;
+            const d = onDeck(side),
+              owner = current(side);
+            let dirty = false;
+            if (ears[side] && (ears[side].owner !== owner || crates.muted(side))) {
+              ears[side] = null;
+              dirty = true;
+            }
+            for (const [team, f] of fades[side]) {
+              if (f.owner !== owner || crates.muted(side)) {
+                fades[side].delete(team);
+                dirty = true;
+                continue;
+              }
+              if (now < f.start || f.done) continue;
+              const p = clamp((now - f.start) / f.bars, 0, 1);
+              f.level = f.from + (f.end - f.from) * p;
+              if (p === 1) {
+                if (f.end === 1) fades[side].delete(team);
+                else f.done = true;
+                dirty = true;
+                continue;
+              }
+              const unit = side ? R.other : R,
+                time = unit.x.currentTime;
+              for (const v of d.P.v) {
+                if (forVoice(side, v.name, v) !== f) continue;
+                const b = unit.tracks.get(v.name);
+                if (b)
+                  gainFor(side, unit, b, v.name, strip(side, v.name, mixOf(side)[v.name] ?? freshMix()).db, time);
+              }
+            }
+            if (dirty) refreshMixGains();
+          }
+        }
+        function state(side, v) {
+          const owner = current(side),
+            team = category(owner, v),
+            f = fades[side].get(team);
+          return {
+            team,
+            monitor: ears[side]?.owner === owner && ears[side].team === team,
+            down: f?.owner === owner && f.end === 0,
+            level: f?.owner === owner ? f.level : 1,
+            voices: onDeck(side)
+              .P.v.filter(x => category(owner, x) === team && !x.mute)
+              .map(x => x.name)
+          };
+        }
+        return {
+          row,
+          cue,
+          toggle,
+          state,
+          tick,
+          levels: side =>
+            Object.fromEntries(
+              [...fades[side]]
+                .filter(([, f]) => f.owner === current(side))
+                .map(([team, f]) => [
+                  team,
+                  { position: Math.round(f.level * 100), target: f.end * 100, bars: f.bars, except: [...f.except] }
+                ])
+            ),
+          monitoring: side => !!ears[side],
+          held: (side, name) => !!forVoice(side, name),
+          touch: (side, name) => forVoice(side, name)?.except.add(name),
+          uncue: side => {
+            ears[side] = null;
+          },
+          any: () => !!(ears[0] || ears[1] || fades[0].size || fades[1].size),
+          clear: () => {
+            for (const i of [0, 1]) {
+              ears[i] = null;
+              fades[i].clear();
+            }
+          }
+        };
+      })();
       function blocked(t) {
+        if(t.route==='strip' && t.key==='db' && sections.held(t.side,t.name))return true;
         const hand = manual.get(t.idKey);
         if (hand && (t.route !== 'strip' || (hand.owner === t.owner && !duo.active(t.side)))) return true;
         return t.route === 'strip' && duo.stripHeld(t.side, t.name, t.key);
@@ -48632,6 +48794,7 @@ const modSurface = (() => {
         if (changed) refresh();
       }
       function touch(side, route, name, key) {
+        if(route==='strip'&&key==='db')sections.touch(side,name);
         if (route === 'master') side = masterSide;
         if (side < 0 || !writable(side, route) || !Object.hasOwn(limits[route], key)) return false;
         const k = id(side, route, name, key);
@@ -48647,9 +48810,26 @@ const modSurface = (() => {
         syncEcho(R, live.P.bpm, R.x.currentTime);
         refreshMixGains();
       }
+      function gainFor(side, unit, b, name, value, time) {
+        const d = onDeck(side),
+          v = d.P.v.find(v => v.name === name);
+        const audibleNow =
+          v &&
+          !v.mute &&
+          !duo.silenced(d.P, name) &&
+          audible(name, d.P, mixOf(side)) &&
+          (mixOf(side)[name]?.db ?? 0) > -60 &&
+          value > -60;
+        b.audible = !!audibleNow;
+        const gain = audibleNow ? dbAmp(value) : 0;
+        if (v && b.fx) liveGestures.strip(unit, b, v, d.P.bpm, gain, time, true);
+        for (const node of [b.main, b.room, b.delay]) node.gain.setTargetAtTime(gain, time, 0.012);
+      }
       function tick() {
-        if (!active.size || !playing || codeTakes.playing || !R) return;
+        if ((!active.size && !sections.any()) || !playing || codeTakes.playing || !R) return;
         const now = clock();
+        if(sections.any()) sections.tick(now);
+        if(!active.size)return;
         clearWhere(
           t =>
             now >= t.start + t.duration ||
@@ -48685,19 +48865,7 @@ const modSurface = (() => {
               if (!b) continue;
               for (const [key, value] of Object.entries(fields)) {
                 if (key === 'db') {
-                  const d = onDeck(side),
-                    v = d.P.v.find(v => v.name === name);
-                  const audibleNow =
-                    v &&
-                    !v.mute &&
-                    !duo.silenced(d.P, name) &&
-                    audible(name, d.P, mixOf(side)) &&
-                    (mixOf(side)[name]?.db ?? 0) > -60 &&
-                    value > -60;
-                  b.audible = !!audibleNow;
-                  const gain = audibleNow ? dbAmp(value) : 0;
-                  if (v && b.fx) liveGestures.strip(unit, b, v, d.P.bpm, gain, time, true);
-                  for (const node of [b.main, b.room, b.delay]) node.gain.setTargetAtTime(gain, time, 0.012);
+                  gainFor(side,unit,b,name,value,time);
                 } else {
                   const param = key === 'pan' ? b.pan.pan : key === 'hp' ? b.input.frequency : b[key].gain;
                   param.setTargetAtTime(value, time, 0.012);
@@ -48801,6 +48969,8 @@ const modSurface = (() => {
         revoke,
         touch,
         paintRights,
+        sections,
+        sameTitle:(side,source)=>scope(onDeck(side))===scope(source),
         strip,
         deck,
         master,
@@ -48816,6 +48986,7 @@ const modSurface = (() => {
         describe: (side, d) => ({
           bus: enabled[side],
           effects: masterSide === side,
+          fades: sections.levels(side),
           groups: enabled[side]
             ? Object.fromEntries(
                 Object.keys(groups).map(k => [k, d.P.v.filter(v => category(scope(d), v) === k).map(v => v.name)])
@@ -48828,6 +48999,7 @@ const modSurface = (() => {
           if (!Object.hasOwn(groups, team) || !d.P.v.some(v => v.name === voice)) return;
           if (!assignments.has(owner)) assignments.set(owner, new Map());
           assignments.get(owner).set(voice, team);
+          if(sections.any()) refreshMixGains();
           // Keep manual holds when a section changes. Discard old group addresses.
           epoch[side].strip++;
           panels[side] = null;
@@ -49395,6 +49567,7 @@ const modSurface = (() => {
       land,
       paint,
       reset: (all = false, keepRights = false) => {
+        if(all)mixMotion.sections.clear();
         for (const side of [0, 1]) {
           revoke(side, !all && keepRights);
           if (all) {
@@ -50048,11 +50221,14 @@ const modSurface = (() => {
     pressed('mrTone', mode === 'tone');
     pressed('mrBus', mode === 'bus');
     const team=$('mrTeam'), selectedGroupVoice=source(context);
-    team.hidden=mode!=='bus'||!selectedGroupVoice;
+    $('mrGroup').hidden=team.hidden=mode!=='bus'||!selectedGroupVoice;
     if(!team.hidden) {
       if(!team.options.length)for(const [id,label] of Object.entries(mixMotion.groups))team.add(new Option(label,id));
       team.value=mixMotion.category(context.owner,selectedGroupVoice);
-      team.onchange=()=>mixMotion.assign(context.side,context.name,team.value);
+      team.onchange=()=>{
+        if(source(context))mixMotion.assign(context.side,context.name,team.value);
+        paintGroup();
+      };
     }
     select((cards.find(c => c.target.id === previous) || cards[0])?.target);
     sync();
@@ -50095,6 +50271,7 @@ const modSurface = (() => {
       face.tabIndex = live ? 0 : -1;
       if (live) dial();
     }
+    if(mode==='bus')paintGroup();
     const t = active,
       v = t && source(t),
       h = t && held(t),
@@ -50190,8 +50367,36 @@ const modSurface = (() => {
   }
 
   const pads = new Map();
+  function groupGesture(monitor) {
+    const v = context && source(context);
+    if (!v || !playing || codeTakes.playing || crates.muted(context.side))
+      return report('Choisis une voix du titre en cours pendant le jeu.');
+    mixMotion.sections.toggle(context.side, v, monitor, Number($('mrBars').value));
+    paintGroup();
+  }
+  function paintGroup() {
+    const v = context && source(context);
+    if (!v || mode !== 'bus') {
+      $('mrGroup').hidden = true;
+      return;
+    }
+    const side = context.side,
+      state = mixMotion.sections.state(side, v);
+    const unavailable = !playing || codeTakes.playing || crates.muted(side);
+    $('mrGroup').hidden = false;
+    $('mrCue').disabled = $('mrFade').disabled = unavailable;
+    $('mrTeam').disabled = codeTakes.playing;
+    if ($('mrTeam').value !== state.team) $('mrTeam').value = state.team;
+    pressed('mrCue', state.monitor);
+    putText('mrFade', state.down ? 'Ramener' : 'Sortir');
+    putText('mrMembers', state.voices.length + ' voix · ' + Math.round(100 * state.level) + ' %');
+    const title = 'Position du fondu · ' + state.voices.join(', ');
+    if ($('mrMembers').title !== title) $('mrMembers').title = title;
+  }
   const shortcuts = {
     voice: 'Cette voix',
+    groupFade: 'Groupe · sortir ou ramener',
+    groupCue: 'Groupe · préécouter',
     prev: 'Voix précédente',
     next: 'Voix suivante',
     A: 'Code A',
@@ -50245,6 +50450,7 @@ const modSurface = (() => {
   function triggerPad(pad) {
     const { short } = pad;
     if (short === 'voice') return focusVoice(pad.side, pad.name);
+    if (short === 'groupFade' || short === 'groupCue') return groupGesture(short==='groupCue');
     if (short === 'stage') return stage(!stageOn());
     if (short === 'globals') return toggleGlobals();
     if (short === 'take') return $('stTake').click();
@@ -50710,6 +50916,8 @@ const modSurface = (() => {
         draw();
       };
     $('mrRelease').onclick = () => active && release(active);
+    $('mrCue').onclick = () => groupGesture(true);
+    $('mrFade').onclick = () => groupGesture(false);
     $('mrLfo').onclick = () => oscillate(true);
     $('mrPeriod').onchange = $('mrDepth').oninput = () => oscillate(false);
     $('mrMidi').onclick = async () => {
