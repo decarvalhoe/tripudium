@@ -80,6 +80,9 @@ const { createServer } = require('../src/ollama.cjs');
     const { session, models, hints } = (await post(list)).body;
     assert.equal(hints, true);
     assert.deepEqual(models, [{ id: model }]);
+    assert.equal((await post('linked', {}, session)).body.linked, true);
+    assert.equal((await post('linked', {}, 'missing')).status, 403);
+    assert.equal((await post('linked', {}, session, 'http://127.0.0.1:17848')).status, 403);
     const ctx = {
       model,
       style: 'roDub',

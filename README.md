@@ -175,7 +175,10 @@ Ouvre ensuite [127.0.0.1:8000](http://127.0.0.1:8000/).
 | Composer, mixer, projeter | Un navigateur récent avec WebGL2. Le projet est testé dans Chrome |
 | MIDI, casque séparé, dossiers de disques | Un navigateur qui propose ces accès. Chrome sur ordinateur les réunit |
 | Spout et NDI | Windows, [Python 3.12 x64](https://www.python.org/downloads/windows/) et `Tripudium.cmd` |
+| [Relais des agents et reprise pendant un mix](docs/relais-portable.md) | Node.js 22 ou plus récent, puis `node src/demarrage.cjs --repair` sur le poste du mix |
 | Source navigateur pour OBS, OSC | Node.js 20 et `node src/regie.cjs index.html` |
+
+Pour préparer un dossier à transmettre avec ses relais, lance `node outils/paquet-relais.cjs Tripudium-Portable` depuis le dépôt. Choisis un dossier de destination neuf. Compresse uniquement ce dossier. Chaque poste configure ensuite ses propres accès.
 
 ## Ce qui reste chez toi
 

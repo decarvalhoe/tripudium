@@ -83,21 +83,21 @@ La lecture suit toujours l’horloge du navigateur. Les opérations réseau n’
 
 **Revenir en autonome** arrête les nouvelles demandes en conservant le set. **M**, le bouton **Reprendre** ou la commande de reprise de la FLX4 rendent les platines au DJ. **Maj + M** repart en autonome. Un rechargement n’active jamais à lui seul une direction externe.
 
-#### Connexion au départ du mix sur Windows
+#### Connexion au départ du mix et reprise en direct
 
-Sur un poste équipé du script local `Demarrer-Tripudium-Agents.cmd`, ouvre **Ouvrir-Tripudium.cmd** une fois après la connexion à Windows. Garde cette fenêtre ouverte. Elle ouvre le studio sur [ce PC](http://127.0.0.1:17856/?live=1#agents). Les réglages du navigateur sont distincts pour le studio local et GitHub Pages.
+Avec Node.js 22 ou plus récent, lance `node src/demarrage.cjs --repair` depuis le dossier du projet décompressé. Sous Windows, le raccourci `outils/Relancer-Tripudium.cmd` fait la même chose. Garde cette fenêtre ouverte, puis ouvre le [studio local](http://127.0.0.1:17856/?live=1). Le [guide du lanceur portable](relais-portable.md) détaille les prérequis de chaque agent. Les réglages et les autorisations du navigateur sont distincts pour le studio local et GitHub Pages.
 
 Dans **Composition → Agent → Au départ du mix**, choisis le comportement de ce navigateur.
 
 - **Sans connexion automatique** laisse les relais tranquilles. C’est le réglage initial du site ordinaire.
 - **Connecter les agents uniquement** réveille les relais, cherche les modèles locaux et reconnecte un abonnement autorisé. Le mix reste autonome.
-- **Connecter et diriger avec Ollama** ajoute la direction locale au set continu. Le raccourci local propose ce choix la première fois. Pour changer de modèle, active-le dans **IA locale**.
+- **Connecter et diriger avec Ollama** ajoute la direction locale au set continu. Le raccourci personnel Windows avec `#agents` propose ce choix la première fois. Pour changer de modèle, active-le dans **IA locale**.
 - **Reprendre mon abonnement** nécessite une première autorisation dans la fenêtre locale. Coche la reconnexion, puis active le client, le modèle et le type d’intervention voulus. Le mode **À la demande** attend ta consigne. Les modes continus consomment du quota.
 - **Reprendre Claude API** nécessite une première activation de Claude en continu. Les prochains sets continus peuvent être facturés. Une commande ponctuelle de 1, 4 ou 8 appels ne se répète pas.
 
-Le son démarre sans attendre les agents. En lecture manuelle ou hybride, la connexion laisse les platines au DJ. Seul le set continu confie la direction au modèle. **M** annule une prise de contrôle en attente et **Maj + M** reprend le set en autonome. **Revenir en autonome** désactive aussi la connexion aux prochains départs. En cas de panne, vérifie le lanceur puis clique sur **Réessayer**. Un lien de partage, le tutoriel temporaire et la relecture de code restent isolés.
+Le son démarre sans attendre les agents. En lecture manuelle ou hybride, la connexion laisse les platines au DJ. Seul le set continu confie la direction au modèle. **M** annule une prise de contrôle en attente et **Maj + M** reprend le set en autonome. **Revenir en autonome** désactive aussi la connexion aux prochains départs. Avec une connexion automatique choisie, le studio vérifie la liaison pendant la lecture et peut rétablir la session du modèle choisi. **Relancer les relais** lance la vérification à la demande, même avant le premier morceau. Si le lanceur est fermé, relance la commande sur le poste du mix. Un lien de partage, le tutoriel temporaire et la relecture de code restent isolés.
 
-**Installation locale** pour un poste qui possède déjà le script de démarrage personnel et Node.js 22+. Place `outils/Ouvrir-Tripudium.cmd` à côté du script, mets `index.html` dans le dossier voisin `Tripudium-IA` et actualise `Tripudium-IA/src` avec les fichiers de `src`. Conserve la configuration du poste et son éventuel `relais.cjs` en local. Le lanceur sur `127.0.0.1:17856` ne reçoit ni arguments, ni chemins du navigateur. Il exécute uniquement le script local prédéfini avec `--check`. Fermer la fenêtre du lanceur laisse les relais en cours ouverts. Aucun démarrage à l’ouverture de Windows n’est installé.
+**Ancien raccourci Windows** pour un poste qui possède déjà le script de démarrage personnel et Node.js 22+. Place `outils/Ouvrir-Tripudium.cmd` à côté du script, mets `index.html` dans le dossier voisin `Tripudium-IA` et actualise `Tripudium-IA/src` avec les fichiers de `src`. Conserve la configuration du poste et son éventuel `relais.cjs` en local. Le lanceur sur `127.0.0.1:17856` ne reçoit ni arguments, ni chemins du navigateur. Il exécute uniquement le script local prédéfini avec `--check`. Fermer la fenêtre du lanceur laisse les relais en cours ouverts. Aucun démarrage à l’ouverture de Windows n’est installé.
 
 #### Agents par abonnement
 
