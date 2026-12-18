@@ -337,12 +337,14 @@
     const data = /*DATA*/ null;
     const $ = (id) => document.getElementById(id),
       list = data.list;
-    const names = {
+    const labels = {
       peakTek: 'Peak Time',
       hypnotic: 'Hypnotic',
       roDub: 'București deep/dub',
       acidTek: 'Dalston acid'
     };
+    const names = Object.fromEntries(list.map(x=>[x.style,x.label||labels[x.style]||x.style])
+      .sort((a,b)=>a[1].localeCompare(b[1],'fr')));
     const relay = !!list[0].span;
     if (relay) {
       $('level').textContent = 'Transitions à l’aveugle  /  −20 LUFS';
@@ -379,6 +381,11 @@
     function progress() {
       const done = list.filter((x, i) => Number.isInteger(notes[i]?.vote)).length;
       $('done').textContent = done + ' / ' + list.length + (relay ? ' relais' : ' titres');
+      for (const option of $('style').options) {
+        const finished=list.every((x,i)=>x.style!==option.value || Number.isInteger(notes[i]?.vote));
+        const label=(finished?'✓ ':'')+names[option.value];
+        if(option.text!==label) option.text=label;
+      }
       $('meter').firstElementChild.style.width = (100 * done) / list.length + '%';
       const recordNow = record();
       $('coverage').textContent =
@@ -424,6 +431,7 @@
         ...group().map((j, k) => new Option(k + 1 + ' / ' + group().length + '   ' + list[j].title, j))
       );
       $('track').value = i;
+      $('track').hidden = group().length === 1;
       $('title').textContent = item.title;
       $('tempo').textContent = item.bpm + ' BPM';
       $('comment').value = record().text || '';
@@ -499,6 +507,22 @@
       save();
       paint();
     }
+    async function loadClip(id) {
+      if (!data.split) return $('clip'+id).textContent;
+      if (!Number.isSafeInteger(id) || id<0) throw Error('Extrait inconnu');
+      return new Promise((resolve,reject)=>{
+        const tag=document.createElement('script');
+        tag.src='./clips/'+id+'.js';
+        tag.onerror=()=>{tag.remove();reject(Error('Extrait absent'));};
+        tag.onload=()=>{
+          const raw=tag.clip;
+          tag.remove();
+          if (raw) resolve(raw);
+          else reject(Error('Extrait vide'));
+        };
+        document.head.append(tag);
+      });
+    }
     async function play(n) {
       side = n;
       if (players.length) {
@@ -519,8 +543,8 @@
         const buffers =
           loaded ||
           (await Promise.all(
-            list[index].cues[part].pair.map((id) => {
-              const raw = atob($('clip' + id).textContent);
+            list[index].cues[part].pair.map(async (id) => {
+              const raw = atob(await loadClip(id));
               const bytes = new Uint8Array(raw.length);
               for (let j = 0; j < bytes.length; j++) bytes[j] = raw.charCodeAt(j);
               return ctx.decodeAudioData(bytes.buffer);
@@ -548,7 +572,7 @@
       } catch (e) {
         if (gen === epoch) {
           stop();
-          $('warning').textContent = 'Lecture indisponible. Ouvre le fichier dans Chrome ou Edge.';
+          $('warning').textContent = 'Lecture indisponible. Garde les extraits à côté du lecteur et ouvre le dossier dans Chrome ou Edge.';
         }
       } finally {
         if (gen === epoch) busy = false;

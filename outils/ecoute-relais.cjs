@@ -1,4 +1,4 @@
-// node outils/ecoute-relais.cjs DOSSIER [style:graine ...]
+// node outils/ecoute-relais.cjs DOSSIER [--toutes | style:graine ...]
 // Rendu stéréo continu, quatre mesures de contexte de chaque côté du passage.
 const fs = require('node:fs'),
   path = require('node:path'),
@@ -9,6 +9,7 @@ async function prepare({ style, seed }) {
   await studioTones.ready;
   const roll = seeded(seed);
   Math.random = () => roll(16777216) / 16777216;
+  if (!Object.hasOwn(studies, style) || !phraseRelay.supports(style)) throw Error('Niche inconnue ' + style);
   const run = liveLab.create(style, 128, seed, 'story');
   const [a, b] = run.entries;
   console.log('Vérification des deux titres');
@@ -34,6 +35,7 @@ async function prepare({ style, seed }) {
   window.reviewPass = { run, rows, bars, start };
   return {
     style,
+    label: studies[style].label,
     seed,
     span,
     start,
@@ -119,19 +121,32 @@ async function main() {
     args: ['--mute-audio', '--enable-unsafe-swiftshader']
   });
   try {
-    for (const raw of args.length ? args : ['peakTek:918', 'hypnotic:4242', 'roDub:731', 'acidTek:141425']) {
+    const tasks = args.length ? args : ['peakTek:918', 'hypnotic:4242', 'roDub:731', 'acidTek:141425'];
+    if (args[0] === '--toutes') {
+      const page = await browser.newPage();
+      await page.route(/^https?:/, r => r.abort());
+      await page.goto(pathToFileURL(path.resolve(__dirname, '../index.html')).href);
+      const ids = await page.evaluate(() => Object.keys(studies));
+      await page.close();
+      tasks.splice(0,tasks.length,...ids.map((style,i) => style + ':' + (64117 + 7919 * i)));
+    }
+    for (const raw of tasks) {
+      if (!/^[a-zA-Z]+:[1-9][0-9]{0,5}$/.test(raw)) throw Error(raw);
       const [style, s] = raw.split(':'),
         seed = Number(s);
-      if (!['peakTek', 'hypnotic', 'roDub', 'acidTek'].includes(style) || !Number.isSafeInteger(seed) || seed < 1)
-        throw Error(raw);
       const stem = path.join(folder, style + '-' + seed);
-      const p = await browser.newPage();
+      const p = await browser.newPage({ viewport: { width: 640, height: 480 } });
+      // No VJ display on the audio bench. Keep scheduling and DSP intact.
+      await p.addInitScript(() => {
+        const next = requestAnimationFrame.bind(window);
+        window.requestAnimationFrame = fn => fn === window.frame ? 0 : next(fn);
+      });
       p.on('console', (m) => {
         if (m.type() === 'log') console.log(raw, m.text().slice(0, 80));
       });
       try {
         await p.route(/^https?:/, (r) => r.abort());
-        await p.goto(pathToFileURL(path.resolve(__dirname, '../index.html')).href + '?live=' + style);
+        await p.goto(pathToFileURL(path.resolve(__dirname, '../index.html')).href);
         const info = await p.evaluate(prepare, { style, seed });
         info.audio = [];
         for (let i = 0; i < 2; i++) {
