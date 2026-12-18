@@ -167,6 +167,8 @@ async function engine(fiches) {
       for (const name of names) {
         const c = labCraft.read(plain, r, 3, 0),
           write = labCraft.play[name](c, { n: seed, strip: null });
+        if (style === 'garage' && seed === 55088 && name === 'pair')
+          check(write, 'Garage doit conserver la suspension jouable');
         if (!write) continue;
         open.add(name);
         (carried[name] ??= new Set()).add(style);
@@ -207,17 +209,20 @@ async function engine(fiches) {
           leaned++;
         }
         if (name === 'pair') {
-// Accord par accord : la même mesure peut contenir deux harmonies.
-          const chords = (V, Q, b) => {
+          // Une même mesure peut contenir deux harmonies. Contrôler l'écriture et son interprétation.
+          const chords = (events, V, Q, b) => {
             const at = {};
-            for (const e of cyc(V, Q, 48 + b)) (at[Math.round(e.b * 96)] ??= []).push(midi(e.v, Q, V, 0));
+            for (const e of events(V, Q, 48 + b)) (at[Math.round(e.b * 96)] ??= []).push(midi(e.v, Q, V, 0));
             return Object.entries(at).map(([k, l]) => [k, [...new Set(l)].sort((p, q) => p - q)]);
           };
-          const moves = Array.from({ length: 8 }, (_, b) => {
-            const now = Object.fromEntries(chords(v, P, b));
-            return Math.max(0, ...chords(x.v, c.P, b).map(([k, l]) => (now[k] ?? []).filter(m => !l.includes(m)).length));
-          });
-          check(moves.every(m => m < 2) && [1, 3, 5, 7].some(b => moves[b]) && [0, 2, 4, 6].every(b => !moves[b]), 'Une seule voix doit bouger · ' + where + ' ' + moves);
+          for (const events of [scored, cyc]) {
+            const moves = Array.from({ length: 8 }, (_, b) => {
+              const now = Object.fromEntries(chords(events, v, P, b));
+              return Math.max(0, ...chords(events, x.v, c.P, b).map(([k, l]) => (now[k] ?? []).filter(m => !l.includes(m)).length));
+            });
+            check(moves.every(m => m < 2) && [1, 3, 5, 7].some(b => moves[b]) && [0, 2, 4, 6].every(b => !moves[b]),
+              'Une seule voix doit bouger · ' + events.name + ' ' + where + ' ' + moves);
+          }
           turned++;
         }
       }

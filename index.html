@@ -11976,6 +11976,10 @@ const labCraft = (() => {
         text = ' ' + key + ' ' + value;
       x.line = head + (re.test(rest) ? rest.replace(re, () => text) : rest + text);
     };
+    const phrase = (x, notes) => {
+      const [, head, rest] = tail(x);
+      return head.slice(0, head.indexOf('"') + 1) + (Array.isArray(notes) ? '<' + notes.join(' ') + '>' : notes) + '"' + rest;
+    };
     return {
       r, part, pass, start, P, strips, set,
       mean(x, key, b) {
@@ -11988,10 +11992,8 @@ const labCraft = (() => {
       },
       add: (x, text) => (x.line += ' ' + text),
       bars: x => items(x.v.raw) ?? (x.square ? x.written.map(bar) : null),
-      write(x, notes) {
-        const [, head, rest] = tail(x);
-        x.line = head.slice(0, head.indexOf('"') + 1) + (Array.isArray(notes) ? '<' + notes.join(' ') + '>' : notes) + '"' + rest;
-      },
+      write(x, notes) { x.line = phrase(x, notes); },
+      preview: (x, notes) => rows.with(at[x.i], phrase(x, notes)).join('\n'),
       text: () => rows.join('\n')
     };
   }
@@ -12151,9 +12153,10 @@ const labCraft = (() => {
       const size = SC[c.r.mode].length;
       if (size < 7) return null;
       const turned = x => {
-        const list = c.bars(x);
-        let n = 0;
-        for (let b = 1; list && b < 8; b += 2) {
+        const original = c.bars(x);
+        if (!original) return null;
+        const list = original.slice(), turns = [];
+        for (let b = 1; b < 8; b += 2) {
           const w = x.written[b],
             root = c.r.chords[b >> 1],
             with_ = e => w.filter(z => Math.round(z.s) === Math.round(e.s));
@@ -12161,9 +12164,38 @@ const labCraft = (() => {
           const thirds = w.filter(e => (((+e.v - root - 2) % size) + size) % size === 0 && with_(e).length > 2 && !with_(e).some(z => +z.v === +e.v + 1));
           if (!thirds.length || thirds.some(e => rubs(c, x, b, e.s, e.d, pitch(c, x, +e.v + 1)))) continue;
           list[b] = bar(w.map(e => (thirds.includes(e) ? { ...e, v: String(+e.v + 1) } : e)));
-          n++;
+          turns.push(b);
         }
-        return n > 1 ? list : null;
+        if (turns.length < 2) return null;
+        // Raising just the third can make listen reopen other voices too.
+        // Audition each chord at its actual onset, keeping the unaltered bar
+        // wherever a second pitch would change, disappear or reappear.
+        const before = c.P.listen ? c.P : compile(withListening(c.r, c.text())),
+          after = compile(withListening(c.r, c.preview(x, list)));
+        const chords = (P, b) => {
+          const v = P.v[x.i], groups = new Map();
+          for (const e of cyc(v, P, c.start + b)) {
+            const tick = Math.round(e.b * 960);
+            if (!groups.has(tick)) groups.set(tick, new Set());
+            groups.get(tick).add(midi(e.v, P, v, Math.round(v.p.oct?.(c.start + b + e.b) ?? 0)));
+          }
+          return groups;
+        };
+        let heard = false;
+        for (const b of turns) {
+          const a = chords(before, b), z = chords(after, b);
+          let moved = false;
+          const safe = a.size === z.size && [...a].every(([tick, notes]) => {
+            const next = z.get(tick);
+            if (!next || next.size !== notes.size) return false;
+            const changes = [...next].filter(n => !notes.has(n)).length;
+            if (changes) moved = true;
+            return changes <= 1;
+          });
+          if (!safe || !moved) list[b] = original[b];
+          else heard = true;
+        }
+        return heard ? list : null;
       };
       const [bed, solo, answer] = slots(c.r.style);
       let list;
@@ -36023,6 +36055,9 @@ const rite = (() => {
 })();
 function scoreCode(r, part = 1, round = 0, second = 0) {
   const code = matter.dress(rite.write(labCraft.decorate(writtenCode(r, part, round, second), r, part, second), r, part, second), r, part, second);
+  return withListening(r, code);
+}
+function withListening(r, code) {
   // Where the style lives on tension, only the chords open. The tunes keep their friction.
   // Peak Time and București already keep their parts apart, by registers and turns of their own.
   return ['peakTek', 'roDub'].includes(r.style) || /^listen /m.test(code) ? code : code.replace(/^scale .*$/m, l => l + '\nlisten ' + ((harmonicDirector.profiles[r.style]?.edge ?? 1) < 0.55 ? 0.5 : 1));
