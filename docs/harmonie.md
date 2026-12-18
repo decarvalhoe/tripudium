@@ -13,6 +13,14 @@ Dans Composition, choisir une niche et lancer le set continu en mode Récit. Au 
 
 Le code reste lisible, éditable et enregistrable. Les prises déjà enregistrées rejouent leur code. Les règles d’écriture s’appliquent aux propositions automatiques. Le jeu manuel, la protection des lignes du DJ et les transitions A/B gardent leur fonctionnement. Le mode Original des sets écrits conserve la partition source.
 
+## Rejouer un rappel et reprendre la main
+
+Avec `listen 1`, ajouter `theme` à la fin d’une ligne mélodique lui donne la parole. Les autres mélodies peuvent répondre pendant ses silences. Retirer `theme` rend la priorité au choix automatique. La basse et les accords gardent leur rôle.
+
+Le directeur écrit cette indication dans la partition quand la première tentative de rappel échoue. Une nappe étirée sur huit mesures accompagne le thème, même quand elle ne joue qu’une note. À New York et Croydon, le directeur refuse un geste qui changerait les notes ou le placement de la voix protégée.
+
+À Vienne, le clavier à l’envers cherche une position pour ses trois notes à la fois. Si la nappe empêche toutes les positions à l’octave, une seule voix peut emprunter une note à l’harmonie en cours ou, sans grille, une quinte du mode au-dessus d’une note tenue.
+
 ## Comment le directeur prend ses décisions
 
 Chaque niche définit un ordre de degrés d’arrivée relatifs à l’accord, une distance de saut confortable, une tolérance aux tensions et une consigne musicale. Les paramètres guident la recherche de notes. Une note de passage peut conserver sa tension si elle revient par petit mouvement.
