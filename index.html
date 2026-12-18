@@ -36748,15 +36748,23 @@ function midiSong(song) {
           1,
           127
         );
-      const tick = Math.round(pos * barTicks);
+      // Coincident pitches (e.g. two parts of a voiced chord) share one MIDI
+      // key. End it once, using the longer duration and the strongest attack.
+      const tick = Math.min(Math.round(pos * barTicks), (b + 1) * barTicks - 1);
       const off = Math.min((b + 1) * barTicks, tick + Math.max(8, Math.round(e.d * 0.9 * barTicks)));
-      // Swing can delay a repeated key beyond its original gate. Release the old
-      // note first or some DAWs will cut off the new one.
       const previous = releases[i].get(note);
-      if (previous) previous.tick = Math.min(previous.tick, tick - 1);
+      if (previous?.on.tick === tick) {
+        previous.on.msg[2] = Math.max(previous.on.msg[2], vel);
+        previous.off.tick = Math.max(previous.off.tick, off);
+        return;
+      }
+      // At adjacent ticks the old key must sound for one tick. Note-off sorts
+      // before note-on at that same instant.
+      if (previous) previous.off.tick = Math.min(previous.off.tick, Math.max(previous.on.tick + 1, tick - 1));
+      const on = { tick, order: 3, msg: [144 + channel, note, vel] };
       const release = { tick: off, order: 2, msg: [128 + channel, note, 0] };
-      releases[i].set(note, release);
-      tracks[i + 1].push({ tick, order: 3, msg: [144 + channel, note, vel] }, release);
+      releases[i].set(note, { on, off: release });
+      tracks[i + 1].push(on, release);
     });
   }
   const chunks = [new Uint8Array([...text('MThd'), ...be(6, 4), 0, 1, 0, 9, ...be(ppq, 2)])];
