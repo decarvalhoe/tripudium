@@ -47,7 +47,8 @@ jobs:
       - name: Tests
         run: node outils/suite.cjs ${{ matrix.lot == 'rapide' && '--rapide' || format('--lot {0}/6', matrix.lot) }} --journaux "$RUNNER_TEMP/journaux"
       - name: Journaux
-        if: ${{ !cancelled() }}
+        # Aussi après un job interrompu : c’est là que les journaux servent le plus.
+        if: ${{ always() }}
         uses: actions/upload-artifact@v7
         with:
           name: journaux-${{ matrix.lot }}

@@ -104,6 +104,10 @@ async function main() {
   const o = options(process.argv.slice(2));
   if (o.liste) return console.log(o.tests.join('\n'));
   fs.mkdirSync(o.journaux, { recursive: true });
+  const titre = o.rapide ? 'Suite rapide' : o.lot === '1/1' ? 'Tests' : 'Lot ' + o.lot;
+  // Tableau et resultats.json sont écrits test après test : un lot interrompu garde ce qu’il a joué.
+  const resume = texte => process.env.GITHUB_STEP_SUMMARY && fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, texte + '\n');
+  resume('### ' + titre + '\n\n| Test | Résultat | Durée | Premier message |\n| --- | --- | ---: | --- |');
   const resultats = [];
   for (const nom of o.tests) {
     console.log('→ ' + nom);
@@ -112,33 +116,21 @@ async function main() {
     if (r.etat !== 'ok') console.log(r.fin.map(l => '  │ ' + l).join('\n'));
     delete r.fin;
     resultats.push(r);
+    resume('| `' + r.test + '` | ' + verdict(r) + ' | ' + secondes(r.duree) + ' | ' + r.message.replace(/[|<>`]/g, c => '\\' + c) + ' |');
+    fs.writeFileSync(
+      path.join(o.journaux, 'resultats.json'),
+      JSON.stringify({ lot: o.lot, delai: o.delai, node: process.version, prevus: o.tests.length, tests: resultats }, null, 2) + '\n'
+    );
   }
 
   const rouges = resultats.filter(r => r.etat !== 'ok'),
-    total = resultats.reduce((s, r) => s + r.duree, 0);
-  const titre =
-    (o.rapide ? 'Suite rapide' : o.lot === '1/1' ? 'Tests' : 'Lot ' + o.lot) +
-    ' · ' + (resultats.length - rouges.length) + ' sur ' + resultats.length + ' réussis en ' + secondes(total);
-  fs.writeFileSync(
-    path.join(o.journaux, 'resultats.json'),
-    JSON.stringify({ lot: o.lot, delai: o.delai, node: process.version, duree: total, tests: resultats }, null, 2) + '\n'
-  );
-
+    bilan = resultats.length - rouges.length + ' sur ' + resultats.length + ' réussis en ' + secondes(resultats.reduce((s, r) => s + r.duree, 0));
+  resume('\n' + bilan + '\n');
   const large = Math.max(...resultats.map(r => r.test.length));
-  console.log('\n' + titre);
+  console.log('\n' + titre + ' · ' + bilan);
   for (const r of resultats)
     console.log([r.test.padEnd(large), verdict(r).padEnd(9), secondes(r.duree).padStart(8), r.message].join('  ').trimEnd());
   console.log('Journaux : ' + o.journaux);
-
-  if (process.env.GITHUB_STEP_SUMMARY) {
-    const cellule = s => s.replace(/[|<>`]/g, c => '\\' + c);
-    fs.appendFileSync(
-      process.env.GITHUB_STEP_SUMMARY,
-      ['### ' + titre, '', '| Test | Résultat | Durée | Premier message |', '| --- | --- | ---: | --- |']
-        .concat(resultats.map(r => '| `' + r.test + '` | ' + verdict(r) + ' | ' + secondes(r.duree) + ' | ' + cellule(r.message) + ' |'))
-        .join('\n') + '\n\n'
-    );
-  }
   if (rouges.length) process.exitCode = 1;
 }
 
