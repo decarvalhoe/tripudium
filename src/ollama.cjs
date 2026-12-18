@@ -196,7 +196,11 @@ function duetMenu(d) {
   if(knobs!==undefined) check(Array.isArray(knobs) && knobs.length<=512 &&
     knobs.every(x=>Array.isArray(x) && x.length===3 && voice(x[0]) && field(x[1]) &&
       Number.isInteger(x[2]) && x[2]>=0 && x[2]<=100));
-  return {deck:d.deck,hands:d.hands,played,choices:d.choices,...(knobs ? {knobs}:{})};
+  const signs = d.signs;
+  if (signs !== undefined)
+    check(Array.isArray(signs) && signs.length > 0 && signs.length <= 16 && signs.length === knobs?.length &&
+      signs.every(n => [-1, 0, 1].includes(n)) && d.choices.length === 0);
+  return {deck:d.deck,hands:d.hands,played,choices:d.choices,...(knobs ? {knobs}:{}),...(signs ? {signs}:{})};
 }
 // Shortlist by musical role, without hiding the rest of the authorized surface.
 // This guide never supplies the curve, its sign or its amplitude.
@@ -226,6 +230,42 @@ function namedPanel(d, ctx) {
     const label = name + '.' + key;
     check(!addresses.has(label));
     addresses.set(label, addresses.size + 1);
+  }
+  if (d.signs) {
+    const properties = {}, controls = {};
+    for (const [label, id] of addresses) {
+      const sign = d.signs[id - 1];
+      const points = Array.from({ length: 201 }, (_, i) => i - 100).filter(n => n && (!sign || sign * n > 0));
+      // A position written as an integer is often copied verbatim as a delta by small models.
+      const pos = d.knobs[id - 1][2];
+      const level = pos === 0 ? 'minimum' : pos === 100 ? 'maximum' : pos < 30 ? 'low' : pos > 70 ? 'high' : 'middle';
+      controls[label] = { level, direction: ['down', 'either', 'up'][sign + 1] };
+      const pause = { type: 'integer', enum: [0, 1, 2] };
+      properties[label] = {
+        type: 'object', additionalProperties: false, required: ['wait', 'points', 'rest'],
+        properties: {
+          wait: pause,
+          points: { type: 'array', minItems: 3, maxItems: 4, items: { type: 'integer', enum: points } },
+          rest: pause
+        }
+      };
+    }
+    return {
+      shape: { type: 'object', additionalProperties: false, required: [...addresses.keys()], properties },
+      data: { deck: d.deck, hands: d.hands, played: d.played, controls },
+      resolve(rows) {
+        if (!rows || Array.isArray(rows) || Object.keys(rows).length !== addresses.size) return 0;
+        const paths = [];
+        for (const [label, id] of addresses) {
+          const { wait, points, rest } = rows[label] ?? {}, sign = d.signs[id - 1];
+          if (![wait, rest].every(n => [0, 1, 2].includes(n)) || !Array.isArray(points) ||
+              points.length < 3 || points.length > 4 || points.some(n => !Number.isInteger(n) || !n || n * sign < 0))
+            return 0;
+          paths.push([id, ...Array(wait).fill(0), ...points, ...Array(rest).fill(0)]);
+        }
+        return choice(d, paths);
+      }
+    };
   }
   // Rotate the suggested voices with the phrase. Preserve the full vocabulary,
   // and resolve back to the original snapshot instead of the display order.
@@ -278,6 +318,10 @@ function namedPanel(d, ctx) {
 function duetRules(d) {
   const base =
     ' For cue one, duet.hands lists controls held by the DJ. duet.played gives recent main mix attack counts per voice. Never touch held controls. ';
+  if (d.signs) return base +
+    'The DJ selected the exact controls. Return touch as an object with one curve for EACH key of duet.controls, no others. ' +
+    'Compose 3 or 4 NONZERO integer offsets in percentage points, positive for up, negative for down. Each gesture includes wait (0..2 silent steps before), points and rest (0..2 silent steps after), evenly spread over eight bars. Automatic return to base. Start the call early, wait longer before the answer. ' +
+    'Shape a call and a later answer. Keep EQ small (1 to 4 points), echo sends up to 15 points, feedback up to 7. Let each gesture breathe.';
   if (!d.knobs?.length)
     return (
       base +
@@ -457,7 +501,7 @@ function createServer() {
         const session = randomBytes(24).toString('hex');
         if (sessions.size >= 32) sessions.delete(sessions.keys().next().value);
         sessions.set(session, { origin, entries, expires: Date.now() + ttl });
-        return send(200, { session, hints: true, mixProtocol: 'named-v1', models: entries.map(({ id }) => ({ id })) });
+        return send(200, { session, hints: true, mixProtocol: 'named-v1', targetMix: true, models: entries.map(({ id }) => ({ id })) });
       }
       const auth = sessions.get(token);
       if (!auth || auth.origin !== origin) fail(403);
@@ -493,7 +537,7 @@ function createServer() {
             keep_alive: '5m',
             options: {
               num_ctx: ctx.writing || ctx.duet?.knobs?.length ? 8192 : 2048,
-              num_predict: ctx.writing ? 1600 : ctx.duet?.knobs?.length ? 720 : 220,
+              num_predict: (ctx.writing ? 1600 : ctx.duet?.knobs?.length ? 720 : 220) + 48 * (ctx.duet?.signs?.length ?? 0),
               temperature: 0.65
             },
             messages: [

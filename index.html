@@ -7274,6 +7274,7 @@ body.playCode.stageBare #editor #writeAlerts {position:absolute;top:5px;right:56
 #aiLive input { min-width:40px; flex:1; width:100%; padding:5px 8px; font-size:13px; height:30px; }
 #aiLive button, #aiLive select { font-size:12px; height:30px; padding:0 8px; min-width:0; }
 #aiLive label { font-size:12px; color:#90e7e0; font-weight:600; }
+#aiLive #aiTarget { width:86px; }
 #aiLive #aiReport { font-size:11px; color:#b8d7df; max-width:min(27%,260px); text-overflow:ellipsis; white-space:nowrap; overflow:hidden; }
 @container module (max-width:710px) {
  #aiLive label, #aiLive #aiReport:empty {display:none;}
@@ -7792,6 +7793,7 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
     <form id="aiLive" hidden autocomplete="off">
      <label for="aiHint" id="aiLabel">Consigne IA</label>
      <input id="aiHint" aria-label="Consigne musicale à l’IA" maxlength="240" placeholder="Garde la basse, espace les accords…" autocomplete="off" enterkeyhint="send">
+     <select id="aiTarget" hidden aria-label="Ajouter une cible de modulation Ollama" title="Réserver les gestes du modèle à ces réglages. Ajoute + pour monter ou − (touche -) pour descendre. Les droits d’écriture sont séparés."><option value="">+ Cible</option></select>
      <select id="aiScope" aria-label="Durée de la consigne" title="Un plan de trois phrases ou jusqu’à l’effacement">
       <option value="once">1 plan</option><option value="stay">En continu</option>
      </select>
@@ -49380,7 +49382,7 @@ const modSurface = (() => {
       const voices = [...d.P.v].sort((a, b) => Number(b.kind === 'acid') - Number(a.kind === 'acid'));
       for (const v of voices) {
         if (v.mute || duo.kept(side, v.name) || !/^[a-zA-Z]{1,20}\d{0,3}$/.test(v.name)) continue;
-        for (const key of group(owner, side, v.name)?.keys() || []) if (hands.length < 8) hands.push([v.name, key]);
+        for (const [key, h] of group(owner, side, v.name) || []) if (!h.agent && hands.length < 8) hands.push([v.name, key]);
         if (list.length >= 8 || !cyc(v, d.P, Math.floor(position(side))).length) continue;
         const keys = gestures.filter(
           k => (v.p[k] || (v.kind === 'acid' && k in acid) || k === 'room') && !group(owner, side, v.name)?.has(k)
@@ -49420,11 +49422,31 @@ const modSurface = (() => {
       return { list, board, bar, data: { deck: keyName[side], hands, played:counts(side,owner),
         knobs:board.knobs, choices: list.map(t => [t.name, t.key, t.before, t.to]) } };
     }
-    function options(run, p, slot) {
+    // Resolve against the authorized snapshot, never an array of model-supplied addresses.
+    function restrict(bundle, targets) {
+      if (!targets?.length) return bundle;
+      if (!bundle) return;
+      const src = bundle.board, list = [], knobs = [], signs = [], used = new Set();
+      for (const [label, sign] of targets) {
+        const i = src.knobs.findIndex(([v, k]) => v + '.' + k === label);
+        if (i < 0) return;
+        const t = src.list[i];
+        for (const member of t.members ?? [t]) {
+          if (used.has(member.idKey)) return;
+          used.add(member.idKey);
+        }
+        list.push(t);
+        knobs.push(src.knobs[i]);
+        signs.push(sign);
+      }
+      return { ...bundle, list: [], board: { ...src, list, knobs },
+        data: { ...bundle.data, knobs, signs, choices: [] } };
+    }
+    function options(run, p, slot, targets = p.hint?.targets) {
       if (!slot || showRun !== run) return;
       const item = locateSet(run, slot.bar).item;
       if (!item || item.serial !== slot.serial || onDeck(item.side).origin !== item) return;
-      return menu(item.side, slot.bar, p);
+      return restrict(menu(item.side, slot.bar, p), targets);
     }
     function finish(q, status) {
       q.status = status;
@@ -49472,6 +49494,10 @@ const modSurface = (() => {
       return describe(q);
     }
     function propose(bundle, index, order = null) {
+      const signs = bundle?.data.signs;
+      if (signs && (!Array.isArray(index) || index.length !== signs.length ||
+        index.some((row, i) => !Array.isArray(row) || row[0] !== i + 1 || row.length < 4 || row.length > 9 ||
+          !row.slice(1).some(Boolean) || row.slice(1).some(n => n * signs[i] < 0)))) return { status: 'invalid' };
       if (bundle?.board && Array.isArray(index)) {
         if(!seen.has(bundle)) {
           const board = bundle.board;
@@ -49633,6 +49659,9 @@ const modSurface = (() => {
       sounded,
       init,
       options,
+      cancelPilot(p) {
+        if (p) for (const q of queued) if (q?.pilot === p) finish(q, 'replaced');
+      },
       propose,
       touched,
       land,
@@ -52447,6 +52476,7 @@ const liveLab = (() => {
   // Serialize it with pending calls. Stale responses cannot refill a cleared plan.
   let briefOwner;
   function briefView(p) {
+    $('aiTarget').hidden = !p?.targetMix || p.kind !== 'local';
     const form = $('aiLive'),
       input = $('aiHint');
     if (briefOwner !== p) {
@@ -52467,7 +52497,7 @@ const liveLab = (() => {
     const state = !supported
       ? 'Actualise le relais Ollama'
       : p.note || (p.hint ? 'En attente' : onDemand(p) ? 'À la demande · 1 plan' : '3 phrases de 8 mesures');
-    const msg = byPlan(p) && p.error ? p.error : p.hint && p.error ? 'En attente · ' + p.error : state;
+    const msg = p.badTarget || (byPlan(p) && p.error ? p.error : p.hint && p.error ? 'En attente · ' + p.error : state);
     $('aiReport').dataset.via = to;
     put('aiLabel', to);
     put('aiReport', byPlan(p) && !p.error && p.job ? 'Plan en préparation…' : msg);
@@ -52496,17 +52526,36 @@ const liveLab = (() => {
       field.focus();
       return;
     }
+    p.badTarget = '';
+    const targets = [];
+    if (!clear && text.includes('@') && p.kind === 'local') {
+      const bad = msg => {
+        p.badTarget = msg;
+        briefView(p);
+        field.focus();
+      };
+      if (!p.targetMix) return bad('Actualise le relais pour utiliser @');
+      for (const token of text.split(/[\s,;]+/).filter(s => s.includes('@'))) {
+        const m = /^@([a-zA-Z]{1,20}\d{0,3}\.[a-z]{1,20})([+\-−]?)[.!?]?$/.exec(token);
+        if (!m) return bad('Cible attendue · @ligne.réglage');
+        if (targets.length >= 16) return bad('16 cibles maximum');
+        if (targets.some(t => t[0] === m[1])) return bad('Cible en double · ' + m[1]);
+        targets.push([m[1], !m[2] ? 0 : m[2] === '+' ? 1 : -1]);
+      }
+      if (!targetMenu(run, p, targets)) return bad('Cibles indisponibles ou en conflit · vérifie les droits et les lignes');
+    }
     field.value = '';
     if (clear && !p.hint && !p.hasHint) {
       briefView(p);
       return;
     }
-    p.hint = clear ? null : { text, sticky: !onDemand(p) && $('aiScope').value === 'stay' };
+    p.hint = clear ? null : { text, ...(targets.length ? { targets } : {}), sticky: !onDemand(p) && $('aiScope').value === 'stay' };
     if (onDemand(p)) p.requested = !clear;
     p.hasHint = !clear;
     p.preview = '';
     p.note = clear ? 'Consigne retirée' : p.job || run.flow.remote ? 'En attente du modèle…' : 'Préparation…';
     p.generation = (p.generation || 0) + 1;
+    modSurface.agreement.cancelPilot(p);
     p.plan.clear();
     p.redo = !clear;
     replan(run);
@@ -52526,18 +52575,48 @@ const liveLab = (() => {
       e.preventDefault();
       setBrief(false);
     };
-    $('aiHint').oninput = () => briefView(active()?.flow.pilot);
+    const field = $('aiHint'), chooser = $('aiTarget');
+    field.oninput = () => {
+      const p = active()?.flow.pilot;
+      if (p) p.badTarget = '';
+      briefView(p);
+    };
+    const refresh = () => {
+      const run = active(), p = run?.flow.pilot;
+      if (!p?.targetMix) return;
+      const d = targetMenu(run, p)?.data;
+      const items = d?.knobs.map(([v, k, val]) => new Option(d.deck + ' · ' + v + '.' + k + ' · ' + val + '%', '@' + v + '.' + k)) || [];
+      const none = new Option('Vérifie les droits du jeu à deux', '');
+      none.disabled = true;
+      chooser.replaceChildren(new Option('+ Cible', ''), ...(items.length ? items : [none]));
+    };
+    chooser.onpointerdown = chooser.onfocus = refresh;
+    chooser.onchange = () => {
+      const token = chooser.value;
+      if (!token) return;
+      chooser.value = '';
+      const next = (field.value.trim() + ' ' + token).trim();
+      if (next.length <= field.maxLength) {
+        field.value = next;
+        field.oninput();
+      } else put('aiReport', 'Consigne trop longue');
+      field.focus();
+      field.setSelectionRange(field.value.length, field.value.length);
+    };
     $('aiClear').onclick = () => setBrief(true);
   }
-  function contextFor(run, p) {
-    const f = run.flow,
-      t = f.history.at(-1);
+  function targetMenu(run, p, targets) {
+    const slot = upcoming(run, p, true)[0];
+    return modSurface.agreement.options(run, p, slot, targets ?? []);
+  }
+  function upcoming(run, p, reset = false) {
+    const f = run.flow;
     const memory = duo.refusals(f.style);
     const slots = [];
     const first = nextClean(run);
     for (let bar = first; bar < endMeasure(run) && slots.length < 3; bar += 8) {
       const { item, blending } = locateSet(run, bar);
-      if (!item || blending || bar === f.directive?.at || p.plan.has(bar)) continue;
+      if (!item || blending || bar === f.directive?.at || (!reset && p.plan.has(bar))) continue;
       const part = phraseAt(item.recipe, (bar - item.start) / 8).part;
       slots.push({
         bar,
@@ -52547,6 +52626,11 @@ const liveLab = (() => {
         blocked: memory.blocked(part)
       });
     }
+    return slots;
+  }
+  function contextFor(run, p) {
+    const f = run.flow, t = f.history.at(-1), memory = duo.refusals(f.style);
+    const slots = upcoming(run, p);
     if (slots.length !== 3) return null;
     const e = locateSet(run, Math.max(0, nextBar - 1)).item || run.entries[0];
     const music = {
@@ -52567,8 +52651,9 @@ const liveLab = (() => {
       ...(p.hint ? { hint: p.hint.text } : {}),
       cues: slots.map(s => [s.part, s.energy, s.blocked])
     };
-    const bundle = modSurface.agreement.options(run, p, slots[0]);
+    const bundle = p.hint?.targets && !p.targetMix ? null : modSurface.agreement.options(run, p, slots[0]);
     if (bundle) music.duet = bundle.data;
+    else if (p.hint?.targets) p.gesture = 'Cibles indisponibles · aucune modulation envoyée';
     const score = writing.modelContext(run,p,slots[0]);
     if (score) music.writing = score.input;
     return { slots, music, bundle, score };
@@ -52714,7 +52799,7 @@ const liveLab = (() => {
     } else if (p.kind === 'local') {
       const data = await localPost('local-models', 'models', {}, clock);
       if (!currentRun() || clock.aborted || !data.session || !data.models?.some(m => m.id === p.model)) return false;
-      localSession = { session: data.session, hints: data.hints === true, namedMix: data.mixProtocol === 'named-v1' };
+      localSession = { session: data.session, hints: data.hints === true, namedMix: data.mixProtocol === 'named-v1', targetMix: data.targetMix === true };
       Object.assign(p, localSession);
     } else {
       const data = await (await modelDesk.call('models', {}, 'models', clock, f.bridge)).json();
@@ -52896,7 +52981,7 @@ const liveLab = (() => {
     try {
       if (!signal && canBoot && !temporaryStudio && $('mixStart').value) await wakeRelays().catch(() => {});
       const timeout = AbortSignal.timeout(23000);
-      const { session, models, hints, mixProtocol } = await localPost('local-models', 'models', {}, signal ? AbortSignal.any([timeout, signal]) : timeout);
+      const { session, models, hints, mixProtocol, targetMix } = await localPost('local-models', 'models', {}, signal ? AbortSignal.any([timeout, signal]) : timeout);
       if (signal?.aborted) return;
       const list = models.filter(m => typeof m.id === 'string' && /^[-\w.][-\w.:/]{0,159}$/.test(m.id));
       if (!session || !list.length) throw Error('empty');
@@ -52908,7 +52993,7 @@ const liveLab = (() => {
       menu.replaceChildren(...list.map(m => new Option(m.id, m.id)));
       const preferred = signal && chosen?.kind === 'local' ? chosen.model : undefined;
       menu.value = [preferred, previous, saved, 'lfm2.5:8b', list[0].id].find(id => list.some(m => m.id === id));
-      localSession = { session, hints: hints === true, namedMix: mixProtocol === 'named-v1' };
+      localSession = { session, hints: hints === true, namedMix: mixProtocol === 'named-v1', targetMix: targetMix === true };
       put(
         'localMsg',
         list.length +
@@ -52946,6 +53031,7 @@ const liveLab = (() => {
     if (p) briefView(null);
     f.pilot = null;
     p?.job?.abort();
+    modSurface.agreement.cancelPilot(p);
     p?.plan.clear();
     cancelCloud(run);
     f.remoteFrom = 0;
@@ -53275,7 +53361,7 @@ const liveLab = (() => {
     mixInfo.hidden=!localSession&&!localAgent;
     if (!mixInfo.hidden) {
       const state=localAgent || localSession;
-      const protocol=state.namedMix?'Commandes nommées':
+      const protocol=state.targetMix?'Commandes nommées · + Cible pour limiter le mix (@ligne.réglage, + ou - facultatif)':state.namedMix?'Commandes nommées':
         state.legacyMix?'Relais à mettre à jour pour jouer plusieurs courbes':'Relais précédent · commandes nommées indisponibles';
       put('localMixStatus',[protocol,state.gesture].filter(Boolean).join(' · '));
     }

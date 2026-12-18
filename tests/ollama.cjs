@@ -74,7 +74,9 @@ const { createServer } = require('../src/ollama.cjs');
         ? [Array(16).fill('~'), Array(16).fill('o')]
         : 'hat "~ x" gain .31';
     const touch =
-      data.format.properties.touch?.type === 'array'
+      data.format.properties.touch?.type === 'object'
+        ? { 'acid.reso': {wait: 1, points: [1, 3, 1], rest: 0}, 'hat.pan': {wait: 0, points: [-7, -2, -1], rest: 1} }
+        : data.format.properties.touch?.type === 'array'
         ? [
             { target: 'hat.pan', points: [10, -5, 3] },
             { target: 'acid.reso', points: [-3, 7, 1] }
@@ -165,6 +167,17 @@ const { createServer } = require('../src/ollama.cjs');
     assert.equal(view.controls['hat.pan'], 50);
     assert.equal(view.knobs, undefined);
     assert.equal(view.choices, undefined);
+    const targeted = { ...panel, choices: [], signs: [1, -1] };
+    const chosen = await post('direct', { ...ctx, duet: targeted }, session);
+    assert.deepEqual(chosen.body.touch, [[1, 0, 1, 3, 1], [2, -7, -2, -1, 0]]);
+    const contract = requests.at(-1).data.format.properties.touch;
+    assert.equal(contract.additionalProperties, false);
+    assert.deepEqual(contract.required, ['acid.reso', 'hat.pan']);
+    assert.ok(contract.properties['hat.pan'].properties.points.items.enum.every(x => x <= 0));
+    assert.equal((await post('direct', { ...ctx, duet: { ...targeted, signs: [-1, -1] } }, session)).body.touch, 0);
+    for (const signs of [[], [1], [1, 2], [1, 0, 1], 'all'])
+      assert.equal((await post('direct', { ...ctx, duet: { ...targeted, signs } }, session)).status, 400);
+    assert.equal((await post('direct', { ...ctx, duet: { ...panel, signs: [0, 1] } }, session)).status, 400);
     const duplicate = {
       ...duet,
       knobs: [
@@ -217,7 +230,7 @@ const { createServer } = require('../src/ollama.cjs');
     assert.equal((await post('direct', ctx, session)).status, 422);
     digest = 'changed';
     assert.equal((await post('direct', ctx, session)).status, 409);
-    assert.equal(requests.filter(r => r.url.endsWith('/chat')).length, 8);
+    assert.equal(requests.filter(r => r.url.endsWith('/chat')).length, 10);
     console.log(
       'OK · origines, sessions, modèles locaux, schéma fermé, filtrage, refus, remplacement du modèle'
     );
