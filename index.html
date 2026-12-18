@@ -14717,7 +14717,7 @@ const listening = (() => {
       const G = groups(list, Math.abs(V.strum || 0)), low = V.kind === 'bass' || V.kind === 'throat', sorted = list.map(x => x.n).sort((a, b) => a - b);
       // A sustained bed can have just one attack in a bar. It still supplies
       // harmony and must not claim the solo slot while the melody answers.
-      const bed = V.n.t === 's' && V.n.k === 8 && songCraft.isBed(V.raw);
+      const bed = V.n.t === 's' && V.n.k === 8 && list.length === 1 && list[0].d >= .5;
       const role = low || sorted[sorted.length >> 1] < 46 ? 'bass' : bed || G.some(g => g.length > 1) ? 'chord' : G.length > 6 ? 'pulse' : 'line';
       strips.push({ V, role, G: G.map(g => g.map(x => ({ ...x }))) });
     }
