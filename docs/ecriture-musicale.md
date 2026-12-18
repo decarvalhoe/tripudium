@@ -19,6 +19,10 @@ Sous **Écriture autorisée**, choisir par exemple **Motif de hat**. Ce réglage
 
 Le modèle connecté reçoit une grille à remplir. Il renvoie deux mesures de seize pas. Une percussion admet une frappe `x`, une note fantôme `o` ou un silence `~`. Pour une voix mélodique, chaque pas est un silence ou un degré de la gamme de −7 à 14. Le moteur écrit l’alternance entre les deux mesures et conserve les réglages de la voix. Deux mesures entièrement vides valent abstention. Le client et le panneau de saisie acceptent aussi le langage des motifs avec ses subdivisions et ses polyrythmies.
 
+## Essayer depuis un poste avec Ollama
+
+Avec Node.js 22 ou ultérieur et Ollama déjà installé, lancer `node outils/studio-local.cjs --ollama` depuis le dossier du projet. Ouvrir [le studio local d’essai](http://127.0.0.1:17853/?live=acidTek&set=128.peak.141425). Le lanceur écoute sur la boucle locale et ne contacte aucun modèle à l’ouverture. Il démarre le studio sur 17853 et le relais musical sur 17854. Si le relais de cette version est déjà actif, lancer seulement `node outils/studio-local.cjs`. Arrêter le lanceur avec Ctrl+C. Pour utiliser en même temps le client JSON, l’ouvrir dans un deuxième terminal.
+
 ## Demander une variation au modèle
 
 Choisir et activer le fournisseur dans Agent. Activer une fois **Partager la partition** sur les platines voulues. Une consigne possible est « Garde le motif acid et le kick. Réponds une octave plus bas dans les silences, termine par un temps vide. » Le plan suivant peut comporter du code pour sa première phrase, sur la platine concernée. Utiliser les relais de cette version pour Ollama et les abonnements. Avec Claude API, la direction continue utilise le pont existant. Les coûts et les limites du fournisseur s’appliquent. L’écriture enrichit la demande de plan existante.
