@@ -5,19 +5,21 @@ La partition de A et celle de B sont indépendantes. L’agent peut écrire le l
 ## Premier essai sans fournisseur
 
 1. Lancer **Auto** et ouvrir **Agent → Écriture musicale**. Choisir **Proposer** sur A et garder **Observer** sur B.
-2. Cliquer sur **Réponse locale**. La ligne du haut est celle qui joue. La ligne verte est la proposition. **Écarter** laisse la partition intacte. Cette réponse locale est un exemple de variation du motif.
+2. Cliquer sur **Réponse locale**. La ligne du haut est celle qui joue. La ligne verte est la proposition. **Écarter** laisse la partition intacte. Une nouvelle demande après **Écarter** fait défiler les variantes compatibles lorsqu’il y en a plusieurs. **Mémoriser le refus** enregistre la ligne proposée pour la niche en cours et ouvre la fiche de motif. La ligne jouée reste intacte. Tu peux compléter ou oublier ce refus plus tard dans Mémoire.
 3. Dans **Sorties**, préparer un routage casque avant le concert. **CUE** y envoie deux mesures de la partition proposée. En stéréo principale seule, **Mesurer** calcule la crête et le niveau RMS en dBFS sans lancer le son. Ce rendu isolé représente la partition écrite. Les faders du live, les gestes maintenus et le reste du mix changent ce qui sera entendu dans la salle.
 4. Cliquer sur **Jouer**. La décision porte sur le titre, la révision et la mesure indiqués. Une proposition sans date rejoint la grille de quantification du studio. Un bouton **Revenir à la partition précédente** propose la version juste avant l’écriture tant que la révision n’a pas changé. En mode Proposer il faut confirmer cette restitution.
 5. Pour entendre une autre idée, ouvrir **Essayer un code** puis **Copier le code joué**. Modifier le texte et le soumettre. Si le titre change, le texte reste visible. Relire la nouvelle partition avant de reformuler la proposition.
 6. Pour une intervention à la main, garder le potentiomètre de coupure d’acid en changeant son rythme. La main du DJ reste active. **Rendre** remet le paramètre sur la trajectoire du code. Une prise F8 enregistre les partitions jouées et leurs modulations, y compris quand le modèle est déconnecté au moment de la relecture.
 
-Observer laisse l’écriture de cette interface désactivée. Proposer exige le geste du DJ. Diriger programme directement le code valide. Ces réglages concernent les nouvelles opérations de partition. Le générateur et la direction du set conservent leurs commandes habituelles. L’arrêt remet les droits sur Observer.
+Observer laisse l’écriture de cette interface désactivée. Proposer exige le geste du DJ. Diriger programme le code valide. Une augmentation importante des frottements de demi-ton tenus ou des attaques simultanées entre basse et kick dans les propositions du modèle demande tout de même l’avis du DJ. Ces réglages concernent les nouvelles opérations de partition. Le générateur et la direction du set conservent leurs commandes habituelles. L’arrêt remet les droits sur Observer.
 
 ## Restreindre l’écriture à un motif
 
 Sous **Écriture autorisée**, choisir par exemple **Motif de hat**. Ce réglage concerne aussi le client et la saisie de proposition. La partition complète, les autres voix et les changements de son sont alors protégés. Le DJ reste libre de modifier les éditeurs. Changer la cible retire la proposition en attente.
 
-Le modèle connecté reçoit une grille à remplir. Il renvoie deux mesures de seize pas. Une percussion admet une frappe `x`, une note fantôme `o` ou un silence `~`. Pour une voix mélodique, chaque pas est un silence ou un degré de la gamme de −7 à 14. Le moteur écrit l’alternance entre les deux mesures et conserve les réglages de la voix. Deux mesures entièrement vides valent abstention. Le client et le panneau de saisie acceptent aussi le langage des motifs avec ses subdivisions et ses polyrythmies.
+Le modèle connecté reçoit une grille à remplir. Il renvoie deux mesures de seize pas. Une percussion admet une frappe `x`, une note fantôme `o` ou un silence `~`. Pour une voix mélodique, chaque pas est un silence ou un degré de la gamme de −7 à 14. Le studio compare plusieurs réponses à la ligne effectivement jouée, conserve les réglages et replace les variations dans la phrase d’origine. Une grille adaptée est signalée. Une mesure vide isolée peut reprendre le dessin du morceau. Deux mesures entièrement vides valent abstention. Le client et le panneau de saisie acceptent aussi le langage des motifs avec ses subdivisions et ses polyrythmies.
+
+Voir [le protocole des quatre niches](ecoute-reponses.md) pour les limites, l’écoute à l’aveugle et les contrôles du moteur.
 
 ## Essayer depuis un poste avec Ollama
 
@@ -26,6 +28,8 @@ Avec Node.js 22 ou ultérieur et Ollama déjà installé, lancer `node outils/st
 ## Demander une variation au modèle
 
 Choisir et activer le fournisseur dans Agent. Activer une fois **Partager la partition** sur les platines voulues. Une consigne possible est « Garde le motif acid et le kick. Réponds une octave plus bas dans les silences, termine par un temps vide. » Le plan suivant peut comporter du code pour sa première phrase, sur la platine concernée. Utiliser les relais de cette version pour Ollama et les abonnements. Avec Claude API, la direction continue utilise le pont existant. Les coûts et les limites du fournisseur s’appliquent. L’écriture enrichit la demande de plan existante.
+
+En écriture, le champ facultatif `phrase` expose deux mesures calculées sur la partition disponible. Sur une grille numérotée de 0 à 15, `motif` donne les attaques de la cible, `kick` celles du kick présent parmi les autres voix et `open` les pas sans attaque concurrente. `tones` donne les classes de hauteur du premier accord de chaque mesure, avec do égal à 0, ou de la triade de la gamme par défaut. Un pas sans attaque peut encore contenir un son tenu.
 
 Quand le partage est actif, le modèle reçoit les lignes jouées de cette platine, les noms des lignes gardées et des commandes tenues, les attaques récentes, l’état de la dernière proposition et les noms des blocs touchés sur ce titre, les niveaux du master et le vocabulaire du langage. Les commentaires et le texte en cours de saisie sont exclus. Le studio omet la partition si elle dépasse 6 800 caractères une fois condensée, référence un son personnel ou change de titre avant la première phrase visée. L’envoi de la consigne elle-même reste régi par les paramètres du fournisseur.
 

@@ -296,6 +296,12 @@ const { music, output } = require('../src/abonnements.cjs');
     const offer = requests[0];
     assert.equal(offer.writing.deck, 'A');
     assert.ok(!offer.writing.code.includes('//'));
+    assert.equal(offer.writing.phrase.length, 2);
+    const phrase = offer.writing.phrase;
+    for (const extra of [{note:'PRIVATE'}, {tones:[12]}, {open:[16]}, {kick:['0']}, {motif:Array(17).fill(1)}]) {
+      const invalid = [{...phrase[0], ...extra}, phrase[1]];
+      assert.throws(() => music({...offer, writing:{...offer.writing, phrase:invalid}}, false));
+    }
     const restrictedTask = music(
       { ...offer, writing: { ...offer.writing, patternOnly: 'hat', pitched: false } },
       false

@@ -70,7 +70,7 @@ L’idée suit la forme : une question dans la troisième section, l’énoncé 
 | `comet` | Boucle impaire sous un filtre dont la période n’a aucun facteur commun avec elle | DL074, DL076, DL077, DL080 |
 | `odd` | Une ligne de seize pas passe à neuf, onze ou treize pas, avec ses accents et ses glissés | DL085, DL088, DL091 |
 | `wheel` | L’accord tourne sur sept, onze ou treize pas et dérive pendant tout le titre | DL075, DL087 |
-| `pair` | Deux accords sur la même racine. Seule la tierce monte à la quarte | DL003, DL046, DL051 |
+| `pair` | Deux accords sur la même racine. Seule la tierce monte à la quarte. Si `listen` déplace aussi une autre voix ou change le nombre de notes, la mesure garde son accord initial | DL003, DL046, DL051 |
 | `lean` | Deux doubles croches de basse penchent vers la note qui nomme le mode | DL034, DL044, DL045, DL047 |
 | `three` | Un accent tous les trois pas sur le charley ou la percussion. Sur des triolets, un accent toutes les quatre notes | DL024, DL029 |
 | `throw` | La dernière frappe d’une mesure sur deux part dans l’écho croisé. La caisse ou la fin du thème passent en premier | DL031, DL035, DL036 |

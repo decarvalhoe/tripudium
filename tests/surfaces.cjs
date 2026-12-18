@@ -15,6 +15,9 @@ async function run() {
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     page.setDefaultTimeout(5200);
+    // Cold start loads the embedded instruments. Keep the live interaction
+    // budget separate and report the navigation time instead of hiding it.
+    page.setDefaultNavigationTimeout(20000);
     const click = selector => page.locator(selector).first().click(),
       ev = fn => page.evaluate(fn);
     async function drag(selector, x, y, dest) {
@@ -29,6 +32,8 @@ async function run() {
       await page.mouse.up();
     }
     await page.goto(process.argv[2] || pathToFileURL(path.join(__dirname, '..', 'index.html')).href);
+    const startup = await ev(() => performance.getEntriesByType('navigation')[0].loadEventEnd);
+    console.log('Chargement initial du studio · ' + Math.round(startup) + ' ms');
     await click('#createMusic');
     await click('#duo');
     await page.keyboard.press('Escape');

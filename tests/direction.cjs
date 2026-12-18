@@ -170,6 +170,15 @@ const fs = require('node:fs'),
               same(first0.trace.motif, ret.trace.motif),
             'recall ' + JSON.stringify(ret.trace)
           );
+          // Replaying the text must recover the same solo and replies, with no
+          // metadata inherited from the running director.
+          for (const take of [first0, ret]) {
+            const replay = compile(take.result.code);
+            const played = A.scan(take.result.P, take.age), saved = A.scan(replay, take.age);
+            check(same(played.lines, saved.lines), 'recall differs from saved code');
+            check(saved.stats[take.trace.changed[0]].count > 0, 'silent theme');
+            if (replay.listen) check(saved.sum === take.trace.after, 'wrong audible density');
+          }
           const cues = ['rest', 'motif', 'breath', 'turn'].map(tag => daImage.cueFor(id, tag, 1));
           check(
             cues.every((c, i) => c.role === i && VIS.includes(c.mode) && Object.hasOwn(PAL, c.pal)),
