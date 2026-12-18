@@ -100,6 +100,7 @@ function record(hz) {
       );
     }
     await p.setViewportSize({ width: 1366, height: 810 });
+    assert.equal(await p.inputValue('#hyKey'), '0');
     await click('hyGo');
     await wait(() => playing && !!showRun?.entries[1]?.buffer);
     assert(
@@ -111,6 +112,7 @@ function record(hz) {
         const track = showRun.entries[1];
         if (
           crates.fileEntry(1) !== track ||
+          track.disc.pitch !== 0 || !discStretch.active(R.x,1) ||
           track.buffer ||
           track.failed ||
           !$('crDeckB').hasAttribute('data-live')
