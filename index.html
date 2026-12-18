@@ -36580,13 +36580,26 @@ async function hearScore() {
     studioNote(e.message, true);
   }
 }
+// Render a bounded margin once. Inspect both channels backwards so a rest between
+// two echoes cannot be mistaken for the end. Keep the original buffer for long sets.
+const renderTailSeconds = 12;
+function wavEnd(buffer, scoreEnd) {
+  const rate = buffer.sampleRate, l = buffer.getChannelData(0), r = buffer.getChannelData(1);
+  const stop = Math.ceil(scoreEnd * rate), guard = Math.round(rate * .15), threshold = 2 / 32767;
+  let i = buffer.length - 1;
+  while (i >= stop && Math.abs(l[i]) < threshold && Math.abs(r[i]) < threshold) i--;
+  const wanted = i + 1 + guard;
+  const frames = Math.min(buffer.length, wanted);
+  return { frames, seconds: (frames - stop) / rate, limited: wanted > buffer.length };
+}
 async function renderSong(song, job) {
   await studioTones.ready;
   const rate = 48000,
     start = 0.012;
-  const x = new OfflineAudioContext(2, Math.ceil(rate * (start + song.seconds * song.length + 2.6)), rate);
+  const scoreEnd = start + song.seconds * song.length;
+  const x = new OfflineAudioContext(2, Math.ceil(rate * (scoreEnd + renderTailSeconds)), rate);
   const unit = referenceMix(x, song, 0.82);
-  await prepareMaster(unit);
+  job.master = await prepareMaster(unit);
   // Bound the number of active oscillators in long renders. Resume with the next bar
   // already queued so no effect tail is lost at a section boundary.
   let done;
@@ -36598,17 +36611,22 @@ async function renderSong(song, job) {
       }
       return null;
     }
-    for (let i = bar; i < bar + 2; i++) scheduleMeasure(unit, song, i, start);
+    const until = Math.min(bar + 2, song.length);
+    for (let i = bar; i < until; i++) scheduleMeasure(unit, song, i, start);
     const wait = bar + 2 < song.length ? x.suspend(start + (bar + 2) * song.seconds - 0.09) : null;
     if (!done) done = x.startRendering();
     else await x.resume();
     if (wait) await wait;
-    job.progress?.(bar + 2, song.length);
+    job.progress?.(until, song.length);
   }
-  return done;
+  const audio = await done;
+  if (job.cancel) return null;
+  job.tail = wavEnd(audio, scoreEnd);
+  return audio;
 }
-function pcmWave(buffer) {
-  const size = buffer.length * 4,
+function pcmWave(buffer, tail = null) {
+  const frames = tail?.frames ?? buffer.length;
+  const size = frames * 4,
     data = new ArrayBuffer(44 + size),
     v = new DataView(data);
   const word = (at, s) => [...s].forEach((c, i) => v.setUint8(at + i, c.charCodeAt(0)));
@@ -36626,9 +36644,12 @@ function pcmWave(buffer) {
   v.setUint32(40, size, true);
   const l = buffer.getChannelData(0),
     r = buffer.getChannelData(1);
-  for (let i = 0; i < buffer.length; i++) {
-    v.setInt16(44 + 4 * i, Math.round(32767 * clamp(l[i], -1, 1)), true);
-    v.setInt16(46 + 4 * i, Math.round(32767 * clamp(r[i], -1, 1)), true);
+  // Only fade at the safety limit. Other WAV exports keep their original samples.
+  const fade = tail?.limited ? Math.round(.04 * buffer.sampleRate) : 0;
+  for (let i = 0; i < frames; i++) {
+    const gain = i < frames - fade ? 1 : (frames - 1 - i) / fade;
+    v.setInt16(44 + 4 * i, Math.round(32767 * clamp(l[i] * gain, -1, 1)), true);
+    v.setInt16(46 + 4 * i, Math.round(32767 * clamp(r[i] * gain, -1, 1)), true);
   }
   return new Blob([data], { type: 'audio/wav' });
 }
@@ -36782,8 +36803,9 @@ async function printScore(type) {
     try {
       const audio = await renderSong(song, job);
       if (!job.cancel && audio) {
-        download(pcmWave(audio), name + '.wav');
-        studioNote('WAV prêt · ' + name);
+        download(pcmWave(audio, job.tail), name + '.wav');
+        studioNote('WAV prêt · ' + name + ' · fin +' + job.tail.seconds.toFixed(2) + ' s' +
+          (job.tail.limited ? ' · fondu à la limite de ' + renderTailSeconds + ' s' : ''));
       } else studioNote('Rendu annulé.');
     } finally {
       printing = null;

@@ -314,3 +314,7 @@ Ces outils ne se branchent pas sur Tripudium.
 - Gammes microtonales.
 - Échange de notes entre deux platines, à la façon de `clutch`. [Le reste de la liste](algorave.md#le-set-et-ses-transitions)
 - Lecture directe d’un programme Strudel ou Tidal. Les deux langages diffèrent.
+
+### Fin du WAV de l’arrangeur
+
+Le studio mesure les deux canaux après la dernière mesure. Il garde le dernier son qui atteint deux unités PCM 16 bits et ajoute 150 ms de marge. Une pause entre deux échos reste donc dans le fichier. La recherche est bornée à douze secondes après la grille. Si l’effet occupe encore cette marge, la fin passe par un fondu de 40 ms et le studio le signale. Cette règle concerne le WAV du morceau et la préécoute hors ligne par la commande locale. L’enregistrement du master en direct conserve ses propres commandes.
