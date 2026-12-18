@@ -2,6 +2,8 @@
 
 La partition de A et celle de B sont indépendantes. L’agent peut écrire le langage du studio, du rythme d’une seule voix à la totalité d’un titre. La session décide du moment où le texte devient musique. Les [gestes de modulation](agent-local.md) et les droits d’écriture se règlent séparément.
 
+En code live continu, les [relais musicaux](relais-musicaux.md) permettent au DJ de suivre la préparation d’une sortie, le partage des voix entre les platines et le rappel d’un motif dans la gamme d’arrivée.
+
 ## Premier essai sans fournisseur
 
 1. Lancer **Auto** et ouvrir **Agent → Écriture musicale**. Choisir **Proposer** sur A et garder **Observer** sur B.

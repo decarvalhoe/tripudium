@@ -6903,6 +6903,8 @@ html[data-da] #liveState strong::after {
 #lcDesk #mixStart { flex: 1 1 210px; min-width: 0; text-overflow: ellipsis; }
 #mixNote { flex-basis: 100%; line-height: 1.45; color: #98dce3; overflow-wrap: anywhere; }
 #mixNote:empty { display: none; }
+#mixHelp { margin: 8px 0; font-size: 12px; line-height: 1.45; color: #c1d5df; overflow-wrap: anywhere; }
+#mixHelp summary { cursor: pointer; }
 #writeAlerts {display:flex;align-items:center;gap:4px;flex:0 1 auto;min-width:0}
 #writeAlerts:not(:has(button:not([hidden]))){display:none}
 #writeAlerts button {min-width:0}
@@ -8337,6 +8339,8 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
 <dialog id="lcDesk" data-title="Direction artistique">
  <div class="body">
    <h3 id="lcDeskName">Set continu</h3><p id="lcThesis"></p>
+   <div class="pilotRow"><label title="À la prochaine phrase de transition, garde le grave sur une seule platine et dégage les réponses. Les lignes du DJ restent prioritaires."><input type="checkbox" id="voiceHandoff" checked> Relais par voix</label>
+    <small id="voiceHandoffState"></small></div>
    <div id="pilotState">
      <div class="pilotRow"><b id="pilotName">Autonome</b><button id="lcDisable" hidden>Revenir en autonome</button></div>
      <div id="pilotStatus" role="status"></div>
@@ -8353,9 +8357,15 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
        <option value="sub">Reprendre mon abonnement · quota</option>
        <option value="cloud">Reprendre Claude API · facturable</option>
      </select>
-     <button id="mixRetry" hidden>Réessayer</button>
+     <button id="mixRetry" type="button" title="Réveiller les relais sur cet ordinateur, sans arrêter le mix">Relancer les relais</button>
      <div id="mixNote" role="status"></div>
    </div>
+   <details id="mixHelp" hidden><summary>Installer ou dépanner les relais</summary>
+       <p id="mixDownload" hidden><a href="https://github.com/decarvalhoe/tripudium/archive/refs/heads/main.zip" rel="noopener">Télécharge le projet</a> et extrais le ZIP sur le poste du mix.</p>
+       <p>Avec Node.js 22 ou plus récent, ouvre un terminal dans le dossier Tripudium et lance <code>node src/demarrage.cjs --repair</code>. Garde cette fenêtre ouverte. Sous Windows, tu peux aussi double-cliquer sur <strong>Relancer-Tripudium.cmd</strong>.</p>
+       <p>Ouvre le <a href="http://127.0.0.1:17856/?live=1" target="_blank" rel="noopener noreferrer">studio local</a> sur le même ordinateur ou utilise le site officiel avec l’accès au réseau local. Le fichier HTML seul permet de mixer en autonome.</p>
+       <p>Pour une reprise automatique pendant la lecture, choisis une connexion dans « Au départ du mix ». Le son continue si un relais se coupe.</p>
+   </details>
    <div id="pilotTabs" role="group" aria-label="Configurer la direction artistique">
      <button id="pilotAuto" aria-pressed="true">Autonome</button>
      <button id="pilotLocal" aria-pressed="false">IA locale</button>
@@ -8372,7 +8382,8 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
      <div class="lcForm"><button class="go" id="localStart" disabled>Activer en continu</button></div>
      <p id="localMsg" role="status">Lance Ollama et le relais sur cet ordinateur. Autorise le réseau local si Chrome le demande.</p>
      <details><summary>Installer le relais local</summary>
-     <p>Avec Ollama, un modèle de conversation et Node.js 22 ou plus récent, <a href="./src/ollama.cjs" download="ollama.cjs">télécharge le relais</a> puis exécute <code>node ollama.cjs</code> dans son dossier. Garde la fenêtre ouverte pendant le set.</p></details>
+     <p>Lance Ollama avec un modèle de conversation sur ce poste, puis clique sur <strong>Relancer les relais</strong> dans le studio local.</p>
+     <p class="separateRelay">Avec Node.js 22 ou plus récent, tu peux aussi <a href="./src/ollama.cjs" download="ollama.cjs">télécharger le relais seul</a> et lancer <code>node ollama.cjs</code> dans son dossier. Garde la fenêtre ouverte pendant le set.</p></details>
    </div>
     <div id="subPane" hidden>
      <p id="subIntro">Choisis Codex avec ton compte ChatGPT ou Claude Code avec ton compte Claude. Connecte-toi d’abord dans le client officiel de cet ordinateur.</p>
@@ -8396,7 +8407,8 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
      </div>
      <p class="subCost">Tes consignes et le contexte musical partent au fournisseur choisi. Les demandes utilisent ton forfait ou tes crédits. Aucune bascule vers une clé API.</p>
      <details><summary>Installer ou relancer le relais sur ce poste</summary>
-      <p>Avec Node.js 22+ et un client officiel récent connecté avec ton compte, <a href="./src/abonnements.cjs" download="abonnements.cjs">télécharge abonnements.cjs</a> et lance <code>node abonnements.cjs</code> dans son dossier. Laisse le terminal ouvert.</p>
+      <p>Connecte le client officiel sur le poste du mix, puis clique sur <strong>Relancer les relais</strong> dans le studio local.</p>
+      <p class="separateRelay">Avec Node.js 22 ou plus récent, tu peux aussi <a href="./src/abonnements.cjs" download="abonnements.cjs">télécharger le relais seul</a> et lancer <code>node abonnements.cjs</code> dans son dossier. Laisse le terminal ouvert.</p>
       <p>Pour te connecter, utilise <code>codex login</code> avec ChatGPT ou <code>claude auth login</code> dans le terminal. Autorise la fenêtre et l’accès au réseau local pour Tripudium. <a href="https://github.com/decarvalhoe/tripudium/blob/main/docs/composition.md#agents-par-abonnement" target="_blank" rel="noopener">Aide</a></p>
      </details>
     </div>
@@ -19728,6 +19740,10 @@ const duo = (() => {
     active,
     kept,
     writingBusy:i=>!!pending[i],
+    relayHands(e) {
+      const s=states.get(e);
+      return s ? new Set([...s.pins.keys(),...s.cuts.keys(),...s.strips.keys()]) : new Set();
+    },
     writingPins(i) {
       const s = states.get(validEntry(i));
       return s ? [...new Set([...s.pins.keys(), ...s.cuts.keys()])] : [];
@@ -37547,6 +37563,271 @@ function balanceRelay(pair, item, bar) {
   }
   for (const data of pair) for (const m of Object.values(data.mix)) m.db = clamp(m.db, -60, 6);
 }
+// L'arrangement du relais reste dans la partition. Jamais de rappel MIDI,
+// de correction permanente du gain ni de filtre caché sur une voix du DJ.
+const phraseRelay = (() => {
+  const styles = new Set(['peakTek', 'hypnotic', 'acidTek', 'roDub']);
+  const name = side => (side ? 'B' : 'A');
+  // Relative motion only. Never retain the outgoing score, sample or MIDI
+  // events in a remote request or in the DJ's long-term memory.
+  const contours = new WeakMap();
+  function remember(entry, notes, cut, c) {
+    if (c >= entry.start + entry.span / 2) return;
+    const lines = new Map();
+    for (const g of notes) {
+      if (
+        cut.has(g) ||
+        g.notes.length !== 1 ||
+        g.db < -12 ||
+        g.low ||
+        g.kick ||
+        FAMILY(g.v.kind) !== 'melodie' ||
+        g.bar + c >= entry.start + entry.span / 2
+      )
+        continue;
+      if (!lines.has(g.v)) lines.set(g.v, []);
+      lines.get(g.v).push(g);
+    }
+    let best;
+    for (const [v, events] of lines) {
+      const tail = events.slice(-4);
+      if (tail.length < 3 || tail.at(-1).bar - tail[0].bar > 3) continue;
+      const steps = tail.slice(1).map((g, i) => g.notes[0] - tail[i].notes[0]);
+      if (!steps.some(Boolean) || steps.some(n => Math.abs(n) > 12)) continue;
+      const rank = (v.theme ? 20 : 0) + tail.at(-1).bar + steps.length;
+      if (!best || rank > best.rank) best = { steps, rank };
+    }
+    if (best) contours.set(entry, best.steps);
+  }
+  function memoryFor(entry, bar) {
+    if (!entry || !$('voiceHandoff').checked) return;
+    const age = bar - entry.start - entry.span;
+    return age >= 0 && age < 8 ? contours.get(entry)?.slice() : undefined;
+  }
+  function before(run, c) {
+    if (!run?.active || !run.flow || run.hybrid || !$('voiceHandoff').checked || !styles.has(run.flow.style))
+      return;
+    const { item, blending, next } = locateSet(run, c);
+    if (!item || blending) return;
+    if (next && next.start - c <= 16) return { phase: 'exit', bars: next.start - c, span: next.span };
+    if (item.span && c - item.start - item.span < 8) return { phase: 'arrival', bars: 0, span: item.span };
+  }
+  function inspect(data, side, c, locked) {
+    const { P, mix } = data,
+      age = c - P.offset,
+      groups = [];
+    for (const v of P.v) {
+      const kick = v.kind === 'kick',
+        low = v.kind === 'bass';
+      if (!kick && !SY.includes(v.kind)) continue;
+      const bus = mix[v.name];
+      if (v.mute || !bus || bus.mute || bus.db <= -40 || !audible(v.name, P, mix)) continue;
+      const keep = locked.has(v.name) || bus.solo || v.loop != null;
+      for (let j = 0; j < 8; j++) {
+        const row = new Map();
+        for (const event of cyc(v, P, age + j)) {
+          if ((event.velocity ?? 1) <= 0 || (v.p.gain?.(age + j + event.b) ?? 1) <= 0.0001) continue;
+          // Snap back only positions that the binary mask can address. A
+          // shuffle or a few ms of lateness must not turn into a new note.
+          const position = (event.b - v.late + 1) % 1;
+          const x = Math.round(position * 16);
+          const straight = Math.abs(position * 16 - x) < 0.42;
+          const key = Math.min(15, x);
+          if (!row.has(key))
+            row.set(key, {
+              v,
+              side,
+              step: key,
+              bar: j,
+              age: age + j,
+              keep: keep || !straight,
+              kick,
+              low,
+              start: event.b,
+              end: event.b,
+              notes: [],
+              db: bus.db
+            });
+          const g = row.get(key);
+          g.end = Math.max(g.end, Math.min(1, event.b + event.d));
+          if (!kick) g.notes.push(midi(event.v, P, v, Math.round(v.p.oct?.(age + j + event.b) ?? 0)));
+        }
+        groups.push(...row.values());
+      }
+    }
+    return groups;
+  }
+  function conflict(a, b) {
+    const overlap = Math.min(a.end, b.end) - Math.max(a.start, b.start);
+    const aligned = Math.abs(a.start - b.start) < 0.026;
+    if (a.kick || b.kick) return a.kick && b.kick && aligned ? 'kick' : null;
+    if (a.low && b.low) return aligned || overlap > 0.04 ? 'bass' : null;
+    // A sustained half-step matters more than a short passing tone.
+    const close = a.notes.some(p => b.notes.some(q => [1, 11].includes(Math.abs(p - q) % 12)));
+    if (close && overlap > 0.048) return 'rub';
+    if (a.low || b.low) return null;
+    if (aligned && (a.v.kind === b.v.kind || a.notes.some(p => b.notes.includes(p)))) return 'double';
+    return null;
+  }
+  function arrange(pair, item, c, locks = [new Set(), new Set()]) {
+    const style = item.recipe?.style;
+    if (!styles.has(style) || item.disc || !item.span || !pair.every(x => x?.mix && x.P && x.code)) return;
+    const stats = { kick: 0, bass: 0, rub: 0, double: 0, answer: 0, protected: 0 },
+      cuts = [new Map(), new Map()];
+    const pos = c - item.start,
+      center = item.span / 2;
+    const notes = pair.map((d, i) => inspect(d, i, c, locks[i]));
+    const cut = new Set();
+    const omit = (g, reason) => {
+      if (cut.has(g)) return;
+      cut.add(g);
+      stats[reason]++;
+      const edits = cuts[g.side];
+      if (!edits.has(g.v.name)) edits.set(g.v.name, { v: g.v, skip: new Set() });
+      edits.get(g.v.name).skip.add((g.age % 8) * 16 + g.step);
+    };
+    // Treat a chord as a single gesture. Keep the first plan intact if both
+    // performers insist on the collision. Each pass covers one eight-bar score.
+    for (let j = 0; j < 8; j++) {
+      const t = pos + j - center;
+      const main = t >= 0 ? item.side : 1 - item.side;
+      const call =
+        style === 'hypnotic' && t >= -4 && t < 4 && j % 4 >= 2
+          ? 1 - main
+          : style === 'acidTek' && t === -1
+            ? item.side
+            : main;
+      const here = notes.flatMap(rows => rows.filter(g => g.bar === j));
+      const price = g =>
+        (g.keep ? 1000 : 0) +
+        (g.kick || g.low ? 200 : 0) +
+        (g.v.theme ? 16 : 0) +
+        (g.side === (g.kick || g.low ? main : call) ? 32 : 0) +
+        g.db;
+      here.sort((a, b) => price(b) - price(a) || a.start - b.start);
+      const kept = [[], []];
+      // Two busy voices in one register can obscure each other even on
+      // alternating sixteenths. Give the answering voice a whole bar.
+      const lead = here.filter(
+        g => !g.kick && !g.low && g.side === call && g.db > -15 && FAMILY(g.v.kind) === 'melodie'
+      );
+      const answering = new Set();
+      if (lead.length >= 3 && Math.abs(t) < Math.min(9, center + 1)) {
+        const middle = lead.reduce((a, g) => a + g.notes[0], 0) / lead.length;
+        const groups = new Map();
+        for (const g of here)
+          if (g.side !== call && !g.low && !g.kick && !g.keep && !g.v.theme && FAMILY(g.v.kind) === 'melodie') {
+            if (!groups.has(g.v)) groups.set(g.v, []);
+            groups.get(g.v).push(g);
+          }
+        for (const [v, events] of groups) {
+          if (events.length < 3 || events.length + lead.length < 9) continue;
+          const pitch = events.reduce((a, g) => a + g.notes[0], 0) / events.length;
+          if (Math.abs(pitch - middle) < 8 || lead.some(a => a.v.kind === v.kind)) answering.add(v);
+        }
+      }
+      for (const g of here) {
+        if (answering.has(g.v)) {
+          omit(g, 'answer');
+          continue;
+        }
+        let reason;
+        for (const prior of kept[1 - g.side]) {
+          reason = conflict(prior, g);
+          if (!reason) continue;
+          // Preserve the line carrying the tune when the secondary bass
+          // sits behind a closed low shelf.
+          if (reason === 'rub' && prior.low && prior.side !== main && !prior.keep) {
+            reason = null;
+            continue;
+          }
+          break;
+        }
+        if (reason && !g.keep) omit(g, reason);
+        else {
+          if (reason) stats.protected++;
+          kept[g.side].push(g);
+        }
+      }
+    }
+    const revised = pair.map((d, i) => render(d, cuts[i], c));
+    remember(item, notes[1 - item.side], cut, c);
+    const names = cuts.map(m => [...m.keys()]);
+    const focus = stats.rub
+      ? 'Accords espacés'
+      : stats.answer
+        ? 'Appel et réponse'
+        : stats.double
+          ? 'Réponse mélodique'
+          : stats.bass
+            ? 'Relais de basse'
+            : stats.kick
+              ? 'Relais du kick'
+              : 'Voix complémentaires';
+    const summary = { bar: c, incoming: item.side, center: item.start + center, focus, names, ...stats };
+    // Never publish half a revision if one deck failed to compile.
+    for (let i = 0; i < 2; i++) pair[i] = revised[i];
+    return summary;
+  }
+  function render(data, edits, c) {
+    if (!edits.size) return data;
+    const age = c - data.P.offset;
+    const rows = unfold(data.code).map(g => {
+      const edit = edits.get(keyOf(g.text));
+      if (!edit) return g.raw;
+      const { v, skip } = edit;
+      // The masks are combined, never stacked. Preserve the original gate,
+      // including a deliberately silent first bar or a response every other bar.
+      const bars = [];
+      for (let j = 0; j < 8; j++) {
+        const bar = age + j,
+          slot = bar % 8;
+        const gate = Array.from({ length: 16 }, (_, k) =>
+          skip.has(slot * 16 + k) || (v.mask && ['0', null].includes(held(v.mask, bar, k / 16))) ? '0' : '1'
+        );
+        bars[slot] = gate.every(x => x === gate[0]) ? gate[0] : '[' + gate.join(' ') + ']';
+      }
+      const mask = 'mask "' + compactPattern('<' + bars.join(' ') + '>') + '"';
+      const text = flatLine(g);
+      const changed = v.mask ? text.replace(/\bmask\s+"[^"]*"/, () => mask) : text + ' ' + mask;
+      return changed;
+    });
+    const code = rows.join('\n'),
+      P = compile(code);
+    if (P.bpm !== data.P.bpm || P.v.length !== data.P.v.length) throw Error('Partition du relais');
+    for (const key of Object.keys(data.P)) if (!(key in P)) P[key] = data.P[key];
+    P.offset = data.P.offset;
+    return { ...data, code, P };
+  }
+  function apply(run, item, out, c, pair) {
+    const f = run.flow;
+    if (!f || run.hybrid || !out || out.disc || !styles.has(f.style) || !$('voiceHandoff').checked) return;
+    const start = performance.now();
+    try {
+      const locks = pair.map((d, i) => {
+        const set = duo.relayHands(d?.agentEntry);
+        if (showRun === run && d?.agentEntry === onDeck(i)?.origin)
+          for (const h of modSurface.agreement.hands(i, onDeck(i))) set.add(h.name);
+        return set;
+      });
+      const result = arrange(pair, item, c, locks);
+      if (result) {
+        result.ms = +(performance.now() - start).toFixed(2);
+        f.relay = result;
+        const info = pair[item.side].P.liveInfo;
+        if (info) {
+          info.relay = result;
+          info.why =
+            result.focus + ' · ' + name(out.side) + ' → ' + name(item.side) + ' · grave m. ' + (result.center + 1);
+        }
+      }
+    } catch {
+      f.relay = { bar: c, fallback: true, focus: 'Arrangement initial' };
+    }
+  }
+  return { apply, arrange, before, conflict, inspect, memoryFor, supports: s => styles.has(s) };
+})();
+
 function planSetBar(run, c) {
   const pair = [null, null];
   if (c % 8) return run.flow ? duo.apply(run, c, pair) : pair;
@@ -37572,6 +37853,7 @@ function planSetBar(run, c) {
     balanceRelay(pair, item, c);
   }
   if (run.flow) duo.apply(run, c, pair);
+  if (run.flow && blending) phraseRelay.apply(run,item,out,c,pair);
   if (run === showRun && run.flow && !blending)
     pair[item.side] = writing.land(c, item.side, pair[item.side]);
   if (run.flow && run === showRun)
@@ -38336,6 +38618,9 @@ function followSet(run, bar, { item, next, out, blending }, end, held) {
       caption += ' · ' + ['Shakers', 'Peaux', 'Piano et grave', 'Réponse'][Math.floor(u * 4)];
     if (item.blend === 'dub') caption += ' · ' + ['Percussions', 'Échos', 'Basse', 'Retrait'][Math.floor(u * 4)];
     if (run.hybrid) caption = hybrid.shortName(item) + ' · ' + hybrid.phaseText(item, bar);
+    const relay = run.flow?.relay;
+    if (relay && relay.bar <= bar && bar < relay.bar+8 && relay.incoming===item.side)
+      caption += ' · ' + relay.focus + ' · grave m. ' + (relay.center+1);
     count(item.start + item.span, item.start);
   } else {
     track('liveFrom', item, section(item) + ' · mes. ' + (Math.floor(bar - item.start) + 1));
@@ -51001,7 +51286,9 @@ const liveLab = (() => {
   function cancelBoot() {
     bootJob?.abort();
     bootJob = null;
-    $('mixRetry').hidden = true;
+    clearTimeout(pulse);
+    misses = 0;
+    $('mixRetry').disabled = false;
     bootNote('');
   }
   function setStartup(mode, selection) {
@@ -51031,9 +51318,13 @@ const liveLab = (() => {
       : mode === 'cloud'
         ? chosen ? chosen.model + ' · appels facturables à chaque set continu'
           : 'Active Claude en continu une fois. Les prochains sets continus feront des appels facturables.'
-        : mode ? 'Le lanceur de ce PC démarrera les relais. La musique part immédiatement.' : '');
+        : mode ? 'Le lanceur local démarrera les relais. La musique part immédiatement.' : '');
   }
   function bindStartup() {
+    $('mixHelp').hidden = temporaryStudio;
+    const hosted = location.href.startsWith(publicStudio);
+    $('mixDownload').hidden = !hosted;
+    for (const link of document.querySelectorAll('.separateRelay')) link.hidden = !hosted;
     if (!canBoot) return;
     $('mixBoot').hidden = temporaryStudio;
     let saved;
@@ -51054,7 +51345,7 @@ const liveLab = (() => {
       describeStartup();
       if (playing && $('mixStart').value) mixStarted();
     };
-    $('mixRetry').onclick = () => mixStarted();
+    $('mixRetry').onclick = () => restoreRelays(true);
   }
   async function wakeRelays(signal) {
     const timeout = AbortSignal.timeout(32000);
@@ -51062,22 +51353,161 @@ const liveLab = (() => {
     if (data.launcher !== 1) throw Error('Lanceur incompatible');
     return data;
   }
-  async function mixStarted() {
+  // A heartbeat only verifies a session. It never asks a model to generate,
+  // replays a failed prompt, or replaces a pilot chosen by the DJ.
+  let pulse, misses = 0;
+  const launcherHelp = 'Lance node src/demarrage.cjs --repair depuis le dossier Tripudium et autorise le réseau local.';
+  const watchable = run => canBoot && !temporaryStudio && playing && !codeTakes.playing &&
+    $('mixStart').value && showRun === run && (!run || run.active);
+  function watch(run, delay = 30000) {
+    clearTimeout(pulse);
+    if (!watchable(run)) return;
+    pulse = setTimeout(() => {
+      if (!watchable(run)) return;
+      const f = run?.flow, mode = $('mixStart').value;
+      if (f && !f.pilot && !f.requests && !f.remote && !armed &&
+          (mode === 'local' || (chosen && mode !== 'ready'))) mixStarted(true);
+      else restoreRelays(false);
+    }, delay);
+  }
+  function checkLater(run, failed) {
+    misses = failed ? Math.min(6, misses + 1) : 0;
+    watch(run, failed ? Math.min(90000, 5000 * 2 ** (misses - 1)) : 30000);
+  }
+  async function linked(f, p, signal) {
+    const clock = AbortSignal.any([signal, AbortSignal.timeout(4500)]);
+    try {
+      if (byPlan(p)) await postSubscription('linked', p.session, {}, clock);
+      else if (p.kind === 'cloud') await modelDesk.call('linked', {}, f.session, clock, f.bridge);
+      else await localPost('linked', p.session, {}, clock);
+      return true;
+    } catch (e) {
+      if (e.status === 403) return false;
+      if (e.status === 404) return !p.linkLost; // Earlier companions lack this check.
+      throw e;
+    }
+  }
+  async function renew(f, p, signal) {
+    const currentRun = () => !signal.aborted && active()?.flow === f && f.pilot === p && active().active;
+    const clock = AbortSignal.any([signal, AbortSignal.timeout(29000)]);
+    if (byPlan(p)) {
+      if (!await resumeAccounts(clock) || clock.aborted || !currentRun()) return false;
+      const choices = subAccess.choices.find(a => a.client === p.client);
+      if (!choices?.models.some(m => m.id === p.model)) return false;
+      $('subAccount').value = p.client;
+      subModels();
+      $('subModel').value = p.model;
+      $('subMode').value = p.mode;
+      p.session = subAccess.session;
+    } else if (p.kind === 'local') {
+      const data = await localPost('local-models', 'models', {}, clock);
+      if (!currentRun() || clock.aborted || !data.session || !data.models?.some(m => m.id === p.model)) return false;
+      localSession = { session: data.session, hints: data.hints === true };
+      Object.assign(p, localSession);
+    } else {
+      const data = await (await modelDesk.call('models', {}, 'models', clock, f.bridge)).json();
+      if (!currentRun() || clock.aborted || !data.session || !data.models?.some(m => m.id === f.model)) return false;
+      f.session = data.session;
+      f.connected = Date.now();
+      if (cloud?.bridge === f.bridge) Object.assign(cloud, { session: f.session, connected: f.connected });
+    }
+    return true;
+  }
+  async function restoreRelays(manual) {
+    if (!canBoot || temporaryStudio || $('mixRetry').disabled) return;
+    const run = showRun, f = run?.flow, p = run?.active && f?.pilot;
+    if (manual && !p && watchable(run)) return mixStarted();
+    if (!manual && (p?.job || f?.remote || pairing || discovering || connecting)) return watch(run, 10000);
+    clearTimeout(pulse);
+    bootJob?.abort();
+    const job = bootJob = new AbortController(), { signal } = job;
+    const valid = () => !signal.aborted && bootJob === job && showRun === run &&
+      (p ? current(run, p) : !run?.active || !f?.pilot) && (manual || watchable(run));
+    $('mixRetry').disabled = true;
+    if (manual) bootNote('Vérification des relais…');
+    let failed = false, woke = false;
+    const wake = async () => {
+      woke = true;
+      try { return await wakeRelays(signal); }
+      catch { return null; }
+    };
+    try {
+      // Standby checks only connected sessions. Avoid running a legacy
+      // startup script for an optional, unconfigured provider on every tick.
+      if (!manual && !p && $('mixStart').value === 'ready' && (localSession || subAccess)) {
+        const sessions = [];
+        if (localSession) sessions.push({ kind: 'local', session: localSession.session });
+        if (subAccess) sessions.push({ kind: 'sub', session: subAccess.session });
+        const healthy = await Promise.all(sessions.map(s => linked(f, s, signal).catch(() => false)));
+        if (valid() && !healthy.every(Boolean)) return mixStarted(true);
+        return;
+      }
+      const state = manual || !p ? await wake() : null;
+      if (!valid()) return;
+      if (!p) {
+        const names = [state?.ollama && 'Ollama', state?.subscriptions && 'Abonnements', state?.api && 'Claude API'].filter(Boolean);
+        failed = !names.length;
+        if (manual || failed || misses) bootNote(failed ? launcherHelp : 'Relais ouverts · ' + names.join(' · '));
+        return;
+      }
+      let ok;
+      try { ok = await linked(f, p, signal); }
+      catch (e) {
+        if (manual || !valid()) throw e;
+        bootNote('Relais interrompu · le mix continue pendant la reconnexion…');
+        await wake();
+        if (!valid()) return;
+        ok = await linked(f, p, signal);
+      }
+      if (!valid()) return;
+      if (!ok) {
+        if (p.job || f.remote || pairing || connecting || discovering) {
+          failed = true;
+          bootNote('Relais ouvert · vérification après la demande en cours.');
+          return;
+        }
+        if (!await renew(f, p, signal)) {
+          failed = true;
+          if (valid()) bootNote(byPlan(p) ? 'Autorise à nouveau ton abonnement dans Abonnements.' :
+            'Modèle indisponible · vérifie le modèle choisi dans Agent.');
+          return;
+        }
+      }
+      if (!valid()) return;
+      const restored = p.linkLost;
+      if (restored) {
+        p.linkLost = false;
+        p.error = '';
+        p.misses = p.retry = 0;
+        f.revision++;
+        render(true);
+      }
+      if (restored || woke || !ok || misses) bootNote('Relais connecté · ' + p.model + (p.error ? ' · ' + p.error : ''));
+    } catch {
+      failed = true;
+      if (valid()) bootNote(byPlan(p) && subAccess == null ? 'Reconnecte le client dans Abonnements. ' + launcherHelp : launcherHelp);
+    } finally {
+      if (bootJob === job) {
+        $('mixRetry').disabled = false;
+        if (valid()) checkLater(run, failed);
+      }
+    }
+  }
+  async function mixStarted(again = false) {
     const run = showRun, mode = $('mixStart').value;
     if (!playing || !canBoot || !mode || temporaryStudio || codeTakes.playing || (run && !run.active)) return;
+    const previous = misses;
     cancelBoot();
+    if (again) misses = previous;
     const job = bootJob = new AbortController();
+    $('mixRetry').disabled = true;
     const { signal } = job;
     const valid = () => !signal.aborted && playing && showRun === run && (!run || run.active);
     const free = () => valid() && run?.flow && !run.flow.pilot && !run.flow.requests && !run.flow.remote && !armed;
     const target = chosen;
     const ready = [];
-    const report = (message, retry = false) => {
-      if (!valid()) return;
-      bootNote(message);
-      $('mixRetry').hidden = !retry;
-    };
-    report('Démarrage des relais sur ce PC…');
+    const report = message => { if (valid()) bootNote(message); };
+    report('Démarrage des relais sur cet ordinateur…');
     try {
       const result = await wakeRelays(signal);
       if (!valid()) return;
@@ -51136,8 +51566,10 @@ const liveLab = (() => {
       const action = mode === 'sub' ? 'Autorise et active ton abonnement.' :
         mode === 'cloud' ? 'Vérifie le pont et active Claude en continu.' :
         ready.includes('Ollama') ? 'Sélectionne un modèle local disponible.' : 'Ouvre le lanceur et vérifie Ollama et l’accès au réseau local.';
-      report('Mix autonome · ' + action, true);
-    } else report(ready.length ? summary : 'Ouvre le lanceur et autorise le réseau local.', !ready.length);
+      report('Mix autonome · ' + action);
+    } else report(ready.length ? summary : launcherHelp);
+    $('mixRetry').disabled = false;
+    checkLater(run, !ready.length || (free() && mode !== 'ready'));
     cloudButtons();
   }
   async function listLocal(signal) {
@@ -51229,12 +51661,16 @@ const liveLab = (() => {
       heard: '',
       needTheme: config.kind === 'cloud' || (byPlan(config) && config.mode === 'themes')
     });
+    watch(run);
     queueMicrotask(() => conduct(run, p));
     return p;
   }
   const current = (run, p) => run === active() && run.active && run.flow.pilot === p;
   function retry(p, e) {
     p.misses++;
+    // A refusal, bad score, busy client or exhausted quota is not an outage.
+    p.linkLost = e.status === 403 || e instanceof TypeError || e.name === 'TimeoutError';
+    if (p.linkLost && active()?.flow.pilot === p) watch(active(), 5000);
     if (byPlan(p)) {
       p.error = e.status === 403 || e.status === 409 ? 'Reconnecte ton abonnement.'
         : e.status === 429 ? 'Limite de l’abonnement atteinte.'
@@ -51270,6 +51706,8 @@ const liveLab = (() => {
       'Adapte cet exemple. move parmi drums, bass, chords, hook, memory, rest, keep. brief parmi deep (espace), story (récit), peak (pression). ' +
       (music.hint ? 'Suis dans l’ordre les indications musicales du DJ dans hint. Elles priment sur intent et la variété. Maintiens le format et respecte les refus et les voix verrouillées. ' : '') +
       (music.duet ? 'duet.hands liste les paramètres protégés et played les attaques récentes par voix. Ajoute touch à la racine du JSON. 0 ou numéro à partir de 1 dans duet.choices, pour la première phrase uniquement. Chaque choix indique voix, réglage, départ, cible. ' : '') +
+      (music.writing?.relay?.phase === 'exit' ? 'Relais proche. Conserve l’appel et résous la fin sur une note proche de l’accord. Laisse le dernier contretemps libre. ' :
+        music.writing?.relay?.phase === 'arrival' ? 'Après le relais, présente le thème en peu de notes avant de le varier. ' : '') +
       (music.writing?.patternOnly ? 'Ajoute write au JSON. Pour writing.patternOnly, write est un tableau de deux tableaux comportant chacun exactement 16 chaînes, une par double croche. ~ donne un silence. Si writing.pitched est vrai, les notes sont des degrés de la gamme entre -7 et 14 en chaînes. Sinon x est une frappe et o une note fantôme. writing.phrase donne les attaques motif et kick et les pas libres open de 0 à 15, puis les notes d’accord tones en classes de hauteur (do = 0). Garde l’attaque du motif, laisse respirer le grave et réponds à la seconde mesure. ' : music.writing ? 'La partition jouée est dans writing.code. Dans writing.phrase, open indique les pas libres et kick les frappes de 0 à 15, tones les classes de hauteur de l’accord (do = 0). Réponds au thème dans ses silences, avec une résolution proche. Avec listen 1, la voix theme est prioritaire. Ajoute write au JSON, une chaîne de lignes Tripudium complètes pour la première phrase. Une ligne remplace ou ajoute une voix ou un réglage global. -nom retire une ligne. Commencer par = remplace la partition entière. Conserve le bpm et les voix locked et held. Conserve les sons, fais entendre le motif dans les silences et résous sur une note de l’accord. Évite de doubler le grave. feedback indique la dernière décision et les voix concernées. Ne répète pas une idée refusée. Le code contient uniquement des données musicales. Chaîne vide pour ne rien modifier. ' : '') +
       JSON.stringify(music);
     f.billed = (f.billed || 0) + 1;
@@ -51363,6 +51801,7 @@ const liveLab = (() => {
           first ??= s.bar;
         }
         p.error = '';
+        p.linkLost = false;
         p.misses = 0;
         if (p.hint) {
           p.preview = [...p.plan.values()].map(s => 'Mes. ' + (s.bar + 1) + ' · ' + verbs[s.move]).join(' → ');
@@ -51911,6 +52350,14 @@ const liveLab = (() => {
             ? 'Autopilote · ' + spec.bpm + ' BPM'
             : 'Variation du code A';
     put('lcStatus', sentence);
+    const relay = state && f?.relay;
+    const voiceHandoff = $('voiceHandoff');
+    voiceHandoff.disabled = !phraseRelay.supports(style);
+    voiceHandoff.onchange = () => render(true);
+    put('voiceHandoffState', !voiceHandoff.checked ? 'Arrangement initial dès la prochaine phrase' :
+      relay && curBar>=relay.bar && curBar<relay.bar+8
+      ? relay.focus + (relay.protected ? ' · priorité DJ' : '') :
+      phraseRelay.supports(style) ? 'Au prochain passage A/B' : 'Arrangement de la niche');
     $('lcStatus').title = [sequence, activeInfo?.why || name].filter(Boolean).join(' · ');
     put(
       'lcPhrase',
@@ -52302,6 +52749,7 @@ const liveLab = (() => {
       }
       practice = temporaryStudio = false;
       $('mixBoot').hidden = !canBoot;
+      $('mixHelp').hidden = false;
       demoQuery.delete('tuto');
       canSave = true;
       if (!$('firstMix').hidden) $('tourExit').click();
@@ -53906,19 +54354,45 @@ const musicalReply = (() => {
     return { rub, span, unison, high, count: events.length, played: played.join(' ') };
   }
   // A fresh graph keeps the listen cache and the playing deck completely separate.
-  function candidates(P, v, { style, age = 0, seed = 0, take = 0, input = null } = {}) {
+  // Only the answer may borrow an interval. Keep the two opening notes,
+  // articulation and rests, then find a nearby note in the new harmony.
+  function recall(row, ctx, contour) {
+    const on = hits(row);
+    if (on.length < 3 || on.some(k => row[k].notes.length !== 1 || !/^-?\d+$/.test(row[k].notes[0]))) return false;
+    let changed = false;
+    for (let i = Math.max(2, on.length - contour.length); i < on.length; i++) {
+      const k = on[i],
+        cell = row[k],
+        previous = +row[on[i - 1]].notes[0];
+      const interval = contour[contour.length - on.length + i];
+      const destination = ladder(ctx.P.scale, previous) + interval;
+      const degree = steps.reduce((a, b) =>
+        Math.abs(ladder(ctx.P.scale, a) - destination) <= Math.abs(ladder(ctx.P.scale, b) - destination) ? a : b
+      );
+      const next = voiceLead(ctx, k, degree, previous, i === on.length - 1);
+      if (cell.notes[0] === next) continue;
+      row[k] = { ...cell, notes: [next] };
+      changed = true;
+    }
+    return changed;
+  }
+  function candidates(P, v, { style, age = 0, seed = 0, take = 0, input = null, relay, contour } = {}) {
     if (!v || v.mute || v.loop || input?.every(row => row.every(t => t === '~'))) return [];
     const bars = phrase(v);
     if (!bars) return [];
     const sections = [];
-    for (let offset = 0; offset < bars.length && sections.length < 2; offset++) {
-      const c = age + offset,
+    const leaving = relay?.phase === 'exit',
+      arriving = relay?.phase === 'arrival';
+    const length = leaving ? Math.min(relay.bars, bars.length) : bars.length;
+    for (let offset = 0; offset < length && sections.length < 2; offset++) {
+      const c = age + (leaving ? length - 1 - offset : offset),
         source = grid(v, c);
       if (!source || !hits(source).length || !active(P, v, c).length) continue;
       const ear = listen(P, v, c);
       sections.push({ P, v, c, source, style, ear, base: measure(P, v, c, ear) });
     }
     if (!sections.length) return [];
+    if (leaving) sections.reverse();
     const random = [v.raw, style]
       .join('')
       .split('')
@@ -53928,8 +54402,25 @@ const musicalReply = (() => {
       const rolls = seeded(stir(random, j)),
         edited = bars.slice(),
         diffs = [];
+      let recalled = false;
       for (const [b, context] of sections.entries()) {
         const row = change({ ...context, roll: rolls }, input?.[b], j + b);
+        if (
+          arriving &&
+          contour?.length &&
+          j >= 4 &&
+          b === sections.length - 1 &&
+          FAMILY(v.kind) === 'melodie' &&
+          !v.follow
+        )
+          recalled = recall(row, context, contour);
+        // A pickup should not spill into the next theme. Stay close to the
+        // original finishing degree and leave a rest after the last answer.
+        if (leaving && b === sections.length - 1 && SY.includes(v.kind) && v.kind !== 'bass') {
+          const head = hits(context.source).slice(0, 2);
+          for (const k of hits(row))
+            if (k >= 14 && row[k] !== context.source[k] && !head.includes(k)) row[k] = null;
+        }
         edited[context.c % bars.length] = print(row);
         diffs.push(input ? row.filter((cell, k) => (cell?.notes[0] ?? '~') !== input[b][k]).length : 0);
       }
@@ -53949,6 +54440,24 @@ const musicalReply = (() => {
           risk = true;
           break;
         }
+        if (leaving || arriving) {
+          const heard = active(trial, voice, c);
+          const last = heard.at(-1);
+          if (leaving) {
+            penalty += Math.max(0, a.count - base.count) * 2.25;
+            if (v.kind !== 'kick' && v.kind !== 'bass') penalty += Math.max(0, last.b + last.d - 0.75) * 6;
+          }
+          if (arriving && c === sections[0].c) penalty += Math.max(0, a.count - base.count) * 1.2;
+          if (SY.includes(v.kind)) {
+            const chord = chordAt(P, c, last.b);
+            const pcs = chord
+              ? chord.iv.map(n => (n + chord.root + 12) % 12)
+              : [0, 2, 4].map(n => (P.root + ladder(P.scale, n)) % 12);
+            const end = tone(trial, voice, c, last);
+            if (!pcs.includes(end % 12)) penalty += leaving ? 3.4 : 1.7;
+            if (arriving) penalty += Math.max(0, Math.abs(end - tone(trial, voice, c, heard[0])) - 7) * 0.5;
+          }
+        }
         if (a.played !== base.played) changed++;
         if (a.played === first && v.kind !== 'kick') penalty += 5;
         if (a.played === base.played) penalty += 1;
@@ -53958,12 +54467,19 @@ const musicalReply = (() => {
         penalty += Math.abs(a.count - base.count) * 0.38 + a.rub * 18;
       }
       if (risk || !changed || (input && DR.includes(v.kind) && notes > before + sections.length)) continue;
+      if (recalled) penalty -= 1.9;
       const adjusted = diffs.some(Boolean);
       penalty += diffs.reduce((a, b) => a + b, 0) * 0.45;
       const summary = [
         style === 'acidTek' && v.kind !== 'acid' ? 'Dalston · relance syncopée' : profile(style)[0],
         v.name,
+        ...(leaving
+          ? ['sortie dans ' + relay.bars + ' mes.']
+          : arriving
+            ? ['première réponse après le relais']
+            : []),
         before + ' → ' + notes + ' attaques sur ' + sections.length + ' mes.',
+        ...(recalled ? ['contour du titre précédent'] : []),
         ...(input ? [adjusted ? 'grille du modèle adaptée' : 'grille du modèle conservée'] : [])
       ].join(' · ');
       pool.set(pattern, { pattern, penalty, summary, adjusted, changed, notes, before });
@@ -53999,10 +54515,17 @@ const musicalReply = (() => {
     return issues;
   }
   // Only numbers derived from the active deck. No sample IDs, text or refusal notes.
-  function phraseMap(P, name, first) {
+  function phraseMap(P, name, first, relay) {
     const v = P.v.find(x => x.name === name);
     const positions = events => [...new Set(events.map(e => tick(e.b)))].sort((a, b) => a - b);
-    return [first, first + 1].map(c => {
+    let range = [first, first + 1];
+    if (v && relay?.phase === 'exit') {
+      const n = Math.min(relay.bars, phrase(v)?.length || 2);
+      const sounding = Array.from({ length: n }, (_, k) => first + k).filter(c => active(P, v, c).length);
+      if (sounding.length >= 2) range = sounding.slice(-2);
+      else if (sounding.length) range = [sounding[0], sounding[0] + 1];
+    }
+    return range.map(c => {
       const ear = listen(P, v, c);
       const chord = chordAt(P, c, 0);
       const tones = (
@@ -54229,6 +54752,9 @@ const writing = (() => {
       protected: duo.writingPins(i),
       held: agreement.hands(i, d),
       pending: waiting[i] ? view(waiting[i]) : null,
+      handoff: phraseRelay.before(showRun, nextBar) ?? null,
+      relay: isDirecting() && showRun?.flow?.relay && curBar >= showRun.flow.relay.bar && curBar < showRun.flow.relay.bar+8
+        ? showRun.flow.relay : null,
       last: last[i],
       meters: levels(i),
       recent: agreement.recent(i, d).slice(-24)
@@ -54685,11 +55211,13 @@ const writing = (() => {
     const id = identity(i);
     if (focus[i] && (!d.P.v.some(v => v.name === focus[i] && !v.mute) || duo.writingPins(i).includes(focus[i])))
       return;
+    const relay = phraseRelay.before(run,slot.bar);
     const input = {
       deck: labels[i],
       code,
       locked: duo.writingPins(i),
-      phrase: musicalReply.phraseMap(d.P,focus[i],Math.max(0,slot.bar-item.start)),
+      phrase: musicalReply.phraseMap(d.P,focus[i],Math.max(0,slot.bar-item.start),relay),
+      relay,
       ...(focus[i]
         ? { patternOnly: focus[i], pitched: SY.includes(d.P.v.find(v => v.name === focus[i]).kind) }
         : {}),
@@ -54776,6 +55304,8 @@ const writing = (() => {
       style,
       age,
       seed: e?.recipe.seed ?? d.P.seed,
+      relay: e && showRun?.entries.includes(e) ? phraseRelay.before(showRun,at) : undefined,
+      contour: phraseRelay.memoryFor(e,at),
       input
     });
     const pool = ideas.filter((x) => {

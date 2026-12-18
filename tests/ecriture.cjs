@@ -298,6 +298,11 @@ const { music, output } = require('../src/abonnements.cjs');
     assert.ok(!offer.writing.code.includes('//'));
     assert.equal(offer.writing.phrase.length, 2);
     const phrase = offer.writing.phrase;
+    const relay = {phase:'exit',bars:8,span:32};
+    const handoff = extra => music({...offer,writing:{...offer.writing,relay:{...relay,...extra}}},false);
+    assert.deepEqual(handoff({}).data.writing.relay,relay);
+    for (const field of [{comment:'private'},{span:48},{bars:-1},{phase:'arrival'},{phase:'both'}])
+      assert.throws(()=>handoff(field));
     for (const extra of [{note:'PRIVATE'}, {tones:[12]}, {open:[16]}, {kick:['0']}, {motif:Array(17).fill(1)}]) {
       const invalid = [{...phrase[0], ...extra}, phrase[1]];
       assert.throws(() => music({...offer, writing:{...offer.writing, phrase:invalid}}, false));
