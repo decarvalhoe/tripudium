@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tripudium · Tempo et hauteur indépendants</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#10141c;color:#e9edf5}
+body{max-width:760px;margin:6vh auto;padding:24px;line-height:1.55}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.15;margin:.5em 0}
+.eyebrow{color:#96ead0;letter-spacing:.15em;text-transform:uppercase;font-size:.78rem}
+section{background:#192130;border:1px solid #354052;border-radius:16px;padding:22px;margin:20px 0}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+button,.file{font:inherit;color:inherit;background:#29374c;border:1px solid #536882;border-radius:9px;padding:10px 16px;cursor:pointer}
+button:disabled{opacity:.45;cursor:wait}#play{background:#74e1c4;color:#082920;border:0;font-weight:650}
+input[type=file]{max-width:100%}label{display:block;margin:15px 0 5px}input[type=range]{width:100%;accent-color:#74e1c4}
+output{float:right;font-variant-numeric:tabular-nums}.small{font-size:.88rem;color:#b7c4d7}
+#status{min-height:3em;color:#a9ecd9}a{color:#9ce6ff}.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.metric{background:#101722;border-radius:10px;padding:14px}.metric strong{display:block;font-size:1.3rem}
+</style>
+<p class="eyebrow">Tripudium · Laboratoire open source</p>
+<h1>Changer le tempo.<br>Garder la note.</h1>
+<p>Écoute un fichier de ton ordinateur à une autre vitesse, puis transpose-le séparément. La sinusoïde de référence permet d'entendre directement la différence.</p>
+<section>
+<div class="row"><button id="sine">Sinusoïde · 440 Hz</button><label class="file">Fichier local <input id="file" type="file" accept="audio/*"></label></div>
+<p id="source" class="small">Source de départ : sinusoïde de 8 secondes. Volume modéré.</p>
+<label for="rate">Vitesse <output id="rateValue">1,00 ×</output></label>
+<input id="rate" type="range" min="0.5" max="2" step="0.01" value="1">
+<label for="pitch">Transposition <output id="pitchValue">0 demi-ton</output></label>
+<input id="pitch" type="range" min="-12" max="12" step="1" value="0">
+<label for="volume">Volume <output id="volumeValue">35 %</output></label>
+<input id="volume" type="range" min="0" max="0.8" step="0.01" value="0.35">
+<div class="row"><button id="play">Lire depuis le début</button><button id="stop" disabled>Arrêter</button></div>
+<p id="status" role="status" aria-live="polite">Prêt. Clique sur Lire pour autoriser le son.</p>
+<div class="metrics"><div class="metric"><span class="small">Position dans la source</span><strong id="position">0,0 s</strong></div><div class="metric"><span class="small">Anticipation du moteur</span><strong id="latency">—</strong></div></div>
+</section>
+<p class="small">Le fichier reste dans ce navigateur. Le moteur Signalsmith Stretch est inclus localement. Ce laboratoire prépare une possible adaptation aux platines de Tripudium ; il est indépendant du studio principal. La qualité sur musique et le comportement d'un long set restent à écouter et à mesurer.</p>
+<p class="small"><a href="./README.md">Notes d'intégration et provenance</a> · <a href="./LICENSE.txt">Licence MIT</a></p>
+<script type="module">
+import SignalsmithStretch from './SignalsmithStretch.mjs';
+const $=id=>document.getElementById(id);
+let context, node, gain, buffer, latency=0, playing=false, pending=false;
+let scheduledStart=Infinity, sourcePosition=0, positionReady=false, transportVersion=0;
+const fmt=(n,d=1)=>n.toLocaleString('fr-CH',{minimumFractionDigits:d,maximumFractionDigits:d});
+function sineBuffer(ctx){
+ const b=ctx.createBuffer(2,ctx.sampleRate*8,ctx.sampleRate);
+ for(let c=0;c<2;c++){const a=b.getChannelData(c);for(let i=0;i<a.length;i++)a[i]=.12*Math.sin(2*Math.PI*440*i/ctx.sampleRate);}
+ return b;
+}
+async function prepare(){
+ if(!context){
+  context=new AudioContext({sampleRate:48000});
+  gain=context.createGain(); gain.gain.value=Number($('volume').value); gain.connect(context.destination);
+ }
+ await context.resume();
+ if(!node){
+  node=await SignalsmithStretch(context,{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[2]});
+  node.connect(gain); latency=await node.latency(); $('latency').textContent=fmt(latency*1000,0)+' ms';
+  await node.setUpdateInterval(.1,position=>{
+   // A restart first stops the previous segment. Ignore its final position and
+   // wait for a fresh report after the new scheduled start, not node.inputTime.
+   if(!playing||context.currentTime<scheduledStart||!Number.isFinite(position))return;
+   sourcePosition=position;positionReady=true;
+  });
+ }
+ if(!buffer) await load(sineBuffer(context),'Sinusoïde · 440 Hz · 8 s');
+}
+async function stopPlayback(message=null){
+ const version=++transportVersion;
+ playing=false;scheduledStart=Infinity;positionReady=false;$('stop').disabled=true;
+ if(node)await node.stop();
+ if(message&&version===transportVersion)$('status').textContent=message;
+}
+function stopError(error){$('status').textContent='Impossible d’arrêter le son : '+error.message;}
+async function load(next,label){
+ await stopPlayback();
+ await node.dropBuffers();
+ const channels=[new Float32Array(next.getChannelData(0)),new Float32Array(next.getChannelData(Math.min(1,next.numberOfChannels-1)))];
+ await node.addBuffers(channels); buffer=next;sourcePosition=0;
+ $('source').textContent=label+' · '+fmt(next.duration)+' s'; $('position').textContent='0,0 s';
+ $('stop').disabled=true;
+}
+async function run(action){
+ if(pending)return;
+ pending=true;$('play').disabled=true;$('file').disabled=true;$('sine').disabled=true;
+ try{await prepare();await action();}catch(e){$('status').textContent='Impossible de lancer le son : '+e.message;}
+ finally{pending=false;$('play').disabled=false;$('file').disabled=false;$('sine').disabled=false;}
+}
+$('sine').onclick=()=>run(async()=>{await load(sineBuffer(context),'Sinusoïde · 440 Hz');$('status').textContent='Sinusoïde chargée. Clique sur Lire.';});
+$('file').onchange=()=>{const file=$('file').files[0];if(file)run(async()=>{await load(await context.decodeAudioData(await file.arrayBuffer()),file.name);$('status').textContent='Fichier chargé. Clique sur Lire.';});};
+$('play').onclick=()=>run(async()=>{
+ // The acknowledgement also drains the old segment's position messages before
+ // the new schedule is accepted. Reuse the same node and its loaded buffers.
+ await stopPlayback();
+ const version=++transportVersion;
+ const when=context.currentTime+latency+.05;
+ scheduledStart=when;sourcePosition=0;positionReady=false;$('position').textContent='0,0 s';
+ await node.schedule({output:when,input:0,active:true,rate:Number($('rate').value),semitones:Number($('pitch').value),loopStart:0,loopEnd:0});
+ if(version!==transportVersion)return;
+ playing=true;$('stop').disabled=false;$('status').textContent='Lecture. Vitesse et transposition se règlent séparément.';
+});
+$('stop').onclick=()=>stopPlayback('Lecture arrêtée.').catch(stopError);
+function controls(){
+ $('rateValue').textContent=fmt(Number($('rate').value),2)+' ×';
+ const pitch=Number($('pitch').value);
+ $('pitchValue').textContent=(pitch>0?'+':'')+pitch+' demi-ton'+(Math.abs(pitch)>1?'s':'');
+ $('volumeValue').textContent=fmt(Number($('volume').value)*100,0)+' %';
+ if(gain)gain.gain.setTargetAtTime(Number($('volume').value),context.currentTime,.015);
+}
+for(const key of ['rate','pitch'])$(key).oninput=async()=>{
+ controls();
+ if(playing&&node)await node.schedule({output:context.currentTime+latency+.05,rate:Number($('rate').value),semitones:Number($('pitch').value)});
+};
+$('volume').oninput=controls;
+setInterval(()=>{
+ if(node&&playing&&positionReady&&context.currentTime>=scheduledStart){
+  $('position').textContent=fmt(Math.min(buffer.duration,Math.max(0,sourcePosition)))+' s';
+  if(sourcePosition>=buffer.duration+.3)stopPlayback('Fin de la source.').catch(stopError);
+ }
+},100);
+window.addEventListener('pagehide',()=>{context?.close();});
+</script>
+</html>
