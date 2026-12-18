@@ -6,7 +6,7 @@ const host = '127.0.0.1',
   port = 17854;
 const origins = new Set([
   'https://decarvalhoe.github.io',
-  ...[17848, 17849, 17850, 17851, 17852, 17853].map((p) => 'http://127.0.0.1:' + p)
+  ...[17848, 17849, 17850, 17851, 17852, 17853, 17856].map((p) => 'http://127.0.0.1:' + p)
 ]);
 const moves = ['drums', 'bass', 'chords', 'hook', 'memory', 'rest', 'keep'];
 const briefs = ['deep', 'story', 'peak'];

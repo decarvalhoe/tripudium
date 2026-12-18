@@ -112,12 +112,12 @@ function serve({ filename, workspace, root, indexPath, port = 17848, live = fals
         return;
       }
       const local = source === origin,
-        external = source === site;
+        external = source === site || source === 'http://127.0.0.1:17856';
       const music = req.url === '/collection' || req.url === '/record';
       if ((!local && !external) || (music && !local)) throw error(403);
       if (!music && !['/models', '/score'].includes(req.url)) throw error(404);
       if (external) {
-        res.setHeader('Access-Control-Allow-Origin', site);
+        res.setHeader('Access-Control-Allow-Origin', source);
         res.setHeader('Vary', 'Origin');
         res.setHeader('Access-Control-Allow-Headers', 'Content-Type,X-Tripudium');
         res.setHeader('Access-Control-Allow-Methods', 'POST');

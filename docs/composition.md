@@ -2,9 +2,15 @@
 
 Ce guide réunit les procédés relevés dans la documentation, les bibliothèques et les récits de musiciens autour de Strudel et TidalCycles, et leur équivalent dans Tripudium. Recherche du 13 décembre 2026.
 
+## Aller directement aux voix
+
+L’en-tête du code généré se replie jusqu’à la première voix. **Généraux** ou **F7** le rappelle. En haut de **Composition**, **Scène** ou **F2** consacre l’écran au code. **F4** alterne entre une et deux platines. **F6** masque la barre, les trois points la rétablissent. **Maj + Échap** arrête immédiatement le son dans Composition.
+
+Clique sur un numéro de voix ou son nom pour ouvrir les potentiomètres. **F3** les masque. Les étoiles réunissent plusieurs commandes A et B dans **Favoris**. Un clic droit sur le numéro ouvre les sons. Avec **Pad MIDI…**, apprends un raccourci vers une voix puis associe un potentiomètre en **CC suivi** pour jouer sans souris. Les gestes d’instrument restent temporaires. Consulte le [mode d’emploi détaillé et les critères de réception](plan-live.md).
+
 ## Jouer un set continu
 
-1. Dans **Composition → Code live**, ouvre **Scène**. [București · deep dub](https://decarvalhoe.github.io/tripudium/?live=roDub) ouvre directement cette vue à 124 BPM. La page reste silencieuse jusqu’à ton départ. Pour retrouver la sélection mémorisée, utilise [la scène sans niche imposée](https://decarvalhoe.github.io/tripudium/?live=1).
+1. Dans **Composition → Code live**, ouvre la vue agrandie avec **Agrandir**. [București · deep dub](https://decarvalhoe.github.io/tripudium/?live=roDub) ouvre directement cette vue à 124 BPM. La page reste silencieuse jusqu’à ton départ. Pour retrouver la sélection mémorisée, utilise [la scène sans niche imposée](https://decarvalhoe.github.io/tripudium/?live=1).
 2. Sélectionne la niche, la direction musicale et la durée d’un titre. Essaie **128 mesures** pour laisser respirer les réponses et les transitions. Sauvegarde les programmes que tu veux garder. Au départ à froid, les deux platines vont recevoir des créations. Pendant une lecture de code, le tempo courant est conservé s’il reste à moins de 9 % du tempo de la niche. Termine d’abord un brouillon ou un set hybride en cours.
 3. Clique sur **Autopilote**. Toutes les huit mesures, l’agent compare des versions des voix, mesure les attaques et les hauteurs, évite les répétitions récentes et écarte les versions trop chargées. Le thème peut revenir sur les accords d’un autre titre. Toutes les quatre créations, un nouveau motif prend le relais. Les deux platines suivent les transitions prévues pour le style. Les titres continuent de se renouveler tant que le transport tourne.
 4. La ligne sous l’éditeur montre un extrait du code préparé avec la platine et la mesure d’entrée. La partition à droite suit les huit mesures du programme actif. Un trait de couleur repère une voix modifiée. Clique sur son nom pour atteindre le code. Désactive **Suivre** pour garder ta place. Sur petit écran, passe de **Code** à **Partition** pour voir les mêmes commandes.
@@ -65,6 +71,22 @@ La lecture suit toujours l’horloge du navigateur. Les opérations réseau n’
 
 **Revenir en autonome** arrête les nouvelles demandes en conservant le set. **M**, le bouton **Reprendre** ou la commande de reprise de la FLX4 rendent les platines au DJ. **Maj + M** repart en autonome. Un rechargement n’active jamais à lui seul une direction externe.
 
+#### Connexion au départ du mix sur Windows
+
+Sur un poste équipé du script local `Demarrer-Tripudium-Agents.cmd`, ouvre **Ouvrir-Tripudium.cmd** une fois après la connexion à Windows. Garde cette fenêtre ouverte. Elle ouvre le studio sur [ce PC](http://127.0.0.1:17856/?live=1#agents). Les réglages du navigateur sont distincts pour le studio local et GitHub Pages.
+
+Dans **Composition → Agent → Au départ du mix**, choisis le comportement de ce navigateur.
+
+- **Sans connexion automatique** laisse les relais tranquilles. C’est le réglage initial du site ordinaire.
+- **Connecter les agents uniquement** réveille les relais, cherche les modèles locaux et reconnecte un abonnement autorisé. Le mix reste autonome.
+- **Connecter et diriger avec Ollama** ajoute la direction locale au set continu. Le raccourci local propose ce choix la première fois. Pour changer de modèle, active-le dans **IA locale**.
+- **Reprendre mon abonnement** nécessite une première autorisation dans la fenêtre locale. Coche la reconnexion, puis active le client, le modèle et le type d’intervention voulus. Le mode **À la demande** attend ta consigne. Les modes continus consomment du quota.
+- **Reprendre Claude API** nécessite une première activation de Claude en continu. Les prochains sets continus peuvent être facturés. Une commande ponctuelle de 1, 4 ou 8 appels ne se répète pas.
+
+Le son démarre sans attendre les agents. En lecture manuelle ou hybride, la connexion laisse les platines au DJ. Seul le set continu confie la direction au modèle. **M** annule une prise de contrôle en attente et **Maj + M** reprend le set en autonome. **Revenir en autonome** désactive aussi la connexion aux prochains départs. En cas de panne, vérifie le lanceur puis clique sur **Réessayer**. Un lien de partage, le tutoriel temporaire et la relecture de code restent isolés.
+
+**Installation locale** pour un poste qui possède déjà le script de démarrage personnel et Node.js 22+. Place `outils/Ouvrir-Tripudium.cmd` à côté du script, mets `index.html` dans le dossier voisin `Tripudium-IA` et actualise `Tripudium-IA/src` avec les fichiers de `src`. Conserve la configuration du poste et son éventuel `relais.cjs` en local. Le lanceur sur `127.0.0.1:17856` ne reçoit ni arguments, ni chemins du navigateur. Il exécute uniquement le script local prédéfini avec `--check`. Fermer la fenêtre du lanceur laisse les relais en cours ouverts. Aucun démarrage à l’ouverture de Windows n’est installé.
+
 #### Agents par abonnement
 
 L’onglet **Abonnements** utilise les clients officiels déjà installés et connectés sur l’ordinateur qui lit le set. Chaque personne utilise son compte. Le site GitHub Pages ne fournit aucun accès au compte de la personne qui le partage.
@@ -84,9 +106,9 @@ Les modes continus n’imposent aucun plafond d’appels par set. Ils utilisent 
 
 **M**, **Revenir en autonome** ou l’arrêt du set interrompt les demandes. Une génération déjà transmise peut compter dans ton usage. Le moteur du navigateur poursuit le mix en cas de retard, d’erreur ou de quota atteint. Une erreur du relais suspend les nouvelles demandes automatiques jusqu’à une nouvelle consigne ou une réactivation. Tripudium ne se rabat jamais sur le pont Claude API. Pour changer de compte chez le fournisseur, déconnecte d’abord le relais dans le studio et utilise le client officiel.
 
-Le relais écoute sur `127.0.0.1:17855`. Il accepte une autorisation locale par onglet et vérifie le mode de connexion à chaque demande. Les sessions par clé API sont refusées. Il appelle [Codex en lecture seule](https://developers.openai.com/codex/noninteractive/) ou [Claude Code en mode non interactif](https://code.claude.com/docs/en/cli-reference), depuis un dossier temporaire. L’application transmet le contexte musical, les indications du DJ et, pour un thème, la grille et le motif. Elle ne lit pas les fichiers de connexion. Évite toute donnée privée dans ta consigne. La relecture d’une prise fonctionne sans client connecté.
+Le relais écoute sur `127.0.0.1:17855`. Il accepte une autorisation par onglet ou une reconnexion approuvée pour ce navigateur et vérifie le mode de connexion à chaque demande. Les sessions par clé API sont refusées. Il appelle [Codex en lecture seule](https://developers.openai.com/codex/noninteractive/) ou [Claude Code en mode non interactif](https://code.claude.com/docs/en/cli-reference), depuis un dossier temporaire. L’application transmet le contexte musical, les indications du DJ et, pour un thème, la grille et le motif. Elle ne lit pas les fichiers de connexion. Évite toute donnée privée dans ta consigne. La relecture d’une prise fonctionne sans client connecté.
 
-**Déconnecter** retire l’accès de cet onglet. Fermer le relais avec **Ctrl + C** retire tous les accès. Le relais se ferme après huit heures d’inactivité. Au rechargement du site, l’onglet repart en autonome.
+Une session du relais dure huit heures après la dernière demande. L’option de reconnexion de la fenêtre locale vaut 30 jours pour un navigateur par origine. Le navigateur garde une clé de signature non exportable dans IndexedDB. Le relais enregistre la clé publique dans `~/.tripudium/agents`. Chaque reconnexion signe un nouveau défi. **Déconnecter** révoque cet accès. Arrêter le relais ferme les sessions en cours et conserve les autorisations de reconnexion. Pour toutes les retirer hors ligne, ferme le relais puis supprime les fichiers d’autorisation dans ce dossier.
 
 #### Envoyer une consigne pendant le set
 
@@ -111,7 +133,7 @@ Le relais écoute uniquement sur `127.0.0.1:17854` et joint Ollama sur `127.0.0.
 Suis la [procédure du pont Claude](manuel.md#claude-dans-le-studio). Le pont par défaut utilise le port 17848 depuis GitHub Pages. Si un ancien lanceur Duo fonctionne sur le même PC, l’option **Pont Tripudium Duo · 17852** permet de le sélectionner.
 
 - **1, 4 ou 8 appels** réservent un nombre maximal de propositions de thème. Un appel au départ, puis au plus un à chaque entrée de titre tant qu’il reste des demandes.
-- **Continu · sans plafond** demande des plans de phrases et des thèmes pendant le set. **Activer Claude sans plafond · facturable** autorise les appels pour cette lecture. Le compteur inclut les tentatives, y compris celles dont la réponse a été écartée. Ce compteur ne mesure pas les dépenses. Chaque requête déjà envoyée peut être facturée, même si tu reprends la main.
+- **Continu · sans plafond** demande des plans de phrases et des thèmes pendant le set. **Activer Claude sans plafond · facturable** autorise les appels pour cette lecture et, si tu as choisi **Reprendre Claude API**, les prochains sets continus. Le compteur inclut les tentatives, y compris celles dont la réponse a été écartée. Ce compteur ne mesure pas les dépenses. Chaque requête déjà envoyée peut être facturée, même si tu reprends la main.
 - Le pont standard limite sa cadence à six générations par minute. Pour retirer ce plafond uniquement aux appels de direction continue, lance-le explicitement avec `node src/claude.cjs --live "/chemin/prive/cle-anthropic.txt"`. Le pont garde une seule requête en cours, la vérification d’origine et les [quotas de ton compte Anthropic](https://platform.claude.com/docs/en/api/rate-limits). Laisse ce pont ouvert uniquement pour la durée de ton utilisation.
 
 Le navigateur transmet la consigne de niche et, pour les thèmes, une partition synthétique du futur titre. Il valide la tonalité, le mode, le tempo et la durée, puis compile chaque phrase avant de l’intégrer. Un thème arrivé à moins de seize mesures du départ est écarté. Les modèles n’exécutent aucun code dans le studio et n’ont pas accès aux fichiers, à l’audio ou à la clé.
