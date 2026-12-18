@@ -7422,6 +7422,13 @@ body:has(#firstMix:not([hidden])) .tourTarget {
 #mrMotion label { gap:3px; font:11px var(--mono); color:#a2c1d7 }
 #mrMotion input { width:78px; margin:0 3px }
 #mrAmount { width:35px }
+#mrProfiles { padding:10px; background:#111920; border:1px solid #33414d; border-radius:6px; font-size:13px; }
+#mrProfiles summary { color:#bcdfed; cursor:pointer }
+#mrProfiles p { margin:8px 0; font-size:12px; line-height:1.5 }
+#mrProfiles #profilePreview { max-height:130px; overflow:auto; white-space:pre-wrap; color:#cef896; font:12px/1.55 var(--mono) }
+#mrProfiles [hidden] { display:none }
+#mrProfiles .actions { flex-wrap:wrap; gap:5px; }
+#mrProfiles .actions button { font-size:12px; padding-inline:8px }
 #mrRelease { color:#ffcf94 }
 #mrDials [data-returning] .mrMark { color:#7de4ce; font-size:15px }
 #mrReturn { color:#ffcf94; max-width:78px }
@@ -8664,6 +8671,16 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
   <label class="flxCheck"><input id="flxMode" type="checkbox" checked>Profil automatique DDJ-FLX4</label>
   <p id="flxStatus">Set live · BEAT SYNC rend la main, Shift + BEAT SYNC relance l’agent. HOT CUE + pad coupe la piste. Avec Shift, il l’isole. PAD FX1 + pad affecte les boutons à une piste. HOT CUE rétablit la platine. Les liens appris sont prioritaires.</p>
   <label>Entrée<select id="midiInput"><option value="">Tous les contrôleurs</option></select></label>
+  <details id="mrProfiles">
+   <summary>Profils de modulation · potentiomètres et pads</summary>
+   <p>Transfère les affectations du pupitre d’une entrée à une autre. Le fichier ne contient ni identifiant matériel ni données de jeu.</p>
+   <label>Contrôleur<select id="profilePort"></select></label>
+   <div class="actions"><button id="profileFind" disabled aria-pressed="false">Identifier</button><button id="profileOut" disabled>Exporter le profil</button><button id="profileIn" disabled>Importer…</button></div>
+   <input type="file" id="profileFile" accept=".json,application/json" hidden>
+   <p id="profileNote" role="status"></p>
+   <pre id="profilePreview" hidden></pre>
+   <div class="actions"><button id="profileCancel" hidden>Annuler</button><button class="go" id="profileApply" hidden>Appliquer à cette entrée</button></div>
+  </details>
   <label>Rechercher<input id="midiSearch" type="text" placeholder="Gain, CUE, B · Banque…"></label>
   <label>Action<select id="mapping"></select></label>
   <p id="midiInfo"></p>
@@ -25518,6 +25535,7 @@ function midiInfo() {
 }
 const ccDown = new Set();
 function midiMessage({ data, target }) {
+  if (modSurface.identify(target, data)) return;
   if ($('midiInput').value && $('midiInput').value !== target?.id) return;
   const [status, key, n] = data,
     op = status & 240;
@@ -25555,6 +25573,7 @@ function midiMessage({ data, target }) {
 }
 function listenMidi() {
   modSurface.cancelMidi();
+  modSurface.refreshPorts();
   if (!midiAccess) return;
   for (const p of midiAccess.inputs.values()) p.onmidimessage = midiMessage;
   const select = $('midiInput'),
@@ -25583,6 +25602,7 @@ $('connect').onclick = async () => {
     modSurface.cancelMidi();
     midiAccess.onstatechange = null;
     midiAccess = null;
+    modSurface.refreshPorts();
     $('midiInput').replaceChildren(new Option('Tous les contrôleurs', ''));
     learning = false;
     ccDown.clear();
@@ -25607,6 +25627,8 @@ $('connect').onclick = async () => {
   }
 };
 $('midi').onclick = () => {
+  modSurface.cancelMidi();
+  modSurface.refreshPorts();
   $('midiDlg').showModal();
   midiInfo();
 };
@@ -47535,18 +47557,20 @@ const modSurface = (() => {
     const value = t.key === 'hp' ? 20 * 200 ** r : valueOf(r, t);
     return t.key === 'oct' || isLog(t.key) || t.key === 'hp' ? Math.round(value) : +value.toFixed(4);
   };
-  function resetPickup(t) {
-    const link = deviceFor(t);
-    if (link) {
-      link.caught = false;
-      link.last = undefined;
-    }
+  function resetPickup(t, source = null) {
+    // A second device may address the same parameter. Only the hand
+    // performing this gesture can stay latched to its new value.
+    for (const link of devices.values())
+      if (link.id === t.id && link !== source) {
+        link.caught = false;
+        link.last = undefined;
+      }
   }
   let lastGesture;
   function change(t, r, midi = false) {
     const v = source(t);
     if (!v || v.mute || codeTakes.playing) return;
-    if (!midi) resetPickup(t);
+    resetPickup(t, midi ? t : null);
     if (t.bus) {
       const d = onDeck(t.side);
       if (isDirecting() && !duo.active(t.side))
@@ -47950,13 +47974,234 @@ const modSurface = (() => {
       say(e.message, true);
     }
   }
+  // A portable profile contains one controller's musical targets and the
+  // messages they use. Browser-specific port IDs stay on the local machine.
+  const address = (port, ch, cc, op) =>
+    JSON.stringify([port?.manufacturer || '', port?.name || '', port?.id || '', ch, cc, op]);
+  const profileType = 'tripudium.modulation';
+  let profilePending,
+    importSequence = 0,
+    identifying = false;
+  function identify(port, data) {
+    if (!identifying || !$('midiDlg').open || !$('mrProfiles').open) return false;
+    const op = data[0] & 240;
+    if ((op !== 144 && op !== 176) || (op === 144 && !data[2])) return true;
+    if (midiAccess?.inputs.has(port.id)) {
+      $('profilePort').value = port.id;
+      showProfile('Entrée reconnue · ' + $('profilePort').selectedOptions[0].text);
+    }
+    return true;
+  }
+  const portPicked = () => midiAccess?.inputs.get($('profilePort').value);
+  function listBindings(port) {
+    const items = [];
+    for (const [id, t] of [...devices, ...pads]) {
+      let source;
+      try {
+        source = JSON.parse(id);
+      } catch {
+        continue;
+      }
+      if (!Array.isArray(source)) continue;
+      const [, , , ch, number, op] = source;
+      if (address(port, ch, number, op) !== id) continue;
+      items.push({
+        channel: ch + 1,
+        type: op === 176 ? 'CC' : 'Note',
+        number,
+        deck: names[t.side],
+        voice: t.name,
+        ...(t.short ? { pad: t.short } : { parameter: t.key, strip: t.bus, follow: !!t.follow })
+      });
+    }
+    return items.sort((a, b) => a.channel - b.channel || a.number - b.number || a.type.localeCompare(b.type));
+  }
+  function readProfile(data, port) {
+    const invalid = () => {
+      throw Error('Profil invalide ou incompatible. Aucune affectation modifiée.');
+    };
+    if (
+      data?.kind !== profileType ||
+      data.version !== 1 ||
+      !Array.isArray(data.controls) ||
+      !data.controls.length ||
+      data.controls.length > 256
+    )
+      invalid();
+    const entries = new Map();
+    for (const item of data.controls) {
+      if (!item || typeof item !== 'object') invalid();
+      const { channel, type, number, deck, voice: name, pad: short, parameter: key, strip: bus, follow } = item;
+      if (
+        !Number.isInteger(channel) ||
+        channel < 1 ||
+        channel > 16 ||
+        !Number.isInteger(number) ||
+        number < 0 ||
+        number > 127 ||
+        !['CC', 'Note'].includes(type) ||
+        !names.includes(deck) ||
+        typeof name !== 'string' ||
+        name.length > 64 ||
+        ![...DR, ...SY].includes(name.replace(/\d+$/, ''))
+      )
+        invalid();
+      const side = names.indexOf(deck);
+      const id = address(port, channel - 1, number, type === 'CC' ? 176 : 144);
+      if (entries.has(id)) invalid();
+      if (short !== undefined) {
+        if (typeof short !== 'string' || short === 'clear' || !Object.hasOwn(shortcuts, short) || key !== undefined) invalid();
+        entries.set(id, { side, name, short });
+      } else {
+        if (
+          type !== 'CC' ||
+          typeof key !== 'string' ||
+          typeof bus !== 'boolean' ||
+          typeof follow !== 'boolean' ||
+          !(bus ? Object.hasOwn(busDef, key) : allowed(key))
+        )
+          invalid();
+        entries.set(id, {
+          side,
+          name,
+          bus,
+          key,
+          follow,
+          id: identity(side, name, bus, key),
+          cc: number,
+          lim: bus ? busDef[key] : LIM[key],
+          owner: null,
+          caught: false
+        });
+      }
+    }
+    return entries;
+  }
+  function previewBindings(items) {
+    $('profilePreview').textContent = items
+      .map(t => {
+        const dest = t.pad
+          ? shortcuts[t.pad]
+          : (t.strip ? 'Tranche · ' : '') + (labels[t.parameter] || t.parameter) + (t.follow ? ' · suivi' : '');
+        return t.channel + ' / ' + t.type + ' ' + t.number + ' → ' + t.deck + ' / ' + t.voice + ' / ' + dest;
+      })
+      .join('\n');
+    $('profilePreview').hidden = !items.length;
+  }
+  function showProfile(text) {
+    importSequence++;
+    profilePending = null;
+    identifying = false;
+    $('profileFind').disabled = !midiAccess?.inputs.size;
+    $('profileFind').textContent = 'Identifier';
+    pressed('profileFind', false);
+    const port = portPicked(),
+      items = port ? listBindings(port) : [];
+    $('profileIn').disabled = !port;
+    $('profileOut').disabled = !items.length;
+    $('profileApply').hidden = $('profileCancel').hidden = true;
+    $('profileNote').textContent =
+      text ||
+      (!port
+        ? 'Sélectionne le contrôleur à gérer.'
+        : items.length + ' affectation(s) du pupitre' + (temporaryStudio ? ' · session temporaire' : '') + '.');
+    previewBindings(items);
+  }
+  function refreshPorts() {
+    const field = $('profilePort'),
+      old = field.value;
+    const ports = [...(midiAccess?.inputs.values() || [])];
+    field.replaceChildren(new Option(ports.length ? 'Choisir un contrôleur' : 'Activer le MIDI', ''));
+    ports.forEach((port, i) => field.add(new Option(i + 1 + ' · ' + port.name, port.id)));
+    if (ports.some(p => p.id === old)) field.value = old;
+    else if (ports.length === 1) field.value = ports[0].id;
+    showProfile();
+  }
+  function profileSetup() {
+    $('profilePort').onchange = () => showProfile();
+    $('mrProfiles').ontoggle = () => refreshPorts();
+    $('profileFind').onclick = () => {
+      if (identifying) return showProfile();
+      learning = false;
+      midiInfo();
+      showProfile('Appuie sur un pad pour identifier son entrée. Ce premier message ne joue rien.');
+      identifying = true;
+      $('profileFind').textContent = 'Annuler';
+      $('profileIn').disabled = $('profileOut').disabled = true;
+      pressed('profileFind', true);
+    };
+    $('midiDlg').addEventListener('close', () => showProfile());
+    $('profileOut').onclick = () => {
+      const port = portPicked();
+      if (!port) return refreshPorts();
+      const data = { kind: profileType, version: 1, controls: listBindings(port) };
+      if (!data.controls.length) return showProfile();
+      download(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }), 'Tripudium-controleur.json');
+    };
+    const input = $('profileFile');
+    $('profileIn').onclick = () => {
+      input.value = '';
+      input.click();
+    };
+    $('profileCancel').onclick = () => showProfile('Importation annulée.');
+    input.onchange = async () => {
+      const port = portPicked(),
+        file = input.files[0];
+      if (!file || !port) return;
+      showProfile('Lecture du profil…');
+      const seq = importSequence;
+      try {
+        if (file.size > 96 * 1024) throw Error('Profil trop volumineux.');
+        const data = JSON.parse(await file.text());
+        if (seq !== importSequence || port !== portPicked()) return;
+        const entries = readProfile(data, port);
+        profilePending = { port, entries };
+        const conflicts = data.controls.filter(t => bindings[t.channel + '/' + t.type + '/' + t.number]).length;
+        const native = /DDJ[- ]?FLX4/i.test(port.name) && $('flxMode').checked;
+        $('profileNote').textContent =
+          entries.size +
+          ' affectation(s) à ajouter ou remplacer sur cette seule entrée. Les autres commandes restent inchangées.' +
+          (native ? ' Priorité sur le profil FLX4 pour ces commandes.' : '') +
+          (conflicts ? ' Priorité sur ' + conflicts + ' commande(s) du mixeur.' : '');
+        previewBindings(data.controls);
+        $('profileApply').hidden = $('profileCancel').hidden = false;
+      } catch (e) {
+        if (seq === importSequence)
+          showProfile(e instanceof SyntaxError ? 'Fichier JSON invalide. Aucune modification.' : e.message);
+      }
+    };
+    $('profileApply').onclick = () => {
+      const pending = profilePending;
+      if (!pending || pending.port !== portPicked()) return refreshPorts();
+      cancelLearn();
+      learning = false;
+      midiInfo();
+      for (const [id, target] of pending.entries) {
+        pads.delete(id);
+        devices.delete(id);
+        (target.short ? pads : devices).set(id, target);
+      }
+      const saved = remember();
+      showProfile(
+        'Profil appliqué' + (saved ? '' : ' pour cet onglet') + '. Sélectionne la voix puis rejoins la valeur affichée.'
+      );
+      sync();
+    };
+    refreshPorts();
+  }
   function learnPads() {
     const menu = $('mrPad');
+    menu.add(new Option('Profils MIDI…', 'profiles'));
     for (const [id, label] of Object.entries(shortcuts)) menu.add(new Option(label, id));
     menu.onchange = async () => {
       const short = menu.value;
       menu.value = '';
       if (!short) return;
+      if (short === 'profiles') {
+        $('midi').onclick();
+        $('mrProfiles').open = true;
+        return;
+      }
       cancelLearn();
       const t = active || context;
       if (!t || !source(t)) return report('Choisis une voix active.');
@@ -48027,10 +48272,20 @@ const modSurface = (() => {
       );
     } catch {
       report('Affectation limitée à cet onglet.');
+      return false;
     }
+    return true;
   }
   function bind(port, t, cc) {
-    for (const [key, x] of devices) if (x.id === t.id) devices.delete(key);
+    const samePort = id => {
+      try {
+        return JSON.stringify(JSON.parse(id).slice(0, 3));
+      } catch {
+        return null;
+      }
+    };
+    const targetPort = samePort(port);
+    for (const [key, x] of devices) if (x.id === t.id && samePort(key) === targetPort) devices.delete(key);
     pads.delete(port);
     devices.set(port, { ...t, cc, follow: $('mrLink').value === 'follow', caught: false });
     cancelLearn();
@@ -48040,7 +48295,7 @@ const modSurface = (() => {
   }
   function midi(port, ch, cc, value, op) {
     if (!devices.size && !pads.size && !learningTarget) return false;
-    const key = JSON.stringify([port?.manufacturer || '', port?.name || '', port?.id || '', ch, cc, op]);
+    const key = address(port, ch, cc, op);
     const t = learningTarget;
     if (t) {
       if (!source(t)) {
@@ -48127,6 +48382,7 @@ const modSurface = (() => {
           });
         }
       } catch {}
+    profileSetup();
     $('mrOpen').onclick = () =>
       rack.hidden ? open(context?.side ?? editorSide, context && source(context) ? context.name : null, mode) : hide();
     $('mrClose').onclick = hide;
@@ -48166,7 +48422,8 @@ const modSurface = (() => {
       arm(t);
     };
     $('mrUnlink').onclick = () => {
-      for (const [key, t] of devices) if (t.id === active?.id) devices.delete(key);
+      const link = active && deviceFor(active);
+      for (const [key, t] of devices) if (t === link) devices.delete(key);
       cancelLearn();
       remember();
       sync();
@@ -48208,6 +48465,8 @@ const modSurface = (() => {
     init,
     open,
     prime,
+    identify,
+    refreshPorts,
     beginBar,
     resume,
     play,

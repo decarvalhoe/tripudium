@@ -287,6 +287,8 @@ Le retour au code rejoint la trajectoire du paramètre actif sur 1, 2, 4 ou 8 me
 
 Le test `tests/gestes-prise.cjs` a comparé les douze attaques de kick des trois premières mesures avec deux relectures sans réseau. Les valeurs du gain et du déclin concordent. Le test couvre aussi deux entrées MIDI simulées portant le même nom, la reconnexion et la reprise manuelle en cours de modulation. Trois potentiomètres de A et B ont gardé leurs cibles et leurs positions pendant seize changements de phrase accélérés. Ces contrôles ne valident ni une identité audio à l’échantillon près ni le comportement tactile d’un appareil physique.
 
+Le menu **Pad MIDI… → Profils MIDI…** ouvre le transfert des affectations de modulation. **Identifier** sélectionne le périphérique par un geste. Le test `tests/profil-modulation.cjs` vérifie le transfert entre deux entrées virtuelles, la validation du fichier, le rattrapage et l’annulation si le port disparaît. Le profil par défaut de la console reste indépendant.
+
 ### Vérification et limites
 
 La vérification locale a couvert neuf suites Chrome ou Node. Les scripts figurent dans `tests/` avec l’extension `.cjs`. Un chargement de `surfaces` a dépassé ses 5,2 secondes pendant des essais simultanés. L’exécution isolée est passée sans modifier ce délai. Le défaut intermittent de collage complet a été reproduit, corrigé et testé dans `modulation` et `duo`.

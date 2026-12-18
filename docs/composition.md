@@ -17,6 +17,14 @@ Clique sur un numéro de voix ou son nom pour ouvrir les potentiomètres. **F3**
 5. Essaie **Espace** pour ménager des silences, **Pression** pour renforcer les relances ou **Récit** pour faire voyager le thème. **Aérer**, **Rappel** et **Relance** demandent une intervention sur la prochaine phrase disponible. Pendant un passage A/B, la transition reste prioritaire. Les commandes **−**, **+** et **Avancer** restent disponibles dans la bande de mix.
 6. Pour improviser avec l’agent, écris sur A ou sur B, puis clique sur **Évaluer A** ou **Évaluer B**. Pour prendre tout le mix, utilise **Reprendre**, **M** hors du code ou **BEAT SYNC**. La lecture continue. **Relancer** ou **Maj + M** hors du code redonne le mix à l’agent.
 
+### Transporter les affectations du pupitre
+
+Dans **MIDI → Profils de modulation**, ou depuis **Pad MIDI… → Profils MIDI…**, active le MIDI et sélectionne une entrée. Si deux contrôleurs ont le même nom, clique sur **Identifier** puis frappe un pad. Le premier message sert à reconnaître le périphérique.
+
+Exporte le profil JSON. Sur le poste d’arrivée, sélectionne un contrôleur, importe le fichier et vérifie les canaux, CC, notes et destinations avant de cliquer sur **Appliquer à cette entrée**. Seules les commandes indiquées de cette entrée sont remplacées. Les contrôles appris ont la priorité sur le profil automatique FLX4 aux mêmes adresses. Une déconnexion pendant l’aperçu annule l’import.
+
+Rappelle la voix et rejoins la valeur actuelle de chaque potentiomètre. Quand deux appareils pilotent le même réglage, le second doit le rattraper après le geste du premier. Le fichier transporte les assignations de modulation et les pads. Les données de jeu, le profil natif de la console, les identifiants matériels et les accès aux modèles restent hors du fichier. Le lien temporaire Dalston permet de tester l’import pour la durée de l’onglet.
+
 ### Prises de code
 
 **Prises** se trouve à côté de **REC** et dans **☰ → Prises de code**. **REC** sert à enregistrer le master en audio. **Prises** garde les programmes qui ont effectivement atteint le transport, y compris tes modifications validées. Les brouillons et les propositions encore en attente sont exclus.
