@@ -35,11 +35,13 @@ GitHub joue les tests avec le même script, sur Node.js 22 et le Chrome stable d
 
 | Quand | Ce qui est joué |
 | --- | --- |
-| Chaque pull request | La suite rapide : `set`, `balance`, `master`, `sub`, `composition`, `generation` et `recolte` |
+| Chaque pull request | La suite rapide : `set`, `balance`, `master`, `sub`, `recolte`, `code`, `atelier` et `melodie` |
 | Chaque poussée vers `main`, chaque nuit, à la demande | Tous les tests, en six lots parallèles |
 | Pull request qui porte l’étiquette `suite-complete` | Tous les tests, à la place de la suite rapide |
 
 Le tableau de chaque lot s’affiche sur la page de l’exécution. Les journaux restent trente jours dans les artefacts `journaux-…`. Un seul test rouge rend l’exécution rouge : aucun échec n’est toléré d’avance.
+
+La suite rapide vise moins de cinq minutes. `composition` et `generation` n’en font pas partie : ils prennent six et trois minutes sur GitHub. Les lots sont équilibrés d’après les durées relevées, notées en tête de `outils/suite.cjs` pour les tests de plus d’une minute.
 
 Un lot se rejoue en local avec `node outils/suite.cjs --lot 2/6`. La suite complète se demande par `gh workflow run tests.yml`, avec `--ref ma-branche` pour une autre branche que `main`.
 

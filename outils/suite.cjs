@@ -7,8 +7,14 @@ const { spawn, spawnSync } = require('node:child_process');
 const fs = require('node:fs'), os = require('node:os'), path = require('node:path');
 
 const racine = path.join(__dirname, '..');
-// Jouée sur chaque pull request. À revoir d’après les durées de la suite complète.
-const RAPIDE = ['set', 'balance', 'master', 'sub', 'composition', 'generation', 'recolte'];
+// Jouée sur chaque pull request, en moins de cinq minutes sur GitHub. `composition`
+// et `generation` y prennent six et trois minutes : ils restent à la suite complète.
+const RAPIDE = ['set', 'balance', 'master', 'sub', 'recolte', 'code', 'atelier', 'melodie'];
+// Secondes relevées sur GitHub pour les tests de plus d’une minute. Les autres comptent pour 15 s.
+const DUREES = {
+  flashs: 436, composition: 368, rominimal: 280, previews: 219, nuit: 199, generation: 183, algorave: 105,
+  transport: 92, peaktime: 89, publication: 79, extraits: 76, hybride: 76, set: 75, continu: 74
+};
 // Les seuls tests qui demandent des arguments, voir docs/verification.md.
 const ARGUMENTS = {
   direction: () => ['index.html'],
@@ -35,8 +41,16 @@ function options(argv) {
   const choix = o.rapide ? RAPIDE : o.noms.length ? o.noms : tous;
   const absents = choix.filter(n => !tous.includes(n));
   if (absents.length) throw Error('Test introuvable : ' + absents.join(', '));
-  // Un test sur `lots`, dans l’ordre : le découpage ne dépend d’aucune mesure.
-  o.tests = choix.filter((_, k) => k % lots === rang - 1);
+  // Les plus longs d’abord, chacun dans le lot le moins chargé : les lots finissent à peu près ensemble.
+  const poids = n => DUREES[n] ?? 15,
+    charges = Array(lots).fill(0),
+    parts = charges.map(() => []);
+  for (const n of [...choix].sort((a, b) => poids(b) - poids(a))) {
+    const k = charges.indexOf(Math.min(...charges));
+    charges[k] += poids(n);
+    parts[k].push(n);
+  }
+  o.tests = choix.filter(n => parts[rang - 1].includes(n));
   if (!o.tests.length) throw Error('Aucun test dans ce lot');
   return o;
 }
@@ -87,11 +101,10 @@ function joue(nom, o) {
       fs.closeSync(fd);
       const sortie = lignes(fs.readFileSync(journal, 'utf8'));
       const etat = depasse ? 'délai' : code === 0 ? 'ok' : 'échec';
-      const message = depasse
-        ? 'Délai de ' + o.delai + ' s dépassé'
-        : etat === 'ok'
-          ? ''
-          : (sortie.find(l => /Error\b|Timeout|ÉCHEC/.test(l)) ?? sortie.at(-1) ?? '').trim().slice(0, 240);
+      // Une assertion de Node annonce l’expression fautive sur la ligne suivante.
+      const k = sortie.findIndex(l => /Error\b|Timeout|ÉCHEC/.test(l)),
+        erreur = (sortie[k] ?? sortie.at(-1) ?? '').trim() + (sortie[k]?.endsWith(':') ? ' ' + sortie[k + 1]?.trim() : '');
+      const message = depasse ? 'Délai de ' + o.delai + ' s dépassé' : etat === 'ok' ? '' : erreur.slice(0, 240);
       fini({ test: nom, etat, code, signal, duree: (Date.now() - debut) / 1000, message, fin: sortie.slice(-25) });
     });
   });
