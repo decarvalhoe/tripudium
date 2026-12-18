@@ -198,32 +198,107 @@ function duetMenu(d) {
       Number.isInteger(x[2]) && x[2]>=0 && x[2]<=100));
   return {deck:d.deck,hands:d.hands,played,choices:d.choices,...(knobs ? {knobs}:{})};
 }
+// Shortlist by musical role, without hiding the rest of the authorized surface.
+// This guide never supplies the curve, its sign or its amplitude.
+function focusFor(d) {
+  const options = d.knobs.filter(([name, key]) => !/^(kick|bass|lowend)\d*$/.test(name) && key !== 'veil');
+  const heard = new Set(d.played.map(([n]) => n));
+  const targets = {};
+  function offer(role, keys, test = () => true) {
+    const pool = options.filter(([name, k]) => keys.includes(k) && test(name, k));
+    const sounding = pool.filter(([n]) => heard.has(n));
+    const rows = sounding.length ? sounding : pool;
+    if (rows.length) targets[role] = rows.slice(0, 4).map(([n, k]) => n + '.' + k);
+  }
+  offer('space', ['busecho', 'busspace']);
+  offer('section', ['grouppan', 'groupspace']);
+  offer('EQ', ['mid', 'high', 'filter'], n => n === 'deck');
+  offer('answer', ['width', 'room', 'feedback'], n => n === 'master');
+  offer('tone', ['cut', 'decay', 'reso'], n => n !== 'deck' && n !== 'master');
+  return targets;
+}
+// Model-facing names stay local to the relay. The browser remains the sole
+// owner of addresses, timing and grants. No control is created by the model.
+function namedPanel(d, ctx) {
+  if (!d?.knobs?.length) return;
+  const addresses = new Map();
+  for (const [name, key] of d.knobs) {
+    const label = name + '.' + key;
+    check(!addresses.has(label));
+    addresses.set(label, addresses.size + 1);
+  }
+  // Rotate the suggested voices with the phrase. Preserve the full vocabulary,
+  // and resolve back to the original snapshot instead of the display order.
+  const focus = focusFor(d);
+  const turn = ctx.section + ctx.recent.length + ctx.cues[0][0];
+  const first = Object.values(focus).map((row, i) => row[(turn + i) % row.length]);
+  const menu = [...new Set([...first, ...Object.values(focus).flat(), ...addresses.keys()])];
+  const shape = {
+    type: 'array',
+    maxItems: 16,
+    items: {
+      type: 'object',
+      additionalProperties: false,
+      required: ['target', 'points'],
+      properties: {
+        target: { type: 'string', enum: menu },
+        points: {
+          type: 'array',
+          minItems: 3,
+          maxItems: 32,
+          items: { type: 'integer', minimum: -100, maximum: 100 }
+        }
+      }
+    }
+  };
+  return {
+    shape,
+    data: {
+      deck: d.deck,
+      hands: d.hands,
+      played: d.played,
+      controls: Object.fromEntries(menu.map(label => [label, d.knobs[addresses.get(label) - 1][2]])),
+      focus: first,
+      phrase: ctx.hint
+        ? 'Play the DJ request. Return curves using exact targets.'
+        : 'For this phrase, choose distinct focus targets for the call, the response and the release. Use positive offsets on a dry send. Never copy positions as offsets. You may choose any other listed target if musically justified.'
+    },
+    resolve(rows) {
+      if (!Array.isArray(rows) || rows.length > 16) return 0;
+      const paths = [];
+      for (const row of rows) {
+        if (!row || !addresses.has(row.target) || !Array.isArray(row.points)) return 0;
+        paths.push([addresses.get(row.target), ...row.points]);
+      }
+      const valid = choice(d, paths);
+      return Array.isArray(valid) ? valid.filter(row => row.slice(1).some(Boolean)) : 0;
+    }
+  };
+}
 function duetRules(d) {
   const base =
     ' For cue one, duet.hands lists controls held by the DJ. duet.played gives recent main mix attack counts per voice. Never touch held controls. ';
+  if (!d.knobs?.length)
+    return (
+      base +
+      'duet.choices lists [voice,parameter,start,target]. Set touch to 0 for none or a 1-based index in choices. '
+    );
+  const mix = d.knobs.some(([n, k]) => n === 'deck' || n === 'master' || /^(bus|group)/.test(k));
   return (
     base +
-    (d.knobs?.some(([name, key]) => ['deck','master'].includes(name) || /^(bus|group)/.test(key))
-      ? 'When listed, bus* affects one voice, group* its section (kit, lowend, tonal, texture), deck the playing channel and master the whole room. Never double a group with a member on the same control. Keep the bass stable. Prefer a single short melodic echo with a restrained feedback answer. Delay time is stepped. '
-      : '') +
-    (d.knobs?.length
-      ? 'Play the existing lines. duet.knobs lists [voice,parameter,positionPercent]. Set touch to concurrent paths [[knobIndex,delta,...],...] using 1-based indices into knobs. Each path has 1 to 32 signed integer offsets in percentage points (-100..100) relative to the score, evenly spaced across 8 bars, with automatic return. Prefer 2 to 5 coordinated subtle gestures, call and response or a build and release. Leave headroom. Example [[1,3,9,4],[2,0,-6,3]]. Use [] to abstain. '
-      : 'duet.choices lists [voice,parameter,start,target]. Set touch to 0 for none or a 1-based index in choices. ')
+    'Focus is a shortlist of exact targets for this phrase. Prefer one target from each of 3 different roles listed in duet.focus, unless the DJ asks otherwise. Play an eight-bar gesture on existing lines. duet.controls maps exact target labels to current percentages. Each touch has target name.parameter and points: 3 to 32 signed integer offsets from the score in percentage points, evenly spaced with automatic return. Choose distinct available targets. Prefer 3 to 5 coordinated curves. Use 3 to 6 points per gesture. Make a musical question, then an answer, then release. Zero alone does nothing. To add space from zero use positive offsets. Vary the contour and time of each peak. Respect a DJ request for restraint or silence. Use [] to abstain. ' +
+    (mix
+      ? 'Perform across the available mixer: shape one upper voice, send a different voice briefly into space and answer on the deck EQ or master effect. bus* changes one line, group* changes a section (kit drums, lowend bass, tonal harmony, texture air). Do not double a section with its member on the same control. Deck affects one channel, master affects the room. Keep the kick and bass stable, avoid gain boosts. Prefer subtle EQ (1 to 4 points), filter, stereo width or feedback responses (2 to 7 points), short echo or reverb sends (4 to 15 points). Leave kick, bass and tuning alone unless requested. Use the first cue and niche to decide what fits. '
+      : '')
   );
 }
 function touchShape(d) {
-  return d.knobs?.length
-    ? {
-        type: 'array',
-        maxItems: 16,
-        items: { type: 'array', minItems: 2, maxItems: 33, items: { type: 'integer' } }
-      }
-    : {
-        type: 'integer',
-        minimum: 0,
-        maximum: d.choices.length,
-        enum: Array.from({ length: d.choices.length + 1 }, (_, i) => i)
-      };
+  return {
+    type: 'integer',
+    minimum: 0,
+    maximum: d.choices.length,
+    enum: Array.from({ length: d.choices.length + 1 }, (_, i) => i)
+  };
 }
 function choice(d, value) {
   if (d?.knobs && Array.isArray(value)) {
@@ -382,7 +457,7 @@ function createServer() {
         const session = randomBytes(24).toString('hex');
         if (sessions.size >= 32) sessions.delete(sessions.keys().next().value);
         sessions.set(session, { origin, entries, expires: Date.now() + ttl });
-        return send(200, { session, hints: true, models: entries.map(({ id }) => ({ id })) });
+        return send(200, { session, hints: true, mixProtocol: 'named-v1', models: entries.map(({ id }) => ({ id })) });
       }
       const auth = sessions.get(token);
       if (!auth || auth.origin !== origin) fail(403);
@@ -398,6 +473,8 @@ function createServer() {
         const [current] = await catalog(signal, model);
         if (!current || current.digest !== selected.digest) fail(409);
         auth.expires = Date.now() + ttl;
+        const panel = namedPanel(ctx.duet, ctx);
+        const prompt = panel ? { ...ctx, duet: panel.data } : ctx;
         const reply = await ollama(
           'chat',
           {
@@ -405,16 +482,30 @@ function createServer() {
             stream: false,
             ...(current.thinking ? { think: false } : {}),
             format: {
-              ...schema, required:['moves',...(ctx.duet?['touch']:[]),...(ctx.writing?['write']:[])],
-              properties:{...schema.properties,
-                ...(ctx.duet?{touch:touchShape(ctx.duet)}:{}),
-                ...(ctx.writing?{write:scoreShape(ctx.writing)}:{})}
+              ...schema,
+              required: ['moves', ...(ctx.duet ? ['touch'] : []), ...(ctx.writing ? ['write'] : [])],
+              properties: {
+                ...schema.properties,
+                ...(ctx.duet ? { touch: panel?.shape ?? touchShape(ctx.duet) } : {}),
+                ...(ctx.writing ? { write: scoreShape(ctx.writing) } : {})
+              }
             },
             keep_alive: '5m',
-            options: { num_ctx: ctx.writing||ctx.duet?.knobs?.length?8192:2048, num_predict: ctx.writing?1600:ctx.duet?.knobs?.length?720:220, temperature: 0.65 },
+            options: {
+              num_ctx: ctx.writing || ctx.duet?.knobs?.length ? 8192 : 2048,
+              num_predict: ctx.writing ? 1600 : ctx.duet?.knobs?.length ? 720 : 220,
+              temperature: 0.65
+            },
             messages: [
-              { role: 'system', content: system + (ctx.hint ? liveDirection : '') + (ctx.duet ? duetRules(ctx.duet) : '') + (ctx.writing?.patternOnly ? patternRules : ctx.writing ? scoreRules : '') },
-              { role: 'user', content: JSON.stringify(ctx) }
+              {
+                role: 'system',
+                content:
+                  system +
+                  (ctx.hint ? liveDirection : '') +
+                  (ctx.duet ? duetRules(ctx.duet) : '') +
+                  (ctx.writing?.patternOnly ? patternRules : ctx.writing ? scoreRules : '')
+              },
+              { role: 'user', content: JSON.stringify(prompt) }
             ]
           },
           signal
@@ -426,11 +517,15 @@ function createServer() {
           fail(422);
         }
         if (
-          !array(data?.moves, 3, (v) => moves.includes(v?.move) && briefs.includes(v?.brief)) ||
+          !array(data?.moves, 3, v => moves.includes(v?.move) && briefs.includes(v?.brief)) ||
           data.moves.length !== 3
         )
           fail(422);
-        send(200, { ...scoreReply(ctx.writing,data.write), ...(ctx.duet ? {touch:choice(ctx.duet,data.touch)} : {}), moves: data.moves.map(({ move, brief }) => ({ move, brief })) });
+        send(200, {
+          ...scoreReply(ctx.writing, data.write),
+          ...(ctx.duet ? { touch: panel ? panel.resolve(data.touch) : choice(ctx.duet, data.touch) } : {}),
+          moves: data.moves.map(({ move, brief }) => ({ move, brief }))
+        });
       } finally {
         busy = false;
       }

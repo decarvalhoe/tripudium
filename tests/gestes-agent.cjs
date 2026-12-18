@@ -37,7 +37,7 @@ const { music, output } = require('../src/abonnements.cjs');
         headers,
         json: {
           moves,
-          touch: [[1, 2, 4, 1], [2, -2, -5, 2], ...routes.map(i => [i, 1, 3, 1])]
+          touch: [[1, 2, 4, 1], [2, -2, -5, 2], ...routes.map(i => [i, 0, 48, -12])]
         }
       });
     });
@@ -263,6 +263,21 @@ const { music, output } = require('../src/abonnements.cjs');
     );
     assert.equal(landed?.status, 'applied', JSON.stringify(landed));
     assert.equal(landed?.paths.length, 4);
+    assert.equal(landed.source, 'ollama');
+    assert.equal(landed.model, 'test');
+    assert.deepEqual(
+      landed.requested.slice(-2).map(t => t[3]),
+      [48, 48]
+    );
+    assert.deepEqual(
+      landed.paths.slice(-2).map(t => t[3]),
+      [5, 8]
+    );
+    assert.ok(
+      (await read()).activity.some(
+        a => a.source === 'ollama' && a.model === 'test' && a.target[1] === 'feedback'
+      )
+    );
     assert.deepEqual(
       landed.paths.slice(-2).map(r => r.slice(0, 2)),
       [

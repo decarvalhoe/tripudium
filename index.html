@@ -8402,6 +8402,12 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
      <p>En jeu, écris une consigne dans Composition. Elle guide les trois prochaines phrases disponibles ou reste active en continu. Seul le modèle de ce poste la reçoit.</p>
      <div class="lcForm"><button id="localList">Voir les modèles</button><select id="localModel" aria-label="Modèle Ollama" disabled><option>Non connecté</option></select></div>
      <div class="lcForm"><button class="go" id="localStart" disabled>Activer en continu</button></div>
+     <div class="lcForm"><label>Gestes du modèle<select id="localDepth" title="Amplitude des prochaines courbes Ollama. Les potentiomètres du DJ restent indépendants."><option value="studio">Dosés par réglage</option><option value="raw">Amplitude brute</option></select></label></div>
+     <p id="localMixStatus" aria-live="polite" hidden></p>
+     <details id="localTrace" hidden><summary>Dernier geste joué par Ollama</summary>
+      <p>Écarts en points de pourcentage. Les groupes se déplient en voix individuelles.</p>
+      <pre id="localTraceText" style="font:12px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+     </details>
      <p id="localMsg" role="status">Lance Ollama et le relais sur cet ordinateur. Autorise le réseau local si Chrome le demande.</p>
      <details><summary>Installer le relais local</summary>
      <p>Lance Ollama avec un modèle de conversation sur ce poste, puis clique sur <strong>Relancer les relais</strong> dans le studio local.</p>
@@ -48443,6 +48449,8 @@ const modSurface = (() => {
       return {
         id: q.id,
         deck: keyName[q.side],
+        ...originOf(q),
+        ...(q.requested ? {requested:q.requested} : {}),
         title: title(q.owner),
         bar: q.bar + 1,
         voice: q.name,
@@ -48975,6 +48983,8 @@ const modSurface = (() => {
         deck,
         master,
         has: t => active.has(t.idKey),
+        request: t => active.get(t.idKey),
+        current: t => layer(t)[t.key] ?? written(t),
         held: (side, key) => manual.has(id(side, 'deck', 'deck', key)),
         resetMaster: () => {
           if (masterSide >= 0) {
@@ -49040,7 +49050,17 @@ const modSurface = (() => {
         }
       }
       mixMotion.append(list,knobs,side,pilot,d,owner);
-      return { list, knobs };
+      return { list, knobs, author: pilot ? (pilot.kind === 'local' ? 'ollama' : pilot.kind) : 'studio' };
+    }
+    function originOf(q) {
+      return {
+        source: q.author || (q.pilot?.kind === 'local' ? 'ollama' : q.pilot?.kind || 'studio'),
+        ...(q.pilot?.model ? { model: q.pilot.model } : {})
+      };
+    }
+    function sourceName(q) {
+      const info = originOf(q);
+      return info.model || { studio: 'Studio', cli: 'CLI', api: 'API' }[info.source] || info.source;
     }
     function readKnobs(side, author) {
       const board = panel(side);
@@ -49056,11 +49076,44 @@ const modSurface = (() => {
         nextBar: nextBar + 1,
         knobs: board.knobs,
         mix: mixMotion.describe(side, onDeck(side)),
+        activity: board.list.flatMap((t, j) => {
+          if (t.members) return [];
+          const req = t.route ? mixMotion.request(t) : held(t)?.request;
+          if (!req || req.owner !== t.owner) return [];
+          const raw = t.route ? t.before : original(t);
+          const effective = t.route ? mixMotion.current(t) : val(t);
+          return [
+            {
+              ...originOf(req),
+              id: req.id,
+              index: j + 1,
+              target: board.knobs[j].slice(0, 2),
+              bar: req.bar + 1,
+              written: compact(raw),
+              effective: compact(effective)
+            }
+          ];
+        }),
         moving: board.list.flatMap((t, j) =>
           (t.route ? mixMotion.has(t) : !t.members && held(t)?.agent) ? [j + 1] : []
         ),
         pending: queued[side] ? describe(queued[side]) : null
       };
+    }
+    // Rescale the entire contour together, never invent or time-shift a point.
+    function modelPath(t, path) {
+      const low = /^(kick|bass|sub)\d*$/.test(t.name);
+      const range =
+        t.route === 'deck'
+          ? { level: 4, trim: 4, low: 4, mid: 5, high: 5, filter: 8 }[t.key]
+          : t.route === 'master'
+            ? { bass: 4, presence: 5, air: 5, width: 7, feedback: 8, time: 34, room: 8, duck: 6 }[t.key]
+            : t.route === 'strip'
+              ? { db: 4, pan: 10, hp: 10, space: 14, echo: 15 }[t.key]
+              : ({ gain: 4, dist: 5, tune: 3, decay: 7, pan: 10, room: 10, delay: 10 }[t.key] ?? 12);
+      const cap = low ? Math.min(range, 3) : range;
+      const peak = Math.max(...path.map(Math.abs));
+      return peak > cap ? path.map(v => Math.round((v * cap) / peak)) : path;
     }
     function batch(board, paths, bar, duration, order, immediate) {
       if (
@@ -49089,7 +49142,9 @@ const modSurface = (() => {
         for (const t of selected.members ?? [selected]) {
           if (used.has(t.idKey)) return;
           used.add(t.idKey);
-          const path = row.slice(1);
+          const requested = row.slice(1);
+          const path =
+            board.author === 'ollama' && $('localDepth').value !== 'raw' ? modelPath(t, requested) : requested;
           const peak = path.reduce((a, b) => (Math.abs(a) >= Math.abs(b) ? a : b), 0);
           tracks.push({
             ...t,
@@ -49107,6 +49162,8 @@ const modSurface = (() => {
       const id = ++number;
       for (const t of tracks) t.id = id;
       const q = { ...tracks[0], tracks };
+      if (board.author === 'ollama')
+        q.requested = paths.map(([i, ...points]) => [...board.knobs[i - 1].slice(0, 2), ...points]);
       const problem = reason(q, onDeck(side), immediate ? bar : nextBar);
       if (problem) return finish(q, problem);
       if (immediate) return applyPaths(q, onDeck(side), bar);
@@ -49213,7 +49270,7 @@ const modSurface = (() => {
       return batch(board, paths, fast ? clock() : Math.max(nextBar, curBar + 3), 2, null, fast);
     }
     // Local performance between model replies. Never replace a gesture, use
-    // a private sample name, or touch the bus. Keep the low end stable.
+    // a private sample name or act outside the grant. Keep the low end stable.
     function breathe(c, side, d) {
       if (
         c % 2 ||
@@ -49371,6 +49428,15 @@ const modSurface = (() => {
     }
     function finish(q, status) {
       q.status = status;
+      if(q.requested && status==='applied') {
+        const fmt=([n,k,...p])=>n+'.'+k+'   '+p.map(x=>x>0?'+'+x:x).join('  ');
+        const played=q.tracks.map(t=>[t.name,t.param??t.key,...t.path]);
+        $('localTrace').hidden=false;
+        $('localTraceText').textContent=[
+          sourceName(q)+' · '+keyName[q.side]+' · m. '+(q.bar+1),
+          'Demandé',...q.requested.map(fmt),'Programmé',...played.map(fmt)
+        ].join('\n');
+      }
       const log = history[q.side];
       log.push({ ...describe(q), observedBar: curBar + 1 });
       if (log.length > 32) log.shift();
@@ -49391,7 +49457,7 @@ const modSurface = (() => {
         waiting: 'à confirmer',
         ready: 'programmé'
       };
-      notes[q.side] = q.tracks ? q.tracks.map(t=>t.name+' / '+(t.param||labels[t.key]||t.key)).join(' · ')+
+      notes[q.side] = sourceName(q)+' · '+(q.tracks ? q.tracks.map(t=>t.name+' / '+(t.param||labels[t.key]||t.key)).join(' · ')+
         ' · m. '+compact(q.bar+1)+' · '+why[status] :
         q.name +
         ' · ' +
@@ -49401,13 +49467,18 @@ const modSurface = (() => {
         ' · m. ' +
         (q.bar + 1) +
         ' · ' +
-        why[status];
+        why[status]);
       paint();
       return describe(q);
     }
     function propose(bundle, index, order = null) {
       if (bundle?.board && Array.isArray(index)) {
-        if(!seen.has(bundle)) seen.set(bundle, batch(bundle.board,index,bundle.bar,8,order,false));
+        if(!seen.has(bundle)) {
+          const board = bundle.board;
+          if (!index.length) return {status:'silent'};
+          const result=batch(board,index,bundle.bar,8,order,false);
+          seen.set(bundle,result??{status:'invalid'});
+        }
         return seen.get(bundle);
       }
       if (!bundle || !Number.isInteger(index) || index < 1 || index > bundle.list.length) return;
@@ -49473,7 +49544,7 @@ const modSurface = (() => {
             for (const [key, h] of group(scope(d), side, v.name) || []) {
               const t = target(scope(d), side, v, key);
               tracked.push(
-                (h.agent ? 'Agent' : h.fade ? 'Retour' : 'DJ') +
+                (h.agent ? sourceName(h.request||{}) : h.fade ? 'Retour' : 'DJ') +
                   ' · ' +
                   v.name +
                   ' / ' +
@@ -49567,7 +49638,11 @@ const modSurface = (() => {
       land,
       paint,
       reset: (all = false, keepRights = false) => {
-        if(all)mixMotion.sections.clear();
+        if(all) {
+          mixMotion.sections.clear();
+          $('localTrace').hidden=true;
+          $('localTraceText').textContent='';
+        }
         for (const side of [0, 1]) {
           revoke(side, !all && keepRights);
           if (all) {
@@ -52639,7 +52714,7 @@ const liveLab = (() => {
     } else if (p.kind === 'local') {
       const data = await localPost('local-models', 'models', {}, clock);
       if (!currentRun() || clock.aborted || !data.session || !data.models?.some(m => m.id === p.model)) return false;
-      localSession = { session: data.session, hints: data.hints === true };
+      localSession = { session: data.session, hints: data.hints === true, namedMix: data.mixProtocol === 'named-v1' };
       Object.assign(p, localSession);
     } else {
       const data = await (await modelDesk.call('models', {}, 'models', clock, f.bridge)).json();
@@ -52821,7 +52896,7 @@ const liveLab = (() => {
     try {
       if (!signal && canBoot && !temporaryStudio && $('mixStart').value) await wakeRelays().catch(() => {});
       const timeout = AbortSignal.timeout(23000);
-      const { session, models, hints } = await localPost('local-models', 'models', {}, signal ? AbortSignal.any([timeout, signal]) : timeout);
+      const { session, models, hints, mixProtocol } = await localPost('local-models', 'models', {}, signal ? AbortSignal.any([timeout, signal]) : timeout);
       if (signal?.aborted) return;
       const list = models.filter(m => typeof m.id === 'string' && /^[-\w.][-\w.:/]{0,159}$/.test(m.id));
       if (!session || !list.length) throw Error('empty');
@@ -52833,7 +52908,7 @@ const liveLab = (() => {
       menu.replaceChildren(...list.map(m => new Option(m.id, m.id)));
       const preferred = signal && chosen?.kind === 'local' ? chosen.model : undefined;
       menu.value = [preferred, previous, saved, 'lfm2.5:8b', list[0].id].find(id => list.some(m => m.id === id));
-      localSession = { session, hints: hints === true };
+      localSession = { session, hints: hints === true, namedMix: mixProtocol === 'named-v1' };
       put(
         'localMsg',
         list.length +
@@ -52965,6 +53040,14 @@ const liveLab = (() => {
         .replace(/```$/, '')
     );
   }
+  function gestureReport(deck, bar, gesture, count, legacy) {
+    const where = 'Platine ' + deck + ' · m. ' + (bar + 1) + ' · ';
+    if (legacy) return where + 'choix simple du relais';
+    if (!gesture && !count) return where + 'aucune courbe valide';
+    if (gesture?.status === 'silent') return where + 'le modèle laisse jouer';
+    if (!['ready', 'waiting', 'applied'].includes(gesture?.status)) return where + 'geste écarté';
+    return where + count + (count > 1 ? ' courbes reçues' : ' courbe reçue');
+  }
   async function conduct(run, p) {
     if (!p || !current(run, p) || !playing || p.job || run.flow.remote || Date.now() < p.retry) return;
     const f = run.flow,
@@ -53038,7 +53121,12 @@ const liveLab = (() => {
           }
           p.plan.set(s.bar, { bar: s.bar, serial: s.serial, part: s.part, move, brief, hinted: !!p.hint });
           if (i===0) {
-            modSurface.agreement.propose(ctx.bundle,result.touch,p.plan.get(s.bar));
+            const gesture=modSurface.agreement.propose(ctx.bundle,result.touch,p.plan.get(s.bar));
+            if(local && ctx.bundle) {
+              const count=Array.isArray(result.touch)?result.touch.length:0;
+              p.legacyMix=!p.namedMix && typeof result.touch==='number';
+              p.gesture=gestureReport(ctx.bundle.data.deck,s.bar,gesture,count,p.legacyMix);
+            }
             writing.receive(ctx.score,result.write,p.plan.get(s.bar));
           }
           first ??= s.bar;
@@ -53182,6 +53270,15 @@ const liveLab = (() => {
     $('pilotTheme').hidden = !theme;
     if (theme) put('pilotHead', 'Titre ' + pad(theme.serial + 1) + ' · thème ' + (theme.directorName || 'Claude') + ' · ' + blends[theme.blend]);
     $('lcDisable').hidden = !state && !finite;
+    const localAgent=p?.kind==='local'?p:null;
+    const mixInfo=$('localMixStatus');
+    mixInfo.hidden=!localSession&&!localAgent;
+    if (!mixInfo.hidden) {
+      const state=localAgent || localSession;
+      const protocol=state.namedMix?'Commandes nommées':
+        state.legacyMix?'Relais à mettre à jour pour jouer plusieurs courbes':'Relais précédent · commandes nommées indisponibles';
+      put('localMixStatus',[protocol,state.gesture].filter(Boolean).join(' · '));
+    }
     $('localList').disabled = discovering;
     $('localModel').disabled = !localSession;
     $('localStart').disabled =

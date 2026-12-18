@@ -74,6 +74,19 @@ if (first.ok) {
 - `phrase` choisit huit mesures. La réponse contient la partition compilable, la recette, la section, le nombre de phrases et, sur génération depuis le plan, la transition suggérée. Pour reprendre le titre, envoyer seulement `recipe` et `phrase`. Les quatre accords et les huit pas du motif restent modifiables.
 - La prévisualisation ne charge aucune platine. Les permissions de [proposition et d’écriture](ecriture-musicale.md) s’appliquent séparément. Le mix du concert peut ensuite adapter le niveau, la distribution instrumentale et les chevauchements.
 
+## Vérifier ce que joue Ollama
+
+Le panneau **IA locale** affiche **Commandes nommées** quand le relais local connaît cette version. Un ancien relais peut encore choisir un geste simple ou compter les commandes par numéro. Pour le mettre à jour, hors prestation, remplacer le relais par [la version courante](../src/ollama.cjs), redémarrer son processus et refaire **Voir les modèles**.
+
+1. Dans un set en code live, couper **Jeu continu** sur les deux platines, laisser l’écriture sur Observer et choisir **Diriger** sur A. Cela isole les gestes de l’IA des mouvements du navigateur. Autoriser **Bus + EQ**, puis **Agent A** sur les effets.
+2. Dans **IA locale**, choisir un modèle installé et **Activer en continu**. Lire le modèle, la mesure et les commandes dans **Jeu à deux**. Un modèle peut aussi laisser passer une phrase.
+3. Après le départ du geste, ouvrir **Dernier geste joué par Ollama**. Le premier tableau contient les écarts demandés par le modèle. Le second donne les écarts programmés après dosage et répartition des groupes. Une courbe programmée peut rester inaudible si sa voix se tait, si son effet est fermé ou si la commande est en butée.
+4. **Dosés par réglage** conserve la forme des courbes en réduisant les grandes excursions. Par exemple, une demande de 25 points sur les médiums est ramenée à 5 points, soit 1,8 dB. **Amplitude brute** transmet les valeurs d’origine dans les bornes de chaque réglage. Ce choix concerne les prochaines commandes Ollama. Les commandes manuelles, les prises et les autres fournisseurs gardent leur propre fonctionnement.
+
+Le modèle reçoit les noms exacts des commandes disponibles et leurs positions. Les suggestions tournent avec la phrase. Tous les réglages autorisés restent accessibles. Le relais traduit les noms en adresses de la lecture en cours, rejette les cibles inconnues ou dupliquées et ignore les courbes entièrement nulles. Il ne complète pas la réponse avec des gestes préfabriqués.
+
+La propriété `history` de `TripudiumLive.inspect('A')` distingue la provenance (`source`), le modèle, les écarts reçus (`requested`) et ceux programmés (`paths`). Pendant le geste, `knobs.read` expose dans `activity` les valeurs écrites et effectives. Les valeurs effectives sont les consignes du moteur, avant le lissage des paramètres audio. `meters.read` donne les niveaux à la sortie.
+
 ## Contrôles reproductibles
 
 - `node tests/groupes-live.cjs` vérifie les fondus des quatre durées, le trajet du casque, les pads simulés, les dimensions du panneau et la prise du fondu.
