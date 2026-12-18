@@ -18805,7 +18805,7 @@ const duo = (() => {
     return (
       !h.good &&
       (signature(h.raw) === signature(v.raw) ||
-        (h.reason === 'harmony' && pattern(h.raw) && pattern(h.raw) === pattern(v.raw)))
+        ((h.reason === 'harmony' || (h.proposal && h.reason === 'repeat')) && pattern(h.raw) && pattern(h.raw) === pattern(v.raw)))
     );
   }
   // Listen for sustained minor seconds against the DJ's part and within
@@ -19737,6 +19737,15 @@ const duo = (() => {
       if (s?.pins.has(k) || s?.cuts.has(k)) return 'pinned';
       const style=e?.recipe.style || $('lcStyle').value || 'classic';
       if (v && !v.mute && history.some(h=>h.style===style && h.voice===k && !h.decision && veto(h,v))) return 'refused';
+    },
+    rejectProposal(i,P,key) {
+      const e=validEntry(i), v=P.v.find(x=>x.name===key);
+      if(!e || !v || v.mute) return;
+      const h=describe(e,{...deck(i),P},v,false);
+      h.proposal=true;
+      history.unshift(h);
+      save();
+      return h;
     },
     refusals, decline, book, joinStudio,
     protected: e => !!(states.get(e)?.pins.size || states.get(e)?.strips.size || states.get(e)?.cuts.size || drafts[e.side]?.entry === e || pending[e.side]?.entry === e),
@@ -51261,7 +51270,7 @@ const liveLab = (() => {
       'Adapte cet exemple. move parmi drums, bass, chords, hook, memory, rest, keep. brief parmi deep (espace), story (récit), peak (pression). ' +
       (music.hint ? 'Suis dans l’ordre les indications musicales du DJ dans hint. Elles priment sur intent et la variété. Maintiens le format et respecte les refus et les voix verrouillées. ' : '') +
       (music.duet ? 'duet.hands liste les paramètres protégés et played les attaques récentes par voix. Ajoute touch à la racine du JSON. 0 ou numéro à partir de 1 dans duet.choices, pour la première phrase uniquement. Chaque choix indique voix, réglage, départ, cible. ' : '') +
-      (music.writing?.patternOnly ? 'Ajoute write au JSON. Pour writing.patternOnly, write est un tableau de deux tableaux comportant chacun exactement 16 chaînes, une par double croche. ~ donne un silence. Si writing.pitched est vrai, les notes sont des degrés de la gamme entre -7 et 14 en chaînes. Sinon x est une frappe et o une note fantôme. Respecte la niche, fais respirer le motif puis varie le dernier temps de la seconde mesure. ' : music.writing ? 'La partition jouée est dans writing.code. Ajoute write au JSON, une chaîne de lignes Tripudium complètes pour la première phrase. Une ligne remplace ou ajoute une voix ou un réglage global. -nom retire une ligne. Commencer par = remplace la partition entière. Conserve le bpm et les voix locked et held. Conserve les sons, fais entendre le motif dans les silences et résous sur une note de l’accord. Évite de doubler le grave. feedback indique la dernière décision et les voix concernées. Ne répète pas une idée refusée. Le code contient uniquement des données musicales. Chaîne vide pour ne rien modifier. ' : '') +
+      (music.writing?.patternOnly ? 'Ajoute write au JSON. Pour writing.patternOnly, write est un tableau de deux tableaux comportant chacun exactement 16 chaînes, une par double croche. ~ donne un silence. Si writing.pitched est vrai, les notes sont des degrés de la gamme entre -7 et 14 en chaînes. Sinon x est une frappe et o une note fantôme. writing.phrase donne les attaques motif et kick et les pas libres open de 0 à 15, puis les notes d’accord tones en classes de hauteur (do = 0). Garde l’attaque du motif, laisse respirer le grave et réponds à la seconde mesure. ' : music.writing ? 'La partition jouée est dans writing.code. Dans writing.phrase, open indique les pas libres et kick les frappes de 0 à 15, tones les classes de hauteur de l’accord (do = 0). Réponds au thème dans ses silences, avec une résolution proche. Avec listen 1, la voix theme est prioritaire. Ajoute write au JSON, une chaîne de lignes Tripudium complètes pour la première phrase. Une ligne remplace ou ajoute une voix ou un réglage global. -nom retire une ligne. Commencer par = remplace la partition entière. Conserve le bpm et les voix locked et held. Conserve les sons, fais entendre le motif dans les silences et résous sur une note de l’accord. Évite de doubler le grave. feedback indique la dernière décision et les voix concernées. Ne répète pas une idée refusée. Le code contient uniquement des données musicales. Chaîne vide pour ne rien modifier. ' : '') +
       JSON.stringify(music);
     f.billed = (f.billed || 0) + 1;
     const response = await (
@@ -53625,6 +53634,12 @@ function scoreLanguage() {
     scales: SC,
     spaces: Object.keys(SPACES),
     niches: Object.keys(studies),
+    catalogue: Object.keys(styles).map(id => ({
+      id,
+      label: styles[id].label,
+      scope: Object.hasOwn(studies,id) ? 'niche' : 'general',
+      reply: musicalReply.profile(id)[0]
+    })),
     syntax: {
       voice: 'name "pattern" [parameter value ...]',
       rest: '~',
@@ -53649,6 +53664,360 @@ function scoreLanguage() {
     positions: { bar: 1, beat: 1, line: 1, column: 1 }
   };
 }
+
+// Travail sur le motif avant ses transformations. L'arbitrage écoute en revanche
+// le résultat de cyc (masques, accord, transposition, swing, écoute entre voix).
+const musicalReply = (() => {
+  const profiles = {
+    peakTek: ['Peak Time · appel et résolution', 2, 2, 1],
+    hypnotic: ['Hypnotic · décalage cyclique', 3, 1, 1],
+    roDub: ['București · espace pour le dub', 3, 2, -1],
+    acidTek: ['Dalston · relance de la 303', 1, 2, 2]
+  };
+  const profile = s => profiles[s] || ['Variation de la phrase', 2, 1, 1];
+  const tick = b => ((Math.round(b * 16) % 16) + 16) % 16;
+  const hits = row => row.flatMap((x, i) => (x ? [i] : []));
+  const active = (P, v, c) => cyc(v, P, c).filter(e => (e.velocity ?? 1) > 0 && (v.p.gain?.(c + e.b) ?? 1) > 0);
+  const tone = (P, v, c, e) => midi(e.v, P, v, Math.round(v.p.oct?.(c + e.b) ?? 0));
+  const clash = (a, b) => [1, 11].includes(Math.abs(a - b) % 12);
+  const steps = Array.from({ length: 22 }, (_, i) => i - 7);
+  function listen(P, voice, c) {
+    const peers = [],
+      kick = new Set(),
+      weight = Array(16).fill(0);
+    for (const v of P.v)
+      if (!v.mute && v !== voice) {
+        for (const e of active(P, v, c)) {
+          const k = tick(e.b);
+          if (v.kind === 'kick') kick.add(k);
+          const pitched = SY.includes(v.kind);
+          weight[k] += pitched && v.kind !== 'bass' ? 1.35 : 0.55;
+          if (pitched) peers.push({ start: e.b, end: e.b + e.d, pitch: tone(P, v, c, e) });
+        }
+      }
+    return { peers, kick, weight };
+  }
+  function friction(notes, start, end, pitch) {
+    let sum = 0;
+    for (const n of notes)
+      if (n.start < end && n.end > start && clash(n.pitch, pitch))
+        sum += (Math.min(n.end, end) - Math.max(n.start, start)) * (Math.abs(n.pitch - pitch) === 1 ? 1 : 0.55);
+    return sum;
+  }
+  function grid(v, c) {
+    const row = Array(16).fill(null);
+    for (const e of ask(v.n, c, v.seed)) {
+      const k = tick(e.b);
+      if (Math.abs(k - 16 * e.b) > 0.025 || k >= 16) return null; // Ne pas redresser un triolet.
+      if (!row[k]) row[k] = { notes: [], d: Math.max(1, Math.round(16 * e.d)) };
+      row[k].notes.push(e.v);
+    }
+    return row;
+  }
+  function print(row) {
+    const parts = [];
+    for (let k = 0; k < 16;) {
+      let width = 1;
+      while (k + width < 16 && !row[k + width] && width < (row[k]?.d || 16)) width++;
+      const pitches = row[k]?.notes;
+      const token = !pitches ? '~' : pitches.length === 1 ? pitches[0] : '[' + pitches.join(',') + ']';
+      parts.push(token + (width > 1 ? '@' + width : ''));
+      k += width;
+    }
+    return '[' + parts.join(' ') + ']';
+  }
+  // Preserve written slices including chord lengths and silences between replies.
+  function phrase(v) {
+    const text = flatLine(unfold(v.raw)[0])
+      .match(/"([^"]*)"/)?.[1]
+      .trim();
+    if (!text || text.length > 850) return;
+    if (/^<[^<>]+>$/.test(text)) {
+      // The editor can compact seven identical bars to [ ... ]!7. Expand
+      // outer repetitions only, leaving the inner rhythm and chords intact.
+      const bars = [];
+      let depth = 0,
+        token = '';
+      for (const ch of text.slice(1, -1) + ' ') {
+        if (ch === '[') depth++;
+        if (ch === ']') depth--;
+        if (depth < 0) return;
+        if (depth || !/\s/.test(ch)) {
+          token += ch;
+          continue;
+        }
+        if (!token) continue;
+        const match = /^(\[.*\]|~|x|o|-?\d+)(?:!([1-8]))?$/.exec(token);
+        if (!match) return;
+        for (let n = Number(match[2] || 1); n > 0; n--) bars.push(match[1]);
+        if (bars.length > 8) return;
+        token = '';
+      }
+      if (!depth && [2, 4, 8].includes(bars.length))
+        return Array.from({ length: Math.max(4, bars.length) }, (_, k) => bars[k % bars.length]);
+    }
+    // Nested selectors use their own clock. Re-using a long selector in every
+    // slot would reset its phase on each pass.
+    if (/[<>]/.test(text)) return;
+    return Array(4).fill('[' + text + ']');
+  }
+  function voiceLead(ctx, k, proposed, previous, last) {
+    const { v, P, c, ear, style } = ctx;
+    const b = tick(k / 16 + v.late) / 16;
+    const chord = chordAt(P, c, b);
+    const chordNotes = chord
+      ? chord.iv.map(n => (n + chord.root + 12) % 12)
+      : [0, 2, 4].map(n => (P.root + ladder(P.scale, n)) % 12);
+    const bass = v.kind === 'bass';
+    const reference = Number.isFinite(+previous) ? +previous : 0;
+    const oct = Math.round(v.p.oct?.(c + b) ?? 0);
+    const pitch = d => midi(String(d), P, v, oct);
+    const intended = pitch(proposed),
+      from = pitch(reference);
+    let best = reference,
+      cost = Infinity;
+    for (const d of steps) {
+      const p = pitch(d),
+        leap = Math.abs(p - from),
+        common = chordNotes.includes(p % 12);
+      const octave = leap === 12 && style === 'acidTek' && v.kind === 'acid';
+      const price =
+        0.47 * Math.abs(p - intended) +
+        0.23 * leap +
+        (octave ? 0 : Math.max(0, leap - (bass ? 5 : 7)) * 3) +
+        (common ? 0 : last || k % 4 === 0 || bass ? 5 : 0.7) +
+        (bass && p % 12 !== chordNotes[0] ? 1.5 : 0) +
+        120 * friction(ear.peers, b, b + 0.0625, p);
+      if (price < cost) {
+        cost = price;
+        best = d;
+      }
+    }
+    return String(best);
+  }
+  function change(ctx, input, variant) {
+    const { v, source, ear, style, roll } = ctx;
+    const [, stride, move, extra] = profile(style);
+    const row = source.slice(),
+      on = hits(row),
+      melodic = SY.includes(v.kind),
+      bass = v.kind === 'bass';
+    const fixed = new Set(on.slice(0, (melodic && on.length > 2) || ['clap', 'snare'].includes(v.kind) ? 2 : 1));
+    for (const k of on)
+      if (row[k].notes.length > 1 || row[k].notes.some(t => melodic && !/^-?\d+$/.test(t))) fixed.add(k);
+    const ringing = new Set();
+    // An extra attack between the first two pitches changes the hook, even
+    // if both original notes still occur at the correct time.
+    if (melodic && input) {
+      const opening = on.length > 2 ? on[1] : on[0];
+      for (let i = 0; i < opening; i++) if (!row[i]) ringing.add(i);
+    }
+    if (melodic)
+      for (const k of fixed) {
+        for (let i = k + 1; i < k + row[k].d; i++) ringing.add(i);
+      }
+    const beat = k => tick(k / 16 + v.late);
+    const space = k => ear.weight[beat(k)] + (bass && ear.kick.has(beat(k)) ? 100 : 0);
+    const available = k => k >= 0 && k < 16 && !row[k] && !ringing.has(k) && space(k) < 100;
+    // Anchor a four-on-the-floor kick. Only a light pickup may vary.
+    if (v.kind === 'kick') {
+      if (variant % 2 === 0) return row;
+      const k = [15, 14, 7, 11].filter(k => !row[k] && (!input || input[k] !== '~'))[Math.floor(variant / 2) % 4];
+      if (k != null) row[k] = { notes: ['o'], d: 1 };
+      return row;
+    }
+    const room = !melodic && input ? Math.min(1, extra) : extra + (bass ? 0 : variant % 2);
+    const cap = Math.max(fixed.size, Math.min(14, on.length + room));
+    if (input && input.some(t => t !== '~')) {
+      // Keep the model's positions and contour. Excess notes lose priority on
+      // crowded steps, not simply from the end of the bar.
+      const selected = input.flatMap((t, k) =>
+        t !== '~' && !fixed.has(k) && !ringing.has(k) && space(k) < 100
+          ? [{ k, price: space(k) + (source[k] ? -1 : 0) + (t === 'o' ? 0.45 : 0) + roll(60) / 100 }]
+          : []
+      );
+      for (const k of on) if (!fixed.has(k)) row[k] = null;
+      const keep = selected.sort((a, b) => a.price - b.price).slice(0, Math.max(0, cap - fixed.size));
+      for (const { k } of keep) row[k] = { notes: [input[k]], d: source[k]?.d || 1 };
+      for (const k of on)
+        if (hits(row).length < Math.max(1, Math.floor(on.length * 0.6)) && space(k) < 100) row[k] ??= source[k];
+    }
+    const movable = hits(row).filter(k => !fixed.has(k));
+    if (!input || input.every(t => t === '~') || variant >= 2) {
+      const end = movable.at(-1 - (variant % Math.min(2, movable.length || 1)));
+      const pivot = end ?? hits(row).at(-1);
+      const shift = (variant % 2 ? 1 : -1) * stride;
+      const options = [pivot + shift, pivot - shift, pivot + stride * 2, pivot - stride * 2, 15, 11, 9, 7, 13]
+        .filter(k => available(k) && k > on[0] && !fixed.has(k))
+        .map(k => ({
+          k,
+          cost:
+            space(k) +
+            0.22 * Math.abs(k - pivot - shift) +
+            roll(65) / 100 +
+            (style === 'roDub' && k % 4 === 0 ? 4 : 0)
+        }))
+        .sort((a, b) => a.cost - b.cost);
+      const dest = options[0]?.k;
+      if (end != null && (variant % 4 === 0 || (style === 'roDub' && movable.length > 1))) row[end] = null;
+      else if (dest != null) {
+        const base = row[pivot].notes.at(-1);
+        if (end != null && (hits(row).length >= cap || variant % 3 !== 1)) row[end] = null;
+        const degree = Number.isFinite(+base) ? +base : 0;
+        row[dest] = {
+          notes: [melodic ? String(degree + (variant % 2 ? 1 : -1) * (variant % 3 ? move : 1)) : 'o'],
+          d: 1
+        };
+      } else if (end != null) {
+        const x = row[end].notes[0];
+        row[end] = { ...row[end], notes: [melodic ? String(+x + move) : x === 'x' ? 'o' : 'x'] };
+      }
+    }
+    if (melodic) {
+      let past;
+      for (const k of hits(row)) {
+        if (row[k] !== source[k])
+          row[k].notes[0] = voiceLead(ctx, k, row[k].notes[0], past, k === hits(row).at(-1));
+        past = row[k].notes.at(-1);
+      }
+    }
+    return row;
+  }
+  function measure(P, v, c, ear) {
+    let rub = 0,
+      unison = 0,
+      span = 0,
+      high = 0,
+      last;
+    const events = active(P, v, c),
+      played = [];
+    for (const e of events) {
+      const k = tick(e.b);
+      if (v.kind === 'bass' && ear.kick.has(k)) unison++;
+      if (SY.includes(v.kind)) {
+        const p = tone(P, v, c, e);
+        if (last && last.b !== e.b) high += Math.max(0, Math.abs(p - last.p) - 12);
+        last = { p, b: e.b };
+        rub += friction(ear.peers, e.b, e.b + e.d, p);
+        span += e.d;
+      }
+      played.push([k, e.v, Math.round(96 * e.d)].join(':'));
+    }
+    return { rub, span, unison, high, count: events.length, played: played.join(' ') };
+  }
+  // A fresh graph keeps the listen cache and the playing deck completely separate.
+  function candidates(P, v, { style, age = 0, seed = 0, take = 0, input = null } = {}) {
+    if (!v || v.mute || v.loop || input?.every(row => row.every(t => t === '~'))) return [];
+    const bars = phrase(v);
+    if (!bars) return [];
+    const sections = [];
+    for (let offset = 0; offset < bars.length && sections.length < 2; offset++) {
+      const c = age + offset,
+        source = grid(v, c);
+      if (!source || !hits(source).length || !active(P, v, c).length) continue;
+      const ear = listen(P, v, c);
+      sections.push({ P, v, c, source, style, ear, base: measure(P, v, c, ear) });
+    }
+    if (!sections.length) return [];
+    const random = [v.raw, style]
+      .join('')
+      .split('')
+      .reduce((a, x) => stir(a, x.charCodeAt(0)), stir(seed, age));
+    const pool = new Map();
+    for (let j = 0; j < 8; j++) {
+      const rolls = seeded(stir(random, j)),
+        edited = bars.slice(),
+        diffs = [];
+      for (const [b, context] of sections.entries()) {
+        const row = change({ ...context, roll: rolls }, input?.[b], j + b);
+        edited[context.c % bars.length] = print(row);
+        diffs.push(input ? row.filter((cell, k) => (cell?.notes[0] ?? '~') !== input[b][k]).length : 0);
+      }
+      const pattern = '<' + edited.join(' ') + '>';
+      if (pool.has(pattern) || pattern.length > 2200) continue;
+      const voice = { ...v, n: parsePat(pattern, 0) },
+        trial = { ...P, v: P.v.map(x => (x === v ? voice : x)) };
+      let penalty = 0,
+        changed = 0,
+        first,
+        notes = 0,
+        before = 0,
+        risk = false;
+      for (const { c, ear, base } of sections) {
+        const a = measure(trial, voice, c, ear);
+        if (!a.count || a.high > base.high || a.unison > base.unison || a.rub > base.rub + 0.06) {
+          risk = true;
+          break;
+        }
+        if (a.played !== base.played) changed++;
+        if (a.played === first && v.kind !== 'kick') penalty += 5;
+        if (a.played === base.played) penalty += 1;
+        first = a.played;
+        notes += a.count;
+        before += base.count;
+        penalty += Math.abs(a.count - base.count) * 0.38 + a.rub * 18;
+      }
+      if (risk || !changed || (input && DR.includes(v.kind) && notes > before + sections.length)) continue;
+      const adjusted = diffs.some(Boolean);
+      penalty += diffs.reduce((a, b) => a + b, 0) * 0.45;
+      const summary = [
+        style === 'acidTek' && v.kind !== 'acid' ? 'Dalston · relance syncopée' : profile(style)[0],
+        v.name,
+        before + ' → ' + notes + ' attaques sur ' + sections.length + ' mes.',
+        ...(input ? [adjusted ? 'grille du modèle adaptée' : 'grille du modèle conservée'] : [])
+      ].join(' · ');
+      pool.set(pattern, { pattern, penalty, summary, adjusted, changed, notes, before });
+    }
+    const ranked = [...pool.values()].sort((a, b) => a.penalty - b.penalty);
+    if (!ranked.length) return [];
+    const skip = take % ranked.length;
+    return ranked.slice(skip).concat(ranked.slice(0, skip));
+  }
+  // A free-form score is authored, never silently rewritten. Compare only
+  // deteriorations caused by the new phrase, preserving intentional tensions.
+  function audit(base, P, keys, age = 0) {
+    const issues = [];
+    const harmony = keys.some(k => ['scale', 'chords', 'listen'].includes(k));
+    for (const v of P.v) {
+      if ((!harmony && !keys.includes(v.name)) || v.mute || !SY.includes(v.kind)) continue;
+      const old = base.v.find(x => x.name === v.name);
+      let before = 0,
+        after = 0,
+        played = 0,
+        doubles = 0;
+      for (let c = age; c < age + 4; c++) {
+        const a = measure(P, v, c, listen(P, v, c));
+        const b = old ? measure(base, old, c, listen(base, old, c)) : null;
+        before += b?.rub || 0;
+        after += a.rub;
+        played += a.span;
+        doubles += a.unison - (b?.unison || 0);
+      }
+      if (after - before > 0.38 && after > played * 0.22) issues.push(v.name + ' · frottements de demi-ton tenus');
+      if (doubles >= 6) issues.push(v.name + ' · ' + doubles + ' attaques de plus sur le kick');
+    }
+    return issues;
+  }
+  // Only numbers derived from the active deck. No sample IDs, text or refusal notes.
+  function phraseMap(P, name, first) {
+    const v = P.v.find(x => x.name === name);
+    const positions = events => [...new Set(events.map(e => tick(e.b)))].sort((a, b) => a - b);
+    return [first, first + 1].map(c => {
+      const ear = listen(P, v, c);
+      const chord = chordAt(P, c, 0);
+      const tones = (
+        chord ? chord.iv.map(n => chord.root + n) : [0, 2, 4].map(n => P.root + ladder(P.scale, n))
+      ).map(n => ((n % 12) + 12) % 12);
+      return {
+        motif: v ? positions(active(P, v, c)) : [],
+        kick: [...ear.kick].sort((a, b) => a - b),
+        open: ear.weight.flatMap((w, k) => (w < 0.5 ? [k] : [])),
+        tones: [...new Set(tones)]
+      };
+    });
+  }
+  return { candidates, audit, profile, phraseMap };
+})();
 
 // A transaction owns one version of one deck. Neither an id nor a permission
 // received from a model ever determines the author, the target or the clock.
@@ -53755,6 +54124,9 @@ const writing = (() => {
       byName.set(k, { raw: block.raw, line: block.line + 1, repeated: !!prev });
     }
     return { rows, byName };
+  }
+  function readPattern(raw) {
+    return raw ? flatLine(unfold(raw)[0]).match(/"([^"]*)"/)?.[1] : undefined;
   }
   function voicePattern(raw, key, pattern) {
     const kind = key.replace(/\d+$/, '');
@@ -53873,6 +54245,8 @@ const writing = (() => {
       bar: q.at === null ? null : q.at + 1,
       expires: q.expires + 1,
       changed: q.diff.map(d => d.key),
+      ...(q.music ? { music:q.music } : {}),
+      ...(q.review ? { review:q.review } : {}),
       ...(q.error ? { error: q.error } : {}),
       ...(q.landed ? { appliedRevision: q.landed } : {})
     };
@@ -54053,13 +54427,19 @@ const writing = (() => {
         diff,
         edits: replace
           ? null
-          : r.edits.map(e => ({ key: e.key, text: 'pattern' in e ? parts(code).byName.get(e.key).raw : e.text })),
+          : r.edits.map(e => 'pattern' in e ? { key:e.key, pattern:e.pattern } : { key:e.key, text:e.text }),
 
         pilot: source?.pilot,
         generation: source?.generation,
         order: source?.order
       };
       ready(q, nextBar);
+      if (author === 'model' || author === 'local') {
+        const review = musicalReply.audit(d.P, P, diff.map(v=>v.key), Math.max(0, (at ?? nextBar) - (d.origin?.start ?? 0)));
+        q.music = source.music;
+        if (review.length) q.review = review;
+        q.canRemember = diff.length === 1 && !!d.origin && P.v.some(v=>v.name===diff[0].key && !v.mute);
+      }
       // Take only project references that are already in the code or offered by
       // the musician. No model can select a private sample by guessing its ID.
       const offered = new Set([...DR, ...SY, 'top', 'cues'].flatMap(k => samples.offered(k)));
@@ -54073,7 +54453,7 @@ const writing = (() => {
       }
       ledger.set(r.id, { signature });
       waiting[i] = q;
-      return ok(structuredClone(setState(q, access[i] === 2 ? 'ready' : 'waiting')));
+      return ok(structuredClone(setState(q, access[i] === 2 && !q.review ? 'ready' : 'waiting')));
     } catch (e) {
       return error(e);
     }
@@ -54094,10 +54474,20 @@ const writing = (() => {
   // since the request. Only overlay the explicitly addressed blocks.
   function compose(q, incoming) {
     if (!q.edits || !incoming || incoming.code === q.previous) return { code: q.code, P: q.P };
+    // A pattern approval never authorises a new sound or the end of a break.
+    if (q.music) for (const edit of q.edits) {
+      const v = incoming.P.v.find(x => x.name === edit.key);
+      check(v && !v.mute && Array.from({length:8}, (_,n)=>n).some(n=>ask(v.n, (incoming.age??0)+n, v.seed).length),
+        'silence', 'La voix est en pause sur la nouvelle phrase.');
+    }
     const code = patch(incoming.code, q.edits),
       P = parseCode(code);
     check(P.bpm === incoming.P.bpm, 'tempo', 'Le tempo a changé.');
     rowGuard(q.side, q.diff, P, incoming);
+    if (q.author === 'model' || q.author === 'local') {
+      const concerns = musicalReply.audit(incoming.P, P, q.diff.map(v => v.key), incoming.age ?? 0);
+      check( concerns.every(x=>q.review?.includes(x)), 'harmony', 'La nouvelle phrase change l’équilibre · '+concerns.join(' · '));
+    }
     return { code, P };
   }
   function land(c, i, incoming) {
@@ -54146,9 +54536,7 @@ const writing = (() => {
                 edits: [
                   {
                     key: focus[i],
-                    pattern: parts(q.previous)
-                      .byName.get(focus[i])
-                      ?.raw.match(/"([^"]*)"/)?.[1]
+                    pattern: readPattern(parts(q.previous).byName.get(focus[i])?.raw)
                   }
                 ]
               }
@@ -54301,6 +54689,7 @@ const writing = (() => {
       deck: labels[i],
       code,
       locked: duo.writingPins(i),
+      phrase: musicalReply.phraseMap(d.P,focus[i],Math.max(0,slot.bar-item.start)),
       ...(focus[i]
         ? { patternOnly: focus[i], pitched: SY.includes(d.P.v.find(v => v.name === focus[i]).kind) }
         : {}),
@@ -54324,6 +54713,7 @@ const writing = (() => {
       i = sideOf(id.deck);
     if (!send[i] || !access[i] || !order || pilot.generation !== generation) return;
     try {
+      let music;
       if (context.input.patternOnly) {
         const valid = t =>
           typeof t === 'string' &&
@@ -54336,7 +54726,12 @@ const writing = (() => {
           'La réponse doit contenir deux mesures de 16 pas.'
         );
         if (value.every(row => row.every(t => t === '~'))) return;
-        value = '<' + value.map(row => '[' + row.join(' ') + ']').join(' ') + '>';
+        verify(i,id);
+        const v = onDeck(i).P.v.find(x => x.name === context.input.patternOnly);
+        const choice = v && proposals(i,v,value,bar);
+        check(choice, 'phrase', 'Cette réponse ne laisse pas assez de place à la phrase. La ligne reste intacte.');
+        value = choice.pattern;
+        music = choice.summary;
       }
       if (typeof value !== 'string' || !value.trim()) return;
       check(value.length <= 32001, 'size', 'Partition trop longue.');
@@ -54359,7 +54754,7 @@ const writing = (() => {
             };
       const r = call(
         { ...id, ...request, id: 'plan-' + ++serial, bar: bar + 1 },
-        { author: 'model', pilot, generation, order }
+        { author: 'model', pilot, generation, order, music }
       );
       if (!r.ok) note(i, r.error.message);
     } catch (e) {
@@ -54367,26 +54762,78 @@ const writing = (() => {
     }
   }
   const newId = () => 'dj-' + ++serial;
+  const turns = [new Map(), new Map()];
+  function proposals(i, v, input, at) {
+    const d = onDeck(i),
+      e = d.origin;
+    const style = e?.recipe.style || showRun?.flow?.style || $('lcStyle').value;
+    const age = Math.max(0, at - (e?.start ?? 0));
+    const id = identity(i),
+      key = [id.title, id.revision, v.name].join('/');
+    const map = turns[i];
+    const last = map.get(key);
+    const ideas = musicalReply.candidates(d.P, v, {
+      style,
+      age,
+      seed: e?.recipe.seed ?? d.P.seed,
+      input
+    });
+    const pool = ideas.filter((x) => {
+      const raw = voicePattern(v.raw, v.name, x.pattern);
+      return !duo.writingConflict(i, v.name, { ...v, raw });
+    });
+    const previous = pool.findIndex((x) => x.pattern === last);
+    if (!pool.length) return;
+    const chosen = pool[(previous + 1) % pool.length];
+    if (map.size > 64) map.clear();
+    map.set(key, chosen.pattern);
+    const avoided = ideas.length - pool.length;
+    return {
+      pattern: chosen.pattern,
+      summary: chosen.summary + (avoided ? ' · ' + avoided + ' refus évité' + (avoided > 1 ? 's' : '') : '')
+    };
+  }
   function sample(i) {
     const d = onDeck(i);
-    const free = v => !v.mute && !duo.kept(i, v.name) && !duo.silenced(d.P, v.name);
-    const pick = kinds => d.P.v.find(v => free(v) && kinds.includes(v.kind));
-    const v = focus[i]
-      ? d.P.v.find(v => v.name === focus[i] && free(v))
-      : pick(['acid', 'pluck', 'lead', 'stab', 'keys', 'bell']) ||
-        pick(['bass']) ||
-        pick(['hat', 'rim', 'clap']) ||
-        d.P.v.find(free);
-    if (!v) return note(i, 'Libère une voix pour essayer une réponse.');
-    const bits = SY.includes(v.kind)
-      ? v.kind === 'bass'
-        ? '~ 0 ~ ~ 0 ~ <0 -2> ~'
-        : '~ 0 ~ <2 4> ~ ~ 2 <~ 0>'
-      : '~ x ~ <x ~> ~ x ~ ~';
-    return local(i, { op: 'score.patch', edits: [{ key: v.name, pattern: bits }] }, 'local');
+    const free = (v) => !v.mute && !duo.kept(i, v.name) && !duo.silenced(d.P, v.name);
+    const order = 'acid lead ping fm pluck wood dub keys reed stab bass hat rim clap'.split(' ');
+    const priority = (v) => (v.theme ? -1 : order.includes(v.kind) ? order.indexOf(v.kind) : order.length);
+    const voices = d.P.v
+      .filter((v) => free(v) && (!focus[i] || focus[i] === v.name))
+      .sort((a, b) => priority(a) - priority(b));
+    for (const v of voices) {
+      const answer = proposals(i, v, null, nextBar + 1);
+      if (!answer) continue;
+      return local(
+        i,
+        { op: 'score.patch', edits: [{ key: v.name, pattern: answer.pattern }] },
+        'local',
+        answer.summary
+      );
+    }
+    note(
+      i,
+      voices.length
+        ? 'Aucune variation compatible ici. Essaie une autre voix ou une autre phrase.'
+        : 'Libère une voix pour essayer une réponse.'
+    );
   }
-  function local(i, data, author) {
-    const r = call({ ...identity(i), ...data, id: newId() }, { author });
+  function remember(i) {
+    const q = waiting[i];
+    if (!q || q.status === 'applying' || !q.canRemember) return;
+    try {
+      ready(q, nextBar);
+      const h = duo.rejectProposal(i, q.P, q.diff[0].key);
+      if (!h) return note(i, 'La platine a changé. Aucune note enregistrée.');
+      drop(i, 'declined');
+      note(i, 'Refus mémorisé · ' + h.voice + ' · motif modifiable dans Mémoire');
+      duo.book(h.id);
+    } catch (e) {
+      note(i, e.message);
+    }
+  }
+  function local(i, data, author, music) {
+    const r = call({ ...identity(i), ...data, id: newId() }, { author, music });
     if (!r.ok) note(i, (r.error.line ? 'L. ' + r.error.line + ' · ' : '') + r.error.message);
     else if ($('lcDesk').open) $('writeSide' + i).scrollIntoView({ block: 'nearest' });
   }
@@ -54443,6 +54890,11 @@ const writing = (() => {
     $('writeUndo' + i).hidden = !!q || !undo[i] || stamp(i).revision !== undo[i]?.revision;
     $('writeAccept' + i).hidden = q?.status !== 'waiting';
     $('writeDecline' + i).hidden = !q || q.status === 'applying';
+    $('writeReject' + i).hidden = !q?.canRemember || q.status === 'applying';
+    const info = $('writeMusic' + i);
+    const copyMusic = [q?.music, q?.review && 'Avis du DJ requis · ' + q.review.join(' · ')].filter(Boolean).join(' — ');
+    info.hidden = !copyMusic;
+    if (info.textContent !== copyMusic) info.textContent = copyMusic;
     const cue = $('writeCue' + i);
     cue.hidden = !q || q.status === 'applying';
     cue.disabled = !!rendering;
@@ -54602,6 +55054,7 @@ const writing = (() => {
         '<p role="status" id="writeStatus' +
         i +
         '"></p>' +
+        '<p id="writeMusic' + i + '" hidden></p>' +
         '<pre id="writeDiff' +
         i +
         '" tabindex="0" aria-label="Changements de la partition ' +
@@ -54613,7 +55066,8 @@ const writing = (() => {
         i +
         '" class="go" hidden>Jouer</button><button id="writeDecline' +
         i +
-        '" hidden>Écarter</button><button id="writeUndo' +
+        '" hidden>Écarter</button><button id="writeReject' + i +
+        '" hidden title="Écarter ce motif, le mémoriser et préciser la raison">Mémoriser le refus</button><button id="writeUndo' +
         i +
         '" hidden>Revenir à la partition précédente</button></div>' +
         '<details><summary>Essayer un code sur ' +
@@ -54652,6 +55106,7 @@ const writing = (() => {
       $('writeSample' + i).onclick = () => sample(i);
       $('writeAccept' + i).onclick = () => approve(i);
       $('writeDecline' + i).onclick = () => drop(i, 'declined');
+      $('writeReject' + i).onclick = () => remember(i);
       $('writeUndo' + i).onclick = () => {
         const before = undo[i];
         if (!before) return;
@@ -54693,9 +55148,7 @@ const writing = (() => {
       $('writeRead' + i).onclick = () => {
         base = identity(i);
         text.value = focus[i]
-          ? onDeck(i)
-              .P.v.find(v => v.name === focus[i])
-              ?.raw.match(/"([^"]*)"/)?.[1] || ''
+          ? readPattern(onDeck(i).P.v.find(v => v.name === focus[i])?.raw) || ''
           : onDeck(i).code;
         text.focus();
       };
