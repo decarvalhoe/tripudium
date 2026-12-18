@@ -252,7 +252,7 @@
   </style>
   <main>
     <header>
-      <b>Ⅲ &nbsp; Tripudium</b><small>Écoute à l’aveugle &nbsp; / &nbsp; −21 LUFS</small
+      <b>Ⅲ &nbsp; Tripudium</b><small id="level">Écoute à l’aveugle &nbsp; / &nbsp; −21 LUFS</small
       ><output id="done"></output>
     </header>
     <div id="meter"><div></div></div>
@@ -296,7 +296,7 @@
     </section>
     <section>
       <div class="split">
-        <small>Ton choix pour les trois sections</small><span id="coverage" class="compact"></span>
+        <small id="question">Ton choix pour les trois sections</small><span id="coverage" class="compact"></span>
       </div>
       <p class="compact">
         Passe de A à B en cours de boucle. Le côté de chaque version reste le même pour ce titre.
@@ -343,6 +343,19 @@
       roDub: 'București deep/dub',
       acidTek: 'Dalston acid'
     };
+    const relay = !!list[0].span;
+    if (relay) {
+      $('level').textContent = 'Transitions à l’aveugle  /  −20 LUFS';
+      $('question').textContent = 'Quelle version garderais-tu en club ?';
+      $('advance').textContent = 'Passage suivant →';
+      document.title = 'Tripudium · Transitions à l’aveugle';
+      document.querySelector('details p').textContent =
+        'Même paire de titres, mêmes niveaux de départ et même trajectoire du crossfader. Une version laisse les motifs se superposer, l’autre répartit les attaques entre les platines. Quatre mesures de contexte de chaque côté. La version change de côté au hasard entre les titres.';
+      document.querySelector('details p + p').textContent =
+        'A et B basculent au même instant. Les touches 1, 2 et 3 rejoignent les repères. Espace suspend la lecture et M marque le premier défaut. Les notes restent dans le navigateur. Exporte le bilan avant de déplacer le fichier.';
+      $('title').style.fontSize = 'clamp(22px,4.5vw,36px)';
+    }
+    let loaded = null;
     const key = 'tripudium.blind.' + data.id;
     let notes = {},
       index = 0,
@@ -365,10 +378,11 @@
       if (list.some((x) => x.style === s)) $('style').add(new Option(label, s));
     function progress() {
       const done = list.filter((x, i) => Number.isInteger(notes[i]?.vote)).length;
-      $('done').textContent = done + ' / ' + list.length + ' titres';
+      $('done').textContent = done + ' / ' + list.length + (relay ? ' relais' : ' titres');
       $('meter').firstElementChild.style.width = (100 * done) / list.length + '%';
       const recordNow = record();
-      $('coverage').textContent = recordNow.heard.length + ' / 6 extraits lancés';
+      $('coverage').textContent =
+        recordNow.heard.length + (relay ? ' / 2 versions lancées' : ' / 6 extraits lancés');
       const m = recordNow.marker;
       $('marker').textContent = m
         ? 'Version ' + m.side + ' · mesure ' + m.bar + ' · ' + m.seconds.toFixed(2) + ' s dans la boucle'
@@ -378,13 +392,13 @@
       press($('defect'), recordNow.serious);
       [...$('votes').children].forEach((b, k) => {
         press(b, recordNow.vote === k);
-        b.disabled = recordNow.heard.length < 6;
+        b.disabled = recordNow.heard.length < (relay ? 2 : 6);
       });
       $('reveal').textContent = Number.isInteger(recordNow.vote)
         ? 'Nouvelle proposition en ' +
           'AB'[list[index].newSide] +
           ' · ' +
-          (list[index].discovery ? 'graine réservée' : 'graine de travail') +
+          (relay ? 'graine' : list[index].discovery ? 'graine réservée' : 'graine de travail') +
           ' · ' +
           list[index].seed
         : '';
@@ -403,6 +417,7 @@
       index = i;
       part = 0;
       side = 0;
+      loaded = null;
       const item = list[i];
       $('style').value = item.style;
       $('track').replaceChildren(
@@ -415,7 +430,7 @@
       $('parts').replaceChildren(
         ...item.cues.map(({ age }, j) => {
           const b = document.createElement('button');
-          b.textContent = 'Mes. ' + (age + 1) + '–' + (age + 2);
+          b.textContent = relay ? item.cues[j].voice : 'Mes. ' + (age + 1) + '–' + (age + 2);
           b.onclick = () => section(j);
           return b;
         })
@@ -424,11 +439,13 @@
     }
     function paint() {
       const cue = list[index].cues[part];
-      $('what').textContent =
-        'Écoute la ligne ' +
-        cue.voice +
-        (cue.instrument === cue.voice ? '' : ' · son ' + cue.instrument) +
-        ' dans le mix.';
+      const item = list[index];
+      $('what').textContent = relay
+        ? item.keys.join(' → ') + ' · transition de ' + item.span + ' mesures · quatre mesures avant et après'
+        : 'Écoute la ligne ' +
+          cue.voice +
+          (cue.instrument === cue.voice ? '' : ' · son ' + cue.instrument) +
+          ' dans le mix.';
       [...$('parts').children].forEach((b, j) => press(b, j === part));
       ['a', 'b'].forEach((id, j) => press($(id), players.length && j === side));
       $('pause').textContent = players.length ? 'Pause' : 'Lecture';
@@ -459,12 +476,24 @@
     function frame(gen) {
       if (gen !== epoch || !players.length) return;
       $('playhead').style.transform = 'scaleX(' + elapsed() / length + ')';
+      if (relay && ctx.state === 'running') {
+        const item = list[index],
+          bar = Math.floor((item.bars * elapsed()) / length);
+        const position =
+          bar < 4
+            ? 'Avant le relais'
+            : bar < 4 + item.span
+              ? 'Relais ' + (bar - 3) + ' / ' + item.span
+              : 'Sortie';
+        const time = 'AB'[side] + ' · ' + position + ' · m. ' + (item.cues[0].age + 1 + bar);
+        if ($('clock').textContent !== time) $('clock').textContent = time;
+      }
       requestAnimationFrame(() => frame(gen));
     }
     function choose(n) {
       side = n;
       players.forEach(({ gain }, i) => gain.gain.setTargetAtTime(i === side ? 1 : 0, ctx.currentTime, 0.007));
-      const stamp = 2 * part + side;
+      const stamp = relay ? side : 2 * part + side;
       if (!record().heard.includes(stamp)) record().heard.push(stamp);
       $('clock').textContent = 'Boucle ' + 'AB'[side] + ' · ' + length.toFixed(2) + ' s';
       save();
@@ -487,17 +516,22 @@
           master.gain.value = $('volume').value / 100;
         }
         await ctx.resume();
-        const buffers = await Promise.all(
-          list[index].cues[part].pair.map((id) => {
-            const raw = atob($('clip' + id).textContent);
-            const bytes = new Uint8Array(raw.length);
-            for (let j = 0; j < bytes.length; j++) bytes[j] = raw.charCodeAt(j);
-            return ctx.decodeAudioData(bytes.buffer);
-          })
-        );
+        const buffers =
+          loaded ||
+          (await Promise.all(
+            list[index].cues[part].pair.map((id) => {
+              const raw = atob($('clip' + id).textContent);
+              const bytes = new Uint8Array(raw.length);
+              for (let j = 0; j < bytes.length; j++) bytes[j] = raw.charCodeAt(j);
+              return ctx.decodeAudioData(bytes.buffer);
+            })
+          ));
         if (gen !== epoch) return;
+        if (relay) loaded = buffers;
         length = buffers[0].duration;
-        start = ctx.currentTime + 0.025;
+        const skip = relay ? (list[index].cues[part].offset * length) / list[index].bars : 0;
+        const launch = ctx.currentTime + 0.025;
+        start = launch - skip;
         players = buffers.map((audio, i) => {
           const node = ctx.createBufferSource(),
             gain = ctx.createGain();
@@ -506,7 +540,7 @@
           gain.gain.value = i === side ? 1 : 0;
           node.connect(gain);
           gain.connect(master);
-          node.start(start);
+          node.start(launch, skip);
           return { node, gain };
         });
         choose(side);
@@ -523,7 +557,7 @@
     $('style').onchange = () => select(group()[0]);
     $('track').onchange = () => select(+$('track').value);
     function step(n) {
-      const g = group();
+      const g = relay && group().length === 1 ? list.map((_, i) => i) : group();
       select(g[(g.indexOf(index) + g.length + n) % g.length]);
     }
     $('prev').onclick = () => step(-1);
@@ -560,7 +594,9 @@
         record().marker = {
           part,
           side: 'AB'[side],
-          bar: list[index].cues[part].age + 1 + Math.floor((2 * elapsed()) / length),
+          bar: relay
+            ? list[index].cues[0].age + 1 + Math.floor((list[index].bars * elapsed()) / length)
+            : list[index].cues[part].age + 1 + Math.floor((2 * elapsed()) / length),
           seconds: +elapsed().toFixed(3)
         };
       save();
@@ -614,7 +650,7 @@
       });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'tripudium-ecoute.json';
+      a.download = relay ? 'tripudium-transitions.json' : 'tripudium-ecoute.json';
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     };

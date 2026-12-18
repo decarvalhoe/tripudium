@@ -29,6 +29,8 @@ La [liste principale nº 36](https://github.com/decarvalhoe/tripudium/issues/36)
 
 La [partition de l’agent](ecriture-musicale.md) réunit écriture ciblée, préécoute, jeu de deux platines et client local. Le [banc des réponses musicales](ecoute-reponses.md) isole une intervention dans son contexte sur Peak Time, Hypnotic, București et Dalston. Reporter les décisions humaines par niche dans #28. Les essais de refus et d’oubli relèvent de #29.
 
+Les [relais musicaux](relais-musicaux.md) couvrent le dialogue A/B, le test des six favoris et l’écoute comparative des transitions. Consigner dans #28 les passages retenus ou écartés et dans #30 les gestes qui doivent rester prioritaires.
+
 ## À chaque reprise
 
 Consulter la liste principale puis le chantier visé. Vérifier la version de scène et les branches en cours. Consigner la PR, les commandes de test, les limites et la décision encore attendue dans le chantier. Fermer sur preuve du critère de réception. Une simulation, une écoute musicale et une répétition matérielle répondent à des questions différentes.
