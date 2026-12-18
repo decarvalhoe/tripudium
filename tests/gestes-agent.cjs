@@ -28,8 +28,12 @@ const { music, output } = require('../src/abonnements.cjs');
       };
       if (req.method() === 'OPTIONS') return r.fulfill({ status: 204, headers });
       if (u.pathname === '/local-models')
-        return r.fulfill({ headers, json: { session: 'demo', models: [{ id: 'test' }] } });
+        return r.fulfill({ headers, json: { session: 'demo', mixProtocol: 'named-v1', targetMix: true, hints: true, models: [{ id: 'test' }] } });
       packets.push(req.postDataJSON());
+      if (packets.at(-1).duet?.signs) {
+        const wrong = packets.at(-1).hint.includes('inverse');
+        return r.fulfill({headers, json: {moves, touch: [[1, 0, wrong ? 3 : -3, -1], [2, 1, 3, 2]]}});
+      }
       const addr = (name, key) =>
         packets.at(-1)?.duet?.knobs?.findIndex(([n, k]) => n === name && k === key) + 1;
       const routes = [addr('deck', 'mid'), addr('master', 'feedback')].filter(Boolean);
@@ -287,6 +291,36 @@ const { music, output } = require('../src/abonnements.cjs');
     );
     assert.ok((await read()).moving.length >= 2);
     console.log('Modèle simulé · quatre courbes appliquées ensemble en mesure', landed.bar);
+    await p.keyboard.press('Escape');
+    await p.waitForFunction(() => !$('lcDesk').open);
+    const send = async text => {
+      await p.fill('#aiHint', text);
+      await p.click('#aiSend');
+      await p.waitForFunction(() => !showRun.flow.pilot.job);
+    };
+    const n = packets.length;
+    for (const invalid of ['@__proto__.x', '@deck.unknown', '@deck.mid @deck.mid-', '@acid.cut+']) {
+      await send(invalid);
+      assert.equal(await p.inputValue('#aiHint'), invalid);
+      assert.equal(packets.length, n);
+    }
+    await p.fill('#aiHint', '');
+    await p.focus('#aiTarget');
+    await p.selectOption('#aiTarget', '@deck.mid');
+    assert.equal(await p.inputValue('#aiHint'), '@deck.mid');
+    const cue = '@deck.mid- @master.feedback+';
+    await send(cue + ' test inverse');
+    assert.equal((await read()).pending, null);
+    await send(cue);
+    const narrow = packets.at(-1).duet;
+    assert.deepEqual(narrow.signs, [-1, 1]);
+    assert.deepEqual(narrow.knobs.map(r => r.slice(0, 2)), [['deck', 'mid'], ['master', 'feedback']]);
+    assert.deepEqual(narrow.choices, []);
+    assert.equal((await read()).pending.paths.length, 2);
+    await p.click('#aiClear');
+    assert.equal((await read()).pending, null);
+    await p.click('#lcAgent');
+    console.log('Cibles exactes, sens, commande réservée et retrait du prochain geste vérifiés');
     await grant('observe');
     assert.equal((await read()).pending, null);
     assert.deepEqual(errors, []);

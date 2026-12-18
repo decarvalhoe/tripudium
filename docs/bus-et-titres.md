@@ -87,6 +87,18 @@ Le modèle reçoit les noms exacts des commandes disponibles et leurs positions.
 
 La propriété `history` de `TripudiumLive.inspect('A')` distingue la provenance (`source`), le modèle, les écarts reçus (`requested`) et ceux programmés (`paths`). Pendant le geste, `knobs.read` expose dans `activity` les valeurs écrites et effectives. Les valeurs effectives sont les consignes du moteur, avant le lissage des paramètres audio. `meters.read` donne les niveaux à la sortie.
 
+### Confier quelques réglages à Ollama
+
+Une fois le modèle activé, ferme la fenêtre Agent avec Échap. Dans la barre de consigne, **+ Cible** insère une commande disponible sur la prochaine platine. Termine le nom par `+` pour monter, `-` pour descendre, ou laisse le modèle choisir le sens. Par exemple, sur London Soul avec les bus, l’EQ et les effets autorisés, essaie cette consigne.
+
+```text
+@hat.busecho+ @deck.mid- @master.feedback+ Appel du charley puis réponse tardive du délai
+```
+
+Le modèle choisit les valeurs et les silences autour de chaque courbe. Seules les modulations Ollama de cette consigne sont ciblées. Les changements d’arrangement, les droits d’écriture, le jeu continu du studio et tes gestes restent indépendants. Pour isoler le modèle, désactive le jeu continu et laisse l’écriture en lecture seule.
+
+Les cibles forment un ensemble de 1 à 16 commandes. Une ligne gardée, une cible absente, une direction incorrecte ou deux commandes agissant sur le même paramètre empêchent le lot de jouer. Une consigne refusée à la saisie laisse le plan précédent intact. **Effacer** annule les propositions en attente. Une courbe déjà lancée finit son retour ou cède immédiatement la place à ta main. Si le bouton manque, actualise aussi le relais local.
+
 ## Contrôles reproductibles
 
 - `node tests/groupes-live.cjs` vérifie les fondus des quatre durées, le trajet du casque, les pads simulés, les dimensions du panneau et la prise du fondu.
