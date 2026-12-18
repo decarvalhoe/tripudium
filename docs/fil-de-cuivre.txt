@@ -1,0 +1,13 @@
+// Fil de cuivre · 4 mesures
+bpm 142
+scale g minor
+swing .08
+feel .07
+duck .46
+space studio
+seed 483
+kick "x*4" gain .82 decay .28 punch .76
+hat "~ x ~ x ~ x ~ [x o]" gain .30 decay .093
+clap "~ x ~ x" gain .36 room .21
+bass "~ 0 ~ 0 ~ 0 ~ <2 -2>" gain .54 gate .58 cut 360
+acid "0 ~ 7 ~ 2 3 ~ 0 ~ -2 ~ 2 0 ~ <3 5> ~" gain .36 cut 380..2600/4:sin reso 8 decay .16 delay .22
