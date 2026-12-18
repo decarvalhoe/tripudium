@@ -68,7 +68,7 @@ Une commande accepte jusqu’à 16 courbes distinctes sur 1/16 à 8 mesures. En 
 
 Les modèles reçoivent `duet.knobs` et peuvent renvoyer les mêmes courbes dans `touch` pour la première phrase de huit mesures de leur plan. Une réponse vide laisse jouer la partition. Les relais individuels restent téléchargeables seuls. Une commande CLI passe par la boucle locale déjà appairée. Le client n’ouvre aucun accès distant.
 
-Le moteur applique les paramètres sonores à l’attaque suivante et les paramètres rythmiques lors de la préparation de la mesure. Une note déjà déclenchée ne change pas rétroactivement de timbre. Les courbes visent les potentiomètres de timbre des lignes. Le master, les bus de mixage, les effets directs et les entrées matérielles ont leurs propres commandes. Les temps de réponse du fournisseur s’ajoutent à la préparation du plan. Les courbes déjà reçues s’exécutent sans nouvel appel.
+Le moteur applique les paramètres sonores à l’attaque suivante et les paramètres rythmiques lors de la préparation de la mesure. Une note déjà déclenchée ne change pas rétroactivement de timbre. Les [bus de mixage et effets globaux](bus-et-titres.md) se jouent avec les mêmes courbes dès que le DJ les autorise. Les entrées matérielles restent indépendantes. Les temps de réponse du fournisseur s’ajoutent à la préparation du plan. Les courbes déjà reçues s’exécutent sans nouvel appel.
 
 ## Passages entre titres et contrôles
 

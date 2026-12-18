@@ -75,6 +75,7 @@ if (essai.ok) {
 
 | Requête | Données et résultat |
 | --- | --- |
+| `title.compose` | Générer [un titre ou une phrase](bus-et-titres.md) avec la même écriture que les sets, sans changer le mix. |
 | `capabilities.list`, `language.schema` | Opérations, droits, formes des motifs, vocabulaire, instruments, sons intégrés, échelles et bornes du compilateur. |
 | `session.snapshot`, `score.read` | Les deux platines ou une seule avec `deck`. Identité, révision, texte, lignes protégées, commandes tenues, mesures, historique récent, proposition et dernière décision. |
 | `score.compile` | `code`, `bars` de 1 à 16 et `events` facultatif. Renvoie voix, positions et hauteurs des attaques ou une erreur de ligne. |

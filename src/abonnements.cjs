@@ -203,6 +203,9 @@ function duetRules(d) {
     ' For cue one, duet.hands lists controls held by the DJ. duet.played gives recent main mix attack counts per voice. Never touch held controls. ';
   return (
     base +
+    (d.knobs?.some(([name, key]) => ['deck','master'].includes(name) || /^(bus|group)/.test(key))
+      ? 'When listed, bus* affects one voice, group* its section (kit, lowend, tonal, texture), deck the playing channel and master the whole room. Never double a group with a member on the same control. Keep the bass stable. Prefer a single short melodic echo with a restrained feedback answer. Delay time is stepped. '
+      : '') +
     (d.knobs?.length
       ? 'Play the existing lines. duet.knobs lists [voice,parameter,positionPercent]. Set touch to concurrent paths [[knobIndex,delta,...],...] using 1-based indices into knobs. Each path has 1 to 32 signed integer offsets in percentage points (-100..100) relative to the score, evenly spaced across 8 bars, with automatic return. Prefer 2 to 5 coordinated subtle gestures, call and response or a build and release. Leave headroom. Example [[1,3,9,4],[2,0,-6,3]]. Use [] to abstain. '
       : 'duet.choices lists [voice,parameter,start,target]. Set touch to 0 for none or a 1-based index in choices. ')

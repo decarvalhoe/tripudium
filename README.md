@@ -16,7 +16,7 @@
 
 # Un studio d’algorave dans un fichier HTML
 
-[Écrire avec l’agent · API et CLI](docs/ecriture-musicale.md) · [Suivi de la scène · nº 36](https://github.com/decarvalhoe/tripudium/issues/36) · [Décisions et chantiers](docs/suivi-live.md) · [Plan de jeu et critères de réception](docs/plan-live.md)
+[Écrire avec l’agent · API et CLI](docs/ecriture-musicale.md) · [Jouer les bus et les effets](docs/bus-et-titres.md) · [Suivi de la scène · nº 36](https://github.com/decarvalhoe/tripudium/issues/36) · [Décisions et chantiers](docs/suivi-live.md) · [Plan de jeu et critères de réception](docs/plan-live.md)
 
 Tu écris la musique en code, deux platines la mixent, et le même programme devient l’image projetée derrière toi. Si tu lâches les commandes, un agent intégré au navigateur compose la suite et enchaîne les titres. Tu reprends la main quand tu veux, sans couper le son.
 
