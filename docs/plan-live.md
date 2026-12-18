@@ -130,7 +130,7 @@ Pour les instruments, partir d’un même motif entendu avec plusieurs articulat
 
 ### Déjà utilisable hors connexion
 
-La commande locale `node outils/tripu.cjs` expose trois opérations du lot 5. `schema` décrit les capacités de composition. `check` localise une erreur, recense les voix et détaille au besoin les attaques. `preview` rend la proposition en WAV sur le chemin audio de l’arrangeur. Un agent peut donc corriger sa réponse avant de la soumettre au DJ. La session expose maintenant la lecture et les droits de modulation décrits dans [le guide](agent-local.md). Le contrôle distant de l’ensemble du langage reste ouvert.
+La commande locale `node outils/tripu.cjs` expose trois opérations du lot 5. `schema` décrit les capacités de composition. `check` localise une erreur, recense les voix et détaille au besoin les attaques. `preview` rend la proposition en WAV sur le chemin audio de l’arrangeur. Un agent peut donc corriger sa réponse avant de la soumettre au DJ. La session expose maintenant la lecture et les droits de modulation décrits dans [le guide](agent-local.md). Le [client appairé et l’API d’écriture](ecriture-musicale.md) ajoutent la lecture, la vérification et la modification du programme de chaque platine pendant un concert. Les opérations de composition sont décrites dans ce guide. Le tableau qui suit conserve la cible des autres domaines.
 
 ```sh
 node outils/tripu.cjs check docs/fil-de-cuivre.txt --bars 4 --events

@@ -1,15 +1,15 @@
 #!/usr/bin/env node
-// Read-only score tools. All musical work runs inside a disposable, offline copy
-// of the studio. No user profile, bridge, providers or live decks are connected.
+// The default tools run in a disposable offline copy. Only the explicit live
+// subcommand starts the paired, loopback-only stdio client.
 'use strict';
 
 const fs = require('node:fs');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { createHash } = require('node:crypto');
-const digest = (bytes) => createHash('sha256').update(bytes).digest('hex');
+const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const usage =
-  'node outils/tripu.cjs schema | check FICHIER [--bars 4] [--events] | preview FICHIER --wav NOUVEAU.wav [--bars 4] [--events]';
+  'node outils/tripu.cjs live | schema | check FICHIER [--bars 4] [--events] | preview FICHIER --wav NOUVEAU.wav [--bars 4] [--events]';
 const failure = (reason, message) => Object.assign(Error(message), { reason });
 
 function options([command, file, ...args]) {
@@ -51,26 +51,12 @@ async function inspect({ command, code, bars, events }) {
   await studioTones.ready;
   const base = { version: 1, command, scope: 'offline' };
   const err = (reason, message, line) => ({ ...base, ok: false, error: { reason, message, line } });
-  const round = (x) => +x.toFixed(6);
+  const round = x => +x.toFixed(6);
   if (command === 'schema') {
-    const instruments = [...DR, ...SY].map((kind) => ({
-      kind,
-      pitched: SY.includes(kind),
-      sounds: studioTones.options(kind).filter((k) => !studioTones.has(k) || studioTones.available),
-      layers: layers.options(kind).filter((k) => !studioTones.has(k) || studioTones.available)
-    }));
     return {
       ...base,
       ok: true,
-      globals: GLOBALS,
-      numeric: NUM,
-      ranges: LIM,
-      instruments,
-      scales: SC,
-      spaces: Object.keys(SPACES),
-      niches: Object.keys(studies),
-      limits: { bars: [1, 16], voices: 24, characters: 32000 },
-      positions: { bar: 1, beat: 1, line: 1, column: 1 },
+      ...scoreLanguage(),
       commands: ['schema', 'check', 'preview']
     };
   }
@@ -107,7 +93,7 @@ async function inspect({ command, code, bars, events }) {
     }
   }
   if (!Number.isFinite(power)) return err('audio', 'Valeur non finie dans le rendu.');
-  const db = (v) => (v > 0 ? round(20 * Math.log10(v)) : null);
+  const db = v => (v > 0 ? round(20 * Math.log10(v)) : null);
   result.audio = {
     sampleRate: audio.sampleRate,
     channels: 2,
@@ -138,7 +124,7 @@ async function main(args) {
   });
   try {
     const page = await browser.newPage({ offline: true, serviceWorkers: 'block' });
-    await page.route(/^https?:/, (r) => r.abort());
+    await page.route(/^https?:/, r => r.abort());
     await page.goto(pathToFileURL(path.resolve(__dirname, '../index.html')).href);
     const result = await page.evaluate(inspect, o);
     if (o.code) result.revision = digest(o.code);
@@ -154,13 +140,15 @@ async function main(args) {
   }
 }
 
-main(process.argv.slice(2))
-  .catch((e) => ({
-    version: 1,
-    ok: false,
-    error: { reason: e.reason || e.code || 'runtime', message: e.message.split('\n')[0].slice(0, 320) }
-  }))
-  .then((r) => {
-    if (!r.ok) process.exitCode = 1;
-    process.stdout.write(JSON.stringify(r) + '\n');
-  });
+if (process.argv.length === 3 && process.argv[2] === 'live') require('./session.cjs').start();
+else
+  main(process.argv.slice(2))
+    .catch(e => ({
+      version: 1,
+      ok: false,
+      error: { reason: e.reason || e.code || 'runtime', message: e.message.split('\n')[0].slice(0, 320) }
+    }))
+    .then(r => {
+      if (!r.ok) process.exitCode = 1;
+      process.stdout.write(JSON.stringify(r) + '\n');
+    });

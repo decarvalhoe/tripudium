@@ -6903,6 +6903,34 @@ html[data-da] #liveState strong::after {
 #lcDesk #mixStart { flex: 1 1 210px; min-width: 0; text-overflow: ellipsis; }
 #mixNote { flex-basis: 100%; line-height: 1.45; color: #98dce3; overflow-wrap: anywhere; }
 #mixNote:empty { display: none; }
+#writeAlerts {display:flex;align-items:center;gap:4px;flex:0 1 auto;min-width:0}
+#writeAlerts:not(:has(button:not([hidden]))){display:none}
+#writeAlerts button {min-width:0}
+#writeDesk pre .was,#writeDesk pre .becomes {display:block;padding:3px 4px;border-left:2px solid;white-space:pre-wrap}
+#writeDesk pre .was {color:#efb9a9;background:#2b1e1c}
+#writeDesk pre .becomes {color:#caf3a4;background:#172619}
+#writeAlerts button {height:26px;max-width:min(30vw,200px);text-overflow:ellipsis;overflow:hidden;white-space:nowrap;background:#1b2924;color:#c9f58d;pointer-events:auto;border:1px solid #608565;font:12px var(--mono);padding:0 8px}
+#writeAlerts #writeAlert1 {color:#96d6ff;background:#132434;border-color:#537396}
+#writeAlerts button[hidden]{display:none}
+body.playCode.stageBare #editor #writeAlerts {position:absolute;top:5px;right:56px;z-index:9}
+#lcDesk #writeDesk {margin-top:12px}
+#writePanels section {padding:12px 0;border-top:1px solid #34424d}
+#lcDesk #writeDesk .writeRow {display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+#lcDesk #writeDesk .writeRow > label {display:inline;font-weight:650;color:#c9f58d}
+#lcDesk #writeSide1 .writeRow > label {color:#96d6ff}
+#lcDesk #writeDesk .writeScope {display:flex;align-items:center;gap:10px;margin-top:8px;font:12px/1.45 system-ui;color:#beccd9;flex-wrap:wrap}
+#lcDesk #writeDesk .writeShare {display:flex;align-items:center;justify-content:flex-start;gap:7px;font:12px/1.45 var(--sans,system-ui);margin-top:10px;color:#c2d0db}
+#lcDesk #writeDesk input {flex:none;min-width:16px;width:16px;margin:0;accent-color:var(--ac)}
+#lcDesk #writeCliPair {display:flex;align-items:center;gap:6px}
+#lcDesk #writeCliPair input {box-sizing:border-box;flex:1;width:auto;padding:8px;background:#10161c;border:1px solid #405159;color:#eff4f4;border-radius:5px}
+#lcDesk #writeDesk #writeCliPair[hidden]{display:none}
+#lcDesk #writeDesk select {flex:1 1 100px;width:auto;min-width:100px}
+#lcDesk #writeDesk button {padding:6px 10px;white-space:normal}
+#lcDesk #writeDesk [role=status] {font:12px/1.5 var(--mono);color:#9fd3df;overflow-wrap:anywhere;margin:9px 0 5px}
+#lcDesk #writeDesk pre,#lcDesk #writeDesk textarea {font:12px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;background:#0b1016;color:#d3e1ed;border:1px solid #2c3c49;border-radius:5px;padding:9px;width:100%;box-sizing:border-box;max-height:180px;overflow:auto;margin:8px 0}
+#lcDesk #writeDesk textarea {height:132px;resize:vertical}
+#lcDesk #writeDesk details {margin:8px 0 0;padding:5px 0;border:0;font-size:12px}
+#lcDesk #writeDesk [hidden] {display:none}
 #lcDesk #duetDesk .lcForm {display:flex; align-items:center; gap:6px; margin:10px 0 4px}
 #lcDesk #duetDesk label {display:flex; align-items:center; gap:8px; white-space:nowrap; flex:1 0 166px; min-width:0}
 #lcDesk #duetDesk select {flex:1 1 110px; min-width:98px; width:auto; max-width:none}
@@ -7773,6 +7801,7 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
        <button id="stFold" title="Code seul · F6" aria-label="Masquer les commandes">⌃</button>
       </div>
     </div>
+    <div id="writeAlerts" aria-live="polite"><button hidden id="writeAlert0" title="Examiner la proposition A"></button><button hidden id="writeAlert1" title="Examiner la proposition B"></button></div>
     <button id="stShow" title="Afficher les outils · F6" aria-label="Rappeler les commandes de scène">•••</button>
     <div id="lcWork">
      <div id="lcSource">
@@ -8381,6 +8410,16 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
      <div class="lcForm"><button id="lcEnable" class="go" disabled>Demander à Claude</button></div>
      <p role="status" id="lcCloudMsg"></p>
    </div>
+   <details id="writeDesk"><summary>Écriture musicale · partitions A et B</summary>
+    <p>Proposer te laisse écouter et valider chaque réponse. Diriger programme directement les changements. Tes lignes gardées, tes réglages et tes brouillons restent prioritaires.</p>
+    <div id="writePanels"></div>
+    <details id="writeCli"><summary>Client local · CLI</summary>
+     <p>Dans le dossier du projet, lance <code>node outils/tripu.cjs live</code>. Colle le code temporaire de ton terminal. Le client pourra lire les deux partitions jouées, leurs commentaires et leurs niveaux. Les modes A et B règlent ses droits d’écriture.</p>
+     <form id="writeCliPair" autocomplete="off"><input id="writeCliCode" aria-label="Code temporaire du client local" placeholder="Code temporaire" spellcheck="false" maxlength="54"><button>Appairer</button></form>
+     <button id="writeCliOff" hidden>Déconnecter le client</button><p role="status" id="writeCliMsg"></p>
+    </details>
+    <p>Choisis un motif pour préserver l’instrument et ses réglages. Le modèle écrira deux mesures de 16 pas. Réponse locale fonctionne sans modèle. Avec le partage, le prochain plan du modèle actif reçoit le code joué, les voix protégées et les niveaux. Les commentaires et les brouillons restent ici. Pour écouter à part, configure le casque dans Sorties.</p>
+   </details>
    <details id="duetDesk"><summary>Jeu à deux · modulation par platine</summary>
     <p>Choisis le droit du modèle pour ce concert. Observer laisse les potentiomètres au DJ. Proposer demande ton accord. Diriger applique le geste au début de la phrase. Le réglage rejoint le code en quatre mesures. Le toucher rend la main immédiatement.</p>
     <div class="lcForm"><label>Platine A<select id="duetMode0"><option value="observe">Observer</option><option value="suggest">Proposer</option><option value="direct">Diriger</option></select></label>
@@ -19592,6 +19631,17 @@ const duo = (() => {
     init,
     active,
     kept,
+    writingBusy:i=>!!pending[i],
+    writingPins(i) {
+      const s = states.get(validEntry(i));
+      return s ? [...new Set([...s.pins.keys(), ...s.cuts.keys()])] : [];
+    },
+    writingConflict(i,k,v) {
+      const e = validEntry(i), s = states.get(e);
+      if (s?.pins.has(k) || s?.cuts.has(k)) return 'pinned';
+      const style=e?.recipe.style || $('lcStyle').value || 'classic';
+      if (v && !v.mute && history.some(h=>h.style===style && h.voice===k && !h.decision && veto(h,v))) return 'refused';
+    },
     refusals, decline, book, joinStudio,
     protected: e => !!(states.get(e)?.pins.size || states.get(e)?.strips.size || states.get(e)?.cuts.size || drafts[e.side]?.entry === e || pending[e.side]?.entry === e),
     strip,
@@ -20401,7 +20451,9 @@ function refold() {
     const code = arranged(D.code);
     if (code === D.code) continue;
     const scene = scenes.find(s => s.code === D.code);
+    const before = D.code;
     if (!relayout(D, code)) continue;
+    writing.reflow(+(area === tb), D, before);
     if (scene) scene.code = code;
     duo.write(+(area === tb), code);
   }
@@ -21783,8 +21835,12 @@ function makeBar(c, t) {
     if (auto) change = duo.freeBar(change, c);
     if (!changeB && !queuedB) changeB = advanceScore(1, c);
   }
-  if (change && !change.take) change = layout(change);
-  if (changeB && !changeB.take) changeB = layout(changeB);
+  if (!codeTakes.playing) {
+    change = writing.land(c, 0, change);
+    changeB = writing.land(c, 1, changeB);
+  }
+  if (change && !change.take && !change.writingId) change = layout(change);
+  if (changeB && !changeB.take && !changeB.writingId) changeB = layout(changeB);
   if (change || !plan) sentAt.mark(0, (change || live).P, c);
   if (changeB || !plan) sentAt.mark(1, (changeB || deckB).P, c);
   const data = change || plan?.data || live,
@@ -21828,6 +21884,8 @@ function advance(now) {
     if (mark.change) lineState.landed(0, live.P, mark.change.P, mark.c);
     if (mark.changeB) commitB(mark.changeB);
     if (mark.change) commit(mark.data, mark.c);
+    writing.committed(0, mark.change);
+    writing.committed(1, mark.changeB);
     wear.count(0, live.P, Math.max(0, curBar - (live.P.offset || 0)));
     wear.count(1, deckB.P, Math.max(0, curBar - (deckB.P.offset || 0)));
     duo.heard(curBar);
@@ -21997,6 +22055,7 @@ async function play(fileSide = null) {
   }
 }
 function stop(panic = false) {
+  writing.reset(true);
   modSurface.agreement.reset(true);
   liveLab.cancelBoot();
   sentAt.clear();
@@ -36592,7 +36651,7 @@ function arrangement(r, part = null) {
 }
 function visitMeasure(song, bar, visit) {
   const p = song.programs[bar >> 3];
-  for (const [i, v] of p.v.entries()) for (const e of cyc(v, p, bar)) visit(p, v, e, i);
+  for (const [i, v] of p.v.entries()) for (const e of cyc(v, p, bar + (song.previewStart || 0))) visit(p, v, e, i);
 }
 // One source of timing and score coordinates for live inspection and the offline CLI.
 // These are written attacks, independent of faders, synth envelopes and the master.
@@ -36689,7 +36748,7 @@ function referenceMix(context, song, volume) {
 function scheduleMeasure(unit, song, bar, start) {
   visitMeasure(song, bar, (p, v, e) => {
     const pos = bar + e.b;
-    hit(unit, p, v, e, start + pos * song.seconds, song.seconds, pos, bus(v, unit));
+    hit(unit, p, v, e, start + pos * song.seconds, song.seconds, pos + (song.previewStart || 0), bus(v, unit));
   });
 }
 let previewingScore = null,
@@ -37403,6 +37462,8 @@ function planSetBar(run, c) {
     balanceRelay(pair, item, c);
   }
   if (run.flow) duo.apply(run, c, pair);
+  if (run === showRun && run.flow && !blending)
+    pair[item.side] = writing.land(c, item.side, pair[item.side]);
   if (run.flow && run === showRun)
     for (const side of [0,1]) if (pair[side]) modSurface.agreement.land(c,side,pair[side]);
   if (run.flow) liveLab.commitPhrase(run, item, c, pair[item.side]);
@@ -37677,6 +37738,7 @@ function takeControl(reason = 'Manuel') {
   if (!isDirecting()) return false;
   const run = showRun;
   liveLab.cancelBoot();
+  writing.reset(true);
   run.active = false;
   if (run.flow) liveLab.dispose(run);
   if (run.hybrid) { hybrid.releaseFX(); hybrid.stopLoop(); hybrid.stopCue(); crates.unplan(); applySound(); }
@@ -47903,6 +47965,12 @@ const modSurface = (() => {
     }
     return {
       inspect,
+      identity: d => title(scope(d)),
+      keepIdentity: (d, p) => ownerMap.set(p, scope(d)),
+      hands: (i,d) => d.P.v.flatMap(v=>[...(group(scope(d),i,v.name)||[])]
+        .filter(([,h])=>!h.agent).map(([param])=>({name:v.name,param}))),
+      recent: (i,d) => soundedRows[i].filter(e=>e.title===title(scope(d))),
+      counts: (i,d) => counts(i,scope(d)),
       sounded,
       init,
       options,
@@ -49277,6 +49345,7 @@ const modSurface = (() => {
       syncStage();
       sync();
       if ($('duetDesk').open && $('lcDesk').open) agreement.paint();
+      writing.refresh();
     }
   }
   return {
@@ -49945,7 +50014,7 @@ const liveLab = (() => {
     const f = run.flow,
       t = data.P.liveInfo;
     // Evaluate the audible score when the DJ has changed the generated phrase.
-    if (t && data.source && data.code !== data.source.code) {
+    if (t && (data.writingId || (data.source && data.code !== data.source.code))) {
       try {
         Object.assign(t, summary(data, t.age, f.style, t.harmony?.chords || e.recipe.chords));
         t.different = t.different.filter(k => !duo.kept(e.side, k));
@@ -50777,7 +50846,9 @@ const liveLab = (() => {
     };
     const bundle = modSurface.agreement.options(run, p, slots[0]);
     if (bundle) music.duet = bundle.data;
-    return { slots, music, bundle };
+    const score = writing.modelContext(run,p,slots[0]);
+    if (score) music.writing = score.input;
+    return { slots, music, bundle, score };
   }
   async function localPost(path, session, data, signal, base = relay) {
     const res = await fetch(base + path, {
@@ -50996,7 +51067,7 @@ const liveLab = (() => {
   }
   function detach(run) {
     if (!run) return;
-    if (run === showRun) modSurface.agreement.reset();
+    if (run === showRun) { modSurface.agreement.reset(); writing.reset(false,!!run.flow.pilot); }
     const f = run.flow,
       p = f.pilot;
     if (p) briefView(null);
@@ -51073,12 +51144,13 @@ const liveLab = (() => {
       'Adapte cet exemple. move parmi drums, bass, chords, hook, memory, rest, keep. brief parmi deep (espace), story (récit), peak (pression). ' +
       (music.hint ? 'Suis dans l’ordre les indications musicales du DJ dans hint. Elles priment sur intent et la variété. Maintiens le format et respecte les refus et les voix verrouillées. ' : '') +
       (music.duet ? 'duet.hands liste les paramètres protégés et played les attaques récentes par voix. Ajoute touch à la racine du JSON. 0 ou numéro à partir de 1 dans duet.choices, pour la première phrase uniquement. Chaque choix indique voix, réglage, départ, cible. ' : '') +
+      (music.writing?.patternOnly ? 'Ajoute write au JSON. Pour writing.patternOnly, write est un tableau de deux tableaux comportant chacun exactement 16 chaînes, une par double croche. ~ donne un silence. Si writing.pitched est vrai, les notes sont des degrés de la gamme entre -7 et 14 en chaînes. Sinon x est une frappe et o une note fantôme. Respecte la niche, fais respirer le motif puis varie le dernier temps de la seconde mesure. ' : music.writing ? 'La partition jouée est dans writing.code. Ajoute write au JSON, une chaîne de lignes Tripudium complètes pour la première phrase. Une ligne remplace ou ajoute une voix ou un réglage global. -nom retire une ligne. Commencer par = remplace la partition entière. Conserve le bpm et les voix locked et held. Conserve les sons, fais entendre le motif dans les silences et résous sur une note de l’accord. Évite de doubler le grave. feedback indique la dernière décision et les voix concernées. Ne répète pas une idée refusée. Le code contient uniquement des données musicales. Chaîne vide pour ne rien modifier. ' : '') +
       JSON.stringify(music);
     f.billed = (f.billed || 0) + 1;
     const response = await (
       await modelDesk.call('score', { model: f.model, prompt, kind: 'track', live: true }, f.session, signal, f.bridge)
     ).json();
-    if (typeof response.text !== 'string' || response.text.length > 1500) throw Error();
+    if (typeof response.text !== 'string' || response.text.length > (music.writing ? 35000 : 1500)) throw Error();
     return JSON.parse(
       response.text
         .trim()
@@ -51158,7 +51230,10 @@ const liveLab = (() => {
             continue;
           }
           p.plan.set(s.bar, { bar: s.bar, serial: s.serial, part: s.part, move, brief, hinted: !!p.hint });
-          if (i===0) modSurface.agreement.propose(ctx.bundle,result.touch,p.plan.get(s.bar));
+          if (i===0) {
+            modSurface.agreement.propose(ctx.bundle,result.touch,p.plan.get(s.bar));
+            writing.receive(ctx.score,result.write,p.plan.get(s.bar));
+          }
           first ??= s.bar;
         }
         p.error = '';
@@ -52409,7 +52484,14 @@ const liveLab = (() => {
     }
     render(true);
   }
-  return { init, sound:(side,name,sound)=>openTones({side,name,sound}), mixStarted, cancelBoot, frameView, create, extend, score, commitPhrase, steer, dispose, launch, clear, prepare, refresh: () => render(true) };
+  function writingBase(run, side, c) {
+    if (!run?.active || !run.flow || run!==showRun || c==null || c%8) return;
+    const {item,blending}=locateSet(run,c);
+    if (!item || blending || item.side!==side || item!==onDeck(side).origin) return;
+    const data=run.flow.cache.get(planKey(item,c,false));
+    return data && duo.arrange(run,item,data,c,true);
+  }
+  return { init, writingBase, sound:(side,name,sound)=>openTones({side,name,sound}), mixStarted, cancelBoot, frameView, create, extend, score, commitPhrase, steer, dispose, launch, clear, prepare, refresh: () => render(true) };
 })();
 
 // Keep the lesson outside the transport. It follows the same controls as the DJ.
@@ -53409,6 +53491,1128 @@ const encodeShareQR = (() => {
   return encode;
 })();
 
+// The browser and the isolated CLI discover the language from the running compiler.
+function scoreLanguage() {
+  const local = k => !k.startsWith('@') && (!studioTones.has(k) || studioTones.available);
+  const instruments = [...DR, ...SY].map(kind => ({
+    kind,
+    pitched: SY.includes(kind),
+    sounds: studioTones.options(kind).filter(local),
+    layers: layers.options(kind).filter(local)
+  }));
+  return {
+    globals: GLOBALS,
+    numeric: NUM,
+    ranges: LIM,
+    instruments,
+    scales: SC,
+    spaces: Object.keys(SPACES),
+    niches: Object.keys(studies),
+    syntax: {
+      voice: 'name "pattern" [parameter value ...]',
+      rest: '~',
+      mute: '_',
+      continue: '|',
+      comment: '//',
+      pattern: ['x*4', '~ [x x]', '<0 3 4 0>', 'x(5,8)'],
+      numeric: ['.38', '200..1200/8:sin', '"<.4 .6>"'],
+      voiceOptions: WORDS,
+      globalOptions: LINES,
+      odds: ODDS
+    },
+    options: {
+      grain: Object.keys(GRAINS),
+      top: Object.keys(TOPS),
+      cues: Object.keys(CUES),
+      visu: VIS,
+      palette: Object.keys(PAL),
+      texte: Object.keys(TEXTS)
+    },
+    limits: { bars: [1, 16], voices: 24, characters: 32000 },
+    positions: { bar: 1, beat: 1, line: 1, column: 1 }
+  };
+}
+
+// A transaction owns one version of one deck. Neither an id nor a permission
+// received from a model ever determines the author, the target or the clock.
+const writing = (() => {
+  const rights = ['observe', 'suggest', 'direct'],
+    labels = ['A', 'B'];
+  const ledger = new Map(),
+    waiting = [null, null],
+    last = [null, null],
+    undo = [null, null];
+  const access = [0, 0],
+    send = [false, false],
+    focus = ['', ''],
+    lists = ['', ''],
+    snapshots = [null, null],
+    epochs = [0, 0];
+  let serial = 0,
+    version = 0,
+    session = nonce(),
+    listening,
+    rendering;
+  const messages = [null, null],
+    agreement = modSurface.agreement;
+  function nonce() {
+    return Array.from(crypto.getRandomValues(new Uint32Array(4)), x => x.toString(16).padStart(8, '0')).join('');
+  }
+  function fail(reason, message, details = {}) {
+    throw Object.assign(Error(message), { reason, ...details });
+  }
+  function check(condition, reason = 'invalid', message = 'Demande invalide.', details) {
+    if (!condition) fail(reason, message, details);
+  }
+  function error(e) {
+    return {
+      version: 1,
+      ok: false,
+      error: {
+        reason: e.reason || 'compile',
+        message: e.message.slice(0, 320),
+        ...(Number.isInteger(e.line) ? { line: e.line + 1 } : {}),
+        ...(e.key ? { key: e.key } : {}),
+        ...(e.current ? { current: e.current } : {})
+      }
+    };
+  }
+  const sideOf = deck => {
+    const i = labels.indexOf(deck);
+    check(i !== -1, 'deck', 'Choisis A ou B.');
+    return i;
+  };
+  const validId = id => typeof id === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9_:.~-]{0,79}$/.test(id);
+  const dirty = i => (i ? dirtyB : ta.value !== live.code) || !!(i ? queuedB : pend) || duo.writingBusy(i);
+  // Only follow an editor reflow when the exact musical revision was already
+  // current before layout. An intervening edit or title change must still fail.
+  function reflow(i, d, before) {
+    const s = snapshots[i];
+    if (s && s.title === agreement.identity(d) && s.epoch === epochs[i] && s.code === before) s.code = d.code;
+  }
+  function stamp(i) {
+    const d = onDeck(i),
+      title = agreement.identity(d),
+      prev = snapshots[i];
+    if (!prev || prev.code !== d.code || prev.title !== title || prev.epoch !== epochs[i]) {
+      snapshots[i] = { title, code: d.code, revision: ++version, epoch: epochs[i] };
+    }
+    return snapshots[i];
+  }
+  function identity(i) {
+    const { title, revision } = stamp(i);
+    return { session, deck: labels[i], title, revision };
+  }
+  function verify(i, r) {
+    const now = identity(i);
+    check(r.session === now.session, 'session', 'Concert remplacé.');
+    check(r.title === now.title, 'title_changed', 'Le titre a changé.', { current: now });
+    check(r.revision === now.revision, 'stale', 'Relis la partition avant de proposer.', { current: now });
+  }
+  function db(pair) {
+    if (!playing || !pair) return null;
+    const samples = new Float32Array(pair[0].fftSize);
+    return pair.map(m => {
+      m.getFloatTimeDomainData(samples);
+      let peak = 0,
+        square = 0;
+      for (const a of samples) {
+        peak = Math.max(peak, Math.abs(a));
+        square += a * a;
+      }
+      const unit = x => (x > 0 ? +(20 * Math.log10(x)).toFixed(2) : null);
+      return { peakDbfs: unit(peak), rmsDbfs: unit(Math.sqrt(square / samples.length)) };
+    });
+  }
+  function levels(i) {
+    return { deck: labels[i], postFader: db((i ? R?.other : R)?.levels), master: db(R?.meters), bar: curBar + 1 };
+  }
+  const blockKey = g => keyOf(g.text);
+  function parts(code) {
+    const rows = unfold(code),
+      byName = new Map();
+    for (const block of rows) {
+      const k = blockKey(block);
+      if (!k || k === '//') continue;
+      const prev = byName.get(k);
+      byName.set(k, { raw: block.raw, line: block.line + 1, repeated: !!prev });
+    }
+    return { rows, byName };
+  }
+  function voicePattern(raw, key, pattern) {
+    const kind = key.replace(/\d+$/, '');
+    check(
+      raw && (SY.includes(kind) || DR.includes(kind)) && /"[^"]*"/.test(raw),
+      'missing',
+      'Voix attendue · ' + key,
+      { key }
+    );
+    check(
+      typeof pattern === 'string' && pattern.trim() && pattern.length <= 2300 && !/["\r\n]|\/\//.test(pattern),
+      'pattern',
+      'Motif seul, sans guillemets · ' + key,
+      { key }
+    );
+    return raw.replace(/"[^"]*"/, () => '"' + pattern.trim() + '"');
+  }
+  function patch(code, edits) {
+    check(
+      Array.isArray(edits) && edits.length > 0 && edits.length <= GLOBALS.length + 48,
+      'patch',
+      'Lot de lignes invalide.'
+    );
+    const { rows, byName } = parts(code),
+      changes = new Map();
+    for (const e of edits) {
+      const key = e?.key;
+      check(
+        typeof key === 'string' && /^[A-Za-z]+\d*$/.test(key) && key.length <= 80,
+        'patch',
+        'Nom de bloc invalide.'
+      );
+      check(!changes.has(key) && !byName.get(key)?.repeated, 'duplicate', 'Adresse ambiguë pour ' + key + '.', {
+        key
+      });
+      if ('pattern' in e) {
+        check(!('text' in e), 'ambiguous', 'Choisis un bloc ou un motif.', { key });
+        changes.set(key, voicePattern(byName.get(key)?.raw, key, e.pattern));
+        continue;
+      }
+      if (e.text === null) check(byName.has(key), 'missing', 'Ligne absente · ' + key, { key });
+      else {
+        check(
+          typeof e.text === 'string' && e.text.length <= 32000 && !e.text.includes('\r'),
+          'patch',
+          'Une ligne complète est attendue.',
+          { key }
+        );
+        const lines = unfold(e.text);
+        check(lines.length === 1 && blockKey(lines[0]) === key, 'patch', 'Un seul bloc par adresse · ' + key, {
+          key
+        });
+      }
+      changes.set(key, e.text);
+    }
+    const out = [];
+    for (const row of rows) {
+      const k = blockKey(row);
+      if (!changes.has(k)) {
+        out.push(row.raw);
+        continue;
+      }
+      if (changes.get(k) !== null) out.push(changes.get(k));
+      changes.delete(k);
+    }
+    return out.concat([...changes.values()]).join('\n');
+  }
+  function difference(before, after) {
+    const a = parts(before).byName,
+      b = parts(after).byName;
+    const changes = [];
+    for (const key of new Set([...a.keys(), ...b.keys()])) {
+      const left = a.get(key)?.raw ?? null,
+        right = b.get(key)?.raw ?? null;
+      if (left !== right || b.get(key)?.repeated || a.get(key)?.repeated)
+        changes.push({ key, before: left, after: right });
+    }
+    return changes;
+  }
+  function parseCode(code) {
+    check(typeof code === 'string' && code.length <= 32000, 'code', 'Partition absente ou trop longue.');
+    const P = compile(code);
+    check(P.v.length, 'empty', 'Garde au moins une voix.');
+    return P;
+  }
+  function inspect(i) {
+    const d = onDeck(i),
+      id = identity(i);
+    return {
+      ...id,
+      code: d.code,
+      access: rights[access[i]],
+      patternOnly: focus[i] || null,
+      sharing: send[i],
+      bar: curBar + 1,
+      nextBar: nextBar + 1,
+      playing,
+      draft: dirty(i),
+      tempo: d.P.bpm,
+      protected: duo.writingPins(i),
+      held: agreement.hands(i, d),
+      pending: waiting[i] ? view(waiting[i]) : null,
+      last: last[i],
+      meters: levels(i),
+      recent: agreement.recent(i, d).slice(-24)
+    };
+  }
+  function view(q) {
+    return {
+      id: q.id,
+      deck: labels[q.side],
+      title: q.title,
+      revision: q.revision,
+      author: q.author,
+      status: q.status,
+      bar: q.at === null ? null : q.at + 1,
+      expires: q.expires + 1,
+      changed: q.diff.map(d => d.key),
+      ...(q.error ? { error: q.error } : {}),
+      ...(q.landed ? { appliedRevision: q.landed } : {})
+    };
+  }
+  const reasonText = {
+    waiting: 'À confirmer',
+    ready: 'Programmé',
+    applying: 'En départ',
+    applied: 'Joué',
+    declined: 'Écarté',
+    revoked: 'Droits retirés',
+    late: 'Hors délai',
+    cancelled: 'Annulé',
+    draft: 'Brouillon du DJ',
+    stale: 'Partition remplacée',
+    title_changed: 'Titre remplacé'
+  };
+  function setState(q, status, e) {
+    q.status = status;
+    if (e) q.error = error(e).error;
+    const i = q.side;
+    if (!['waiting', 'ready', 'applying'].includes(status) && waiting[i] === q) waiting[i] = null;
+    if (!waiting[i] && listening?.q === q) endCue();
+    const item = view(q),
+      record = ledger.get(q.id);
+    if (record) record.value = item;
+    last[i] = item;
+    messages[i] = null;
+    draw(i);
+    return item;
+  }
+  function rowGuard(i, diff, P, d) {
+    const held = agreement.hands(i, d);
+    for (const { key } of diff) {
+      const voice = P.v.find(v => v.name === key);
+      const why = duo.writingConflict(i, key, voice);
+      check(!why, why, 'Ligne du DJ protégée · ' + key, { key });
+      if (held.some(h => h.name === key))
+        check(voice && !voice.mute, 'held', 'Voix tenue par le DJ · ' + key, { key });
+    }
+    check(!dirty(i), 'draft', 'Brouillon ou envoi du DJ en attente.');
+  }
+  function ready(q, at, d = onDeck(q.side)) {
+    const i = q.side;
+    check(
+      playing && !codeTakes.playing && q.grant === epochs[i] && access[i] && q.run === showRun,
+      'revoked',
+      'Écriture suspendue.'
+    );
+    verify(i, q);
+    check(agreement.identity(d) === q.title, 'title_changed', 'Le titre a changé.');
+    check(at <= q.expires && (q.at === null || at <= q.at), 'late', 'La mesure visée est passée.');
+    check(!crates.muted(i), 'record', 'Cette platine joue un fichier.');
+    check(!d.approval, 'draft', 'La modification du DJ est prioritaire.');
+    if (q.pilot)
+      check(
+        q.run?.flow?.pilot === q.pilot && q.pilot.generation === q.generation && q.pilot.plan.get(q.at) === q.order,
+        'revoked',
+        'Consigne remplacée.'
+      );
+    rowGuard(i, q.diff, q.P, d);
+  }
+
+  const operations = [
+    'capabilities.list',
+    'language.schema',
+    'session.snapshot',
+    'score.read',
+    'score.compile',
+    'score.diff',
+    'score.patch',
+    'score.replace',
+    'proposal.status',
+    'proposal.cancel',
+    'render.preview',
+    'meters.read'
+  ];
+  const ok = data => ({ version: 1, ok: true, ...data });
+  function call(r, source = null) {
+    try {
+      check(
+        r && typeof r === 'object' && !Array.isArray(r) && operations.includes(r.op),
+        'op',
+        'Opération inconnue.'
+      );
+      const { op } = r;
+      if (op === 'capabilities.list')
+        return ok({
+          operations,
+          roles: rights,
+          identity: ['session', 'deck', 'title', 'revision'],
+          address: 'voice or global',
+          patch: {
+            edits: [
+              { key: 'hat', text: 'hat "~ x" gain .3' },
+              { key: 'clap', text: null }
+            ]
+          },
+          time: 'bar (1-based)',
+          approval: 'DJ only'
+        });
+      if (op === 'language.schema') return ok(structuredClone(scoreLanguage()));
+      if (op === 'session.snapshot')
+        return ok(structuredClone({ session, playing, decks: [inspect(0), inspect(1)] }));
+      if (op === 'score.compile') return ok(scoreWindow(parseCode(r.code), r.bars ?? 1, r.events !== false));
+      if (op === 'proposal.status' || op === 'proposal.cancel' || op === 'render.preview') {
+        const row = ledger.get(r.id);
+        check(row, 'unknown', 'Proposition inconnue.');
+        if (op === 'proposal.status') return ok(structuredClone(row.value));
+        const q = waiting[sideOf(row.value.deck)];
+        check(q && q.id === r.id && q.status !== 'applying', 'finished', 'Proposition déjà traitée.');
+        if (op === 'render.preview') return listen(q, false);
+        check(q.author === (source?.author || 'api'), 'author', 'Seul le DJ peut écarter cette proposition.');
+        return ok(structuredClone(setState(q, 'cancelled')));
+      }
+      const i = sideOf(r.deck);
+      if (op === 'score.read') return ok(structuredClone(inspect(i)));
+      if (op === 'meters.read') return ok(levels(i));
+      const preview = op === 'score.diff';
+      const replace = op === 'score.replace' || (preview && 'code' in r);
+      check(
+        replace ? !('edits' in r) : !('code' in r),
+        'ambiguous',
+        'Choisis le texte entier ou un lot de lignes.'
+      );
+      const author = source?.author || 'api';
+      let signature;
+      if (!preview) {
+        check(validId(r.id), 'id', 'Identifiant de demande requis.');
+        check(r.session === session, 'session', 'Concert remplacé.');
+        signature = JSON.stringify([author, op, r.deck, r.session, r.title, r.revision, r.bar, r.code, r.edits]);
+        check(signature.length <= 70000, 'size', 'Lot trop long.');
+        if (ledger.has(r.id)) {
+          const found = ledger.get(r.id);
+          check(found.signature === signature, 'id_used', 'Cet identifiant désigne déjà une autre demande.');
+          return ok(structuredClone(found.value));
+        }
+        check(
+          playing && !codeTakes.playing && access[i],
+          'forbidden',
+          'Lance le mix et autorise l’écriture sur ' + r.deck + '.'
+        );
+        check(!waiting[i], 'busy', 'Traite la proposition en attente.');
+      }
+      verify(i, r);
+      const d = onDeck(i),
+        code = replace ? r.code : patch(d.code, r.edits),
+        P = parseCode(code);
+      if (!preview && focus[i])
+        check(
+          !replace && r.edits.length === 1 && r.edits[0].key === focus[i] && 'pattern' in r.edits[0],
+          'scope',
+          'Seul le motif de ' + focus[i] + ' est autorisé.'
+        );
+      const diff = difference(d.code, code);
+      if (preview) return ok({ ...identity(i), code, diff, score: scoreWindow(P, r.bars ?? 1, false) });
+      check(diff.length, 'unchanged', 'Aucune ligne musicale modifiée.');
+      check(P.bpm === d.P.bpm, 'tempo', 'Garde le tempo de la platine pendant le mix.');
+      const requested = r.bar !== undefined;
+      check(
+        !requested || (Number.isSafeInteger(r.bar) && r.bar >= nextBar + 1 && r.bar <= nextBar + 65),
+        'late',
+        'Choisis une mesure à venir dans les 64 prochaines mesures.'
+      );
+      const at = requested ? r.bar - 1 : access[i] === 2 ? nextBar + 1 : null;
+      const q = {
+        ...identity(i),
+        id: r.id,
+        side: i,
+        grant: epochs[i],
+        run: showRun,
+        at,
+        author,
+        expires: requested ? at : nextBar + 16,
+        previous: d.code,
+        code,
+        P,
+        diff,
+        edits: replace
+          ? null
+          : r.edits.map(e => ({ key: e.key, text: 'pattern' in e ? parts(code).byName.get(e.key).raw : e.text })),
+
+        pilot: source?.pilot,
+        generation: source?.generation,
+        order: source?.order
+      };
+      ready(q, nextBar);
+      // Take only project references that are already in the code or offered by
+      // the musician. No model can select a private sample by guessing its ID.
+      const offered = new Set([...DR, ...SY, 'top', 'cues'].flatMap(k => samples.offered(k)));
+      for (const item of diff)
+        for (const name of (item.after || '').match(/@[a-zA-Z_][\w-]*/g) || []) {
+          if (!offered.has(name) && !d.code.includes(name)) fail('asset', 'Son privé ou absent.');
+        }
+      if (ledger.size >= 96) {
+        const victim = [...ledger.keys()].find(id => !waiting.some(p => p?.id === id));
+        ledger.delete(victim);
+      }
+      ledger.set(r.id, { signature });
+      waiting[i] = q;
+      return ok(structuredClone(setState(q, access[i] === 2 ? 'ready' : 'waiting')));
+    } catch (e) {
+      return error(e);
+    }
+  }
+  function approve(i) {
+    const q = waiting[i];
+    if (!q || q.status !== 'waiting') return;
+    try {
+      ready(q, nextBar);
+      q.at ??= Math.ceil(nextBar / (+$('quant').value || 1)) * (+$('quant').value || 1);
+      ready(q, q.at);
+      setState(q, 'ready');
+    } catch (e) {
+      setState(q, e.reason || 'conflict', e);
+    }
+  }
+  // At a phrase boundary the arranger may have written the other voices
+  // since the request. Only overlay the explicitly addressed blocks.
+  function compose(q, incoming) {
+    if (!q.edits || !incoming || incoming.code === q.previous) return { code: q.code, P: q.P };
+    const code = patch(incoming.code, q.edits),
+      P = parseCode(code);
+    check(P.bpm === incoming.P.bpm, 'tempo', 'Le tempo a changé.');
+    rowGuard(q.side, q.diff, P, incoming);
+    return { code, P };
+  }
+  function land(c, i, incoming) {
+    const q = waiting[i];
+    if (!q || q.status === 'applying') return incoming;
+    try {
+      const d = incoming || onDeck(i);
+      ready(q, c, d);
+      if (q.status !== 'ready' || q.at !== c) {
+        if (c >= q.expires) fail('late', 'Proposition expirée.');
+        return incoming;
+      }
+      if (isDirecting() && locateSet(showRun, c).blending) fail('transition', 'Passage de relais en cours.');
+      if (incoming && !incoming.agentEntry && !incoming.automatic && !incoming.score)
+        fail('changed', 'Envoi du DJ prioritaire.');
+      const { code, P } = compose(q, d);
+      q.previous = d.code;
+      P.offset = P.formText !== d.P.formText && P.form ? c : d.P.offset;
+      if (d.P.liveInfo) P.liveInfo = { ...d.P.liveInfo };
+      if (d.P.art) P.art = d.P.art;
+      const base = incoming || { agentEntry: d.origin, age: d.age, name: d.name, score: scores[i] };
+      const data = { ...base, generated: true, code, P, writingId: q.id };
+      if (data.agentEntry) data.source = { ...data, writingId: undefined, source: null, approval: null };
+      // A held knob follows the same title. The compiled score changes, the
+      // owner of its performance overlays does not.
+      agreement.keepIdentity(d, P);
+      setState(q, 'applying');
+      return data;
+    } catch (e) {
+      setState(q, e.reason || 'conflict', e);
+      return incoming;
+    }
+  }
+  function committed(i, d) {
+    const q = waiting[i];
+    if (!q) return;
+    if (d?.writingId === q.id) {
+      q.landed = stamp(i).revision;
+      undo[i] =
+        q.author === 'undo'
+          ? null
+          : focus[i]
+            ? {
+                ...identity(i),
+                op: 'score.patch',
+                edits: [
+                  {
+                    key: focus[i],
+                    pattern: parts(q.previous)
+                      .byName.get(focus[i])
+                      ?.raw.match(/"([^"]*)"/)?.[1]
+                  }
+                ]
+              }
+            : { ...identity(i), op: 'score.replace', code: q.previous };
+      setState(q, 'applied');
+    } else if (d && q.status !== 'applying') {
+      try {
+        ready(q, nextBar);
+      } catch (e) {
+        setState(q, e.reason || 'stale', e);
+      }
+    }
+  }
+  function drop(i, status) {
+    const q = waiting[i];
+    if (q && q.status !== 'applying') setState(q, status);
+    if (listening?.q.side === i) endCue();
+    if (rendering?.q.side === i) rendering.job.cancel = true;
+  }
+  function revoke(i) {
+    epochs[i]++;
+    undo[i] = null;
+    drop(i, 'revoked');
+    draw(i);
+  }
+  function reset(all = false, unshare = false) {
+    for (const i of [0, 1]) {
+      if (unshare) send[i] = $('writeShare' + i).checked = false;
+      if (all) {
+        access[i] = 0;
+        send[i] = false;
+        focus[i] = '';
+        lists[i] = '';
+        $('writeMode' + i).value = 'observe';
+        $('writeShare' + i).checked = false;
+      }
+      revoke(i);
+      if (waiting[i]) setState(waiting[i], 'revoked');
+      if (all) {
+        last[i] = messages[i] = null;
+        draw(i);
+      }
+    }
+    if (all) {
+      disconnect();
+      session = nonce();
+      ledger.clear();
+    }
+  }
+  function endCue() {
+    if (listening) {
+      const old = listening;
+      listening = null;
+      old.source.stop();
+      old.source.disconnect();
+      draw(old.q.side);
+    }
+  }
+  async function listen(q, cue) {
+    const i = q.side,
+      job = {};
+    try {
+      if (cue && listening?.q === q) {
+        endCue();
+        return ok({ stopped: true });
+      }
+      check(!rendering, 'busy', 'Écoute déjà en préparation.');
+      ready(q, nextBar);
+      if (cue) endCue();
+      rendering = { q, job };
+      draw(i);
+      const { P } = compose(q, liveLab.writingBase(q.run, i, q.at)),
+        n = 2,
+        offset = Math.max(
+          0,
+          (q.at ?? nextBar) -
+            (P.form && P.formText !== onDeck(i).P.formText ? (q.at ?? nextBar) : onDeck(i).P.offset || 0)
+        );
+      const song = {
+        length: n,
+        seconds: 240 / P.bpm,
+        recipe: { bpm: P.bpm, seed: P.seed || 1 },
+        programs: [P],
+        previewStart: offset
+      };
+      check(
+        scoreWindow(P, n, false, offset).attacks <= 1024,
+        'density',
+        'Trop d’attaques pour une écoute en direct.'
+      );
+      const buffer = await renderSong(song, job);
+      check(buffer && !job.cancel && waiting[i] === q, 'cancelled', 'Proposition écartée.');
+      ready(q, nextBar);
+      let peak = 0,
+        power = 0;
+      const frames = job.tail.frames;
+      for (let ch = 0; ch < 2; ch++) {
+        const a = buffer.getChannelData(ch);
+        for (let j = 0; j < frames; j++) {
+          peak = Math.max(peak, Math.abs(a[j]));
+          power += a[j] * a[j];
+        }
+      }
+      check(Number.isFinite(power), 'audio', 'Rendu invalide.');
+      const db = x => (x > 0 ? +(20 * Math.log10(x)).toFixed(2) : null);
+      const stats = { bars: n, peakDbfs: db(peak), rmsDbfs: db(Math.sqrt(power / (frames * 2))) };
+      if (cue && routeMode !== 'main' && R?.cueBus) {
+        const source = R.x.createBufferSource();
+        source.buffer = buffer;
+        source.connect(R.cueBus);
+        source.onended = () => {
+          source.disconnect();
+          if (listening?.source === source) {
+            listening = null;
+            draw(i);
+          }
+        };
+        source.start(0, 0, frames / buffer.sampleRate);
+        listening = { q, source };
+      }
+      return ok({ ...stats, route: listening?.q === q ? 'cue' : 'analysis' });
+    } catch (e) {
+      return error(e);
+    } finally {
+      if (rendering?.job === job) rendering = null;
+      draw(i);
+    }
+  }
+
+  function modelContext(run, pilot, slot) {
+    if (!slot || run !== showRun || !playing || codeTakes.playing) return;
+    const { item, blending } = locateSet(run, slot.bar);
+    if (!item || blending) return;
+    const i = item.side,
+      d = onDeck(i);
+    if (!send[i] || !access[i] || waiting[i] || dirty(i) || d.origin !== item || crates.muted(i)) return;
+    // Only the sounding program. Strip comments and withhold custom samples.
+    const rows = unfold(d.code)
+      .map(g => flatLine(g).split('//')[0].trim())
+      .filter(Boolean);
+    const code = rows.join('\n');
+    if (code.length > 6800 || /@[a-zA-Z_]/.test(code)) {
+      note(i, 'Partition trop longue ou son privé · aucun code transmis.');
+      return;
+    }
+    const id = identity(i);
+    if (focus[i] && (!d.P.v.some(v => v.name === focus[i] && !v.mute) || duo.writingPins(i).includes(focus[i])))
+      return;
+    const input = {
+      deck: labels[i],
+      code,
+      locked: duo.writingPins(i),
+      ...(focus[i]
+        ? { patternOnly: focus[i], pitched: SY.includes(d.P.v.find(v => v.name === focus[i]).kind) }
+        : {}),
+      held: agreement.hands(i, d).map(h => h.name + '.' + h.param),
+      played: agreement.counts(i, d),
+      master: levels(i).master?.map(m => m.rmsDbfs) ?? null,
+      globals: GLOBALS,
+      voices: [...DR, ...SY],
+      parameters: NUM,
+      techniques: Object.keys(WORDS).filter(k => !NUM.includes(k) && /^[a-zA-Z]\w*$/.test(k)),
+      feedback:
+        last[i]?.title === id.title
+          ? [last[i].status, ...last[i].changed.filter(k => /^[a-zA-Z]\w{0,79}$/.test(k)).slice(0, 46)]
+          : []
+    };
+    return { id, pilot, generation: pilot.generation, bar: slot.bar, input };
+  }
+  function receive(context, value, order) {
+    if (!context || value == null) return;
+    const { id, pilot, generation, bar } = context,
+      i = sideOf(id.deck);
+    if (!send[i] || !access[i] || !order || pilot.generation !== generation) return;
+    try {
+      if (context.input.patternOnly) {
+        const valid = t =>
+          typeof t === 'string' &&
+          (t === '~' || (context.input.pitched ? /^(?:-?[0-7]|[89]|1[0-4])$/.test(t) : t === 'x' || t === 'o'));
+        check(
+          Array.isArray(value) &&
+            value.length === 2 &&
+            value.every(row => Array.isArray(row) && row.length === 16 && row.every(valid)),
+          'grid',
+          'La réponse doit contenir deux mesures de 16 pas.'
+        );
+        if (value.every(row => row.every(t => t === '~'))) return;
+        value = '<' + value.map(row => '[' + row.join(' ') + ']').join(' ') + '>';
+      }
+      if (typeof value !== 'string' || !value.trim()) return;
+      check(value.length <= 32001, 'size', 'Partition trop longue.');
+      const text = value.trim().replace(/\r\n?/g, '\n');
+      const request = context.input.patternOnly
+        ? {
+            op: 'score.patch',
+            edits: [{ key: context.input.patternOnly, pattern: text.replace(/^"([^"]*)"$/, '$1') }]
+          }
+        : text.startsWith('=')
+          ? { op: 'score.replace', code: text.slice(1).trim() }
+          : {
+              op: 'score.patch',
+              edits: unfold(text)
+                .filter(g => g.text.trim())
+                .map(g => {
+                  const m = /^-\s*(\w+)$/.exec(g.text.trim());
+                  return m ? { key: m[1], text: null } : { key: blockKey(g), text: g.raw };
+                })
+            };
+      const r = call(
+        { ...id, ...request, id: 'plan-' + ++serial, bar: bar + 1 },
+        { author: 'model', pilot, generation, order }
+      );
+      if (!r.ok) note(i, r.error.message);
+    } catch (e) {
+      note(i, e.message);
+    }
+  }
+  const newId = () => 'dj-' + ++serial;
+  function sample(i) {
+    const d = onDeck(i);
+    const free = v => !v.mute && !duo.kept(i, v.name) && !duo.silenced(d.P, v.name);
+    const pick = kinds => d.P.v.find(v => free(v) && kinds.includes(v.kind));
+    const v = focus[i]
+      ? d.P.v.find(v => v.name === focus[i] && free(v))
+      : pick(['acid', 'pluck', 'lead', 'stab', 'keys', 'bell']) ||
+        pick(['bass']) ||
+        pick(['hat', 'rim', 'clap']) ||
+        d.P.v.find(free);
+    if (!v) return note(i, 'Libère une voix pour essayer une réponse.');
+    const bits = SY.includes(v.kind)
+      ? v.kind === 'bass'
+        ? '~ 0 ~ ~ 0 ~ <0 -2> ~'
+        : '~ 0 ~ <2 4> ~ ~ 2 <~ 0>'
+      : '~ x ~ <x ~> ~ x ~ ~';
+    return local(i, { op: 'score.patch', edits: [{ key: v.name, pattern: bits }] }, 'local');
+  }
+  function local(i, data, author) {
+    const r = call({ ...identity(i), ...data, id: newId() }, { author });
+    if (!r.ok) note(i, (r.error.line ? 'L. ' + r.error.line + ' · ' : '') + r.error.message);
+    else if ($('lcDesk').open) $('writeSide' + i).scrollIntoView({ block: 'nearest' });
+  }
+  function note(i, text) {
+    messages[i] = text;
+    draw(i);
+  }
+  function draw(i) {
+    const el = $('writeSide' + i);
+    if (!el) return;
+    const q = waiting[i],
+      state = last[i],
+      current = access[i] > 0 && playing && !codeTakes.playing;
+    const mode = state?.status;
+    const target = $('writeTarget' + i);
+    if (onDeck(i)) {
+      const voiceNames = onDeck(i).P.v.map(v => v.name),
+        sig = voiceNames.join(' ') + ':' + focus[i];
+      if (lists[i] !== sig && document.activeElement !== target) {
+        lists[i] = sig;
+        target.replaceChildren(new Option('Toute la partition', ''));
+        for (const k of voiceNames) target.add(new Option('Motif de ' + k, k));
+        if (focus[i] && !voiceNames.includes(focus[i])) target.add(new Option(focus[i] + ' · absent', focus[i]));
+        target.value = focus[i];
+      }
+    }
+    target.disabled = !access[i];
+    const copy = focus[i] ? 'Copier le motif' : 'Copier le code joué';
+    if ($('writeRead' + i).textContent !== copy) $('writeRead' + i).textContent = copy;
+    $('writeText' + i).placeholder = focus[i]
+      ? 'Motif de ' + focus[i] + ' sans guillemets'
+      : 'Partition complète, tempo inchangé';
+    const reason = state?.error?.message || reasonText[mode] || mode;
+    const by = { model: 'Modèle', cli: 'Client', api: 'API', local: 'Local', undo: 'Retour' };
+    const display =
+      messages[i] ||
+      (state
+        ? (by[state.author] || '') +
+          ' · ' +
+          reason +
+          (state.bar ? ' · m. ' + state.bar : '') +
+          ' · ' +
+          state.changed.join(', ')
+        : access[i]
+          ? playing
+            ? 'En attente d’une idée'
+            : 'Lance la lecture pour écrire.'
+          : 'Lecture seule');
+    const elStatus = $('writeStatus' + i);
+    if (elStatus.textContent !== display) elStatus.textContent = display;
+    $('writeShare' + i).disabled = access[i] === 0;
+    $('writeSample' + i).disabled = !current || !!q;
+    $('writeCheck' + i).disabled = !current || !!q;
+    $('writeUndo' + i).hidden = !!q || !undo[i] || stamp(i).revision !== undo[i]?.revision;
+    $('writeAccept' + i).hidden = q?.status !== 'waiting';
+    $('writeDecline' + i).hidden = !q || q.status === 'applying';
+    const cue = $('writeCue' + i);
+    cue.hidden = !q || q.status === 'applying';
+    cue.disabled = !!rendering;
+    cue.textContent =
+      listening?.q === q && q
+        ? 'Arrêter CUE'
+        : rendering?.q === q && q
+          ? 'Rendu…'
+          : routeMode === 'main'
+            ? 'Mesurer'
+            : 'CUE';
+    const alert = $('writeAlert' + i);
+    alert.hidden = q?.status !== 'waiting';
+    if (!alert.hidden) alerts();
+    if (!alert.hidden) {
+      const label =
+        labels[i] +
+        ' · ' +
+        q.diff
+          .map(v => v.key)
+          .slice(0, 2)
+          .join(' + ') +
+        (q.diff.length > 2 ? '…' : '') +
+        ' ?';
+      if (alert.textContent !== label) alert.textContent = label;
+    }
+    const preview = $('writeDiff' + i);
+    preview.hidden = !q;
+    if (q && preview.dataset.id !== q.id) {
+      preview.dataset.id = q.id;
+      preview.replaceChildren();
+      for (const d of q.diff)
+        for (const [raw, className, label] of [
+          [d.before, 'was', '− '],
+          [d.after, 'becomes', '+ ']
+        ]) {
+          if (raw === null) continue;
+          const span = document.createElement('span');
+          span.className = className;
+          span.textContent =
+            label +
+            flatLine(unfold(raw)[0])
+              .replace(/\s{2,}/g, ' ')
+              .trim();
+          preview.append(span);
+        }
+      preview.scrollTop = 0;
+    } else if (!q) {
+      preview.textContent = '';
+      delete preview.dataset.id;
+    }
+  }
+  // The CLI can exchange typed requests only for this DJ-approved session.
+  // The server has no command submission route. Transport never awaits it.
+  let link;
+  function reflectLink(message) {
+    $('writeCliMsg').textContent = message;
+    $('writeCliPair').hidden = !!link;
+    $('writeCliOff').hidden = !link;
+  }
+  async function exchange(cli, path, body, deadline = 11000) {
+    const res = await fetch('http://127.0.0.1:' + cli.port + '/' + path, {
+      method: 'POST',
+      credentials: 'omit',
+      cache: 'no-store',
+      redirect: 'error',
+      referrerPolicy: 'no-referrer',
+      signal:
+        path === 'end'
+          ? AbortSignal.timeout(1500)
+          : AbortSignal.any([cli.control.signal, AbortSignal.timeout(deadline)]),
+      headers: { 'Content-Type': 'application/json', 'X-Tripudium': cli.token },
+      body: JSON.stringify(body)
+    });
+    if (!res.ok) throw Error();
+    return res.json();
+  }
+  function disconnect(message = 'Client déconnecté.') {
+    const cli = link;
+    if (!cli) return;
+    link = null;
+    cli.control.abort();
+    if (cli.paired) exchange(cli, 'end', {}).catch(() => {});
+    for (const i of [0, 1]) if (waiting[i]?.author === 'cli') drop(i, 'revoked');
+    reflectLink(message);
+  }
+  async function pairCli() {
+    if (link) return;
+    const field = $('writeCliCode'),
+      m = /^(\d{4,5})\.([a-f0-9]{48})$/.exec(field.value.trim());
+    field.value = '';
+    if (!m || +m[1] < 1024 || +m[1] > 65535) return reflectLink('Code d’appairage invalide.');
+    const cli = (link = { port: +m[1], token: m[2], control: new AbortController() });
+    reflectLink('Connexion au client local…');
+    try {
+      const welcome = await exchange(cli, 'pair', { version: 1 });
+      if (link !== cli) return;
+      check(welcome?.version === 1 && /^[a-f0-9]{48}$/.test(welcome.session));
+      cli.token = welcome.session;
+      cli.paired = true;
+      reflectLink('Client local connecté · le DJ conserve les autorisations A/B.');
+      let packet = { seq: 0 };
+      while (link === cli) {
+        const job = await exchange(cli, 'next', packet);
+        if (link !== cli) return;
+        if (job.end) break;
+        if (job.seq === 0) {
+          packet = { seq: 0 };
+          continue;
+        }
+        check(Number.isSafeInteger(job.seq) && job.seq > 0);
+        const result = await call(job.request, { author: 'cli' });
+        if (link !== cli) return;
+        packet = { seq: job.seq, result };
+        if (JSON.stringify(packet).length > 2100000)
+          packet.result = error(Object.assign(Error('Réduis la fenêtre ou désactive events.'), { reason: 'size' }));
+      }
+      disconnect();
+    } catch {
+      if (link === cli) disconnect('Client indisponible ou session expirée. La musique continue.');
+    }
+  }
+  function init() {
+    $('writeCliPair').onkeydown = e => {
+      if (e.key !== 'Escape') e.stopPropagation();
+    };
+    $('writeCliPair').onsubmit = e => {
+      e.preventDefault();
+      pairCli();
+    };
+    $('writeCliOff').onclick = () => disconnect();
+    addEventListener('pagehide', () => disconnect());
+    for (const i of [0, 1]) {
+      const side = labels[i],
+        section = document.createElement('section');
+      section.id = 'writeSide' + i;
+      section.innerHTML =
+        '<div class="writeRow"><label for="writeMode' +
+        i +
+        '">Platine ' +
+        side +
+        '</label>' +
+        '<select id="writeMode' +
+        i +
+        '"><option value="observe">Observer</option><option value="suggest">Proposer</option><option value="direct">Diriger</option></select>' +
+        '<button id="writeSample' +
+        i +
+        '">Réponse locale</button></div>' +
+        '<label class="writeScope">Écriture autorisée<select id="writeTarget' +
+        i +
+        '"></select></label>' +
+        '<label class="writeShare"><input id="writeShare' +
+        i +
+        '" type="checkbox">Partager la partition ' +
+        side +
+        ' avec le modèle actif</label>' +
+        '<p role="status" id="writeStatus' +
+        i +
+        '"></p>' +
+        '<pre id="writeDiff' +
+        i +
+        '" tabindex="0" aria-label="Changements de la partition ' +
+        side +
+        '" hidden></pre>' +
+        '<div class="writeRow"><button id="writeCue' +
+        i +
+        '" hidden>CUE</button><button id="writeAccept' +
+        i +
+        '" class="go" hidden>Jouer</button><button id="writeDecline' +
+        i +
+        '" hidden>Écarter</button><button id="writeUndo' +
+        i +
+        '" hidden>Revenir à la partition précédente</button></div>' +
+        '<details><summary>Essayer un code sur ' +
+        side +
+        '</summary><textarea spellcheck="false" id="writeText' +
+        i +
+        '" aria-label="Partition à proposer sur ' +
+        side +
+        '" placeholder="Partition complète, tempo inchangé"></textarea>' +
+        '<div class="writeRow"><button id="writeRead' +
+        i +
+        '">Copier le code joué</button><button id="writeCheck' +
+        i +
+        '">Soumettre sur ' +
+        side +
+        '</button></div></details>';
+      $('writePanels').append(section);
+      const alert = $('writeAlert' + i);
+      alert.onclick = () => {
+        $('lcAgent').click();
+        $('writeDesk').open = true;
+        requestAnimationFrame(() => section.scrollIntoView({ block: 'center' }));
+      };
+      const mode = $('writeMode' + i),
+        sharing = $('writeShare' + i);
+      mode.onchange = () => {
+        access[i] = Math.max(0, rights.indexOf(mode.value));
+        if (!access[i]) send[i] = sharing.checked = false;
+        messages[i] = null;
+        revoke(i);
+      };
+      sharing.onchange = () => {
+        send[i] = sharing.checked && access[i] > 0;
+        revoke(i);
+      };
+      $('writeSample' + i).onclick = () => sample(i);
+      $('writeAccept' + i).onclick = () => approve(i);
+      $('writeDecline' + i).onclick = () => drop(i, 'declined');
+      $('writeUndo' + i).onclick = () => {
+        const before = undo[i];
+        if (!before) return;
+        const r = call({ ...before, id: newId() }, { author: 'undo' });
+        if (!r.ok) note(i, r.error.message);
+      };
+      $('writeCue' + i).onclick = async () => {
+        const q = waiting[i];
+        if (!q) return;
+        const r = await listen(q, true);
+        if (waiting[i] !== q || r.stopped) return;
+        note(
+          i,
+          r.ok
+            ? (r.route === 'cue' ? 'Casque' : 'Sortie casque inactive') +
+                ' · crête ' +
+                (r.peakDbfs ?? '−∞') +
+                ' dBFS · RMS ' +
+                (r.rmsDbfs ?? '−∞') +
+                ' dBFS'
+            : r.error.message
+        );
+      };
+      const text = $('writeText' + i);
+      let base;
+      $('writeTarget' + i).onchange = e => {
+        if (focus[i] === e.target.value) return;
+        focus[i] = e.target.value;
+        messages[i] = null;
+        revoke(i);
+      };
+      text.onkeydown = e => {
+        if (e.key !== 'Escape' && !(e.ctrlKey && e.key === '.')) e.stopPropagation();
+      };
+      text.oninput = () => {
+        if (!text.value) base = null;
+        else base ??= identity(i);
+      };
+      $('writeRead' + i).onclick = () => {
+        base = identity(i);
+        text.value = focus[i]
+          ? onDeck(i)
+              .P.v.find(v => v.name === focus[i])
+              ?.raw.match(/"([^"]*)"/)?.[1] || ''
+          : onDeck(i).code;
+        text.focus();
+      };
+      $('writeCheck' + i).onclick = () => {
+        const request = focus[i]
+          ? { op: 'score.patch', edits: [{ key: focus[i], pattern: text.value }] }
+          : { op: 'score.replace', code: text.value.replace(/\r\n?/g, '\n') };
+        const r = call({ ...(base || identity(i)), ...request, id: newId() }, { author: 'local' });
+        if (!r.ok) note(i, (r.error.line ? 'L. ' + r.error.line + ' · ' : '') + r.error.message);
+      };
+      (i ? tb : ta).addEventListener('input', () => {
+        epochs[i]++;
+        drop(i, 'draft');
+      });
+      draw(i);
+    }
+    $('writeDesk').ontoggle = () => {
+      draw(0);
+      draw(1);
+    };
+  }
+  function alerts() {
+    const bare = document.body.classList.contains('stageBare') && document.body.classList.contains('playCode');
+    const anchor = bare ? $('stShow') : document.body.classList.contains('playCode') ? $('stTake') : $('duoBook');
+    const rack = $('writeAlerts');
+    if (anchor.previousElementSibling !== rack) anchor.before(rack);
+  }
+  function refresh() {
+    if (waiting.some(q => q?.status === 'waiting')) alerts();
+    if ($('writeDesk').open && $('lcDesk').open) for (const i of [0, 1]) draw(i);
+  }
+  return { init, reset, refresh, reflow, land, committed, modelContext, receive, call };
+})();
+
 duo.init();
 
 boot();
@@ -53421,8 +54625,10 @@ if (nativeDesk) $('clStatus').textContent = 'Sélectionne un fichier de clé ave
 liveLab.init();
 modSurface.init();
 modSurface.agreement.init();
-// Read-only, document-local interface. There is no network listener.
+writing.init();
+// Document-local interface. Authorisations can only be changed in the DJ panel.
 window.TripudiumLive = Object.freeze({
+  request: request => writing.call(request),
   inspect: (deck, bars=1) => structuredClone(modSurface.agreement.inspect(deck,bars)),
   check(code,bars=1) {
     try {

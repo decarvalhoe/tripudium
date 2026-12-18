@@ -9,14 +9,7 @@ const { createServer } = require('../src/ollama.cjs');
   await once(server, 'listening');
   const realFetch = global.fetch,
     origin = 'https://decarvalhoe.github.io';
-  const post = (
-    route,
-    body = {},
-    session = 'models',
-    source = origin,
-    method = 'POST',
-    host = '127.0.0.1:17854'
-  ) =>
+  const post = (route, body = {}, session = 'models', source = origin, method = 'POST', host = '127.0.0.1:17854') =>
     new Promise((resolve, reject) => {
       const req = http.request(
         {
@@ -26,10 +19,10 @@ const { createServer } = require('../src/ollama.cjs');
           method,
           headers: { Origin: source, Host: host, 'X-Tripudium': session, 'Content-Type': 'application/json' }
         },
-        (res) => {
+        res => {
           let s = '';
           res.setEncoding('utf8');
-          res.on('data', (d) => (s += d));
+          res.on('data', d => (s += d));
           res.on('end', () =>
             resolve({ status: res.statusCode, body: s ? JSON.parse(s) : {}, headers: res.headers })
           );
@@ -68,7 +61,11 @@ const { createServer } = require('../src/ollama.cjs');
     assert.ok(!JSON.stringify(data).includes('PERSONNEL'));
     assert.equal(data.format.properties.moves.minItems, 3);
     const moves = Array(3).fill({ move: bad ? 'invalid' : 'hook', brief: 'story', unused: true });
-    return Response.json({ message: { content: JSON.stringify({ moves, touch:1 }) } });
+    const write =
+      data.format.properties.write?.type === 'array'
+        ? [Array(16).fill('~'), Array(16).fill('o')]
+        : 'hat "~ x" gain .31';
+    return Response.json({ message: { content: JSON.stringify({ moves, touch: 1, write }) } });
   };
   try {
     const list = 'local-models';
@@ -120,21 +117,57 @@ const { createServer } = require('../src/ollama.cjs');
     for (const invalid of ['X'.repeat(241), ' ', 'test\n', ['test'], 3, 'sk-ant-exemple']) {
       assert.equal((await post('direct', { ...ctx, hint: invalid }, session)).status, 400);
     }
-    const duet = {deck:'A', hands:[['acid','cut']], choices:[['hat','decay',.1,.07]], unrelated:'PERSONNEL'};
-    assert.equal((await post('direct',{...ctx,duet},session)).body.touch,1);
-    assert.equal(requests.at(-1).data.format.properties.touch.maximum,1);
-    assert.equal((await post('direct',{...ctx,duet:{...duet,choices:[['kick','master',1,2]]}},session)).status,400);
+    const duet = {
+      deck: 'A',
+      hands: [['acid', 'cut']],
+      choices: [['hat', 'decay', 0.1, 0.07]],
+      unrelated: 'PERSONNEL'
+    };
+    assert.equal((await post('direct', { ...ctx, duet }, session)).body.touch, 1);
+    assert.equal(requests.at(-1).data.format.properties.touch.maximum, 1);
+    assert.equal(
+      (await post('direct', { ...ctx, duet: { ...duet, choices: [['kick', 'master', 1, 2]] } }, session)).status,
+      400
+    );
+    const writing = {
+      deck: 'A',
+      code: 'bpm 128\nhat "~ x"',
+      locked: ['bass'],
+      held: ['acid.cut'],
+      played: [['hat', 2]],
+      master: [-18, null],
+      globals: ['bpm'],
+      voices: ['hat', 'bass'],
+      parameters: ['gain'],
+      unused: 'PERSONNEL'
+    };
+    const composed = await post('direct', { ...ctx, duet, writing }, session);
+    assert.equal(composed.body.write, 'hat "~ x" gain .31');
+    assert.equal(composed.body.touch, 1);
+    const sent = requests.at(-1).data;
+    assert.ok(sent.format.required.includes('write'));
+    assert.equal(JSON.parse(sent.messages[1].content).writing.code, writing.code);
+    const focus = { ...writing, patternOnly: 'hat', pitched: false };
+    const grid = await post('direct', { ...ctx, writing: focus }, session);
+    assert.equal(grid.body.write[1].length, 16);
+    assert.deepEqual(requests.at(-1).data.format.properties.write.items.items.enum, ['~', 'x', 'o']);
+    assert.equal(
+      (await post('direct', { ...ctx, writing: { ...focus, patternOnly: 'bass' } }, session)).status,
+      400
+    );
+    for (const code of ['// note privée', 'kick "x" sound @local', 'x'.repeat(6801)])
+      assert.equal((await post('direct', { ...ctx, writing: { ...writing, code } }, session)).status, 400);
     bad = true;
     assert.equal((await post('direct', ctx, session)).status, 422);
     digest = 'changed';
     assert.equal((await post('direct', ctx, session)).status, 409);
-    assert.equal(requests.filter((r) => r.url.endsWith('/chat')).length, 4);
+    assert.equal(requests.filter(r => r.url.endsWith('/chat')).length, 6);
     console.log('OK · origines, sessions, modèles locaux, schéma fermé, filtrage, refus, remplacement du modèle');
   } finally {
     global.fetch = realFetch;
     server.close();
   }
-})().catch((e) => {
+})().catch(e => {
   console.error(e);
   process.exitCode = 1;
 });
