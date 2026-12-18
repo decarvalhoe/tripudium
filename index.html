@@ -8365,6 +8365,18 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
      <div class="lcForm"><button id="lcEnable" class="go" disabled>Demander à Claude</button></div>
      <p role="status" id="lcCloudMsg"></p>
    </div>
+   <details id="duetDesk"><summary>Jeu à deux · modulation par platine</summary>
+    <p>Choisis le droit du modèle pour ce concert. Observer laisse les potentiomètres au DJ. Proposer demande ton accord. Diriger applique le geste au début de la phrase. Le réglage rejoint le code en quatre mesures. Le toucher rend la main immédiatement.</p>
+    <div class="lcForm"><label>Platine A<select id="duetMode0"><option value="observe">Observer</option><option value="suggest">Proposer</option><option value="direct">Diriger</option></select></label>
+     <button id="duetTry0" title="Tester sans appeler de modèle">Idée locale</button>
+     <button id="duetYes0" class="go" hidden>Jouer</button><button id="duetNo0" hidden>Écarter</button></div>
+    <p role="status" id="duetStatus0"></p><p id="duetHands0"></p>
+    <div class="lcForm"><label>Platine B<select id="duetMode1"><option value="observe">Observer</option><option value="suggest">Proposer</option><option value="direct">Diriger</option></select></label>
+     <button id="duetTry1" title="Tester sans appeler de modèle">Idée locale</button>
+     <button id="duetYes1" class="go" hidden>Jouer</button><button id="duetNo1" hidden>Écarter</button></div>
+    <p role="status" id="duetStatus1"></p><p id="duetHands1"></p>
+    <p>En mode Proposer ou Diriger, le modèle connecté reçoit aussi la liste des paramètres tenus et des gestes disponibles. Les exemples locaux utilisent le studio seul. Les droits se réinitialisent à l’arrêt.</p>
+   </details>
    <details id="pilotHelp"><summary>Jeu à deux et confidentialité</summary>
      <p>Ctrl + Entrée garde tes lignes. Le bouton − retire une voix. Donne ta raison dans Mémoire, maintenant ou plus tard. Tes mouvements de mix restent prioritaires. Hors du code, M reprend la main et arrête les demandes. Maj + M relance en autonome.</p>
      <p>L’IA reçoit les paramètres musicaux, tes consignes, les catégories de refus et, pour les thèmes, un motif généré. L’audio, les fichiers, le code édité et tes notes de refus ne font pas partie de la demande. Les abonnements utilisent la connexion des clients officiels de cet ordinateur.</p>
@@ -21721,6 +21733,8 @@ function makeBar(c, t) {
     syncEcho(R, P.bpm, t);
   }
   if (changeB || !plan) setGains(dataB.P, changeB?.mix || deckB.mix, t, true, R.other);
+  modSurface.agreement.land(c,0,data);
+  modSurface.agreement.land(c,1,dataB);
   const gestures = modSurface.beginBar(c, codeTakes.gestures(c));
   marks.push({ t, c, dur, change, data, changeB, dataB, gestures });
   const notes = [];
@@ -21918,6 +21932,7 @@ async function play(fileSide = null) {
   }
 }
 function stop(panic = false) {
+  modSurface.agreement.reset(true);
   liveLab.cancelBoot();
   sentAt.clear();
   wear.clear();
@@ -36513,6 +36528,91 @@ function visitMeasure(song, bar, visit) {
   const p = song.programs[bar >> 3];
   for (const [i, v] of p.v.entries()) for (const e of cyc(v, p, bar)) visit(p, v, e, i);
 }
+// One source of timing and score coordinates for live inspection and the offline CLI.
+// These are written attacks, independent of faders, synth envelopes and the master.
+function scoreWindow(P, bars = 1, events = true, start = 0, isolated = false) {
+  if (!Number.isInteger(bars) || bars < 1 || bars > 16 || !Number.isSafeInteger(start) || start < 0)
+    throw Error('Fenêtre de partition invalide');
+  const song = {seconds: 240 / P.bpm}, seed = P.seed || 1, round = x => +x.toFixed(6);
+  const result = {
+    version: 1,
+    ok: true,
+    bars,
+    bpm: P.bpm,
+    root: keysList[P.root],
+    scale: Object.keys(SC).find((k) => SC[k] === P.scale),
+    seed: P.seed,
+    renderSeed: seed,
+    seconds: round(song.seconds * bars),
+    attacks: 0,
+    voices: [],
+    warnings: []
+  };
+  if (events) result.events = [];
+  const missing = (id) => isolated && id && (id.startsWith('@') || (studioTones.has(id) && !studioTones.available));
+  for (const voice of P.v) {
+    const { name, kind, mute, line, sound, layer } = voice;
+    if (missing(sound) || missing(layer?.sound))
+      return { ok:false, error:{ reason:'asset', message:'Son indisponible dans le profil isolé.', line:line+1 } };
+    result.voices.push({
+      name,
+      kind,
+      line: line + 1,
+      mute,
+      sound: sound ?? null,
+      layer: layer ?? null,
+      parameters: Object.keys(voice.p),
+      attacks: 0,
+      perBar: Array(bars).fill(0),
+      pitch: null
+    });
+  }
+  for (let c = 0; c < bars; c++) {
+    const report = (program, voice, e, index) => {
+      const V = e.lock?.sound ? withSound(voice, e.lock.sound) : voice;
+      const pos = c + e.b,
+        o = {};
+      for (const k in V.p) o[k] = V.p[k](pos);
+      if (e.lock?.room != null) o.room = e.lock.room;
+      if (o.glitch) shake(o, V, pos);
+      const gain = (e.velocity ?? 1) * (o.gain ?? 1) * (e.v === 'o' ? 0.35 : 1);
+      if (gain <= 0) return;
+      const row = result.voices[index];
+      row.attacks++;
+      row.perBar[c]++;
+      result.attacks++;
+      let note = null;
+      if (SY.includes(V.kind)) {
+        note = round(midi(e.v, program, V, Math.round(o.oct ?? 0)) + (o.tune ?? 0));
+        const [lo, hi] = row.pitch ?? [note, note];
+        row.pitch = [Math.min(lo, note), Math.max(hi, note)];
+      }
+      if (events) {
+        const [line, column] = Number.isInteger(e.col) && e.col >= 0 ? placeOf(V.raw, V.line, e.col) : [V.line, null];
+        result.events.push({
+          bar: c + 1,
+          beat: round(1 + e.b * 4),
+          seconds: round((c + e.b) * song.seconds),
+          durationBars: round(e.d),
+          voice: V.name,
+          articulation: e.v,
+          accent: e.press ?? null,
+          line: line + 1,
+          column: column === null ? null : column + 1,
+          midi: note,
+          gain: round(gain),
+          sound: V.sound ?? null
+        });
+      }
+    };
+    for (const [index, voice] of P.v.entries())
+      for (const e of cyc(voice, P, c + start)) report(P,voice,e,index);
+  }
+  result.events?.sort((a, b) => a.seconds - b.seconds || a.line - b.line);
+  for (const v of result.voices)
+    if (!v.mute && !v.attacks) result.warnings.push({ reason: 'no_attacks', voice: v.name, line: v.line });
+  return result;
+}
 function referenceMix(context, song, volume) {
   const unit = mk(context, song.recipe.seed);
   unit.vol.gain.value = volume;
@@ -37237,6 +37337,8 @@ function planSetBar(run, c) {
     balanceRelay(pair, item, c);
   }
   if (run.flow) duo.apply(run, c, pair);
+  if (run.flow && run === showRun)
+    for (const side of [0,1]) if (pair[side]) modSurface.agreement.land(c,side,pair[side]);
   if (run.flow) liveLab.commitPhrase(run, item, c, pair[item.side]);
   // A silent deck can be cued before the handoff. Its intro restarts on the actual downbeat.
   if (!blending && next && (c === next.start - 8 || c === item.start + item.span || c === run.join?.until)) {
@@ -47141,6 +47243,343 @@ const modSurface = (() => {
     }
     return voice;
   }
+  // Per-title handles never use line numbers. The model only sees a bounded menu
+  // of deltas. Only the scheduler can turn a selection into a recorded envelope.
+  const agreement = (() => {
+    const titles = new WeakMap(),
+      edits = new WeakMap(),
+      queued = [null, null],
+      grants = [0, 0];
+    const roles = ['observe', 'suggest', 'direct'],
+      history = [[], []];
+    const access = [0, 0],
+      notes = ['', ''],
+      seen = new WeakMap();
+    const gestures = ['cut', 'decay', 'room', 'delay'];
+    const keyName = ['A', 'B'];
+    let serial = 0,
+      number = 0;
+    const title = owner => {
+      if (!titles.has(owner)) titles.set(owner, ++serial);
+      return titles.get(owner);
+    };
+    const revision = (owner, id) => edits.get(owner)?.get(id) || 0;
+    function touched(t) {
+      if (!edits.has(t.owner)) edits.set(t.owner, new Map());
+      edits.get(t.owner).set(t.id, revision(t.owner, t.id) + 1);
+      const agent = held(t)?.request;
+      if (agent) finish(agent, 'interrupted');
+    }
+    const target = (owner, side, v, key) => ({
+      owner,
+      side,
+      name: v.name,
+      key,
+      lim: LIM[key],
+      id: identity(side, v.name, false, key)
+    });
+    const compact = x => +x.toFixed(4);
+    function value(t, v) {
+      const h = held(t),
+        written = original(t),
+        now = val(t);
+      return {
+        param: t.key,
+        min: t.lim[0],
+        max: t.lim[1],
+        unit: isLog(t.key) ? 'Hz' : ['attack', 'decay'].includes(t.key) ? 's' : '',
+        written: compact(written),
+        effective: compact(now),
+        revision: revision(t.owner, t.id),
+        owner: h?.agent ? 'agent' : h?.fade ? 'return' : h ? 'dj' : duo.kept(t.side, v.name) ? 'pinned' : 'score',
+        until: h?.fade ? h.start + h.fade + 1 : null
+      };
+    }
+    function inspect(deck, bars = 1) {
+      const side = keyName.indexOf(deck);
+      if (side < 0) throw Error('Platine A ou B attendue');
+      const d = onDeck(side),
+        owner = scope(d),
+        start = Math.floor(position(side));
+      const sheet = scoreWindow(d.P, bars, true, start);
+      for (const [i, v] of d.P.v.entries()) {
+        const keys = new Set([
+          ...Object.keys(v.p).filter(allowed),
+          ...Object.keys(base),
+          ...Object.keys(v.kind === 'acid' ? acid : {}),
+          ...(group(owner, side, v.name)?.keys() ?? [])
+        ]);
+        const voice = sheet.voices[i];
+        voice.pinned = duo.kept(side, v.name);
+        voice.controls = [...keys].map(key => value(target(owner, side, v, key), v));
+      }
+      const pending = queued[side];
+      return {
+        version: 1,
+        deck,
+        title: title(owner),
+        access: roles[access[side]],
+        bar: curBar + 1,
+        localBar: start + 1,
+        playing,
+        level: consoleMix[side].on,
+        muted: crates.muted(side),
+        crossfade: cross,
+        pending: pending ? describe(pending) : null,
+        status: notes[side],
+        history: history[side].slice(),
+        score: sheet
+      };
+    }
+    function describe(q) {
+      return {
+        id: q.id,
+        deck: keyName[q.side],
+        title: title(q.owner),
+        bar: q.bar + 1,
+        voice: q.name,
+        param: q.key,
+        revision: q.rev,
+        from: q.before,
+        to: q.to,
+        duration: 4,
+        status: q.status
+      };
+    }
+    const draft = side => (side ? tb : ta).value !== onDeck(side).code;
+    function reason(q, d, at) {
+      const { side, name, key, owner } = q;
+      if (!playing || codeTakes.playing || !access[side] || grants[side] !== q.grant || q.run !== showRun)
+        return 'revoked';
+      if (q.bar < at) return 'late';
+      if (scope(d) !== owner) return 'title_changed';
+      const v = d.P.v.find(v => v.name === name);
+      if (!v || v.mute || crates.muted(side) || duo.silenced(d.P, name)) return 'unavailable';
+      if (duo.kept(side, name) || d.approval?.diff?.has(name)) return 'pinned';
+      if (draft(side)) return 'draft';
+      if (held(q)) return 'held_by_dj';
+      if (revision(owner, q.idKey) !== q.rev || (v.sound || '') !== q.sound) return 'changed';
+      if (
+        q.pilot &&
+        (q.run?.flow?.pilot !== q.pilot ||
+          q.pilot.generation !== q.generation ||
+          q.pilot.plan.get(q.bar) !== q.order ||
+          q.run.flow.directive?.at === q.bar ||
+          !q.run.active)
+      )
+        return 'replaced';
+      return '';
+    }
+    function menu(side, bar, pilot = null) {
+      if (!access[side] || !playing || codeTakes.playing || draft(side) || crates.muted(side)) return;
+      const d = onDeck(side),
+        owner = scope(d),
+        list = [],
+        hands = [];
+      const voices = [...d.P.v].sort((a, b) => Number(b.kind === 'acid') - Number(a.kind === 'acid'));
+      for (const v of voices) {
+        if (v.mute || duo.kept(side, v.name) || !/^[a-zA-Z]{1,20}\d{0,3}$/.test(v.name)) continue;
+        for (const key of group(owner, side, v.name)?.keys() || []) if (hands.length < 8) hands.push([v.name, key]);
+        if (list.length >= 8 || !cyc(v, d.P, Math.floor(position(side))).length) continue;
+        const keys = gestures.filter(
+          k => (v.p[k] || (v.kind === 'acid' && k in acid) || k === 'room') && !group(owner, side, v.name)?.has(k)
+        );
+        for (const key of keys.slice(0, 2)) {
+          if (list.length >= 8) break;
+          const t = target(owner, side, v, key),
+            before = compact(original(t));
+          // Avoid adding low-frequency wash and never offer master, gain or pitch.
+          if ((key === 'room' || key === 'delay') && ['kick', 'bass'].includes(v.kind)) continue;
+          const next =
+            key === 'cut'
+              ? before * (before < 1800 ? 1.45 : 0.75)
+              : key === 'decay'
+                ? before * (before < 0.25 ? 1.22 : 0.78)
+                : before + (before < 0.16 ? 0.065 : -0.055);
+          const to = from(t, ratio(t, next));
+          if (!Number.isFinite(to) || !Number.isFinite(before) || to === before) continue;
+          list.push({
+            ...t,
+            idKey: t.id,
+            id: ++number,
+            bar,
+            run: showRun,
+            pilot,
+            generation: pilot?.generation,
+            rev: revision(owner, t.id),
+            sound: v.sound || '',
+            grant: grants[side],
+            before,
+            to
+          });
+        }
+      }
+      if (!list.length && !hands.length) return;
+      return { list, data: { deck: keyName[side], hands, choices: list.map(t => [t.name, t.key, t.before, t.to]) } };
+    }
+    function options(run, p, slot) {
+      if (!slot || showRun !== run) return;
+      const item = locateSet(run, slot.bar).item;
+      if (!item || item.serial !== slot.serial || onDeck(item.side).origin !== item) return;
+      return menu(item.side, slot.bar, p);
+    }
+    function finish(q, status) {
+      q.status = status;
+      const log = history[q.side];
+      log.push({ ...describe(q), observedBar: curBar + 1 });
+      if (log.length > 32) log.shift();
+      if (status !== 'waiting' && status !== 'ready' && queued[q.side] === q) queued[q.side] = null;
+      const why = {
+        interrupted: 'repris par le DJ',
+        revoked: 'autorisation retirée',
+        late: 'hors délai',
+        title_changed: 'titre remplacé',
+        unavailable: 'voix indisponible',
+        pinned: 'ligne gardée',
+        draft: 'brouillon en cours',
+        held_by_dj: 'main du DJ',
+        changed: 'réglage modifié',
+        replaced: 'plan remplacé',
+        applied: 'retour en 4 mesures',
+        declined: 'écarté',
+        waiting: 'à confirmer',
+        ready: 'programmé'
+      };
+      notes[q.side] =
+        q.name +
+        ' · ' +
+        (labels[q.key] || q.key) +
+        ' → ' +
+        display(q.key, q.to) +
+        ' · m. ' +
+        (q.bar + 1) +
+        ' · ' +
+        why[status];
+      paint();
+      return describe(q);
+    }
+    function propose(bundle, index, order = null) {
+      if (!bundle || !Number.isInteger(index) || index < 1 || index > bundle.list.length) return;
+      if (seen.has(bundle)) return describe(seen.get(bundle));
+      const q = bundle.list[index - 1];
+      q.order = order;
+      seen.set(bundle, q);
+      const error = reason(q, onDeck(q.side), nextBar);
+      if (error) return finish(q, error);
+      if (queued[q.side]) {
+        q.status = 'replaced';
+        return describe(q);
+      }
+      queued[q.side] = q;
+      return finish(q, access[q.side] === 2 ? 'ready' : 'waiting');
+    }
+    function land(c, side, d) {
+      const q = queued[side];
+      if (!q || c < q.bar) return;
+      const error = reason(q, d, c);
+      if (error || q.status !== 'ready') return finish(q, error || 'late');
+      const v = d.P.v.find(x => x.name === q.name),
+        t = target(q.owner, side, v, q.key);
+      if (q.key !== 'room' && !v.p[q.key] && v.kind !== 'acid') return finish(q, 'changed');
+      // Apply the same relative movement to a newly composed phrase of this title.
+      const written = baseline(v, q.key, Math.max(0, c - (d.P.offset || 0)));
+      const r = clamp(ratio(t, written) + ratio(t, q.to) - ratio(t, q.before), 0, 1);
+      if (!Number.isFinite(r)) return finish(q, 'changed');
+      const fields = group(q.owner, side, q.name, true);
+      const h = { r, agent: q.grant, request: q, swing: false, fade: 4, start: c };
+      fields.set(q.key, h);
+      pendingReturns.set(h, { fields, key: q.key, side });
+      touch(fields);
+      resetPickup(t);
+      q.to = from(t, r);
+      finish(q, 'applied');
+    }
+    function revoke(side) {
+      grants[side]++;
+      if (queued[side]) finish(queued[side], 'revoked');
+      for (const [h, item] of pendingReturns)
+        if (item.side === side && h.agent && item.fields.get(item.key) === h) {
+          if (h.request) finish(h.request, 'revoked');
+          pendingReturns.delete(h);
+          item.fields.delete(item.key);
+          touch(item.fields);
+        }
+      paint();
+    }
+    function paint() {
+      for (const side of [0, 1]) {
+        const q = queued[side];
+        if ($('duetDesk').open && $('lcDesk').open) {
+          const d = onDeck(side),
+            tracked = [];
+          for (const v of d.P.v)
+            for (const [key, h] of group(scope(d), side, v.name) || []) {
+              const t = target(scope(d), side, v, key);
+              tracked.push(
+                (h.agent ? 'Agent' : h.fade ? 'Retour' : 'DJ') +
+                  ' · ' +
+                  v.name +
+                  ' / ' +
+                  (labels[key] || key) +
+                  ' ' +
+                  display(key, val(t))
+              );
+            }
+          const label = tracked.join('   ·   ');
+          if ($('duetHands' + side).textContent !== label) $('duetHands' + side).textContent = label;
+        }
+        const label = notes[side] || 'Aucun geste en attente';
+        if ($('duetStatus' + side).textContent !== label) $('duetStatus' + side).textContent = label;
+        $('duetYes' + side).hidden = q?.status !== 'waiting';
+        $('duetNo' + side).hidden = !q;
+        $('duetTry' + side).disabled = !playing || !access[side] || codeTakes.playing || !!q;
+      }
+    }
+    function init() {
+      for (const side of [0, 1]) {
+        $('duetMode' + side).onchange = e => {
+          access[side] = Math.max(0, roles.indexOf(e.target.value));
+          revoke(side);
+        };
+        $('duetYes' + side).onclick = () => {
+          const q = queued[side];
+          if (q?.status === 'waiting') finish(q, reason(q, onDeck(side), nextBar) || 'ready');
+        };
+        $('duetNo' + side).onclick = () => {
+          if (queued[side]) finish(queued[side], 'declined');
+        };
+        $('duetTry' + side).onclick = () => {
+          const bundle = menu(side, Math.max(nextBar, curBar + 3));
+          if (!propose(bundle, 1)) {
+            notes[side] = 'Lance cette platine et libère une voix sans brouillon.';
+            paint();
+          }
+        };
+      }
+      $('duetDesk').ontoggle = paint;
+      paint();
+    }
+    return {
+      inspect,
+      init,
+      options,
+      propose,
+      touched,
+      land,
+      paint,
+      reset: (all = false) => {
+        for (const side of [0, 1]) {
+          revoke(side);
+          if (all) {
+            access[side] = 0;
+            $('duetMode' + side).value = 'observe';
+            notes[side] = '';
+            history[side].length = 0;
+          }
+        }
+      }
+    };
+  })();
   const stageOn = () => document.body.classList.contains('playCode');
   let previous, lastLine, quickTarget;
   function view(side) {
@@ -47617,6 +48056,9 @@ const modSurface = (() => {
       state = { r, depth: 0.12, period: 4, swing: false, start: 0, fade: 0 };
       fields.set(t.key, state);
     }
+    agreement.touched(t);
+    delete state.agent;
+    delete state.request;
     pendingReturns.delete(state);
     state.fade = 0;
     state.r = r;
@@ -47629,6 +48071,7 @@ const modSurface = (() => {
       const fields = group(t.owner, t.side, t.name),
         h = fields?.get(t.key);
       if (!h) return;
+      agreement.touched(t);
       const bars = playing && mark ? Number($('mrReturn').value) : 0;
       if (bars && !h.fade) {
         h.r = ratio(t, val(t));
@@ -47801,7 +48244,7 @@ const modSurface = (() => {
         live = v && !v.mute && !codeTakes.playing;
       const h = held(t),
         starred = favorites.has(t.id);
-      const flag = !live ? '—' : h?.fade ? '↘' : h?.swing ? '∿' : h ? 'DJ' : deviceFor(t) ? 'CC' : '';
+      const flag = !live ? '—' : h?.agent ? 'IA' : h?.fade ? '↘' : h?.swing ? '∿' : h ? 'DJ' : deviceFor(t) ? 'CC' : '';
       box.toggleAttribute('data-returning', !!(live && h?.fade));
       if (mark.textContent !== flag) mark.textContent = flag;
       if (fav.textContent !== (starred ? '★' : '☆')) {
@@ -48489,10 +48932,12 @@ const modSurface = (() => {
       lastTime = now;
       syncStage();
       sync();
+      if ($('duetDesk').open && $('lcDesk').open) agreement.paint();
     }
   }
   return {
     init,
+    agreement,
     open,
     prime,
     identify,
@@ -49986,7 +50431,9 @@ const liveLab = (() => {
       ...(p.hint ? { hint: p.hint.text } : {}),
       cues: slots.map(s => [s.part, s.energy, s.blocked])
     };
-    return { slots, music };
+    const bundle = modSurface.agreement.options(run, p, slots[0]);
+    if (bundle) music.duet = bundle.data;
+    return { slots, music, bundle };
   }
   async function localPost(path, session, data, signal, base = relay) {
     const res = await fetch(base + path, {
@@ -50205,6 +50652,7 @@ const liveLab = (() => {
   }
   function detach(run) {
     if (!run) return;
+    if (run === showRun) modSurface.agreement.reset();
     const f = run.flow,
       p = f.pilot;
     if (p) briefView(null);
@@ -50280,6 +50728,7 @@ const liveLab = (() => {
       'Renvoie uniquement {"moves":[{"move":"bass","brief":"story"},{"move":"drums","brief":"peak"},{"move":"rest","brief":"deep"}]}. ' +
       'Adapte cet exemple. move parmi drums, bass, chords, hook, memory, rest, keep. brief parmi deep (espace), story (récit), peak (pression). ' +
       (music.hint ? 'Suis dans l’ordre les indications musicales du DJ dans hint. Elles priment sur intent et la variété. Maintiens le format et respecte les refus et les voix verrouillées. ' : '') +
+      (music.duet ? 'duet.hands liste les paramètres protégés. Ajoute touch à la racine du JSON. 0 ou numéro à partir de 1 dans duet.choices, pour la première phrase uniquement. Chaque choix indique voix, réglage, départ, cible. ' : '') +
       JSON.stringify(music);
     f.billed = (f.billed || 0) + 1;
     const response = await (
@@ -50365,6 +50814,7 @@ const liveLab = (() => {
             continue;
           }
           p.plan.set(s.bar, { bar: s.bar, serial: s.serial, part: s.part, move, brief, hinted: !!p.hint });
+          if (i===0) modSurface.agreement.propose(ctx.bundle,result.touch,p.plan.get(s.bar));
           first ??= s.bar;
         }
         p.error = '';
@@ -50463,6 +50913,7 @@ const liveLab = (() => {
     cloudButtons();
   }
   function paintPilot(run) {
+    modSurface.agreement.paint();
     const f = run?.flow,
       p = f?.pilot,
       finite = !!(f?.remote || f?.requests) && !p;
@@ -52625,6 +53076,21 @@ modelDesk.init();
 if (nativeDesk) $('clStatus').textContent = 'Sélectionne un fichier de clé avec Connecter. Aucun accès requis pour le live local.';
 liveLab.init();
 modSurface.init();
+modSurface.agreement.init();
+// Read-only, document-local interface. There is no network listener.
+window.TripudiumLive = Object.freeze({
+  inspect: (deck, bars=1) => structuredClone(modSurface.agreement.inspect(deck,bars)),
+  check(code,bars=1) {
+    try {
+      if (typeof code !== 'string') throw Error('Texte attendu');
+      const p=compile(code);
+      if(!p.v.length) throw Error('Partition vide');
+      return structuredClone(scoreWindow(p,bars));
+    } catch(e) {
+      return {version:1,ok:false,error:{message:e.message,line:Number.isInteger(e.line)?e.line+1:undefined}};
+    }
+  }
+});
 if (liveStudy) {
   const i = boards.items.findIndex(b => b.rows.some(r => r.cells.some(c => c.id === 'editor')));
   if (i!==-1) { switchBoard(i); maximize('editor'); }

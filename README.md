@@ -16,6 +16,8 @@
 
 # Un studio d’algorave dans un fichier HTML
 
+[Suivi de la scène · nº 36](https://github.com/decarvalhoe/tripudium/issues/36) · [Décisions et chantiers](docs/suivi-live.md) · [Plan de jeu et critères de réception](docs/plan-live.md)
+
 Tu écris la musique en code, deux platines la mixent, et le même programme devient l’image projetée derrière toi. Si tu lâches les commandes, un agent intégré au navigateur compose la suite et enchaîne les titres. Tu reprends la main quand tu veux, sans couper le son.
 
 Le studio s’ouvre dans le navigateur, sans compte ni installation. Il continue de jouer hors ligne.

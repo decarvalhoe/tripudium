@@ -68,7 +68,7 @@ const { createServer } = require('../src/ollama.cjs');
     assert.ok(!JSON.stringify(data).includes('PERSONNEL'));
     assert.equal(data.format.properties.moves.minItems, 3);
     const moves = Array(3).fill({ move: bad ? 'invalid' : 'hook', brief: 'story', unused: true });
-    return Response.json({ message: { content: JSON.stringify({ moves }) } });
+    return Response.json({ message: { content: JSON.stringify({ moves, touch:1 }) } });
   };
   try {
     const list = 'local-models';
@@ -120,11 +120,15 @@ const { createServer } = require('../src/ollama.cjs');
     for (const invalid of ['X'.repeat(241), ' ', 'test\n', ['test'], 3, 'sk-ant-exemple']) {
       assert.equal((await post('direct', { ...ctx, hint: invalid }, session)).status, 400);
     }
+    const duet = {deck:'A', hands:[['acid','cut']], choices:[['hat','decay',.1,.07]], unrelated:'PERSONNEL'};
+    assert.equal((await post('direct',{...ctx,duet},session)).body.touch,1);
+    assert.equal(requests.at(-1).data.format.properties.touch.maximum,1);
+    assert.equal((await post('direct',{...ctx,duet:{...duet,choices:[['kick','master',1,2]]}},session)).status,400);
     bad = true;
     assert.equal((await post('direct', ctx, session)).status, 422);
     digest = 'changed';
     assert.equal((await post('direct', ctx, session)).status, 409);
-    assert.equal(requests.filter((r) => r.url.endsWith('/chat')).length, 3);
+    assert.equal(requests.filter((r) => r.url.endsWith('/chat')).length, 4);
     console.log('OK · origines, sessions, modèles locaux, schéma fermé, filtrage, refus, remplacement du modèle');
   } finally {
     global.fetch = realFetch;

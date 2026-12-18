@@ -36,3 +36,20 @@ Chaque exécution écrit un seul objet JSON sur la sortie standard. `ok` indique
 - Un nom de voix, tel que `acid2`, sert à identifier la voix dans cette révision. Le numéro de ligne reste une coordonnée d’éditeur. La liaison à l’identité du titre, à la platine, aux contrôles tenus par le DJ et aux permissions temps réel reste à réaliser.
 - Ce contrôle fonctionne sans abonnement et sans fournisseur de modèle. Il ne donne aucune permission d’écriture sur la session de scène.
 - Les tests `tests/cli.cjs`, `tests/fin-wav.cjs` et `tests/generation.cjs` couvrent l’interface de commande, les deux canaux, l’annulation, les résonances, les intervalles silencieux, les coïncidences de notes MIDI et le rendu de l’arrangeur.
+
+## Jeu à deux dans la session du studio
+
+Ouvrir **Agent → Jeu à deux · modulation par platine**. Chaque platine commence en **Observer**. Ce choix concerne les gestes de modulation. La direction de la composition conserve son réglage habituel. **Proposer** laisse le DJ confirmer avec **Jouer** ou refuser avec **Écarter**. **Diriger** programme le réglage directement. **Idée locale** teste la séquence sur la platine en lecture sans appeler de modèle. Pour tester avec une IA, choisir ce mode avant la demande du prochain plan et utiliser les relais mis à jour. Un ancien relais peut continuer à fournir un plan sans modulation.
+
+Le premier geste possible accompagne la première phrase disponible du même titre. Le studio envoie au plus huit choix de coupure, déclin, réverbération ou délai, plus les noms de paramètres déjà tenus. Le modèle renvoie un indice, zéro pour s’abstenir. La position initiale et la cible guident un écart relatif à la partition de la nouvelle phrase. Le mouvement rejoint progressivement le code sur quatre mesures. L’agent ne reçoit ni brouillon, ni fichier sonore via cette modulation.
+
+Le moteur vérifie de nouveau la cible au départ. Il refuse les commandes tardives ou remplacées, un autre titre, une ligne gardée ou en cours d’édition, un réglage repris ou un droit révoqué. Toucher le potentiomètre concerné suffit à le reprendre. Les autres réglages continuent. Les autorisations sont réinitialisées à l’arrêt. Les gestes appliqués sont rejouables avec la prise v2.
+
+Les outils locaux peuvent consulter deux opérations en lecture seule dans la page chargée.
+
+```js
+const a = TripudiumLive.inspect('A', 2)
+const phrase = TripudiumLive.check('bpm 124\nkick "x*4"', 2)
+```
+
+La CLI et la page utilisent `scoreWindow`. Les positions des attaques sont relatives au début de la fenêtre écrite, avec la mesure locale du titre et la mesure du concert dans l’enveloppe. `inspect` distingue la valeur écrite, la valeur effective projetée au pupitre et la main active. Il décrit la proposition en attente et garde les 32 dernières décisions de chaque platine en mémoire. Les événements ne sont pas des mesures acoustiques. La progression de ce titre et ses modifications futures peuvent changer la fenêtre. Le contrôle à distance arbitraire et l’écriture de toute la partition par API restent à traiter dans [#24](https://github.com/decarvalhoe/tripudium/issues/24).
