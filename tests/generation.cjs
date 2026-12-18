@@ -50,7 +50,7 @@ function checkMidi(bytes, length, style, silent = []) {
           notes++;
         } else {
           assert.equal(status >> 4, 8);
-          assert.ok(active.delete(note));
+          assert.ok(active.delete(note), [style, track, ticks, note, 'off sans attaque'].join(' · '));
         }
       }
     }
@@ -58,6 +58,10 @@ function checkMidi(bytes, length, style, silent = []) {
     assert.equal(eot, 1);
     assert.equal(active.size, 0);
     assert.equal(ticks, length * 1920);
+    if (style === 'coincident' && track === 1) {
+      assert.equal(notes, 3);
+      assert.ok(velocities[0] > velocities[1]);
+    }
     if (style === 'bristolRoll') {
       if (track === 2) assert.ok(Math.min(...velocities) < 45 && Math.max(...velocities) > 75, 'snare accents');
       if (track === 3) assert.deepEqual([...pitches].sort(), [42, 44], 'sliced hats');
@@ -82,6 +86,22 @@ async function main() {
     p.on('pageerror', e => errors.push(e.message));
     await p.goto(process.argv[2] || pathToFileURL(path.join(__dirname, '..', 'index.html')).href);
     await p.click('#createMusic');
+    // A duplicate key at zero, another one tick later and a rounded-up last
+    // attack must all survive quantisation with a positive gate.
+    const collision = await p.evaluate(async () => {
+      const song = arrangement(recipeFromControls(), 0);
+      const original = visitMeasure;
+      try {
+        visitMeasure = (s, b, visit) => {
+          if (b) return;
+          const p = s.programs[0], v = p.v[0];
+          for (const [offset,velocity] of [[0,.2],[0,.8],[1,.57],[1919.91,.7]])
+            visit(p, v, {b:offset/1920,d:.1,v:'x',velocity},0);
+        };
+        return Array.from(new Uint8Array(await midiSong(song).arrayBuffer()));
+      } finally { visitMeasure = original; }
+    });
+    checkMidi(collision, 8, 'coincident', [false,true,true,true,true,true,true,true]);
     const coverage = await p.evaluate(() => {
       function check(v, why) {
         if (!v) throw Error(why);

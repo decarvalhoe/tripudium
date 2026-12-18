@@ -6,7 +6,7 @@ Ce guide réunit les procédés relevés dans la documentation, les bibliothèqu
 
 L’en-tête du code généré se replie jusqu’à la première voix. **Généraux** ou **F7** le rappelle. En haut de **Composition**, **Scène** ou **F2** consacre l’écran au code. **F4** alterne entre une et deux platines. **F6** masque la barre, les trois points la rétablissent. **Maj + Échap** arrête immédiatement le son dans Composition.
 
-Clique sur un numéro de voix ou son nom pour ouvrir les potentiomètres. **F3** les masque. Les étoiles réunissent plusieurs commandes A et B dans **Favoris**. Un clic droit sur le numéro ouvre les sons. Avec **Pad MIDI…**, apprends un raccourci vers une voix puis associe un potentiomètre en **CC suivi** pour jouer sans souris. Les gestes d’instrument restent temporaires. Consulte le [mode d’emploi détaillé et les critères de réception](plan-live.md).
+Clique sur un numéro de voix ou son nom pour ouvrir les potentiomètres. **F3** les masque. Les étoiles réunissent plusieurs commandes A et B dans **Favoris**. Un clic droit sur le numéro ouvre les sons. Avec **Pad MIDI…**, apprends un raccourci vers une voix puis associe un potentiomètre en **CC suivi** pour jouer sans souris. Choisis la durée à côté de **Rendre au code**. En lecture, le potentiomètre rejoint la valeur de la partition en cours, même si la phrase change. Le retour prend quatre mesures par défaut. Tu peux choisir le retour direct, une, deux ou huit mesures. Retouche le réglage pour suspendre ce retour ou appuie une seconde fois pour le terminer. À l’arrêt, le retour est immédiat. Les gestes d’instrument ne modifient pas ton brouillon. Consulte le [mode d’emploi détaillé et les critères de réception](plan-live.md).
 
 ## Jouer un set continu
 
@@ -17,9 +17,19 @@ Clique sur un numéro de voix ou son nom pour ouvrir les potentiomètres. **F3**
 5. Essaie **Espace** pour ménager des silences, **Pression** pour renforcer les relances ou **Récit** pour faire voyager le thème. **Aérer**, **Rappel** et **Relance** demandent une intervention sur la prochaine phrase disponible. Pendant un passage A/B, la transition reste prioritaire. Les commandes **−**, **+** et **Avancer** restent disponibles dans la bande de mix.
 6. Pour improviser avec l’agent, écris sur A ou sur B, puis clique sur **Évaluer A** ou **Évaluer B**. Pour prendre tout le mix, utilise **Reprendre**, **M** hors du code ou **BEAT SYNC**. La lecture continue. **Relancer** ou **Maj + M** hors du code redonne le mix à l’agent.
 
+### Transporter les affectations du pupitre
+
+Dans **MIDI → Profils de modulation**, ou depuis **Pad MIDI… → Profils MIDI…**, active le MIDI et sélectionne une entrée. Si deux contrôleurs ont le même nom, clique sur **Identifier** puis frappe un pad. Le premier message sert à reconnaître le périphérique.
+
+Exporte le profil JSON. Sur le poste d’arrivée, sélectionne un contrôleur, importe le fichier et vérifie les canaux, CC, notes et destinations avant de cliquer sur **Appliquer à cette entrée**. Seules les commandes indiquées de cette entrée sont remplacées. Les contrôles appris ont la priorité sur le profil automatique FLX4 aux mêmes adresses. Une déconnexion pendant l’aperçu annule l’import.
+
+Rappelle la voix et rejoins la valeur actuelle de chaque potentiomètre. Quand deux appareils pilotent le même réglage, le second doit le rattraper après le geste du premier. Le fichier transporte les assignations de modulation et les pads. Les données de jeu, le profil natif de la console, les identifiants matériels et les accès aux modèles restent hors du fichier. Le lien temporaire Dalston permet de tester l’import pour la durée de l’onglet.
+
 ### Prises de code
 
 **Prises** se trouve à côté de **REC** et dans **☰ → Prises de code**. **REC** sert à enregistrer le master en audio. **Prises** garde les programmes qui ont effectivement atteint le transport, y compris tes modifications validées. Les brouillons et les propositions encore en attente sont exclus.
+
+**En scène**, **● Prise** ou **F8** arme ou termine la prise sans ouvrir de menu. **Maj + F8** ou un clic droit sur **Prise** ouvre la bibliothèque. L’action **Prise de code** peut aussi être confiée à un pad. À l’écran, le bouton passe au rouge pendant la capture.
 
 1. Choisis **Enregistrer le live** puis démarre le transport. Si le set tourne déjà, la capture inclut la mesure en cours. Tu peux continuer à coder. La prise s’achève par **Finir le live** ou à l’arrêt du transport. Attends le message de sauvegarde avant de quitter la page.
 2. Pour isoler un titre du set automatique, choisis **Garder ce titre** pendant qu’il domine le mix. Le nom et la platine sont indiqués. Les 288 dernières mesures de cette lecture restent en mémoire vive pour retrouver son début disponible. L’enregistrement suit le titre jusqu’à sa sortie, y compris sa fin sous l’autre platine. **Finir le titre** le coupe plus tôt. Le fader et l’égalisation de la platine sont remis au neutre pour l’écouter seul. Tu peux garder le titre et le live entier en parallèle.
@@ -28,7 +38,9 @@ Clique sur un numéro de voix ou son nom pour ouvrir les potentiomètres. **F3**
 
 La bibliothèque est locale à ce navigateur et à cette adresse. Elle survit à une fermeture normale avec IndexedDB. Si le stockage est bloqué ou plein, exporte immédiatement les entrées marquées **Temporaire**. Une prise enregistrée explicitement pendant l’entraînement reste dans la bibliothèque. Vider les données du site peut la supprimer.
 
-Le fichier contient un dictionnaire des programmes distincts, la position dans les motifs, les changements de tempo, les réglages des pistes, les fondus, les filtres, les égaliseurs et les réglages du master. Les gestes sont relevés jusqu’à 32 fois par mesure. La dernière mesure est conservée entière. Le navigateur compresse ce fichier en gzip quand il le permet. La relecture consomme zéro jeton IA. Ni les appels aux modèles, ni leurs consignes, ni les identifiants de connexion ne sont enregistrés.
+Le fichier contient un dictionnaire des programmes distincts, la position dans les motifs, les changements de tempo, les réglages des pistes, les fondus, les filtres, les égaliseurs et les réglages du master. Les mouvements du mixeur sont relevés jusqu’à 32 fois par mesure. La dernière mesure est conservée entière. Le navigateur compresse ce fichier en gzip quand il le permet. La relecture consomme zéro jeton IA. Ni les appels aux modèles, ni leurs consignes, ni les identifiants de connexion ne sont enregistrés.
+
+Les prises qui contiennent des réglages d’instrument du pupitre portent la mention **Modulation**. Elles utilisent le format **.tripu v2**. Chaque mesure conserve la position des contrôles tenus, la phase des oscillations et les retours en cours. Les changements captés sont ceux appliqués à la préparation de la mesure et aux attaques des notes. Une correction effectuée puis annulée entre deux attaques peut donc ne pas apparaître. Les noms des périphériques, leurs identifiants et les affectations MIDI restent hors de la prise. En relecture, **M** reprend aussi les réglages actifs à cet instant. Une ancienne version de Tripudium ne saura pas lire la v2. Les anciennes prises restent lisibles et une prise sans modulation garde le format v1.
 
 L’application synthétise de nouveau la musique avec le moteur et les instruments disponibles. Une réverbération commencée avant un chapitre, les gestes très rapides et les variations du moteur peuvent donner un rendu différent. Le volume d’écoute et la préécoute restent à ta main. Les fichiers musicaux, le micro et les samples chargés à la main ne sont pas incorporés. Recharge tes samples sur les mêmes voix et les mêmes platines. Le set hybride avec des disques externes ne peut pas être capturé dans ce format.
 
@@ -302,3 +314,7 @@ Ces outils ne se branchent pas sur Tripudium.
 - Gammes microtonales.
 - Échange de notes entre deux platines, à la façon de `clutch`. [Le reste de la liste](algorave.md#le-set-et-ses-transitions)
 - Lecture directe d’un programme Strudel ou Tidal. Les deux langages diffèrent.
+
+### Fin du WAV de l’arrangeur
+
+Le studio mesure les deux canaux après la dernière mesure. Il garde le dernier son qui atteint deux unités PCM 16 bits et ajoute 150 ms de marge. Une pause entre deux échos reste donc dans le fichier. La recherche est bornée à douze secondes après la grille. Si l’effet occupe encore cette marge, la fin passe par un fondu de 40 ms et le studio le signale. Cette règle concerne le WAV du morceau et la préécoute hors ligne par la commande locale. L’enregistrement du master en direct conserve ses propres commandes.
