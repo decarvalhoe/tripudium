@@ -1,0 +1,55 @@
+# Suite rapide sur chaque pull request. Suite complète, en six lots, sur main,
+# chaque nuit, à la demande et sur une pull request étiquetée « suite-complete ».
+# Mode d’emploi : docs/verification.md, « Intégration continue ».
+name: Tests
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 3 * * *' # 03 h 23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Une nouvelle poussée sur une pull request annule l’exécution précédente.
+# Sur main, chaque commit garde la sienne.
+concurrency:
+  group: tests-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  tests:
+    name: ${{ matrix.lot == 'rapide' && 'Suite rapide' || format('Lot {0} sur 6', matrix.lot) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ matrix.lot == 'rapide' && 15 || 45 }}
+    strategy:
+      fail-fast: false
+      matrix:
+        lot: ${{ fromJSON((github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'suite-complete')) && '[1, 2, 3, 4, 5, 6]' || '["rapide"]') }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22 # la version minimale annoncée par le README
+      - name: playwright-core
+        run: npm install --no-save playwright-core
+      - name: Chrome stable
+        # Les tests lancent le Chrome du système, pas un Chromium de Playwright.
+        run: |
+          test -x /opt/google/chrome/chrome || npx playwright-core install chrome
+          /opt/google/chrome/chrome --version
+      - name: Tests
+        run: node outils/suite.cjs ${{ matrix.lot == 'rapide' && '--rapide' || format('--lot {0}/6', matrix.lot) }} --journaux "$RUNNER_TEMP/journaux"
+      - name: Journaux
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: journaux-${{ matrix.lot }}
+          path: ${{ runner.temp }}/journaux
+          retention-days: 30
