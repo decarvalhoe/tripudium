@@ -20,7 +20,7 @@ Chaque fichier de `tests/` se lance seul et finit par une ligne `OK`. La plupart
 ```sh
 node outils/suite.cjs set balance   # quelques tests
 node outils/suite.cjs --rapide      # la suite des pull requests
-node outils/suite.cjs               # les 62, plus de dix minutes
+node outils/suite.cjs               # tous, plus de dix minutes
 ```
 
 Le script joue les tests un par un, continue après un échec et finit par un tableau : résultat, durée et premier message d’erreur. Il sort en erreur si un test a échoué. Le journal de chaque test est gardé dans le dossier indiqué en dernière ligne. `--delai 120` change le délai accordé à chaque test, dix minutes par défaut. `--journaux dossier` déplace les journaux et `--liste` affiche les tests retenus sans les jouer.
@@ -36,8 +36,8 @@ GitHub joue les tests avec le même script, sur Node.js 22 et le Chrome stable d
 | Quand | Ce qui est joué |
 | --- | --- |
 | Chaque pull request | La suite rapide : `set`, `balance`, `master`, `sub`, `composition`, `generation` et `recolte` |
-| Chaque poussée vers `main`, chaque nuit, à la demande | Les 62 tests, en six lots parallèles |
-| Pull request qui porte l’étiquette `suite-complete` | Les 62 tests, à la place de la suite rapide |
+| Chaque poussée vers `main`, chaque nuit, à la demande | Tous les tests, en six lots parallèles |
+| Pull request qui porte l’étiquette `suite-complete` | Tous les tests, à la place de la suite rapide |
 
 Le tableau de chaque lot s’affiche sur la page de l’exécution. Les journaux restent trente jours dans les artefacts `journaux-…`. Un seul test rouge rend l’exécution rouge : aucun échec n’est toléré d’avance.
 
