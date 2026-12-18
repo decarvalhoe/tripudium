@@ -243,20 +243,31 @@ async function main() {
     const frozen = await ev(() => {
       const f = cross;
       send(182, 31, 127);
-      if (cross !== f || isDirecting()) throw Error('fader jumped');
+      if (cross !== f || !isDirecting()) throw Error('fader took over before pickup');
+      const match = Math.round(f * 127);
+      send(182, 31, match);
+      if (isDirecting() || Math.abs(cross - f) > .5 / 127 + 1e-6) throw Error('fader pickup failed');
       return JSON.stringify([cross, consoleMix, live.code, deckB.code]);
     });
     await p.waitForTimeout(500);
     assert.equal(await ev('JSON.stringify([cross,consoleMix,live.code,deckB.code])'), frozen);
     assert.ok(await ev('playing&&Math.max(...peaks)>.01'));
-    await ev('send(182,31,Math.round(cross*127));send(182,31,51)');
+    await ev('send(182,31,51)');
     assert.ok(Math.abs((await ev('cross')) - 51 / 127) < 0.001);
     await ev('send(145,96,127)');
     assert.ok(await ev('isDirecting()&&showRun.entries[0].start%8===0&&showRun.join!==null'));
     await ev('send(144,88,127)');
     assert.ok(await ev('playing&&!isDirecting()'));
-    await ev('send(144,96,127);send(176,15,0)');
-    assert.ok(await ev('playing&&!isDirecting()&&consoleMix[0].low>-29'));
+    await ev(() => {
+      send(144, 96, 127);
+      const low = consoleMix[0].low, pos = norm('low', low);
+      send(176, 15, pos >= .5 ? 0 : 127);
+      if (!isDirecting() || consoleMix[0].low !== low) throw Error('bass took over before pickup');
+      send(176, 15, Math.round(pos * 127));
+      if (isDirecting() || Math.abs(norm('low', consoleMix[0].low) - pos) > 1 / 127)
+        throw Error('bass pickup failed');
+    });
+    assert.ok(await ev('playing&&!isDirecting()'));
     await click('#setGo');
     await click('#manual');
     assert.ok(await ev('!isDirecting()&&playing'));

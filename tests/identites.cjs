@@ -41,7 +41,10 @@ async function main() {
             const upper = P.v.slice(4).map(id);
             check(new Set(upper).size === upper.length, mark + ' doubled ' + upper);
             for (const [i, seat] of Object.entries(band.seats)) {
-              check((P.v[i].sound || '-') === seat, mark + ' instrument ' + i);
+              // Tribal writes its own sounds for two seats: the wind of the title replaces the planned
+              // reed (docs/tribal.md, « Le vent »), and the toms are always the acoustic tomtom (rite.write).
+              const want = style !== 'tribalPsy' ? seat : +i === band.solo ? rite.title(r).wind : P.v[i].kind === 'tom' ? 'tomtom' : seat;
+              check((P.v[i].sound || '-') === want, mark + ' instrument ' + i);
               aligned++;
             }
             upper.forEach(x => used.add(x));
@@ -72,7 +75,8 @@ async function main() {
             titles++;
           }
         }
-        check(leads.size >= 3 && pairs.size >= 3, style + ' palette too small ' + [...leads]);
+        // Tribal leads with its two recorded winds, so two leads are its whole palette.
+        check(leads.size >= (style === 'tribalPsy' ? 2 : 3) && pairs.size >= 3, style + ' palette too small ' + [...leads]);
       }
       check(voices.every(n => used.has(n)) && lines.size === 10, 'unused sounds or gestures');
       check(changes >= 235, 'repetitive soloist ' + changes);

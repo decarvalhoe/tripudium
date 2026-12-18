@@ -60,9 +60,24 @@ const { pathToFileURL } = require('node:url'),
               check(n >= 27 && n <= 38, 'bass register');
               check(e.b + e.d * bass.p.gate(b + e.b) <= (notes[j + 1]?.b ?? 1) + 1e-5, 'overlap');
             }
-            const rev = cyc(keys, p, b).filter(e => keys.p.rewind(b + e.b));
-            if (rev.length) {
-              check(rev.length === 3 && rev.every(e => Math.abs(e.b + e.d - 1) < 0.009), 'misplaced reverse swell');
+            const reverse = e => keys.p.rewind(b + e.b);
+            const rev = cyc(keys, p, b).filter(reverse);
+            if (scored(keys, p, b).some(reverse) || rev.length) {
+              const where = root + '/' + index + '/' + b;
+              check(rev.length === 3 && rev.every(e => Math.abs(e.b + e.d - 1) < 0.009), 'misplaced reverse swell ' + where);
+              const pitch = (v, e) => midi(e.v, p, v, Math.round(v.p.oct?.(b + e.b) ?? 0));
+              check(new Set(rev.map(e => pitch(keys, e) % 12)).size === 3, 'doubled reverse note ' + where);
+              for (const v of p.v.filter(v => SY.includes(v.kind) && v.kind !== 'zap')) {
+                for (const e of cyc(v, p, b)) {
+                  if ((e.velocity ?? 1) <= 0 || (v.p.gain?.(b + e.b) ?? 1) <= .02) continue;
+                  for (const x of rev) {
+                    if (Math.min(e.b + e.d, x.b + x.d) - Math.max(e.b, x.b) <= .028) continue;
+                    const a = pitch(v, e), z = pitch(keys, x), gap = Math.abs(a - z);
+                    check(![1, 13, 25].includes(gap) && !(gap === 2 && Math.min(a, z) < 67),
+                      'reverse clash ' + where + ' ' + a + '/' + z);
+                  }
+                }
+              }
               pickups++;
             }
           }

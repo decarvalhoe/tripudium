@@ -167,6 +167,8 @@ async function engine(fiches) {
       for (const name of names) {
         const c = labCraft.read(plain, r, 3, 0),
           write = labCraft.play[name](c, { n: seed, strip: null });
+        if (style === 'garage' && seed === 55088 && name === 'pair')
+          check(write, 'Garage doit conserver la suspension jouable');
         if (!write) continue;
         open.add(name);
         (carried[name] ??= new Set()).add(style);
@@ -207,17 +209,20 @@ async function engine(fiches) {
           leaned++;
         }
         if (name === 'pair') {
-// Accord par accord : la même mesure peut contenir deux harmonies.
-          const chords = (V, Q, b) => {
+          // Une même mesure peut contenir deux harmonies. Contrôler l'écriture et son interprétation.
+          const chords = (events, V, Q, b) => {
             const at = {};
-            for (const e of cyc(V, Q, 48 + b)) (at[Math.round(e.b * 96)] ??= []).push(midi(e.v, Q, V, 0));
+            for (const e of events(V, Q, 48 + b)) (at[Math.round(e.b * 96)] ??= []).push(midi(e.v, Q, V, 0));
             return Object.entries(at).map(([k, l]) => [k, [...new Set(l)].sort((p, q) => p - q)]);
           };
-          const moves = Array.from({ length: 8 }, (_, b) => {
-            const now = Object.fromEntries(chords(v, P, b));
-            return Math.max(0, ...chords(x.v, c.P, b).map(([k, l]) => (now[k] ?? []).filter(m => !l.includes(m)).length));
-          });
-          check(moves.every(m => m < 2) && [1, 3, 5, 7].some(b => moves[b]) && [0, 2, 4, 6].every(b => !moves[b]), 'Une seule voix doit bouger · ' + where + ' ' + moves);
+          for (const events of [scored, cyc]) {
+            const moves = Array.from({ length: 8 }, (_, b) => {
+              const now = Object.fromEntries(chords(events, v, P, b));
+              return Math.max(0, ...chords(events, x.v, c.P, b).map(([k, l]) => (now[k] ?? []).filter(m => !l.includes(m)).length));
+            });
+            check(moves.every(m => m < 2) && [1, 3, 5, 7].some(b => moves[b]) && [0, 2, 4, 6].every(b => !moves[b]),
+              'Une seule voix doit bouger · ' + events.name + ' ' + where + ' ' + moves);
+          }
           turned++;
         }
       }
@@ -238,6 +243,23 @@ async function engine(fiches) {
       }
     }
     check(open.size >= 6, 'Trop peu d’idées ouvertes · ' + style + ' ' + [...open]);
+  }
+  // The wind is rewritten before the echo sounds. A preecho token alone is not proof of an attack.
+  for (const seed of [1, 7, 21, 22, 26, 71]) {
+    const style = 'tribalPsy', spec = styles[style],
+      r = { ...setRecipe({ length: 128, bpm: spec.bpm }, { style, seed, root: spec.root, energy: 3 }), directed: true },
+      name = labCraft.choose(r).ending?.name, code = scoreCode(r, 4, 0, 1), P = compile(code);
+    if (name === 'ladder') {
+      check(P.v.filter(v => v.p.veil).length >= 2, 'Paliers du rite · ' + seed);
+      continue;
+    }
+    const wind = P.v.find(v => v.steps.some(step => step.k === 'preecho'));
+    check(name === 'announce' && wind, 'Annonce du rite · ' + seed);
+    const dry = compile(code.replace(' preecho 3 3/16 .64', '')), voice = dry.v.find(v => v.name === wind.name);
+    check(Array.from({ length: 8 }, (_, b) => b + 72).some(b => {
+      const before = cyc(voice, dry, b);
+      return cyc(wind, P, b).some(e => (e.velocity ?? 1) > 0 && !before.some(x => Math.abs(x.b - e.b) < .001));
+    }), 'Annonce muette · ' + seed);
   }
   check(names.every(k => used[k]?.size > 5), 'Idée confinée · ' + names.map(k => k + ' ' + (used[k]?.size ?? 0)));
   check(names.every(k => carried[k]?.size > 24), 'Idée refusée par trop de styles · ' + names.map(k => k + ' ' + (carried[k]?.size ?? 0)));
