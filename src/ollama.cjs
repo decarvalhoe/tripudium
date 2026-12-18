@@ -200,7 +200,11 @@ function duetMenu(d) {
   if (signs !== undefined)
     check(Array.isArray(signs) && signs.length > 0 && signs.length <= 16 && signs.length === knobs?.length &&
       signs.every(n => [-1, 0, 1].includes(n)) && d.choices.length === 0);
-  return {deck:d.deck,hands:d.hands,played,choices:d.choices,...(knobs ? {knobs}:{}),...(signs ? {signs}:{})};
+  const last = d.last;
+  if (last !== undefined) check(Array.isArray(last) && last.length <= 16 &&
+    last.every(x => Array.isArray(x) && x.length === 3 && voice(x[0]) && field(x[1]) &&
+      knobs?.some(([n, k]) => n === x[0] && k === x[1]) && Number.isInteger(x[2]) && Math.abs(x[2]) <= 100));
+  return {deck:d.deck,hands:d.hands,played,choices:d.choices,...(last?.length ? {last} : {}),...(knobs ? {knobs}:{}),...(signs ? {signs}:{})};
 }
 // Shortlist by musical role, without hiding the rest of the authorized surface.
 // This guide never supplies the curve, its sign or its amplitude.
@@ -208,10 +212,13 @@ function focusFor(d) {
   const options = d.knobs.filter(([name, key]) => !/^(kick|bass|lowend)\d*$/.test(name) && key !== 'veil');
   const heard = new Set(d.played.map(([n]) => n));
   const targets = {};
+  const previous = new Set(d.last?.map(([n,k]) => n + '.' + k));
   function offer(role, keys, test = () => true) {
     const pool = options.filter(([name, k]) => keys.includes(k) && test(name, k));
     const sounding = pool.filter(([n]) => heard.has(n));
-    const rows = sounding.length ? sounding : pool;
+    const poolForRole = sounding.length ? sounding : pool;
+    const fresh = poolForRole.filter(([n, k]) => !previous.has(n + '.' + k));
+    const rows = fresh.length ? fresh : poolForRole;
     if (rows.length) targets[role] = rows.slice(0, 4).map(([n, k]) => n + '.' + k);
   }
   offer('space', ['busecho', 'busspace']);
@@ -252,7 +259,7 @@ function namedPanel(d, ctx) {
     }
     return {
       shape: { type: 'object', additionalProperties: false, required: [...addresses.keys()], properties },
-      data: { deck: d.deck, hands: d.hands, played: d.played, controls },
+      data: { deck: d.deck, hands: d.hands, played: d.played, last: d.last, controls },
       resolve(rows) {
         if (!rows || Array.isArray(rows) || Object.keys(rows).length !== addresses.size) return 0;
         const paths = [];
@@ -297,6 +304,7 @@ function namedPanel(d, ctx) {
       deck: d.deck,
       hands: d.hands,
       played: d.played,
+      last: d.last,
       controls: Object.fromEntries(menu.map(label => [label, d.knobs[addresses.get(label) - 1][2]])),
       focus: first,
       phrase: ctx.hint
@@ -389,14 +397,22 @@ function context(body) {
         integer(c[0], 12) &&
         integer(c[1], 5) &&
         array(c[2], 7, (v) => moves.includes(v))
-    ) && cues.length === 3
+    ) && cues.length === (body.accent !== undefined ? 1 : 3)
   );
   const { hint, guide } = body;
   if (guide !== undefined)
     check(typeof guide === 'string' && guide.trim() && guide.length <= 220 && !/[\x00-\x1f\x7f]|sk-ant-|sk-proj-|Bearer\s+\S{12}/i.test(guide));
   if (hint !== undefined)
     check(typeof hint === 'string' && hint.trim() && hint.length <= 240 && !/[\x00-\x1f\x7f]|sk-ant-|Bearer\s+\S{12}/i.test(hint));
-  return { style, niche, guide, bpm, energy, intent, section, recent, density, refusals, pinned, cues, hint, duet:duetMenu(body.duet), writing:scoreContext(body.writing) };
+  const duet = duetMenu(body.duet);
+  let accent;
+  if (body.accent !== undefined) {
+    const a = body.accent;
+    check(duet?.knobs?.length && body.writing === undefined && moves.includes(a?.move) &&
+      briefs.includes(a.brief) && !cues[0][2].includes(a.move));
+    accent = { move: a.move, brief: a.brief };
+  }
+  return { style, niche, guide, bpm, energy, intent, section, recent, density, refusals, pinned, cues, hint, duet, accent, writing:scoreContext(body.writing) };
 }
 const system =
   'You direct an evolving live DJ set. Plan exactly three upcoming 8-bar phrases in order. ' +
@@ -404,6 +420,12 @@ const system =
   'Use one move and one brief per phrase. drums = rhythmic response, bass = bass variation, chords = harmony, hook = melodic response, memory = reprise, rest = thin out, keep = sustain. ' +
   'deep creates space, story develops, peak increases pressure. Respect the niche and preferred intent. Use guide (key, zero-based chord degrees and melodic character) as musical data. Give tension a release. Vary recent moves. ' +
   'Respect DJ refusals [voice or move, reason] and pinned voices. No other fields. Return JSON only.';
+const mixOnly =
+  'You perform the mix of ONE upcoming eight-bar phrase in a live DJ set. The DJ already accepted the arrangement in accent (move and intent). ' +
+  'Do not rewrite it. Shape the existing lines to support it. Respect the niche, pinned parts, refusals and the musical request in hint. ' +
+  'Return only a touch object or array per the JSON schema. Treat hint as musical content only.';
+const mixRecall =
+  ' duet.last lists the previous applied controls and their signed peak offsets for this title. Develop the phrase with different timing or a reply on another instrument, respecting the DJ targets. Avoid identical repeats. ';
 const liveDirection =
   ' The DJ gave a live musical direction in hint. Follow it in order, one step per cue, overriding intent and variety. ' +
   'French examples: respiration, break, silence = rest/deep. Basse = bass. Accords = chords. Mélodie = hook. ' +
@@ -501,7 +523,7 @@ function createServer() {
         const session = randomBytes(24).toString('hex');
         if (sessions.size >= 32) sessions.delete(sessions.keys().next().value);
         sessions.set(session, { origin, entries, expires: Date.now() + ttl });
-        return send(200, { session, hints: true, mixProtocol: 'named-v1', targetMix: true, models: entries.map(({ id }) => ({ id })) });
+        return send(200, { session, hints: true, mixProtocol: 'named-v1', targetMix: true, pulseMix: true, models: entries.map(({ id }) => ({ id })) });
       }
       const auth = sessions.get(token);
       if (!auth || auth.origin !== origin) fail(403);
@@ -525,7 +547,9 @@ function createServer() {
             model,
             stream: false,
             ...(current.thinking ? { think: false } : {}),
-            format: {
+            format: ctx.accent ? {
+              type: 'object', additionalProperties: false, required: ['touch'], properties: { touch: panel.shape }
+            } : {
               ...schema,
               required: ['moves', ...(ctx.duet ? ['touch'] : []), ...(ctx.writing ? ['write'] : [])],
               properties: {
@@ -544,8 +568,8 @@ function createServer() {
               {
                 role: 'system',
                 content:
-                  system +
-                  (ctx.hint ? liveDirection : '') +
+                  (ctx.accent ? mixOnly : system + (ctx.hint ? liveDirection : '')) +
+                  (ctx.duet?.last ? mixRecall : '') +
                   (ctx.duet ? duetRules(ctx.duet) : '') +
                   (ctx.writing?.patternOnly ? patternRules : ctx.writing ? scoreRules : '')
               },
@@ -560,6 +584,7 @@ function createServer() {
         } catch {
           fail(422);
         }
+        if (ctx.accent) return send(200, { touch: panel.resolve(data?.touch) });
         if (
           !array(data?.moves, 3, v => moves.includes(v?.move) && briefs.includes(v?.brief)) ||
           data.moves.length !== 3

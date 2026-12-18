@@ -67,7 +67,10 @@ const { createServer } = require('../src/ollama.cjs');
     assert.equal(data.stream, false);
     assert.equal(data.think, false);
     assert.ok(!JSON.stringify(data).includes('PERSONNEL'));
-    assert.equal(data.format.properties.moves.minItems, 3);
+    if (JSON.parse(data.messages[1].content).accent) {
+      assert.deepEqual(Object.keys(data.format.properties), ['touch']);
+      assert.deepEqual(data.format.required, ['touch']);
+    } else assert.equal(data.format.properties.moves.minItems, 3);
     const moves = Array(3).fill({ move: bad ? 'invalid' : 'hook', brief: 'story', unused: true });
     const write =
       data.format.properties.write?.type === 'array'
@@ -94,7 +97,8 @@ const { createServer } = require('../src/ollama.cjs');
     const pre = await post(list, {}, 'models', origin, 'OPTIONS');
     assert.equal(pre.status, 204);
     assert.equal(pre.headers['access-control-allow-origin'], origin);
-    const { session, models, hints, mixProtocol } = (await post(list)).body;
+    const { session, models, hints, mixProtocol, targetMix, pulseMix } = (await post(list)).body;
+    assert.ok(targetMix && pulseMix);
     assert.equal(mixProtocol, 'named-v1');
     assert.equal(hints, true);
     assert.deepEqual(models, [{ id: model }]);
@@ -178,6 +182,19 @@ const { createServer } = require('../src/ollama.cjs');
     for (const signs of [[], [1], [1, 2], [1, 0, 1], 'all'])
       assert.equal((await post('direct', { ...ctx, duet: { ...targeted, signs } }, session)).status, 400);
     assert.equal((await post('direct', { ...ctx, duet: { ...panel, signs: [0, 1] } }, session)).status, 400);
+    const pulse = {
+      ...ctx, accent: { move: 'keep', brief: 'deep', private: 'PERSONNEL' }, cues: [[1, 2, ['bass']]],
+      duet: { ...targeted, last: [['hat', 'pan', -6]] }
+    };
+    const again = await post('direct', pulse, session);
+    assert.deepEqual(again.body, { touch: chosen.body.touch });
+    const view2 = JSON.parse(requests.at(-1).data.messages[1].content);
+    assert.deepEqual(view2.duet.last, [['hat', 'pan', -6]]);
+    assert.deepEqual(view2.accent, { move: 'keep', brief: 'deep' });
+    for (const change of [
+      { accent: { move: 'bass', brief: 'deep' } }, { writing: {} }, { duet: undefined },
+      { duet: { ...targeted, last: [['bass', 'cut', 3]] } }, { cues: ctx.cues }, { accent: null }
+    ]) assert.equal((await post('direct', { ...pulse, ...change }, session)).status, 400);
     const duplicate = {
       ...duet,
       knobs: [
@@ -230,7 +247,7 @@ const { createServer } = require('../src/ollama.cjs');
     assert.equal((await post('direct', ctx, session)).status, 422);
     digest = 'changed';
     assert.equal((await post('direct', ctx, session)).status, 409);
-    assert.equal(requests.filter(r => r.url.endsWith('/chat')).length, 10);
+    assert.equal(requests.filter(r => r.url.endsWith('/chat')).length, 11);
     console.log(
       'OK · origines, sessions, modèles locaux, schéma fermé, filtrage, refus, remplacement du modèle'
     );
