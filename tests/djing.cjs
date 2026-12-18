@@ -194,7 +194,9 @@ async function main() {
       })
     );
     await wait(() => controls[1].freeze.textContent.includes('CUE') && R.other.pfl.gain.value < 0.01);
+    assert(await p.evaluate(() => discStretch.active(R.x,'cue') && !discStretch.active(R.x,1)));
     await p.evaluate(() => setDeck(1, 'cue', false));
+    await wait(() => !discStretch.active(R.x,'cue'));
     await p.locator('#hyList .djReplace').last().click();
     await find(3);
     await click('djPin');

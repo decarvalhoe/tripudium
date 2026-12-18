@@ -34,7 +34,22 @@ Tripudium travaille en 4/4. Il recherche une pulsation dans les attaques graves,
 
 Les [points de vue d'Erol Alkan, Flava D et d'autres DJs](https://blog.pioneerdj.com/djtips/how-do-djs-approach-harmonic-mixing/) rappellent la part de contexte dans le mix harmonique. La [roue Camelot](https://mixedinkey.com/workflows/how-to-use-the-camelot-wheel/) facilite le repérage des relatives et des tonalités voisines.
 
-Tripudium favorise la même tonalité, la relative et les voisins du cycle des quintes. La vitesse varie au maximum de 4 %. Elle change la hauteur. Par exemple, à 122 BPM, un disque original à 120 BPM monte d'environ 29 cents. Le moteur tient compte du décalage restant après arrondi au demi-ton, y compris quand la tonalité affichée reste identique. Un écart important ou un changement d'appuis peut justifier un pont sans harmonie. Il n'y a pas de maintien indépendant de la hauteur.
+Tripudium favorise la même tonalité, la relative et les voisins du cycle des quintes. Dans **Set hybride**, choisir **Hauteur des disques** avant de préparer le plan. Les disques varient au maximum de 4 % autour du tempo de départ pendant la sélection automatique.
+
+- **Conserver · Signalsmith** maintient la tonalité de la banque. Le disque, la boucle filtrée et la préécoute utilisent chacun leur propre traitement.
+- **−12 à +12 demi-tons** transpose les disques du plan. Le choix harmonique des compositions et des relais tient compte de cette transposition. Tester d’abord une petite valeur à l’oreille.
+- **Vinyle · suivre le tempo** conserve la lecture à vitesse variable. À 122 BPM, un disque enregistré à 120 BPM monte d’environ 29 cents. Le moteur compare aussi cet écart résiduel.
+
+### Essai en régie
+
+1. Choisir une banque locale, un tempo proche des disques et un essai d’une minute. Préparer et lancer en auto. Vérifier l’indication du processeur dans **Set hybride**.
+2. Écouter le prochain disque au casque pendant la composition, vérifier le départ sur le temps et comparer la transition avec le mode Vinyle au même niveau.
+3. Reprendre la main avec M et tester le repère, le déplacement et la pause. Un départ de platine programmé est anticipé du délai déclaré par le processeur. Un geste manuel immédiat reste soumis à cette latence.
+4. Refaire l’essai avec batterie, voix, accord tenu et cordes. Vérifier l’attaque, la tenue et la largeur. Une mesure sur sinusoïde ne valide pas le rendu artistique.
+
+Le traitement est intégré au fichier HTML. Aucune bibliothèque audio distante n’est chargée. Le lecteur conserve le repère et la vitesse de la source, puis corrige la hauteur en amont du gain et des effets. Il réutilise au plus quatre processeurs par contexte, pour A, B, la préécoute et la boucle. Si le traitement manque ou si la platine n’a plus le temps de l’anticiper, le message **Repli vinyle** avertit que la hauteur suivra le tempo. La tonalité réellement jouée peut alors diverger du plan préparé. Si le disque lui-même manque, la composition de secours reste disponible. La platine de fichier ouverte hors set hybride continue d’utiliser le lecteur du navigateur.
+
+Le [module 1.3.2, ses deux notices et les empreintes](../recherche/opensource/signalsmith/) proviennent de la [recherche nº 22](https://github.com/decarvalhoe/tripudium/pull/22). Le test `node tests/signalsmith.cjs` vérifie les fichiers et la copie embarquée, le signal à 48 kHz, les écarts de vitesse, les octaves, les arrêts et les replis. Les scénarios `tests/hybride.cjs` et `tests/djing.cjs` vérifient aussi le passage de platine, le casque et la reprise manuelle.
 
 ### 4. Faire de la place au titre suivant
 

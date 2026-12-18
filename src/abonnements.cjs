@@ -38,6 +38,25 @@ const object = (properties) => ({
   required: Object.keys(properties)
 });
 const array = (items, n) => ({ type: 'array', items, minItems: n, maxItems: n });
+// Optional bounded control list. This standalone relay never accepts raw code or MIDI data.
+function duetMenu(d) {
+  if (!d) return;
+  const voice = v => typeof v === 'string' && /^[a-zA-Z]{1,20}\d{0,3}$/.test(v);
+  const field = k => typeof k === 'string' && /^[a-z]{1,20}$/.test(k);
+  check(['A','B'].includes(d.deck) && Array.isArray(d.hands) && d.hands.length <= 8 &&
+    d.hands.every(v => Array.isArray(v) && v.length === 2 && voice(v[0]) && field(v[1])));
+  check(Array.isArray(d.choices) && d.choices.length <= 8 &&
+    d.choices.every(v => Array.isArray(v) && v.length === 4 && voice(v[0]) &&
+      ['cut','decay','room','delay'].includes(v[1]) && v.slice(2).every(n => Number.isFinite(n) && n>=0 && n<=16000)));
+  const played = d.played ?? [];
+  check(Array.isArray(played) && played.length <= 8 && played.every(v => Array.isArray(v) && v.length===2 &&
+    voice(v[0]) && Number.isInteger(v[1]) && v[1]>0 && v[1]<=64));
+  return {deck:d.deck,hands:d.hands,played,choices:d.choices};
+}
+const duetRules = ' For cue one, choose a single optional four-bar gesture. duet.hands lists controls held by the DJ. duet.played gives recent main mix attack counts per voice. duet.choices lists [voice,parameter,start,target]. Set touch at the root to 0 for none, or the 1-based index in choices. Never touch held controls.';
+function choice(d,value) {
+  return d && Number.isInteger(value) && value>=1 && value<=d.choices.length ? value : 0;
+}
 const direction = object({ moves: array(object({ move: oneOf(moves), brief: oneOf(briefs) }), 3) });
 const chord = Array.from({ length: 7 }, (_, i) => i);
 const note = Array.from({ length: 17 }, (_, i) => i - 4);
@@ -106,7 +125,9 @@ function music(body, compose) {
       3
     )
   );
-  return { data: { ...ctx, section, density, recent, pinned, cues, hint }, schema: direction, rules: planRules };
+  const duet = duetMenu(body.duet);
+  const schema = duet ? object({ ...direction.properties, touch: {type:'integer', enum: Array.from({length:duet.choices.length+1},(_,i)=>i)} }) : direction;
+  return { data: { ...ctx, section, density, recent, pinned, cues, hint, ...(duet ? {duet} : {}) }, schema, rules: planRules + (duet ? duetRules : '') };
 }
 function output(raw, task) {
   const v =
@@ -132,7 +153,7 @@ function output(raw, task) {
     list(v?.moves, 3, (m) => moves.includes(m?.move) && briefs.includes(m?.brief), 3),
     422
   );
-  return { moves: v.moves.map(({ move, brief }) => ({ move, brief })) };
+  return { ...(task.data.duet ? {touch:choice(task.data.duet,v.touch)} : {}), moves: v.moves.map(({ move, brief }) => ({ move, brief })) };
 }
 function parse(value) {
   try {

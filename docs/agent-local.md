@@ -33,6 +33,23 @@ Chaque exécution écrit un seul objet JSON sur la sortie standard. `ok` indique
 
 - De 1 à 16 mesures, 4 par défaut. Au-delà de 4 096 attaques, réduire le nombre de mesures pour la préécoute. Garder l’option `--events` pour une anomalie précise économise le volume de données.
 - Le studio recherche les fins de sons sur les deux canaux jusqu’à douze secondes après la grille. Il conserve 150 ms après le dernier dépassement du seuil de deux unités PCM. Un fondu de 40 ms protège la sortie si cette marge atteint la limite.
-- Un nom de voix, tel que `acid2`, sert à identifier la voix dans cette révision. Le numéro de ligne reste une coordonnée d’éditeur. La liaison à l’identité du titre, à la platine, aux contrôles tenus par le DJ et aux permissions temps réel reste à réaliser.
+- Un nom de voix, tel que `acid2`, sert à identifier la voix dans cette révision. Le numéro de ligne reste une coordonnée d’éditeur. Pour le concert, la page ajoute l’identité du titre, la platine, les gestes tenus par le DJ et les autorisations décrites ci-dessous.
 - Ce contrôle fonctionne sans abonnement et sans fournisseur de modèle. Il ne donne aucune permission d’écriture sur la session de scène.
 - Les tests `tests/cli.cjs`, `tests/fin-wav.cjs` et `tests/generation.cjs` couvrent l’interface de commande, les deux canaux, l’annulation, les résonances, les intervalles silencieux, les coïncidences de notes MIDI et le rendu de l’arrangeur.
+
+## Jeu à deux dans la session du studio
+
+Ouvrir **Agent → Jeu à deux · modulation par platine**. Chaque platine commence en **Observer**. Ce choix concerne les gestes de modulation. La direction de la composition conserve son réglage habituel. **Proposer** laisse le DJ confirmer avec **Jouer** ou refuser avec **Écarter**. **Diriger** programme le réglage directement. **Idée locale** teste la séquence sur la platine en lecture sans appeler de modèle. Pour tester avec une IA, choisir ce mode avant la demande du prochain plan et utiliser les relais mis à jour. Un ancien relais peut continuer à fournir un plan sans modulation.
+
+Le premier geste possible accompagne la première phrase disponible du même titre. Le studio envoie au plus huit choix de coupure, déclin, réverbération ou délai, plus les noms de paramètres déjà tenus et un comptage récent des attaques par voix sur cette platine. Le comptage du modèle porte sur les quatre dernières mesures, avec au plus 64 attaques et huit voix. Il exclut les voix uniquement en préécoute. Le modèle renvoie un indice, zéro pour s’abstenir. La position initiale et la cible guident un écart relatif à la partition de la nouvelle phrase. Le mouvement rejoint progressivement le code sur quatre mesures. L’agent ne reçoit ni brouillon, ni fichier sonore via cette modulation.
+
+Le moteur vérifie de nouveau la cible au départ. Il refuse les commandes tardives ou remplacées, un autre titre, une ligne gardée ou en cours d’édition, un réglage repris ou un droit révoqué. Toucher le potentiomètre concerné suffit à le reprendre. Les autres réglages continuent. Les autorisations sont réinitialisées à l’arrêt. Les gestes appliqués sont rejouables avec la prise v2.
+
+Les outils locaux peuvent consulter deux opérations en lecture seule dans la page chargée.
+
+```js
+const a = TripudiumLive.inspect('A', 2)
+const phrase = TripudiumLive.check('bpm 124\nkick "x*4"', 2)
+```
+
+La CLI et la page utilisent `scoreWindow`. Les positions des attaques sont relatives au début de la fenêtre écrite, avec la mesure locale du titre et la mesure du concert dans l’enveloppe. `inspect` distingue la valeur écrite, la valeur effective projetée au pupitre et la main active. Il décrit la proposition en attente et garde les 32 dernières décisions de chaque platine en mémoire. La liste `recent` conserve localement les 64 dernières attaques du titre passées par le même filtre que la projection publique. Les valeurs par attaque renseignent la modulation au déclenchement. Ces événements ne sont pas des mesures acoustiques. La progression de ce titre et ses modifications futures peuvent changer la fenêtre. Le contrôle à distance arbitraire et l’écriture de toute la partition par API restent à traiter dans [#24](https://github.com/decarvalhoe/tripudium/issues/24).

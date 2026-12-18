@@ -90,79 +90,8 @@ async function inspect({ command, code, bars, events }) {
     programs: Array(Math.ceil(bars / 8)).fill(P),
     recipe: { bpm: P.bpm, seed }
   };
-  const result = {
-    ...base,
-    ok: true,
-    bars,
-    bpm: P.bpm,
-    root: keysList[P.root],
-    scale: Object.keys(SC).find((k) => SC[k] === P.scale),
-    seed: P.seed,
-    renderSeed: seed,
-    seconds: round(song.seconds * bars),
-    attacks: 0,
-    voices: [],
-    warnings: []
-  };
-  if (events) result.events = [];
-  const missing = (id) => id && (id.startsWith('@') || (studioTones.has(id) && !studioTones.available));
-  for (const voice of P.v) {
-    const { name, kind, mute, line, sound, layer } = voice;
-    if (missing(sound) || missing(layer?.sound))
-      return err('asset', 'Son indisponible dans le profil isolé.', line + 1);
-    result.voices.push({
-      name,
-      kind,
-      line: line + 1,
-      mute,
-      sound: sound ?? null,
-      layer: layer ?? null,
-      parameters: Object.keys(voice.p),
-      attacks: 0,
-      perBar: Array(bars).fill(0),
-      pitch: null
-    });
-  }
-  for (let c = 0; c < bars; c++) {
-    visitMeasure(song, c, (program, voice, e, index) => {
-      const V = e.lock?.sound ? withSound(voice, e.lock.sound) : voice;
-      const pos = c + e.b,
-        o = {};
-      for (const k in V.p) o[k] = V.p[k](pos);
-      if (e.lock?.room != null) o.room = e.lock.room;
-      if (o.glitch) shake(o, V, pos);
-      const gain = (e.velocity ?? 1) * (o.gain ?? 1) * (e.v === 'o' ? 0.35 : 1);
-      if (gain <= 0) return;
-      const row = result.voices[index];
-      row.attacks++;
-      row.perBar[c]++;
-      result.attacks++;
-      let note = null;
-      if (SY.includes(V.kind)) {
-        note = round(midi(e.v, program, V, Math.round(o.oct ?? 0)) + (o.tune ?? 0));
-        const [lo, hi] = row.pitch ?? [note, note];
-        row.pitch = [Math.min(lo, note), Math.max(hi, note)];
-      }
-      if (events) {
-        const [line, column] = Number.isInteger(e.col) && e.col >= 0 ? placeOf(V.raw, V.line, e.col) : [V.line, null];
-        result.events.push({
-          bar: c + 1,
-          beat: round(1 + e.b * 4),
-          seconds: round(pos * song.seconds),
-          durationBars: round(e.d),
-          voice: V.name,
-          line: line + 1,
-          column: column === null ? null : column + 1,
-          midi: note,
-          gain: round(gain),
-          sound: V.sound ?? null
-        });
-      }
-    });
-  }
-  result.events?.sort((a, b) => a.seconds - b.seconds || a.line - b.line);
-  for (const v of result.voices)
-    if (!v.mute && !v.attacks) result.warnings.push({ reason: 'no_attacks', voice: v.name, line: v.line });
+  const result = { ...base, ...scoreWindow(P, bars, events, 0, true) };
+  if (!result.ok) return result;
   if (command === 'check') return result;
   if (result.attacks > 4096) return err('density', 'Réduire --bars pour rester sous 4 096 attaques par écoute.');
   const job = {};

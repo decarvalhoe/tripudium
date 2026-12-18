@@ -1,5 +1,7 @@
 # Tripudium · Jouer et composer à deux
 
+[Liste de suivi nº 36](https://github.com/decarvalhoe/tripudium/issues/36) · [Correspondance entre les décisions, les 60 pistes de l’audit et les 12 pistes de recherche](suivi-live.md)
+
 **Plan de projet et critères de réception · 18 décembre 2026 · version de travail 2**
 
 **Décision produit.** Le code live est le cœur de Tripudium. Une seule session doit permettre de confier un set entier au directeur artistique, d’improviser à ses côtés et de jouer seul. Le DJ peut passer de l’un à l’autre sans réinitialiser la musique. L’écran, le contrôleur MIDI, le code et l’agent manipulent la même œuvre.
@@ -128,7 +130,7 @@ Pour les instruments, partir d’un même motif entendu avec plusieurs articulat
 
 ### Déjà utilisable hors connexion
 
-La commande locale `node outils/tripu.cjs` expose trois opérations du lot 5. `schema` décrit les capacités de composition. `check` localise une erreur, recense les voix et détaille au besoin les attaques. `preview` rend la proposition en WAV sur le chemin audio de l’arrangeur. Un agent peut donc corriger sa réponse avant de la soumettre au DJ. La liaison au concert et le contrôle des droits restent ouverts. Le guide du dépôt se trouve dans `docs/agent-local.md`.
+La commande locale `node outils/tripu.cjs` expose trois opérations du lot 5. `schema` décrit les capacités de composition. `check` localise une erreur, recense les voix et détaille au besoin les attaques. `preview` rend la proposition en WAV sur le chemin audio de l’arrangeur. Un agent peut donc corriger sa réponse avant de la soumettre au DJ. La session expose maintenant la lecture et les droits de modulation décrits dans [le guide](agent-local.md). Le contrôle distant de l’ensemble du langage reste ouvert.
 
 ```sh
 node outils/tripu.cjs check docs/fil-de-cuivre.txt --bars 4 --events

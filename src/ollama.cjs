@@ -38,6 +38,25 @@ function check(ok) {
 const word = (v) => typeof v === 'string' && /^[a-zA-Z0-9_-]{1,42}$/.test(v);
 const integer = (v, max) => Number.isInteger(v) && v >= 0 && v <= max;
 const array = (v, n, test) => Array.isArray(v) && v.length <= n && v.every(test);
+// Optional bounded control list. This standalone relay never accepts raw code or MIDI data.
+function duetMenu(d) {
+  if (!d) return;
+  const voice = v => typeof v === 'string' && /^[a-zA-Z]{1,20}\d{0,3}$/.test(v);
+  const field = k => typeof k === 'string' && /^[a-z]{1,20}$/.test(k);
+  check(['A','B'].includes(d.deck) && Array.isArray(d.hands) && d.hands.length <= 8 &&
+    d.hands.every(v => Array.isArray(v) && v.length === 2 && voice(v[0]) && field(v[1])));
+  check(Array.isArray(d.choices) && d.choices.length <= 8 &&
+    d.choices.every(v => Array.isArray(v) && v.length === 4 && voice(v[0]) &&
+      ['cut','decay','room','delay'].includes(v[1]) && v.slice(2).every(n => Number.isFinite(n) && n>=0 && n<=16000)));
+  const played = d.played ?? [];
+  check(Array.isArray(played) && played.length <= 8 && played.every(v => Array.isArray(v) && v.length===2 &&
+    voice(v[0]) && Number.isInteger(v[1]) && v[1]>0 && v[1]<=64));
+  return {deck:d.deck,hands:d.hands,played,choices:d.choices};
+}
+const duetRules = ' For cue one, choose a single optional four-bar gesture. duet.hands lists controls held by the DJ. duet.played gives recent main mix attack counts per voice. duet.choices lists [voice,parameter,start,target]. Set touch at the root to 0 for none, or the 1-based index in choices. Never touch held controls.';
+function choice(d,value) {
+  return d && Number.isInteger(value) && value>=1 && value<=d.choices.length ? value : 0;
+}
 function context(body) {
   const { style, niche, bpm, energy, intent, section, recent, density, refusals, pinned, cues } = body;
   check(word(style) && typeof niche === 'string' && niche.length <= 100 && !/[\x00-\x1f]/.test(niche));
@@ -68,7 +87,7 @@ function context(body) {
     check(typeof guide === 'string' && guide.trim() && guide.length <= 220 && !/[\x00-\x1f\x7f]|sk-ant-|sk-proj-|Bearer\s+\S{12}/i.test(guide));
   if (hint !== undefined)
     check(typeof hint === 'string' && hint.trim() && hint.length <= 240 && !/[\x00-\x1f\x7f]|sk-ant-|Bearer\s+\S{12}/i.test(hint));
-  return { style, niche, guide, bpm, energy, intent, section, recent, density, refusals, pinned, cues, hint };
+  return { style, niche, guide, bpm, energy, intent, section, recent, density, refusals, pinned, cues, hint, duet:duetMenu(body.duet) };
 }
 const system =
   'You direct an evolving live DJ set. Plan exactly three upcoming 8-bar phrases in order. ' +
@@ -192,11 +211,14 @@ function createServer() {
             model,
             stream: false,
             ...(current.thinking ? { think: false } : {}),
-            format: schema,
+            format: ctx.duet ? {
+              ...schema, required:['moves','touch'], properties:{...schema.properties,
+                touch:{type:'integer',minimum:0,maximum:ctx.duet.choices.length}}
+            } : schema,
             keep_alive: '5m',
             options: { num_ctx: 2048, num_predict: 220, temperature: 0.65 },
             messages: [
-              { role: 'system', content: ctx.hint ? system + liveDirection : system },
+              { role: 'system', content: system + (ctx.hint ? liveDirection : '') + (ctx.duet ? duetRules : '') },
               { role: 'user', content: JSON.stringify(ctx) }
             ]
           },
@@ -213,7 +235,7 @@ function createServer() {
           data.moves.length !== 3
         )
           fail(422);
-        send(200, { moves: data.moves.map(({ move, brief }) => ({ move, brief })) });
+        send(200, { ...(ctx.duet ? {touch:choice(ctx.duet,data.touch)} : {}), moves: data.moves.map(({ move, brief }) => ({ move, brief })) });
       } finally {
         busy = false;
       }
