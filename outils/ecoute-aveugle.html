@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="fr">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tripudium · Écoute à l’aveugle</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      --ink: #f1f0e9;
+      --dim: #a7aeaf;
+      --line: #383e40;
+      --accent: #d4f683;
+      background: #14181a;
+      color: var(--ink);
+      margin: 0;
+      font:
+        15px/1.4 system-ui,
+        sans-serif;
+    }
+    main {
+      max-width: 910px;
+      margin: auto;
+      padding: clamp(14px, 3vw, 38px);
+    }
+    header,
+    nav,
+    .row,
+    footer,
+    .split {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    header,
+    .split,
+    footer {
+      justify-content: space-between;
+    }
+    header {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 16px;
+    }
+    b,
+    small,
+    .caps,
+    #clock,
+    output {
+      font:
+        600 12px/1.5 ui-monospace,
+        monospace;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+    b {
+      color: var(--accent);
+      font-size: 15px;
+    }
+    small,
+    .caps,
+    footer,
+    p {
+      color: var(--dim);
+    }
+    button,
+    select,
+    input,
+    textarea {
+      color: inherit;
+      font: inherit;
+      border: 1px solid #4e5557;
+      border-radius: 7px;
+      background: #242a2d;
+      padding: 10px 14px;
+      min-height: 42px;
+    }
+    button,
+    select {
+      cursor: pointer;
+      font-weight: 550;
+    }
+    button:hover {
+      border-color: var(--ink);
+    }
+    button:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid #65cbff;
+      outline-offset: 2px;
+    }
+    button[aria-pressed='true'],
+    .lime {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #14210e;
+    }
+    button:disabled {
+      cursor: default;
+      opacity: 0.5;
+    }
+    nav {
+      margin-top: 21px;
+    }
+    nav select {
+      flex: 1;
+      min-width: 135px;
+    }
+    h1 {
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 500;
+      letter-spacing: -0.045em;
+      line-height: 1;
+      margin: 12px 0 10px;
+    }
+    p {
+      margin: 6px 0 15px;
+    }
+    .display {
+      padding: 17px 0 22px;
+    }
+    #parts button {
+      flex: 1;
+      padding: 8px 5px;
+      font-size: 14px;
+    }
+    .tape {
+      position: relative;
+      height: 34px;
+      border-bottom: 1px solid var(--line);
+      background:
+        repeating-linear-gradient(to right, #454c4e 0 1px, transparent 1px 3.125%),
+        repeating-linear-gradient(to right, #abb5b9 0 2px, transparent 2px 12.5%);
+      margin: 18px 1px 9px;
+      overflow: hidden;
+    }
+    .tape i {
+      position: absolute;
+      inset: 0;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+    #sides button {
+      flex: 1;
+      font-size: 28px;
+      height: 77px;
+    }
+    #sides #pause {
+      font-size: 16px;
+      flex: 0.55;
+    }
+    #clock {
+      color: var(--accent);
+    }
+    label {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    input[type='range'] {
+      padding: 0;
+      width: 116px;
+      accent-color: var(--accent);
+    }
+    textarea {
+      width: 100%;
+      resize: vertical;
+      min-height: 54px;
+      margin: 9px 0 0;
+    }
+    section {
+      border-top: 1px solid var(--line);
+      padding: 16px 0;
+    }
+    #votes button {
+      flex: 1;
+      white-space: nowrap;
+    }
+    .compact {
+      font-size: 13px;
+    }
+    #mark,
+    #defect {
+      font-size: 13px;
+      padding: 6px 10px;
+      min-height: 36px;
+    }
+    #defect[aria-pressed='true'] {
+      background: #ffad8b;
+      border-color: #ffad8b;
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 16px 0;
+      font-size: 13px;
+    }
+    #warning,
+    #reveal {
+      color: #f7be8a;
+    }
+    #reveal:empty,
+    #warning:empty {
+      display: none;
+    }
+    #what {
+      font-size: 14px;
+    }
+    #done {
+      font-variant-numeric: tabular-nums;
+    }
+    summary {
+      cursor: pointer;
+    }
+    details {
+      font-size: 14px;
+      color: var(--dim);
+    }
+    #meter {
+      height: 3px;
+      background: var(--line);
+      margin: 14px 0 0;
+    }
+    #meter div {
+      height: 100%;
+      background: var(--accent);
+    }
+    @media (max-width: 540px) {
+      #votes button {
+        flex: 1 0 43%;
+      }
+      #parts button {
+        font-size: 12px;
+      }
+      nav {
+        gap: 4px;
+      }
+      nav button,
+      nav select {
+        padding: 9px;
+      }
+      .row {
+        gap: 6px;
+      }
+      #track {
+        width: 100%;
+        order: 5;
+        flex-basis: 100%;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <b>Ⅲ &nbsp; Tripudium</b><small>Écoute à l’aveugle &nbsp; / &nbsp; −21 LUFS</small
+      ><output id="done"></output>
+    </header>
+    <div id="meter"><div></div></div>
+    <nav aria-label="Sélection du titre">
+      <select id="style" aria-label="Niche"></select>
+      <button id="prev" aria-label="Titre précédent">←</button
+      ><select id="track" aria-label="Titre"></select
+      ><button id="next" aria-label="Titre suivant">→</button>
+    </nav>
+    <div class="display">
+      <div class="split">
+        <h1 id="title"></h1>
+        <small id="tempo"></small>
+      </div>
+      <p id="what"></p>
+      <div class="row" id="parts" aria-label="Sections du titre"></div>
+      <div class="tape"><i id="playhead"></i></div>
+      <div class="split">
+        <small id="clock" role="status">Choisis A ou B pour écouter</small
+        ><label class="compact">Volume <input type="range" id="volume" value="57" min="0" max="100" /></label>
+      </div>
+      <div class="row" id="sides">
+        <button id="a" aria-pressed="false">A</button><button id="b" aria-pressed="false">B</button
+        ><button id="pause">Pause</button>
+      </div>
+    </div>
+    <section>
+      <div class="split">
+        <small>Premier instant gênant</small>
+        <div class="row">
+          <button id="mark">Marquer ici</button><button id="defect" aria-pressed="false">Éliminatoire</button>
+        </div>
+      </div>
+      <p id="marker" class="compact"></p>
+      <textarea
+        rows="2"
+        id="comment"
+        placeholder="Accord qui accroche, basse sur le kick, moment qui donne envie de rester…"
+        aria-label="Notes sur le titre"
+      ></textarea>
+    </section>
+    <section>
+      <div class="split">
+        <small>Ton choix pour les trois sections</small><span id="coverage" class="compact"></span>
+      </div>
+      <p class="compact">
+        Passe de A à B en cours de boucle. Le côté de chaque version reste le même pour ce titre.
+      </p>
+      <div class="row" id="votes">
+        <button>Je garde A</button><button>Je garde B</button><button>Ni A ni B</button
+        ><button>Équivalentes</button>
+      </div>
+      <p id="reveal" aria-live="polite"></p>
+    </section>
+    <footer>
+      <span id="saved">Notes sur cet appareil</span>
+      <div class="row">
+        <button id="export">Exporter les choix</button><button id="advance" class="lime">Titre suivant →</button>
+      </div>
+    </footer>
+    <p id="warning" role="alert"></p>
+    <details>
+      <summary>Protocole et raccourcis</summary>
+      <p>
+        Les deux versions utilisent le même titre, le même son et le même mix. Seule la ligne indiquée est
+        réécrite. Les propositions locales de la version publiée et celles de la branche en essai sont réparties
+        au hasard. Aucun modèle en ligne n’intervient. Chaque extrait dure deux mesures en boucle. Ces fenêtres
+        courtes permettent de juger un motif dans le mix. La forme longue et les transitions entre titres
+        demandent une autre écoute.
+      </p>
+      <p>
+        Essaie A et B dans les trois sections avant de choisir. Le repère mémorise le côté, la mesure et l’instant
+        dans la boucle. Tu peux corriger ton vote. A et B basculent entre les versions, Espace suspend la lecture,
+        1 à 3 changent de section et M marque un défaut. Les notes restent dans le navigateur. Exporte tes choix
+        avant de déplacer ce fichier.
+      </p>
+    </details>
+  </main>
+  <!--MEDIA-->
+  <script>
+    'use strict';
+    const data = /*DATA*/ null;
+    const $ = (id) => document.getElementById(id),
+      list = data.list;
+    const names = {
+      peakTek: 'Peak Time',
+      hypnotic: 'Hypnotic',
+      roDub: 'București deep/dub',
+      acidTek: 'Dalston acid'
+    };
+    const key = 'tripudium.blind.' + data.id;
+    let notes = {},
+      index = 0,
+      part = 0,
+      side = 0,
+      ctx,
+      master,
+      players = [],
+      epoch = 0,
+      start = 0,
+      length = 0,
+      busy = false;
+    try {
+      notes = JSON.parse(localStorage.getItem(key) || '{}');
+    } catch {}
+    const record = () => (notes[index] ??= { heard: [] });
+    const group = () => list.flatMap((x, i) => (x.style === $('style').value ? [i] : []));
+    const press = (b, on) => b.setAttribute('aria-pressed', String(!!on));
+    for (const [s, label] of Object.entries(names))
+      if (list.some((x) => x.style === s)) $('style').add(new Option(label, s));
+    function progress() {
+      const done = list.filter((x, i) => Number.isInteger(notes[i]?.vote)).length;
+      $('done').textContent = done + ' / ' + list.length + ' titres';
+      $('meter').firstElementChild.style.width = (100 * done) / list.length + '%';
+      const recordNow = record();
+      $('coverage').textContent = recordNow.heard.length + ' / 6 extraits lancés';
+      const m = recordNow.marker;
+      $('marker').textContent = m
+        ? 'Version ' + m.side + ' · mesure ' + m.bar + ' · ' + m.seconds.toFixed(2) + ' s dans la boucle'
+        : '';
+      $('mark').textContent = m ? 'Effacer le repère' : 'Marquer ici';
+      $('mark').disabled = !m && !players.length;
+      press($('defect'), recordNow.serious);
+      [...$('votes').children].forEach((b, k) => {
+        press(b, recordNow.vote === k);
+        b.disabled = recordNow.heard.length < 6;
+      });
+      $('reveal').textContent = Number.isInteger(recordNow.vote)
+        ? 'Nouvelle proposition en ' +
+          'AB'[list[index].newSide] +
+          ' · ' +
+          (list[index].discovery ? 'graine réservée' : 'graine de travail') +
+          ' · ' +
+          list[index].seed
+        : '';
+    }
+    function save() {
+      try {
+        localStorage.setItem(key, JSON.stringify(notes));
+        $('saved').textContent = 'Enregistré sur cet appareil';
+      } catch {
+        $('saved').textContent = 'Mémoire temporaire · export conseillé';
+      }
+      progress();
+    }
+    function select(i) {
+      stop();
+      index = i;
+      part = 0;
+      side = 0;
+      const item = list[i];
+      $('style').value = item.style;
+      $('track').replaceChildren(
+        ...group().map((j, k) => new Option(k + 1 + ' / ' + group().length + '   ' + list[j].title, j))
+      );
+      $('track').value = i;
+      $('title').textContent = item.title;
+      $('tempo').textContent = item.bpm + ' BPM';
+      $('comment').value = record().text || '';
+      $('parts').replaceChildren(
+        ...item.cues.map(({ age }, j) => {
+          const b = document.createElement('button');
+          b.textContent = 'Mes. ' + (age + 1) + '–' + (age + 2);
+          b.onclick = () => section(j);
+          return b;
+        })
+      );
+      paint();
+    }
+    function paint() {
+      const cue = list[index].cues[part];
+      $('what').textContent =
+        'Écoute la ligne ' +
+        cue.voice +
+        (cue.instrument === cue.voice ? '' : ' · son ' + cue.instrument) +
+        ' dans le mix.';
+      [...$('parts').children].forEach((b, j) => press(b, j === part));
+      ['a', 'b'].forEach((id, j) => press($(id), players.length && j === side));
+      $('pause').textContent = players.length ? 'Pause' : 'Lecture';
+      progress();
+    }
+    function section(n) {
+      const on = busy || players.length;
+      stop();
+      part = n;
+      paint();
+      if (on) play(side);
+    }
+    function stop() {
+      epoch++;
+      busy = false;
+      for (const x of players) {
+        x.node.stop();
+        x.gain.disconnect();
+      }
+      players = [];
+      $('playhead').style.transform = 'scaleX(0)';
+      $('clock').textContent = 'Choisis A ou B pour écouter';
+      $('warning').textContent = '';
+    }
+    function elapsed() {
+      return !players.length ? 0 : Math.max(0, ctx.currentTime - start) % length;
+    }
+    function frame(gen) {
+      if (gen !== epoch || !players.length) return;
+      $('playhead').style.transform = 'scaleX(' + elapsed() / length + ')';
+      requestAnimationFrame(() => frame(gen));
+    }
+    function choose(n) {
+      side = n;
+      players.forEach(({ gain }, i) => gain.gain.setTargetAtTime(i === side ? 1 : 0, ctx.currentTime, 0.007));
+      const stamp = 2 * part + side;
+      if (!record().heard.includes(stamp)) record().heard.push(stamp);
+      $('clock').textContent = 'Boucle ' + 'AB'[side] + ' · ' + length.toFixed(2) + ' s';
+      save();
+      paint();
+    }
+    async function play(n) {
+      side = n;
+      if (players.length) {
+        if (ctx.state !== 'running') await ctx.resume();
+        return choose(n);
+      }
+      if (busy) return;
+      busy = true;
+      const gen = ++epoch;
+      try {
+        if (!ctx) {
+          ctx = new AudioContext();
+          master = ctx.createGain();
+          master.connect(ctx.destination);
+          master.gain.value = $('volume').value / 100;
+        }
+        await ctx.resume();
+        const buffers = await Promise.all(
+          list[index].cues[part].pair.map((id) => {
+            const raw = atob($('clip' + id).textContent);
+            const bytes = new Uint8Array(raw.length);
+            for (let j = 0; j < bytes.length; j++) bytes[j] = raw.charCodeAt(j);
+            return ctx.decodeAudioData(bytes.buffer);
+          })
+        );
+        if (gen !== epoch) return;
+        length = buffers[0].duration;
+        start = ctx.currentTime + 0.025;
+        players = buffers.map((audio, i) => {
+          const node = ctx.createBufferSource(),
+            gain = ctx.createGain();
+          node.buffer = audio;
+          node.loop = true;
+          gain.gain.value = i === side ? 1 : 0;
+          node.connect(gain);
+          gain.connect(master);
+          node.start(start);
+          return { node, gain };
+        });
+        choose(side);
+        frame(gen);
+      } catch (e) {
+        if (gen === epoch) {
+          stop();
+          $('warning').textContent = 'Lecture indisponible. Ouvre le fichier dans Chrome ou Edge.';
+        }
+      } finally {
+        if (gen === epoch) busy = false;
+      }
+    }
+    $('style').onchange = () => select(group()[0]);
+    $('track').onchange = () => select(+$('track').value);
+    function step(n) {
+      const g = group();
+      select(g[(g.indexOf(index) + g.length + n) % g.length]);
+    }
+    $('prev').onclick = () => step(-1);
+    $('next').onclick = () => step(1);
+    $('advance').onclick = () => {
+      const sequence = group().concat(list.map((x, i) => i));
+      const fresh = sequence.find((i) => i !== index && !Number.isInteger(notes[i]?.vote));
+      if (fresh !== undefined) select(fresh);
+      else step(1);
+    };
+    $('a').onclick = () => play(0);
+    $('b').onclick = () => play(1);
+    $('pause').onclick = async () => {
+      if (!players.length) return play(side);
+      if (ctx.state === 'running') {
+        await ctx.suspend();
+        $('pause').textContent = 'Reprendre';
+        $('clock').textContent = 'Pause';
+      } else {
+        await ctx.resume();
+        choose(side);
+      }
+    };
+    $('volume').oninput = () => {
+      if (master) master.gain.setTargetAtTime($('volume').value / 100, ctx.currentTime, 0.02);
+    };
+    $('comment').oninput = () => {
+      record().text = $('comment').value;
+      save();
+    };
+    $('mark').onclick = () => {
+      if (record().marker) delete record().marker;
+      else if (players.length)
+        record().marker = {
+          part,
+          side: 'AB'[side],
+          bar: list[index].cues[part].age + 1 + Math.floor((2 * elapsed()) / length),
+          seconds: +elapsed().toFixed(3)
+        };
+      save();
+    };
+    $('defect').onclick = () => {
+      record().serious = !record().serious;
+      save();
+    };
+    [...$('votes').children].forEach(
+      (b, j) =>
+        (b.onclick = () => {
+          record().vote = j;
+          save();
+        })
+    );
+    $('export').onclick = () => {
+      const rows = list.map(({ style, title, seed, newSide, discovery, cues }, i) => {
+        const r = notes[i] || {},
+          result =
+            r.vote === undefined
+              ? null
+              : r.vote > 1
+                ? ['reject', 'equal'][r.vote - 2]
+                : r.vote === newSide
+                  ? 'candidate'
+                  : 'baseline';
+        return {
+          style,
+          title,
+          seed,
+          discovery,
+          parts: cues.map(({ age, voice, instrument }) => ({ age, voice, instrument })),
+          ...r,
+          result,
+          candidate: result ? 'AB'[newSide] : null
+        };
+      });
+      const summary = Object.keys(names).map((style) => {
+        const set = rows.filter((x) => x.style === style),
+          yes = set.filter((x) => x.result === 'candidate');
+        return {
+          style,
+          done: set.filter((x) => x.result).length,
+          preferred: yes.length,
+          discovery: yes.filter((x) => x.discovery).length,
+          serious: set.filter((x) => x.serious).length
+        };
+      });
+      const blob = new Blob([JSON.stringify({ id: data.id, summary, rows }, null, 2)], {
+        type: 'application/json'
+      });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'tripudium-ecoute.json';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    };
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName))
+        return;
+      const k = e.key.toLowerCase();
+      if (k === ' ') {
+        e.preventDefault();
+        $('pause').click();
+      }
+      if ('ab'.includes(k)) $(k).click();
+      if (k === 'm') $('mark').click();
+      if (/^[123]$/.test(k)) section(+k - 1);
+    });
+    select(group().find((i) => !Number.isInteger(notes[i]?.vote)) ?? group()[0]);
+  </script>
+</html>
