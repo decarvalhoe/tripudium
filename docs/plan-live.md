@@ -268,6 +268,7 @@ La priorité de la première répétition est de pouvoir poser la main sur un so
 | **A**, **B**, **A + B**, **F4** | Boutons pour isoler une platine. F4 alterne entre la platine active et la double vue. |
 | **F3** ou **Knobs** | Déplier ou masquer les potentiomètres. La modulation continue. |
 | **F6** ou **⌃** | Replier la barre en scène. Les trois points la rappellent. Pour le code seul, fermer aussi les potentiomètres. |
+| **F8** ou **● Prise** | Armer ou arrêter une prise du live. Maj + F8 ouvre la bibliothèque. |
 | **F7** ou **Généraux** | Afficher ou replier tout ce qui précède la première voix. En édition, remonter dans l’en-tête au clavier le rouvre. |
 | **Voix** puis un nom | Aller explicitement à la voix et ouvrir ses paramètres. Le numéro de ligne reste utilisable sans cette barre. |
 | **Flèches**, **Maj**, **Entrée** sur un potentiomètre | Ajuster, affiner, restituer. Le double-clic restitue également. |
@@ -279,6 +280,12 @@ La priorité de la première répétition est de pouvoir poser la main sur un so
 Dans le studio habituel, ouvrir la basse. Utiliser **Pad MIDI… → Cette voix** puis frapper un pad. Faire de même sur l’acide avec un second pad. Sélectionner **Coupure**, choisir **CC suivi**, cliquer **MIDI** et tourner le potentiomètre physique. Sur un contrôle déjà affecté, vérifier la cible avant de choisir **Remplacer**. Rejoindre la valeur indiquée avant d’agir. Fermer le pupitre, alterner entre les pads et reprendre la même commande après rattrapage.
 
 **CC fixe** garde le paramètre de la voix choisie. Un raccourci peut aussi ouvrir les généraux, changer la vue, sélectionner la voix suivante, parcourir les timbres ou rendre le dernier réglage d’instrument joué quand le pupitre est fermé. L’apprentissage accepte les notes de pads et les CC absolus. Une association garde le port, le canal et le numéro. Les profils appris restent dans le navigateur ordinaire. La démo temporaire isole ces associations. À un changement de titre, une cible absente passe en veille. Rappeler sa voix pour la réarmer.
+
+### Suite sur la branche de travail
+
+Le retour au code rejoint la trajectoire du paramètre actif sur 1, 2, 4 ou 8 mesures, ou immédiatement en mode Direct. Le second appui termine le retour. Une nouvelle intervention garde la main. Enregistrer avec **F8** conserve les modulations du pupitre entendues par le moteur. Les prises v2 sont à rejouer avec cette version. Les anciennes prises v1 restent compatibles.
+
+Le test `tests/gestes-prise.cjs` a comparé les douze attaques de kick des trois premières mesures avec deux relectures sans réseau. Les valeurs du gain et du déclin concordent. Le test couvre aussi deux entrées MIDI simulées portant le même nom, la reconnexion et la reprise manuelle en cours de modulation. Trois potentiomètres de A et B ont gardé leurs cibles et leurs positions pendant seize changements de phrase accélérés. Ces contrôles ne valident ni une identité audio à l’échantillon près ni le comportement tactile d’un appareil physique.
 
 ### Vérification et limites
 
@@ -293,5 +300,5 @@ La vérification locale a couvert neuf suites Chrome ou Node. Les scripts figure
 
 - À 1 360 × 800, l’espace de code mesuré atteint 760 px avec la barre de scène, 792 px après repli et 565 px sur la double vue en lecture avec les potentiomètres ouverts. Les commandes ont aussi été contrôlées à 390 px de large dans Chrome.
 - Le scénario `tests/modulation.cjs` contrôle la sélection sur la première voix et la basse, le retour aux généraux, les coordonnées VJ, les deux platines, l’oscillation, les favoris, les affectations MIDI simulées, les changements de timbre et l’arrêt. Le rendu audio hors ligne du motif acid réagit au filtre et revient à 750 Hz sans modification de la partition.
-- La modulation d’instrument est temporaire. Elle agit à l’attaque ou à la mesure indiquée. Les paramètres de tranche empruntent le mixeur existant. La restitution progressive, la capture de toutes les modulations dans une prise et leur transmission à l’agent restent à construire. Le petit réglage historique en cliquant sur une valeur numérique reste un outil ponctuel. Pour garder plusieurs réglages, utiliser le pupitre.
+- La modulation d’instrument est temporaire. Elle agit à l’attaque ou à la mesure indiquée. Les paramètres de tranche empruntent le mixeur existant. Les gestes du pupitre se rejouent dans les prises v2. L’agent externe ne lit pas encore leur historique. Le petit réglage historique en cliquant sur une valeur numérique reste un outil ponctuel. Pour garder plusieurs réglages, utiliser le pupitre.
 - La version locale ne démontre ni une heure de régie en conditions réelles ni une validation de la FLX4 physique. Elle ne livre pas encore le CLI décrit au chapitre 5. La qualification artistique de chaque niche reste ouverte. Garder la version précédente accessible jusqu’à la répétition générale.

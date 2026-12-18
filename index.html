@@ -7423,6 +7423,14 @@ body:has(#firstMix:not([hidden])) .tourTarget {
 #mrMotion input { width:78px; margin:0 3px }
 #mrAmount { width:35px }
 #mrRelease { color:#ffcf94 }
+#mrDials [data-returning] .mrMark { color:#7de4ce; font-size:15px }
+#mrReturn { color:#ffcf94; max-width:78px }
+#modRack #mrReturn[hidden] { display:none }
+@container module (max-width:470px) {
+  #modRack .mrFoot #mrReturn { max-width:55px; padding-inline:1px; margin-left:auto }
+  #modRack .mrFoot #mrRelease { margin:0 }
+  #modRack #mrMotion input { width:34px }
+}
 #duoPanes .duoNav button[data-mod] { border-color:var(--voice); box-shadow:inset 0 -2px var(--voice) }
 @container module (max-width:940px) {
   #mrOpen span,#mrStars span { display:none }
@@ -7488,6 +7496,10 @@ body.playCode #stageBar { display:flex; gap:8px; align-items:center; justify-con
   body.playCode #stageBar button { padding-inline:4px }
 }
 @media(max-width:389px) { body.playCode #stageBar button { padding-inline:2px; font-size:10px } }
+#stageBar #stTake[aria-pressed=true],body.playCode.stageBare #editor #stShow[data-record] { color:#ffb6ad; border-color:#af6963; background:#502a2b; opacity:1 }
+#stageBar #stTake:not([aria-pressed=true]) { color:#efa69e }
+@media(max-width:750px) {#stageBar #stTake span { display:none }}
+@media(max-width:424px) {#stageBar #stRows { display:none }}
 #stageBar #stB[aria-pressed=true] { color:#7fd6ff; background:#132e41; border-color:#345b76 }
 #stState { min-width:0; flex:1; text-align:center; color:#9dbbcc; font:11px var(--mono); white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
 body.playCode.stageBare #stageBar { display:none }
@@ -7732,6 +7744,7 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
       </div>
       <span id="stState"></span>
       <div class="stTools">
+       <button id="stTake" title="Prise de code et modulations · F8" aria-label="Prise de code" aria-pressed="false">● <span>Prise</span></button>
        <button id="stStart" title="Démarrer ou suspendre l’autopilote">Auto</button>
        <button id="stExit" title="Rétablir l’interface · F2">Menus</button>
        <button id="stFold" title="Code seul · F6" aria-label="Masquer les commandes">⌃</button>
@@ -7839,7 +7852,10 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
        <select id="mrPeriod" aria-label="Cycle en mesures" title="Période en mesures"><option value="0.5">½ mes.</option><option value="1">1 mes.</option><option value="2">2 mes.</option><option value="4" selected>4 mes.</option><option value="8">8 mes.</option><option value="16">16 mes.</option><option value="32">32 mes.</option></select>
        <label title="Profondeur de modulation"><input type="range" min="1" max="50" value="12" id="mrDepth" aria-label="Profondeur de l’oscillation"><output id="mrAmount">12 %</output></label>
       </div>
-      <button id="mrRelease" title="Relâcher la modulation du paramètre sélectionné">Rendre au code</button>
+      <select id="mrReturn" title="Durée du retour à la partition pendant la lecture" aria-label="Durée du retour au code">
+       <option value="0">Direct</option><option value="1">1 mes.</option><option value="2">2 mes.</option><option value="4" selected>4 mes.</option><option value="8">8 mes.</option>
+      </select>
+      <button id="mrRelease" title="Rendre ce seul paramètre au code · un second appui termine le retour">Rendre au code</button>
      </div>
     </section>
     <div id="lcPhraseBar">
@@ -7999,6 +8015,7 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
   <p id="takeAlert" role="status"></p>
   <div id="takeShelf" aria-label="Prises enregistrées"></div>
   <div id="takeDetail" hidden>
+   <p id="takeGestures" hidden></p>
    <p id="takeSamples" hidden>Des samples personnels étaient chargés. Recharge-les sur les mêmes voix pour retrouver les timbres.</p>
    <div class="takeRow"><input id="takeName" aria-label="Nom de la prise" maxlength="80"><button id="takeRename">Renommer</button></div>
    <div class="takeRow">
@@ -20857,6 +20874,7 @@ const codeTakes = (() => {
       last: v,
       c,
       origin: [live.origin, deckB.origin].map(e => e?.start),
+      moves: mark?.c === c ? mark.gestures?.moves : null,
       samples: kits.some(m => m.size > 0)
     };
   }
@@ -20893,7 +20911,7 @@ const codeTakes = (() => {
     const codes = [],
       dictionary = new Map(),
       bars = [];
-    let samples = false;
+    let samples = false, version = 1;
     const id = code => {
       if (!dictionary.has(code)) {
         dictionary.set(code, codes.length);
@@ -20903,10 +20921,20 @@ const codeTakes = (() => {
     };
     for (const frame of frames) {
       const r = (solo == null ? frame : isolate(frame, solo, title)).row;
-      bars.push([id(r[0]), r[1], id(r[2]), r[3], r[4], r[5].slice(), r[6], r[7]]);
+      const row = [id(r[0]), r[1], id(r[2]), r[3], r[4], r[5].slice(), r[6], r[7]];
+      if (frame.moves?.length) {
+        // Snapshot a partial bar before the scheduler can append more events.
+        const moves = frame.moves.filter(([side]) => solo == null || side === solo)
+          .map(([side,name,updates]) => [side,name,updates.slice()]);
+        if (moves.length) {
+          row.push(moves);
+          version = 2;
+        }
+      }
+      bars.push(row);
       samples ||= frame.samples;
     }
-    return { kind, version: 1, steps, codes, bars, samples };
+    return { kind, version, steps, codes, bars, samples };
   }
   const mixBounds = [
     [0, 1],
@@ -20922,10 +20950,44 @@ const codeTakes = (() => {
     const bounds = j < baseCount ? mixBounds[j] : stripBounds[k];
     return bounds && num(value, ...bounds);
   }
+  // Version 2 adds an optional per-bar list of [deck, voice, changes].
+  // Each change replaces that voice's overrides at a particular attack.
+  // A change with no parameters returns the voice to the unmodified score.
+  function inspectGestures(r, info) {
+    const lanes = r[8],
+      seen = new Set();
+    check(Array.isArray(lanes) && integer(lanes.length, 1, 48));
+    let count = 0;
+    for (const lane of lanes) {
+      check(Array.isArray(lane) && lane.length === 3);
+      const [side, name, changes] = lane;
+      check(integer(side, 0, 1) && typeof name === 'string' && info[r[2 * side]][2].has(name));
+      const id = side + '/' + name;
+      check(!seen.has(id) && Array.isArray(changes) && integer(changes.length, 1, 4096));
+      seen.add(id);
+      let last = -2;
+      for (const update of changes) {
+        check(Array.isArray(update) && integer(update.length, 1, NUM.length + 1) && integer(update[0], last + 1, 65535));
+        last = update[0];
+        const keys = new Set();
+        for (let i = 1; i < update.length; i++) {
+          const a = update[i];
+          check(Array.isArray(a) && [2, 4, 5].includes(a.length));
+          const [key, ratio, phase, bars, depth] = a;
+          check(typeof key === 'string' && modSurface.allowed(key) && !keys.has(key) && num(ratio, 0, 1));
+          keys.add(key);
+          if (a.length === 4) check([1, 2, 4, 8].includes(bars) && num(phase, -2, bars));
+          if (a.length === 5) check([0.5, 1, 2, 4, 8, 16, 32].includes(bars) && num(phase, -bars, bars) && num(depth, 0, 0.5));
+        }
+        count++;
+      }
+    }
+    return count;
+  }
   // Imported files are data. Validate IDs, dimensions, control ranges and all
   // DSL programs before touching the audio context. Yield between short batches.
   async function inspect(data) {
-    check(data?.kind === kind && data.version === 1 && data.steps === steps);
+    check(data?.kind === kind && [1,2].includes(data.version) && data.steps === steps);
     const { codes, bars } = data;
     check(
       Array.isArray(bars) &&
@@ -20941,15 +21003,15 @@ const codeTakes = (() => {
       check(typeof code === 'string' && code.length > 0 && code.length <= 32000);
       const P = compile(code);
       check(P.v.length <= 24 && num(P.bpm, 20, 400));
-      info.push([P.v.length, P.bpm]);
+      info.push([P.v.length, P.bpm, data.version === 2 ? new Set(P.v.map(v => v.name)) : null]);
       if (performance.now() > until) {
         await nap(0);
         until = performance.now() + 9;
       }
     }
-    let prev = null;
+    let prev = null, gestures = 0;
     for (const [index, r] of bars.entries()) {
-      check(Array.isArray(r) && r.length === 8);
+      check(Array.isArray(r) && (r.length === 8 || (data.version === 2 && r.length === 9)));
       for (const j of [0, 2]) check(integer(r[j], 0, codes.length - 1) && integer(r[j + 1], 0, 10000000));
       check(typeof r[6] === 'string' && r[6].length <= 80 && integer(r[7], 0, 1));
       check(Array.isArray(r[4]) && r[4].length === baseCount + (info[r[0]][0] + info[r[2]][0]) * strip.length);
@@ -20965,6 +21027,7 @@ const codeTakes = (() => {
           slot = change[j];
         }
       }
+      if (r.length === 9) gestures += inspectGestures(r,info);
       if (!prev || prev[6] !== r[6] || prev[7] !== r[7]) chapters.push([index, r[6], r[7]]);
       seconds += 240 / info[r[0]][1];
       prev = r;
@@ -20973,7 +21036,7 @@ const codeTakes = (() => {
         until = performance.now() + 9;
       }
     }
-    return { chapters, seconds, bars: bars.length, programs: codes.length, samples: !!data.samples };
+    return { chapters, seconds, bars: bars.length, programs: codes.length, samples: !!data.samples, gestures };
   }
   async function encode(data) {
     const raw = new Blob([JSON.stringify(data)], { type: 'application/json' });
@@ -21259,7 +21322,8 @@ const codeTakes = (() => {
       if (!locked) setVisual(orig.mode, orig.pal, false);
     } else {
       retractSetChanges();
-      say('Reprise manuelle · les phrases jouées restent sur A et B');
+      modSurface.resume(mark?.gestures);
+      say('Reprise manuelle · les phrases et les modulations en cours restent sur A et B');
     }
     ta.readOnly = tb.readOnly = false;
     pickup.clear();
@@ -21386,7 +21450,7 @@ const codeTakes = (() => {
         ' · ' +
         row.bars +
         ' mes. · ' +
-        size(row.blob.size);
+        size(row.blob.size) + (row.gestures ? ' · Modulation' : '');
       b.append(title, meta);
       b.setAttribute('aria-pressed', String(row.id === id));
       b.onclick = () => {
@@ -21400,6 +21464,9 @@ const codeTakes = (() => {
     if (currentRow) {
       $('takeName').value = currentRow.name;
       $('takeSamples').hidden = !currentRow.samples;
+      $('takeGestures').hidden = !currentRow.gestures;
+      $('takeGestures').textContent = currentRow.gestures ?
+        'Modulation enregistrée · ' + currentRow.gestures + ' états · conserve le .tripu v2 pour les rejouer. Le texte seul garde la partition.' : '';
       const menu = $('takeChapters');
       menu.replaceChildren(
         ...currentRow.chapters.map(
@@ -21427,6 +21494,11 @@ const codeTakes = (() => {
     $('takeRoll').textContent = rolling ? (n ? 'Finir le live' : 'Désarmer') : 'Enregistrer le live';
     $('takeRoll').disabled = !!(loading && !rolling);
     $('takeRoll').toggleAttribute('data-record', !!rolling);
+    const rec = $('stTake');
+    rec.disabled = !!player || !!(loading && !rolling) || !!showRun?.hybrid || crates.inUse();
+    pressed('stTake', !!rolling);
+    rec.title = (rolling ? 'Terminer la prise' : 'Prise de code et modulations') + ' · F8 · Maj + F8 pour les prises' + (rolling ? ' · ' + n + ' mes.' : '');
+    $('stShow').toggleAttribute('data-record', mode === 'record');
     $('takeTrack').textContent = one ? 'Finir le titre' : 'Garder ce titre';
     $('takeTrack').toggleAttribute('data-record', !!one);
     $('takeTrack').hidden = $('takeRoll').hidden = !!player;
@@ -21468,6 +21540,15 @@ const codeTakes = (() => {
     });
     $('takes').onclick = $('takeSession').onclick = $('takeAgent').onclick = open;
     $('takeRoll').onclick = roll;
+    $('stTake').oncontextmenu = e => {
+      e.preventDefault();
+      open();
+    };
+    $('stTake').onclick = () => {
+      if (!rolling && (crates.inUse() || showRun?.hybrid)) return say('Prise indisponible en mode disques.',true);
+      roll();
+      if (rolling) say('Prise de code et modulations · F8 pour terminer');
+    };
     $('takeTrack').onclick = keep;
     $('takeListen').onclick = replay;
     $('takeStop').onclick = () => {
@@ -21555,6 +21636,7 @@ const codeTakes = (() => {
     get playing() {
       return !!player;
     },
+    gestures: c => player ? (player.data.bars[player.from+c]?.[8] || []) : null,
     ended: c => player && c >= player.length
   };
 })();
@@ -21622,18 +21704,23 @@ function makeBar(c, t) {
     syncEcho(R, P.bpm, t);
   }
   if (changeB || !plan) setGains(dataB.P, changeB?.mix || deckB.mix, t, true, R.other);
-  marks.push({ t, c, dur, change, data, changeB, dataB });
+  const gestures = modSurface.beginBar(c, codeTakes.gestures(c));
+  marks.push({ t, c, dur, change, data, changeB, dataB, gestures });
   const notes = [];
   for (const [side, p] of [P, dataB.P].entries()) {
     const currentScore = side ? (changeB ? changeB.score : scores[1]) : change ? change.score : scores[0];
     if (currentScore) p.offset = currentScore.start;
     const barIndex = Math.max(0, c - (p.offset || 0));
     // Include both timelines so a CUE button can join mid-bar.
-    for (const V of p.v)
-      for (const e of cyc(V, p, barIndex, modSurface.play(side ? dataB : data, side, V))) notes.push({ V, e, t: t + e.b * dur, side, P: p, barIndex });
+    for (const V of p.v) {
+      const performed = modSurface.play(side ? dataB : data, side, V, gestures, -1, barIndex);
+      let ordinal = 0;
+      for (const e of cyc(V, p, barIndex, performed))
+        notes.push({ V, e, t: t + e.b * dur, side, P: p, barIndex, ordinal: ordinal++ });
+    }
   }
   notes.sort((a, b) => a.t - b.t);
-  plan = { c, t, dur, data, dataB, notes, i: 0 };
+  plan = { c, t, dur, data, dataB, notes, i: 0, gestures };
   nextBar = c + 1;
   nextTime = t + dur;
 }
@@ -21697,6 +21784,7 @@ function schedule() {
   if (!plan && nextTime < now) nextTime = now + 0.02;
   advance(now - (R.x.outputLatency || 0));
   clockSet();
+  modSurface.expire();
   codeTakes.tick();
   if (!playing) return;
   const horizon = now + (document.hidden ? 1.25 : isDirecting() ? 0.21 : 0.135);
@@ -21709,13 +21797,13 @@ function schedule() {
   for (;;) {
     if (plan) {
       while (plan.i < plan.notes.length && plan.notes[plan.i].t < horizon) {
-        const { V, e, t, side, P, barIndex } = plan.notes[plan.i++];
+        const { V, e, t, side, P, barIndex, ordinal } = plan.notes[plan.i++];
         if (t < now - 0.022) continue;
         try {
           if (crates.muted(side)) continue;
           if (side && !codeTakes.playing && !plan.dataB.arm && !consoleMix[1].on && !consoleMix[1].cue && !cueTrack[1]) continue;
           const unit = side ? R.other : R;
-          const performed = modSurface.play(side ? plan.dataB : plan.data, side, V);
+          const performed = modSurface.play(side ? plan.dataB : plan.data, side, V, plan.gestures, ordinal, barIndex, e.b);
           const sources = hit(unit, P, performed, e, Math.max(now + 0.002, t), plan.dur, barIndex + e.b, bus(V, unit));
           if (sources) events.push({ t, V, e, side, agentSources: isDirecting() || codeTakes.playing ? sources : null });
         } catch (err) {
@@ -21846,6 +21934,7 @@ function stop(panic = false) {
     }
     onDeck(i).P.offset = 0;
   }
+  modSurface.expire(true);
   atBeat = curBar = 0;
   lastMusicBeat = null;
   if (recorder) stopRecord();
@@ -37328,7 +37417,7 @@ function retractSetChanges() {
   if (!playing || !R) return;
   const now = R.x.currentTime;
   advance(now);
-  const index = marks.findIndex(m => m.change?.take || m.change?.agentEntry || m.changeB?.agentEntry);
+  const index = marks.findIndex(m => m.gestures?.replay || m.change?.take || m.change?.agentEntry || m.changeB?.agentEntry);
   if (index < 0) return;
   const boundary = marks[index];
   marks.splice(index);
@@ -46871,14 +46960,134 @@ const modSurface = (() => {
     if (create && !map.has(id)) map.set(id, new Map());
     return map.get(id);
   }
-  // The original voice remains the key of listening.settle() and of the code display.
-  function play(d, side, v) {
-    if (codeTakes.playing) return v;
-    const fields = group(scope(d), side, v.name);
-    if (!fields?.size) return v;
+  // One clock for both decks. A return always approaches the current score
+  // (including a new phrase), even if its local pattern phase has changed.
+  const clock = () => (playing ? Math.max(0, atBeat / 4) : 0);
+  const pendingReturns = new Map(),
+    versions = new WeakMap();
+  function touch(fields) {
+    versions.set(fields, (versions.get(fields) || 0) + 1);
+  }
+  function expire(all = false) {
+    if (!pendingReturns.size) return;
+    const now = clock();
+    for (const [state, { fields, key }] of pendingReturns) {
+      if (!all && now < state.start + state.fade) continue;
+      pendingReturns.delete(state);
+      if (fields.get(key) === state) {
+        fields.delete(key);
+        touch(fields);
+      }
+    }
+  }
+  function baseline(v, key, pos) {
+    return v.p[key]?.(pos) ?? (v.kind === 'acid' ? acid[key] : undefined) ?? base[key] ?? LIM[key][0];
+  }
+  // Curves are pure data, anchored to the start of the recorded bar. The same
+  // evaluator serves hardware, the visible knob, scheduled notes and replays.
+  function point(t, h, v, pos, now) {
+    const elapsed = now - h.start;
+    if (h.fade) {
+      const goal = baseline(v, t.key, pos);
+      if (elapsed >= h.fade) return goal;
+      const f = clamp(elapsed / h.fade, 0, 1);
+      return from(t, h.r + (ratio(t, goal) - h.r) * f * f * (3 - 2 * f));
+    }
+    const delta = h.swing ? h.depth * Math.sin((2 * Math.PI * elapsed) / h.period) : 0;
+    return from(t, clamp(h.r + delta, 0, 1));
+  }
+  function curve(key, h, c) {
+    if (h.fade) return [key, h.r, c - h.start, h.fade];
+    if (h.swing) return [key, h.r, (c - h.start) % h.period, h.period, h.depth];
+    return [key, h.r];
+  }
+  function instrument(v, updates, local) {
+    if (updates.length === 1) return v;
     const p = { ...v.p };
-    for (const [key, override] of fields) p[key] = override.read;
+    for (let i = 1; i < updates.length; i++) {
+      const [key, r, phase = 0, length, depth] = updates[i];
+      const t = { key, lim: LIM[key] };
+      const h = { r, start: -phase, swing: depth != null, depth, period: length, fade: depth == null ? length : 0 };
+      p[key] = (pos = local) => point(t, h, v, pos, pos - local);
+    }
     return { ...v, p };
+  }
+  // Capture only changes that reached the scheduler. -1 is the voice's timing
+  // pass. 0 and up are its attacks, independent of notes on the other deck.
+  function beginBar(c, recording) {
+    const lanes = new Map();
+    if (recording)
+      for (const [side, name, changes] of recording)
+        lanes.set(side + '/' + name, { side, name, changes, cursor: 0, timeline: [] });
+    return { c, lanes, replay: !!recording, moves: [] };
+  }
+  // Keep the state *heard* at M. The scheduler may already have queued
+  // a later gesture which must not acquire a knob during the handover.
+  function resume(bar) {
+    if (!bar?.replay) return;
+    cancelMidi();
+    const now = clock();
+    for (const { side, name, timeline } of bar.lanes.values()) {
+      const last = timeline.findLast(x => x.when <= now + 1e-6);
+      if (!last || last.update.length === 1) continue;
+      const d = onDeck(side);
+      if (!d.P.v.some(v => v.name === name)) continue;
+      const fields = group(scope(d), side, name, true);
+      for (const [key, r, phase = 0, length, depth] of last.update.slice(1)) {
+        const h = {
+          r,
+          start: bar.c - phase,
+          swing: depth != null,
+          depth: depth ?? 0.12,
+          period: depth == null ? 4 : length,
+          fade: depth == null ? (length ?? 0) : 0
+        };
+        if (h.fade && h.start + h.fade <= now) continue;
+        fields.set(key, h);
+        if (h.fade) pendingReturns.set(h, { fields, key });
+      }
+      touch(fields);
+    }
+    bar.replay = false;
+    bar.lanes.clear();
+    if (context && onDeck(context.side).P.v.some(v => v.name === context.name)) focusVoice(context.side, context.name);
+  }
+  function play(d, side, v, bar, order = -1, local = 0, beat = 0) {
+    if (codeTakes.playing && !bar?.replay) return v;
+    const id = side + '/' + v.name;
+    const lane = bar?.lanes.get(id);
+    if (bar?.replay) {
+      if (!lane) return v;
+      while (lane.cursor < lane.changes.length && lane.changes[lane.cursor][0] <= order) {
+        const update = lane.changes[lane.cursor++];
+        lane.voice = instrument(v, update, local);
+        lane.timeline.push({ when: bar.c + beat, update });
+      }
+      return lane.voice || v;
+    }
+    const fields = group(scope(d), side, v.name);
+    if (!fields?.size && !lane) return v;
+    const rev = versions.get(fields);
+    if (lane && lane.rev === rev) return lane.voice;
+    const update = [order];
+    for (const [key, h] of fields || []) {
+      const c = bar?.c ?? d.P.offset ?? 0;
+      if (h.fade && c >= h.start + h.fade) continue;
+      update.push(curve(key, h, c));
+    }
+    if (!lane && update.length === 1) return v;
+    const voice = instrument(v, update, local);
+    if (bar) {
+      const dest = lane || { changes: [] };
+      if (!lane) {
+        bar.lanes.set(id, dest);
+        bar.moves.push([side, v.name, dest.changes]);
+      }
+      dest.changes.push(update);
+      dest.voice = voice;
+      dest.rev = rev;
+    }
+    return voice;
   }
   const stageOn = () => document.body.classList.contains('playCode');
   let previous, lastLine, quickTarget;
@@ -47200,7 +47409,7 @@ const modSurface = (() => {
           }
           return;
         }
-        if (!['F2', 'F3', 'F4', 'F6', 'F7'].includes(e.key) || (e.key === 'F6' && !stageOn())) return;
+        if (!['F2', 'F3', 'F4', 'F6', 'F7', 'F8'].includes(e.key) || (e.key === 'F6' && !stageOn())) return;
         e.preventDefault();
         e.stopImmediatePropagation();
         if (e.key === 'F2') stage(!stageOn());
@@ -47214,6 +47423,7 @@ const modSurface = (() => {
         if (e.key === 'F4') view($('duoPanes').hasAttribute('data-solo') ? null : editorSide);
         if (e.key === 'F6') $('stFold').click();
         if (e.key === 'F7') toggleGlobals();
+        if (e.key === 'F8') e.shiftKey ? codeTakes.open() : $('stTake').click();
       },
       true
     );
@@ -47313,9 +47523,13 @@ const modSurface = (() => {
     const v = source(t);
     if (!v) return NaN;
     if (t.bus) return mixOf(t.side)[t.name]?.[t.key] ?? freshMix()[t.key];
-    return v.p[t.key]?.(position(t.side)) ?? (v.kind === 'acid' ? acid[t.key] : undefined) ?? base[t.key] ?? t.lim[0];
+    return baseline(v, t.key, position(t.side));
   }
-  const val = t => held(t)?.read(position(t.side)) ?? original(t);
+  function val(t) {
+    const v = source(t),
+      h = held(t);
+    return h && v ? point(t, h, v, position(t.side), clock()) : original(t);
+  }
   const ratio = (t, v) => (t.key === 'hp' ? clamp(Math.log(v / 20) / Math.log(200), 0, 1) : ratioOf(v, t));
   const from = (t, r) => {
     const value = t.key === 'hp' ? 20 * 200 ** r : valueOf(r, t);
@@ -47346,19 +47560,34 @@ const modSurface = (() => {
     const fields = group(t.owner, t.side, t.name, true);
     let state = fields.get(t.key);
     if (!state) {
-      state = { r, depth: 0.12, period: 4, swing: false, start: 0 };
-      state.read = pos =>
-        from(
-          t,
-          clamp(state.r + (state.swing ? state.depth * Math.sin((2 * Math.PI * (pos - state.start)) / state.period) : 0), 0, 1)
-        );
+      state = { r, depth: 0.12, period: 4, swing: false, start: 0, fade: 0 };
       fields.set(t.key, state);
     }
+    pendingReturns.delete(state);
+    state.fade = 0;
     state.r = r;
+    touch(fields);
   }
   function release(t) {
+    if (!source(t) || codeTakes.playing) return;
     if (t.bus) change(t, ratio(t, freshMix()[t.key]));
-    else group(t.owner, t.side, t.name)?.delete(t.key);
+    else {
+      const fields = group(t.owner, t.side, t.name),
+        h = fields?.get(t.key);
+      if (!h) return;
+      const bars = playing && mark ? Number($('mrReturn').value) : 0;
+      if (bars && !h.fade) {
+        h.r = ratio(t, val(t));
+        h.swing = false;
+        h.start = clock();
+        h.fade = bars;
+        pendingReturns.set(h, { fields, key: t.key });
+      } else {
+        pendingReturns.delete(h);
+        fields.delete(t.key);
+      }
+      touch(fields);
+    }
     resetPickup(t);
     tipUntil = 0;
     sync();
@@ -47518,7 +47747,8 @@ const modSurface = (() => {
         live = v && !v.mute && !codeTakes.playing;
       const h = held(t),
         starred = favorites.has(t.id);
-      const flag = !live ? '—' : h?.swing ? '∿' : h ? 'DJ' : deviceFor(t) ? 'CC' : '';
+      const flag = !live ? '—' : h?.fade ? '↘' : h?.swing ? '∿' : h ? 'DJ' : deviceFor(t) ? 'CC' : '';
+      box.toggleAttribute('data-returning', !!(live && h?.fade));
       if (mark.textContent !== flag) mark.textContent = flag;
       if (fav.textContent !== (starred ? '★' : '☆')) {
         fav.textContent = starred ? '★' : '☆';
@@ -47536,7 +47766,9 @@ const modSurface = (() => {
     const available = !!v && !v.mute && !codeTakes.playing;
     $('mrMotion').hidden = !t || t.bus;
     $('mrRelease').disabled = !available || (!t.bus && !h);
-    $('mrRelease').textContent = t?.bus ? 'Réinitialiser' : 'Rendre au code';
+    $('mrReturn').hidden = !t || t.bus;
+    $('mrReturn').disabled = !available;
+    $('mrRelease').textContent = t?.bus ? 'Réinitialiser' : h?.fade ? 'Finir le retour' : 'Rendre au code';
     $('mrMidi').disabled = !available;
     $('mrUnlink').hidden = !link;
     $('mrLfo').disabled = !available;
@@ -47564,7 +47796,11 @@ const modSurface = (() => {
           '   ·   ' +
           (t.bus ? 'Direct' : timed.has(t.key) ? 'Prochaine mesure' : 'Prochaine note') +
           (link ? '   ·   CC ' + link.cc : '') +
-          (h ? '   ·   DJ' : '') +
+          (h?.fade
+            ? '   ·   Retour ' + Math.min(100, Math.round((100 * (clock() - h.start)) / h.fade)) + ' %'
+            : h
+              ? '   ·   DJ'
+              : '') +
           '   ·   ' +
           display(t.key, t.lim[0]) +
           ' – ' +
@@ -47606,13 +47842,14 @@ const modSurface = (() => {
   function oscillate(start) {
     const t = active;
     if (!t || t.bus || !source(t)) return;
-    if (!held(t)) change(t, ratio(t, original(t)));
+    if (!held(t) || held(t).fade) change(t, ratio(t, val(t)));
     const h = held(t);
     if (!h) return;
     h.period = +$('mrPeriod').value;
     h.depth = +$('mrDepth').value / 100;
-    if (start || !h.swing) h.start = position(t.side);
+    if (start || !h.swing) h.start = clock();
     h.swing = start ? !h.swing : true;
+    touch(group(t.owner, t.side, t.name));
     sync();
   }
 
@@ -47631,6 +47868,7 @@ const modSurface = (() => {
     soundPrev: 'Timbre précédent',
     soundNext: 'Timbre suivant',
     release: 'Rendre le réglage',
+    take: 'Prise de code',
     clear: 'Oublier une commande'
   };
   function focusVoice(side, name) {
@@ -47673,6 +47911,7 @@ const modSurface = (() => {
     if (short === 'voice') return focusVoice(pad.side, pad.name);
     if (short === 'stage') return stage(!stageOn());
     if (short === 'globals') return toggleGlobals();
+    if (short === 'take') return $('stTake').click();
     if (short === 'fold') {
       if (!stageOn()) stage(true);
       $('stFold').click();
@@ -47969,7 +48208,11 @@ const modSurface = (() => {
     init,
     open,
     prime,
+    beginBar,
+    resume,
     play,
+    expire,
+    allowed,
     midi,
     cancelMidi,
     tick,
