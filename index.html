@@ -6943,6 +6943,8 @@ body.playCode.stageBare #editor #writeAlerts {position:absolute;top:5px;right:56
 #lcDesk #duetDesk #duetStatus0,#lcDesk #duetDesk #duetStatus1 {margin:0 0 5px;font-size:12px;color:#9fbdc9}
 #lcDesk #duetDesk [id^=duetHands] {font:12px/1.5 var(--mono);color:#bdf79d;margin:4px 0}
 #lcDesk #duetDesk p:empty {display:none}
+#lcDesk #duetDesk .mixState {font:12px/1.5 var(--mono);color:#a6dcea;overflow-wrap:anywhere}
+#mrTeam {max-width:110px}
 #lcDesk #duetDesk .lcForm:nth-of-type(1) label {color:#c9f58d}
 #lcDesk #duetDesk .lcForm:nth-of-type(2) label {color:#96d6ff}
 #lcDesk #pilotState { padding: 10px 12px; border: 1px solid #355256; background:#102124; border-radius: 9px; }
@@ -7887,6 +7889,7 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
       <div class="mrRow" role="group" aria-label="Commandes de modulation">
        <button id="mrTone" aria-pressed="true">Instrument</button>
        <button id="mrBus" aria-pressed="false">Tranche</button>
+       <select id="mrTeam" hidden aria-label="Groupe de cette voix" title="Groupe de cette voix pour le titre"></select>
        <button id="mrStars" aria-pressed="false" title="Réunir des réglages de A et B">★ <span>Favoris</span> <b id="mrCount">0</b></button>
       </div>
       <div class="mrRow mrEnd">
@@ -8440,15 +8443,21 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
     <div class="lcForm"><label>Platine A<select id="duetMode0"><option value="observe">Observer</option><option value="suggest">Proposer</option><option value="direct">Diriger</option></select></label>
      <button id="duetTry0" title="Tester sans appeler de modèle">Idée locale</button>
      <label class="loopHands" title="En mode Diriger, joue entre les réponses du modèle"><input id="duetLoop0" type="checkbox" disabled>Jeu continu</label>
+     <label class="loopHands"><input id="mixGrant0" type="checkbox" disabled>Bus + EQ</label>
      <button id="duetMotion0" title="Essayer plusieurs courbes sur deux mesures">Mouvement local</button>
      <button id="duetYes0" class="go" hidden>Jouer</button><button id="duetNo0" hidden>Écarter</button></div>
     <p role="status" id="duetStatus0"></p><p id="duetHands0"></p>
+     <p id="mixState0" class="mixState"></p><button id="mixBack0" hidden>Rendre EQ et effets à l’agent</button>
     <div class="lcForm"><label>Platine B<select id="duetMode1"><option value="observe">Observer</option><option value="suggest">Proposer</option><option value="direct">Diriger</option></select></label>
      <button id="duetTry1" title="Tester sans appeler de modèle">Idée locale</button>
      <label class="loopHands" title="En mode Diriger, joue entre les réponses du modèle"><input id="duetLoop1" type="checkbox" disabled>Jeu continu</label>
+     <label class="loopHands"><input id="mixGrant1" type="checkbox" disabled>Bus + EQ</label>
      <button id="duetMotion1" title="Essayer plusieurs courbes sur deux mesures">Mouvement local</button>
      <button id="duetYes1" class="go" hidden>Jouer</button><button id="duetNo1" hidden>Écarter</button></div>
     <p role="status" id="duetStatus1"></p><p id="duetHands1"></p>
+     <p id="mixState1" class="mixState"></p><button id="mixBack1" hidden>Rendre EQ et effets à l’agent</button>
+    <div class="lcForm"><label>Effets globaux<select id="fxGrant"><option value="">DJ seul</option><option value="A" disabled>Agent A</option><option value="B" disabled>Agent B</option></select></label></div>
+    <p>Bus + EQ autorise les tranches, leurs groupes et la platine. Un seul agent peut jouer les effets globaux. Le casque, le volume de sortie et le crossfader restent au DJ.</p>
     <p>En mode Proposer ou Diriger, le modèle connecté reçoit aussi les paramètres tenus, les gestes disponibles et le nombre d’attaques récentes par voix. Les exemples locaux utilisent le studio seul. Les droits se réinitialisent à l’arrêt.</p>
    </details>
    <details id="pilotHelp"><summary>Jeu à deux et confidentialité</summary>
@@ -15259,7 +15268,9 @@ const HEAT = Float32Array.from({ length: 2049 }, (_, i) => {
   return (Math.tanh(a * (x + b)) - Math.tanh(a * b)) / (a * (1 - Math.tanh(a * b) ** 2));
 });
 // Deux platines sur une horloge audio commune. Le casque ne passe jamais dans le master.
+let mixMotion;
 const trackLimits ={ pan: [-1, 1], hp: [20, 4000], echo: [0, 1], space: [0, 1] };
+const busDefForMix = () => ({ db: [-60,6], ...trackLimits });
 const deckLimits = { level: [0, 1], trim: [-12, 6], low: [-30, 6], mid: [-30, 6], high: [-30, 6], filter: [-1, 1] };
 const masterLimits = {
   bass: [-8, 6],
@@ -15279,6 +15290,9 @@ let consoleMix = [newDeck(true), newDeck(false)],
   cueTrack = [null, null],
   phones = 0.35,
   blend = 0;
+const mixDeck = side => mixMotion?.deck(side) ?? consoleMix[side];
+const mixStrip = (side,name,row) => mixMotion?.strip(side,name,row) ?? row;
+const mixMaster = () => mixMotion?.master() ?? sound;
 const dbAmp = d => 10 ** (d / 20);
 function gainNode(x, value = 1) {
   const g = x.createGain();
@@ -15720,7 +15734,7 @@ function tankGain(value) {
 function syncTank(unit, t) {
   const tank = unit.tank,
     tempo = unit.bpm ?? 120;
-  const base = ((unit.reference ?? sound).time * 60) / tempo;
+  const base = ((unit.reference ?? mixMaster()).time * 60) / tempo;
   for (const [i, node] of tank.heads.entries()) {
     const seconds = clamp(base * (i ? 5 / 3 : 1), 0.035, 3.9);
     if (!tank.ready) node.delayTime.value = seconds;
@@ -15753,7 +15767,7 @@ function dubTank(unit) {
       .connect(tone(x, 'lowpass', i ? 2980 : 4300, -4))
       .connect(drive);
     filtered.connect(pan).connect(out);
-    const fb = gainNode(x, tankGain((unit.reference ?? sound).feedback));
+    const fb = gainNode(x, tankGain((unit.reference ?? mixMaster()).feedback));
     filtered.connect(fb).connect(heads[1 - i]);
     returnGains.push(fb);
   }
@@ -15771,7 +15785,7 @@ function syncEcho(r, bpm, t) {
   }
   for (const u of [r, r.other])
     for (const d of u.taps) {
-      const time = Math.min(1.99, ((r.reference ?? sound).time * 60) / bpm);
+      const time = Math.min(1.99, ((r.reference ?? mixMaster()).time * 60) / bpm);
       if (!r.delaySet) d.delayTime.setValueAtTime(time, t);
       else d.delayTime.setTargetAtTime(time, t, 0.045);
     }
@@ -15780,7 +15794,7 @@ function syncEcho(r, bpm, t) {
 function applySound(r = R, init = false, transition = false) {
   if (!r) return;
   const t = r.x.currentTime,
-    master = r.reference ?? sound,
+    master = r.reference ?? mixMaster(),
     fadePosition = r.reference ? 0 : cross;
   const set = (p, v) => {
     if (init) p.value = v;
@@ -15794,7 +15808,7 @@ function applySound(r = R, init = false, transition = false) {
     set(r.mixLevel.gain, Math.sin((blend * Math.PI) / 2));
   }
   [r, r.other].forEach((u, i) => {
-    const d = r.reference ? newDeck(!i) : consoleMix[i];
+    const d = r.reference ? newDeck(!i) : mixDeck(i);
     set(u.fader.gain, d.on ? d.level ** 2 * Math.sin(((i ? fadePosition : 1 - fadePosition) * Math.PI) / 2) : 0);
     if (!transition) {
       set(u.pfl.gain, d.cue && (r.reference || !showRun?.hybrid || !hybrid.waitingRecord(i)) ? 1 : 0);
@@ -16187,7 +16201,7 @@ function duckSynth(R, P, t, track, g0) {
     const r = R.syn.gain;
     if (r.cancelAndHoldAtTime) r.cancelAndHoldAtTime(t);
     else r.cancelScheduledValues(t);
-    const floor = 1 - Math.min(0.95, P.duck * (R.reference ?? sound).duck * Math.min(g0, 1));
+    const floor = 1 - Math.min(0.95, P.duck * (R.reference ?? mixMaster()).duck * Math.min(g0, 1));
     r.setTargetAtTime(floor, t, 0.002);
     r.setTargetAtTime(1, t + 0.039, Math.min(0.069, bar * 0.033));
     for (const b of R.tracks.values()) {
@@ -19749,6 +19763,7 @@ const duo = (() => {
     active,
     kept,
     writingBusy:i=>!!pending[i],
+    stripHeld:(i,name,key)=>Object.hasOwn(states.get(validEntry(i))?.strips.get(name)??{},key),
     relayHands(e) {
       const s=states.get(e);
       return s ? new Set([...s.pins.keys(),...s.cuts.keys(),...s.strips.keys()]) : new Set();
@@ -20984,8 +20999,9 @@ function setGains(P, M, t, scheduled = false, unit = R) {
   for (const V of P.v) {
     keys.add(V.name);
     const b = bus(V, unit),
-      a = M[V.name] || freshMix();
-    b.audible = audible(V.name, P, M) && !V.mute && !duo.silenced(P, V.name) && a.db > -60;
+      raw = M[V.name] || freshMix(),
+      a = R && (unit===R||unit===R.other) && P===onDeck(side).P ? mixStrip(side,V.name,raw) : raw;
+    b.audible = audible(V.name, P, M) && !V.mute && !duo.silenced(P, V.name) && raw.db > -60 && a.db > -60;
     const v = b.audible ? dbAmp(a.db) : 0;
     if (b.fx || liveGestures.sends(V.kind, V.p).length) liveGestures.strip(unit,b,V,P.bpm,v,t,scheduled);
     for (const [p, value] of [
@@ -21016,8 +21032,8 @@ function setGains(P, M, t, scheduled = false, unit = R) {
       }
     }
 }
-function applyMix() {
-  if (playing) {
+function refreshMixGains() {
+  if (playing && R) {
     const now = R.x.currentTime;
     setGains(live.P, mix, now);
     setGains(deckB.P, deckB.mix, now, false, R.other);
@@ -21027,6 +21043,9 @@ function applyMix() {
         if (m.changeB) setGains(m.dataB.P, m.dataB.mix || deckB.mix, m.t, true, R.other);
       }
   }
+}
+function applyMix() {
+  refreshMixGains();
   saveSoon();
 }
 function commitB(data) {
@@ -21110,15 +21129,16 @@ const codeTakes = (() => {
   function vector() {
     const v = [q(cross)];
     for (const i of [0, 1]) {
-      const f = consoleMix[i];
+      const f = mixDeck(i);
       for (const k of channels) v.push(q(f[k]));
     }
-    for (const k of masters) v.push(q(sound[k]));
+    const effective=mixMaster();
+    for (const k of masters) v.push(q(effective[k]));
     for (const i of [0, 1]) {
       const D = onDeck(i),
         M = i ? deckB.mix : mix;
       for (const voice of D.P.v) {
-        const fields = M[voice.name] || empty;
+        const fields = mixStrip(i,voice.name,M[voice.name] || empty);
         for (const k of strip)
           v.push(
             k === 'mute' ? bit(fields.mute || voice.mute || duo.silenced(D.P, voice.name)) : q(fields[k] ?? empty[k])
@@ -22071,6 +22091,7 @@ function schedule() {
   advance(now - (R.x.outputLatency || 0));
   clockSet();
   modSurface.expire();
+  mixMotion.tick();
   codeTakes.tick();
   if (!playing) return;
   const horizon = now + (document.hidden ? 1.25 : isDirecting() ? 0.21 : 0.135);
@@ -23213,6 +23234,7 @@ function channel(i, field, value) {
     s = (mix[key] ??= freshMix());
   if (V.mute && field !== 'db') return say('Réactive ' + key + ' dans le code avec Ctrl+M.');
   s[field] = field === 'mute' || field === 'solo' ? !s[field] : Math.round(value * 100) / 100;
+  mixMotion.touch(0,'strip',key,field);
   duo.strip(0, key, field, s[field]);
   applyMix();
   refreshStudio();
@@ -25951,7 +25973,7 @@ function soundEdit() {
   refreshStudio();
 }
 function setDeck(i, k, value) {
-  if (k !== 'cue') { crates.interrupt(); takeControl(); }
+  if (k !== 'cue' && !mixMotion.touch(i,'deck','deck',k)) { crates.interrupt(); takeControl(); }
   if (i && k === 'on' && queuedB) queuedB.arm = false;
   const d = consoleMix[i],
     range = deckLimits[k];
@@ -25965,6 +25987,7 @@ function deckStrip(i, j, field, value) {
   if (!v || v.mute) return;
   const m = (deckB.mix[v.name] ??= freshMix());
   m[field] = value == null ? !m[field] : Math.round(value * 100) / 100;
+  mixMotion.touch(1,'strip',v.name,field);
   duo.strip(1, v.name, field, m[field]);
   applyMix();
   refreshStudio();
@@ -26015,6 +26038,7 @@ for (const k of ['phones', 'blend'])
 for (const [k, n] of Object.entries(masterFields)) {
   const [lo, hi] = masterLimits[k];
   midiAction('master' + k, 'Master · ' + n, true, v => {
+    mixMotion.touch(0,'master','master',k);
     sound[k] = lo + v * (hi - lo);
     soundEdit();
   });
@@ -26133,8 +26157,7 @@ function flxMessage(status, key, n) {
   if (!k) return;
   const position = k !== 'level' && (n === 63 || n === 64) ? 0.5 : v;
   if (flxControl(side, k, position)) return;
-  pick(names[side] + ' · ' + deckFields[k], position, norm(k, consoleMix[side][k]), p => {
-    takeControl('FLX4 · ' + names[side] + ' · ' + deckFields[k]);
+  pick(names[side] + ' · ' + deckFields[k], position, norm(k, mixDeck(side)[k]), p => {
     setDeck(side, k, turn(k, p));
   });
 }
@@ -26253,7 +26276,7 @@ function selectFlx(i, j = -1) {
 function flxControl(side, k, v) {
   const j = onDeck(side).P.v.findIndex(x => x.name === flxStrip[side]);
   if (j < 0 || k === 'level') return false;
-  const m = { ...freshMix(), ...(side ? deckB.mix : mix)[flxStrip[side]] };
+  const m = mixStrip(side,flxStrip[side],{ ...freshMix(), ...(side ? deckB.mix : mix)[flxStrip[side]] });
   const key = { trim: 'db', low: 'space', mid: 'pan', high: 'echo', filter: 'hp' }[k];
   const normalized =
     key === 'db'
@@ -38559,7 +38582,7 @@ function refreshFade() {
   syncCross();
   for (const fn of knobList) fn();
   for (const i of [0, 1]) {
-    const d = consoleMix[i];
+    const d = mixDeck(i);
     controls[i].level.set(d.level, db(40 * Math.log10(d.level)));
   }
   if ($('studioDlg').open) {
@@ -38601,10 +38624,11 @@ function clockSet() {
   for (const i of [0, 1]) {
     const d = consoleMix[i];
     if (d.low !== frame.low[i] || d.filter !== frame.filter[i]) change = true;
-    d.low = frame.low[i];
-    d.filter = frame.filter[i];
+    if(!mixMotion.held(i,'low'))d.low = frame.low[i];
+    if(!mixMotion.held(i,'filter'))d.filter = frame.filter[i];
     if (run.hybrid) {
       for (const k of ['mid', 'high']) {
+        if(mixMotion.held(i,k))continue;
         const value = frame[k]?.[i] ?? 0;
         if (d[k] !== value) change = true;
         d[k] = value;
@@ -39506,7 +39530,7 @@ function buildDeck(i) {
       k,
       deckFields[k],
       deckLimits[k],
-      () => consoleMix[i][k],
+      () => mixDeck(i)[k],
       v => setDeck(i, k, v),
       newDeck(true)[k]
     );
@@ -39596,7 +39620,7 @@ function refreshLanes(i, rebuild) {
 function currentStrip() {
   const v = onDeck(stripSide)?.P.v[stripIndex];
   if (!v) return freshMix();
-  return (stripSide ? deckB.mix : mix)[v.name] || freshMix();
+  return mixStrip(stripSide,v.name,(stripSide ? deckB.mix : mix)[v.name] || freshMix());
 }
 function updateStrip(rebuild) {
   const p = onDeck(stripSide);
@@ -40012,8 +40036,9 @@ function initStudio() {
       k,
       label,
       masterLimits[k],
-      () => sound[k],
+      () => mixMaster()[k],
       v => {
+        mixMotion.touch(0,'master','master',k);
         sound[k] = v;
         soundEdit();
       },
@@ -40021,6 +40046,7 @@ function initStudio() {
     );
   $('syncDelay').onchange = () => {
     $('division').value = $('syncDelay').value;
+    mixMotion.touch(0,'master','master','time');
     sound.time = +$('syncDelay').value;
     if (playing) syncEcho(R, live.P.bpm, R.x.currentTime);
     saveSoon();
@@ -40028,6 +40054,7 @@ function initStudio() {
   for (const id of ['masterProfile', 'busProfile']) $(id).onchange = e => selectMaster(e.target.value);
   syncMasterProfile();
   $('flatMaster').onclick = () => {
+    mixMotion.resetMaster();
     selectMaster('live');
     sound = newMaster();
     if (playing) syncEcho(R, live.P.bpm, R.x.currentTime);
@@ -41098,7 +41125,7 @@ function makeConsoleDeck(side) {
       l,
       h,
       reset,
-      () => consoleMix[side][k],
+      () => mixDeck(side)[k],
       v => setDeck(side, k, v),
       v => (k === 'filter' ? unitValue(k, v) : db(v)),
       k === 'filter' ? 0.01 : 0.1
@@ -41173,7 +41200,7 @@ function makeStrip(i, j, v) {
   const find = s => el.querySelector(s),
     channelName = names[i] + ' ' + v.name;
   find('.stripTitle').onclick = () => chooseChannel(i, j);
-  const mixer = () => mixOf(i)[v.name] || freshMix();
+  const mixer = () => mixStrip(i,v.name,mixOf(i)[v.name] || freshMix());
   const fader = makeFader(
     find('.railArea'),
     'Gain ' + channelName,
@@ -41357,7 +41384,7 @@ function makeBusTools() {
         def,
         () => {
           const v = onDeck(inspectDeck)?.P.v[inspectIndex];
-          return mixOf(inspectDeck)[v?.name]?.[k] ?? def;
+          return mixStrip(inspectDeck,v?.name,mixOf(inspectDeck)[v?.name]||freshMix())[k] ?? def;
         },
         v => deckStrip(inspectDeck, inspectIndex, k, v),
         v => unitValue(k, v),
@@ -41372,9 +41399,10 @@ function makeBusTools() {
         masterFields[k],
         ...masterLimits[k],
         newMaster()[k],
-        () => sound[k],
+        () => mixMaster()[k],
         v => {
-          sound[k] = v;
+          mixMotion.touch(0,'master','master',k);
+        sound[k] = v;
           soundEdit();
         },
         v => unitValue(k, v)
@@ -48193,13 +48221,17 @@ const modSurface = (() => {
   }
   // Curves are pure data, anchored to the start of the recorded bar. The same
   // evaluator serves hardware, the visible knob, scheduled notes and replays.
+  function sampleCurve(points,phase) {
+    const x=clamp(phase,0,1)*(points.length-1);
+    const i=Math.min(Math.floor(x),points.length-2), u=x-i;
+    return points[i]+(points[i+1]-points[i])*u*u*(3-2*u);
+  }
   function point(t, h, v, pos, now) {
     const elapsed = now - h.start;
     if (h.path) {
       const written=baseline(v,t.key,pos);
       if (elapsed<0 || elapsed>=h.fade) return written;
-      const x=(h.path.length-1)*elapsed/h.fade, i=Math.floor(x), u=x-i;
-      const offset=h.path[i]+(h.path[i+1]-h.path[i])*u*u*(3-2*u);
+      const offset=sampleCurve(h.path,elapsed/h.fade);
       return from(t,clamp(ratio(t,written)+offset,0,1));
     }
     if (h.fade) {
@@ -48434,7 +48466,7 @@ const modSurface = (() => {
         from: q.before,
         to: q.to,
         duration: q.duration ?? 4,
-        ...(q.tracks ? {paths:q.tracks.map(t=>[t.name,t.key,...t.path])} : {}),
+        ...(q.tracks ? {paths:q.tracks.map(t=>[t.name,t.param??t.key,...t.path])} : {}),
         status: q.status
       };
     }
@@ -48452,13 +48484,6 @@ const modSurface = (() => {
         return 'revoked';
       if (q.bar < at) return 'late';
       if (scope(d) !== owner) return 'title_changed';
-      const v = d.P.v.find(v => v.name === name);
-      if (!v || v.mute || crates.muted(side) || duo.silenced(d.P, name)) return 'unavailable';
-      if (duo.kept(side, name) || d.approval?.diff?.has(name)) return 'pinned';
-      if (draft(side)) return 'draft';
-      if (held(q) && !(q.path && held(q).agent)) return 'held_by_dj';
-      if (q.path && !toneKeys(v).includes(key)) return 'changed';
-      if (revision(owner, q.idKey) !== q.rev || (v.sound || '') !== q.sound) return 'changed';
       if (
         q.pilot &&
         (q.run?.flow?.pilot !== q.pilot ||
@@ -48468,12 +48493,385 @@ const modSurface = (() => {
           !q.run.active)
       )
         return 'replaced';
+      if (q.route) {
+        if (draft(side))return 'draft';
+        if (crates.muted(side))return 'unavailable';
+        return mixMotion.problem(q,d);
+      }
+      const v = d.P.v.find(v => v.name === name);
+      if (!v || v.mute || crates.muted(side) || duo.silenced(d.P, name)) return 'unavailable';
+      if (duo.kept(side, name) || d.approval?.diff?.has(name)) return 'pinned';
+      if (draft(side)) return 'draft';
+      if (held(q) && !(q.path && held(q).agent)) return 'held_by_dj';
+      if (q.path && !toneKeys(v).includes(key)) return 'changed';
+      if (revision(owner, q.idKey) !== q.rev || (v.sound || '') !== q.sound) return 'changed';
       return '';
     }
     // Knob addresses are local to a snapshot. The model never supplies a name,
     // a permission or a MIDI range. Only signed percentages travel back.
     const panels = [null, null],
       rolling = [false, false];
+    // The live mix owns these values. Curves never rewrite the saved scene.
+    // Both the audio graph and the F8 recorder read the same effective view.
+    mixMotion = (() => {
+      const active = new Map(),
+        manual = new Map(),
+        revisions = new Map();
+      const enabled = [false, false],
+        epoch = [
+          { strip: 0, deck: 0, master: 0 },
+          { strip: 0, deck: 0, master: 0 }
+        ];
+      const groups = { kit: 'Batterie', lowend: 'Grave', tonal: 'Harmonie', texture: 'Textures' };
+      const assignments = new WeakMap();
+      const divisions = [0.25, 0.5, 0.75, 1];
+      const limits = { strip: busDefForMix(), deck: deckLimits, master: masterLimits };
+      let masterSide = -1,
+        serial = 0,
+        repaint = 0;
+      const id = (side, kind, name, key) => [kind === 'master' ? '*' : side, kind, name, key].join('/');
+      const writable = (side, kind) => (kind === 'master' ? side === masterSide : enabled[side]);
+      const overlay = [new Map(), new Map()];
+      const decks = [{}, {}],
+        main = {};
+      const written = t =>
+        t.route === 'master'
+          ? sound[t.key]
+          : t.route === 'deck'
+            ? consoleMix[t.side][t.key]
+            : (mixOf(t.side)[t.name]?.[t.key] ?? freshMix()[t.key]);
+      const deck = i => (Object.keys(decks[i]).length ? { ...consoleMix[i], ...decks[i] } : consoleMix[i]);
+      const master = () => (Object.keys(main).length ? { ...sound, ...main } : sound);
+      function strip(side, name, base) {
+        const layer = overlay[side].get(name);
+        return layer ? { ...base, ...layer } : base;
+      }
+      function layer(t) {
+        if (t.route === 'master') return main;
+        if (t.route === 'deck') return decks[t.side];
+        const m = overlay[t.side];
+        if (!m.has(t.name)) m.set(t.name, {});
+        return m.get(t.name);
+      }
+      function category(owner, v) {
+        const override = assignments.get(owner)?.get(v.name);
+        return (
+          override ||
+          (FAMILY(v.kind) === 'basse'
+            ? 'lowend'
+            : DR.includes(v.kind)
+              ? 'kit'
+              : !v.theme &&
+                  ['pad', 'haze', 'satin', 'reel', 'oxide', 'aerial', 'vowel', 'wind', 'noise'].includes(v.kind)
+                ? 'texture'
+                : 'tonal')
+        );
+      }
+      function blocked(t) {
+        const hand = manual.get(t.idKey);
+        if (hand && (t.route !== 'strip' || (hand.owner === t.owner && !duo.active(t.side)))) return true;
+        return t.route === 'strip' && duo.stripHeld(t.side, t.name, t.key);
+      }
+      function append(list, knobs, side, pilot, d, owner) {
+        if (!access[side] || codeTakes.playing || crates.muted(side)) return;
+        for (const [k, t] of manual)
+          if (t.side === side && t.route === 'strip' && t.owner !== owner) manual.delete(k);
+        const teams = new Map();
+        function add(route, name, v) {
+          for (const [key, lim] of Object.entries(limits[route])) {
+            const idKey = id(side, route, name, key);
+            const t = {
+              route,
+              name,
+              key,
+              lim,
+              side,
+              owner,
+              idKey,
+              rev: revisions.get(idKey) || 0,
+              run: showRun,
+              grant: grants[side],
+              epoch: epoch[side][route],
+              pilot,
+              generation: pilot?.generation,
+              sound: v?.sound || '',
+              param: route === 'strip' ? 'bus' + key : key
+            };
+            if (blocked(t)) continue;
+            t.before = compact(written(t));
+            const actual = active.has(idKey) ? (layer(t)[key] ?? t.before) : t.before;
+            if (!Number.isFinite(actual)) continue;
+            list.push(t);
+            knobs.push([name, t.param, Math.round(100 * ratio(t, actual))]);
+            if (route === 'strip') {
+              const team = category(owner, v),
+                group = team + '/' + key;
+              if (!teams.has(group)) teams.set(group, { team, members: [] });
+              teams.get(group).members.push(t);
+            }
+          }
+        }
+        if (enabled[side]) {
+          for (const v of d.P.v)
+            if (
+              !v.mute &&
+              !duo.kept(side, v.name) &&
+              !duo.silenced(d.P, v.name) &&
+              (mixOf(side)[v.name]?.db ?? 0) > -60 &&
+              !d.approval?.diff?.has(v.name)
+            )
+              add('strip', v.name, v);
+          for (const { team, members } of teams.values()) {
+            const key = members[0].key;
+            list.push({ members, team, key });
+            knobs.push([
+              team,
+              'group' + key,
+              Math.round((100 * members.reduce((s, t) => s + ratio(t, t.before), 0)) / members.length)
+            ]);
+          }
+          add('deck', 'deck');
+        }
+        if (side === masterSide) add('master', 'master');
+      }
+      function problem(t, d) {
+        if (!writable(t.side, t.route) || t.epoch !== epoch[t.side][t.route]) return 'revoked';
+        if (blocked(t)) return 'held_by_dj';
+        if ((revisions.get(t.idKey) || 0) !== t.rev) return 'changed';
+        if (t.route === 'strip') {
+          const v = d.P.v.find(x => x.name === t.name);
+          if (!v || v.mute || duo.silenced(d.P, t.name) || (mixOf(t.side)[t.name]?.db ?? 0) <= -60)
+            return 'unavailable';
+          if (duo.kept(t.side, t.name) || d.approval?.diff?.has(t.name)) return 'pinned';
+          if ((v.sound || '') !== t.sound) return 'changed';
+        }
+        return '';
+      }
+      function start(t, c) {
+        const old = active.get(t.idKey);
+        const a = old?.offset ?? 0;
+        active.set(t.idKey, { ...t, start: c, points: [a, ...t.path.map(x => x / 100), 0], offset: a });
+        if (t.route === 'strip') resetPickup({ id: identity(t.side, t.name, true, t.key) });
+      }
+      function clearWhere(test, why) {
+        let changed = false;
+        for (const [address, t] of active)
+          if (test(t)) {
+            delete layer(t)[t.key];
+            if (t.route === 'strip' && !Object.keys(layer(t)).length) overlay[t.side].delete(t.name);
+            active.delete(address);
+            if (why) finish(t, why);
+            changed = true;
+          }
+        if (changed) refresh();
+      }
+      function touch(side, route, name, key) {
+        if (route === 'master') side = masterSide;
+        if (side < 0 || !writable(side, route) || !Object.hasOwn(limits[route], key)) return false;
+        const k = id(side, route, name, key);
+        revisions.set(k, ++serial);
+        manual.set(k, { owner: scope(onDeck(side)), side, route, key, name });
+        clearWhere(t => t.idKey === k, 'interrupted');
+        paintMix();
+        return true;
+      }
+      function refresh() {
+        if (!R || !playing || codeTakes.playing) return;
+        applySound();
+        syncEcho(R, live.P.bpm, R.x.currentTime);
+        refreshMixGains();
+      }
+      function tick() {
+        if (!active.size || !playing || codeTakes.playing || !R) return;
+        const now = clock();
+        clearWhere(
+          t =>
+            now >= t.start + t.duration ||
+            (scope(onDeck(t.side)) !== t.owner && now >= t.start) ||
+            (now >= t.start && problem(t, onDeck(t.side))) ||
+            crates.muted(t.side)
+        );
+        let bus = false,
+          global = false,
+          delay = false;
+        for (const t of active.values()) {
+          if (now < t.start) continue;
+          t.offset = sampleCurve(t.points, (now - t.start) / t.duration);
+          const goal = ratio(t, written(t));
+          let value = from(t, clamp(goal + t.offset, 0, 1));
+          if (t.key === 'time')
+            value = divisions.reduce((a, b) => (Math.abs(a - value) <= Math.abs(b - value) ? a : b));
+          const m = layer(t);
+          if (m[t.key] === value) continue;
+          m[t.key] = value;
+          if (t.route === 'strip') bus = true;
+          else global = true;
+          if (t.key === 'time') delay = true;
+        }
+        // Touch only moving parameters. Never cancel a pre-scheduled
+        // change for another title, a CUE or an unrelated mixer channel.
+        if (bus)
+          for (const side of [0, 1]) {
+            const unit = side ? R.other : R,
+              time = R.x.currentTime;
+            for (const [name, fields] of overlay[side]) {
+              const b = unit.tracks.get(name);
+              if (!b) continue;
+              for (const [key, value] of Object.entries(fields)) {
+                if (key === 'db') {
+                  const d = onDeck(side),
+                    v = d.P.v.find(v => v.name === name);
+                  const audibleNow =
+                    v &&
+                    !v.mute &&
+                    !duo.silenced(d.P, name) &&
+                    audible(name, d.P, mixOf(side)) &&
+                    (mixOf(side)[name]?.db ?? 0) > -60 &&
+                    value > -60;
+                  b.audible = !!audibleNow;
+                  const gain = audibleNow ? dbAmp(value) : 0;
+                  if (v && b.fx) liveGestures.strip(unit, b, v, d.P.bpm, gain, time, true);
+                  for (const node of [b.main, b.room, b.delay]) node.gain.setTargetAtTime(gain, time, 0.012);
+                } else {
+                  const param = key === 'pan' ? b.pan.pan : key === 'hp' ? b.input.frequency : b[key].gain;
+                  param.setTargetAtTime(value, time, 0.012);
+                }
+              }
+            }
+          }
+        if (global) applySound();
+        if (delay) syncEcho(R, live.P.bpm, R.x.currentTime);
+        if (performance.now() >= repaint) {
+          repaint = performance.now() + 90;
+          paintMix();
+          if (global) refreshFade();
+        }
+      }
+      function paintMix() {
+        if (!$('duetDesk').open || !$('lcDesk').open) return;
+        const names = { strip: 'Bus', deck: 'EQ', master: 'FX' };
+        for (const i of [0, 1]) {
+          const owner = scope(onDeck(i));
+          const moving = [...active.values()]
+            .filter(t => t.side === i && t.owner === owner)
+            .map(
+              t =>
+                (t.route === 'strip' ? t.name : names[t.route]) +
+                ' · ' +
+                t.key +
+                ' ' +
+                display(t.key, layer(t)[t.key] ?? written(t))
+            );
+          const hands = [...manual.values()].filter(
+            t => t.side === i && (t.route !== 'strip' || t.owner === owner)
+          );
+          const info =
+            moving.join('   /   ') +
+            (hands.length ? '    DJ · ' + hands.map(t => t.name + ' ' + t.key).join(', ') : '');
+          if ($('mixState' + i).textContent !== info) $('mixState' + i).textContent = info;
+          $('mixBack' + i).hidden = !hands.some(t => t.route !== 'strip');
+        }
+      }
+      function update(side, route) {
+        for (const kind of Object.keys(limits)) if (!route || route === kind) epoch[side][kind]++;
+        panels[side] = null;
+        if (queued[side]?.tracks?.some(t => t.route && (!route || t.route === route)))
+          finish(queued[side], 'revoked');
+        for (const [k, t] of manual) if (t.side === side && (!route || t.route === route)) manual.delete(k);
+        clearWhere(t => t.side === side && (!route || t.route === route), 'revoked');
+        paintMix();
+      }
+      function revoke(side, keepRights) {
+        if (keepRights) {
+          // On first model connection retire the local curves, but carry over
+          // the DJ's explicit grants and manual holds for this same session.
+          clearWhere(t => t.side === side, 'revoked');
+          paintMix();
+          return;
+        }
+        enabled[side] = false;
+        $('mixGrant' + side).checked = false;
+        if (masterSide === side) {
+          masterSide = -1;
+          $('fxGrant').value = '';
+        }
+        update(side);
+      }
+      function init() {
+        for (const side of [0, 1]) {
+          $('mixGrant' + side).onchange = e => {
+            enabled[side] = !!access[side] && e.target.checked;
+            e.target.checked = enabled[side];
+            update(side, 'strip');
+            update(side, 'deck');
+          };
+          $('mixBack' + side).onclick = () => {
+            for (const [k, t] of manual) if (t.side === side && t.route !== 'strip') manual.delete(k);
+            paintMix();
+          };
+        }
+        $('fxGrant').onchange = e => {
+          const old = masterSide,
+            selected = keyName.indexOf(e.target.value);
+          masterSide = access[selected] ? selected : -1;
+          if (masterSide < 0) e.target.value = '';
+          if (old !== -1) update(old, 'master');
+          if (masterSide !== -1) update(masterSide, 'master');
+        };
+      }
+      function paintRights() {
+        for (const i of [0, 1]) {
+          $('mixGrant' + i).disabled = !access[i];
+          $('fxGrant').options[i + 1].disabled = !access[i];
+        }
+        paintMix();
+      }
+      return {
+        append,
+        problem,
+        start,
+        tick,
+        init,
+        revoke,
+        touch,
+        paintRights,
+        strip,
+        deck,
+        master,
+        has: t => active.has(t.idKey),
+        held: (side, key) => manual.has(id(side, 'deck', 'deck', key)),
+        resetMaster: () => {
+          if (masterSide >= 0) {
+            $('fxGrant').value = '';
+            $('fxGrant').onchange({ target: $('fxGrant') });
+          }
+        },
+        disconnect: () => clearWhere(t => t.author === 'cli', 'revoked'),
+        describe: (side, d) => ({
+          bus: enabled[side],
+          effects: masterSide === side,
+          groups: enabled[side]
+            ? Object.fromEntries(
+                Object.keys(groups).map(k => [k, d.P.v.filter(v => category(scope(d), v) === k).map(v => v.name)])
+              )
+            : {}
+        }),
+        assign(side, voice, team) {
+          const d = onDeck(side),
+            owner = scope(d);
+          if (!Object.hasOwn(groups, team) || !d.P.v.some(v => v.name === voice)) return;
+          if (!assignments.has(owner)) assignments.set(owner, new Map());
+          assignments.get(owner).set(voice, team);
+          // Keep manual holds when a section changes. Discard old group addresses.
+          epoch[side].strip++;
+          panels[side] = null;
+          if (queued[side]?.tracks?.some(t => t.route === 'strip')) finish(queued[side], 'changed');
+          clearWhere(t => t.side === side && t.route === 'strip', 'changed');
+        },
+        groups,
+        category
+      };
+    })();
     function panel(side, pilot = null) {
       const d = onDeck(side),
         owner = scope(d),
@@ -48503,6 +48901,7 @@ const modSurface = (() => {
           knobs.push([v.name, key, Math.round(100 * ratio(t, current))]);
         }
       }
+      mixMotion.append(list,knobs,side,pilot,d,owner);
       return { list, knobs };
     }
     function readKnobs(side, author) {
@@ -48518,7 +48917,10 @@ const modSurface = (() => {
         currentBar: compact(clock() + 1),
         nextBar: nextBar + 1,
         knobs: board.knobs,
-        moving: board.list.flatMap((t, j) => (held(t)?.agent ? [j + 1] : [])),
+        mix: mixMotion.describe(side, onDeck(side)),
+        moving: board.list.flatMap((t, j) =>
+          (t.route ? mixMotion.has(t) : !t.members && held(t)?.agent) ? [j + 1] : []
+        ),
         pending: queued[side] ? describe(queued[side]) : null
       };
     }
@@ -48544,20 +48946,23 @@ const modSurface = (() => {
           row.slice(1).some(n => Math.abs(n) > 100)
         )
           return;
-        const t = board.list[row[0] - 1];
-        if (!t || used.has(t.idKey)) return;
-        used.add(t.idKey);
-        const path = row.slice(1);
-        const peak = path.reduce((a, b) => (Math.abs(a) >= Math.abs(b) ? a : b), 0);
-        tracks.push({
-          ...t,
-          bar,
-          order,
-          duration,
-          path,
-          author: board.author,
-          to: from(t, clamp(ratio(t, t.before) + peak / 100, 0, 1))
-        });
+        const selected = board.list[row[0] - 1];
+        if (!selected) return;
+        for (const t of selected.members ?? [selected]) {
+          if (used.has(t.idKey)) return;
+          used.add(t.idKey);
+          const path = row.slice(1);
+          const peak = path.reduce((a, b) => (Math.abs(a) >= Math.abs(b) ? a : b), 0);
+          tracks.push({
+            ...t,
+            bar,
+            order,
+            duration,
+            path,
+            author: board.author,
+            to: from(t, clamp(ratio(t, t.before) + peak / 100, 0, 1))
+          });
+        }
       }
       const side = tracks[0].side;
       if (queued[side] && (!immediate || queued[side].bar < bar + duration)) return { status: 'busy' };
@@ -48587,6 +48992,10 @@ const modSurface = (() => {
       // All targets were validated together. Retargeting a running curve
       // begins at its current value. A DJ takeover only removes that knob.
       for (const t of q.tracks) {
+        if (t.route) {
+          mixMotion.start(t, c);
+          continue;
+        }
         const fields = group(t.owner, t.side, t.name, true),
           prev = fields.get(t.key);
         const v = d.P.v.find(x => x.name === t.name);
@@ -48610,6 +49019,27 @@ const modSurface = (() => {
       }
       return finish(q, 'applied');
     }
+    function mixPhrase(board, paths, stage, voices) {
+      const aim = (key, shape, test = () => true) => {
+        const j = board.list.findIndex(t => t.route && t.param === key && test(t) && !mixMotion.has(t));
+        if (j >= 0) paths.push([j + 1, ...shape]);
+      };
+      // A short throw and its return are separate movements. Keep the
+      // foundation dry, avoid riding overall gain or moving the crossover.
+      aim(stage % 2 ? 'busecho' : 'busspace', stage === 3 ? [0, 0, 1, 14, 3, 0] : [0, 1, 4, 7, 1], t => {
+        const v = voices?.get(t.name) ?? onDeck(t.side).P.v.find(v => v.name === t.name);
+        return (
+          v &&
+          !['kick', 'bass'].includes(v.kind) &&
+          (!voices || voices.has(t.name)) &&
+          SY.includes(v.kind) &&
+          t.before < 0.4
+        );
+      });
+      if (stage === 1) aim('high', [0, -1, -2, -1, 0], t => t.route === 'deck');
+      if (stage === 3) aim('feedback', [0, 1, 4, 9, 5, 1]);
+      else aim(stage === 2 ? 'width' : 'room', [0, 1, 3, 2, 1]);
+    }
     // Audition a multi-line gesture without a provider. Let a rhythmic
     // answer take over when the melodic filter closes.
     function example(side) {
@@ -48618,7 +49048,9 @@ const modSurface = (() => {
         seen = new Set();
       for (const key of ['cut', 'decay', 'reso', 'room', 'pan', 'delay', 'veil']) {
         const j = board.knobs.findIndex(
-          ([name, k]) =>
+          ([name, k], i) =>
+            !board.list[i].route &&
+            !board.list[i].members &&
             k === key &&
             !/^(bass|kick)\d*$/.test(name) &&
             !seen.has(name + '/' + k) &&
@@ -48638,6 +49070,7 @@ const modSurface = (() => {
         paths.push([j + 1, ...steps.map(n => n * sign)]);
         if (paths.length === 4) break;
       }
+      mixPhrase(board, paths, 3);
       const fast = access[side] === 2;
       return batch(board, paths, fast ? clock() : Math.max(nextBar, curBar + 3), 2, null, fast);
     }
@@ -48695,6 +49128,7 @@ const modSurface = (() => {
       const answer = stage === 3 ? [0, 0, 1, 3, 6, 9, 4] : [0, 1, 0, 3, 4, 2];
       const featured = stage % 2 === 0;
       const rank = ([name, key], j) => {
+        if (board.list[j].route || board.list[j].members) return;
         const v = voices.get(name);
         if (!v || held(board.list[j]) || !toneKeys(v).includes(key)) return;
         if (v.kind === 'bass' && !['cut', 'decay', 'reso'].includes(key)) return;
@@ -48736,6 +49170,7 @@ const modSurface = (() => {
           options.find(x => x.color && !used.has(x.v.name)),
           answer.map(x => -x)
         );
+      mixPhrase(board, paths, stage, voices);
       if (!paths.length) return;
       // The scheduler is already preparing this bar. Do not consume a
       // subsequent provider slot or await a response on the audio clock.
@@ -48818,7 +49253,7 @@ const modSurface = (() => {
         waiting: 'à confirmer',
         ready: 'programmé'
       };
-      notes[q.side] = q.tracks ? q.tracks.map(t=>t.name+' / '+(labels[t.key]||t.key)).join(' · ')+
+      notes[q.side] = q.tracks ? q.tracks.map(t=>t.name+' / '+(t.param||labels[t.key]||t.key)).join(' · ')+
         ' · m. '+compact(q.bar+1)+' · '+why[status] :
         q.name +
         ' · ' +
@@ -48873,7 +49308,8 @@ const modSurface = (() => {
       q.to = from(t, r);
       finish(q, 'applied');
     }
-    function revoke(side) {
+    function revoke(side, keepRights = false) {
+      mixMotion.revoke(side,keepRights);
       panels[side]=null;
       rolling[side]=$('duetLoop'+side).checked=false;
       $('duetLoop'+side).disabled=access[side]!==2;
@@ -48889,6 +49325,7 @@ const modSurface = (() => {
       paint();
     }
     function paint() {
+      mixMotion.paintRights();
       for (const side of [0, 1]) {
         const q = queued[side];
         if ($('duetDesk').open && $('lcDesk').open) {
@@ -48918,6 +49355,7 @@ const modSurface = (() => {
       }
     }
     function init() {
+      mixMotion.init();
       for (const side of [0, 1]) {
         $('duetLoop'+side).onchange=e=>{
           rolling[side]=playing && access[side]===2 && !codeTakes.playing && e.target.checked;
@@ -48964,6 +49402,7 @@ const modSurface = (() => {
         }
       },
       disconnectClient() {
+        mixMotion.disconnect();
         for(const side of [0,1]) {
           if(panels[side]?.author==='cli') panels[side]=null;
           if(queued[side]?.author==='cli') finish(queued[side],'revoked');
@@ -48989,12 +49428,14 @@ const modSurface = (() => {
       touched,
       land,
       paint,
-      reset: (all = false) => {
+      reset: (all = false, keepRights = false) => {
         for (const side of [0, 1]) {
-          revoke(side);
+          revoke(side, !all && keepRights);
           if (all) {
             access[side] = 0;
             $('duetLoop'+side).disabled=true;
+            $('mixGrant'+side).disabled=true;
+            $('fxGrant').options[side+1].disabled=true;
             $('duetMode' + side).value = 'observe';
             notes[side] = '';
             history[side].length = 0;
@@ -49381,7 +49822,7 @@ const modSurface = (() => {
     rate: 'Vitesse',
     sub: 'Sous-grave'
   };
-  const busDef = { db: [-60, 6], pan: [-1, 1], hp: [20, 4000], echo: [0, 1], space: [0, 1] };
+  const busDef = busDefForMix();
   const acid = { cut: 730, reso: 10, decay: 0.28, accent: 0, dist: 0, attack: 0.003 };
   const base = { gain: 1, pan: 0, delay: 0, room: 0, dist: 0, veil: 16000, crush: 0 };
   const order = [
@@ -49437,7 +49878,7 @@ const modSurface = (() => {
   function original(t) {
     const v = source(t);
     if (!v) return NaN;
-    if (t.bus) return mixOf(t.side)[t.name]?.[t.key] ?? freshMix()[t.key];
+    if (t.bus) return mixStrip(t.side,t.name,mixOf(t.side)[t.name]??freshMix())[t.key]??freshMix()[t.key];
     return baseline(v, t.key, position(t.side));
   }
   function val(t) {
@@ -49640,6 +50081,13 @@ const modSurface = (() => {
     pressed('mrStars', mode === 'stars');
     pressed('mrTone', mode === 'tone');
     pressed('mrBus', mode === 'bus');
+    const team=$('mrTeam'), selectedGroupVoice=source(context);
+    team.hidden=mode!=='bus'||!selectedGroupVoice;
+    if(!team.hidden) {
+      if(!team.options.length)for(const [id,label] of Object.entries(mixMotion.groups))team.add(new Option(label,id));
+      team.value=mixMotion.category(context.owner,selectedGroupVoice);
+      team.onchange=()=>mixMotion.assign(context.side,context.name,team.value);
+    }
     select((cards.find(c => c.target.id === previous) || cards[0])?.target);
     sync();
     scrollArrows();
@@ -51672,7 +52120,7 @@ const liveLab = (() => {
       rememberPilot(next);
       armed = null;
       if (run?.active) {
-        detach(run);
+        detach(run,true);
         replan(run);
         pilot(run, next);
       } else armed = next;
@@ -52238,9 +52686,12 @@ const liveLab = (() => {
       cloudButtons();
     }
   }
-  function detach(run) {
+  function detach(run, connecting = false) {
     if (!run) return;
-    if (run === showRun) { modSurface.agreement.reset(); writing.reset(false,!!run.flow.pilot); }
+    if (run === showRun) {
+      modSurface.agreement.reset(false, connecting && !run.flow.pilot && !run.flow.model);
+      writing.reset(false,!!run.flow.pilot);
+    }
     const f = run.flow,
       p = f.pilot;
     if (p) briefView(null);
@@ -52320,6 +52771,8 @@ const liveLab = (() => {
       'Renvoie uniquement {"moves":[{"move":"bass","brief":"story"},{"move":"drums","brief":"peak"},{"move":"rest","brief":"deep"}]}. ' +
       'Adapte cet exemple. move parmi drums, bass, chords, hook, memory, rest, keep. brief parmi deep (espace), story (récit), peak (pression). ' +
       (music.hint ? 'Suis dans l’ordre les indications musicales du DJ dans hint. Elles priment sur intent et la variété. Maintiens le format et respecte les refus et les voix verrouillées. ' : '') +
+      (music.duet?.knobs?.some(([name,k])=>['deck','master'].includes(name)||/^(bus|group)/.test(k))
+        ? 'Si disponibles, bus* agit sur une ligne, group* sur sa section (kit, lowend, tonal, texture), deck sur la platine et master sur la salle entière. Ne double pas le même réglage de groupe et de ligne. Maintiens le grave. Privilégie un envoi d’écho ponctuel et une réponse mesurée des répétitions. Le temps du délai est cranté. ' : '') +
       (music.duet?.knobs?.length ? 'Joue les lignes existantes. duet.knobs donne [voix,paramètre,position en %]. Ajoute touch à la racine, par exemple [[1,3,10,5],[2,0,-6,4]]. Chaque courbe commence par le numéro du potentiomètre à partir de 1, puis 1 à 32 écarts entiers en points de pourcentage par rapport au code, entre -100 et 100, répartis sur huit mesures avec retour automatique. Fais respirer 2 à 5 réglages ensemble. Préserve le niveau. [] pour t’abstenir. ' : music.duet ? 'Choisis touch, 0 ou un numéro dans duet.choices à partir de 1. ' : '') +
       (music.writing?.direction ? 'writing.direction décrit le résultat recherché. Tous les gestes restent disponibles. accents et tail donnent les appuis et la fin en doubles croches, degrees les degrés de repos, reach un saut usuel en demi-tons, density la variation de densité. heard compte les attaques, appuis, grands sauts, fins tardives et résolutions. Sur une ligne writing.grid.follow les nombres indexent les notes de l’accord. Les mesures actives ont les décalages writing.grid.slots. Préserve leurs pauses. Pour une mesure absente donne uniquement des silences. ' : '') +
       (music.writing?.relay?.phase === 'exit' ? 'Relais proche. Conserve l’appel et résous la fin sur une note proche de l’accord. Laisse le dernier contretemps libre. ' :
@@ -52590,7 +53043,7 @@ const liveLab = (() => {
       rememberPilot(next);
       armed = null;
       if (run?.active) {
-        detach(run);
+        detach(run,true);
         replan(run);
         pilot(run, next);
       } else armed = next;
@@ -53642,7 +54095,7 @@ const liveLab = (() => {
       const run = active(), f = run?.flow;
       if (!cloud || !run?.active || f.remote || f.requests || f.pilot?.kind === 'cloud') return;
       armed = null;
-      detach(run);
+      detach(run,true);
       replan(run);
       f.model = $('lcModel').value;
       Object.assign(f, cloud);
@@ -55753,6 +56206,7 @@ const writing = (() => {
           time: 'bar (1-based)',
           approval: 'DJ only',
           modulation: {read:'knobs.read', play:'knobs.play', identity:['session','deck','title','revision','token'],
+            routing:'opt in per deck: bus* = strip, group* = section, deck = mixer, master = one global owner',
             knobs:['voice','parameter','positionPercent'], paths:[[1,5,12,-4],[2,-6,0,8]],
             units:'relative percentage points, index from 1, return to score', bars:[.0625,8], maxPaths:16,maxPoints:32}
         });

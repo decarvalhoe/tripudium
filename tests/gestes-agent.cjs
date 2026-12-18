@@ -30,14 +30,14 @@ const { music, output } = require('../src/abonnements.cjs');
       if (u.pathname === '/local-models')
         return r.fulfill({ headers, json: { session: 'demo', models: [{ id: 'test' }] } });
       packets.push(req.postDataJSON());
+      const addr = (name, key) =>
+        packets.at(-1)?.duet?.knobs?.findIndex(([n, k]) => n === name && k === key) + 1;
+      const routes = [addr('deck', 'mid'), addr('master', 'feedback')].filter(Boolean);
       return r.fulfill({
         headers,
         json: {
           moves,
-          touch: [
-            [1, 2, 4, 1],
-            [2, -2, -5, 2]
-          ]
+          touch: [[1, 2, 4, 1], [2, -2, -5, 2], ...routes.map(i => [i, 1, 3, 1])]
         }
       });
     });
@@ -211,6 +211,8 @@ const { music, output } = require('../src/abonnements.cjs');
     await grant('observe');
     assert.ok(!(await p.isChecked('#duetLoop0')));
     await grant('direct');
+    await p.check('#mixGrant0');
+    await p.selectOption('#fxGrant', 'A');
     await p.click('#pilotLocal');
     await p.click('#localList');
     await p.click('#localStart');
@@ -218,6 +220,8 @@ const { music, output } = require('../src/abonnements.cjs');
     const received = packets.at(-1);
     assert.ok(received.duet.knobs.length > 8);
     assert.ok(!received.duet.knobs.some(([v, k]) => v === 'acid' && k === 'cut'));
+    assert.ok(received.duet.knobs.some(([n, k]) => n === 'deck' && k === 'mid'));
+    assert.ok(received.duet.knobs.some(([n, k]) => n === 'master' && k === 'feedback'));
     const task = music(received, false);
     assert.equal(task.schema.properties.touch.type, 'array');
     assert.deepEqual(
@@ -251,13 +255,23 @@ const { music, output } = require('../src/abonnements.cjs');
     );
     assert.equal(output({ moves, touch: [[1, 101]] }, task).touch, 0);
     const queued = (await read()).pending;
-    assert.equal(queued?.paths?.length, 2);
-    await p.waitForFunction(() => !TripudiumLive.inspect('A').pending, null, {timeout: 41000});
-    const landed = await p.evaluate(id => TripudiumLive.inspect('A').history.findLast(x => x.id===id), queued.id);
+    assert.equal(queued?.paths?.length, 4, JSON.stringify(queued));
+    await p.waitForFunction(() => !TripudiumLive.inspect('A').pending, null, { timeout: 41000 });
+    const landed = await p.evaluate(
+      id => TripudiumLive.inspect('A').history.findLast(x => x.id === id),
+      queued.id
+    );
     assert.equal(landed?.status, 'applied', JSON.stringify(landed));
-    assert.equal(landed?.paths.length, 2);
+    assert.equal(landed?.paths.length, 4);
+    assert.deepEqual(
+      landed.paths.slice(-2).map(r => r.slice(0, 2)),
+      [
+        ['deck', 'mid'],
+        ['master', 'feedback']
+      ]
+    );
     assert.ok((await read()).moving.length >= 2);
-    console.log('Modèle simulé · deux courbes appliquées ensemble en mesure', landed.bar);
+    console.log('Modèle simulé · quatre courbes appliquées ensemble en mesure', landed.bar);
     await grant('observe');
     assert.equal((await read()).pending, null);
     assert.deepEqual(errors, []);
