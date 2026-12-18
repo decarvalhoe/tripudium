@@ -28,9 +28,18 @@ const { music, output } = require('../src/abonnements.cjs');
       };
       if (req.method() === 'OPTIONS') return r.fulfill({ status: 204, headers });
       if (u.pathname === '/local-models')
-        return r.fulfill({ headers, json: { session: 'demo', mixProtocol: 'named-v1', targetMix: true, hints: true, models: [{ id: 'test' }] } });
+        return r.fulfill({ headers, json: { session: 'demo', mixProtocol: 'named-v1', targetMix: true, pulseMix: true, hints: true, models: [{ id: 'test' }] } });
       packets.push(req.postDataJSON());
-      if (packets.at(-1).duet?.signs) {
+      const current = packets.at(-1);
+      if (current.accent) {
+        // Extra fields cannot replace a planned move or grant a writing turn.
+        const idx = current.duet.knobs.findIndex(([n,k]) => n === 'deck' && k === 'mid') + 1;
+        return r.fulfill({headers, json: {
+          moves: Array(3).fill({move:'hook',brief:'peak'}), write: 'kick "x"',
+          touch: [[idx, 1, 4, 2]]
+        }});
+      }
+      if (current.duet?.signs) {
         const wrong = packets.at(-1).hint.includes('inverse');
         return r.fulfill({headers, json: {moves, touch: [[1, 0, wrong ? 3 : -3, -1], [2, 1, 3, 2]]}});
       }
@@ -223,6 +232,9 @@ const { music, output } = require('../src/abonnements.cjs');
     await p.waitForFunction(() => showRun.flow.pilot?.plan.size === 3);
     const received = packets.at(-1);
     assert.ok(received.duet.knobs.length > 8);
+    assert.ok(!received.duet.knobs.some(([n,k]) => n === 'kick' && ['pan','buspan','room','busecho'].includes(k)));
+    assert.ok(!received.duet.knobs.some(([n,k]) => n === 'kit' && k === 'grouppan'));
+    assert.ok(received.duet.knobs.some(([n,k]) => n === 'kick' && k === 'decay'));
     assert.ok(!received.duet.knobs.some(([v, k]) => v === 'acid' && k === 'cut'));
     assert.ok(received.duet.knobs.some(([n, k]) => n === 'deck' && k === 'mid'));
     assert.ok(received.duet.knobs.some(([n, k]) => n === 'master' && k === 'feedback'));
@@ -260,7 +272,9 @@ const { music, output } = require('../src/abonnements.cjs');
     assert.equal(output({ moves, touch: [[1, 101]] }, task).touch, 0);
     const queued = (await read()).pending;
     assert.equal(queued?.paths?.length, 4, JSON.stringify(queued));
-    await p.waitForFunction(() => !TripudiumLive.inspect('A').pending, null, { timeout: 41000 });
+    await p.waitForFunction(id => TripudiumLive.inspect('A').history.some(
+      h => h.id === id && h.status === 'applied'
+    ), queued.id, { timeout: 41000 });
     const landed = await p.evaluate(
       id => TripudiumLive.inspect('A').history.findLast(x => x.id === id),
       queued.id
@@ -291,6 +305,16 @@ const { music, output } = require('../src/abonnements.cjs');
     );
     assert.ok((await read()).moving.length >= 2);
     console.log('Modèle simulé · quatre courbes appliquées ensemble en mesure', landed.bar);
+    await p.waitForFunction(bar => TripudiumLive.inspect('A').pending?.bar === bar + 8, landed.bar);
+    const follow = packets.at(-1);
+    assert.deepEqual(follow.accent, moves[1]);
+    assert.equal(follow.cues.length, 1);
+    assert.equal(follow.writing, undefined);
+    assert.ok(follow.duet.last.some(([v, k, peak]) => v === 'master' && k === 'feedback' && peak === 8));
+    assert.deepEqual(await p.evaluate(() => [...showRun.flow.pilot.plan.values()].map(x => x.move)), ['keep', 'rest']);
+    assert.equal((await read()).pending.paths.length, 1);
+    await p.uncheck('#localPulse');
+    assert.equal((await read()).pending, null);
     await p.keyboard.press('Escape');
     await p.waitForFunction(() => !$('lcDesk').open);
     const send = async text => {
@@ -306,6 +330,7 @@ const { music, output } = require('../src/abonnements.cjs');
     }
     await p.fill('#aiHint', '');
     await p.focus('#aiTarget');
+    assert.equal(await p.locator('#aiTarget option[value="@kick.pan"]').count(), 1);
     await p.selectOption('#aiTarget', '@deck.mid');
     assert.equal(await p.inputValue('#aiHint'), '@deck.mid');
     const cue = '@deck.mid- @master.feedback+';

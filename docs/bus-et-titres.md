@@ -99,10 +99,19 @@ Le modèle choisit les valeurs et les silences autour de chaque courbe. Seules l
 
 Les cibles forment un ensemble de 1 à 16 commandes. Une ligne gardée, une cible absente, une direction incorrecte ou deux commandes agissant sur le même paramètre empêchent le lot de jouer. Une consigne refusée à la saisie laisse le plan précédent intact. **Effacer** annule les propositions en attente. Une courbe déjà lancée finit son retour ou cède immédiatement la place à ta main. Si le bouton manque, actualise aussi le relais local.
 
+### Faire évoluer le mix sur les trois phrases
+
+**Relancer le mix toutes les 8 mesures** est activé par défaut avec un relais compatible. Ollama prépare un plan de trois phrases et les courbes de la première. Au passage des deux phrases suivantes, il peut répondre sur le mix seul. Il reçoit le mouvement prévu, les commandes disponibles, les attaques récentes et les crêtes signées du dernier geste programmé sur ce titre. Ce retour décrit des commandes, sans envoyer d’audio. Une proposition en retard est écartée. Le studio continue à jouer.
+
+Une consigne **1 plan** reste liée aux trois phrases acceptées. Le mode **En continu** prolonge le mandat sur les plans suivants. Les relances supplémentaires concernent exclusivement Ollama. Décocher la case retire la prochaine relance en attente et conserve le plan musical. Les autorisations **Observer**, **Proposer** et **Diriger** restent prioritaires.
+
+**Garder le grave stable en jeu libre** retire le panoramique, la réverbération et le délai du kick et des basses pour les prochaines demandes libres. Cela inclut les groupes qui contiennent ces lignes. Les autres commandes du groupe restent disponibles. Une cible explicite garde la priorité. Cette option ne modifie ni le MIDI ni le réglage physique des sorties.
+
 ## Contrôles reproductibles
 
 - `node tests/groupes-live.cjs` vérifie les fondus des quatre durées, le trajet du casque, les pads simulés, les dimensions du panneau et la prise du fondu.
 - `node tests/bus-agent.cjs` vérifie les paramètres Web Audio, les groupes, les prises en main, la conservation du casque et l’export F8.
-- `node tests/gestes-agent.cjs` vérifie la première connexion d’un modèle simulé et quatre mouvements sur la même mesure.
+- `node tests/gestes-agent.cjs` vérifie la première connexion d’un modèle simulé, quatre mouvements synchronisés, les droits des relances et le retrait du geste suivant.
+- `node tests/ollama-live.cjs nom-du-modèle` utilise le modèle déjà installé dans Ollama avec un relais de test isolé et Chrome muet. Il vérifie trois lots consécutifs à huit mesures d’intervalle et affiche le délai des réponses. Sans nom de modèle, ce test est ignoré.
 - `node tests/titres-communs.cjs --reference ancien-index.html` compare les plans et le jeu continu, puis compile les phrases sur trois durées. Sans référence, seule la version courante est nécessaire.
 - `node tests/dialogue-niches.cjs --six` contrôle le phrasé et les transitions. Les mesures ne permettent pas de juger le timbre en salle.

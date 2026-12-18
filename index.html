@@ -8405,6 +8405,10 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
      <div class="lcForm"><button id="localList">Voir les modèles</button><select id="localModel" aria-label="Modèle Ollama" disabled><option>Non connecté</option></select></div>
      <div class="lcForm"><button class="go" id="localStart" disabled>Activer en continu</button></div>
      <div class="lcForm"><label>Gestes du modèle<select id="localDepth" title="Amplitude des prochaines courbes Ollama. Les potentiomètres du DJ restent indépendants."><option value="studio">Dosés par réglage</option><option value="raw">Amplitude brute</option></select></label></div>
+     <div id="localPulseRow" hidden>
+      <label><input type="checkbox" id="localPulse" checked> Relancer le mix toutes les 8 mesures</label>
+      <label title="Évite les prochains gestes de panoramique, réverbération et délai sur le kick et la basse. Tu peux les demander via + Cible."><input type="checkbox" id="localAnchor" checked> Garder le grave stable en jeu libre</label>
+     </div>
      <p id="localMixStatus" aria-live="polite" hidden></p>
      <details id="localTrace" hidden><summary>Dernier geste joué par Ollama</summary>
       <p>Écarts en points de pourcentage. Les groupes se déplient en voix individuelles.</p>
@@ -49442,11 +49446,38 @@ const modSurface = (() => {
       return { ...bundle, list: [], board: { ...src, list, knobs },
         data: { ...bundle.data, knobs, signs, choices: [] } };
     }
-    function options(run, p, slot, targets = p.hint?.targets) {
+    function protectLowEnd(bundle, d) {
+      const low = new Set(d.P.v.filter(v => v.kind === 'kick' || FAMILY(v.kind) === 'basse').map(v => v.name));
+      const list = [], knobs = [];
+      for (const [i, t] of bundle.board.list.entries()) {
+        if (['pan', 'delay', 'room', 'echo', 'space'].includes(t.key) &&
+            (t.members ?? [t]).some(m => low.has(m.name))) continue;
+        list.push(t);
+        knobs.push(bundle.board.knobs[i]);
+      }
+      // Keep a group intact. Silently removing a member would mislabel the action.
+      return { ...bundle, list: [], board: { ...bundle.board, list, knobs },
+        data: { ...bundle.data, choices: [], knobs } };
+    }
+    function options(run, p, slot, targets = p.hint?.targets, preview = false) {
       if (!slot || showRun !== run) return;
       const item = locateSet(run, slot.bar).item;
       if (!item || item.serial !== slot.serial || onDeck(item.side).origin !== item) return;
-      return restrict(menu(item.side, slot.bar, p), targets);
+      let bundle = restrict(menu(item.side, slot.bar, p), targets);
+      if (bundle && p.kind === 'local' && p.pulseMix) {
+        if (preview) return bundle;
+        if (!targets?.length && $('localAnchor').checked) bundle = protectLowEnd(bundle, onDeck(item.side));
+        const id = title(scope(onDeck(item.side)));
+        const prior = history[item.side].findLast(q => q.title === id && q.source === 'ollama' &&
+          q.status === 'applied' && q.paths && q.bar <= slot.bar);
+        if (prior) {
+          const selected = new Set(bundle.data.knobs.map(([v, k]) => v + '.' + k));
+          const last = prior.paths.filter(([v, k]) => selected.has(v + '.' + k)).slice(0, 16).map(
+            ([v, k, ...pts]) => [v, k, pts.reduce((a, b) => Math.abs(a) >= Math.abs(b) ? a : b, 0)]);
+          if (last.length) bundle.data.last = last;
+        }
+      }
+      return bundle;
     }
     function finish(q, status) {
       q.status = status;
@@ -49659,8 +49690,8 @@ const modSurface = (() => {
       sounded,
       init,
       options,
-      cancelPilot(p) {
-        if (p) for (const q of queued) if (q?.pilot === p) finish(q, 'replaced');
+      cancelPilot(p, pulsesOnly = false) {
+        if (p) for (const q of queued) if (q?.pilot === p && (!pulsesOnly || q.order?.mixOnly)) finish(q, 'replaced');
       },
       propose,
       touched,
@@ -52567,7 +52598,12 @@ const liveLab = (() => {
     render(true);
     if (field === document.activeElement) field.blur();
   }
+  let pulseRevision = 0;
   function bindBrief() {
+    $('localPulse').onchange = () => {
+      pulseRevision++;
+      if (!$('localPulse').checked) modSurface.agreement.cancelPilot(active()?.flow.pilot, true);
+    };
     $('aiLive').onkeydown = e => {
       if (e.key !== 'Escape' && !((e.ctrlKey || e.metaKey) && e.key === '.')) e.stopPropagation();
     };
@@ -52607,7 +52643,7 @@ const liveLab = (() => {
   }
   function targetMenu(run, p, targets) {
     const slot = upcoming(run, p, true)[0];
-    return modSurface.agreement.options(run, p, slot, targets ?? []);
+    return modSurface.agreement.options(run, p, slot, targets ?? [], true);
   }
   function upcoming(run, p, reset = false) {
     const f = run.flow;
@@ -52628,10 +52664,18 @@ const liveLab = (() => {
     }
     return slots;
   }
-  function contextFor(run, p) {
+  // Only the local relay can request intermediate mix turns. Bind a one-plan
+  // instruction to the exact orders accepted from that plan, never to a bar number.
+  const mixTurns = new WeakMap();
+  function contextFor(run, p, order = null) {
     const f = run.flow, t = f.history.at(-1), memory = duo.refusals(f.style);
-    const slots = upcoming(run, p);
-    if (slots.length !== 3) return null;
+    const hint = order ? mixTurns.get(order) : p.hint;
+    const slots = order ? upcoming(run, p, true).slice(0, 1) : upcoming(run, p);
+    if (order) {
+      const s = slots[0];
+      if (!s || order.bar !== s.bar || s.serial !== order.serial || s.part !== order.part ||
+          s.blocked.includes(order.move)) return null;
+    } else if (slots.length !== 3) return null;
     const e = locateSet(run, Math.max(0, nextBar - 1)).item || run.entries[0];
     const music = {
       style: f.style,
@@ -52648,12 +52692,15 @@ const liveLab = (() => {
         .filter(v => duo.kept(e.side, v.name))
         .map(v => v.name.replace(/\d+$/, ''))
         .filter(n => [...DR, ...SY].includes(n)),
-      ...(p.hint ? { hint: p.hint.text } : {}),
+      ...(hint ? { hint: hint.text } : {}),
+      ...(order ? { accent: { move: order.move, brief: order.brief } } : {}),
       cues: slots.map(s => [s.part, s.energy, s.blocked])
     };
-    const bundle = p.hint?.targets && !p.targetMix ? null : modSurface.agreement.options(run, p, slots[0]);
+    const bundle = hint?.targets && !p.targetMix ? null :
+      modSurface.agreement.options(run, p, slots[0], hint?.targets ?? []);
     if (bundle) music.duet = bundle.data;
-    else if (p.hint?.targets) p.gesture = 'Cibles indisponibles · aucune modulation envoyée';
+    else if (hint?.targets) p.gesture = 'Cibles indisponibles · aucune modulation envoyée';
+    if (order) return music.duet?.knobs?.length ? { slots, music, bundle, order, pulseRevision } : null;
     const score = writing.modelContext(run,p,slots[0]);
     if (score) music.writing = score.input;
     return { slots, music, bundle, score };
@@ -52799,7 +52846,7 @@ const liveLab = (() => {
     } else if (p.kind === 'local') {
       const data = await localPost('local-models', 'models', {}, clock);
       if (!currentRun() || clock.aborted || !data.session || !data.models?.some(m => m.id === p.model)) return false;
-      localSession = { session: data.session, hints: data.hints === true, namedMix: data.mixProtocol === 'named-v1', targetMix: data.targetMix === true };
+      localSession = { session: data.session, hints: data.hints === true, namedMix: data.mixProtocol === 'named-v1', targetMix: data.targetMix === true, pulseMix: data.pulseMix === true };
       Object.assign(p, localSession);
     } else {
       const data = await (await modelDesk.call('models', {}, 'models', clock, f.bridge)).json();
@@ -52981,7 +53028,7 @@ const liveLab = (() => {
     try {
       if (!signal && canBoot && !temporaryStudio && $('mixStart').value) await wakeRelays().catch(() => {});
       const timeout = AbortSignal.timeout(23000);
-      const { session, models, hints, mixProtocol, targetMix } = await localPost('local-models', 'models', {}, signal ? AbortSignal.any([timeout, signal]) : timeout);
+      const { session, models, hints, mixProtocol, targetMix, pulseMix } = await localPost('local-models', 'models', {}, signal ? AbortSignal.any([timeout, signal]) : timeout);
       if (signal?.aborted) return;
       const list = models.filter(m => typeof m.id === 'string' && /^[-\w.][-\w.:/]{0,159}$/.test(m.id));
       if (!session || !list.length) throw Error('empty');
@@ -52993,7 +53040,7 @@ const liveLab = (() => {
       menu.replaceChildren(...list.map(m => new Option(m.id, m.id)));
       const preferred = signal && chosen?.kind === 'local' ? chosen.model : undefined;
       menu.value = [preferred, previous, saved, 'lfm2.5:8b', list[0].id].find(id => list.some(m => m.id === id));
-      localSession = { session, hints: hints === true, namedMix: mixProtocol === 'named-v1', targetMix: targetMix === true };
+      localSession = { session, hints: hints === true, namedMix: mixProtocol === 'named-v1', targetMix: targetMix === true, pulseMix: pulseMix === true };
       put(
         'localMsg',
         list.length +
@@ -53134,6 +53181,17 @@ const liveLab = (() => {
     if (!['ready', 'waiting', 'applied'].includes(gesture?.status)) return where + 'geste écarté';
     return where + count + (count > 1 ? ' courbes reçues' : ' courbe reçue');
   }
+  function receiveGesture(p, ctx, result, order) {
+    const gesture = modSurface.agreement.propose(ctx.bundle, result.touch, order);
+    if (p.kind === 'local' && ctx.bundle) {
+      const count = Array.isArray(result.touch) ? result.touch.length : 0;
+      p.legacyMix = !p.namedMix && typeof result.touch === 'number';
+      p.gesture = gestureReport(ctx.bundle.data.deck, order.bar, gesture, count, p.legacyMix);
+    }
+  }
+  function pulseEnabled(p) {
+    return p.kind === 'local' && p.pulseMix && $('localPulse').checked;
+  }
   async function conduct(run, p) {
     if (!p || !current(run, p) || !playing || p.job || run.flow.remote || Date.now() < p.retry) return;
     const f = run.flow,
@@ -53163,7 +53221,14 @@ const liveLab = (() => {
         if (p.job === controller) p.job = null;
       }
     }
-    const ctx = p.plan.size <= 1 ? contextFor(run, p) : null;
+    const turnBar = nextClean(run);
+    const due = pulseEnabled(p) ? p.plan.get(turnBar) : null;
+    let ctx;
+    if (due && mixTurns.has(due)) {
+      ctx = contextFor(run, p, due);
+      mixTurns.delete(due);
+    }
+    if (!ctx && p.plan.size <= 1) ctx = contextFor(run, p);
     if (ctx) {
       const generation = p.generation;
       const ctrl = (p.job = new AbortController()),
@@ -53179,6 +53244,17 @@ const liveLab = (() => {
             : await claudePlan(f, ctx.music, signal);
         if (!current(run, p) || signal.aborted || ctrl !== p.job) return;
         if (generation !== p.generation) return;
+        if (ctx.order) {
+          // No score, move or timing changes are accepted on these turns.
+          if (!pulseEnabled(p) || ctx.pulseRevision !== pulseRevision ||
+              p.plan.get(turnBar) !== ctx.order || nextClean(run) > turnBar) return;
+          ctx.order.mixOnly = true;
+          receiveGesture(p, ctx, result, ctx.order);
+          p.error = '';
+          p.linkLost = false;
+          p.misses = 0;
+          return;
+        }
         const steps = result.moves;
         if (
           !Array.isArray(steps) ||
@@ -53206,15 +53282,11 @@ const liveLab = (() => {
             continue;
           }
           p.plan.set(s.bar, { bar: s.bar, serial: s.serial, part: s.part, move, brief, hinted: !!p.hint });
-          if (i===0) {
-            const gesture=modSurface.agreement.propose(ctx.bundle,result.touch,p.plan.get(s.bar));
-            if(local && ctx.bundle) {
-              const count=Array.isArray(result.touch)?result.touch.length:0;
-              p.legacyMix=!p.namedMix && typeof result.touch==='number';
-              p.gesture=gestureReport(ctx.bundle.data.deck,s.bar,gesture,count,p.legacyMix);
-            }
-            writing.receive(ctx.score,result.write,p.plan.get(s.bar));
-          }
+          const order = p.plan.get(s.bar);
+          if (i === 0) {
+            receiveGesture(p, ctx, result, order);
+            writing.receive(ctx.score, result.write, order);
+          } else if (local && p.pulseMix) mixTurns.set(order, p.hint ?? null);
           first ??= s.bar;
         }
         p.error = '';
@@ -53231,6 +53303,10 @@ const liveLab = (() => {
       } catch (e) {
         if (generation === p.generation && current(run, p) && p.job === ctrl && !ctrl.signal.aborted) retry(p, e);
       } finally {
+        // A cold model can cross a phrase boundary while played() sees a busy job.
+        // Only catch up on an actual new slot. Never replay the late curves.
+        if (p.job === ctrl && generation === p.generation && current(run, p) && pulseEnabled(p) &&
+            !p.error && nextClean(run) > turnBar) p.redo = true;
         if (p.job === ctrl) p.job = null;
         resumeBrief(run, p);
         if (current(run, p)) {
@@ -53359,6 +53435,7 @@ const liveLab = (() => {
     const localAgent=p?.kind==='local'?p:null;
     const mixInfo=$('localMixStatus');
     mixInfo.hidden=!localSession&&!localAgent;
+    $('localPulseRow').hidden = !(localAgent || localSession)?.pulseMix;
     if (!mixInfo.hidden) {
       const state=localAgent || localSession;
       const protocol=state.targetMix?'Commandes nommées · + Cible pour limiter le mix (@ligne.réglage, + ou - facultatif)':state.namedMix?'Commandes nommées':
@@ -54387,6 +54464,7 @@ const liveLab = (() => {
         run.flow.intent = intention();
         if (run.flow.pilot) {
           const p = run.flow.pilot;
+          modSurface.agreement.cancelPilot(p);
           p.plan.clear();
           p.job?.abort();
           p.job = null;
