@@ -21,7 +21,7 @@ Sous **Écriture autorisée**, choisir par exemple **Motif de hat**. Ce réglage
 
 Le modèle connecté reçoit une grille à remplir. Il renvoie deux mesures de seize pas. Une percussion admet une frappe `x`, une note fantôme `o` ou un silence `~`. Pour une voix mélodique, chaque pas est un silence ou un degré de la gamme de −7 à 14. Le studio compare plusieurs réponses à la ligne effectivement jouée, conserve les réglages et replace les variations dans la phrase d’origine. Une grille adaptée est signalée. Une mesure vide isolée peut reprendre le dessin du morceau. Deux mesures entièrement vides valent abstention. Le client et le panneau de saisie acceptent aussi le langage des motifs avec ses subdivisions et ses polyrythmies.
 
-Voir [le protocole des quatre niches](ecoute-reponses.md) pour les limites, l’écoute à l’aveugle et les contrôles du moteur.
+Voir le [premier protocole d’écoute](ecoute-reponses.md) et le [guide des 45 niches et du pilotage rapide](dialogue-niches.md). Les commandes `direction.read` et `score.assess` distinguent les intentions musicales du vocabulaire de la partition.
 
 ## Essayer depuis un poste avec Ollama
 

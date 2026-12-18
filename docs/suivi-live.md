@@ -1,5 +1,7 @@
 # Reprendre le travail de scène
 
+[Jeu des lignes, API commune et bilan des 45 niches](dialogue-niches.md) · #24, #28, #30. La prochaine réception doit comparer le même motif avec et sans interprétation, vérifier la reprise MIDI et écouter les passages marqués à niveau égal.
+
 La [liste principale nº 36](https://github.com/decarvalhoe/tripudium/issues/36) suit les décisions du [plan de jeu](plan-live.md). Les cases GitHub indiquent les validations acquises. Les repères de l’audit conservent les 60 propositions. O1 à O12 désignent les [pistes de la recherche nº 22](https://github.com/decarvalhoe/tripudium/blob/54532c785fe673933c79de897c6bd74b4b6a3bff/recherche/opensource/PLAN.md).
 
 | Suivi | Expérience à garantir | Repères |

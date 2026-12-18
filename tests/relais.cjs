@@ -110,6 +110,27 @@ const { pathToFileURL } = require('node:url'),
           'réponse dans la gamme d’arrivée'
         );
       }
+      {
+        const kickPair = () => [
+          make('kick "x*4"'),
+          { ...make('kick "x*3" hpf 420', 8), generated: true, agentEntry: {} }
+        ];
+        const pair = kickPair();
+        const r = phraseRelay.arrange(pair, item, 8);
+        const high = pair[1].P.v[0].p.hpf;
+        check(r.opened === 4 && high(0) === 420 && high(4) === 20, 'retour du grave au pivot');
+        for (let c = 8; c < 16; c++)
+          check(count(pair[0], 'kick', c) + count(pair[1], 'kick', c) === (c < 12 ? 4 : 3), 'kick ternaire');
+        pair.forEach((d) => audit(d, 8));
+        for (const choice of [{ generated: false }, { writingId: 'dj' }, { agentEntry: { instruments: { kick: '808' } } }]) {
+          const held = kickPair();
+          Object.assign(held[1], choice);
+          check(!phraseRelay.arrange(held, item, 8).opened && held[1].P.v[0].p.hpf(4) === 420, 'filtre choisi');
+        }
+        const locked = kickPair(), initial = locked[1].code;
+        phraseRelay.arrange(locked, item, 8, [new Set(), new Set(['kick'])]);
+        check(locked[1].code === initial, 'filtre du DJ');
+      }
       const rows = [];
       for (const [style, seed] of [
         ['peakTek', 918],

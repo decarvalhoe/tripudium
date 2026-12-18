@@ -4,7 +4,7 @@
 
 Lancer **Hypnotic** en code live continu avec la graine 4242, en ajoutant `?live=hypnotic&set=128.peak.4242` à l’adresse du studio. Dans **Auto → Agent**, laisser **Relais par voix** coché. Écouter une première phrase, puis **Avancer** si l’on souhaite rapprocher le passage. Le repère « grave m. » donne la mesure de bascule prévue. Sur *Hollow → Grotto*, suivre la place laissée entre les deux voix FM, puis le retour de la voix principale.
 
-Décocher **Relais par voix** pour retrouver l’arrangement initial à la prochaine phrase de huit mesures. La touche **M**, hors des champs de saisie, rend la main en maintenant la lecture. Le fonctionnement manuel, les disques de la banque, le mode hybride et les autres niches gardent leur arrangement.
+Décocher **Relais par voix** pour retrouver l’arrangement initial à la prochaine phrase de huit mesures. La touche **M**, hors des champs de saisie, rend la main en maintenant la lecture. Le relais couvre les [45 niches du code live continu](dialogue-niches.md). Le jeu manuel, les disques de la banque et le mode hybride gardent leur arrangement.
 
 ## Ce que change l’agent
 

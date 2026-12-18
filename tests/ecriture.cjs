@@ -298,6 +298,19 @@ const { music, output } = require('../src/abonnements.cjs');
     assert.ok(!offer.writing.code.includes('//'));
     assert.equal(offer.writing.phrase.length, 2);
     const phrase = offer.writing.phrase;
+    const direction = offer.writing.direction;
+    assert.ok(direction?.accents.length && direction.degrees.length);
+    const sendDirection = extra => music({...offer,writing:{...offer.writing,direction:{...direction,...extra}}},false);
+    assert.deepEqual(sendDirection({}).data.writing.direction, direction);
+    for (const extra of [{note:'private'}, {degrees:[7]}, {accents:[16]}, {slots:[8]}, {slots:[1,2,3]},
+        {step:0}, {tail:17}, {reach:0}, {follow:'true'}, {handoff:'private'}, {density:2}]) assert.throws(() => sendDirection(extra));
+    const gridData={slots:[0,3],follow:true};
+    const packetScore = extra => music({...offer,writing:{...offer.writing,...extra}},false).data.writing;
+    assert.deepEqual(packetScore({grid:gridData}).grid,gridData);
+    assert.ok(packetScore({}).heard.attacks>0);
+    for (const bad of [{grid:{...gridData,slots:[8]}},{grid:{...gridData,follow:'yes'}},
+        {heard:{...offer.writing.heard,text:'private'}},{heard:{...offer.writing.heard,attacks:-2}}])
+      assert.throws(()=>packetScore(bad));
     const relay = {phase:'exit',bars:8,span:32};
     const handoff = extra => music({...offer,writing:{...offer.writing,relay:{...relay,...extra}}},false);
     assert.deepEqual(handoff({}).data.writing.relay,relay);

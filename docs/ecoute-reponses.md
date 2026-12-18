@@ -44,4 +44,4 @@ Chaque niche a trois graines de travail et trois réservées à la comparaison. 
 
 ## Périmètre par niche
 
-[L’atelier](atelier.md) distingue 43 niches après traitement de București et Peak Time. Ensemble elles forment les 45 niches du catalogue. Les huit styles généraux portent le total à 53 entrées. L’API `language.schema` conserve la liste `niches` et détaille chaque entrée dans `catalogue` avec sa portée et son approche de réponse. Les profils spécialisés de cette passe concernent les quatre niches ci-dessus. Pour les autres, le moteur part de leur propre partition et applique les critères communs.
+[L’atelier](atelier.md) distingue 43 niches après traitement de București et Peak Time. Ensemble elles forment les 45 niches du catalogue. Les huit styles généraux portent le total à 53 entrées. L’API `language.schema` conserve la liste `niches` et détaille chaque entrée dans `catalogue` avec sa portée et son approche de réponse. Les quatre exemples ci-dessus forment le premier banc d’écoute. Le [bilan des 45 niches](dialogue-niches.md) explique le classement des variantes et les contrôles de transition.

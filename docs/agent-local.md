@@ -41,6 +41,10 @@ Chaque exécution écrit un seul objet JSON sur la sortie standard. `ok` indique
 
 Ouvrir **Agent → Jeu à deux · modulation par platine**. Chaque platine commence en **Observer**. Ce choix concerne les gestes de modulation. La direction de la composition conserve son réglage habituel. **Proposer** laisse le DJ confirmer avec **Jouer** ou refuser avec **Écarter**. **Diriger** programme le réglage directement. **Idée locale** teste la séquence sur la platine en lecture sans appeler de modèle. Pour tester avec une IA, choisir ce mode avant la demande du prochain plan et utiliser les relais mis à jour. Un ancien relais peut continuer à fournir un plan sans modulation.
 
+Le [jeu sur plusieurs potentiomètres](dialogue-niches.md) permet au modèle de préparer des courbes simultanées avec `duet.knobs`. Le client appairé peut envoyer `knobs.read` et `knobs.play` et le DJ peut activer **Jeu continu** sur chaque platine.
+
+### Compatibilité avec les relais à geste unique
+
 Le premier geste possible accompagne la première phrase disponible du même titre. Le studio envoie au plus huit choix de coupure, déclin, réverbération ou délai, plus les noms de paramètres déjà tenus et un comptage récent des attaques par voix sur cette platine. Le comptage du modèle porte sur les quatre dernières mesures, avec au plus 64 attaques et huit voix. Il exclut les voix uniquement en préécoute. Le modèle renvoie un indice, zéro pour s’abstenir. La position initiale et la cible guident un écart relatif à la partition de la nouvelle phrase. Le mouvement rejoint progressivement le code sur quatre mesures. L’agent ne reçoit ni brouillon, ni fichier sonore via cette modulation.
 
 Le moteur vérifie de nouveau la cible au départ. Il refuse les commandes tardives ou remplacées, un autre titre, une ligne gardée ou en cours d’édition, un réglage repris ou un droit révoqué. Toucher le potentiomètre concerné suffit à le reprendre. Les autres réglages continuent. Les autorisations sont réinitialisées à l’arrêt. Les gestes appliqués sont rejouables avec la prise v2.
