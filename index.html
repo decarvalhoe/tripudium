@@ -14237,7 +14237,8 @@ const listening = (() => {
       if (SY.includes(V.kind) && V.kind !== 'zap' && !V.mute && c >= 0) {
         const list = scored(V, P, c).filter(heard(V, c)).map(e => {
           const up = 12 * Math.round(V.p.oct?.(c + e.b) ?? 0);
-          return { e, b: e.b, d: e.d, n: Math.round(midi(e.v, P, V, 0)) + up, up };
+          // A reverse swell is a written gesture: listen may move its notes, never drop them.
+          return { e, b: e.b, d: e.d, n: Math.round(midi(e.v, P, V, 0)) + up, up, swell: !!V.p.rewind?.(c + e.b) };
         });
         if (list.length) out.set(V, list);
       }
@@ -14265,7 +14266,7 @@ const listening = (() => {
       const low = notes[i - 1], high = notes[i], rest = x => notes.filter(y => y !== x).every(y => y.n !== x.n + 12 && !rubs(x.n + 12, y.n, true)) && x.n + 12 <= 76;
       if (fits(low.n + 12) || rest(low)) low.n += 12;
       else if (rest(high)) high.n += 12;
-      else notes = notes.filter(y => y !== (notes.length > 3 ? low : high));
+      else if (!(notes.length > 3 ? low : high).swell) notes = notes.filter(y => y !== (notes.length > 3 ? low : high));
       notes.sort((a, b) => a.n - b.n);
     }
     return notes;
@@ -14308,6 +14309,7 @@ const listening = (() => {
             const clear = n => around.every(y => !rubs(n, y.n, n < 60)) && kept.every(y => !rubs(n, y.n, true) && y.n !== n);
             const n = [x.n, x.n + 12, x.n - 12].find(n => n >= 46 && (n <= 76 || n === x.n) && clear(n));
             if (n != null) kept.push({ ...x, n });
+            else if (x.swell) kept.push({ ...x });
           }
           return kept;
         });
@@ -14332,6 +14334,7 @@ const listening = (() => {
             (!passing && around.some(y => y.role !== 'bass' && Math.abs(n - y.n) === 6 && y.role === 'line'));
           if (!sour(x.n)) return [x];
           const n = [1, -1, 2, -2, 3, -3, 4, -4].map(k => x.n + k).find(n => pool.has(n % 12) && !sour(n)) ?? [12, -12].map(k => x.n + k).find(n => n > 52 && n <= 76 && !sour(n));
+          if (n == null && x.swell) return [x];
           return n == null ? [] : [{ ...x, n }];
         }));
         if (bass.length && !G.flat().length) G = [];
