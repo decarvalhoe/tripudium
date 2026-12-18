@@ -8391,7 +8391,7 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
      <button id="duetTry1" title="Tester sans appeler de modèle">Idée locale</button>
      <button id="duetYes1" class="go" hidden>Jouer</button><button id="duetNo1" hidden>Écarter</button></div>
     <p role="status" id="duetStatus1"></p><p id="duetHands1"></p>
-    <p>En mode Proposer ou Diriger, le modèle connecté reçoit aussi la liste des paramètres tenus et des gestes disponibles. Les exemples locaux utilisent le studio seul. Les droits se réinitialisent à l’arrêt.</p>
+    <p>En mode Proposer ou Diriger, le modèle connecté reçoit aussi les paramètres tenus, les gestes disponibles et le nombre d’attaques récentes par voix. Les exemples locaux utilisent le studio seul. Les droits se réinitialisent à l’arrêt.</p>
    </details>
    <details id="pilotHelp"><summary>Jeu à deux et confidentialité</summary>
      <p>Ctrl + Entrée garde tes lignes. Le bouton − retire une voix. Donne ta raison dans Mémoire, maintenant ou plus tard. Tes mouvements de mix restent prioritaires. Hors du code, M reprend la main et arrête les demandes. Maj + M relance en autonome.</p>
@@ -21840,9 +21840,10 @@ function advance(now) {
   }
   if (mark) atBeat = mark.c * 4 + clamp(((now - mark.t) * 4) / mark.dur, 0, 4);
   while (events.length && events[0].t <= now) {
-    const { V, e, t, side } = events.shift();
+    const attack = events.shift();
+    const { V, e, t, side } = attack;
     if (crates.muted(side) || V.mute || duo.silenced((side ? deckB : live).P, V.name)) continue;
-    if (now - t < 0.18) playedCode.hit(side, V, e, t);
+    if (now - t < 0.18) playedCode.hit(side, V, e, t, attack);
     if (side) {
       if (
         !calm &&
@@ -21899,7 +21900,8 @@ function schedule() {
           const unit = side ? R.other : R;
           const performed = modSurface.play(side ? plan.dataB : plan.data, side, V, plan.gestures, ordinal, barIndex, e.b);
           const sources = hit(unit, P, performed, e, Math.max(now + 0.002, t), plan.dur, barIndex + e.b, bus(V, unit));
-          if (sources) events.push({ t, V, e, side, agentSources: isDirecting() || codeTakes.playing ? sources : null });
+          if (sources) events.push({ t, V, e, side, performed, bar:plan.c, pos:barIndex+e.b,
+            agentSources: isDirecting() || codeTakes.playing ? sources : null });
         } catch (err) {
           say('Note ignorée · ' + err.message, true);
         }
@@ -23971,8 +23973,9 @@ const playedCode = (() => {
     const balance = i ? cross : 1 - cross;
     return balance <= 0 ? 0 : Math.min(1, channel.level ** 2 * Math.sin((balance * Math.PI) / 2) * 1.5);
   }
-  function hit(i, v, e, t) {
+  function hit(i, v, e, t, attack) {
     if (!level(i, v) || e.v == null || e.velocity === 0) return;
+    if (attack?.performed) modSurface.agreement.sounded(i,attack);
     const now = performance.now();
     let index = rows.findIndex(r => r && r.i === i && r.v === v);
     if (index < 0) {
@@ -47568,7 +47571,7 @@ const modSurface = (() => {
       queued = [null, null],
       grants = [0, 0];
     const roles = ['observe', 'suggest', 'direct'],
-      history = [[], []];
+      history = [[], []], soundedRows = [[], []];
     const access = [0, 0],
       notes = ['', ''],
       seen = new WeakMap();
@@ -47612,6 +47615,26 @@ const modSurface = (() => {
         until: h?.fade ? h.start + h.fade + 1 : null
       };
     }
+    // Use the same audibility gate as the public code view. No work in hit()
+    // and no reference to a program, file or audio node survives this tick.
+    function sounded(side, {V, e, bar, pos, performed}) {
+      const d = onDeck(side);
+      if (!d.P.v.includes(V)) return;
+      const list = soundedRows[side];
+      const [line,col] = Number.isInteger(e.col) && e.col>=0 ? placeOf(V.raw,V.line,e.col) : [V.line,null];
+      const controls = {};
+      for (const k of gestures) if (performed.p[k]) controls[k] = compact(performed.p[k](pos));
+      if (e.lock?.room != null) controls.room = e.lock.room;
+      list.push({ title:title(scope(d)), voice:V.name, bar:bar+1, beat:compact(1+e.b*4),
+        line:line+1, column:col===null ? null : col+1, articulation:e.v, controls });
+      if (list.length>64) list.shift();
+    }
+    function counts(side,owner) {
+      const byVoice=new Map();
+      for (const e of soundedRows[side]) if (e.title===title(owner) && e.bar>=curBar-2 && /^[a-zA-Z]{1,20}\d{0,3}$/.test(e.voice))
+        byVoice.set(e.voice,(byVoice.get(e.voice)||0)+1);
+      return [...byVoice].slice(0,8);
+    }
     function inspect(deck, bars = 1) {
       const side = keyName.indexOf(deck);
       if (side < 0) throw Error('Platine A ou B attendue');
@@ -47639,7 +47662,9 @@ const modSurface = (() => {
         bar: curBar + 1,
         localBar: start + 1,
         playing,
-        level: consoleMix[side].on,
+        enabled: consoleMix[side].on,
+        level: consoleMix[side].level,
+        recent: soundedRows[side].filter(e=>e.title===title(owner)),
         muted: crates.muted(side),
         crossfade: cross,
         pending: pending ? describe(pending) : null,
@@ -47732,7 +47757,7 @@ const modSurface = (() => {
         }
       }
       if (!list.length && !hands.length) return;
-      return { list, data: { deck: keyName[side], hands, choices: list.map(t => [t.name, t.key, t.before, t.to]) } };
+      return { list, data: { deck: keyName[side], hands, played:counts(side,owner), choices: list.map(t => [t.name, t.key, t.before, t.to]) } };
     }
     function options(run, p, slot) {
       if (!slot || showRun !== run) return;
@@ -47878,6 +47903,7 @@ const modSurface = (() => {
     }
     return {
       inspect,
+      sounded,
       init,
       options,
       propose,
@@ -47892,6 +47918,7 @@ const modSurface = (() => {
             $('duetMode' + side).value = 'observe';
             notes[side] = '';
             history[side].length = 0;
+            soundedRows[side].length = 0;
           }
         }
       }
@@ -51045,7 +51072,7 @@ const liveLab = (() => {
       'Renvoie uniquement {"moves":[{"move":"bass","brief":"story"},{"move":"drums","brief":"peak"},{"move":"rest","brief":"deep"}]}. ' +
       'Adapte cet exemple. move parmi drums, bass, chords, hook, memory, rest, keep. brief parmi deep (espace), story (récit), peak (pression). ' +
       (music.hint ? 'Suis dans l’ordre les indications musicales du DJ dans hint. Elles priment sur intent et la variété. Maintiens le format et respecte les refus et les voix verrouillées. ' : '') +
-      (music.duet ? 'duet.hands liste les paramètres protégés. Ajoute touch à la racine du JSON. 0 ou numéro à partir de 1 dans duet.choices, pour la première phrase uniquement. Chaque choix indique voix, réglage, départ, cible. ' : '') +
+      (music.duet ? 'duet.hands liste les paramètres protégés et played les attaques récentes par voix. Ajoute touch à la racine du JSON. 0 ou numéro à partir de 1 dans duet.choices, pour la première phrase uniquement. Chaque choix indique voix, réglage, départ, cible. ' : '') +
       JSON.stringify(music);
     f.billed = (f.billed || 0) + 1;
     const response = await (

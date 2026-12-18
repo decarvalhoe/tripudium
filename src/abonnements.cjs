@@ -48,9 +48,12 @@ function duetMenu(d) {
   check(Array.isArray(d.choices) && d.choices.length <= 8 &&
     d.choices.every(v => Array.isArray(v) && v.length === 4 && voice(v[0]) &&
       ['cut','decay','room','delay'].includes(v[1]) && v.slice(2).every(n => Number.isFinite(n) && n>=0 && n<=16000)));
-  return {deck:d.deck,hands:d.hands,choices:d.choices};
+  const played = d.played ?? [];
+  check(Array.isArray(played) && played.length <= 8 && played.every(v => Array.isArray(v) && v.length===2 &&
+    voice(v[0]) && Number.isInteger(v[1]) && v[1]>0 && v[1]<=64));
+  return {deck:d.deck,hands:d.hands,played,choices:d.choices};
 }
-const duetRules = ' For cue one, choose a single optional four-bar gesture. duet.hands lists controls held by the DJ. duet.choices lists [voice,parameter,start,target]. Set touch at the root to 0 for none, or the 1-based index in choices. Never touch held controls.';
+const duetRules = ' For cue one, choose a single optional four-bar gesture. duet.hands lists controls held by the DJ. duet.played gives recent main mix attack counts per voice. duet.choices lists [voice,parameter,start,target]. Set touch at the root to 0 for none, or the 1-based index in choices. Never touch held controls.';
 function choice(d,value) {
   return d && Number.isInteger(value) && value>=1 && value<=d.choices.length ? value : 0;
 }
