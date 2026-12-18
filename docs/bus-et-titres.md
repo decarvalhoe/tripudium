@@ -1,0 +1,72 @@
+# Jouer le mix et préparer un titre
+
+## Essai en deux minutes
+
+1. Dans **Auto → Agent → Jeu à deux**, choisir **Diriger** sur A, puis **Bus + EQ**. Laisser B en observation. Pour écouter les gestes seuls, laisser aussi **Écriture musicale** sur Observer.
+2. Choisir **Agent A** dans **Effets globaux**. Cliquer **Mouvement local** pour essayer deux mesures. Cocher **Jeu continu** pour laisser le studio phraser les réglages entre deux réponses du modèle. Les mouvements disponibles dépendent des lignes qui jouent.
+3. Dans le code, ouvrir la modulation d’une voix, puis **Tranche**. Le sélecteur permet de transférer cette ligne entre **Batterie**, **Grave**, **Harmonie** et **Textures** pour ce titre. Vérifier l’effet d’un envoi vers l’écho ou la réverbération sur une seule voix.
+4. Reprendre le panoramique à la main. Les autres mouvements finissent leur trajet. Pour restituer les réglages d’une ligne, utiliser sa commande **Rendre**. Pour l’EQ de la platine et les effets globaux, utiliser **Rendre EQ et effets à l’agent**. **Observer** retire le mandat et arrête ses gestes. Les droits sont réinitialisés à l’arrêt.
+5. Pour garder le jeu, fermer la fenêtre Agent puis utiliser **F8** au début et à la fin de la prise. **Maj + F8** ouvre la bibliothèque. Exporter le fichier `.tripu` avant de recharger une page temporaire. Les gestes sont enregistrés sous forme de valeurs. La relecture ne demande aucun modèle.
+
+Un seul agent reçoit les effets globaux à la fois, y compris lorsque les deux platines jouent. Ils concernent la salle entière. Le casque, le crossfader, le volume de sortie, les commutateurs de piste et les entrées physiques restent sous contrôle du DJ. Les niveaux des voix et de chaque platine, eux, font partie du mandat **Bus + EQ**. La première connexion d’un modèle au set peut reprendre ce mandat. Un changement de modèle impose de le redonner.
+
+## Une commande pour plusieurs gestes
+
+`knobs.read` renvoie les positions de la platine et, dans `mix`, les droits actifs et la composition des groupes. Le modèle reçoit les adresses disponibles dans `duet.knobs`. Un geste prend la forme d’écarts en points de pourcentage par rapport au réglage écrit. L’horloge locale interpole et ramène la commande à sa base. Chaque membre d’un groupe garde son propre point de départ.
+
+| Cible | Paramètres proposés |
+| --- | --- |
+| Une voix | timbre de l’instrument, puis `busdb`, `buspan`, `bushp`, `busecho`, `busspace` |
+| `kit`, `lowend`, `tonal`, `texture` | mêmes cinq paramètres avec le préfixe `group` |
+| `deck` | `level`, `trim`, `low`, `mid`, `high`, `filter` |
+| `master` | `bass`, `presence`, `air`, `width`, `feedback`, `time`, `room`, `duck` |
+
+Les groupes envoient la même courbe à plusieurs tranches éligibles. Ils n’ajoutent aucun étage de gain. Le filtre de tranche suit une échelle logarithmique. Le délai choisit un quart, un demi, trois quarts ou un temps. Éviter de changer sa division pendant une répétition si l’on souhaite une queue stable. Le temps de réponse d’un modèle externe n’intervient plus après réception du geste.
+
+Exemple sur A en mode Diriger avec les deux autorisations. Choisir une voix présente dans la partition à la place de `hat` si nécessaire.
+
+```js
+const ask = r => TripudiumLive.request(r);
+const board = ask({op:'knobs.read',deck:'A'});
+const at = (v,k) => board.knobs.findIndex(([voice,key]) => v===voice && k===key)+1;
+const paths = [
+  [at('hat','busecho'), 0, 4, 12, 1],
+  [at('deck','high'), 0, -3, -2, 0],
+  [at('master','feedback'), 0, 1, 4, 1]
+];
+if (paths.every(([index])=>index)) {
+  const {deck,session,title,revision,token} = board;
+  console.log(ask({op:'knobs.play',deck,session,title,revision,token,paths,bars:2}));
+}
+```
+
+Les adresses commencent à 1 et appartiennent à cette lecture. Relire après une modification des droits, de la cible ou d’un groupe. Une commande peut réunir 16 courbes de 32 points chacune sur 1/16 à 8 mesures. Une même cible visée à la fois par sa tranche et son groupe refuse le lot entier. Un réglage repris pendant le jeu quitte seul le mouvement.
+
+## Composer sans toucher aux platines
+
+Les 45 niches partagent le calcul des titres, leur ordre, les limites d’énergie, la mémoire des répétitions et le rendu de la partition. Chaque niche conserve ses instruments, ses formes, ses choix de tonalité et ses règles de phrasé. Les choix du plan et les ajustements du mix en concert restent deux étapes distinctes.
+
+```js
+const first = TripudiumLive.request({
+  op:'title.compose', style:'ldnSoul', planSeed:64117, slot:3, phrase:6
+});
+if (first.ok) {
+  console.log(first.name, first.section, first.code);
+  const answer = TripudiumLive.request({
+    op:'title.compose', recipe:{...first.recipe, energy:4}, phrase:7
+  });
+  console.log(answer.code);
+}
+```
+
+- `planSeed` choisit un plan reproductible de huit titres, entre 1 et 999999. `slot` sélectionne le titre de 1 à 8. Sa graine propre se trouve dans `recipe.seed`.
+- `arc` accepte `wave`, `rise` ou `peak`. `length` vaut 64, 128 ou 256 mesures. `bpm` prend par défaut le tempo de la niche. Par défaut le plan suit `wave`, le titre dure 128 mesures et les positions commencent à 1.
+- `phrase` choisit huit mesures. La réponse contient la partition compilable, la recette, la section, le nombre de phrases et, sur génération depuis le plan, la transition suggérée. Pour reprendre le titre, envoyer seulement `recipe` et `phrase`. Les quatre accords et les huit pas du motif restent modifiables.
+- La prévisualisation ne charge aucune platine. Les permissions de [proposition et d’écriture](ecriture-musicale.md) s’appliquent séparément. Le mix du concert peut ensuite adapter le niveau, la distribution instrumentale et les chevauchements.
+
+## Contrôles reproductibles
+
+- `node tests/bus-agent.cjs` vérifie les paramètres Web Audio, les groupes, les prises en main, la conservation du casque et l’export F8.
+- `node tests/gestes-agent.cjs` vérifie la première connexion d’un modèle simulé et quatre mouvements sur la même mesure.
+- `node tests/titres-communs.cjs --reference ancien-index.html` compare les plans et le jeu continu, puis compile les phrases sur trois durées. Sans référence, seule la version courante est nécessaire.
+- `node tests/dialogue-niches.cjs --six` contrôle le phrasé et les transitions. Les mesures ne permettent pas de juger le timbre en salle.

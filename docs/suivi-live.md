@@ -33,6 +33,8 @@ La [partition de l’agent](ecriture-musicale.md) réunit écriture ciblée, pr�
 
 Les [relais musicaux](relais-musicaux.md) couvrent le dialogue A/B, le test des six favoris et l’écoute comparative des transitions. Consigner dans #28 les passages retenus ou écartés et dans #30 les gestes qui doivent rester prioritaires.
 
+Le [jeu des bus et la composition par titre](bus-et-titres.md) relient les mandats de #24, les profils de #28 et les groupes de #30. À éprouver sur les contrôleurs physiques et à l’écoute en salle.
+
 ## À chaque reprise
 
 Consulter la liste principale puis le chantier visé. Vérifier la version de scène et les branches en cours. Consigner la PR, les commandes de test, les limites et la décision encore attendue dans le chantier. Fermer sur preuve du critère de réception. Une simulation, une écoute musicale et une répétition matérielle répondent à des questions différentes.

@@ -26826,7 +26826,12 @@ const studies = {
     harmony: stepHarmony,
     melody: stepHook,
     write: stepPhrase,
-    plan: stepPlan,
+    plan: planFor('ldnSoul', {
+      homes: [2, 5, 7, 9, 10],
+      keys: [0, 0, 5, 5, 0, 7, 7, 0],
+      contour: [2, 3, 4, 3, 4, 5, 4, 3],
+      blends: ['reply', 'reply', 'reply', 'filter', 'reply', 'swap', 'reply', 'reply']
+    }),
     mix: stepMix
   },
   parisCut: {
@@ -26868,7 +26873,12 @@ const studies = {
     harmony: parisHarmony,
     melody: parisHook,
     write: parisPhrase,
-    plan: parisPlan,
+    plan: planFor('parisCut', {
+      homes: [0, 2, 5, 7, 9],
+      keys: [0, 0, 5, 5, 0, 7, 7, 0],
+      contour: [2, 3, 4, 4, 3, 4, 5, 2],
+      modes: ['dorian', 'dorian', 'minor', 'minor', 'dorian', 'minor', 'minor', 'dorian']
+    }),
     mix: parisMix
   },
   berlinArc: {
@@ -26910,7 +26920,11 @@ const studies = {
     harmony: berlinHarmony,
     melody: berlinHook,
     write: berlinPhrase,
-    plan: berlinPlan,
+    plan: planFor('berlinArc', {
+      homes: [0, 2, 3, 5, 7],
+      keys: [0, 0, 0, 5, 5, 0, 0, 0],
+      contour: [2, 3, 4, 4, 5, 4, 3, 2]
+    }),
     mix: berlinMix
   },
   bristolRoll: {
@@ -26952,7 +26966,12 @@ const studies = {
     harmony: bristolHarmony,
     melody: bristolHook,
     write: bristolPhrase,
-    plan: bristolPlan,
+    plan: planFor('bristolRoll', {
+      homes: [0, 2, 4, 5, 7],
+      keys: [0, 0, 7, 7, 0, 5, 5, 0],
+      contour: [3, 4, 4, 3, 5, 4, 4, 2],
+      modes: ['dorian', 'dorian', 'minor', 'minor', 'dorian', 'minor', 'minor', 'dorian']
+    }),
     mix: bristolMix
   },
   croydon: {
@@ -26994,7 +27013,11 @@ const studies = {
     harmony: croydonHarmony,
     melody: croydonHook,
     write: croydonPhrase,
-    plan: croydonPlan,
+    plan: planFor('croydon', {
+      homes: [2, 3, 4, 5, 7],
+      keys: [0, 0, 5, 5, 0, 0, 7, 0],
+      contour: [2, 3, 4, 3, 4, 5, 4, 2]
+    }),
     mix: croydonMix
   },
   gauteng: {
@@ -27044,7 +27067,11 @@ const studies = {
     harmony: gaHarmony,
     melody: gaHook,
     write: gaPhrase,
-    plan: gaPlan,
+    plan: planFor('gauteng', {
+      homes: [0, 2, 3, 5, 7, 10],
+      keys: [0, 0, 5, 5, 0, 7, 7, 0],
+      contour: [2, 3, 3, 4, 3, 4, 5, 3]
+    }),
     mix: gaMix
   },
   sanJuan: {
@@ -27085,7 +27112,11 @@ const studies = {
     harmony: sjHarmony,
     melody: sjHook,
     write: sjPhrase,
-    plan: sjPlan,
+    plan: planFor('sanJuan', {
+      homes: [0, 2, 4, 5, 7, 9],
+      keys: [0, 0, 7, 7, 0, 5, 5, 0],
+      contour: [3, 3, 4, 5, 3, 4, 5, 3]
+    }),
     mix: sjMix
   },
   vienna: {
@@ -27135,7 +27166,12 @@ const studies = {
     harmony: viennaHarmony,
     melody: viennaHook,
     write: viennaPhrase,
-    plan: viennaPlan,
+    plan: planFor('vienna', {
+      homes: [0, 2, 4, 5, 7, 9],
+      keys: [0, 0, 5, 5, 0, 7, 7, 0],
+      contour: [2, 3, 3, 4, 3, 4, 4, 2],
+      modes: ['dorian', 'minor', 'dorian', 'dorian', 'minor', 'minor', 'dorian', 'dorian']
+    }),
     mix: viennaMix
   },
   detroit: {
@@ -27185,7 +27221,11 @@ const studies = {
     harmony: detroitHarmony,
     melody: detroitHook,
     write: detroitPhrase,
-    plan: detroitPlan,
+    plan: planFor('detroit', {
+      homes: [0, 2, 3, 5, 7, 9],
+      keys: [0, 0, 7, 7, 0, 5, 5, 0],
+      contour: [2, 3, 4, 4, 3, 5, 4, 3]
+    }),
     mix: detroitMix
   },
   nyDub: {
@@ -27226,7 +27266,11 @@ const studies = {
     harmony: nyHarmony,
     melody: nyHook,
     write: nyPhrase,
-    plan: nyPlan,
+    plan: planFor('nyDub', {
+      homes: [0, 2, 5, 7, 9],
+      keys: [0, 0, 5, 5, 0, 7, 7, 0],
+      contour: [2, 3, 3, 4, 3, 5, 4, 2]
+    }),
     mix: nyMix
   },
   roDub: {
@@ -27255,7 +27299,18 @@ const studies = {
     harmony: roHarmony,
     melody: roHook,
     write: roPhrase,
-    plan: roPlan
+    plan: planFor('roDub', {
+      homes: [0, 2, 5, 7, 9],
+      keys: [0, 0, 7, 7, 0, 5, 5, 0],
+      contour: t => 2 + 2.1 * Math.sin(Math.PI * t) + 0.7 * Math.sin(5 * Math.PI * t),
+      peak: n => 4 + Number(n % 4 === 2),
+      seedRange: 999980,
+      performance(seed, roll) {
+        const intent = roCraft.identity(seed), feel = 58 + roll(14);
+        roll(7); // Keep the old swing draw to preserve published seeds.
+        return { mode: intent.mode, feel, swing: intent.swing };
+      }
+    })
   }
 };
 /* niches:start */
@@ -29363,12 +29418,11 @@ for (const [id, spec] of Object.entries(niches))
     harmony: nicheHarmony,
     melody: nicheHook,
     write: nichePhrase,
-    plan: (count, seed, arc) =>
-      studyPlan(id, count, seed, arc, {
-        homes: [0, 10, 5].map(n => (pc(spec.root) + n) % 12),
-        keys: nicheKeys,
-        contour: spec.form === FORMS.slow ? [1, 2, 3, 3, 2, 4, 3, 2] : spec.form === FORMS.loop ? [2, 3, 3, 4, 3, 4, 4, 2] : [3, 3, 4, 4, 3, 5, 5, 3]
-      }),
+    plan: planFor(id, {
+      homes: [0, 10, 5].map(n => (pc(spec.root) + n) % 12),
+      keys: nicheKeys,
+      contour: spec.form === FORMS.slow ? [1, 2, 3, 3, 2, 4, 3, 2] : spec.form === FORMS.loop ? [2, 3, 3, 4, 3, 4, 4, 2] : [3, 3, 4, 4, 3, 5, 5, 3]
+    }),
     mix: nicheMix
   };
 /* niches:end */
@@ -30286,17 +30340,19 @@ Object.assign(studies.peakTek, {
   mix: peakMix,
   note: 'Techno · peak time · 136 BPM. Chaque titre part d’une intention : une sensibilité, un grave entre les kicks, une figure de charley, une signature et une forme. La note du grave reste entre fa et la dièse.',
   // The low note walks by a tone at most, inside the window of the records.
-  plan(count, seed, arc) {
-    const tracks = studyPlan('peakTek', count, seed, arc, { homes: [7], keys: [0], contour: [3, 3, 4, 4, 3, 5, 5, 3] }),
-      roll = seeded(seed ^ 0x51ed);
-    let home = peakCraft.root(7, roll);
-    for (const t of tracks) {
-      t.root = keysList[home];
-      t.mode = peakCraft.identity(t.seed).mode;
-      home = peakCraft.root(home, roll);
+  plan: planFor('peakTek', {
+    homes: [7],
+    keys: [0],
+    contour: [3, 3, 4, 4, 3, 5, 5, 3],
+    tuning(seed) {
+      const roll = seeded(seed ^ 0x51ed);
+      let home = 7;
+      return number => {
+        home = peakCraft.root(home, roll);
+        return { root: keysList[home], mode: peakCraft.identity(number).mode };
+      };
     }
-    return tracks;
-  }
+  })
 });
 /* peak:end */
 function sectionLabel(r, part) {
@@ -30305,43 +30361,6 @@ function sectionLabel(r, part) {
 function titleOf(r) {
   const study = studies[r.style];
   return study ? study.titles[r.seed % study.titles.length] : styles[r.style].label;
-}
-function roPlan(count, seed, arc) {
-  const roll = seeded(seed),
-    result = [];
-  // A chain of neighbouring Dorian centres; move a fifth, stay or return home.
-  const home = rollOf(roll, [0, 2, 5, 7, 9]),
-    tonics = [0, 0, 7, 7, 0, 5, 5, 0];
-  let prev = 2;
-  for (let n = 0; n < count; n++) {
-    const t = n / (count - 1),
-      contour =
-        arc === 'rise'
-          ? 2 + 3 * t
-          : arc === 'peak'
-            ? 4 + (n % 4 === 2)
-            : 2 + 2.1 * Math.sin(Math.PI * t) + 0.7 * Math.sin(5 * Math.PI * t);
-    const energy = clamp(Math.round(contour), Math.max(1, prev - 1), Math.min(5, prev + 1));
-    const root = keysList[(home + tonics[n % 8]) % 12];
-    const number = nextStudySeed(result, studies.roDub.titles.length, 1 + roll(999980)),
-      intent = roCraft.identity(number),
-      feel = 58 + roll(14);
-    // Scale and swing come from the intention. The draw below keeps published seeds where they were.
-    roll(7);
-    result.push({
-      style: 'roDub',
-      seed: number,
-      root,
-      mode: intent.mode,
-      energy,
-      blend: 'dub',
-      feel,
-      swing: intent.swing,
-      variation: energy >= 4 ? 4 : 3
-    });
-    prev = energy;
-  }
-  return result;
 }
 // The code enters the picture where the form turns: it tears during the rise, drifts in the break,
 // then glows at the summit. Every niche keeps its own pair of treatments.
@@ -32165,43 +32184,46 @@ function nextStudySeed(tracks, names, number) {
     number = (number % 999999) + 1;
   return number;
 }
+// All title plans use the same clock, energy smoothing, title memory and
+// seed stream. A niche only supplies its musical decisions. Stateful tuning
+// is scoped to one plan, so two concurrent decks never share a tonal walk.
+function planFor(style, form) {
+  return (count, seed, arc) => studyPlan(style, count, seed, arc, form);
+}
 function studyPlan(style, count, seed, arc, form) {
   const spec = studies[style],
     roll = seeded(seed),
     tracks = [],
     home = rollOf(roll, form.homes),
-    names = spec.titles.length;
+    names = spec.titles.length,
+    tune = form.tuning?.(seed),
+    cycle = (row, i) => row?.[i % row.length];
   let prev = 2;
   for (let n = 0; n < count; n++) {
-    const t = n / (count - 1),
-      index = Math.round(t * (form.contour.length - 1)),
-      step = form.keys[n % form.keys.length];
+    const t = count === 1 ? 0 : n / (count - 1);
     const level =
-      arc === 'rise' ? Math.round(2 + 3 * t) : arc === 'peak' ? 4 + Number(n % 3 === 1) : form.contour[index];
-    const energy = clamp(level, Math.max(1, prev - 1), Math.min(5, prev + 1));
-    const number = nextStudySeed(tracks, names, 1 + roll(999900));
+      arc === 'rise' ? 2 + 3 * t :
+      arc === 'peak' ? (form.peak?.(n) ?? 4 + Number(n % 3 === 1)) :
+      typeof form.contour === 'function' ? form.contour(t) :
+      form.contour[Math.round(t * (form.contour.length - 1))];
+    const energy = clamp(Math.round(level), Math.max(1, prev - 1), Math.min(5, prev + 1));
+    const number = nextStudySeed(tracks, names, 1 + roll(form.seedRange ?? 999900));
+    const pitch = tune?.(number);
+    const performance = form.performance?.(number, roll);
     tracks.push({
       style,
       seed: number,
-      root: keysList[(home + step + 12) % 12],
-      mode: form.modes?.[n % form.modes.length] ?? spec.mode,
+      root: pitch?.root ?? keysList[(home + cycle(form.keys, n) + 12) % 12],
+      mode: pitch?.mode ?? performance?.mode ?? cycle(form.modes, n) ?? spec.mode,
       energy,
-      blend: form.blends?.[n % form.blends.length] ?? spec.blend,
-      feel: spec.feel === 0 ? 0 : spec.feel + roll(13) - 6,
-      swing: spec.swing === 0 ? 0 : Math.round(spec.swing * 100) + roll(7) - 3,
+      blend: cycle(form.blends, n) ?? spec.blend,
+      feel: performance?.feel ?? (spec.feel === 0 ? 0 : spec.feel + roll(13) - 6),
+      swing: performance?.swing ?? (spec.swing === 0 ? 0 : Math.round(spec.swing * 100) + roll(7) - 3),
       variation: energy > 3 ? 4 : 3
     });
     prev = energy;
   }
   return tracks;
-}
-function stepPlan(count, seed, arc) {
-  return studyPlan('ldnSoul', count, seed, arc, {
-    homes: [2, 5, 7, 9, 10],
-    keys: [0, 0, 5, 5, 0, 7, 7, 0],
-    contour: [2, 3, 4, 3, 4, 5, 4, 3],
-    blends: ['reply', 'reply', 'reply', 'filter', 'reply', 'swap', 'reply', 'reply']
-  });
 }
 function stepHarmony(r) {
   const roll = streamFor(r, 2, 77);
@@ -32534,14 +32556,6 @@ function replyExchange(pair, item, bar) {
       if (front && v.kind === 'vowel' && !second) m.echo = 0.19;
     }
   }
-}
-function parisPlan(count, seed, arc) {
-  return studyPlan('parisCut', count, seed, arc, {
-    homes: [0, 2, 5, 7, 9],
-    keys: [0, 0, 5, 5, 0, 7, 7, 0],
-    contour: [2, 3, 4, 4, 3, 4, 5, 2],
-    modes: ['dorian', 'dorian', 'minor', 'minor', 'dorian', 'minor', 'minor', 'dorian']
-  });
 }
 function parisHarmony(r) {
   const roll = streamFor(r, 2, 86);
@@ -32918,13 +32932,6 @@ function vinylExchange(pair, item, bar) {
     }
   }
 }
-function berlinPlan(count, seed, arc) {
-  return studyPlan('berlinArc', count, seed, arc, {
-    homes: [0, 2, 3, 5, 7],
-    keys: [0, 0, 0, 5, 5, 0, 0, 0],
-    contour: [2, 3, 4, 4, 5, 4, 3, 2]
-  });
-}
 function berlinHarmony(r) {
   const roll = streamFor(r, 2, 108);
   const pool = [0, 0, 0, 3, 4, SC[r.mode].length - 1];
@@ -33181,14 +33188,6 @@ function berlinMix(m, i, { part, second }) {
     m.hp = 270;
     m.space = part === 4 ? 0.2 : 0.07;
   }
-}
-function bristolPlan(count, seed, arc) {
-  return studyPlan('bristolRoll', count, seed, arc, {
-    homes: [0, 2, 4, 5, 7],
-    keys: [0, 0, 7, 7, 0, 5, 5, 0],
-    contour: [3, 4, 4, 3, 5, 4, 4, 2],
-    modes: ['dorian', 'dorian', 'minor', 'minor', 'dorian', 'minor', 'minor', 'dorian']
-  });
 }
 function bristolHarmony(r) {
   const roll = streamFor(r, 2, 612),
@@ -33511,13 +33510,6 @@ function spliceExchange(pair, item, bar) {
     }
   }
 }
-function croydonPlan(count, seed, arc) {
-  return studyPlan('croydon', count, seed, arc, {
-    homes: [2, 3, 4, 5, 7],
-    keys: [0, 0, 5, 5, 0, 0, 7, 0],
-    contour: [2, 3, 4, 3, 4, 5, 4, 2]
-  });
-}
 function croydonHarmony(r) {
   const roll = streamFor(r, 2, 1003),
     len = SC[r.mode].length;
@@ -33809,13 +33801,6 @@ function dropExchange(pair, item, bar) {
   }
 }
 const reedWaves = new WeakMap();
-function gaPlan(count, seed, arc) {
-  return studyPlan('gauteng', count, seed, arc, {
-    homes: [0, 2, 3, 5, 7, 10],
-    keys: [0, 0, 5, 5, 0, 7, 7, 0],
-    contour: [2, 3, 3, 4, 3, 4, 5, 3]
-  });
-}
 function gaHarmony(r) {
   const roll = streamFor(r, 2, 927);
   const [a, b] = rollOf(roll, [
@@ -34180,13 +34165,6 @@ function pianoExchange(pair, item, bar) {
     }
   }
 }
-function sjPlan(count, seed, arc) {
-  return studyPlan('sanJuan', count, seed, arc, {
-    homes: [0, 2, 4, 5, 7, 9],
-    keys: [0, 0, 7, 7, 0, 5, 5, 0],
-    contour: [3, 3, 4, 5, 3, 4, 5, 3]
-  });
-}
 function sjHarmony(r) {
   const roll = streamFor(r, 2, 606),
     back = SC[r.mode].length - 1;
@@ -34541,14 +34519,6 @@ function sjMix(m, i, { part, second }) {
     m.echo = part === 7 ? 0.22 : 0.094;
   }
 }
-function viennaPlan(count, seed, arc) {
-  return studyPlan('vienna', count, seed, arc, {
-    homes: [0, 2, 4, 5, 7, 9],
-    keys: [0, 0, 5, 5, 0, 7, 7, 0],
-    contour: [2, 3, 3, 4, 3, 4, 4, 2],
-    modes: ['dorian', 'minor', 'dorian', 'dorian', 'minor', 'minor', 'dorian', 'dorian']
-  });
-}
 function viennaHarmony(r) {
   const roll = streamFor(r, 2, 171),
     back = SC[r.mode].length - 1;
@@ -34888,13 +34858,6 @@ function tapeExchange(pair, item, b) {
     }
   }
 }
-function detroitPlan(count, seed, arc) {
-  return studyPlan('detroit', count, seed, arc, {
-    homes: [0, 2, 3, 5, 7, 9],
-    keys: [0, 0, 7, 7, 0, 5, 5, 0],
-    contour: [2, 3, 4, 4, 3, 5, 4, 3]
-  });
-}
 function detroitHarmony(r) {
   const roll = streamFor(r, 2, 313),
     back = SC[r.mode].length - 1;
@@ -35190,13 +35153,6 @@ function detroitMix(m, i, { part, second }) {
     m.echo = part === 2 ? 0.22 : 0.077;
   }
   if (i === 7) m.hp = 340;
-}
-function nyPlan(count, seed, arc) {
-  return studyPlan('nyDub', count, seed, arc, {
-    homes: [0, 2, 5, 7, 9],
-    keys: [0, 0, 5, 5, 0, 7, 7, 0],
-    contour: [2, 3, 3, 4, 3, 5, 4, 2]
-  });
 }
 function nyHarmony(r) {
   const pick = streamFor(r, 2, 132),
@@ -36003,6 +35959,9 @@ const rite = (() => {
       flow: [0, 1, 2, 3, 4, 5, 6, 7].map(() => one([7, 8, 9, 7, 5, 8])),
       wind: [0, 1, 3, 5, 7, 8, 9].includes(name) ? 'flute' : 'hautbois'
     };
+    // In a 256-bar set the break lasts four phrases. Write an answer and a
+    // return after the original draws so shorter arrangements keep their seed.
+    out.solos.push(solo(PATHS[(path + 2) % PATHS.length]), solo(PATHS[path]));
     if (drawn.size > 400) drawn.clear();
     return drawn.set(key, out), out;
   }
@@ -37408,7 +37367,9 @@ function extendSet(run, bar) {
 // editable at takeover. Never change a performer's master, monitoring or kit.
 // A title whose first bar has already been scheduled by the set on the decks.
 const titleOnAir = entry => playing && !!showRun?.entries.includes(entry) && nextBar > entry.start;
-function writeSetPhrase(entry, bar, directed = false) {
+// The editor, the set and the agent share one score. Preview stops before
+// any metering, audition, live mixing or assignment to a deck.
+function titleScore(entry, bar, directed = false) {
   const age = bar - entry.start,
     r = entry.recipe,
     phase = entry.playBars ? hybrid.phrase(entry, age) : age / 8,
@@ -37427,8 +37388,13 @@ function writeSetPhrase(entry, bar, directed = false) {
   if (directed) recipe.directed = true;
   // While two titles overlap, ideas leave the low end to the handoff. A note for this phrase only.
   if (!entry.playBars && (age < (entry.span ?? 0) || age + 8 > (r.length ?? 64) - (entry.exitSpan ?? 0))) recipe.relay = true;
-  const code = orchestration.override(phraseCode(recipe, phase), entry.instruments),
-    P = compile(code);
+  const code = orchestration.override(phraseCode(recipe, phase), entry.instruments);
+  return { code, recipe, age, section, part };
+}
+function writeSetPhrase(entry, bar, directed = false) {
+  const r = entry.recipe;
+  const { code, recipe, age, section, part } = titleScore(entry, bar, directed);
+  const P = compile(code);
   const levels = {};
   const portrait = stageCraft.profiles[r.style] && orchestration.design(r.style, r.seed).portrait;
   for (const [i, v] of P.v.entries()) {
@@ -50868,6 +50834,16 @@ const liveLab = (() => {
     const n = wave[i] + (cycle && i > 0 && i < 7 ? seeded(salt(f.seed, cycle, i))(3) - 1 : 0);
     return clamp(n, 1, 5);
   }
+  // Both the original title and its alternative auditions quote the same
+  // two notes on the third track. Keep the rhythm and rests of the new hook.
+  function composeTitle(list, track, role, subject) {
+    const recipe = setRecipe(list, track);
+    if (role === 2 && subject) {
+      const quote = subject.filter(v => v != null).slice(0, 2);
+      recipe.hook = recipe.hook.map(n => n === null || !quote.length ? n : quote.shift());
+    }
+    return recipe;
+  }
   function append(run) {
     const f = run.flow,
       serial = f.nextSerial++,
@@ -50912,15 +50888,9 @@ const liveLab = (() => {
     const span = last || run.join ? overlap(t) : 0;
     if (last) last.exitSpan = span;
     if (style === 'roDub' && last) last.roOut = span;
-    const recipe = setRecipe(list, t);
     const turn = serial % 4;
+    const recipe = composeTitle(list, t, turn, f.subject);
     if (!f.subject || turn === 0) f.subject = recipe.hook.slice();
-    // On the third title quote just two pitches on the new rhythm. Reuse
-    // the home cell for a call-back, never the entire earlier lead part.
-    if (turn === 2) {
-      const quote = f.subject.filter(v => v != null).slice(0, 2);
-      recipe.hook = recipe.hook.map(n => n === null || !quote.length ? n : quote.shift());
-    }
     t.hook = recipe.hook.slice();
     t.chords = recipe.chords.slice();
     const e = {
@@ -50979,11 +50949,7 @@ const liveLab = (() => {
     const { hook, chords, ...base } = run.list.tracks[e.index],
       { id, pk } = orchestration.design(run.flow.style, seed);
     const t = { ...base, seed, ...(id ? { mode: id.mode, swing: id.swing } : pk ? { mode: pk.mode } : {}) },
-      recipe = setRecipe(run.list, t);
-    if (e.role === 2) {
-      const quote = e.subject.filter(v => v != null).slice(0, 2);
-      recipe.hook = recipe.hook.map(n => (n === null || !quote.length ? n : quote.shift()));
-    }
+      recipe = composeTitle(run.list, t, e.role, e.subject);
     return { t, recipe };
   }
   // Un thème accepté ou retiré peut arriver après la préécoute. Réécouter
@@ -56164,10 +56130,45 @@ const writing = (() => {
     rowGuard(i, q.diff, q.P, d);
   }
 
+  function composePreview(r) {
+    const integer = (n, min, max) => Number.isInteger(n) && n >= min && n <= max;
+    let recipe, blend;
+    if (r.recipe !== undefined) {
+      check(r.recipe && Object.hasOwn(studies, r.recipe.style) &&
+        !['style', 'planSeed', 'slot', 'arc', 'bpm', 'length'].some(k => Object.hasOwn(r, k)),
+        'recipe', 'Envoie la recette seule avec le numéro de phrase.');
+      try {
+        recipe = checkRecipe({ length: 128, ...structuredClone(r.recipe) });
+      } catch {
+        check(false, 'recipe', 'Recette de titre invalide.');
+      }
+    } else {
+      const { style, planSeed, slot = 1, arc = 'wave', length = 128 } = r;
+      check(typeof style === 'string' && Object.hasOwn(studies, style), 'style', 'Niche inconnue.');
+      const bpm = r.bpm ?? studies[style].bpm;
+      check(integer(planSeed, 1, 999999), 'planSeed', 'Graine de plan entre 1 et 999999.');
+      check(integer(slot, 1, 8), 'slot', 'Position de titre entre 1 et 8.');
+      check(['wave', 'rise', 'peak'].includes(arc), 'arc', 'Trajectoire inconnue.');
+      check(integer(bpm, 70, 220), 'bpm', 'Tempo entre 70 et 220 BPM.');
+      check([64, 128, 256].includes(length), 'length', 'Durée de 64, 128 ou 256 mesures.');
+      const track = studies[style].plan(8, planSeed, arc)[slot - 1];
+      blend = track.blend;
+      recipe = setRecipe({ bpm, length }, track);
+    }
+    const phrase = r.phrase ?? 1;
+    check(integer(phrase, 1, recipe.length / 8), 'phrase', 'Cette phrase dépasse le titre.');
+    const { code, part } = titleScore({ recipe, start: 0 }, (phrase - 1) * 8);
+    parseCode(code);
+    return structuredClone({
+      name: titleOf(recipe), recipe, phrase, phrases: recipe.length / 8, section: sectionLabel(recipe, part),
+      ...(blend ? { blend } : {}), code
+    });
+  }
   const operations = [
     'capabilities.list',
     'language.schema',
     'direction.read',
+    'title.compose',
     'score.assess',
     'knobs.read',
     'knobs.play',
@@ -56197,6 +56198,8 @@ const writing = (() => {
           roles: rights,
           identity: ['session', 'deck', 'title', 'revision'],
           address: 'voice or global',
+          composition: { op: 'title.compose', styles: Object.keys(studies), lengths: [64, 128, 256],
+            example: { style: 'ldnSoul', planSeed: 64117, slot: 3, phrase: 6 }, readOnly: true },
           patch: {
             edits: [
               { key: 'hat', text: 'hat "~ x" gain .3' },
@@ -56211,6 +56214,7 @@ const writing = (() => {
             units:'relative percentage points, index from 1, return to score', bars:[.0625,8], maxPaths:16,maxPoints:32}
         });
       if (op === 'language.schema') return ok(structuredClone(scoreLanguage()));
+      if (op === 'title.compose') return ok(composePreview(r));
       if (op === 'direction.read' || op === 'score.assess') {
         check(typeof r.style==='string' && phraseDirection.get(r.style), 'style', 'Niche inconnue.');
         if (op === 'direction.read') return ok({ brief:phraseDirection.brief(r.style) });
