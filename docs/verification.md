@@ -17,21 +17,37 @@ npm install --no-save playwright-core
 node tests/composition.cjs
 ```
 
-Chaque fichier de `tests/` se lance seul et finit par une ligne `OK`. La plupart acceptent une adresse en argument pour viser une page déjà servie. Pour tout passer à la suite :
+Chaque fichier de `tests/` se lance seul et finit par une ligne `OK`. La plupart acceptent une adresse en argument pour viser une page déjà servie. Pour en passer plusieurs à la suite :
 
 ```sh
-for t in tests/*.cjs; do
-  case "$t" in
-    *direction.cjs | *regie.cjs) node "$t" index.html ;;
-    *extraits.cjs) node "$t" index.html /tmp/extraits peakTek ;;
-    *) node "$t" ;;
-  esac || echo "ÉCHEC $t"
-done
+node outils/suite.cjs set balance   # quelques tests
+node outils/suite.cjs --rapide      # la suite des pull requests
+node outils/suite.cjs               # tous, plus de dix minutes
 ```
 
-Trois tests ont besoin d’un argument : `direction.cjs` et `regie.cjs` attendent la page, `extraits.cjs` attend la page et un dossier de sortie. `claude.cjs` occupe le port 17848 : ferme d’abord le pont Claude s’il tourne.
+Le script joue les tests un par un, continue après un échec et finit par un tableau : résultat, durée et premier message d’erreur. Il sort en erreur si un test a échoué. Le journal de chaque test est gardé dans le dossier indiqué en dernière ligne. `--delai 120` change le délai accordé à chaque test, dix minutes par défaut. `--journaux dossier` déplace les journaux et `--liste` affiche les tests retenus sans les jouer.
+
+Trois tests ont besoin d’un argument, que le script fournit : `direction.cjs` et `regie.cjs` attendent la page, `extraits.cjs` attend la page et un dossier de sortie. `claude.cjs` occupe le port 17848 : ferme d’abord le pont Claude s’il tourne.
 
 Le relais de break est couvert par `set.cjs` et `balance.cjs`, y compris lorsque les corrections de préécoute s’opposent. Sur les anciennes versions, `tutoriel.cjs` a parfois appliqué le gain avant le premier temps du set. Si ce test échoue, vérifier l’ordre des événements au démarrage.
+
+## Intégration continue
+
+GitHub joue les tests avec le même script, sur Node.js 22 et le Chrome stable de sa machine. Le workflow est [`.github/workflows/tests.yml`](../.github/workflows/tests.yml).
+
+| Quand | Ce qui est joué |
+| --- | --- |
+| Chaque pull request | La suite rapide : `set`, `balance`, `master`, `sub`, `recolte`, `code`, `atelier` et `melodie` |
+| Chaque poussée vers `main`, chaque nuit, à la demande | Tous les tests, en six lots parallèles |
+| Pull request qui porte l’étiquette `suite-complete` | Tous les tests, à la place de la suite rapide |
+
+Le tableau de chaque lot s’affiche sur la page de l’exécution. Les journaux restent trente jours dans les artefacts `journaux-…`. Un seul test rouge rend l’exécution rouge : aucun échec n’est toléré d’avance.
+
+La suite rapide vise moins de cinq minutes. `composition` et `generation` n’en font pas partie : ils prennent six et trois minutes sur GitHub. Les lots sont équilibrés d’après les durées relevées, notées en tête de `outils/suite.cjs` pour les tests de plus d’une minute.
+
+Un lot se rejoue en local avec `node outils/suite.cjs --lot 2/6`. La suite complète se demande par `gh workflow run tests.yml`, avec `--ref ma-branche` pour une autre branche que `main`.
+
+L’exécution de nuit repère ce qui casse sans que le dépôt change : ni Chrome ni `playwright-core` ne sont figés. GitHub la suspend après soixante jours sans activité dans le dépôt.
 
 ## Langage et composition
 
