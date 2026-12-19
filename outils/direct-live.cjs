@@ -33,7 +33,7 @@ function server(desk = new Desk()) {
       let size = 0;
       const body = [];
       for await (const chunk of req) {
-        if ((size += chunk.length) > 256 * 1024) return reply(413, { error: 'Partition trop grande.' });
+        if ((size += chunk.length) > 1536 * 1024) return reply(413, { error: 'Partition trop grande.' });
         body.push(chunk);
       }
       const request = JSON.parse(Buffer.concat(body).toString('utf8'));

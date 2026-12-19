@@ -1,7 +1,8 @@
-// The Live Set is the only audio clock. Producer Pal writes clips, LivePilot
-// reads the transport and meters. No arbitrary device/path/command crosses the API.
+// Live is the only audio clock. The directed set uses Producer Pal and
+// LivePilot. The workshop uses a separate, scoped LivePilot command.
 'use strict';
 const net = require('node:net');
+const { Atelier } = require('./partition.cjs');
 const { randomBytes } = require('node:crypto');
 const { pitchName } = require('../outils/vers-live.cjs');
 const roles = ['drums', 'tops', 'bass', 'lead', 'pad'];
@@ -441,6 +442,7 @@ function identity(t, r) {
 class Desk {
   constructor({ pilot = new Pilot(), send = pal, read = load, write = save, query = advise } = {}) {
     this.pilot = pilot;
+    this.atelier = new Atelier(pilot);
     this.send = send;
     this.read = read;
     this.write = write;
@@ -929,6 +931,11 @@ class Desk {
     return result;
   }
   handle({ action, ...data }) {
+    if (typeof action === 'string' && action.startsWith('part-'))
+      return this.enqueue(async () => {
+        check(!this.run, 'Arrête la direction avant d’ouvrir l’atelier.');
+        return this.atelier.handle(action.slice(5), data);
+      });
     if (this.run) this.run.lastSeen = Date.now();
     if (action === 'status') return this.status;
     if (action === 'stop' && this.run) this.run.closing = true;
