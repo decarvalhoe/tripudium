@@ -8682,6 +8682,8 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
      <p id="deviceHint">Si le navigateur le demande, autorise l’accès au micro pour lister les cartes son. L’entrée sera fermée immédiatement, sans écoute ni enregistrement.</p>
      <label>Canaux<select id="routeMode"><option value="main">1–2 · Master stéréo</option><option value="four">1–2 · Master / 3–4 · Casque</option><option value="split">G · Master mono / D · Casque mono</option></select></label>
      <button id="applyAudio" class="go">Appliquer à l’arrêt</button>
+     <h3>Charge du live</h3>
+     <p id="clockReport" title="Jusqu’à 256 observations par mesure statistique. Le délai MIDI va de l’événement à sa réception par la page.">Lance la lecture pour mesurer la charge.</p>
      <p id="deviceStatus" role="status">Le routage démarre en stéréo à chaque ouverture.</p>
     </article>
     <article><h3>Préécoute</h3><div id="headEdit"></div>
@@ -8817,7 +8819,7 @@ SOFTWARE.
         <select id="crChoose" aria-label="Banque de morceaux"></select>
         <button id="crAgain" hidden>Actualiser</button>
         <button id="crRemove" class="flat sq" title="Oublier cette banque sans supprimer les fichiers" aria-label="Oublier cette banque" hidden><i data-i="close"></i></button>
-        <input id="crSearch" type="search" aria-label="Rechercher un morceau" placeholder="Titre, artiste, album, style, dossier…">
+        <input id="crSearch" type="search" aria-label="Rechercher un morceau, par exemple dub bpm:122-126" title="Combine un mot et une plage de tempos, par exemple dub bpm:122-126. Pour un tempo exact, saisis bpm:124." placeholder="Titre, style, bpm:122-126…">
         <select id="crSort" aria-label="Trier les morceaux">
           <option value="path">Dossier</option><option value="title">Titre</option><option value="artist">Artiste</option><option value="album">Album</option><option value="bpm">BPM</option><option value="duration">Durée</option>
         </select>
@@ -18578,8 +18580,11 @@ function hit(R, P, V, e, t, bar, pos, track) {
     else s.start(t);
     s.stop(t + end + 0.03);
   }
+  // Track each sounding group through its existing disconnect callback, including layers.
+  const take = liveTiming.voice(x);
   // A recording can run out before the body held under it.
   (body ? src[src.length - 1] : src[0]).onended = () => {
+    if (take && take.x) take.voices--;
     pn.disconnect();
     tap.forEach(s => s.disconnect());
   };
@@ -20982,6 +20987,90 @@ let nextBar = 0,
   mark = null,
   atBeat = 0;
 const freshMix = () => ({ db: 0, mute: false, solo: false, pan: 0, hp: 20, echo: 0, space: 0 });
+// One live take. Fixed-size observations, no sort, DOM or logging in the clock.
+const liveTiming = (() => {
+  function series() {
+    const values = new Float64Array(256);
+    let count = 0, max = 0;
+    return {
+      add(ms) {
+        values[count++ % values.length] = ms;
+        if (ms > max) max = ms;
+      },
+      read() {
+        const a = values.slice(0, Math.min(values.length, count)).sort();
+        const at = p => a.length ? +a[Math.ceil(p * a.length) - 1].toFixed(2) : null;
+        return { count, p50: at(0.5), p99: at(0.99), max: count ? +max.toFixed(2) : null };
+      }
+    };
+  }
+  function take(x) {
+    return { x, tick: series(), gap: series(), bar: series(), midi: series(), late: series(),
+      last: null, until: 0, sent: 0, skipped: 0, skippedBars: 0, errors: 0,
+      peakQueue: 0, voices: 0, peakVoices: 0, deferred: 0, videoDrops: 0, videoFaults: 0 };
+  }
+  let run = take(null);
+  function pressure(now) { run.until = Math.max(run.until, now + 500); }
+  function busy() { return playing && performance.now() < run.until; }
+  function read() {
+    return {
+      schedulerMs: run.tick.read(), intervalMs: run.gap.read(), prepareBarMs: run.bar.read(),
+      midiDispatchMs: run.midi.read(), lateMs: run.late.read(), scheduled: run.sent,
+      missed: run.skipped, skippedBars: run.skippedBars, errors: run.errors,
+      queued: events.length, peakQueued: run.peakQueue, voices: run.voices, peakVoices: run.peakVoices,
+      underPressure: busy(), delayedPreviews: run.deferred, skippedFrames: run.videoDrops,
+      videoErrors: run.videoFaults
+    };
+  }
+  function paint() {
+    const el = $('clockReport');
+    if (!el?.getClientRects().length) return;
+    const s = read(), ms = v => v.p99 == null ? '—' : v.p99 + ' ms';
+    el.textContent = !s.schedulerMs.count ? 'Lance la lecture pour mesurer la charge.' :
+      '99ᵉ centile · horloge ' + ms(s.schedulerMs) + ' · préparation ' + ms(s.prepareBarMs) +
+      ' · MIDI ' + ms(s.midiDispatchMs) + '. Voix en cours ' + s.voices + ' (pic ' + s.peakVoices +
+      '). Attaques ignorées ' + s.missed + ' · mesures sautées ' + s.skippedBars +
+      ' · erreurs audio ' + s.errors + ' · préécoutes différées ' + s.delayedPreviews +
+      ' · images écartées ' + s.skippedFrames + ' · erreurs vidéo ' + s.videoErrors + '.';
+  }
+  return {
+    read, paint, busy,
+    reset(x) { run = take(x); },
+    stop() { run.x = null; run.voices = 0; },
+    voice(x) {
+      if (x !== run.x) return;
+      run.peakVoices = Math.max(run.peakVoices, ++run.voices);
+      return run;
+    },
+    midi(t) {
+      const delay = performance.now() - t;
+      if (playing && t > 0 && delay >= 0 && delay < 60000) run.midi.add(delay);
+    },
+    tick(start) {
+      const end = performance.now(), elapsed = end - start;
+      if (run.last != null) {
+        const gap = start - run.last;
+        run.gap.add(gap);
+        if (gap > (document.hidden ? 1000 : 100)) pressure(end);
+      }
+      run.last = start;
+      run.tick.add(elapsed);
+      if (elapsed > 40) pressure(end);
+      run.peakQueue = Math.max(run.peakQueue, events.length);
+    },
+    prepared(start) { run.bar.add(performance.now() - start); },
+    sent() { run.sent++; },
+    late(sec) {
+      run.late.add(1000 * sec);
+      if (sec > 0.022) { run.skipped++; pressure(performance.now()); }
+    },
+    miss(n) { run.skippedBars += n; pressure(performance.now()); },
+    error() { run.errors++; },
+    deferred() { run.deferred++; },
+    drop() { run.videoDrops++; },
+    fault() { run.videoFaults++; }
+  };
+})();
 function audible(key, P, M) {
   const item = M[key];
   return !item?.mute && (item?.solo || !P.v.some(v => !v.mute && M[v.name]?.solo));
@@ -22080,17 +22169,23 @@ function advance(now) {
     }
   }
   if (mark) atBeat = mark.c * 4 + clamp(((now - mark.t) * 4) / mark.dur, 0, 4);
-  while (events.length && events[0].t <= now) {
-    const attack = events.shift();
+  // Drain due attacks once, in audio order. A blocked renderer must never
+  // replay a stale burst from either deck when it wakes up.
+  let due = 0;
+  while (due < events.length && events[due].t <= now) due++;
+  if (!due) return;
+  const batch = due === events.length ? events : events.splice(0, due);
+  if (batch === events) events = [];
+  for (const attack of batch) {
     const { V, e, t, side } = attack;
-    if (crates.muted(side) || V.mute || duo.silenced((side ? deckB : live).P, V.name)) continue;
-    if (now - t < 0.18) playedCode.hit(side, V, e, t, attack);
+    const D = side ? deckB : live;
+    if (now - t >= 0.18 || crates.muted(side) || V.mute || !D.P.v.includes(V) || duo.silenced(D.P, V.name)) continue;
+    playedCode.hit(side, V, e, t, attack, now - t);
     if (side) {
       if (
         !calm &&
         editorVisible() &&
         V.raw === duo.maps[1].lines[V.line] &&
-        now - t < 0.18 &&
         consoleMix[1].on &&
         cross > 0 &&
         audible(V.name, deckB.P, deckB.mix)
@@ -22105,7 +22200,7 @@ function advance(now) {
       if (onAir() === deckB && audible(V.name, deckB.P, deckB.mix)) flashCode(V, e);
       continue;
     }
-    if (now - t > 0.18 || !consoleMix[0].on || cross >= 1 || !audible(V.name, live.P, mix)) continue;
+    if (!consoleMix[0].on || cross >= 1 || !audible(V.name, live.P, mix)) continue;
     if (V.kind === 'kick') energy.kick = 1;
     voiceGlow.set('0' + V.name, performance.now());
     addNote(V, e, live.P, now - t, Math.cos((cross * Math.PI) / 2));
@@ -22116,7 +22211,12 @@ function advance(now) {
 }
 function schedule() {
   if (!playing) return;
-  const now = R.x.currentTime;
+  const start = performance.now();
+  try { scheduleAudio(); }
+  finally { liveTiming.tick(start); }
+}
+function scheduleAudio() {
+  let now = R.x.currentTime;
   if (!plan && nextTime < now) nextTime = now + 0.02;
   advance(now - (R.x.outputLatency || 0));
   clockSet();
@@ -22128,6 +22228,7 @@ function schedule() {
   // Skip missed hits after a long stall instead of playing a burst.
   if (nextTime < now - 2) {
     const bars = Math.floor((now - nextTime) / plan.dur) + 1;
+    liveTiming.miss(bars);
     nextBar += bars;
     nextTime += bars * plan.dur;
   }
@@ -22135,22 +22236,30 @@ function schedule() {
     if (plan) {
       while (plan.i < plan.notes.length && plan.notes[plan.i].t < horizon) {
         const { V, e, t, side, P, barIndex, ordinal } = plan.notes[plan.i++];
-        if (t < now - 0.022) continue;
         try {
           if (crates.muted(side)) continue;
           if (side && !codeTakes.playing && !plan.dataB.arm && !consoleMix[1].on && !consoleMix[1].cue && !cueTrack[1] && !mixMotion.sections.monitoring(1)) continue;
+          now = R.x.currentTime;
+          if (t < now) {
+            liveTiming.late(now - t);
+            if (t < now - 0.022) continue;
+          }
           const unit = side ? R.other : R;
           const performed = modSurface.play(side ? plan.dataB : plan.data, side, V, plan.gestures, ordinal, barIndex, e.b);
           const sources = hit(unit, P, performed, e, Math.max(now + 0.002, t), plan.dur, barIndex + e.b, bus(V, unit));
+          if (sources) liveTiming.sent();
           if (sources) events.push({ t, V, e, side, performed, bar:plan.c, pos:barIndex+e.b,
             agentSources: isDirecting() || codeTakes.playing ? sources : null });
         } catch (err) {
+          liveTiming.error();
           say('Note ignorée · ' + err.message, true);
         }
       }
     }
     if (nextTime >= horizon || codeTakes.ended(nextBar)) break;
+    const start = performance.now();
     makeBar(nextBar, nextTime);
+    liveTiming.prepared(start);
   }
 }
 let timer = null,
@@ -22205,6 +22314,7 @@ async function play(fileSide = null) {
     if (startToken !== token) return;
     prepareStream(next);
     if (startToken !== token) return;
+    liveTiming.reset(x);
     playing = true;
     starting = false;
     syncMasterProfile();
@@ -22252,6 +22362,7 @@ function stop(panic = false) {
   starting = false;
   playing = false;
   job++;
+  liveTiming.stop();
   caret = -1;
   pend = queuedB = null;
   if (panic) {
@@ -24217,10 +24328,10 @@ const playedCode = (() => {
     const balance = i ? cross : 1 - cross;
     return balance <= 0 ? 0 : Math.min(1, channel.level ** 2 * Math.sin((balance * Math.PI) / 2) * 1.5);
   }
-  function hit(i, v, e, t, attack) {
+  function hit(i, v, e, t, attack, delay = 0) {
     if (!level(i, v) || e.v == null || e.velocity === 0) return;
     if (attack?.performed) modSurface.agreement.sounded(i,attack);
-    const now = performance.now();
+    const now = performance.now() - Math.max(0, delay) * 1000;
     let index = rows.findIndex(r => r && r.i === i && r.v === v);
     if (index < 0) {
       index = [2, 3, 1, 4, 0, 5].find(j => !rows[j] || now - rows[j].at > 1750);
@@ -24266,7 +24377,10 @@ const playedCode = (() => {
         dt = Math.max(0, now - at) / 1000,
         D = i ? deckB : live;
       const vol = level(i, v);
-      if (dt >= 1.75 || !vol || !D.P.v.includes(v)) continue;
+      if (dt >= 1.75 || !vol || !D.P.v.includes(v)) {
+        rows[j] = null;
+        continue;
+      }
       const recent = [];
       for (const token of row.notes) {
         if (recent.join('  ').length + token.length + 2 > 23) break;
@@ -24924,6 +25038,7 @@ function frame(now) {
     fpsStart = now;
     frames = 0;
     updateOutputStats();
+    liveTiming.paint();
   }
 }
 
@@ -25140,6 +25255,18 @@ function convex(c) {
 }
 function paintOutput(i, now) {
   if (!active(i)) return;
+  try { drawPort(i, now); }
+  catch {
+    const failed = windows[i];
+    windows[i] = null;
+    grids[i] = false;
+    liveTiming.fault();
+    try { failed?.win.close(); } catch {}
+    outputError('Sortie ' + ports[i] + ' interrompue. Rouvre cette sortie pour reprendre au point actuel.');
+    updateOutputStats();
+  }
+}
+function drawPort(i, now) {
   const o = windows[i],
     w = o.win,
     p = outputs[i];
@@ -25528,8 +25655,8 @@ function endLink(current, reason = '') {
   clearTimeout(current.timeout);
   current.worker?.terminate();
   clearInterval(current.fallback);
-  if (current.ws.readyState === WebSocket.OPEN) current.ws.send('stop');
-  current.ws.close();
+  try { if (current.ws.readyState === WebSocket.OPEN) current.ws.send('stop'); } catch {}
+  try { current.ws.close(); } catch {}
   linkControls();
   linkStatus(reason ? 'Envoi interrompu' : 'Envoi arrêté', reason || 'Les sources vidéo ont été libérées.', !!reason);
   if (reason) say(reason, true);
@@ -25563,9 +25690,19 @@ async function sendLinkLabel(current, spec) {
 function sendLinkState(now, force = false) {
   const current = link;
   if (!current?.ready || current.ws.readyState !== WebSocket.OPEN) return;
-  if (!force && (now < current.due - 0.5 || current.ws.bufferedAmount > 32768)) return;
+  if (!force && now < current.due - 0.5) return;
   const period = 1000 / current.fps;
   current.due = force || now - current.due > period ? now + period : current.due + period;
+  // The bridge consumes snapshots. Drop only this frame under backpressure.
+  // An explicit blackout always takes precedence over normal pacing.
+  if (!force && current.ws.bufferedAmount > 32768) return liveTiming.drop();
+  try { publishFrame(current, now); }
+  catch {
+    liveTiming.fault();
+    endLink(current, 'Image interrompue. Reconnecte le pont pour reprendre le direct.');
+  }
+}
+function publishFrame(current, now) {
   if (playing) advance(R.x.currentTime - (R.x.outputLatency || 0));
   sample(now);
   const i = current.route;
@@ -25596,6 +25733,7 @@ function sendLinkState(now, force = false) {
 function startLinkClock(current) {
   current.ready = true;
   sendLinkState(performance.now(), true);
+  if (link !== current) return;
   // Continue updating the program when the mixer window covers the browser.
   const tick = () => {
     if (link === current) sendLinkState(performance.now());
@@ -25859,7 +25997,8 @@ function midiInfo() {
   $('forget').disabled = !binding;
 }
 const ccDown = new Set();
-function midiMessage({ data, target }) {
+function midiMessage({ data, target, timeStamp }) {
+  liveTiming.midi(timeStamp);
   if (modSurface.identify(target, data)) return;
   if ($('midiInput').value && $('midiInput').value !== target?.id) return;
   const [status, key, n] = data,
@@ -43889,6 +44028,8 @@ const crates = (() => {
       if (typeof id === 'string' && p && typeof p === 'object') prefs.set(id, p);
   } catch {}
   function updatePref(rec, changes) {
+    if ('bpm' in changes && changes.bpm !== rec.bpm) libraryIndex.clear();
+    if ('star' in changes) libraryIndex.starsChanged();
     Object.assign(rec, changes);
     const { star, cue, bpm } = rec;
     prefs.set(rec.key, { star, cue, bpm: rec.estimated ? 0 : bpm });
@@ -44167,6 +44308,7 @@ const crates = (() => {
       await Promise.all([next(), next(), next(), next()]);
       if (!good()) return;
       entry.rows = items;
+      libraryIndex.clear();
       if (!items.length) note('Aucun morceau lisible dans cette sélection.', true);
       else if (skipped) note(skipped + ' fichiers inaccessibles · les autres sont prêts.', true);
       else
@@ -44252,6 +44394,7 @@ const crates = (() => {
   function forget() {
     const e = current();
     if (!e) return;
+    libraryIndex.clear();
     entries.delete(e.id);
     selectBank('');
     if (e.root)
@@ -44306,23 +44449,71 @@ const crates = (() => {
     }
     return el;
   }
-  function render() {
-    const all = [...entries.values()],
-      selected = current(),
-      term = plain($('crSearch').value.trim()).split(/\s+/);
-    const rows = (selected ? [selected] : all)
-      .flatMap((e) => e.rows)
-      .filter(
-        (rec) =>
-          (!favorites || rec.star) && term.every((q) => rec.search.includes(q) || String(rec.bpm).includes(q))
-      );
-    const by = $('crSort').value;
-    rows.sort(
-      (a, b) =>
-        (by === 'bpm' || by === 'duration'
+  // Lazy ordered projections for the current set of folders. The raw rows keep
+  // their import order. Invalidate on metadata edits, never on page changes.
+  function searchIndex() {
+    const ordered = new Map();
+    let source = [], last;
+    function clear() {
+      source = [];
+      ordered.clear();
+      last = null;
+    }
+    function sort(rows, by) {
+      const numeric = by === 'bpm' || by === 'duration';
+      return rows.sort((a, b) =>
+        (numeric
           ? (a[by] || Infinity) - (b[by] || Infinity)
           : collator.compare(a[by] || '', b[by] || '')) || collator.compare(a.path, b.path)
-    );
+      );
+    }
+    function projection(by) {
+      const saved = ordered.get(by);
+      if (saved) ordered.delete(by);
+      const rows = saved || sort(source.flatMap(e => e.rows), by);
+      ordered.set(by, rows);
+      if (ordered.size > 3) ordered.delete(ordered.keys().next().value);
+      return rows;
+    }
+    function bound(rows, value, inclusive) {
+      let lo = 0, hi = rows.length;
+      while (lo < hi) {
+        const mid = (lo + hi) >>> 1, bpm = rows[mid].bpm || Infinity;
+        if (bpm < value || (inclusive && bpm === value)) lo = mid + 1;
+        else hi = mid;
+      }
+      return lo;
+    }
+    function query(banks, by, text, stars) {
+      if (banks.length !== source.length || banks.some((e, j) => source[j] !== e)) {
+        clear();
+        source = banks.slice();
+      }
+      const q = plain(text.trim());
+      if (last && last.q === q && last.by === by && last.stars === stars) return last.rows;
+      const span = /(?:^|\s)bpm:(\d{1,3}(?:[.,]\d+)?)(?:[-–](\d{1,3}(?:[.,]\d+)?))?(?=\s|$)/.exec(q);
+      const rest = (span ? q.replace(span[0], ' ') : q).trim();
+      let rows;
+      if (span) {
+        const lo = Number(span[1].replace(',', '.')), hi = Number((span[2] || span[1]).replace(',', '.'));
+        const sorted = projection('bpm');
+        rows = sorted.slice(bound(sorted, lo, false), bound(sorted, hi, true));
+      } else rows = projection(by);
+      if (stars || rest) {
+        const words = rest ? rest.split(/\s+/) : [];
+        rows = rows.filter(r => (!stars || r.star) &&
+          words.every(w => r.search.includes(w) || String(r.bpm).includes(w)));
+      }
+      if (span && by !== 'bpm') sort(rows, by);
+      last = { q, by, stars, rows };
+      return rows;
+    }
+    return { query, clear, starsChanged() { last = null; } };
+  }
+  const libraryIndex = searchIndex();
+  function render() {
+    const all = [...entries.values()], selected = current();
+    const rows = libraryIndex.query(selected ? [selected] : all, $('crSort').value, $('crSearch').value, favorites);
     const total = rows.length;
     page = clamp(page, 0, Math.max(0, Math.ceil(total / pageSize) - 1));
     const offset = page * pageSize;
@@ -44786,6 +44977,7 @@ const crates = (() => {
       if (estimate) {
         s.rec.bpm = estimate;
         s.rec.estimated = true;
+        libraryIndex.clear();
         render();
       }
       note(
@@ -45216,6 +45408,7 @@ const crates = (() => {
             rec.estimated = true;
           }
           e.rows.push(rec);
+          libraryIndex.clear();
         } catch {}
         if (++e.count % 30 === 0) pending();
       }
@@ -45360,6 +45553,7 @@ const crates = (() => {
   return {
     init,
     selection, restoreRoots, decoded, library, cueBuffer, clearFile, unplan, fileEntry, canRead,
+    invalidateSearch: libraryIndex.clear,
     has,
     first,
     inUse,
@@ -46199,6 +46393,7 @@ const hybrid = (() => {
           if (!rec.bpm || rec.estimated) {
             rec.bpm = row.bpm;
             rec.estimated = true;
+            crates.invalidateSearch();
           }
           applyEdits(rec);
         } catch {
@@ -46382,24 +46577,29 @@ const hybrid = (() => {
       throw Error('Choisis un tempo entier de 70 à 190 BPM.');
     let best = 0,
       bpm = 0;
-    for (let t = forced ? +forced : 70; t <= (forced ? +forced : 190); t++) {
-      if (pinned.some((r) => Math.abs(t / r.bpm - 1) > rateLimit + 0.000001)) continue;
-      let weight = 0;
-      for (const r of rows) {
+    // Each disc votes only inside its playable range. Keep the original summation
+    // order and the lower tempo on a tie, including at the ±4% boundary.
+    const weights = new Float64Array(191), tolerance = rateLimit + 0.000001;
+    let first = forced ? +forced : 70, last = forced ? +forced : 190;
+    for (const r of pinned) {
+      first = Math.max(first, Math.ceil(r.bpm * (1 - tolerance)));
+      last = Math.min(last, Math.floor(r.bpm * (1 + tolerance)));
+    }
+    for (const r of rows) {
+      const lo = Math.max(first, Math.ceil(r.bpm * (1 - tolerance))),
+        hi = Math.min(last, Math.floor(r.bpm * (1 + tolerance)));
+      if (lo > hi) continue;
+      const edit = edits(r);
+      if (Math.min(r.profile.end, edit.out || Infinity) - (edit.cue ?? (r.cue || r.profile.first)) <
+          bars * 240 / r.bpm - 0.01) continue;
+      for (let t = lo; t <= hi; t++) {
         const change = Math.abs(t / r.bpm - 1);
-        if (
-          change > rateLimit + 0.000001 ||
-          Math.min(r.profile.end, edits(r).out || Infinity) - (edits(r).cue ?? (r.cue || r.profile.first)) <
-            (bars * 240) / r.bpm - 0.01
-        )
-          continue;
-        weight +=
-          (1 - change * 18) *
-          (0.3 + r.profile.confidence) *
-          (r.star ? 1.3 : 1) *
-          (ids.get(r) === family ? 1.8 : 1) *
-          (0.4 + (r.profile.grid ?? 0.45));
+        weights[t] += (1 - change * 18) * (0.3 + r.profile.confidence) *
+          (r.star ? 1.3 : 1) * (ids.get(r) === family ? 1.8 : 1) * (0.4 + (r.profile.grid ?? 0.45));
       }
+    }
+    for (let t = first; t <= last; t++) {
+      const weight = weights[t];
       if (weight > best) {
         best = weight;
         bpm = t;
@@ -46408,6 +46608,9 @@ const hybrid = (() => {
     if (!bpm) throw Error('Aucune plage compatible à ±4 %. Vérifie tempo, durée, file et repères.');
     return bpm;
   }
+  // A profile is immutable until replaced by a new analysis. Each sum has at
+  // most 80 integer terms. Weak keys release the table with its groove.
+  const phraseSums = new WeakMap();
   // One block carries level, sub, brightness, lead risk, kick coverage and
   // timing residual. A saved cue is authoritative, including on imported media.
   function sliceInfo(r, start, count) {
@@ -46424,8 +46627,19 @@ const hybrid = (() => {
         ms: 0
       };
     }
-    const chunk = g.slice(clamp(start, 0, g.length - 1), Math.max(1, start + count));
-    const average = (k) => chunk.reduce((s, a) => s + a[k], 0) / (chunk.length || 1);
+    const lo = clamp(start, 0, g.length - 1),
+      hi = clamp(start + count, lo + 1, g.length);
+    let sums;
+    if (hi - lo > 1) {
+      sums = phraseSums.get(g);
+      if (!sums) {
+        sums = new Int32Array(6 * (g.length + 1));
+        for (let j = 0; j < g.length; j++)
+          for (let k = 0; k < 6; k++) sums[6 * (j + 1) + k] = sums[6 * j + k] + g[j][k];
+        phraseSums.set(g, sums);
+      }
+    }
+    const average = k => sums ? (sums[hi * 6 + k] - sums[lo * 6 + k]) / (hi - lo) : g[lo][k];
     return {
       power: average(0) / 100,
       bass: average(1) / 100,
@@ -46523,6 +46737,15 @@ const hybrid = (() => {
       Math.abs(a.rec.profile.brightness - b.rec.profile.brightness || 0) * 2
     );
   }
+  // Bounded stable insertion. Do not allocate an entire playlist for every
+  // rejected path. Earlier entries win ties, just as in the stable full sort.
+  function keepPath(list, path, x, score) {
+    if (list.length === 16 && score >= list[15].cost) return;
+    let i = list.length;
+    while (i && score < list[i - 1].cost) i--;
+    list.splice(i, 0, { cost: score, order: path.order.concat(x) });
+    if (list.length > 16) list.pop();
+  }
   // Beam search keeps several harmonically plausible continuations alive.
   // Consecutive records in unrelated families are never direct neighbours.
   function selectRecords(pool, bpm, bars, n, ratio, arc) {
@@ -46568,20 +46791,20 @@ const hybrid = (() => {
         all = [];
       for (const path of paths) {
         const prior = path.order.at(-1);
+        const recent = path.order.slice(-3);
         for (const x of choices) {
           if ((pinned[i] && x.rec !== pinned[i]) || path.order.includes(x)) continue;
-          const repeated = x.rec.artist && path.order.slice(-3).some((d) => d.rec.artist === x.rec.artist);
+          const repeated = x.rec.artist && recent.some(d => d.rec.artist === x.rec.artist);
           const score =
             path.cost +
             x.penalty +
             0.58 * Math.abs(x.energy - target) +
             (repeated ? 1.1 : 0) +
             cost(prior, x) * (i % ratio ? 1 : 0.34);
-          all.push({ cost: score, order: path.order.concat(x) });
+          keepPath(all, path, x, score);
         }
       }
-      all.sort((a, b) => a.cost - b.cost);
-      paths = all.slice(0, 16);
+      paths = all;
     }
     return { discs: paths[0].order, available: choices.length };
   }
@@ -46603,18 +46826,36 @@ const hybrid = (() => {
     const slot = Math.max(0, Math.floor(((pos - p.first) * (p.bpm || d.rec.bpm)) / 1920));
     return sliceInfo(d.rec, slot, 1);
   }
-  function compatibleWindow(a, b, n) {
-    const x = a.disc,
-      y = b.disc;
+  // Check the audible low end on each side of the actual EQ handoff.
+  // The final and first eight bars alone cannot reveal a break at centre.
+  function checkWindow(a, b, n) {
+    const x = a.disc, y = b.disc;
+    let departing;
     for (let k = 0; k < n; k += 8) {
-      const leaving = windowAt(x, a.playBars - n + k),
-        arriving = windowAt(y, k);
+      const leaving = windowAt(x, a.playBars - n + k), arriving = windowAt(y, k);
       const bottom = k < n / 2 ? leaving : arriving;
-      if (bottom && (bottom.power < 0.43 || bottom.kick < 0.39)) return false;
-      if (leaving && arriving && leaving.lead + arriving.lead > 1.04) return false;
-      if ([leaving, arriving].some((v) => v && Math.abs(v.ms) > 21)) return false;
+      if (bottom && (bottom.power < 0.43 || bottom.kick < 0.39)) return 'Break au passage du grave';
+      if (leaving && arriving && leaving.lead + arriving.lead > 1.04) return 'Deux motifs au premier plan';
+      if (Math.abs(leaving?.ms || 0) > 21 || Math.abs(arriving?.ms || 0) > 21) return 'Grille instable';
+      if (k < n / 2) departing = leaving;
+      else if (k === n / 2 && arriving && departing) {
+        if (Math.abs(arriving.ms - departing.ms) > 26) return 'Décalage des kicks';
+        if (departing.power - arriving.power > 0.28 && departing.bass - arriving.bass > 0.22)
+          return 'Perte d’énergie au transfert du grave';
+      }
     }
-    return true;
+    return '';
+  }
+  function compatibleWindow(a, b, n) { return !checkWindow(a, b, n); }
+  function fitTransition(a, b, short) {
+    const tr = choice(a, b, short);
+    if (!a || short || tr.span <= 8 || a.span + tr.span <= a.playBars - 8) return tr;
+    if (a.span + 16 <= a.playBars - 8) {
+      const risk = checkWindow(a, b, 16);
+      if (!risk) return { mode: 'relay', span: 16, why: 'Deux phrases disponibles · grave vérifié' };
+      return { mode: 'cut', span: 8, why: risk + ' · bascule sur le temps' };
+    }
+    return { mode: 'cut', span: 8, why: 'Une phrase libre avant la sortie' };
   }
   function findLoop(a, n) {
     const x = a.disc;
@@ -46750,13 +46991,7 @@ const hybrid = (() => {
     for (const item of order) item.playBars = item.disc?.bars || (item.tool ? 32 : baseGen);
     const assign = () => {
       for (const [i, e] of order.entries()) {
-        const transition = choice(order[i - 1], e, short);
-        const prior = order[i - 1];
-        if (prior && !short && prior.span + transition.span > prior.playBars - 8) {
-          transition.span = 16;
-          transition.mode = 'relay';
-          transition.why = 'Deux phrases disponibles';
-        }
+        const transition = fitTransition(order[i - 1], e, short);
         e.method = transition.mode;
         e.span = transition.span;
         e.why = transition.why;
@@ -46797,7 +47032,7 @@ const hybrid = (() => {
       // A shorter window may land in a different phrase. Reassess both sides.
       for (const [i, e] of order.entries()) {
         if (i === 0) continue;
-        const tr = choice(order[i - 1], e, short);
+        const tr = fitTransition(order[i - 1], e, short);
         if (tr.span <= e.span) {
           e.method = tr.mode;
           e.why = tr.why;
@@ -46805,8 +47040,10 @@ const hybrid = (() => {
           diff -= e.span - tr.span;
           e.span = tr.span;
         } else if (e.method !== 'tool') {
-          e.method = 'relay';
-          e.why = 'Fenêtre raccourcie · transfert du grave';
+          const risk = checkWindow(order[i - 1], e, e.span);
+          e.method = risk ? 'cut' : 'relay';
+          e.loopAt = undefined;
+          e.why = risk || 'Fenêtre raccourcie · transfert du grave';
         }
       }
     }
@@ -46910,6 +47147,7 @@ const hybrid = (() => {
       b.loopAt = tr.loopAt;
       b.why = prefix + ' · ' + tr.why;
     } else {
+      b.loopAt = undefined;
       b.method = safe ? 'relay' : 'cut';
       b.why = prefix + (safe ? ' · transfert du grave' : ' · grille protégée');
     }
@@ -47621,6 +47859,7 @@ const hybrid = (() => {
   }
   function applyEdits(r) {
     const pref = edits(r);
+    const previousBpm = r.bpm;
     // An estimated half-time grid is common with two-beat techno bass patterns.
     // Keep its shorter list of measurements indexed by time, not by bar number.
     if (!('originalBpm' in r)) {
@@ -47643,6 +47882,7 @@ const hybrid = (() => {
       r.bpm = r.originalBpm || r.profile?.bpm || 0;
       r.estimated = !r.originalBpm || r.bpm === r.profile?.bpm;
     }
+    if (previousBpm !== r.bpm) crates.invalidateSearch();
     r.djAdjusted = !!pref.bpm;
   }
   function drawEditor() {
@@ -48466,16 +48706,33 @@ const modSurface = (() => {
         to: q.to,
         duration: q.duration ?? 4,
         ...(q.tracks ? {paths:q.tracks.map(t=>[t.name,t.param??t.key,...t.path])} : {}),
+        ...(q.yielded?.length ? { yielded: q.yielded.slice() } : {}),
         status: q.status
       };
     }
     const draft = side => (side ? tb : ta).value !== onDeck(side).code;
+    // Only independent paths from the autonomous pilot may yield to a DJ.
+    // A group, a targeted direction, a proposal and an API batch remain atomic.
+    function yieldPaths(q, blocked) {
+      const kept = q.tracks.filter(t => !blocked.has(t.pathIndex));
+      if (!kept.length) return false;
+      const yielded = [...(q.yielded || []), ...q.tracks.filter(t => blocked.has(t.pathIndex))
+        .map(t => [t.name, t.param ?? t.key])];
+      Object.assign(q, kept[0], { tracks: kept, yielded });
+      return true;
+    }
     function reason(q, d, at) {
       if (q.tracks) {
-        for(const t of q.tracks) {
-          const issue=reason(t,d,at);
-          if(issue) return issue;
+        const blocked = new Set();
+        let first;
+        for (const t of q.tracks) {
+          const issue = reason(t, d, at);
+          if (!issue) continue;
+          if (!q.independent || !['held_by_dj', 'pinned', 'changed'].includes(issue)) return issue;
+          first ||= issue;
+          blocked.add(t.pathIndex);
         }
+        if (blocked.size && !yieldPaths(q, blocked)) return first;
         return '';
       }
       const { side, name, key, owner } = q;
@@ -48621,7 +48878,10 @@ const modSurface = (() => {
             });
             const affects = t => t.side === side && t.route === 'strip' && t.key === 'db' && forVoice(side, t.name);
             clearWhere(affects, 'interrupted');
-            if (queued[side]?.tracks?.some(affects)) finish(queued[side], 'held_by_dj');
+            const q = queued[side];
+            if (q?.tracks?.some(affects) && (!q.independent ||
+                !yieldPaths(q, new Set(q.tracks.filter(affects).map(t => t.pathIndex)))))
+              finish(q, 'held_by_dj');
             panels[side] = null;
           }
           refreshMixGains();
@@ -49134,7 +49394,7 @@ const modSurface = (() => {
         return;
       const tracks = [],
         used = new Set();
-      for (const row of paths) {
+      for (const [pathIndex, row] of paths.entries()) {
         if (
           !Array.isArray(row) ||
           row.length < 2 ||
@@ -49154,6 +49414,7 @@ const modSurface = (() => {
           const peak = path.reduce((a, b) => (Math.abs(a) >= Math.abs(b) ? a : b), 0);
           tracks.push({
             ...t,
+            pathIndex,
             bar,
             order,
             duration,
@@ -49167,7 +49428,8 @@ const modSurface = (() => {
       if (queued[side] && (!immediate || queued[side].bar < bar + duration)) return { status: 'busy' };
       const id = ++number;
       for (const t of tracks) t.id = id;
-      const q = { ...tracks[0], tracks };
+      const independent = !!tracks[0].pilot && access[side] === 2 && !board.targeted;
+      const q = { ...tracks[0], tracks, independent };
       if (board.author === 'ollama')
         q.requested = paths.map(([i, ...points]) => [...board.knobs[i - 1].slice(0, 2), ...points]);
       const problem = reason(q, onDeck(side), immediate ? bar : nextBar);
@@ -49443,7 +49705,7 @@ const modSurface = (() => {
         knobs.push(src.knobs[i]);
         signs.push(sign);
       }
-      return { ...bundle, list: [], board: { ...src, list, knobs },
+      return { ...bundle, list: [], board: { ...src, list, knobs, targeted: true },
         data: { ...bundle.data, knobs, signs, choices: [] } };
     }
     function protectLowEnd(bundle, d) {
@@ -49521,6 +49783,8 @@ const modSurface = (() => {
         (q.bar + 1) +
         ' · ' +
         why[status]);
+      if (q.yielded?.length) notes[q.side] += ' · DJ prioritaire sur ' +
+        q.yielded.map(([name,key]) => name + '.' + key).join(', ');
       paint();
       return describe(q);
     }
@@ -52542,7 +52806,7 @@ const liveLab = (() => {
     $('aiClear').disabled = !(p.hint || p.hasHint || input.value);
   }
   function resumeBrief(run, p) {
-    if (!current(run, p) || !p.redo || p.job || run.flow.remote) return;
+    if (!current(run, p) || !p.redo || p.job || p.briefTimer || run.flow.remote) return;
     p.redo = false;
     queueMicrotask(() => conduct(run, p));
   }
@@ -52589,6 +52853,21 @@ const liveLab = (() => {
     modSurface.agreement.cancelPilot(p);
     p.plan.clear();
     p.redo = !clear;
+    // The local relay cancels Ollama when the HTTP client disconnects.
+    // Coalesce corrections before recomputing the next available phrase.
+    // A subscription or cloud request keeps its original billing lifecycle.
+    if (p.kind === 'local' && p.pulseMix && (p.job || p.briefTimer)) {
+      clearTimeout(p.briefTimer);
+      p.briefTimer = null;
+      if (!clear) {
+        p.preempted = true;
+        p.briefTimer = setTimeout(() => {
+          p.briefTimer = null;
+          resumeBrief(run, p);
+        }, 180);
+      } else p.preempted = false;
+      p.job?.abort();
+    }
     replan(run);
     if (!clear) {
       p.error = '';
@@ -53192,8 +53471,22 @@ const liveLab = (() => {
   function pulseEnabled(p) {
     return p.kind === 'local' && p.pulseMix && $('localPulse').checked;
   }
+  async function localTurn(p, music, signal) {
+    // Only retry a local rejection before inference, never a lost response.
+    const wait = p.preempted ? [150, 350] : [];
+    p.preempted = false;
+    for (let i = 0; ; i++) {
+      signal.throwIfAborted();
+      try {
+        return await localPost('direct', p.session, { model: p.model, ...music }, signal);
+      } catch (e) {
+        if (e.status !== 429 || i >= wait.length) throw e;
+        await new Promise(resolve => setTimeout(resolve, wait[i]));
+      }
+    }
+  }
   async function conduct(run, p) {
-    if (!p || !current(run, p) || !playing || p.job || run.flow.remote || Date.now() < p.retry) return;
+    if (!p || !current(run, p) || !playing || p.job || p.briefTimer || run.flow.remote || Date.now() < p.retry) return;
     const f = run.flow,
       local = p.kind === 'local';
     if (onDemand(p) && !p.requested) return;
@@ -53240,7 +53533,7 @@ const liveLab = (() => {
         const result = byPlan(p)
           ? await subscriptionTurn(f, p, 'plan', ctx.music, signal)
           : local
-            ? await localPost('direct', p.session, { model: p.model, ...ctx.music }, signal)
+            ? await localTurn(p, ctx.music, signal)
             : await claudePlan(f, ctx.music, signal);
         if (!current(run, p) || signal.aborted || ctrl !== p.job) return;
         if (generation !== p.generation) return;
@@ -55903,14 +56196,13 @@ const musicalReply = (() => {
     }
     return row;
   }
-  function measure(P, v, c, ear) {
+  function measure(P, v, c, ear, events = active(P, v, c)) {
     let rub = 0,
       unison = 0,
       span = 0,
       high = 0,
       last;
-    const events = active(P, v, c),
-      played = [];
+    const played = [];
     for (const e of events) {
       const k = tick(e.b);
       if (v.kind === 'bass' && ear.kick.has(k)) unison++;
@@ -56037,7 +56329,7 @@ const musicalReply = (() => {
   // A slow pad can span the entire phrase. Change a single inner voice at
   // its written location. Replacing this row with an eight-bar grid would
   // apply slow a second time on recompilation and move every release.
-  function sustained(P, v, { style, age, mix, take, input, relay }) {
+  function sustained(P, v, { style, age, mix, take, input, relay, allow }) {
     if (
       v.n.t !== 's' ||
       v.n.k !== 8 ||
@@ -56059,6 +56351,7 @@ const musicalReply = (() => {
     const rule = phraseDirection.get(style);
     const attacks = (p, x, c) => active(p, x, c).map(e => ({ b: e.b, d: e.d, pitch: tone(p, x, c, e) }));
     for (let c = age; c < age + 8; c++) bars.push({ c, ear: listen(P, v, c, mix), group: attacks(P, v, c) });
+    const seen = new Set();
     const sounding = bars.filter(row => row.group.length);
     if (sounding.length < 2) return [];
     const region = relay?.phase === 'exit' ? sounding.slice(-2) : sounding.slice(0, 2);
@@ -56071,6 +56364,9 @@ const musicalReply = (() => {
         const degree = +event.v + delta;
         if (degree < -14 || degree > 21 || pool.length >= 8) continue;
         const pattern = source.slice(0, k) + degree + source.slice(k + event.v.length);
+        if (seen.has(pattern)) continue;
+        seen.add(pattern);
+        if (allow && !allow(pattern)) continue;
         const voice = { ...v, n: timed(pattern) },
           trial = { ...P, v: P.v.map(x => (x === v ? voice : x)) };
         let price = 0,
@@ -56131,10 +56427,10 @@ const musicalReply = (() => {
     const skip = take % Math.max(1, pool.length);
     return pool.slice(skip).concat(pool.slice(0, skip));
   }
-  function candidates(P, v, { style, age = 0, seed = 0, take = 0, input = null, relay, contour, mix } = {}) {
+  function candidates(P, v, { style, age = 0, seed = 0, take = 0, input = null, relay, contour, mix, allow } = {}) {
     if (!v || v.mute || v.loop || input?.every(row => row.every(t => t === '~'))) return [];
     if (mix && (!audible(v.name, P, mix) || mix[v.name]?.db <= -40)) return [];
-    if (v.n.t === 's') return sustained(P, v, { style, age, mix, take, input, relay });
+    if (v.n.t === 's') return sustained(P, v, { style, age, mix, take, input, relay, allow });
     if (v.n.t === 'f') return [];
     const bars = phrase(v, age);
     if (!bars) return [];
@@ -56156,7 +56452,9 @@ const musicalReply = (() => {
         .join(' ');
     for (let c = age; c < age + 8; c++)
       if (!sections.some(s => s.c === c)) untouched.push([c, fingerprint(P, v, c)]);
-    const pool = new Map();
+    // A rejected pattern is final for this call too. Each trial hears the
+    // same frozen musical context, never a decision cached from another title.
+    const pool = new Map(), seen = new Set();
     for (let j = 0; j < 8; j++) {
       const rolls = seeded(stir(random, j)),
         edited = bars.slice(),
@@ -56185,7 +56483,9 @@ const musicalReply = (() => {
         diffs.push(input ? row.filter((cell, k) => (cell?.notes[0] ?? '~') !== input[b][k]).length : 0);
       }
       const pattern = '<' + edited.join(' ') + '>';
-      if (pool.has(pattern) || pattern.length > 2200) continue;
+      if (seen.has(pattern) || pattern.length > 2200) continue;
+      seen.add(pattern);
+      if (allow && !allow(pattern)) continue;
       const voice = { ...v, n: parsePat(pattern, 0) },
         trial = { ...P, v: P.v.map(x => (x === v ? voice : x)) };
       let penalty = 0,
@@ -56197,12 +56497,12 @@ const musicalReply = (() => {
       let previous;
       for (const ctx of sections) {
         const { c, ear, base } = ctx;
-        const a = measure(trial, voice, c, ear);
+        const heard = active(trial, voice, c);
+        const a = measure(trial, voice, c, ear, heard);
         if (!a.count || a.high > base.high || a.unison > base.unison || a.rub > base.rub + 0.06) {
           risk = true;
           break;
         }
-        const heard = active(trial, voice, c);
         const last = heard.at(-1);
         penalty += phrasing(trial, voice, ctx, heard, previous, leaving);
         if (SY.includes(v.kind)) previous = { at: c + last.b, pitch: tone(trial, voice, c, last) };
@@ -56519,6 +56819,7 @@ const writing = (() => {
       relay: isDirecting() && showRun?.flow?.relay && curBar >= showRun.flow.relay.bar && curBar < showRun.flow.relay.bar+8
         ? showRun.flow.relay : null,
       last: last[i],
+      timing: liveTiming.read(),
       meters: levels(i),
       recent: agreement.recent(i, d).slice(-24)
     };
@@ -56960,6 +57261,17 @@ const writing = (() => {
       if (cue) endCue();
       rendering = { q, job };
       draw(i);
+      // Leave the audio clock room to recover. Never launch a stale CUE after a wait.
+      if (liveTiming.busy()) {
+        liveTiming.deferred();
+        const limit = performance.now() + 1100;
+        while (liveTiming.busy() && performance.now() < limit) {
+          await new Promise(resolve => setTimeout(resolve, 60));
+          check(!job.cancel && waiting[i] === q && rendering?.job === job, 'cancelled', 'Proposition écartée.');
+          ready(q, nextBar);
+        }
+        check(!liveTiming.busy(), 'busy', 'Horloge chargée. Réessaie la préécoute dans un instant.');
+      }
       const { P } = compose(q, liveLab.writingBase(q.run, i, q.at)),
         n = 2,
         offset = Math.max(
@@ -57035,8 +57347,9 @@ const writing = (() => {
       return;
     }
     const id = identity(i);
-    if (focus[i] && (!d.P.v.some(v => v.name === focus[i] && !v.mute) || duo.writingPins(i).includes(focus[i])))
-      return;
+    if (focus[i] && (!d.P.v.some(v => v.name === focus[i] && !v.mute && !v.loop) ||
+        duo.writingPins(i).includes(focus[i]) || duo.silenced(d.P, focus[i]) ||
+        d.approval?.diff?.has(focus[i]))) return;
     const relay = phraseRelay.before(run,slot.bar);
     const input = {
       deck: labels[i],
@@ -57084,6 +57397,8 @@ const writing = (() => {
         );
         if (value.every(row => row.every(t => t === '~'))) return;
         verify(i,id);
+        check(bar >= nextBar, 'late', 'La phrase a déjà commencé.');
+        check(!dirty(i), 'draft', 'Brouillon en cours.');
         const v = onDeck(i).P.v.find(x => x.name === context.input.patternOnly);
         const choice = v && proposals(i,v,value,bar);
         check(choice, 'phrase', 'Cette réponse ne laisse pas assez de place à la phrase. La ligne reste intacte.');
@@ -57124,30 +57439,35 @@ const writing = (() => {
     const d = onDeck(i),
       e = d.origin;
     const style = e?.recipe.style || showRun?.flow?.style || $('lcStyle').value;
+    if (v.mute || v.loop || duo.kept(i, v.name) || duo.silenced(d.P, v.name) ||
+        d.approval?.diff?.has(v.name) || duo.writingConflict(i, v.name)) return;
     const age = Math.max(0, at - (e?.start ?? 0));
     const id = identity(i),
       key = [id.title, id.revision, v.name].join('/');
     const map = turns[i];
     const last = map.get(key);
-    const ideas = musicalReply.candidates(d.P, v, {
+    let avoided = 0;
+    const pool = musicalReply.candidates(d.P, v, {
       style,
       age,
       seed: e?.recipe.seed ?? d.P.seed,
       relay: e && showRun?.entries.includes(e) ? phraseRelay.before(showRun,at) : undefined,
       contour: phraseRelay.memoryFor(e,at),
       mix: i ? d.mix : mix,
-      input
+      input,
+      allow(pattern) {
+        const raw = voicePattern(v.raw, v.name, pattern);
+        if (!duo.writingConflict(i, v.name, { ...v, raw })) return true;
+        avoided++;
+        return false;
+      }
     });
-    const pool = ideas.filter((x) => {
-      const raw = voicePattern(v.raw, v.name, x.pattern);
-      return !duo.writingConflict(i, v.name, { ...v, raw });
-    });
-    const previous = pool.findIndex((x) => x.pattern === last);
     if (!pool.length) return;
+    const previous = pool.findIndex(x => x.pattern === last);
     const chosen = pool[(previous + 1) % pool.length];
-    if (map.size > 64) map.clear();
+    map.delete(key);
     map.set(key, chosen.pattern);
-    const avoided = ideas.length - pool.length;
+    if (map.size > 64) map.delete(map.keys().next().value);
     return {
       pattern: chosen.pattern,
       summary: chosen.summary + (avoided ? ' · ' + avoided + ' refus évité' + (avoided > 1 ? 's' : '') : '')
@@ -57560,6 +57880,7 @@ writing.init();
 // Document-local interface. Authorisations can only be changed in the DJ panel.
 window.TripudiumLive = Object.freeze({
   request: request => writing.call(request),
+  performance: liveTiming.read,
   inspect: (deck, bars=1) => structuredClone(modSurface.agreement.inspect(deck,bars)),
   check(code,bars=1) {
     try {
