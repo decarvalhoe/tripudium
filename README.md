@@ -234,7 +234,7 @@ Les tests demandent Node.js 22 et Chrome. [Vérifier Tripudium](docs/verificatio
 - **La profondeur.** București et peak time ont leur propre travail de fond. Les 43 autres niches partagent des profils et des palettes.
 - **Le test en salle.** Les corrections de niveau des 45 niches et les trois profils de master ont été mesurés dans Chrome. Leur comportement sur un long set et une sono de club reste à évaluer.
 - **Le matériel.** Les jogs et les voyants de la DDJ-FLX4 ne sont pas pilotés, et l’horloge MIDI externe n’est pas suivie.
-- **Ableton Live.** Une partition peut [rejoindre un set Live](docs/ableton-live.md) en clips MIDI. Le jeu en direct avec Live, par Ableton Link ou une sortie MIDI, reste à faire.
+- **Ableton Live.** Dans le [studio local](docs/ableton-live.md), Live joue les instruments et tient le tempo. Tripudium dirige les phrases, le mix et le relais entre A et B avec retour des niveaux. Sous Windows, lance `Tripudium-Ableton.cmd`.
 - **La projection.** Plusieurs sorties partagent une horloge logicielle, sans genlock.
 
 ## Documentation
@@ -251,7 +251,7 @@ Les tests demandent Node.js 22 et Chrome. [Vérifier Tripudium](docs/verificatio
 | [Tribal](docs/tribal.md) | Le rite en douze temps, ses sources, ses mesures et ses limites |
 | [Ce que le catalogue a donné](docs/recolte.md) | Douze études à ouvrir, les idées de l’agent et le sort des 180 fiches |
 | [Mixer des disques et des créations](docs/mix-automatique.md) | Le set hybride et les gestes de mix automatiques |
-| [Envoyer vers Ableton Live](docs/ableton-live.md) | Une piste MIDI et un clip par voix dans le set ouvert, par Producer Pal |
+| [Jouer avec Ableton Live](docs/ableton-live.md) | Direction en direct par Producer Pal et LivePilot, ou export MIDI ponctuel par voix |
 | [Bibliothèque de composition](recherche/base/README.md) | 53 repères dans Composition → Techniques, 1 481 conseils, 403 écoutes référencées et 794 exemples de code |
 | [Écriture mélodique](docs/melodie.md) | Motifs, phrases, nappes tenues, règles données aux agents IA, mesures et sources |
 | [Direction mélodique et harmonique](docs/harmonie.md) | Essais par niche, accords, échos, phrasé du thème et vérifications sur 45 styles |

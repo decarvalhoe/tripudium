@@ -1293,6 +1293,31 @@ a {
 .strip h3[role]:hover .name {
   text-decoration: underline;
 }
+#studioDlg:has(#abletonPanel:not([hidden])) #deskBar {display:none}
+#studioBody #abletonPanel {font-size:13px;line-height:1.5}
+#abletonPanel .abRow {display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#abletonPanel .abTop {padding:6px 0 14px;border-bottom:1px solid var(--line)}
+#abletonPanel .abTop strong {font:600 16px var(--mono);color:var(--a)}
+#abletonPanel .abTop small {font:12px var(--mono);color:var(--muted)}
+#abletonPanel .abTop span {margin-left:auto}
+#abletonPanel .abConfig {display:grid;grid-template-columns: minmax(260px,1fr) 1.26fr;gap:18px;margin-top:12px}
+#abletonPanel .abConfig label {display:flex;align-items:center;gap:10px;justify-content:space-between;margin:0 0 10px}
+#abletonPanel select {max-width:63%;min-width:0;flex:1}
+#abletonPanel #abHint {min-width:0;flex:1;font:13px var(--mono);background:#111317;color:inherit;border:1px solid var(--line);padding:8px;border-radius:5px}
+#abletonPanel .abTrack {display:grid;grid-template-columns:78px minmax(70px,1fr) minmax(60px,22%) 48px;gap:9px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)}
+#abletonPanel .abTrack select {width:100%;max-width:none}
+#abletonPanel meter {width:100%;accent-color:var(--a)}
+#abletonPanel #abMaster {max-width:84px}
+#abletonPanel #abStop {color:#ffab99;border-color:#984435}
+#abletonPanel #abLog {white-space:pre-line;font:12px/1.7 var(--mono);min-height:42px;margin:12px 0 0;color:#bccbd8}
+#abletonPanel .abQuiet {color:var(--muted);font-size:12px;margin:7px 0}
+#abletonPanel a {color:var(--a)}
+#abletonPanel #abError {color:#ffbc97;margin:6px 0}
+#abletonPanel .abSteps {display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:12px 0}
+#abletonPanel .abSteps i {height:4px;border-radius:1px;background:#3c424a}
+#abletonPanel .abSteps i.on {background:var(--a)}
+@media(max-width:750px){#abletonPanel .abConfig{grid-template-columns:1fr;gap:5px}}
+
 #studioDlg {
   width: min(1080px, calc(100% - 24px));
   background: #141519;
@@ -8507,7 +8532,7 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
 <dialog id="studioDlg" data-title="Studio">
  <div class="studioNav" role="group" aria-label="Espace audio">
   <button data-page="mix">Platines</button><button data-page="track">Piste</button><button data-page="compose">Composer</button><button data-page="set">Set live</button>
-<button data-page="agent">Agent</button><button data-page="master">Master &amp; FX</button><button data-page="route">Sorties</button>
+<button data-page="agent">Agent</button><button data-page="ableton">Ableton</button><button data-page="master">Master &amp; FX</button><button data-page="route">Sorties</button>
  </div>
  <div id="deskBar">
   <button class="go" id="deskPlay">Jouer</button><strong id="deskBpm"></strong><span id="deskBarNo"></span><div class="spacer"></div>
@@ -8673,6 +8698,49 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
    <div class="row nums" id="levels"><span id="masterPeak"></span><span id="reduce"></span><span id="phase"></span><div class="spacer"></div><button id="flatMaster">Réinitialiser</button></div>
    <div class="pair"><article><h3>Couleur du master</h3><div id="masterEdit"></div></article>
    <article><h3>Retours &amp; dynamique</h3><label>Écho ping-pong<select id="syncDelay"><option value=".25">1/16</option><option value=".5">1/8</option><option value=".75">1/8 pointée</option><option value="1">1/4</option></select></label><div id="fxEdit"></div></article></div>
+  </section>
+  <section data-pane="ableton" id="abletonPanel" hidden>
+   <div class="abRow abTop">
+    <strong id="abClock">Live · hors ligne</strong><small id="abPosition">4/4 · phrases de 4 mesures</small>
+    <span>Master</span><meter aria-label="Niveau du master Live" id="abMaster" min="0" max="1" high=".88" optimum=".5"></meter>
+    <button id="abStop" disabled>Arrêter Live</button>
+   </div>
+   <div id="abLocal" hidden>
+    <h3>Jouer avec le moteur sonore d’Ableton Live</h3>
+    <p>Ouvre Live avec Producer Pal et LivePilot sur le poste audio. Lance <code>node outils/direct-live.cjs</code> dans le dossier Tripudium.</p>
+    <p><a href="http://127.0.0.1:17857/?ableton=1" target="_blank" rel="noopener noreferrer">Ouvrir le studio local ↗</a> · <a href="https://github.com/decarvalhoe/tripudium/blob/main/docs/ableton-live.md" target="_blank" rel="noopener noreferrer">Installation</a></p>
+    <p class="abQuiet">Le navigateur public ne pilote pas ta machine. Exporte ta partition si tu veux la transférer au studio local.</p>
+   </div>
+   <div id="abControls" hidden>
+    <div class="abSteps" id="abSteps" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="abRow">
+     <button id="abConnect">Connecter Live</button><button id="abCast" disabled>Proposer les timbres</button><button id="abPrepare" disabled>Préparer les pistes</button>
+     <button class="go" id="abPlay" disabled>Jouer dans Live</button>
+     <span id="abStatus" role="status"></span>
+    </div>
+    <div id="abError" role="alert"></div>
+    <div class="abConfig">
+     <div>
+      <label>Partition<select id="abDeck"><option value="demo">Fil de cuivre · démo</option><option value="A">A · code évalué</option><option value="B">B · code évalué</option></select></label>
+      <label>Direction<select id="abModel"><option value="">Tripudium · règles locales</option></select></label>
+      <div class="abRow"><input id="abHint" maxlength="400" aria-label="Consigne musicale pour le modèle local" placeholder="Plus d’espace avant le retour…" disabled><button id="abSend" disabled>Guider</button></div>
+      <p class="abQuiet">Imposer un geste à la prochaine phrase libre</p>
+      <div class="abRow">
+       <select id="abTarget" aria-label="Piste à diriger"><option value="tops">Percus</option><option value="lead">Motif</option><option value="pad">Accords</option><option value="drums">Kick</option><option value="bass">Basse</option></select>
+       <select id="abMove" aria-label="Geste à imposer"><option value="pan">Panoramique</option><option value="monter">Monter</option><option value="respirer">Aérer</option><option value="repondre">Répondre</option><option value="suspendre">Suspendre</option><option value="tenir">Tenir</option></select>
+       <button id="abPush" disabled>Imposer</button>
+      </div>
+      <p><label><span>Automatiser volume et panoramique</span><input id="abAuto" type="checkbox" checked></label></p>
+      <label><span>Créer un nouveau groupe de pistes</span><input id="abFresh" type="checkbox"></label>
+      <p class="abQuiet">Live fixe le tempo. Préparation à l’arrêt, sans enregistrement ni pistes armées. Seuls les deux clips de travail par piste TRP sont réécrits. Un changement d’instrument crée de nouvelles pistes.</p>
+     </div>
+     <div>
+      <div id="abTracks"></div>
+      <div class="abQuiet" id="abCatalog">Les instruments et VST disponibles apparaissent après connexion.</div>
+     </div>
+    </div>
+    <div id="abLog"></div>
+   </div>
   </section>
   <section data-pane="route" hidden>
    <div class="pair">
@@ -22287,6 +22355,7 @@ function transport() {
   $('audioState').textContent = playing ? R.x.sampleRate / 1000 + ' kHz' : 'Audio prêt';
 }
 async function play(fileSide = null) {
+  if (liveHost.active()) return say('Ableton joue déjà. Arrête Live depuis le studio.', true);
   daUI.stop();
   endAudition();
   if (printing) printing.cancel = true;
@@ -22349,6 +22418,7 @@ async function play(fileSide = null) {
   }
 }
 function stop(panic = false) {
+  if (liveHost.active()) liveHost.stop();
   writing.reset(true);
   modSurface.agreement.reset(true);
   liveLab.cancelBoot();
@@ -22423,6 +22493,7 @@ function stop(panic = false) {
   say(panic ? 'Arrêt d’urgence · son coupé' : 'Lecture arrêtée');
 }
 function toggle() {
+  if (liveHost.active()) return liveHost.stop();
   if (playing || starting) stop();
   else play();
 }
@@ -36984,7 +37055,7 @@ function scoreWindow(P, bars = 1, events = true, start = 0, isolated = false) {
   for (let c = 0; c < bars; c++) {
     const report = (program, voice, e, index) => {
       const V = e.lock?.sound ? withSound(voice, e.lock.sound) : voice;
-      const pos = c + e.b,
+      const pos = start + c + e.b,
         o = {};
       for (const k in V.p) o[k] = V.p[k](pos);
       if (e.lock?.room != null) o.room = e.lock.room;
@@ -39870,6 +39941,7 @@ function selectStudio(tab) {
         'Écoute sur la sortie système à l’arrêt. B suit le tempo de A. Le cadenas garde une partie quand tu changes de graine.',
       set: 'Agent local · intro, développement, transitions, sortie. Les réglages du master et du casque restent libres.',
       agent: 'Aucun appel externe automatique.',
+      ableton: 'La musique sort de Live. Les niveaux affichés sont ceux de Live.',
       route: ''
     }[tab]
   );
@@ -56820,6 +56892,7 @@ const writing = (() => {
         ? showRun.flow.relay : null,
       last: last[i],
       timing: liveTiming.read(),
+      ableton: window.TripudiumLive?.ableton?.() ?? null,
       meters: levels(i),
       recent: agreement.recent(i, d).slice(-24)
     };
@@ -57878,7 +57951,211 @@ modSurface.init();
 modSurface.agreement.init();
 writing.init();
 // Document-local interface. Authorisations can only be changed in the DJ panel.
+// Native Live owns the transport. Only committed programs can feed a clip.
+const liveHost = (() => {
+  const local = location.origin === 'http://127.0.0.1:17857';
+  const captions={drums:'Kick',tops:'Percus',bass:'Basse',lead:'Motif',pad:'Accords'};
+  const keys={kick:36,snare:38,clap:39,hat:42,open:46,rim:37,tom:45,cow:56,conga:64,riser:49};
+  const roleOf=k=>k==='kick'?'drums':DR.includes(k)?'tops':k==='bass'?'bass':
+    ['pad','keys','stab','dub','haze','satin','felt','tine','prism'].includes(k)?'pad':'lead';
+  const demo=['bpm 142','scale g minor','swing .08','feel .07','duck .46','space studio','seed 483',
+    'kick "x*4" gain .82 decay .28 punch .76','hat "~ x ~ x ~ x ~ [x o]" gain .30 decay .093',
+    'clap "~ x ~ x" gain .36 room .21','bass "~ 0 ~ 0 ~ 0 ~ <2 -2>" gain .54 gate .58 cut 360',
+    'acid "0 ~ 7 ~ 2 3 ~ 0 ~ -2 ~ 2 0 ~ <3 5> ~" gain .36 cut 380..2600/4:sin reso 8 decay .16 delay .22'].join('\n');
+  const controls={}, el=id=>$('ab'+id);
+  let state=null, connected=false, busy=false, ready=false, polling=false, feeding=false, sent='', lastP, timer, demoP;
+  const phase={connected:'Connecté',ready:'Pistes prêtes',preparing:'Préparation',playing:'En lecture',check:'Vérifie Live',offline:'Hors ligne'};
+  const active=()=>local&&(state?.phase==='playing'||feeding);
+  const program=()=>el('Deck').value==='demo'?(demoP??=compile(demo)):onDeck(el('Deck').value==='B'?1:0)?.P;
+  function score(start=0){
+    const P=program();
+    if(!P?.v?.length)throw Error('Évalue la partition sur la platine choisie.');
+    const data=scoreWindow(P,4,true,start), voices=new Map(data.voices.map(v=>[v.name,v]));
+    const channels=new Map();
+    for(const v of data.voices)if(!v.mute)channels.set(roleOf(v.kind),[]);
+    for(const e of data.events){
+      const v=voices.get(e.voice);
+      if(!v||v.mute)continue;
+      const p=e.midi==null?keys[v.kind]:Math.round(e.midi);
+      const b=Math.max(0,(e.bar-1)*4+e.beat-1);
+      if(!(b<=15.992)||!Number.isInteger(p)||p<0||p>127)continue;
+      const l=Math.min(16-b,Math.max(.0081,DR.includes(v.kind)?.18:e.durationBars*3.6));
+      channels.get(roleOf(v.kind)).push([b,p,l,Math.min(119,Math.max(1,Math.round(106*Math.sqrt(e.gain))))]);
+    }
+    return {bpm:data.bpm,start,deck:el('Deck').value==='B'?'B':'A',lanes:Array.from(channels,([role,notes])=>({role,notes}))};
+  }
+  async function call(action,args={}){
+    const r=await fetch('/live',{method:'POST',headers:{'Content-Type':'application/json','X-Tripu':'live'},body:JSON.stringify({action,...args})});
+    const data=await r.json();
+    if(!r.ok)throw Error(data.error||'Commande refusée.');
+    return data;
+  }
+  function warn(e){el('Error').textContent=e?.message||e||'';}
+  function buttons(){
+    const locked=busy||active();
+    el('Connect').disabled=locked;
+    el('Prepare').disabled=!connected||locked;
+    el('Cast').disabled=!connected||locked||!el('Model').value;
+    el('Play').disabled=!ready||locked;
+    el('Stop').disabled=!active();
+    for(const k of ['Auto','Fresh','Model'])el(k).disabled=locked;
+    el('Deck').disabled=busy||!feeding&&active();
+    el('Hint').disabled=!el('Model').value;
+    el('Send').disabled=busy||!feeding||!el('Model').value;
+    el('Push').disabled=busy||!feeding;
+    if(ready&&state?.roles){
+      for(const o of el('Target').options)o.disabled=!state.roles.includes(o.value);
+      if(!state.roles.includes(el('Target').value))el('Target').value=state.roles[0];
+    }
+    for(const [role,c] of Object.entries(controls)){
+      c.select.disabled=!connected||locked;
+      c.mute.disabled=busy||!ready||!state?.roles?.includes(role);
+    }
+  }
+  function describe(g){
+    if(!g)return 'partition';
+    return (g.source==='ollama'?state.model:g.source)+' · '+captions[g.role]+' · '+({repondre:'répondre'}[g.move]||g.move)+
+      (state.automate?' · '+(g.trim>0?'+':'')+g.trim+' dB'+(g.pan?' · pan '+(g.pan>0?'+':'')+g.pan+' %':''):'');
+  }
+  function show(s){
+    state=s;
+    const playing=s.phase==='playing', beat=Math.floor(s.beat||0);
+    el('Clock').textContent=s.bpm?'Live · '+Number(s.bpm.toFixed(2))+' BPM':'Live · hors ligne';
+    el('Position').textContent=playing?'Mesure '+(Math.floor(beat/4)+1)+' · temps '+(beat%4+1)+' · clip '+'AB'[s.slot]:'4/4 · phrases de 4 mesures';
+    el('Status').textContent=(phase[s.phase]||'')+(s.progress?' · '+captions[s.progress]:'')+(s.agent&&playing?' · '+s.agent:'');
+    for(const [i,c] of Array.from(el('Steps').children).entries())c.classList.toggle('on',playing&&i===Math.floor(beat/4)%4);
+    el('Master').value=playing?s.analysis?.master||0:0;
+    for(const [role,c] of Object.entries(controls)){
+      const v=s.analysis?.lanes.find(l=>l.role===role);
+      c.level.value=playing?v?.level||0:0;
+      const mute=v?.mute??s.mutes?.[role]??false;
+      c.mute.setAttribute('aria-pressed',String(mute));
+      c.mute.textContent=mute?'Ouvrir':'Mute';
+    }
+    el('Log').textContent=playing?('En cours · phrase '+s.turn+' · '+describe(s.applied)+'\n'+
+      (s.queued?'Au prochain départ · '+describe(s.queued.gesture):'Le clip en cours boucle jusqu’à la prochaine proposition.')+
+      (s.override?'\nRéservé · '+describe(s.override):'')):'';
+    if(s.error)warn(s.error);
+    buttons();
+  }
+  function catalog(s){
+    const plugins=s.choices.filter(n=>/^(VST|AU)/.test(n));
+    el('Catalog').textContent=(s.choices.length-plugins.length)+' instruments et préréglages Live · '+(plugins.length?plugins.length+' plug-ins':'aucun plug-in instrument détecté');
+    for(const [role,c] of Object.entries(controls)){
+      c.select.replaceChildren(...s.choices.map(n=>new Option(n,n)));
+      if(s.choices.includes(s.selected[role]))c.select.value=s.selected[role];
+    }
+    const prev=el('Model').value;
+    el('Model').replaceChildren(new Option('Tripudium · règles locales',''),...s.models.map(n=>new Option(n,n)));
+    if(s.models.includes(prev))el('Model').value=prev;
+  }
+  async function poll(){
+    if(polling||!local)return;
+    polling=true;
+    try{
+      const s=await call('status');
+      if(busy&&s.phase!=='preparing')return;
+      if(s.phase!=='playing'){
+        feeding=false;
+        clearInterval(timer);
+        if(s.phase==='check')ready=false;
+      }
+      show(s);
+      if(!feeding)return;
+      const offset=(s.queued?.start??s.start)+4;
+      const stamp=el('Deck').value+'-'+offset;
+      const P=program();
+      if(stamp!==sent||lastP!==P){
+        await call('next',{score:score(offset)});
+        sent=stamp;lastP=P;warn('');
+      }
+    }catch(e){if(!e.message.includes('déjà engagée'))warn(e);}
+    finally{polling=false;}
+  }
+  function monitor(){
+    clearInterval(timer);
+    timer=setInterval(poll,420);
+  }
+  async function act(action,extra={}){
+    if(busy&&action!=='stop')return;
+    busy=true;warn('');
+    try{
+      if(['start','prepare'].includes(action)&&(playing||starting))throw Error('Arrête la lecture audio interne de Tripudium.');
+      if(action==='cast'){
+        buttons();el('Status').textContent='Choix des timbres…';
+        const {instruments}=await call('cast',{model:el('Model').value,hint:el('Hint').value,score:score()});
+        for(const [role,name] of Object.entries(instruments))controls[role].select.value=name;
+        ready=false;el('Status').textContent='Proposition modifiable · '+Object.keys(instruments).length+' groupes';
+        return;
+      }
+      if(action==='stop'){feeding=false;clearInterval(timer);}
+      if(action==='prepare'){
+        ready=false;
+        extra={score:score(),instruments:Object.fromEntries(Object.entries(controls).map(([k,c])=>[k,c.select.value])),fresh:el('Fresh').checked};
+        el('Status').textContent='Chargement des instruments…';
+      }
+      if(action==='start'){
+        extra={score:score(),model:el('Model').value,automate:el('Auto').checked,hint:el('Hint').value};
+        el('Status').textContent='Synchronisation…';feeding=true;sent='';
+      }
+      if(action==='connect'){ready=false;connected=false;el('Status').textContent='Connexion…';}
+      buttons();
+      const s=await call(action,extra);
+      if(action==='connect'){connected=true;catalog(s);}
+      if(action==='prepare'){ready=true;el('Fresh').checked=false;}
+      if(action==='start')monitor();
+      if(s.phase==='check')ready=false;
+      show(s);
+    }catch(e){
+      if(action==='start')feeding=false;
+      el('Status').textContent='';warn(e);
+    }finally{busy=false;buttons();}
+  }
+  el('Local').hidden=local;
+  el('Controls').hidden=!local;
+  if(local){
+    for(const [role,caption] of Object.entries(captions)){
+      const row=document.createElement('div'), label=document.createElement('label'), select=document.createElement('select'), level=document.createElement('meter'), mute=document.createElement('button');
+      row.className='abTrack';label.textContent=caption;select.id='ab-'+role;label.htmlFor=select.id;
+      select.append(new Option('—',''));
+      select.onchange=()=>{ready=false;buttons();};
+      level.max=1;level.setAttribute('aria-label','Niveau · '+caption);level.high=.88;level.optimum=.5;
+      mute.textContent='Mute';mute.setAttribute('aria-label','Couper ou ouvrir · '+caption);
+      mute.onclick=()=>act('mute',{role,mute:mute.getAttribute('aria-pressed')!=='true'});
+      row.append(label,select,level,mute);el('Tracks').append(row);controls[role]={select,level,mute};
+    }
+    el('Fresh').onchange=()=>{ready=false;buttons();};
+    el('Deck').onchange=()=>{if(!active())ready=false;buttons();};
+    el('Connect').onclick=()=>act('connect');
+    el('Cast').onclick=()=>act('cast');
+    el('Prepare').onclick=()=>act('prepare');
+    el('Play').onclick=()=>act('start');
+    el('Stop').onclick=()=>act('stop');
+    el('Model').onchange=buttons;
+    el('Send').onclick=()=>act('next',{hint:el('Hint').value});
+    el('Push').onclick=()=>act('next',{override:{role:el('Target').value,move:el('Move').value}});
+    // Interpolation is for display only. All launch decisions use Live's time.
+    setInterval(()=>{
+      const s=state;
+      if(s?.phase!=='playing'||!s.at)return;
+      const beat=Math.floor(s.beat+Math.max(0,Math.min(3600,Date.now()-s.at))*s.bpm/60000);
+      el('Position').textContent='Mesure '+(Math.floor(beat/4)+1)+' · temps '+(beat%4+1)+' · clip '+'AB'[s.slot];
+      for(const [i,c] of Array.from(el('Steps').children).entries())c.classList.toggle('on',i===Math.floor(beat/4)%4);
+    },95);
+    buttons();
+    setTimeout(async()=>{
+      try{const s=await call('status');if(s.phase==='playing'){show(s);monitor();}}catch(e){warn(e);}
+    },350);
+  }
+  if(new URLSearchParams(location.search).has('ableton'))setTimeout(()=>{
+    if(!$('studioDlg').open)$('studio').click();
+    selectStudio('ableton');
+  },350);
+  return {active,stop:()=>act('stop'),read:()=>state?structuredClone(state):null};
+})();
+
 window.TripudiumLive = Object.freeze({
+  ableton: liveHost.read,
   request: request => writing.call(request),
   performance: liveTiming.read,
   inspect: (deck, bars=1) => structuredClone(modSurface.agreement.inspect(deck,bars)),
