@@ -122,6 +122,7 @@ Tous les modèles sont simulés.
 | `publication.cjs` | Comparaisons en ligne, isolation des liens d’écoute, restauration de la conduite |
 | `regie.cjs` | Relais WebGL et messages OSC vers un récepteur de test |
 | `resolume.cjs` | Opacité de couche, débrayage, noir et perte de liaison |
+| `vers-live.cjs` | [Envoi vers Ableton Live](ableton-live.md) : noms des hauteurs, notes de batterie, voix écartées, appels à Producer Pal simulés |
 
 Sous Windows, `Tripudium.cmd --test` vérifie le pont Spout et NDI : paramètres, textures, contrôle d’accès, format des blocs audio et mise au noir, sans ouvrir de source.
 
