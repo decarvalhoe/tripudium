@@ -1,5 +1,7 @@
 # Vérifier Tripudium
 
+Pour cibler les interactions entre le moteur, la banque, le DJ, le modèle et les écrans, lance `node tests/six-axes.cjs`. Les fichiers de musique, les réponses et la panne du pont sont simulés. Voir le [protocole des six contrôles](six-axes.md).
+
 [Présentation du projet](../README.md) · [Manuel](manuel.md)
 
 Tripudium n’a pas d’étape de compilation. Les tests ouvrent `index.html` dans un vrai Chrome, sans fenêtre et son coupé, et contrôlent les notes, le rendu audio, l’image et les gestes du DJ. Aucun n’appelle un service payant et aucun ne lit ta bibliothèque musicale.

@@ -21,6 +21,9 @@ async function main() {
     const p = await browser.newPage({ viewport: {width: 1440, height: 960} });
     const url = 'http://127.0.0.1:17849/?live=ldnSoul&set=128.story.64117';
     const events = [], errors = [];
+    // Mirror actual client disconnects through the test's loopback proxy.
+    const connections = new WeakMap();
+    p.on('requestfailed', q => connections.get(q)?.destroy());
     p.on('pageerror', e => errors.push(e.message.slice(0, 120)));
     await p.route('**/*', async route => {
       const q = route.request(), u = new URL(q.url());
@@ -47,6 +50,7 @@ async function main() {
             route.fulfill({status: res.statusCode, headers: res.headers, body}).catch(() => {}).finally(resolve);
           });
         });
+        connections.set(q, proxy);
         proxy.on('error', () => route.abort().catch(() => {}).finally(resolve));
         proxy.end(q.postDataBuffer() || undefined);
       });
