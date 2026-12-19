@@ -1,5 +1,48 @@
 # Tripudium et Ableton Live
 
+## Atelier de composition partagé
+
+**Live héberge les instruments, les racks, les effets et leurs modulations.** Tripudium garde le code de chaque voix et peut recevoir les retouches MIDI et les courbes du Set. Le son sort de l’interface audio choisie dans Live. Sur GitHub Pages, le bouton du studio ouvre le poste local. Les deux origines ont des espaces de sauvegarde séparés. Pour reprendre un code du site, copie-le dans A ou B du studio local.
+
+### Installer le lien une fois
+
+1. Active la surface LivePilot dans Live. L’atelier a été testé avec Live Suite 12.4.16 et LivePilot 1.31.1 sur le port local 9878. Libère ce port de tout autre client. L’atelier fonctionne sans Producer Pal.
+2. Dans Tripudium, lance `node outils/installer-atelier.cjs` avec Node 22 ou plus récent. Si la Bibliothèque utilisateur se trouve ailleurs, passe en argument le dossier `Remote Scripts/LivePilot` entre guillemets. Le script installe uniquement `tripudium_studio.py` et sauvegarde son ancienne version en cas de mise à jour. Il laisse les fichiers de LivePilot intacts. Pour retirer le module, supprime ce fichier dans la surface et redémarre Live.
+3. Lance `Tripudium-Ableton.cmd` sous Windows ou `node outils/direct-live.cjs` puis [ouvre l’atelier](http://127.0.0.1:17857/?ableton=1). Dans **Studio → Ableton → Atelier**, clique sur **Relier le Set**. Au premier appel après un redémarrage, si le module manque en mémoire, le pont demande à LivePilot de recharger ses modules à l’arrêt. Après une mise à jour du module déjà chargé, redémarre Live.
+4. Pour créer des pistes, ajouter des appareils ou produire une nouvelle version, utilise un Set en 4/4, transport et enregistrement arrêtés, pistes désarmées. La lecture en direct à cinq groupes et l’atelier sont deux modes séparés.
+
+### De la niche au clip
+
+- Génère une phrase dans **Composition** et choisis son éditeur A ou B, ou utilise la démo. L’atelier lit le texte visible, y compris les modifications en attente. Donne un nom à la liaison, choisis la première mesure, la durée (jusqu’à 16 mesures) et une voix ou toutes. **Créer les pistes** ajoute une piste MIDI par voix et une première scène de clips en boucle. Les pistes précédentes sont conservées. Une voix précédée de `_` crée une piste muette.
+- Clique sur **Équiper les pistes vides** pour essayer les préréglages proposés. Pour choisir toi-même, sélectionne une voix puis cherche dans les instruments, les effets MIDI ou audio, les batteries, les sons, Max for Live, les plug-ins ou la bibliothèque utilisateur. Les résultats dépendent du navigateur que Live expose. Si un résultat manque ou si la piste a déjà un instrument, charge-le directement dans Live puis clique sur **Actualiser**. Un avertissement signale les notes sans pad dans les Drum Racks. **Pad → code** propose la note du pad choisi pour les frappes générées.
+- **▶ Clips** lance les clips de la version en suivant le transport de Live. **■ Clips** ne commande que ces clips. Le tempo de Live est conservé. Le bouton **Régler Live à … BPM** applique le tempo du code à l’ensemble du Set à l’arrêt.
+- Pour conserver le projet, enregistre le Set dans Live et garde le dossier local `~/.tripudium/partitions`. Il contient le code et les références MIDI de chaque version. Les deux sont utiles pour retrouver les liaisons sur un autre poste. Garde les noms Tripu des pistes et des clips. Leur ordre et leur emplacement en Session peuvent changer. Les doublons et les boucles redimensionnées bloquent la lecture de la liaison.
+
+### De Live au code, puis retour dans une nouvelle scène
+
+1. Édite les notes dans le piano roll de Live. **Comparer avec Live** indique les mesures modifiées, voix par voix. Le point de comparaison est le clip réellement écrit. Live peut réunir des unissons ou raccourcir des notes qui se chevauchent.
+2. Pour garder A intact, clique sur **Copie sur B…**. Ce raccourci sélectionne B et prévisualise le retour depuis le code lié. L’autre option, **Fusionner avec l’éditeur**, conserve les changements sur les mesures indépendantes et refuse une réécriture concurrente. **Remplacer le brouillon B** dépose le texte. Évalue-le dans Composition pour le jouer. Le transfert ne lance pas le son.
+3. **Code → nouvelle version** duplique les clips dans une scène libre des mêmes pistes. Seules les mesures touchées sont réécrites. Les enveloppes natives sont conservées avec le clip. Les instruments et le mix de piste sont partagés entre versions. Si les notes ont changé après la comparaison, relis-les. **Priorité au code** permet de retenir le code pour la copie en cas de conflit connu. Pour ajouter des voix, crée une autre liaison.
+4. Pour revenir sur une mesure générative, supprime sa ligne `// @live`. Le texte de la voix originale reste en place. Exemple pour modifier la troisième mesure d’un cycle de huit qui commence à la mesure 1.
+
+```text
+// @live bass 1 8 3 24:43:300:85 960:46:240:94
+// @live bass 1 8 4 -
+// @pad conga 40
+```
+
+Chaque note est décrite par son départ en ticks dans la mesure (960 par noire), son numéro MIDI, sa durée et sa vélocité. Quatre champs facultatifs conservent le mute, la probabilité en millièmes, la variation de vélocité et la vélocité de relâchement. Le tiret impose une mesure silencieuse. Les retouches se répètent à partir de la mesure de départ. Le moteur web conserve son propre timbre et ses enveloppes. Une probabilité ne garantit pas les mêmes tirages aléatoires dans les deux logiciels.
+
+### Instruments, macros et modulateurs
+
+Sélectionne un appareil, une chaîne de rack, ou **Mix · piste**. Les curseurs agissent dans Live. Les paramètres verrouillés, automatisés ou en cours d’enregistrement sont protégés. Clique sur le **nom** d’un paramètre pour le relier à une commande du langage, par exemple Frequency à `cut`. **Live → code** lit la valeur fixe ou l’enveloppe du clip et propose une ligne `// @courbe` dans le brouillon. **Code → enveloppe** échantillonne le paramètre de la voix et écrit une enveloppe sur une nouvelle version du clip. Si un appareil est déplacé, actualise la sélection.
+
+Les courbes sont prises tous les quarts de temps, soit seize valeurs par mesure. Les valeurs normalisées sont converties dans l’intervalle de la commande choisie, avec une échelle logarithmique pour `cut` et `hpf`. C’est une traduction du mouvement. Les unités et la réponse sonore varient selon l’appareil. Les affectations internes des LFO, les interfaces de plug-ins, les routages complexes et les effets non exposés restent éditables dans Live. Le canal de retour porte sur les clips MIDI Session liés et les paramètres exposés. Il ne reconstruit pas un fichier ALS, une piste Arrangement, un signal audio, le MPE ou la forme exacte d’une courbe native dans le navigateur.
+
+Références techniques utiles pour approfondir le [modèle des clips MIDI](https://docs.cycling74.com/apiref/lom/clip/), les [paramètres d’appareils](https://docs.cycling74.com/apiref/lom/deviceparameter/) et les [enveloppes de clip de Live](https://www.ableton.com/en/live-manual/12/clip-envelopes/).
+
+Pour vérifier le parcours hors ligne, lance `node tests/atelier-live.cjs`. Les essais utilisent Chrome isolé et un adaptateur simulé, sans écrire dans ton Set.
+
 ## Jouer en direct
 
 Tripudium écrit les notes et dirige le mix. Live joue les instruments, garde son tempo et lance les clips à la grille. Le studio local fonctionne même sans modèle. Le site public propose un lien vers le poste audio, sans accès direct aux commandes de Live.
@@ -9,7 +52,7 @@ Tripudium écrit les notes et dirige le mix. Live joue les instruments, garde so
 1. Ouvre un set Session dédié en 4/4 avec au moins deux scènes, sans clip Arrangement et sans boucle Arrangement. Arrête le transport et les clips, coupe l’enregistrement et désarme les pistes. Pour la démo, règle Live à 142 BPM.
 2. Vérifie que le device [Producer Pal](https://producer-pal.org/) et son script sont actifs, avec l’API locale sur le port 3350. Active la surface LivePilot sur le port 9878. Un autre client LivePilot peut reprendre sa connexion. Le poste d’essai utilisait Live Suite 12.4.16 et Producer Pal 2.6.1.
 3. Installe Node.js 22 ou ultérieur. Sous Windows, lance `Tripudium-Ableton.cmd`. Sur les autres systèmes, lance `node outils/direct-live.cjs` dans le dépôt puis ouvre [le Studio local](http://127.0.0.1:17857/?ableton=1). Garde le terminal ouvert.
-4. Clique sur **Connecter Live**. Garde **Fil de cuivre** pour un premier essai ou choisis une partition déjà évaluée sur A ou B. Les brouillons restent dans l’éditeur.
+4. Ouvre **Set dirigé · 5 groupes** puis clique sur **Connecter Live**. Garde **Fil de cuivre** pour un premier essai ou choisis une partition déjà évaluée sur A ou B. Les brouillons restent dans l’éditeur.
 5. Utilise les menus par groupe pour choisir un instrument ou un plug-in. Avec un modèle Ollama local, **Proposer les timbres** remplit les menus à partir du registre, de la densité et de la durée des notes. Les choix restent modifiables. Une sélection de racks et de préréglages natifs est vérifiée sur le poste. Les instruments VST, VST3 ou AU dépendent du catalogue de Live. Un plug-in doit déjà être installé, autorisé et reconnu par Live.
 6. Clique sur **Préparer les pistes**, puis **Jouer dans Live**. Garde l’onglet ouvert. La lecture commence au premier temps. **Arrêter Live** coupe les clips du groupe. Lorsque le pont a toujours la main et qu’aucun autre clip ne joue, il arrête le transport et retrouve la position initiale. Si le pont se déconnecte, vérifie directement les clips TRP et le transport dans Live.
 

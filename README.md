@@ -251,7 +251,7 @@ Les tests demandent Node.js 22 et Chrome. [Vérifier Tripudium](docs/verificatio
 | [Tribal](docs/tribal.md) | Le rite en douze temps, ses sources, ses mesures et ses limites |
 | [Ce que le catalogue a donné](docs/recolte.md) | Douze études à ouvrir, les idées de l’agent et le sort des 180 fiches |
 | [Mixer des disques et des créations](docs/mix-automatique.md) | Le set hybride et les gestes de mix automatiques |
-| [Jouer avec Ableton Live](docs/ableton-live.md) | Direction en direct par Producer Pal et LivePilot, ou export MIDI ponctuel par voix |
+| [Composer et jouer avec Ableton Live](docs/ableton-live.md) | Clips MIDI par voix, réimport dans A/B, appareils, macros et enveloppes avec LivePilot. Le set dirigé à cinq groupes utilise aussi Producer Pal. |
 | [Bibliothèque de composition](recherche/base/README.md) | 53 repères dans Composition → Techniques, 1 481 conseils, 403 écoutes référencées et 794 exemples de code |
 | [Écriture mélodique](docs/melodie.md) | Motifs, phrases, nappes tenues, règles données aux agents IA, mesures et sources |
 | [Direction mélodique et harmonique](docs/harmonie.md) | Essais par niche, accords, échos, phrasé du thème et vérifications sur 45 styles |
