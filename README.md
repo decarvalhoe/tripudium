@@ -244,6 +244,7 @@ Les tests demandent Node.js 22 et Chrome. [Vérifier Tripudium](docs/verificatio
 | [Composer en live coding](docs/composition.md) | Le langage, les techniques, le set continu, les modèles |
 | [Huit reels psytrance](docs/psychedelie.md) | Filtre en octaves, cellules en ternaire, peaux du forest et image Fractale |
 | [Techniques algorave](docs/algorave.md) | Les gestes de DJ_Dave et des autres live codeurs, leur code ici, ce qui reste à faire |
+| [Récolte open source : Walzer et écosystème](recherche/opensource/README.md) | Comparaison, catalogue des projets, sources réutilisables, laboratoire de tempo et plan d'intégration |
 | [Identité des morceaux](docs/identites.md) | Solistes, réponses, mémoire du thème et relevé par niche |
 | [Choisir le son d’un titre](docs/timbres.md) | Les 99 instruments et la commande `sound` |
 | [La matière sonore](docs/matiere.md) | Doublures, boucles jouées, gestes de transition, accord et bourdon |
@@ -267,11 +268,12 @@ Les tests demandent Node.js 22 et Chrome. [Vérifier Tripudium](docs/verificatio
 
 - Instruments enregistrés : [Versilian Community Sample Library](https://github.com/sgossner/VCSL), sous CC0. Le [relevé des prises](docs/timbres-sources.json) donne leur provenance.
 - QR codes : [uqr](https://github.com/unjs/uqr), sous licence MIT.
+- Sources de recherche : [Walzer](recherche/opensource/walzer/README.md) et [Signalsmith Stretch](recherche/opensource/signalsmith/README.md), sous MIT avec leurs notices. Ces fichiers de référence et de laboratoire ne sont pas chargés par le studio.
 - Plusieurs gestes viennent de [live codeurs](docs/algorave.md), dont DJ_Dave, Switch Angel, Kindohm, Renick Bell et Glossing. Aucun de leur code, aucune de leurs mélodies et aucun de leurs sons n’est inclus.
 - La notation doit beaucoup à [TidalCycles](https://tidalcycles.org/) et [Strudel](https://strudel.cc/). Aucun de leur code n’est inclus.
 - NDI® est une marque déposée de Vizrt NDI AB. Tripudium n’est affilié ni à Vizrt, ni à Pioneer DJ, ni à Resolume.
 
-Le dépôt ne contient pas de fichier de licence. Le code de Tripudium reste donc protégé par le droit d’auteur, sans autorisation de réutilisation.
+Le dépôt ne contient pas de licence générale à sa racine. Le code propre à Tripudium reste donc protégé par le droit d’auteur, sans autorisation de réutilisation. Les composants et ressources tiers conservent les licences indiquées dans leurs notices.
 
 ---
 
