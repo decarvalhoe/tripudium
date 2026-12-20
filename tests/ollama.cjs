@@ -41,11 +41,12 @@ const { createServer } = require('../src/ollama.cjs');
   const model = 'fixture:7b',
     requests = [];
   let digest = 'initial',
-    bad = false;
+    bad = false, offline = false;
   global.fetch = async (url, opts) => {
     const data = opts.body ? JSON.parse(opts.body) : {};
     requests.push({ url, data });
     assert.equal(opts.redirect, 'error');
+    if (offline) throw Error('Ollama indisponible');
     if (url === 'http://127.0.0.1:11434/api/tags')
       return Response.json({
         models: [
@@ -103,6 +104,17 @@ const { createServer } = require('../src/ollama.cjs');
     assert.equal(hints, true);
     assert.deepEqual(models, [{ id: model }]);
     assert.equal((await post('linked', {}, session)).body.linked, true);
+    const studio='http://127.0.0.1:17857';
+    const other=(await post(list, {}, 'models', studio)).body;
+    assert.ok(other.session);
+    assert.equal((await post('linked',{model},session,studio)).status,403);
+    assert.equal((await post('linked',{model},other.session,studio)).status,200);
+    offline=true;
+    assert.equal((await post('linked',{model},other.session,studio)).status,503);
+    offline=false;
+    assert.equal((await post('linked',{model},other.session,studio)).status,200);
+    assert.equal((await post('linked',{model:'absent'},other.session,studio)).status,403);
+    assert.ok(!requests.some(r=>r.url.endsWith('/chat')));
     assert.equal((await post('linked', {}, 'missing')).status, 403);
     assert.equal((await post('linked', {}, session, 'http://127.0.0.1:17848')).status, 403);
     const ctx = {

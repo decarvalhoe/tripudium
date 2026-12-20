@@ -8,8 +8,12 @@
 
 1. Active la surface LivePilot dans Live. L’atelier a été testé avec Live Suite 12.4.16 et LivePilot 1.31.1 sur le port local 9878. Libère ce port de tout autre client. L’atelier fonctionne sans Producer Pal.
 2. Dans Tripudium, lance `node outils/installer-atelier.cjs` avec Node 22 ou plus récent. Si la Bibliothèque utilisateur se trouve ailleurs, passe en argument le dossier `Remote Scripts/LivePilot` entre guillemets. Le script installe uniquement `tripudium_studio.py` et sauvegarde son ancienne version en cas de mise à jour. Il laisse les fichiers de LivePilot intacts. Pour retirer le module, supprime ce fichier dans la surface et redémarre Live.
-3. Lance `Tripudium-Ableton.cmd` sous Windows ou `node outils/direct-live.cjs` puis [ouvre l’atelier](http://127.0.0.1:17857/?ableton=1). Dans **Studio → Ableton → Atelier**, clique sur **Relier le Set**. Au premier appel après un redémarrage, si le module manque en mémoire, le pont demande à LivePilot de recharger ses modules à l’arrêt. Après une mise à jour du module déjà chargé, redémarre Live.
+3. Lance `Tripudium-Ableton.cmd` sous Windows ou `node outils/direct-live.cjs --agents` puis [ouvre l’atelier](http://127.0.0.1:17857/?ableton=1). Dans **Studio → Ableton → Atelier**, clique sur **Relier le Set**. Au premier appel après un redémarrage, si le module manque en mémoire, le pont demande à LivePilot de recharger ses modules à l’arrêt. Après une mise à jour du module déjà chargé, redémarre Live.
 4. Pour créer des pistes, ajouter des appareils ou produire une nouvelle version, utilise un Set en 4/4, transport et enregistrement arrêtés, pistes désarmées. La lecture en direct à cinq groupes et l’atelier sont deux modes séparés.
+
+### Connexion des modèles
+
+Le lanceur Windows fournit aussi la connexion IA. L’option `--agents` réutilise le lanceur du poste sur le port 17856 ou en ouvre un avec le studio pour les relais Ollama et abonnements. Dans **Composition → Agent**, utilise **Relancer les relais**, puis **IA locale** pour vérifier le modèle. Le studio Ableton propose au premier départ de mix de connecter les agents sans leur confier la direction. Il respecte ensuite ton choix, y compris la désactivation. Le site public, le studio IA et le studio Ableton ont des autorisations distinctes. Pour ajouter une API privée, démarre le [lanceur configuré](relais-portable.md) en premier.
 
 ### De la niche au clip
 

@@ -75,7 +75,7 @@ function scenarioFormat() {
   });
   return { format: { type: 'json_schema', schema } };
 }
-function serve({ filename, workspace, root, indexPath, port = 17848, live = false }) {
+function serve({ filename, workspace, root, indexPath, port = 17848, live = false, keepOpen = process.env.TRIPUDIUM_MANAGED === '1' }) {
   if (port !== 17848 && port !== 17849 && port !== 17850 && port !== 17851) throw error(400);
   const origin = 'http://127.0.0.1:' + port;
   const claude = client(credentials(filename), workspace);
@@ -112,7 +112,7 @@ function serve({ filename, workspace, root, indexPath, port = 17848, live = fals
         return;
       }
       const local = source === origin,
-        external = source === site || source === 'http://127.0.0.1:17856';
+        external = source === site || source === 'http://127.0.0.1:17856' || source === 'http://127.0.0.1:17857';
       const music = req.url === '/collection' || req.url === '/record';
       if ((!local && !external) || (music && !local)) throw error(403);
       if (!music && !['/models', '/score', '/linked'].includes(req.url)) throw error(404);
@@ -264,7 +264,7 @@ function serve({ filename, workspace, root, indexPath, port = 17848, live = fals
         ' titres · Ctrl+C pour quitter.'
     )
   );
-  setInterval(() => {
+  if (!keepOpen) setInterval(() => {
     if (Date.now() - lastHit > 8 * 3600000) server.close();
   }, 60000).unref();
   return server;

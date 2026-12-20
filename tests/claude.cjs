@@ -52,6 +52,10 @@ const send = global.fetch;
         body: JSON.stringify(body)
       });
     assert.equal((await post('https://example.org', 'models')).status, 403);
+    const studio='http://127.0.0.1:17857';
+    assert.equal((await post(studio,'models')).status,200);
+    assert.equal((await post(studio,'collection')).status,403);
+    assert.equal((await post('http://127.0.0.1:17858','models')).status,403);
     assert.equal((await post(site, 'collection')).status, 403);
     assert.equal((await post(site, 'record')).status, 403);
     const listing = await post(site, 'models');
