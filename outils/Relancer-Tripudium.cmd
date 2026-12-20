@@ -9,10 +9,7 @@ if exist "..\src\demarrage.cjs" (
   cd ..
   goto :portable
 )
-if not exist "Tripudium-IA\src\demarrage.cjs" goto :missing
-if not exist "Demarrer-Tripudium-Agents.cmd" goto :missing
-node.exe "Tripudium-IA\src\demarrage.cjs" "%~dp0." --repair
-goto :done
+goto :missing
 :portable
 node.exe "src\demarrage.cjs" --repair
 :done

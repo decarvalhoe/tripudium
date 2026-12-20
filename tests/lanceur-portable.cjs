@@ -125,6 +125,31 @@ async function main() {
       await new Promise(resolve=>embedded.close(resolve));
     }
     console.log('OK · ' + process.platform + ' · dossier avec espaces, ouverture, seconde relance, relais, isolation');
+    // The native edition uses the same modules and adds a private input pipe.
+    // A second window must leave the first alone. HTTP can never stop it.
+    const worker = 'src/bureau.cjs';
+    const source = await fs.readFile(path.join(__dirname, '..', worker), 'utf8');
+    await fs.writeFile(path.join(folder, worker),
+      source.replace(/\b17856\b/g, String(assigned.get(17856))));
+    child = spawn(process.execPath, [worker], { cwd: folder, stdio: 'pipe' });
+    const rows = require('node:readline').createInterface({ input: child.stdout });
+    const report = async () => JSON.parse((await once(rows, 'line', {signal: AbortSignal.timeout(8000)}))[0]);
+    const cold = await report();
+    assert.equal(cold.state, 'listening');
+    assert.ok(!cold.last && !cold.ollama && !cold.subscriptions);
+    await assert.rejects(exec(process.execPath, [worker], {cwd: folder, timeout: 6000}),
+      e => e.code === 1 && e.stdout.includes('"busy"'));
+    assert.equal((await post(17856, '/stop', 'start')).status, 404);
+    const pending = report();
+    child.stdin.write('start\n');
+    const awake = await pending;
+    assert.ok(awake.ollama && awake.subscriptions && awake.last && !awake.api);
+    const closed = once(child, 'exit', {signal: AbortSignal.timeout(6000)});
+    child.stdin.end('stop\n');
+    assert.equal((await closed)[0], 0);
+    child = null;
+    for (const port of [17854, 17855, 17856]) await assert.rejects(fetch(base(port)));
+    console.log('OK · pont de bureau, attente, second lancement, commande locale et fermeture');
   } finally {
     for (const s of sockets) if (s.listening) s.close();
     if (child?.pid && child.exitCode == null && !child.signalCode) {
@@ -132,7 +157,7 @@ async function main() {
       child.kill();
       await closed;
     }
-    for (const name of files) await fs.rm(path.join(folder, 'src', name), { force: true });
+    for (const name of [...files, 'bureau.cjs']) await fs.rm(path.join(folder, 'src', name), { force: true });
     for (const name of ['index.html', 'LIRE-MOI.md', 'Relancer-Tripudium.cmd'])
       await fs.rm(path.join(folder, name), { force: true });
     await fs.rmdir(path.join(folder, 'src'));
