@@ -1,5 +1,34 @@
 # Tripudium et Ableton Live
 
+## Morceaux entiers et graines
+
+Dans [Studio → Ableton](https://decarvalhoe.github.io/tripudium/?ableton=1), **Morceaux → Live** propose les 139 titres des 46 plans du dossier `sets` et les 53 exemples du compositeur. Le menu accepte aussi les titres du plan en cours, la recette ouverte dans **Composer** et les graines que tu as enregistrées dans ce navigateur. Les variantes procédurales se génèrent à la demande.
+
+1. Choisis la niche puis le titre. Chaque couleur suit une voix de l’introduction à la sortie. La luminosité indique le nombre d’attaques dans la section.
+2. **MIDI multipiste** télécharge un fichier MIDI de type 1 à 960 impulsions par noire. Dans la vue Arrangement de Live, dépose le fichier à la mesure 1 sur des pistes séparées. Charge les sons de ton choix. Vérifie le tempo du Set. Le fichier contient le tempo et les repères de section.
+3. **Modifier dans Tripudium** reprend la recette dans **Composer**. **Vers Live** prépare la composition courante pour l’export. **Graine JSON** conserve les réglages, l’harmonie et le motif sans les sons.
+
+### Envoyer directement dans Live
+
+Dans le [studio local](http://127.0.0.1:17857/?ableton=1) avec le module LivePilot à jour, **Ajouter dans Arrangement** écrit 64, 128 ou 256 mesures en clips de huit mesures. L’envoi ajoute des pistes à la mesure 1 et conserve les pistes existantes. Utilise de préférence un Set vide. Les envois successifs se superposent. Le tempo global reste inchangé sauf choix explicite. **Équiper les pistes** recherche des instruments dans la bibliothèque de Live et signale les voix à compléter. Aucune lecture ne démarre. Chaque passage dispose de ses propres notes dans le piano roll. Les effets du moteur audio de Tripudium ne sont pas transférés.
+
+### Transformer une retouche en nouvelle composition
+
+1. Clique sur **Live → Graine**. Choisis **Arrangement** ou **Scène Session** puis ouvre un fichier `.als` ou `.mid`. Dans le studio local, **Lire le Set ouvert** récupère aussi des pistes MIDI qui n’ont jamais été créées par Tripudium.
+2. Choisis la niche d’arrivée, la piste et son rôle. **Trouver un motif** propose un passage de 1, 2, 4 ou 8 mesures. Corrige la mesure de départ et la tonique estimée à l’oreille. Le tempo de la niche s’applique par défaut.
+3. **Conserver dans cette niche** garde une copie locale. **Créer la graine et composer** ouvre le compositeur sur le thème, avec la famille du motif verrouillée. Les platines ne changent pas. Utilise **Écouter**, puis varie les autres familles. Pour partager une graine, exporte son JSON et ouvre-le avec **Composer → Ouvrir JSON**.
+
+Le numéro de graine dépend des notes, de leurs positions, des durées, des vélocités et de la sélection. La basse oriente les fondamentales et la mélodie alimente les huit pas du motif. L’exposition conserve le passage sélectionné sur une voix. Les réponses mélodiques sont rapprochées des notes de la gamme. Sur des accords, la voix haute sert de motif et le rôle Basse retient la voix basse. Les percussions deviennent un rythme sur une voix de percussion. Pour conserver **toute** la polyphonie d’une retouche de Session, utilise la comparaison de clips ci-dessous.
+
+Le traitement des fichiers est local. La graine ne contient ni le fichier source complet, ni de piste audio, ni de plug-in. L’import utilise une grille 4/4, un tempo unique et au maximum 128 attaques pour le motif. Il laisse de côté le rendu des effets, les prises alternatives et les automatismes audio. Une piste audio doit être convertie en MIDI dans Live au préalable. Les fichiers Live étant dépendants de version, l’export MIDI reste disponible pour les Sets incompatibles.
+
+### Préparer une bibliothèque hors ligne
+
+- Après une modification des plans, régénère le catalogue avec `node outils/catalogue-live.cjs --write`. Sans option, cette commande en vérifie la cohérence.
+- `node outils/editions-live.cjs DossierNeuf` génère les MIDI, les recettes et les partitions dans un nouveau dossier. Chrome et playwright-core sont requis. Chaque MIDI est relu et comparé à sa source.
+- **Expérimental, Live 12 Suite** · `python outils/projets-live.py DossierNeuf/Partitions DossierNeuf/Live --core "chemin de la Core Library"` construit des Sets locaux à partir des modèles et préréglages de ta propre installation. Conserve ces fichiers pour ton usage local. Les timbres sont des propositions modifiables. La relecture des données ne garantit pas l’ouverture dans une version particulière de Live ni le rendu sonore.
+- `node tests/compositions-live.cjs` contrôle le navigateur et un pont simulé. `python -B tests/arrangement.py` vérifie l’adaptateur sur des pistes simulées.
+
 ## Atelier de composition partagé
 
 **Live héberge les instruments, les racks, les effets et leurs modulations.** Tripudium garde le code de chaque voix et peut recevoir les retouches MIDI et les courbes du Set. Le son sort de l’interface audio choisie dans Live. Sur GitHub Pages, le bouton du studio ouvre le poste local. Les deux origines ont des espaces de sauvegarde séparés. Pour reprendre un code du site, copie-le dans A ou B du studio local.
