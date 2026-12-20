@@ -97,7 +97,7 @@ Dans **Composition → Agent → Au départ du mix**, choisis le comportement de
 
 Le son démarre sans attendre les agents. En lecture manuelle ou hybride, la connexion laisse les platines au DJ. Seul le set continu confie la direction au modèle. **M** annule une prise de contrôle en attente et **Maj + M** reprend le set en autonome. **Revenir en autonome** désactive aussi la connexion aux prochains départs. Avec une connexion automatique choisie, le studio vérifie la liaison pendant la lecture et peut rétablir la session du modèle choisi. **Relancer les relais** lance la vérification à la demande, même avant le premier morceau. Si le lanceur est fermé, relance la commande sur le poste du mix. Un lien de partage, le tutoriel temporaire et la relecture de code restent isolés.
 
-**Ancien raccourci Windows** pour un poste qui possède déjà le script de démarrage personnel et Node.js 22+. Place `outils/Ouvrir-Tripudium.cmd` à côté du script, mets `index.html` dans le dossier voisin `Tripudium-IA` et actualise `Tripudium-IA/src` avec les fichiers de `src`. Conserve la configuration du poste et son éventuel `relais.cjs` en local. Le lanceur sur `127.0.0.1:17856` ne reçoit ni arguments, ni chemins du navigateur. Il exécute uniquement le script local prédéfini avec `--check`. Fermer la fenêtre du lanceur laisse les relais en cours ouverts. Aucun démarrage à l’ouverture de Windows n’est installé.
+Le lanceur intégré ouvre les relais directement dans Node.js. Il n’appelle plus de script de démarrage personnel. La fermeture de sa fenêtre arrête les services qu’il a ouverts. Voir aussi [Pont IA pour Windows](pont-windows.md).
 
 #### Agents par abonnement
 

@@ -1,5 +1,6 @@
 'use strict';
-// No real script or model. Exercise the HTTP boundary, then the browser handoff.
+// No real generation. --catalogue=codex or --catalogue=claude reads only
+// the installed client's model list. Browser grants use a disposable directory.
 const assert = require('node:assert/strict');
 const { once } = require('node:events');
 const fs = require('node:fs/promises');
@@ -55,8 +56,19 @@ async function browserTest() {
   let lists = 0, calls = 0, wakes = 0, plans = 0, hold, failed = false, paid = 0;
   let localKey = 'qa-local-private', localDown = false, probes = 0;
   const moves = ['rest', 'bass', 'drums'].map(move => ({ move, brief: 'deep' }));
+  const catalogue = process.argv.find(a => a.startsWith('--catalogue='))?.split('=')[1];
+  if (catalogue) assert.ok(['claude', 'codex'].includes(catalogue));
+  let selected;
   const provider = {
-    async list() { lists++; return [{ client: 'codex', models: [{ id: 'qa-one' }, { id: 'qa-two' }] }]; },
+    async list(signal) {
+      lists++;
+      const entry = catalogue ? (await accounts.agents.list(signal)).find(a => a.client === catalogue) :
+        { client: 'codex', models: [{ id: 'qa-one' }, { id: 'qa-two' }] };
+      assert.ok(entry?.models.length, 'Catalogue indisponible');
+      selected ??= (entry.models[1] || entry.models[0]).id;
+      if (catalogue) console.log('Catalogue du poste ·', catalogue, entry.models.length, 'modèles');
+      return [entry];
+    },
     async perform() { calls++; return { moves }; }
   };
   let server = accounts.createServer(provider, folder);
@@ -139,6 +151,31 @@ async function browserTest() {
     assert.equal(wakes, 1);
     assert.equal(await p.evaluate(() => playing), false);
     assert.equal(await p.inputValue('#mixStart'), '');
+    // The signed desktop edition links to #pont. The window may be opened
+    // after the sound has started, even after a whole failed retry.
+    await p.goto(url + '&desktop=1#pont');
+    assert.equal(await p.inputValue('#mixStart'), 'ready');
+    assert.equal(wakes, 1);
+    failed = true;
+    await launchSet();
+    await idle();
+    await p.waitForFunction(() => !$('mixRetry').disabled);
+    failed = false;
+    await p.clock.fastForward(6000);
+    await p.waitForFunction(() => !$('mixRetry').disabled && $('mixNote').textContent.includes('Connecté · Ollama'));
+    assert.ok(await p.evaluate(() => playing && isDirecting() && !showRun.flow.pilot));
+    assert.equal(plans + paid, 0);
+    await stop();
+    await click('lcAgent');
+    await pick('');
+    const first = wakes;
+    await p.reload();
+    assert.equal(await p.inputValue('#mixStart'), '');
+    await launchSet();
+    assert.equal(wakes, first);
+    await stop();
+    await click('lcAgent');
+    console.log('OK · ouverture tardive du pont, reprise du catalogue et choix explicite sans connexion');
     await pick('ready');
     await back();
     await launchSet();
@@ -223,7 +260,7 @@ async function browserTest() {
     await q.check('#remember');
     await q.click('#yes');
     await p.waitForSelector('#subOptions');
-    await p.selectOption('#subModel', 'qa-two');
+    await p.selectOption('#subModel', selected);
     await click('subStart');
     await back();
     await launchSet();
@@ -239,7 +276,7 @@ async function browserTest() {
     assert.equal(lists, 1);
     await launchSet();
     await p.waitForFunction(() => showRun.flow.pilot?.mode === 'ask');
-    assert.equal(await p.evaluate(() => showRun.flow.pilot.model), 'qa-two');
+    assert.equal(await p.evaluate(() => showRun.flow.pilot.model), selected);
     assert.equal(lists, 2);
     assert.equal(calls, 0);
     await p.waitForFunction(() => !$('mixRetry').disabled);
@@ -251,8 +288,8 @@ async function browserTest() {
     await p.waitForFunction(prev => showRun.flow.pilot.session !== prev, previous);
     assert.equal(lists, 3);
     assert.equal(calls, 0);
-    assert.ok(await p.evaluate(() => playing && isDirecting() && showRun.flow.pilot.mode === 'ask' &&
-      showRun.flow.pilot.model === 'qa-two' && $('subModel').value === 'qa-two'));
+    assert.ok(await p.evaluate(id => playing && isDirecting() && showRun.flow.pilot.mode === 'ask' &&
+      showRun.flow.pilot.model === id && $('subModel').value === id, selected));
     console.log('OK · coupures en plein set, session locale et abonnement rétablis, aucun renvoi de consigne');
     assert.equal(await p.evaluate(() => JSON.stringify(localStorage).includes('qa-local-private')), false);
     await click('lcAgent');

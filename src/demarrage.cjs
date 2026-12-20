@@ -6,7 +6,6 @@ const path = require('node:path');
 const fs = require('node:fs');
 const host = '127.0.0.1';
 const port = 17856;
-const script = 'Demarrer-Tripudium-Agents.cmd';
 const origins = new Set([
   'https://decarvalhoe.github.io',
   'http://127.0.0.1:17856',
@@ -46,18 +45,6 @@ async function status() {
     available(17854, 'local-models'), available(17855, 'linked'), available(17848, 'models'), engineReady()
   ]);
   return { ollama, subscriptions, api, engine };
-}
-
-function run(directory) {
-  if (!fs.statSync(path.join(directory, script)).isFile()) throw Error('Script absent');
-  return new Promise((resolve, reject) => {
-    const child = spawn(path.join(process.env.SystemRoot, 'System32', 'cmd.exe'),
-      ['/d', '/c', '.\\' + script, '--check'],
-      { cwd: directory, shell: false, windowsHide: true, stdio: 'ignore', timeout: 28000,
-        env: { ...process.env, TRIPUDIUM_MANAGED: '1' } });
-    child.once('error', reject);
-    child.once('exit', (code) => code === 0 ? resolve() : reject(Error('Démarrage incomplet')));
-  });
 }
 
 function createServer(start, probe = status, home, complete) {
@@ -169,7 +156,10 @@ function portable(claudeFile) {
     start,
     ready: state => state.ollama && state.subscriptions && (!claudeFile || state.api),
     close() {
-      for (const s of owned) s.close();
+      for (const s of owned) {
+        s.close();
+        s.closeAllConnections();
+      }
     }
   };
 }
@@ -189,30 +179,24 @@ function alongside(home) {
 }
 
 function main(args) {
-  // Existing Windows installations pass an absolute directory containing
-  // their own startup script. Without one the unzipped project is sufficient.
-  const personal = args[0] && !args[0].startsWith('--');
-  const dir = personal ? args.shift() : path.resolve(__dirname, '..');
   const open = args.includes('--open'), restart = args.includes('--repair');
   const key = args.indexOf('--claude');
   const filename = key < 0 ? null : args[key + 1];
   const options = args.filter((_, i) => key < 0 || (i !== key && i !== key + 1));
   if (options.some(arg => !['--open', '--repair'].includes(arg)) ||
-      (key >= 0 && (!filename || filename.startsWith('--') || personal))) {
+      (key >= 0 && (!filename || filename.startsWith('--')))) {
     throw Error('Lance node src/demarrage.cjs [--repair] [--claude fichier-de-cle]');
   }
-  if (personal && (process.platform !== 'win32' || !path.isAbsolute(dir) || !fs.existsSync(path.join(dir, script))))
-    throw Error('Indique le dossier local de ' + script);
-  const home = path.join(personal ? path.join(dir, 'Tripudium-IA') : dir, 'index.html');
+  const home = path.resolve(__dirname, '..', 'index.html');
   if (!fs.existsSync(home)) throw Error('Index du studio introuvable.');
-  const runtime = personal ? null : portable(filename && path.resolve(filename));
-  const server = createServer(runtime?.start ?? (() => run(dir)), status, home, runtime?.ready);
-  if (runtime) server.once('close', runtime.close);
+  const runtime = portable(filename && path.resolve(filename));
+  const server = createServer(runtime.start, status, home, runtime.ready);
+  server.once('close', runtime.close);
   const reconnect = () => repair(!!filename).catch(() => {
     console.error('Relance incomplète. Vérifie les ports locaux et le dossier du studio.');
     process.exitCode = 1;
   });
-  const address = 'http://' + host + ':' + port + '/?live=1' + (personal ? '#agents' : '');
+  const address = 'http://' + host + ':' + port + '/?live=1' + (open ? '#pont' : '');
   const show = () => {
     if (process.platform === 'win32') spawn(path.join(process.env.SystemRoot, 'explorer.exe'), [address],
       { shell: false, stdio: 'ignore' }).unref();
@@ -241,4 +225,4 @@ function main(args) {
   });
 }
 if (require.main === module) main(process.argv.slice(2));
-module.exports = { createServer, run, alongside };
+module.exports = { createServer, status, portable, alongside };

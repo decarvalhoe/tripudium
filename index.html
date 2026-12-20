@@ -53282,9 +53282,10 @@ const liveLab = (() => {
     } else if (location.hash === '#agents' && !temporaryStudio) {
       // A local shortcut can request Ollama. Links cannot opt into a paid director.
       $('mixStart').value = 'local';
-    } else if (abletonStudio && !temporaryStudio) {
-      // This origin has its own preferences. Discover locally by default,
-      // without activating a director or using any paid account.
+    } else if (!temporaryStudio && (abletonStudio ||
+        (location.hash === '#pont' && (location.href.startsWith(bootOrigin) || hosted)))) {
+      // The desktop window opens #pont. Discover relays at transport start.
+      // The DJ's saved choice (including off) always wins.
       $('mixStart').value = 'ready';
     }
     describeStartup();
@@ -53306,7 +53307,9 @@ const liveLab = (() => {
   // A heartbeat only verifies a session. It never asks a model to generate,
   // replays a failed prompt, or replaces a pilot chosen by the DJ.
   let pulse, misses = 0;
-  const launcherHelp = 'Lance node src/demarrage.cjs --repair depuis le dossier Tripudium et autorise le réseau local.';
+  const launcherHelp = location.hash === '#pont'
+    ? 'Vérifie la fenêtre du pont IA et l’accès au réseau local. Le mix continue pendant la reconnexion.'
+    : 'Lance node src/demarrage.cjs --repair depuis le dossier Tripudium et autorise le réseau local.';
   const watchable = run => canBoot && !temporaryStudio && playing && !codeTakes.playing &&
     $('mixStart').value && showRun === run && (!run || run.active);
   function watch(run, delay = 30000) {
@@ -53382,9 +53385,10 @@ const liveLab = (() => {
       catch { return null; }
     };
     try {
-      // Standby checks only connected sessions. Avoid running a legacy
-      // startup script for an optional, unconfigured provider on every tick.
-      if (!manual && !p && $('mixStart').value === 'ready' && (localSession || subAccess)) {
+      // When the window first opens after playback has begun there is no
+      // session yet. A listening port alone does not reconnect a model.
+      if (!manual && !p && $('mixStart').value === 'ready') {
+        if (!localSession && !subAccess) return mixStarted(true);
         const sessions = [];
         if (localSession) sessions.push({ kind: 'local', session: localSession.session });
         if (subAccess) sessions.push({ kind: 'sub', session: subAccess.session });

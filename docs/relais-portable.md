@@ -1,5 +1,7 @@
 # Tripudium sur un autre poste
 
+Le [pont Windows avec fenêtre](pont-windows.md) est en attente d’une signature d’éditeur. Ce guide porte sur les sources portables. Les commandes ci-dessous ne constituent pas une application Windows signée.
+
 ## Premier mix
 
 1. Extrais le dossier entier. Pour jouer en autonome, ouvre `index.html` dans un navigateur récent.
