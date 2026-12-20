@@ -7177,6 +7177,26 @@ body.playCode.stageBare #editor #writeAlerts {position:absolute;top:5px;right:56
 @container module (max-height: 595px) { #lcTones { display:none; } }
 #lcPhrase { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 #lcPanel #lcSounds { height: 24px; padding: 0 10px; font-size: 11px; margin-left: auto; }
+#fileTones {width:min(760px,96vw)}
+#fileTones .body {padding:12px 18px 16px;overflow:auto}
+#fileTones .ftBar,#fileTones .ftHead,#fileTones .ftMode,#ftPager {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:9px 0}
+#fileTones .ftHead,#fileTones .ftMode {justify-content:space-between}
+#fileTones .ftHead strong {font-size:17px}
+#ftFilter {flex:1;min-width:160px;background:#ffffff08;color:inherit;border:1px solid #ffffff32;border-radius:6px;padding:7px 10px;font:inherit}
+#fileTones p,#ftCount,#ftPage,#ftSummary {font-size:12px;line-height:1.45;color:var(--muted,#aab7c5);margin:6px 0}
+#fileTones #ftNote {color:var(--a);min-height:2.8em}
+#fileTones .ftPath {font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+#fileTones .ftPath summary {color:var(--a);cursor:pointer}
+#fileTones .ftPath code {user-select:all}
+#ftList {max-height:34vh;overflow:auto;overscroll-behavior:contain;margin-top:7px}
+#ftList>div {display:grid;align-items:center;gap:8px;grid-template-columns:36px minmax(0,1fr) auto;padding:5px 0;border-top:1px solid #ffffff18}
+#ftList b,#ftList small {display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ftList small {font:11px var(--mono);opacity:.76;margin-top:3px}
+#ftList b {font-size:13px}
+#ftList [data-picked] b {color:var(--a)}
+#ftPager {justify-content:center;margin:3px 0}
+#ftPager button {padding:2px 10px}
+#fileTones input[type=file] {display:none}
 #sampleBox { width: min(640px,96vw); }
 #sampleBox .body { padding: 12px 17px 18px; }
 #sampleBox.over .body { box-shadow: inset 0 0 0 2px var(--a); }
@@ -7191,7 +7211,8 @@ body.playCode.stageBare #editor #writeAlerts {position:absolute;top:5px;right:56
   #boxList .boxRow b { grid-column: 2 / -1; }
   #boxList .boxRow select { grid-column: 1 / 3; min-width: 0; }
 }
-#toneDesk { width: min(454px,96vw); }
+#toneDesk { width: min(528px,96vw); }
+#toneDesk .actions {flex-wrap:wrap}
 #toneDesk .body { padding: 12px 17px 18px; }
 #toneDesk h3 { font-size: 16px; margin: 4px 0 13px; }
 #toneList { max-height: min(47vh,480px); overflow-y: auto; scrollbar-width: thin; }
@@ -8425,12 +8446,39 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
     <h3 id="toneDeck"></h3>
     <div id="toneList"></div>
     <p role="status" id="toneMsg"></p>
-    <div class="actions"><button id="toneBoxOpen">Mes samples</button><button data-close>Annuler</button><button class="go" id="toneApply" disabled>Appliquer au titre</button></div>
+    <div class="actions"><button type="button" data-instruments>Bibliothèques</button><button id="toneBoxOpen">Mes samples</button><button data-close>Annuler</button><button class="go" id="toneApply" disabled>Appliquer au titre</button></div>
+  </div>
+</dialog>
+<dialog id="fileTones" data-title="Bibliothèques d’instruments">
+  <div class="body">
+    <div class="ftHead"><strong>Fichiers locaux</strong><span id="ftCount"></span></div>
+    <p>Choisis le dossier <b>Core Library</b> complet ou un Pack décompressé. Tripudium lit les samples sur ce poste. Les synthés et effets de Live gardent leur propre moteur.</p>
+    <details class="ftPath"><summary>Où trouver le dossier sous Windows ?</summary><code>C:\ProgramData\Ableton\Live 12 Suite\Resources\Core Library</code><p>Colle ce chemin dans la barre d’adresse du sélecteur. Adapte le nom de l’édition au besoin.</p></details>
+    <div class="ftBar">
+      <button id="ftFolder" class="go">Ouvrir un dossier</button>
+      <button id="ftFiles">Fichiers…</button>
+      <button id="ftGoa" title="Charger les timbres repérés dans la Core Library et les utiliser pour les nouveaux titres Goa">Préparer les sons Goa</button>
+      <input id="ftInput" type="file" webkitdirectory multiple hidden>
+      <input id="ftSelect" type="file" multiple accept=".adv,.adg,.wav,.aif,.aiff,.aifc,.ogg,.flac,.m4a,.mp3" hidden>
+    </div>
+    <label class="ftMode">Choix automatique sur les prochaines partitions
+      <select id="ftMode"><option value="off">Manuel</option><option value="goa">Goa</option><option value="all">Toutes les niches</option></select>
+    </label>
+    <div class="ftBar">
+      <input id="ftFilter" type="search" aria-label="Chercher un instrument" placeholder="Flute, 909, Infected Bass…">
+      <select id="ftRole" aria-label="Famille de sons"><option value="">Toutes les familles</option></select>
+      <label><input id="ftPicked" type="checkbox"> Chargés</label>
+    </div>
+    <div id="ftSummary"></div>
+    <div id="ftList"></div>
+    <div id="ftPager"><button id="ftPrev" aria-label="Page précédente">‹</button><span id="ftPage"></span><button id="ftNext" aria-label="Page suivante">›</button></div>
+    <p role="status" id="ftNote">Charger rend le son disponible dans le sélecteur d’instruments de chaque ligne. Seuls les sons chargés restent dans ce navigateur.</p>
+    <div class="actions"><button data-close>Terminé</button></div>
   </div>
 </dialog>
 <dialog id="sampleBox" data-title="Mes samples">
   <div class="body">
-    <div class="row"><button class="go" id="boxAdd">Ajouter des sons</button><label class="boxAgent"><input type="checkbox" id="boxShare"> L’autopilote peut s’en servir</label></div>
+    <div class="row"><button type="button" data-instruments>Bibliothèques</button><button class="go" id="boxAdd">Ajouter des sons</button><label class="boxAgent"><input type="checkbox" id="boxShare"> L’autopilote peut s’en servir</label></div>
     <input type="file" id="boxFiles" accept="audio/*" multiple hidden>
     <div id="boxList"></div>
     <p role="status" id="boxMsg"></p>
@@ -8569,7 +8617,7 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
      <p>Ctrl + Entrée garde tes lignes. Le bouton − retire une voix. Donne ta raison dans Mémoire, maintenant ou plus tard. Tes mouvements de mix restent prioritaires. Hors du code, M reprend la main et arrête les demandes. Maj + M relance en autonome.</p>
      <p>L’IA reçoit les paramètres musicaux, tes consignes, les catégories de refus et, pour les thèmes, un motif généré. L’audio, les fichiers, le code édité et tes notes de refus ne font pas partie de la demande. Les abonnements utilisent la connexion des clients officiels de cet ordinateur.</p>
    </details>
-   <div id="lcManualActions"><button id="lcSoundsAlt">Sons</button><button id="takeAgent">Prises de code</button><button id="lcSnapshot">Exporter la phrase</button><button id="lcDeskStop" hidden>Quitter le set continu</button></div>
+   <div id="lcManualActions"><button id="lcSoundsAlt">Sons</button><button type="button" data-instruments>Bibliothèques</button><button id="takeAgent">Prises de code</button><button id="lcSnapshot">Exporter la phrase</button><button id="lcDeskStop" hidden>Quitter le set continu</button></div>
    <div class="actions"><button data-close>Retour au code</button></div>
  </div>
 </dialog>
@@ -8634,7 +8682,7 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
     <article id="scoreView">
      <div class="row scoreTitle">
       <button id="listenScore" title="Écouter huit mesures sur la sortie système, live à l’arrêt">▶ Écouter</button>
-      <strong id="currentSection"></strong><span id="genPreview"></span><div class="spacer"></div>
+      <button type="button" data-instruments>Bibliothèques</button><strong id="currentSection"></strong><span id="genPreview"></span><div class="spacer"></div>
       <span id="songLength"></span>
      </div>
      <select id="partGen" aria-label="Section de départ" hidden></select>
@@ -8762,7 +8810,7 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
     <div class="abRow edTabs">
      <button type="button" id="edOut" aria-pressed="true">Morceaux → Live</button>
      <button type="button" id="edIn" aria-pressed="false">Live → Graine</button>
-     <span id="edCount"></span>
+     <button type="button" data-instruments>Bibliothèques</button><span id="edCount"></span>
     </div>
     <div id="edExport">
      <div class="edChoice">
@@ -9738,7 +9786,7 @@ const studioTones = (() => {
     Number.isInteger(side) && kits[side].has(v.name)
       ? 'Sample · ' + v.name
       : v.sound?.[0] === '@'
-        ? 'Mon sample · ' + v.sound.slice(1)
+        ? diskTones.active.get(v.sound)?.name ?? ('Mon sample · ' + v.sound.slice(1))
         : v.sound && (!regions[v.sound] || takes(v.sound))
         ? names[v.sound]
         : originals[v.kind] || v.name;
@@ -10187,6 +10235,805 @@ const samples = (() => {
   };
 })();
 
+// User-selected files only. There is no localhost service, remote URL or plug-in execution.
+// The browser sees File objects, never the absolute paths in Live's FileRef nodes.
+const diskTones = (() => {
+  const labels = {
+    kick: 'Kicks',
+    hat: 'Charlestons',
+    clap: 'Claps et caisses',
+    perc: 'Percussions',
+    bass: 'Basses',
+    lead: 'Mélodies',
+    pad: 'Nappes et accords',
+    fx: 'Textures',
+    loop: 'Boucles',
+  };
+  const inventory = new Map(),
+    active = new Map(),
+    pending = new Map(),
+    maxMemory = 160 * 1024 * 1024;
+  const clean = (s) => s.replaceAll('\\', '/').normalize('NFC').toLowerCase();
+  const short = (s) =>
+    s
+      .split('/')
+      .at(-1)
+      .replace(/\.[^.]+$/, '');
+  const code = (text) => {
+    let k = 2166136261;
+    for (const c of text) k = Math.imul(k ^ c.charCodeAt(0), 16777619);
+    return '@al-' + (k >>> 0).toString(36);
+  };
+  const audio = /\.(wav|aif|aiff|aifc|mp3|ogg|flac|m4a)$/i;
+  const ignored = /(?:^|\/)(?:Ableton Folder Info|Previews|Backup|\.git|__MACOSX|Remote Scripts)(?:\/|$)/i;
+  const group = (path) => {
+    if (/\/loops?\/|\bbpm\b/i.test(path)) return 'loop';
+    if (/\bkick\b|bass drum/i.test(path)) return 'kick';
+    if (/hi.?hat|hihat|shaker|tambourine|\bhh\b/i.test(path)) return 'hat';
+    if (/snare|clap|rim ?shot/i.test(path)) return 'clap';
+    if (/conga|bongo|timbale|percussion|bell |cymbal|\btom\b|clave|rim\b|\bdrums?\b|drum machines|drum rack/i.test(path))
+      return 'perc';
+    if (/bass|sub sine/i.test(path)) return 'bass';
+    if (/pad|drone|strings|atmos|choir|\bkeys\b/i.test(path)) return 'pad';
+    if (/\bfx\b|noise|vocal|field recording/i.test(path)) return 'fx';
+    return 'lead';
+  };
+  // The factory samples label middle C (MIDI 60, ~262 Hz) C3. A preset’s explicit RootKey wins.
+  function rootOf(name) {
+    const hit = /(?:^|[\s_-])([A-Ga-g])([#b]?)(-?[0-8])(?=$|[\s_.-])/.exec(name);
+    if (!hit) return 60;
+    return (
+      12 * (+hit[3] + 2) + 'C D EF G A B'.indexOf(hit[1].toUpperCase()) + (hit[2] === '#' ? 1 : hit[2] === 'b' ? -1 : 0)
+    );
+  }
+  // Web Audio does not consistently accept AIFF. Read uncompressed PCM and 32-bit floating point.
+  function aiff(x, bytes) {
+    const view = new DataView(bytes),
+      tag = (i) => String.fromCharCode(...new Uint8Array(bytes, i, 4));
+    let data,
+      size,
+      ch,
+      frames,
+      bits,
+      rate,
+      codec = 'NONE';
+    for (let i = 12; i + 8 <= bytes.byteLength;) {
+      const n = view.getUint32(i + 4),
+        chunk = tag(i);
+      i += 8;
+      if (i + n > bytes.byteLength) throw Error('Bloc AIFF tronqué');
+      if (chunk === 'COMM' && n >= 18) {
+        ch = view.getUint16(i);
+        frames = view.getUint32(i + 2);
+        bits = view.getUint16(i + 6);
+        rate = Math.round(
+          (view.getUint32(i + 10) + view.getUint32(i + 14) / 4294967296) * 2 ** (view.getUint16(i + 8) - 16383 - 31),
+        );
+        if (tag(8) === 'AIFC' && n >= 22) codec = tag(i + 18);
+      }
+      if (chunk === 'SSND' && n >= 8) {
+        const shift = view.getUint32(i);
+        data = i + 8 + shift;
+        size = n - 8 - shift;
+      }
+      i += n + (n % 2);
+    }
+    const stride = bits / 8,
+      le = codec === 'sowt',
+      fp = /^fl32$/i.test(codec);
+    if (
+      !data ||
+      !frames ||
+      !(rate >= 8000 && rate <= 192000) ||
+      ![1, 2].includes(ch) ||
+      ![1, 2, 3, 4].includes(stride) ||
+      frames * ch * stride > size ||
+      frames > rate * 240 ||
+      frames * ch * 4 > maxMemory ||
+      (!['NONE', 'twos', 'sowt'].includes(codec) && !(fp && stride === 4))
+    )
+      throw Error('AIFF non pris en charge');
+    const b = x.createBuffer(ch, frames, rate);
+    for (let c = 0; c < ch; c++) {
+      const y = b.getChannelData(c);
+      for (let j = 0, i = data + c * stride; j < frames; j++, i += stride * ch) {
+        const a = fp
+          ? view.getFloat32(i, le)
+          : stride === 1
+            ? view.getInt8(i) / 128
+            : stride === 2
+              ? view.getInt16(i, le) / 32768
+              : stride === 4
+                ? view.getInt32(i, le) / 2147483648
+                : ((view.getInt8(i + (le ? 2 : 0)) << 16) + view.getUint16(i + (le ? 0 : 1), le)) / 8388608;
+        y[j] = Number.isFinite(a) ? clamp(a, -1, 1) : 0;
+      }
+    }
+    return b;
+  }
+  async function xml(file) {
+    if (file.size > 12 * 1024 * 1024) return '';
+    const gz = new Uint8Array(await file.slice(0, 2).arrayBuffer());
+    let stream = file.stream();
+    if (gz[0] === 31 && gz[1] === 139) stream = stream.pipeThrough(new DecompressionStream('gzip'));
+    const reader = stream.pipeThrough(new TextDecoderStream()).getReader();
+    let text = '';
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      text += value;
+      if (text.length > 32000000) {
+        await reader.cancel();
+        throw Error('Rack trop grand');
+      }
+    }
+    return text;
+  }
+  function parsePreset(text, path, lookup, add) {
+    if (!text.includes('<MultiSamplePart') || /<!DOCTYPE|<!ENTITY/i.test(text)) return 0;
+    // XML is data only, never inserted into the document. Only known tags are read.
+    const doc = new DOMParser().parseFromString(text, 'application/xml');
+    if (doc.documentElement.tagName !== 'Ableton' || doc.querySelector('parsererror')) throw Error('Preset illisible');
+    const val = (n, q) => n.querySelector(q)?.getAttribute('Value') || '';
+    const number = (n, q, d) => {
+      const s = val(n, q);
+      return s && Number.isFinite(+s) ? +s : d;
+    };
+    const devices = Array.from(doc.querySelectorAll('OriginalSimpler, MultiSampler'));
+    if (!devices.length) devices.push(doc.documentElement);
+    let count = 0;
+    devices.forEach((dev, k) => {
+      const zones = [];
+      for (const part of dev.querySelectorAll('MultiSamplePart')) {
+        if (val(part, 'IsActive') === 'false') continue;
+        const ref = part.querySelector('SampleRef FileRef');
+        if (!ref) continue;
+        const file = lookup(val(ref, 'RelativePath') || val(ref, 'Path'));
+        if (!file) continue;
+        const n = (q, d) => number(part, q, d);
+        zones.push({
+          file,
+          root: n('RootKey', 60),
+          lo: n('KeyRange Min', 0),
+          hi: n('KeyRange Max', 127),
+          v0: n('VelocityRange Min', 1),
+          v1: n('VelocityRange Max', 127),
+          detune: n('Detune', 0),
+          start: n('SampleStart', 0),
+          end: n('SampleEnd', 0),
+          volume: clamp(n('Volume', 1), 0, 1.5),
+          loop: n('SustainLoop Mode', 0),
+          a: n('SustainLoop Start', 0),
+          z: n('SustainLoop End', 0),
+        });
+      }
+      if (!zones.length) return;
+      const pad =
+        devices.length > 1
+          ? ' · ' + (val(dev, ':scope > UserName') || val(dev, 'MultiSamplePart Name') || String(k + 1))
+          : '';
+      const name = short(path) + pad;
+      add({
+        id: code(clean(path) + '#' + k),
+        name,
+        role: group(pad || path),
+        type: path.split('.').pop().toUpperCase(),
+        zones,
+      });
+      count++;
+    });
+    return count;
+  }
+  async function index(files, progress = () => {}) {
+    const all = new Map(),
+      byName = new Map(),
+      relative = new Map(),
+      presets = [],
+      records = new Map();
+    const unique = (m, k, v) => m.set(k, m.has(k) ? null : v);
+    const add = (r) => records.set(r.id, r);
+    for (const f of files) {
+      const raw = f.webkitRelativePath || f.name,
+        path = clean(raw);
+      if (ignored.test(path)) continue;
+      if (/\.(adg|adv)$/.test(path)) {
+        presets.push([raw, f]);
+        continue;
+      }
+      if (!audio.test(path)) continue;
+      all.set(path, f);
+      unique(byName, path.split('/').at(-1), f);
+      unique(relative, path.replace(/^.*?(?:^|\/)samples\//, ''), f);
+      add({
+        id: code(path),
+        name: short(raw),
+        role: group(raw),
+        type: raw.split('.').pop().toUpperCase(),
+        zones: [{ file: f, root: rootOf(short(raw)) }],
+      });
+    }
+    const lookup = (ref) => {
+      const k = clean(ref).replace(/^(\.\.\/|\.\/)+/g, '');
+      return all.get(k) || relative.get(k.replace(/^.*?(?:^|\/)samples\//, '')) || byName.get(k.split('/').at(-1));
+    };
+    let processed = 0,
+      played = 0,
+      broken = 0,
+      missing = 0;
+    const read = async () => {
+      while (presets.length) {
+        const [raw, f] = presets.pop();
+        try {
+          const text = await xml(f);
+          if (parsePreset(text, raw, lookup, add)) played++;
+          else if (text.includes('<MultiSamplePart')) missing++;
+        } catch {
+          broken++;
+        }
+        if (++processed % 48 === 0) {
+          progress(processed, processed + presets.length);
+          await new Promise((r) => setTimeout(r, 0));
+        }
+      }
+    };
+    await Promise.all(Array.from({ length: 4 }, read));
+    for (const [id, row] of records) inventory.set(id, row);
+    return {
+      files: all.size,
+      presets: played,
+      instruments: records.size - all.size,
+      missing,
+      broken,
+      other: processed - played - missing - broken,
+    };
+  }
+
+  let db,
+    used = 0,
+    deck = 'off',
+    decoder,
+    writing = Promise.resolve();
+  try {
+    deck = localStorage.getItem('tripudium.instruments.mode') || 'off';
+  } catch {}
+  async function cache(mode, fn) {
+    db ??= new Promise((ok, no) => {
+      const open = indexedDB.open('tripudium-instruments-v1', 1);
+      open.onupgradeneeded = () => open.result.createObjectStore('patches', { keyPath: 'id' });
+      open.onsuccess = () => ok(open.result);
+      open.onerror = () => no(open.error);
+    });
+    const tx = (await db).transaction('patches', mode),
+      req = fn(tx.objectStore('patches'));
+    return new Promise((ok, no) => {
+      tx.oncomplete = () => ok(req.result);
+      tx.onabort = tx.onerror = () => no(tx.error);
+    });
+  }
+  function trim(buffer) {
+    let peak = 0,
+      sum = 0;
+    const n = Math.min(buffer.length, Math.round(buffer.sampleRate * 0.35));
+    for (let c = 0; c < buffer.numberOfChannels; c++) {
+      const y = buffer.getChannelData(c);
+      for (let i = 0; i < buffer.length; i++) {
+        const a = Math.abs(y[i]);
+        if (a > peak) peak = a;
+        if (i < n) sum += a * a;
+      }
+    }
+    return Math.min(3.5, 0.86 / Math.max(0.01, peak), 0.21 / Math.max(0.01, Math.sqrt(sum / n / buffer.numberOfChannels)));
+  }
+  async function decode(record, room) {
+    decoder ??= new OfflineAudioContext(2, 1, 48000);
+    const inputs = new Map(),
+      zones = [];
+    let size = 0;
+    for (const z of record.zones) {
+      if (!inputs.has(z.file)) {
+        if (!z.file || z.file.size > 48 * 1024 * 1024) throw Error('Source absente ou trop grande (48 Mo par fichier).');
+        const bytes = await z.file.arrayBuffer();
+        const native = new DataView(bytes).getUint32(0) === 0x464f524d;
+        const b = native ? aiff(decoder, bytes) : await decoder.decodeAudioData(bytes);
+        // Some drum racks use a four-frame silence as a real low-velocity zone.
+        if (b.numberOfChannels > 2 || b.duration > 240 || !b.length)
+          throw Error('Audio requis en mono ou stéréo, jusqu’à quatre minutes.');
+        size += b.length * 4 * b.numberOfChannels;
+        if (size > room) throw Error('Mémoire de scène pleine. Retire un instrument ou choisis une banque plus petite.');
+        const rate = native ? b.sampleRate : await sourceRate(z.file, b.sampleRate);
+        const sample = { buffer: b, trim: trim(b), rate };
+        inputs.set(z.file, sample);
+      }
+      const { file, ...zone } = z;
+      zones.push({ ...zone, ...inputs.get(file) });
+    }
+    return { ...record, zones, size };
+  }
+  async function sourceRate(file, fallback) {
+    const bytes = await file.slice(0, 4096).arrayBuffer(),
+      d = new DataView(bytes);
+    if (bytes.byteLength > 24 && d.getUint32(8) === 0x57415645) {
+      for (let i = 12; i + 16 < bytes.byteLength;) {
+        if (d.getUint32(i) === 0x666d7420) return d.getUint32(i + 12, true) || fallback;
+        const n = d.getUint32(i + 4, true);
+        i += 8 + n + (n % 2);
+      }
+    }
+    return fallback;
+  }
+  // Serialize admission so concurrent clicks cannot overrun the memory budget.
+  function load(row, remember = true) {
+    if (active.has(row.id)) return Promise.resolve(active.get(row.id));
+    if (pending.has(row.id)) return pending.get(row.id);
+    const op = writing
+      .then(async () => {
+        const item = await decode(row, maxMemory - used);
+        if (remember) {
+          try {
+            const copies = new Map();
+            for (const { file } of row.zones) if (!copies.has(file)) copies.set(file, new Blob([await file.arrayBuffer()]));
+            await cache('readwrite', (s) =>
+              s.put({ ...row, zones: row.zones.map((z) => ({ ...z, file: copies.get(z.file) })) }),
+            );
+          } catch {
+            item.temporary = true;
+          }
+        }
+        active.set(row.id, item);
+        used += item.size;
+        return item;
+      })
+      .finally(() => pending.delete(row.id));
+    pending.set(row.id, op);
+    writing = op.catch(() => {});
+    return op;
+  }
+  async function drop(id) {
+    const item = active.get(id);
+    if (!item) return;
+    if (!item.temporary) await cache('readwrite', (s) => s.delete(id));
+    active.delete(id);
+    used -= item.size;
+  }
+  const ready = (async () => {
+    try {
+      for (const row of await cache('readonly', (s) => s.getAll())) {
+        inventory.set(row.id, row);
+        try {
+          await load(row, false);
+        } catch {}
+      }
+    } catch {}
+  })();
+  function zoneOf(item, note, velocity) {
+    let best,
+      score = Infinity;
+    for (const z of item.zones) {
+      const key = Math.max((z.lo ?? 0) - note, 0, note - (z.hi ?? 127)),
+        speed = Math.max((z.v0 ?? 0) - velocity, 0, velocity - (z.v1 ?? 127));
+      const cost = key * 1000 + speed * 2 + Math.abs(z.root - note) * 0.01;
+      if (cost < score) {
+        best = z;
+        score = cost;
+      }
+    }
+    return best;
+  }
+  function play(item, { x, V, e, t, hz, dur, src, mix, amp, fil, o }) {
+    const drums = DR.includes(V.kind),
+      vel = clamp(Math.round((e.velocity ?? 1) * (e.v === 'o' ? 0.35 : 1) * 100), 1, 127);
+    const midiNote = drums ? 60 : 69 + 12 * Math.log2(hz / 440);
+    const z = zoneOf(item, Math.round(midiNote), vel);
+    const s = x.createBufferSource();
+    src.push(s);
+    s.buffer = z.buffer;
+    const adjust = (drums ? (o.tune ?? 0) : midiNote - z.root) + (z.detune ?? 0) / 100;
+    const ratio = clamp(2 ** (adjust / 12), 0.125, 8);
+    s.playbackRate.value = ratio;
+    if (o.bend && !drums) {
+      s.detune.setValueAtTime(clamp(o.bend, -12, 12) * 100, t);
+      s.detune.linearRampToValueAtTime(0, t + Math.min(0.051, dur * 0.6));
+    }
+    const frame = 1 / z.buffer.sampleRate;
+    const from = clamp((z.start || 0) / z.rate, 0, z.buffer.duration - frame),
+      to = clamp((z.end || Infinity) / z.rate, from + frame, z.buffer.duration);
+    s.off = from;
+    if (!drums && z.loop && z.z > z.a + 64 && z.z / z.rate <= to + 0.0001 && z.a / z.rate >= from) {
+      s.loop = true;
+      s.loopStart = z.a / z.rate;
+      s.loopEnd = z.z / z.rate;
+    }
+    const span = (to - from) / ratio;
+    const gate = drums ? (o.decay ?? span) : Math.min((o.gate ?? 1) * dur, o.decay == null ? 12 : o.decay * 1.4);
+    const end = Math.min(12, s.loop ? 12 : span, Math.max(0.012, gate));
+    const att = Math.min(end * 0.2, Math.max(0.0004, o.attack ?? (item.role === 'pad' ? 0.022 : 0.001)));
+    const peak =
+      z.trim *
+      (z.volume ?? 1) *
+      ({ kick: 1.03, hat: 0.46, clap: 0.65, perc: 0.76, bass: 0.9, pad: 0.52, lead: 0.71 }[item.role] ?? 0.72);
+    const rel = Math.min(end * 0.4, drums ? 0.022 : V.kind === 'bass' ? 0.019 : 0.08);
+    amp.setValueAtTime(0, t);
+    amp.linearRampToValueAtTime(peak, t + att);
+    amp.setValueAtTime(peak, t + end - rel);
+    amp.linearRampToValueAtTime(0, t + end);
+    if (o.cut != null) {
+      const b = fil('lowpass', clamp(o.cut, 70, 18000), clamp((o.reso ?? 0) * 0.45, -3, 8));
+      s.connect(b).connect(mix);
+    } else s.connect(mix);
+    return end;
+  }
+  const asRole = (k) =>
+    ({
+      kick: 'kick',
+      clap: 'clap',
+      rim: 'clap',
+      snare: 'clap',
+      hat: 'hat',
+      open: 'hat',
+      bass: 'bass',
+      reel: 'pad',
+      pad: 'pad',
+      haze: 'pad',
+      satin: 'pad',
+      keys: 'pad',
+      dub: 'pad',
+    })[k] ?? (DR.includes(k) ? 'perc' : 'lead');
+  const titleSort = (a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+  function loadout(r, code) {
+    if (!active.size || !(deck === 'all' || (deck === 'goa' && r.style === 'goaTrance'))) return code;
+    const replacements = {};
+    for (const m of code.matchAll(/^([a-z]+\d*) "[^"]*" ([^\n]*)/gm)) {
+      const k = m[1].replace(/\d+$/, ''),
+        role = asRole(k);
+      if (
+        (!SY.includes(k) && !DR.includes(k)) ||
+        /\bsound @|\b(?:slice|rewind|logdrum|bajo|squelch|rumble|thumb|motor|upright|sub|caja|hoover)\b/.test(m[2]) ||
+        ['acid', 'throat', 'riser', 'tom'].includes(k)
+      )
+        continue;
+      const lane = DR.includes(k) ? 0 : k === 'bass' ? 1 : role === 'pad' ? 2 : 3;
+      const seed = familySeed(r, lane),
+        goa = r.style === 'goaTrance';
+      const list = [...active.values()].filter((e) => e.role === role).sort(titleSort);
+      if (!list.length) continue;
+      const slot = goa ? goaScore.index(r.fixedBand ? r.seed : seed) : stir(seed, k.length + lane);
+      const id = goa && list.find((x) => x.name === palette[role]?.[slot])?.id;
+      replacements[m[1]] = id || list[((slot + Number(m[1].match(/\d+$/)?.[0] || 0)) >>> 0) % list.length].id;
+    }
+    return orchestration.override(code, replacements);
+  }
+  const palette = {
+    kick: ['Kick 909 1', 'Kick 49 Hz', 'Kick 707 2', 'Kick Analog 1', 'Kick 909 DMX 1', 'Kick Analog 2'],
+    hat: [
+      'Hihat Closed 909',
+      'Hihat Closed 606',
+      'Hihat Closed Acoustic Fast',
+      'Hihat Closed 707',
+      'Hihat Closed 808',
+      'Hihat Closed Analogy',
+    ],
+    clap: ['Clap 909', 'Clap 808', 'Clap Acoustified Dry', 'Clap 707', 'Clap 808 Light Quick', 'Clap 909 Reviv'],
+    perc: [
+      'Conga 808 Mid',
+      'Conga Acoustified Low',
+      'Conga 505 Low Classic',
+      'Conga 808 Hi',
+      'Conga 70s 1',
+      'Conga 808 Low',
+    ],
+    lead: ['Indian Flute', 'Kanun C3', 'Arp Poly Lead', 'Sitar C3', 'Clay Flute C4', 'Harp Concert C4'],
+    pad: ['Galactica Pad', 'Simple One Pad', 'Smooth Synth Keys', 'Phantasm Pad', 'Biig Saw Pad', 'Electroflow Keys'],
+    bass: ['Pulse Bass', 'Infected Bass', 'Fine Pulse Bass', 'Analogue Bass', 'Machine Punk Bass', 'Saw Filtered Bass'],
+  };
+  async function prepare(progress = () => {}) {
+    const items = [...inventory.values()],
+      chosen = [];
+    for (const [role, names] of Object.entries(palette)) {
+      for (const name of names) {
+        const match = items.find((t) => t.name === name && t.role === role);
+        if (match) chosen.push(match);
+      }
+    }
+    if (!chosen.length) throw Error('Aucun des presets Goa trouvé. Tu peux charger tes sons un à un.');
+    const result = { ok: 0, failed: 0, temporary: 0 };
+    for (const item of chosen) {
+      progress(item.name, result.ok + result.failed, chosen.length);
+      try {
+        const voice = await load(item);
+        result.ok++;
+        if (voice.temporary) result.temporary++;
+      } catch {
+        result.failed++;
+      }
+    }
+    return result;
+  }
+  const options = (kind) =>
+    [...active.values()]
+      .sort((a, b) => Number(b.role === asRole(kind)) - Number(a.role === asRole(kind)) || a.name.localeCompare(b.name))
+      .map((k) => [k.id, 'Bibliothèque · ' + k.name]);
+  return {
+    ready,
+    inventory,
+    active,
+    index,
+    load,
+    drop,
+    prepare,
+    // Preview only the zone to be heard, even for a large multi-sampled instrument.
+    preview: (r, key = 60) => decode({ ...r, zones: [zoneOf(r, key, 96)] }, maxMemory - used),
+    options,
+    play,
+    aiff,
+    zoneOf,
+    labels,
+    parsePreset,
+    rootOf,
+    role: asRole,
+    loadout,
+    get bytes() {
+      return used;
+    },
+    get mode() {
+      return deck;
+    },
+    set mode(m) {
+      deck = m;
+      try {
+        localStorage.setItem('tripudium.instruments.mode', m);
+      } catch {}
+    },
+  };
+})();
+
+function setupFileTones() {
+  const lib = diskTones,
+    dlg = $('fileTones'),
+    $f = (id) => $('ft' + id),
+    note = (t) => ($f('Note').textContent = t);
+  let page = 0,
+    busy = false,
+    audition = null;
+  // A shareable entry point only opens the chooser. Folder access always requires a gesture.
+  if (demoQuery.get('instruments') === '1')
+    lib.ready.then(() => {
+      if (!document.querySelector('dialog[open]')) document.querySelector('[data-instruments]').click();
+    });
+  const pageSize = 36;
+  let changed = false;
+  function refresh() {
+    if (!changed || busy || dlg.open || $('toneDesk').open) return;
+    changed = false;
+    liveLab.refreshLibrary();
+  }
+  $('toneDesk').addEventListener('close', refresh);
+  lib.ready.then(() => {
+    if (lib.active.size && lib.mode !== 'off') {
+      changed = true;
+      refresh();
+    }
+  });
+  function stop() {
+    if (audition) {
+      audition.close().catch(() => {});
+      audition = null;
+    }
+  }
+  const buttons = (text, action, title = text) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = text;
+    b.title = title;
+    b.setAttribute('aria-label', title);
+    b.onclick = action;
+    b.disabled = busy;
+    return b;
+  };
+  async function task(fn) {
+    if (busy) return;
+    busy = true;
+    draw();
+    try {
+      await lib.ready;
+      await fn();
+    } catch (e) {
+      note(e.message || 'Ce fichier est illisible.');
+    } finally {
+      busy = false;
+      draw();
+      refresh();
+    }
+  }
+  async function hear(row) {
+    stop();
+    if (playing || starting) {
+      note('Arrête le mix pour écouter un son seul.');
+      return;
+    }
+    const x = (audition = new AudioContext());
+    await x.resume();
+    const drum = ['kick', 'clap', 'perc', 'hat'].includes(row.role);
+    const key = drum ? 60 : row.role === 'bass' ? 41 : 65;
+    const sound = lib.active.get(row.id) || (await lib.preview(row, key).catch(e => {
+      if (x === audition) stop();
+      throw e;
+    }));
+    if (x !== audition || !dlg.open || playing || starting) {
+      if (x === audition) stop();
+      return;
+    }
+    const z = lib.zoneOf(sound, key, 96);
+    const s = x.createBufferSource(),
+      amp = x.createGain(),
+      start = x.currentTime + 0.01;
+    s.buffer = z.buffer;
+    const offset = clamp((z.start || 0) / z.rate, 0, z.buffer.duration - 1 / z.buffer.sampleRate),
+      dur = Math.min(1.8, Math.max(1 / z.buffer.sampleRate, Math.min(z.buffer.duration, (z.end || Infinity) / z.rate) - offset));
+    amp.gain.setValueAtTime(0, start);
+    amp.gain.linearRampToValueAtTime(0.32 * z.trim, start + Math.min(0.002, dur * 0.2));
+    amp.gain.setTargetAtTime(0, start + dur * 0.84, dur * 0.04);
+    s.connect(amp).connect(x.destination);
+    s.start(start, offset, dur);
+    s.onended = () => {
+      if (x === audition) stop();
+    };
+    note('Écoute · ' + row.name);
+  }
+  function draw(reset = false) {
+    if (reset) page = 0;
+    if (!dlg.open) return;
+    const search = $f('Filter').value.trim().toLowerCase(),
+      cat = $f('Role').value;
+    const rows = [...lib.inventory.values()]
+      .filter(
+        (v) =>
+          (!cat || v.role === cat) &&
+          (!$f('Picked').checked || lib.active.has(v.id)) &&
+          (v.name + ' ' + v.id + ' ' + v.type).toLowerCase().includes(search),
+      )
+      .sort((a, b) => Number(b.zones.length > 1) - Number(a.zones.length > 1) || a.name.localeCompare(b.name));
+    const total = Math.max(1, Math.ceil(rows.length / pageSize));
+    page = clamp(page, 0, total - 1);
+    $f('Page').textContent = rows.length + ' sons · ' + (page + 1) + ' / ' + total;
+    $f('Count').textContent = lib.active.size + ' chargés · ' + Math.ceil(lib.bytes / 1048576) + ' / 160 Mio';
+    $f('Mode').value = lib.mode;
+    $f('Prev').disabled = page === 0;
+    $f('Next').disabled = page + 1 === total;
+    for (const id of ['Folder', 'Files', 'Goa', 'Mode']) $f(id).disabled = busy || (id === 'Goa' && !lib.inventory.size);
+    $f('List').replaceChildren(
+      ...rows.slice(page * pageSize, (page + 1) * pageSize).map((row) => {
+        const div = document.createElement('div'),
+          info = document.createElement('div'),
+          caption = document.createElement('b'),
+          detail = document.createElement('small');
+        const picked = lib.active.has(row.id);
+        if (picked) div.dataset.picked = '1';
+        caption.textContent = row.name;
+        detail.textContent =
+          lib.labels[row.role] + ' · ' + row.type + ' · ' + row.zones.length + (row.zones.length > 1 ? ' zones' : ' zone') + ' · sound ' + row.id;
+        info.append(caption, detail);
+        div.append(
+          buttons('▶', () => task(() => hear(row)), 'Écouter ' + row.name),
+          info,
+          buttons(
+            picked ? 'Retirer' : 'Charger',
+            () =>
+              task(async () => {
+                if (picked) {
+                  await lib.drop(row.id);
+                  if (lib.mode !== 'off') changed = true;
+                  note(row.name + ' retiré de ce navigateur. Le fichier original est intact.');
+                } else {
+                  const v = await lib.load(row);
+                  if (lib.mode !== 'off') changed = true;
+                  note(
+                    row.name +
+                      ' · sound ' +
+                      row.id +
+                      (v.temporary
+                        ? ' · Stockage indisponible, valable pour cette session.'
+                        : ' · Disponible sur les deux platines.'),
+                  );
+                }
+              }),
+            (picked ? 'Retirer ' : 'Charger ') + row.name,
+          ),
+        );
+        return div;
+      }),
+    );
+    if (reset) $f('List').scrollTop = 0;
+  }
+  for (const b of document.querySelectorAll('[data-instruments]'))
+    b.onclick = async () => {
+      if (!dlg.open) dlg.showModal();
+      draw(true);
+      await lib.ready;
+      draw();
+    };
+  dlg.addEventListener('close', () => {
+    stop();
+    refresh();
+    for (const picker of $('toneList').querySelectorAll('select:not(:disabled)')) {
+      const value = picker.value;
+      for (const item of [...picker.options]) if (item.dataset.disk) item.remove();
+      fillDiskOptions(picker, picker.dataset.kind);
+      if ([...picker.options].some((o) => o.value === value)) picker.value = value;
+    }
+  });
+  for (const [k, v] of Object.entries(lib.labels)) $f('Role').add(new Option(v, k));
+  $f('Folder').onclick = () => $f('Input').click();
+  $f('Files').onclick = () => $f('Select').click();
+  for (const id of ['Input', 'Select'])
+    $f(id).onchange = () => {
+      const files = Array.from($f(id).files);
+      $f(id).value = '';
+      if (!files.length) return;
+      task(async () => {
+        note('Lecture locale des références…');
+        const r = await lib.index(files, (n, total) => note('Lecture des presets · ' + n + ' / ' + total));
+        $f('Summary').textContent =
+          r.files +
+          ' fichiers audio · ' +
+          r.presets +
+          ' presets avec sons · ' +
+          r.instruments +
+          ' instruments et pads · ' +
+          r.other +
+          ' presets sans échantillon · ' +
+          r.missing +
+          ' sans source trouvée · ' +
+          r.broken +
+          ' illisibles';
+        $f('Picked').checked = false;
+        $f('Filter').value = '';
+        $f('Role').value = '';
+        page = 0;
+        note(
+          'Choisis tes instruments ou clique sur « Préparer les sons Goa ». Les références sans sample restent dans Live.',
+        );
+      });
+    };
+  $f('Goa').onclick = () =>
+    task(async () => {
+      const res = await lib.prepare((name, i, n) => note('Préparation Goa · ' + (i + 1) + ' / ' + n + ' · ' + name));
+      if (res.ok) {
+        lib.mode = 'goa';
+        changed = true;
+        $f('Picked').checked = true;
+        page = 0;
+      }
+      note(
+        res.ok +
+          ' sons disponibles' +
+          (res.failed ? ' · ' + res.failed + ' non chargés' : '') +
+          (res.temporary ? ' · ' + res.temporary + ' temporaires' : '') +
+          (res.ok ? '. La sélection s’applique aux aperçus intacts et aux prochains titres Goa.' : '. Vérifie la mémoire disponible.'),
+      );
+    });
+  for (const id of ['Role', 'Picked', 'Filter']) $f(id).oninput = () => draw(true);
+  $f('Mode').onchange = () => {
+    lib.mode = $f('Mode').value;
+    changed = true;
+    note('Réglage mémorisé. Les choix manuels restent prioritaires.');
+  };
+  for (const [id, step] of [
+    ['Prev', -1],
+    ['Next', 1],
+  ])
+    $f(id).onclick = () => {
+      page += step;
+      draw();
+      $f('List').scrollTop = 0;
+    };
+}
+function fillDiskOptions(menu, kind) {
+  for (const [id, label] of diskTones.options(kind)) {
+    const option = new Option(label, id);
+    option.dataset.disk = '1';
+    menu.add(option);
+  }
+}
 // Loops played from recorded hits. Each row: the sound, one or two bars of sixteenths where a
 // digit is the strength, its level, its place, its lateness in ms. Nothing here is a copied
 // loop: the hits are assembled at the tempo and swing of the title, then glued together.
@@ -13096,6 +13943,277 @@ const labCraft = (() => {
 })();
 // A title owns its ensemble, accent pattern and register. The seeds for
 // individual edits must never accidentally replace the instruments on stage.
+// A title keeps its ensemble and rhythmic grammar through its sections.
+// Instrument changes are applied before the performer's per-line overrides.
+// The hook and chord fields remain editable, including for imported seeds.
+const goaScore = (() => {
+  const index = (n) => ((n + 1) % 6 + 6) % 6;
+  const profiles = [
+    {
+      name: 'Appel des vents',
+      kit: 'round palm chick analog cloud reedpipe drip',
+      hats: '26ae 26a 26ae 269e',
+      ghost: '17d',
+      hands: '[~ x ~ ~ x ~ x ~] [x ~ ~ x ~ x ~ ~]',
+      clap: '4c',
+      low: '2367abef 236abe',
+      lead: ['0368a', '268b', '0368ad', '268'],
+      shape: 'A-ABAC-D',
+      gate: 3,
+      pad: 'pad',
+      home: 68,
+      contour: 'Un appel de flûte, puis une mesure pour la réponse acide.',
+    },
+    {
+      name: 'Cordes sèches',
+      kit: 'tight claps tick rubber silk pizz block',
+      hats: '1369be 36ae 1369be 269d',
+      ghost: '08',
+      hands: '[x ~ ~ x ~ ~ x ~] [~ x x ~ x ~ ~ x]',
+      clap: '4bc',
+      low: '12679ade 12569abe',
+      lead: ['02579ce', '1358ab', '0259ce', '258ac'],
+      shape: 'ABACABCD',
+      gate: 2,
+      pad: 'gate',
+      home: 66,
+      contour: 'Cordes pincées, accents courts décalés et réponse descendante.',
+    },
+    {
+      name: 'Orbite analogique',
+      kit: 'knock crack hiss pulse rotor coil steel',
+      hats: '2a 26ae 27ae 26be',
+      ghost: '159d',
+      hands: '[~ x ~ x ~ ~ ~ x] [~ ~ x ~ ~ x ~ x]',
+      clap: '4c',
+      low: '12367abdef 123567abe',
+      lead: ['012567abc', '125679abcde', '023578acd', '0357ac'],
+      shape: 'AABCAABD',
+      gate: 1,
+      pad: 'pad',
+      home: 64,
+      contour: 'Une cellule rapide de cinq pas tourne autour d’une note pivot.',
+    },
+    {
+      name: 'Corde grave',
+      kit: 'deep dull dust tide ensemble resopick tok',
+      hats: '369c 26ad 36be 269e',
+      ghost: '05',
+      hands: '[x ~ x ~ ~ x ~ ~] [~ x ~ ~ x ~ x x]',
+      clap: '4c',
+      low: '26ae 236ae',
+      lead: ['0369c', '0367ac', '069', '239b'],
+      shape: 'A-B-AACD',
+      gate: 4,
+      pad: 'gate',
+      home: 63,
+      contour: 'Des cordes sur le contretemps. La basse laisse une croche entière sur chaque appui.',
+    },
+    {
+      name: 'Contrechant',
+      kit: 'thud palm flick knot tube wind skin',
+      hats: '126ae 2a 267ae 26ae',
+      ghost: '39d',
+      hands: '[~ x ~ ~ x ~ ~ x] [x ~ ~ x ~ ~ x ~]',
+      clap: '4c',
+      low: '12569ade 12569ae',
+      lead: ['248b', '027ac', '1469', '28c'],
+      shape: 'ABC-A-BD',
+      gate: 3,
+      pad: 'pad',
+      home: 70,
+      contour: 'Le thème s’élève sur une basse en avance. Le second souffle laisse le premier temps vide.',
+    },
+    {
+      name: 'Arpège en miroir',
+      kit: 'soft claps sizzle muted halo cedar stick',
+      hats: '26a 269e 26a 136ae',
+      ghost: '48',
+      hands: '[~ x x ~ ~ x ~ ~] [~ ~ x ~ x ~ ~ x]',
+      clap: '4c',
+      low: '2367aef 267abef',
+      lead: ['024679bd', '03578acd', '1268ac', '047ac'],
+      shape: 'AABB-CAD',
+      gate: 2,
+      pad: 'gate',
+      home: 67,
+      contour: 'Arpège montant et réponse en miroir sur les dernières notes du motif.',
+    },
+  ];
+  // In an autopilot set, changing a lane varies the performance, not the band.
+  const slot = (r, lane) => index(r.fixedBand ? r.seed : familySeed(r, lane));
+  const of = (r, lane) => profiles[slot(r, lane)];
+  const imported = (r, part) => r.motifLive?.role === 'lead' && [2, 5, 6].includes(part);
+  function colour(r, code) {
+    const voices = ['kick', 'clap', 'hat', 'bass', 'reel', 'lead', 'conga'],
+      changes = {};
+    voices.forEach((name, i) => {
+      const k = of(r, [0, 0, 0, 1, 2, 3, 0][i]).kit.split(' ')[i];
+      if (studioTones.options(name).includes(k)) changes[name] = k;
+    });
+    // Authored kit assignments are still made last by titleScore.
+    return orchestration.override(code, changes);
+  }
+  function plan(r, s) {
+    const kit = of(r, 0),
+      bass = of(r, 1),
+      choir = of(r, 2),
+      lead = of(r, 3);
+    const signature = slot(r, 0),
+      hold = lead.gate > 2;
+    const masks = ['048c', '048c', '048c', ['048c', '048', '048c', '048c', '048c', '048'][signature]];
+    const gaps = [1.62, 1.18, 1.14, 1.82, 1.23, 1.62];
+    const n = slot(r, 1),
+      move = slot(r, 3);
+    return {
+      ...s,
+      gains: [0.9, [0.53, 0.59, 0.5, 0.63, 0.51, 0.58][signature], 0.84, 0.74, 0.2,
+        [0.34, 0.38, 0.31, 0.34, 0.35, 0.37][move], 0.35, [0.57, 0.44, 0.56, 0.59, 0.46, 0.51][move]],
+      kick: { ...s.kick, masks, tail: gaps[n], fx: 'punch ' + [0.67, 0.76, 0.8, 0.59, 0.72, 0.7][signature] },
+      clap: { ...s.clap, mask: kit.clap },
+      hat: {
+        ...s.hat,
+        masks: kit.hats.split(' '),
+        ghost: kit.ghost,
+        beat: [
+          [0.24, 0.36, 1, 0.45],
+          [0.23, 0.74, 0.76, 0.56],
+          [0.18, 0.33, 1, 0.66],
+          [0.35, 0.28, 0.68, 0.9],
+          [0.19, 0.68, 1, 0.38],
+          [0.32, 0.57, 0.92, 0.62],
+        ][signature],
+        fx:
+          'cut ' +
+          [10600, 9300, 12200, 8650, 9900, 11500][signature] +
+          ' decay ' +
+          [0.071, 0.043, 0.05, 0.09, 0.062, 0.044][signature],
+      },
+      hand: { ...s.hand, notes: ['<' + kit.hands + '>'] },
+      bass: {
+        ...s.bass,
+        grid: bass.low.split(' '),
+        fx: 'psy .8 gate ' + [0.83, 0.77, 0.72, 0.96, 0.78, 0.82][n] + ' reso ' + [4, 4, 5, 3, 5, 4][n],
+      },
+      harm: { ...s.harm, type: choir.pad },
+      theme: {
+        ...s.theme,
+        low: lead.home,
+        gate: lead.gate,
+        slide: hold,
+        fx:
+          'decay ' +
+          [0.33, 0.16, 0.13, 0.39, 0.32, 0.19][move] +
+          ' reso 4 width .22 room .19 delay ' +
+          (hold ? '.27' : '.18') +
+          ' pan .08',
+      },
+      line: {
+        ...s.line,
+        fx: [
+          'reso 8 dist .09 delay .25 pan -.23',
+          'reso 6 dist .16 delay .11 pan -.18',
+          'reso 11 dist .08 delay .2 pan -.24',
+          'reso 9 dist .1 delay .29 pan -.15',
+          'reso 7 dist .12 delay .24 pan -.21',
+          'reso 10 dist .08 delay .17 pan -.18',
+        ][move],
+        sweep: [
+          [390, 2200, 16],
+          [420, 1750, 8],
+          [540, 3100, 32],
+          [320, 1780, 16],
+          [490, 2120, 8],
+          [400, 2450, 16],
+        ][move],
+      },
+    };
+  }
+  // Expose a different voice first; leave the two outside phrases DJ-friendly.
+  function level(r, part, pass, i, b, k) {
+    const n = slot(r, 3);
+    if (part === 0 || part === 7) {
+      if (i === 5) return 0;
+      if (i === 7 && n % 2 === 0 && b < 4) return 0;
+      return k;
+    }
+    if (i === 5) {
+      if (part === 1 && [0, 3, 4].includes(n) && pass === 0) return b >= 4 ? 2 : 0;
+      if (part === 3 && n % 2 === 1) return b < 2 || b >= 6 ? 2 : 0;
+      if (part === 4) return n === 2 || n === 5 ? 0 : b < 6 ? 2 : 0;
+      if (part === 5 && [1, 2, 5].includes(n) && pass === 0) return b < 2 ? 0 : 2;
+      if (part === 2 || part === 6) return 2;
+    }
+    if (i === 7 && part === 4) return n === 2 || n === 5 ? 1 : 0;
+    if (i === 7 && part === 1 && n === 0) return 0;
+    if (i === 1 && part === 2 && [0, 3, 4].includes(n) && b < 4) return 0;
+    if (i === 2 && part === 4 && n % 2 === 0) return 0;
+    if (i === 6 && part === 3 && n % 2 === 0 && b >= 4) return 0;
+    if (i === 4 && part === 4) return 2;
+    return k;
+  }
+  function motif(r, part, pass, bars) {
+    const v = of(r, 3),
+      subject = r.hook.filter(Number.isFinite);
+    if (!subject.length) return bars.map(() => []);
+    const n = slot(r, 3),
+      S = SC[r.mode].length;
+    const variant = streamFor(r, 3, 948)(4),
+      mirror = n === 5;
+    const rise = part === 6 || part === 3,
+      turn = part === 5 || part === 6;
+    const steps = Array.from(v.shape);
+    const result = bars.map((on, b) => {
+      let letter = steps[b];
+      if (!on) return [];
+      if (pass % 2 && b % 4 === 1) letter = 'C';
+      if (part === 4 && b % 2) return [];
+      if (turn && b === 2) letter = 'B';
+      if (letter === '-') return [];
+      const j = 'ABCD'.indexOf(letter),
+        reply = j !== 0;
+      const grid = nicheBits(v.lead[j]);
+      const times = grid.filter(
+        (t, i) =>
+          i === 0 ||
+          i === grid.length - 1 ||
+          !(((part === 1 || part === 4) && i % 2) || ((b === 2 || b === 6) && i === 1 + (variant % 3) && r.variation > 1)),
+      );
+      const anchor = r.chords[b >> 1] || 0;
+      return times.map((t, i) => {
+        const pos = reply ? (i + (pass % 2 ? 2 : 1)) % subject.length : i % subject.length;
+        const pitch = subject[mirror && reply ? subject.length - 1 - pos : pos];
+        const pivot = n === 2 && i % 3 === 1;
+        let d = anchor + (pivot ? 0 : pitch);
+        if (b >= 4 && reply && i === 1) d += turn ? 2 : 1;
+        if (rise && reply && i === Math.floor(times.length / 2)) d += 2;
+        if (j === 3 && i === times.length - 1) d = anchor;
+        while (d > S + 3) d -= S;
+        while (d < -3) d += S;
+        const gap = (times[i + 1] ?? 16) - t;
+        const len = Math.min(gap, j === 3 && i === times.length - 1 ? 6 : part === 4 ? 5 : v.gate);
+        return [t, d, len];
+      });
+    });
+    const end = result.findLast((bar) => bar.length);
+    if (end) end.at(-1)[2] = Math.min(16 - end.at(-1)[0], Math.max(v.gate, 3));
+    return result;
+  }
+  function openSlots(r, part, pass, active) {
+    const held = motif(r, part, pass, active);
+    if (imported(r, part)) {
+      const m = r.motifLive;
+      for (let i = 0; i < 8; i++)
+        held[i] = m.notes
+          .filter((n) => Math.floor(n[0] / 3840) === i % m.bars)
+          .map(([t, p, d]) => [Math.floor((t % 3840) / 240), p, Math.ceil(d / 240)]);
+    }
+    return (b, t) => !held[b].some(([step, , d]) => t >= step && t < step + d);
+  }
+  const pairs = profiles.map(p => p.kit.split(' ').slice(4, 6).join('.')).join(' ');
+  return { index, pairs, plan, level, colour, motif, openSlots, of };
+})();
+
 // Concert ensembles. The slots name the actual chord, tune and optional
 // answering instrument in that order. These are *pairs*, not independent
 // lotteries. A dash leaves the original instrument and its technique in place.
@@ -13132,7 +14250,7 @@ const titleArt = (() => {
     bleepTek:   seat('457', 'smoke.- -.coil cloud.bleep rotor.tube -.pizz velvet.lpg', 'skip space echo', '- cedar'),
     techSoul:   seat('457', 'ep.silk wurl.- feltkeys.flugel rotor.reedpipe -.vox piano.wind', 'sigh arch turn', '- clavi harp'),
     gabberTek:  seat('45',  'jab.- fold.blade -.fold velvet.- halo.jab', 'low rise echo'),
-    goaTrance:  seat('45',  'silk.- -.reedpipe smoke.coil cloud.fold rotor.pizz halo.flugel', 'turn rise drift'),
+    goaTrance:  seat('45',  goaScore.pairs, 'echo skip turn low space arch'),
     fullOn:     seat('45',  'silk.fold -.coil smoke.- cloud.jab velvet.pizz halo.blade', 'rise echo arch'),
     progPsy:    seat('45',  'silk.- smoke.cedar -.coil halo.pizz cloud.tube rotor.kalimba', 'drift space arch'),
     offbeatPsy: seat('45',  'jab.- velvet.vox -.husk rotor.reedpipe fold.- -.flugel', 'skip pickup echo'),
@@ -13164,9 +14282,10 @@ const titleArt = (() => {
     if (!p) return null;
     const rng = seeded(Math.imul(seed ^ nicheSalt(style), 0x6e624eb7) ^ 0x1703bc5);
     const [bed, solo, answer] = p.slots;
-    const presets = p.pairs[rng(p.pairs.length)];
+    const goaSlot = style === 'goaTrance' ? goaScore.index(seed) : null;
+    const presets = p.pairs[goaSlot ?? rng(p.pairs.length)];
     const seats = {};
-    const line = p.lines[rng(p.lines.length)], shape = rng(4), phase = rng(3);
+    const line = p.lines[goaSlot ?? rng(p.lines.length)], shape = rng(4), phase = rng(3);
     if (!own) {
       seats[bed] = presets[0];
       seats[solo] = presets[1];
@@ -13185,7 +14304,7 @@ const titleArt = (() => {
       const guest = seeded(Math.imul(seed ^ nicheSalt(style), 0x2545f491) ^ 0x77a1),
         long = p.lines.some(l => ['sigh', 'space', 'arch'].includes(l)),
         pool = ['plate', 'lpg', long ? 'pipes' : 'swarm'].filter(x => !Object.values(seats).includes(x));
-      if (!guest(5)) seats[solo] = pool[guest(pool.length)];
+      if (goaSlot === null && !guest(5)) seats[solo] = pool[guest(pool.length)];
       if (style === 'vienna') seats[6] = ['-', 'pizz', 'clavi'][rng(3)];
       // FM and circular patterns are part of the original texture in Detroit.
       if (style === 'detroit') seats[7] = '-';
@@ -13481,6 +14600,10 @@ const orchestration = (() => {
       const identity = design(f.style, seed);
       const { cast, groove, form } = identity;
       let cost = names.includes(title) ? 80 : 0;
+      if (f.style === 'goaTrance') {
+        const prior = recent.slice(-3).reverse().findIndex(v => goaScore.index(v.seed) === goaScore.index(seed));
+        if (prior >= 0) cost += [170, 80, 32][prior];
+      }
       for (let i = 0; i < recent.length; i++) cost += labCraft.price(f.style, seed, recent[recent.length - 1 - i].seed) * [1, 0.5, 0.25, 0.1][i];
       // A chapter of four titles: its first one may stand further from what came before.
       if (identity.band) {
@@ -17104,11 +18227,16 @@ function hit(R, P, V, e, t, bar, pos, track) {
     livePitch = !DR.includes(K) ? e.liveMidi : null,
     hz = Math.max(12, Math.min(16000, (P.tuning ?? 440) * 2 ** (((livePitch ?? (midi(e.v, P, V, oct) + (o.tune ?? 0))) - 69) / 12)));
   let mix = x.createGain();
-  const sample = (!R.reference && kits[R.side].get(V.name)) || samples.get(V.sound);
+  const personal = !R.reference && kits[R.side].get(V.name);
+  const localTone = !personal && diskTones.active.get(V.sound);
+  const sample = personal || localTone || samples.get(V.sound);
   const held = sample ? 0 : heldVoice.level(V, o, e, dur);
   const under = held && heldVoice.stroke(V);
   const recorded = !sample && (!held || under) && V.sound && V.sound[0] !== '@' && studioTones.pick(V, e, o, pos, hz);
-  if (sample) {
+  if (localTone) {
+    end = diskTones.play(localTone,{x,V,e,t,hz,dur,src,mix,amp,fil,o});
+    if (K === 'kick') duckSynth(R,P,t,track,g0);
+  } else if (sample) {
     const s = x.createBufferSource();
     s.buffer = o.stretch && (o.fit || sample.bars) ? samples.stretched(x, sample, (o.fit || sample.bars) * bar) : sample.buffer;
     // chop n: the note number picks a slice, x follows the place in the bar. fit n: n bars long.
@@ -22610,7 +23738,7 @@ async function play(fileSide = null) {
     await Promise.all([ready, prepareMaster(next)]);
     if (startToken !== token) return;
     if (next.processor) next.processor.port.postMessage(MASTER_PROFILES[masterProfile]);
-    await Promise.all([studioTones.ready, samples.ready]);
+    await Promise.all([studioTones.ready, samples.ready, diskTones.ready]);
     if (startToken !== token) return;
     await routeAudio(next);
     if (startToken !== token) return;
@@ -28189,8 +29317,8 @@ const niches = {
     theme: { name: 'lead', type: 'sequence', low: 64, bars: '0123 4567', gate: 1, follow: true, slide: true, fx: 'decay .16 reso 6 width .25 room .2 delay .3 pan .04', sweep: [900, 4940, 16] },
     hand: { name: 'conga', notes: ['x(7,16,2)', 'x(5,16,<1 3>)', '{x ~ ~ x ~ x}%16'], fx: 'pan .28 room .15' },
     line: { name: 'acid', type: 'goa', low: 50, fx: 'reso 14 dist .14 delay .2 pan -.25', sweep: [380, 2470, 16] },
-    note: '140 BPM, phrygien dominant. Deux séquences en doubles croches, la seconde dans les trous de la première. Pas de montée ni de chute.',
-    prompt: 'Mode hijaz, notes répétées autour de la tonique et de la seconde bémol. ',
+    note: '140 BPM, phrygien dominant. Six écritures de basse et de percussion. La ligne acide répond dans les silences du thème.',
+    prompt: 'Mode hijaz. Préserve la pulsation du titre et son motif. Varie les réponses et fais respirer la ligne acide entre les attaques du thème. ',
     art: { thesis: 'Le filtre raconte plus que les notes. Faire revenir la seconde bémol, puis la résoudre.', keys: 'ghost steps tide walk space echo drift', call: '0236 8a', answer: '0346 9c', contour: [0, 1, 2, 2, 1, 2, 2, 0] }
   },
   fullOn: {
@@ -28811,6 +29939,10 @@ const harmonicDirector = (() => {
     const cue = grid + bass + safe + '. ' + p.cue;
     const band = Number.isInteger(r.seed) && orchestration.design(r.style, r.seed).band;
     if (!band) return cue;
+    if (r.style === 'goaTrance') {
+      const theme = ' Motif ' + titleArt.approaches[band.line] + '. ' + goaScore.of(r, 3).contour;
+      return (cue.length + theme.length <= 220 ? cue : grid + '.') + theme;
+    }
     // Only describe the planned ensemble. Never use the editor or the names of personal samples.
     const [pad, lead] = band.signature.map(id => studioTones.names[id]);
     const gesture = ' Motif ' + titleArt.approaches[band.line] + (lead ? ' au timbre « ' + lead + ' »' : '');
@@ -29315,7 +30447,7 @@ const songCraft = (() => {
   // These two place the motif themselves, by signature. Everything else applies to them too.
   const placed = new Set(['peakTek', 'roDub']);
   const plainBars = '"<(\\[[^"<>{}]*\\] ?){8}>"';
-  function finish(r, code, section = 1) {
+  function finish(r, code, section = 1, pass = 0) {
     const rows = code.split('\n');
     let P;
     try { P = compile(code); } catch { return code; }
@@ -29368,8 +30500,10 @@ const songCraft = (() => {
         const bars = count.map(Boolean), thin = count.map(n => n && n < Math.min(size, most) * 0.6);
         const backing = P.v.flatMap(v => (v === lead ? [] : read(v)));
         let text;
-        const tune = sing(r, lead.kind, home, backing, phrase(r, { bars, thin, gate }));
-        if (spec?.type === 'sequence') text = weavePhrase(r, tune);
+        const goa = r.style === 'goaTrance';
+        const tune = sing(r, lead.kind, goa ? goaScore.of(r, 3).home : home, backing,
+          goa ? goaScore.motif(r, section, pass, bars) : phrase(r, { bars, thin, gate }));
+        if (spec?.type === 'sequence' && !goa) text = weavePhrase(r, tune);
         else text = tune;
         write(lead, '<' + text.map(spell).join(' ') + '>');
         // The score and the live set agree on how loud the tune is.
@@ -29518,7 +30652,8 @@ function bassSignature(roll, base, free) {
   return { kind, step, extra: kind === 'add' && extra === step ? null : extra };
 }
 function nichePhrase(r, part, cycle, pass) {
-  const spec = niches[r.style],
+  const isGoa = r.style === 'goaTrance';
+  const spec = isGoa ? goaScore.plan(r, niches[r.style]) : niches[r.style],
     { mode, root, energy, bpm } = r,
     scale = SC[mode],
     S = scale.length,
@@ -29533,7 +30668,10 @@ function nichePhrase(r, part, cycle, pass) {
     absolute = (kind, d, low) => register(scale, d, low - (REGISTER[kind] || 48) - pitch);
   const rows = spec.form[part],
     row = rows[Math.min(rows.length - 1, Math.floor((pass * rows.length) / passes))];
-  const level = (i, b) => (({ x: 2, o: 1, '.': 0 })[row[i]] ?? ((row[i] === '+') === b >= 4 ? 2 : 0));
+  const level = (i, b) => {
+    const k = ({ x: 2, o: 1, '.': 0 })[row[i]] ?? ((row[i] === '+') === b >= 4 ? 2 : 0);
+    return isGoa ? goaScore.level(r, part, pass, i, b, k) : k;
+  };
   const rise = spec.build && part === 3 && pass === passes - 1,
     peak = part === 6,
     quiet = part === 4;
@@ -29667,6 +30805,10 @@ function nichePhrase(r, part, cycle, pass) {
       d = absolute('bass', chord, low.floor);
     let out;
     if (k === 1) out = [2, 6, 10, 14].map(t => [t, d]);
+    else if (low.grid) {
+      const rhythm = nicheBits(low.grid[b % low.grid.length]);
+      out = rhythm.filter(t => !(b === 7 && t === 15 && motion > 2)).map(t => [t, d]);
+    }
     else if (riff)
       out = riff[b % 2].map(([t, v]) => [t, d + ((((v % S) + S) % S) + (v >= S ? S : 0)) - (v < 0 ? S : 0)]);
     else if (four === 'triplet')
@@ -29785,6 +30927,7 @@ function nichePhrase(r, part, cycle, pass) {
   raw(6, rollOf(dice(0, 80), hand.notes));
   sound(6, hand.name, [gains[6], hand.fx + form(6)]);
 
+  const available = isGoa ? goaScore.openSlots(r, part, pass, bars(b => level(5,b) === 2 || (level(5,b) && b < 4))) : null;
   const line = spec.line,
     lane = dice(3, 40),
     floor = line.low ? absolute(line.name, 0, line.low) : 0;
@@ -29823,7 +30966,7 @@ function nichePhrase(r, part, cycle, pass) {
     bars(b => {
       const k = level(7, b),
         shift = goa || (r.directed && low.follow) ? r.chords[b >> 1] : 0;
-      let notes = k ? cell.filter(([t]) => (k > 1 || strong.includes(t) || !t) && !hush(b, t)) : [];
+      let notes = k ? cell.filter(([t]) => (k > 1 || strong.includes(t) || !t) && !hush(b, t) && (!available || available(b,t))) : [];
       if (b === 7 && motion > 2) notes = notes.map(([t, v], i) => (i === notes.length - 1 ? [t, v + (v < S ? S : 0)] : [t, v]));
       const row = notes.map(([t, v]) => [t, floor + v + shift]);
       add(7, row, 1);
@@ -29846,6 +30989,7 @@ function nichePhrase(r, part, cycle, pass) {
       extra = ' bend "[' + bends.join(' ') + ']"';
     }
   }
+  if (isGoa) extra += ' avoid lead';
   sound(7, line.name, [lineGain, lineAccent + extra + ' ' + line.fx + sweep(line.sweep, 3, 62) + (['acid', 'goa'].includes(line.type) ? '' : form(7))]);
   return finish(voices);
 }
@@ -36320,7 +37464,8 @@ const liveCompositions = (() => {
     if(!m||![2,5,6].includes(part))return code;
     const P=compile(code), candidates=P.v.filter(v=>role(v.kind)===m.role);
     const pick=list=>list.find(v=>!v.mute&&cyc(v,P,0).length)||list.find(v=>!v.mute);
-    const voice=pick(m.role==='drums'?candidates.filter(v=>v.kind!=='kick'):candidates)||
+    const main=r.style==='goaTrance'&&m.role==='lead'&&candidates.find(v=>v.kind==='lead'&&!v.mute);
+    const voice=main||pick(m.role==='drums'?candidates.filter(v=>v.kind!=='kick'):candidates)||
       (m.role==='lead'?pick(P.v.filter(v=>role(v.kind)==='chords')):null);
     if(!voice)return code;
     const lines=[];
@@ -37157,7 +38302,8 @@ const rite = (() => {
 })();
 function scoreCode(r, part = 1, round = 0, second = 0) {
   const code = matter.dress(rite.write(labCraft.decorate(writtenCode(r, part, round, second), r, part, second), r, part, second), r, part, second);
-  const written=withListening(r, code);
+  const dressed = r.style === 'goaTrance' ? goaScore.colour(r, code) : code;
+  const written=diskTones.loadout(r,withListening(r, dressed));
   return r.motifLive ? liveCompositions.imprint(written,r,part) : written;
 }
 function withListening(r, code) {
@@ -37166,7 +38312,7 @@ function withListening(r, code) {
   return ['peakTek', 'roDub'].includes(r.style) || /^listen /m.test(code) ? code : code.replace(/^scale .*$/m, l => l + '\nlisten ' + ((harmonicDirector.profiles[r.style]?.edge ?? 1) < 0.55 ? 0.5 : 1));
 }
 function writtenCode(r, part, round, second) {
-  if (studies[r.style]) return orchestration.assign(r, songCraft.finish(r, studies[r.style].write(r, part, round, second), part), part);
+  if (studies[r.style]) return orchestration.assign(r, songCraft.finish(r, studies[r.style].write(r, part, round, second), part, second), part);
   const { style, energy } = r,
     spec = styles[style],
     g = grooves[style],
@@ -37967,7 +39113,7 @@ function wavEnd(buffer, scoreEnd) {
   return { frames, seconds: (frames - stop) / rate, limited: wanted > buffer.length };
 }
 async function renderSong(song, job) {
-  await studioTones.ready;
+  await Promise.all([studioTones.ready,diskTones.ready]);
   const rate = 48000,
     start = 0.012;
   const scoreEnd = start + song.seconds * song.length;
@@ -50906,6 +52052,7 @@ const modSurface = (() => {
     for (const id of studioTones.options(v.kind))
       if (!studioTones.has(id) || studioTones.available) sounds.push([id, studioTones.names[id]]);
     for (const s of samples.all()) sounds.push(['@' + s.id, 'Mon sample · ' + s.id]);
+    sounds.push(...diskTones.options(v.kind));
     $('sqName').textContent = names[side] + '  /  ' + name + '  ·  Son';
     $('sqHint').textContent = isDirecting() ? 'Prochaine phrase · le mix continue' : 'Choisis un timbre · Échap pour fermer';
     filter.value = '';
@@ -52512,6 +53659,10 @@ const liveLab = (() => {
     // Les recouvrements sont déjà calés. Ne pas réintroduire une basse
     // tenue en conflit de tonique à l'entrée ou à la sortie du remplaçant.
     const compatible = c => {
+      if (f.style === 'goaTrance' && c.seed !== first.seed) {
+        const same = n => n && goaScore.index(n.recipe.seed) === goaScore.index(c.seed);
+        if (same(run.entries[e.index - 1]) || same(run.entries[e.index + 1])) return false;
+      }
       if (!note.arc || c.seed === first.seed) return true;
       const prev = run.entries[e.index - 1], next = run.entries[e.index + 1];
       const proposal = { root: first.root, seed: c.seed };
@@ -52975,6 +54126,25 @@ const liveLab = (() => {
   // The direct scene link may audition a fresh phrase before the first
   // downbeat. Never load over a restored programme, draft or active deck.
   let opening = null;
+  // IndexedDB finishes after the initial A/B display. Refresh only an untouched preview,
+  // keeping its seed, audition results, and any instrument choices made in the tone desk.
+  function refreshLibrary() {
+    if (!opening || playing || starting || showRun || auto || pend || dirtyB || queuedB ||
+        crates.inUse() || ta.value !== live.code || opening.P !== live.P) return;
+    const { run } = opening;
+    const [a, b] = run.entries;
+    const updateB = b && deckB.origin === b && tb.value === deckB.code;
+    clear(run);
+    const data = layout(score(run, a, 0, false));
+    delete data.agentEntry;
+    commit(data);
+    modSurface.prime(live.P, opening.P);
+    opening.P = live.P;
+    if (updateB) commitB({ ...layout(writeSetPhrase(b, b.start)), arm: false });
+    syncEditor(true);
+    refreshStudio();
+    render(true);
+  }
   // The performer may replace one sound without leaving the set. Changes are
   // scoped to the chosen title, not to the same named strip on the other deck.
   function openTones(quick) {
@@ -53115,6 +54285,7 @@ const liveLab = (() => {
           menu.add(new Option(studioTones.names[id], id));
         }
       if (!personal) for (const s of samples.all()) menu.add(new Option('Mon sample · ' + s.id, '@' + s.id));
+      if (!personal) { menu.dataset.kind=v.kind; fillDiskOptions(menu,v.kind); }
       const selected = v.sound || '';
       menu.value = personal ? '' : selected;
       menu.disabled = personal || !usable;
@@ -54996,9 +56167,14 @@ const liveLab = (() => {
     const memo = state && run.entries.includes(D.origin) ? f.cast.get(D.origin.serial) : null;
     const sequence = roJourney.caption(memo?.arc);
     if(liveStudy) $('studyCompare').hidden=!!showRun || isDirecting() || codeTakes.playing;
-    put('lcTones', [line || flavor, sequence || band].filter(Boolean).join(' · '));
+    const goa = info?.style === 'goaTrance' && goaScore.of(info, 3);
+    const local = D.P.v.filter(v => diskTones.active.has(v.sound) && !kits[editorSide].has(v.name));
+    const solo = local.find(v => v.kind === 'lead');
+    const instrument = solo && diskTones.active.get(solo.sound).name;
+    put('lcTones', [goa?.name || line || flavor, instrument || (local.length ? local.length + ' sons locaux' : sequence || band)]
+      .filter(Boolean).join(' · '));
     const gestures = Object.entries(liveGestures.labels).filter(([key]) => D.P.v.some(v => v.p[key] && liveGestures.applyTo(v.kind,key)));
-    $('lcTones').title = [sequence, line && 'Intention du titre · ' + line, detail, atelier && 'Atelier · ' + atelier, band, gestures.map(([key,label])=>label+' · '+key).join('\n')].filter(Boolean).join('\n');
+    $('lcTones').title = [goa?.contour, ...local.map(v => v.name + ' · ' + diskTones.active.get(v.sound).name), sequence, !goa && line && 'Intention du titre · ' + line, !goa && detail, atelier && 'Atelier · ' + atelier, band, gestures.map(([key,label])=>label+' · '+key).join('\n')].filter(Boolean).join('\n');
     const target = run?.list.bpm ?? (playing ? live.P.bpm : (spec?.bpm ?? live.P.bpm));
     put('lcSpeed', (target !== D.P.bpm ? 'Cible · ' : '') + target + ' BPM');
     put('lcScale', keysList[D.P.root]?.toUpperCase() + '  ' + scaleName(D.P));
@@ -55737,7 +56913,7 @@ const liveLab = (() => {
     const data=run.flow.cache.get(planKey(item,c,false));
     return data && duo.arrange(run,item,data,c,true);
   }
-  return { init, writingBase, sound:(side,name,sound)=>openTones({side,name,sound}), mixStarted, cancelBoot, frameView, create, extend, score, commitPhrase, steer, dispose, launch, clear, prepare, refresh: () => render(true) };
+  return { init, refreshLibrary, writingBase, sound:(side,name,sound)=>openTones({side,name,sound}), mixStarted, cancelBoot, frameView, create, extend, score, commitPhrase, steer, dispose, launch, clear, prepare, refresh: () => render(true) };
 })();
 
 // Keep the lesson outside the transport. It follows the same controls as the DJ.
@@ -59441,6 +60617,7 @@ if (liveStudy) {
   syncEditor(true);
   say('Étude '+liveStudy.id+' · '+liveGestures.labels[liveStudy.key]+' · '+liveStudy.key+' · session isolée, exporte pour conserver tes modifications.');
 }
+setupFileTones();
 codeTakes.init();
 modSurface.launchView();
 studioTones.ready.then(() => liveLab.refresh());
