@@ -12,7 +12,7 @@ const host = '127.0.0.1',
   port = 17855;
 const origins = new Set([
   'https://decarvalhoe.github.io',
-  ...[17848, 17849, 17850, 17851, 17852, 17853, 17856].map((n) => 'http://' + host + ':' + n)
+  ...[17848, 17849, 17850, 17851, 17852, 17853, 17856, 17857].map((n) => 'http://' + host + ':' + n)
 ]);
 const token = () => randomBytes(24).toString('hex');
 const problem = (status) => Object.assign(Error('Tripudium'), { status });
@@ -805,7 +805,7 @@ if (require.main === module) {
       'Tripudium · Abonnements · 127.0.0.1:17855 · Composition → Agent → Abonnements. Ctrl+C pour arrêter.'
     )
   );
-  setInterval(() => {
+  if (process.env.TRIPUDIUM_MANAGED !== '1') setInterval(() => {
     if (Date.now() - last > lifetime) server.close();
   }, 60000).unref();
 }

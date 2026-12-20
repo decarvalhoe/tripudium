@@ -22,6 +22,10 @@ Les modes continus par abonnement ou par API peuvent consommer du quota ou des c
 
 ## Relancer sans interrompre le son
 
+Le [studio Ableton](http://127.0.0.1:17857/?ableton=1) peut utiliser les mêmes relais sur le même poste. Lance `Tripudium-Ableton.cmd` ou `node outils/direct-live.cjs --agents` depuis le projet complet. Les autorisations de chaque origine restent indépendantes.
+
+Les relais gérés par le lanceur restent disponibles après huit heures sans activité. Les sessions des modèles ont toujours leur propre expiration. Le lanceur interroge le catalogue local d’Ollama pour distinguer un relais ouvert d’un moteur indisponible. En lecture, le contrôle d’une session locale vérifie également la présence de la version du modèle choisie. Ces contrôles ne génèrent aucune musique et ne prolongent pas les sessions.
+
 - **Le mix joue encore.** Dans **Composition → Agent**, clique sur **Relancer les relais**. Le bouton fonctionne aussi avant la lecture. Le studio conserve le set et le modèle déjà choisi.
 - **Tu as choisi la connexion automatique.** Pendant la lecture, le studio vérifie normalement la session toutes les 30 secondes. En cas de panne, il tente de la rétablir, puis espace les essais de 5 à 90 secondes. Une demande en cours reste prioritaire. Un abonnement à la demande attend ta prochaine consigne. Une autorisation révoquée nécessite ton accord.
 - **Le terminal a été fermé ou la machine a redémarré.** Relance la même commande ou le raccourci, puis clique sur **Relancer les relais**. Une page web ne peut pas créer seule un processus sur le poste. Le mode portable ferme ses propres relais avec le terminal.

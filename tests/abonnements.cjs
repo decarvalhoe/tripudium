@@ -70,6 +70,11 @@ async function test() {
     await p.route('**/*', (route) => {
       const url = route.request().url();
       if (url.startsWith(companion + '/')) return route.continue();
+      if (url === 'http://127.0.0.1:17856/start') {
+        assert.equal(route.request().method(), 'POST');
+        assert.equal(route.request().postData(), '{}');
+        return route.fulfill({ json: {launcher:1, subscriptions:true}, headers:{'Access-Control-Allow-Origin':new URL(base).origin} });
+      }
       if (url.startsWith(base)) return route.fulfill({ body: html, contentType: 'text/html; charset=utf-8' });
       if (url.startsWith('http')) unexpected.push(new URL(url).hostname);
       return route.abort();

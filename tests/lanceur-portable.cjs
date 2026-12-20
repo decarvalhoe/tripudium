@@ -20,7 +20,7 @@ async function main() {
   const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'Tripudium test '));
   const folder = path.join(temp, 'Studio portable');
   const files = ['abonnements.cjs', 'anthropic.cjs', 'claude.cjs', 'demarrage.cjs', 'ollama.cjs'];
-  const ports = [17848, 17854, 17855, 17856], sockets = [];
+  const ports = [17848, 17854, 17855, 17856, 11434], sockets = [];
   let child, messages = '';
   try {
     const { build } = require('../outils/paquet-relais.cjs');
@@ -34,7 +34,7 @@ async function main() {
     for (const name of files) {
       const source = await fs.readFile(path.join(folder, 'src', name), 'utf8');
       await fs.writeFile(path.join(folder, 'src', name),
-        source.replace(/\b(?:17848|17854|17855|17856)\b/g, s => assigned.get(+s)));
+        source.replace(/\b(?:17848|17854|17855|17856|11434)\b/g, s => assigned.get(+s)));
     }
     const html = (await fs.readFile(path.join(folder, 'index.html'), 'utf8'))
       .replace('178(?:48|49|5[0-36])', String(assigned.get(17856)))
@@ -66,7 +66,14 @@ async function main() {
     });
     const check = () => post(17856, '/start', 'start');
     const result1 = await (await check()).json();
-    assert.deepEqual(result1, { launcher: 1, ollama: true, subscriptions: true, api: false });
+    assert.deepEqual(result1, { launcher: 1, ollama: true, subscriptions: true, api: false, engine: false });
+    const ableton='http://127.0.0.1:17857';
+    for (const [port,route] of [[17856,'start'],[17854,'local-models'],[17855,'linked']]) {
+      const res=await fetch(base(port)+'/'+route,{method:'OPTIONS',headers:{Origin:ableton}});
+      assert.equal(res.status,204);
+      assert.equal(res.headers.get('access-control-allow-origin'),ableton);
+    }
+    assert.equal((await post(17856,'/start','start','http://127.0.0.1:17858')).status,403);
     assert.equal((await post(17856, '/start', 'start', 'https://example.org')).status, 403);
     for (const p of [17854, 17855]) {
       const res = await post(p, '/linked', 'invalid');
@@ -89,7 +96,7 @@ async function main() {
         await page.click('#lcAgent');
         await page.click('#mixRetry');
         await page.waitForFunction(() => document.getElementById('mixNote').textContent.includes('Relais ouverts'));
-        assert.match(await page.innerText('#mixNote'), /Ollama · Abonnements/);
+        assert.match(await page.innerText('#mixNote'), /Ollama \(moteur ou modèles indisponibles\) · Abonnements/);
         assert.equal(await page.inputValue('#mixStart'), '');
         assert.ok(seen.includes('/start') && !seen.includes('/direct') && !seen.includes('/plan'));
         console.log('OK · Chrome · studio livré, bouton réel et réponse du lanceur, aucun modèle activé');
@@ -98,6 +105,25 @@ async function main() {
       }
     }
     assert.equal(child.exitCode, null);
+    const { alongside } = require(path.join(folder,'src/demarrage.cjs'));
+    const fallback = () => alongside(path.join(folder,'index.html'));
+    const [busy] = await once(fallback(),'error');
+    assert.equal(busy.code,'EADDRINUSE');
+    assert.equal((await check()).status,200);
+    const exit = once(child,'exit');
+    child.kill(); await exit;
+    child = null;
+    const embedded = fallback();
+    await once(embedded,'listening');
+    try {
+      const res=await post(17856,'/start','start',ableton);
+      assert.equal(res.status,200);
+      const status=await res.json();
+      assert.ok(status.ollama && status.subscriptions && !status.api);
+    } finally {
+      embedded.closeAllConnections();
+      await new Promise(resolve=>embedded.close(resolve));
+    }
     console.log('OK · ' + process.platform + ' · dossier avec espaces, ouverture, seconde relance, relais, isolation');
   } finally {
     for (const s of sockets) if (s.listening) s.close();

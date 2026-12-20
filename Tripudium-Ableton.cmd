@@ -8,5 +8,5 @@ if errorlevel 1 (
   exit /b 1
 )
 echo Garde cette fenetre ouverte. Arrete les pistes dans Tripudium avant de quitter.
-node outils\direct-live.cjs --ouvrir
+node outils\direct-live.cjs --ouvrir --agents
 if errorlevel 1 pause

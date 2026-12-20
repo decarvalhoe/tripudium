@@ -68,9 +68,16 @@ if (require.main === module) {
     console.error(e.code === 'EADDRINUSE' ? 'Port déjà utilisé. Vérifie ' + studio + '/health.' : e.message);
     process.exitCode = 1;
   });
-  app.listen(port, host, open);
+  let launcher;
+  app.listen(port, host, () => {
+    if (process.argv.includes('--agents')) {
+      launcher = require('../src/demarrage.cjs').alongside(path.resolve(__dirname, '../index.html'));
+    }
+    open();
+  });
   const halt = async () => {
     app.close();
+    if (launcher?.listening) launcher.close();
     try {
       await desk.handle({ action: 'stop' });
     } finally {

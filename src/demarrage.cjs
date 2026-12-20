@@ -1,7 +1,6 @@
 'use strict';
 // Lanceur local par utilisateur. Le site ne fournit ni chemin, ni commande, ni argument.
 const http = require('node:http');
-const net = require('node:net');
 const { spawn } = require('node:child_process');
 const path = require('node:path');
 const fs = require('node:fs');
@@ -11,21 +10,22 @@ const script = 'Demarrer-Tripudium-Agents.cmd';
 const origins = new Set([
   'https://decarvalhoe.github.io',
   'http://127.0.0.1:17856',
+  'http://127.0.0.1:17857',
   ...[17848, 17849, 17850, 17851, 17852, 17853].map(n => 'http://' + host + ':' + n)
 ]);
 
-function listening(port) {
-  return new Promise(resolve => {
-    const socket = net.createConnection({ host, port });
-    function done(ok) {
-      socket.destroy();
-      resolve(ok);
-    }
-    socket.setTimeout(600);
-    socket.once('connect', () => done(true));
-    socket.once('timeout', () => done(false));
-    socket.once('error', () => done(false));
-  });
+// A listening TCP socket can belong to a stale WSL forwarder. Check
+// Ollama's own response, without loading any weights or making a prediction.
+async function engineReady() {
+  try {
+    const response = await fetch('http://' + host + ':11434/api/tags', {
+      redirect: 'error', signal: AbortSignal.timeout(1600)
+    });
+    if (!response.ok) return false;
+    const { models } = await response.json();
+    return Array.isArray(models) && models.some(m => m?.name && m.digest && m.size > 0 &&
+      !m.remote_host && !m.remote_model && !m.remote && !m.cloud && !/cloud|:\/\//i.test(m.name));
+  } catch { return false; }
 }
 
 // A busy port is not necessarily a Tripudium companion. An HTTP preflight
@@ -42,10 +42,10 @@ async function available(n, route) {
   } catch { return false; }
 }
 async function status() {
-  const [ollama, subscriptions, api] = await Promise.all([
-    available(17854, 'local-models'), available(17855, 'linked'), available(17848, 'models')
+  const [ollama, subscriptions, api, engine] = await Promise.all([
+    available(17854, 'local-models'), available(17855, 'linked'), available(17848, 'models'), engineReady()
   ]);
-  return { ollama, subscriptions, api };
+  return { ollama, subscriptions, api, engine };
 }
 
 function run(directory) {
@@ -53,7 +53,8 @@ function run(directory) {
   return new Promise((resolve, reject) => {
     const child = spawn(path.join(process.env.SystemRoot, 'System32', 'cmd.exe'),
       ['/d', '/c', '.\\' + script, '--check'],
-      { cwd: directory, shell: false, windowsHide: true, stdio: 'ignore', timeout: 28000 });
+      { cwd: directory, shell: false, windowsHide: true, stdio: 'ignore', timeout: 28000,
+        env: { ...process.env, TRIPUDIUM_MANAGED: '1' } });
     child.once('error', reject);
     child.once('exit', (code) => code === 0 ? resolve() : reject(Error('Démarrage incomplet')));
   });
@@ -61,14 +62,19 @@ function run(directory) {
 
 function createServer(start, probe = status, home, complete) {
   let pending, next = 0;
+  const healthy = complete ?? (s => s.ollama && s.subscriptions && s.api && s.engine);
   // Double clic, reprise et plusieurs onglets partagent le même démarrage.
   async function wake() {
     const ready = await probe();
-    if (complete ? complete(ready) : ready.ollama && ready.subscriptions && ready.api && await listening(11434)) return ready;
+    if (healthy(ready)) return ready;
     if (Date.now() < next) return ready;
     next = Date.now() + 10000;
     await start(ready);
-    return probe();
+    const after = await probe();
+    // Rate-limit failed starts only. A healthy process that dies immediately
+    // after boot can be restarted on the very next user request.
+    if (healthy(after)) next = 0;
+    return after;
   }
   return http.createServer({ requestTimeout: 5000, headersTimeout: 4000 }, async (req, res) => {
     const send = (code, data = {}) => {
@@ -124,6 +130,7 @@ async function repair(requireAPI = false) {
   if (status.launcher !== 1) throw Error('Réponse inattendue.');
   for (const [name, label] of [['ollama', 'IA locale'], ['subscriptions', 'Abonnements'], ['api', 'Claude API']])
     console.log((status[name] ? 'Prêt       ' : name === 'api' && !requireAPI ? 'Facultatif ' : 'À vérifier ') + label + ' · relais');
+  if (status.ollama && status.engine === false) console.log('À vérifier Moteur Ollama ou modèles locaux absents.');
   if (requireAPI && !status.api) throw Error('Relais Claude API indisponible.');
   if (!status.ollama && !status.subscriptions && !status.api) throw Error('Aucun relais accessible.');
 }
@@ -140,7 +147,7 @@ function portable(claudeFile) {
         return createServer(agents, path.join(require('node:os').homedir(), '.tripudium', 'agents'));
       },
       api: () => require('./claude.cjs').serve({
-        filename: claudeFile, workspace: process.env.TRIPUDIUM_WORKSPACE_ID
+        filename: claudeFile, workspace: process.env.TRIPUDIUM_WORKSPACE_ID, keepOpen: true
       })
     };
     const open = (key, n) => new Promise(resolve => {
@@ -165,6 +172,20 @@ function portable(claudeFile) {
       for (const s of owned) s.close();
     }
   };
+}
+
+// The portable Ableton studio can carry the launcher too. Prefer an existing
+// installation (it may have a private API configuration). Only start local
+// services when the studio actually sends a permitted /start.
+function alongside(home) {
+  const runtime = portable();
+  const server = createServer(runtime.start, status, home, runtime.ready);
+  server.once('close', runtime.close);
+  server.on('error', e => {
+    if (e.code !== 'EADDRINUSE') console.error('Lanceur IA indisponible.');
+  });
+  server.listen(port, host);
+  return server;
 }
 
 function main(args) {
@@ -220,4 +241,4 @@ function main(args) {
   });
 }
 if (require.main === module) main(process.argv.slice(2));
-module.exports = { createServer, run };
+module.exports = { createServer, run, alongside };

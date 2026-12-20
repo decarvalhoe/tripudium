@@ -6,7 +6,7 @@ const host = '127.0.0.1',
   port = 17854;
 const origins = new Set([
   'https://decarvalhoe.github.io',
-  ...[17848, 17849, 17850, 17851, 17852, 17853, 17856].map((p) => 'http://127.0.0.1:' + p)
+  ...[17848, 17849, 17850, 17851, 17852, 17853, 17856, 17857].map((p) => 'http://127.0.0.1:' + p)
 ]);
 const moves = ['drums', 'bass', 'chords', 'hook', 'memory', 'rest', 'keep'];
 const briefs = ['deep', 'story', 'peak'];
@@ -527,8 +527,15 @@ function createServer() {
       }
       const auth = sessions.get(token);
       if (!auth || auth.origin !== origin) fail(403);
-      // Check the relay session without loading a model or extending its lifetime.
-      if (req.url === '/linked') return send(200, { linked: true });
+      // A valid session can outlive Ollama itself. Never generate or extend
+      // the session here. Check the pinned model against the local inventory.
+      if (req.url === '/linked') {
+        const { models } = await ollama('tags', null, AbortSignal.any([signal, AbortSignal.timeout(3200)]));
+        if (!Array.isArray(models)) fail(502);
+        if (!auth.entries.some(m => (!body.model || m.id === body.model) &&
+          models.some(t => local(t) && t.name === m.id && t.digest === m.digest))) fail(403);
+        return send(200, { linked: true });
+      }
       const { model } = body;
       const selected = auth.entries.find((m) => m.id === model);
       if (!selected) fail(409);

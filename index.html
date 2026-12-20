@@ -8737,7 +8737,7 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
    </div>
    <div id="abLocal" hidden>
     <h3>Jouer avec le moteur sonore d’Ableton Live</h3>
-    <p>Pour éditer les voix et les appareils, ouvre Live avec LivePilot. Installe le module de l’atelier avec <code>node outils/installer-atelier.cjs</code> puis lance <code>node outils/direct-live.cjs</code>. Le set dirigé à cinq groupes utilise aussi Producer Pal.</p>
+    <p>Pour éditer les voix et les appareils, ouvre Live avec LivePilot. Installe le module de l’atelier avec <code>node outils/installer-atelier.cjs</code> puis lance <code>node outils/direct-live.cjs --agents</code>. Le set dirigé à cinq groupes utilise aussi Producer Pal.</p>
     <p><a href="http://127.0.0.1:17857/?ableton=1" target="_blank" rel="noopener noreferrer">Ouvrir le studio local ↗</a> · <a href="https://github.com/decarvalhoe/tripudium/blob/main/docs/ableton-live.md" target="_blank" rel="noopener noreferrer">Installation</a></p>
     <p class="abQuiet">Le navigateur public ne pilote pas ta machine. Exporte ta partition si tu veux la transférer au studio local.</p>
    </div>
@@ -52680,7 +52680,7 @@ const liveLab = (() => {
   }
   function askCompanion() {
     return new Promise((resolve, reject) => {
-      const wake = canBoot && !temporaryStudio && $('mixStart').value;
+      const wake = canBoot && !temporaryStudio;
       const address = subOrigin + '/autoriser';
       const popup = window.open(wake ? 'about:blank' : address, '_blank', 'popup,width=520,height=600');
       if (!popup) return reject(Error('Autorise les fenêtres de Tripudium puis réessaie.'));
@@ -53224,7 +53224,8 @@ const liveLab = (() => {
   // belong to a single run. A later DJ action always cancels the pending handoff.
   const bootKey = 'tripudium.agents.mix.1';
   const bootOrigin = 'http://127.0.0.1:17856/';
-  const canBoot = location.href.startsWith(publicStudio) ||
+  const abletonStudio = location.origin === 'http://127.0.0.1:17857';
+  const canBoot = abletonStudio || location.href.startsWith(publicStudio) ||
     /^http:\/\/127\.0\.0\.1:178(?:48|49|5[0-36])$/.test(location.origin);
   const bootNote = text => put('mixNote', text);
   let bootJob, chosen;
@@ -53281,6 +53282,10 @@ const liveLab = (() => {
     } else if (location.hash === '#agents' && !temporaryStudio) {
       // A local shortcut can request Ollama. Links cannot opt into a paid director.
       $('mixStart').value = 'local';
+    } else if (abletonStudio && !temporaryStudio) {
+      // This origin has its own preferences. Discover locally by default,
+      // without activating a director or using any paid account.
+      $('mixStart').value = 'ready';
     }
     describeStartup();
     $('mixStart').onchange = () => {
@@ -53324,7 +53329,7 @@ const liveLab = (() => {
     try {
       if (byPlan(p)) await postSubscription('linked', p.session, {}, clock);
       else if (p.kind === 'cloud') await modelDesk.call('linked', {}, f.session, clock, f.bridge);
-      else await localPost('linked', p.session, {}, clock);
+      else await localPost('linked', p.session, p.model ? {model:p.model} : {}, clock);
       return true;
     } catch (e) {
       if (e.status === 403) return false;
@@ -53390,7 +53395,7 @@ const liveLab = (() => {
       const state = manual || !p ? await wake() : null;
       if (!valid()) return;
       if (!p) {
-        const names = [state?.ollama && 'Ollama', state?.subscriptions && 'Abonnements', state?.api && 'Claude API'].filter(Boolean);
+        const names = [state?.ollama && (state.engine===false ? 'Ollama (moteur ou modèles indisponibles)' : 'Ollama'), state?.subscriptions && 'Abonnements', state?.api && 'Claude API'].filter(Boolean);
         failed = !names.length;
         if (manual || failed || misses) bootNote(failed ? launcherHelp : 'Relais ouverts · ' + names.join(' · '));
         return;
@@ -53527,7 +53532,7 @@ const liveLab = (() => {
     menu.replaceChildren(new Option('Recherche…', ''));
     cloudButtons();
     try {
-      if (!signal && canBoot && !temporaryStudio && $('mixStart').value) await wakeRelays().catch(() => {});
+      if (!signal && canBoot && !temporaryStudio) await wakeRelays().catch(() => {});
       const timeout = AbortSignal.timeout(23000);
       const { session, models, hints, mixProtocol, targetMix, pulseMix } = await localPost('local-models', 'models', {}, signal ? AbortSignal.any([timeout, signal]) : timeout);
       if (signal?.aborted) return;
@@ -53618,7 +53623,8 @@ const liveLab = (() => {
   function retry(p, e) {
     p.misses++;
     // A refusal, bad score, busy client or exhausted quota is not an outage.
-    p.linkLost = e.status === 403 || e instanceof TypeError || e.name === 'TimeoutError';
+    p.linkLost = e.status === 403 || e instanceof TypeError || e.name === 'TimeoutError' ||
+      (p.kind === 'local' && [502,503,504].includes(e.status));
     if (p.linkLost && active()?.flow.pilot === p) watch(active(), 5000);
     if (byPlan(p)) {
       p.error = e.status === 403 || e.status === 409 ? 'Reconnecte ton abonnement.'
@@ -54032,7 +54038,7 @@ const liveLab = (() => {
     cloud = null;
     putText('lcCloudMsg', 'Recherche des modèles…');
     try {
-      if (!signal && canBoot && !temporaryStudio && $('mixStart').value) await wakeRelays().catch(() => {});
+      if (!signal && canBoot && !temporaryStudio) await wakeRelays().catch(() => {});
       const clock = signal && AbortSignal.any([signal, AbortSignal.timeout(25000)]);
       const { models, session, live: unmetered } = await (await modelDesk.call('models', {}, 'models', clock, bridge)).json();
       if (signal?.aborted) return;
