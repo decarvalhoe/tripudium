@@ -10,14 +10,14 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 function check(ok, why) {
   if (!ok) throw Error(why);
 }
-function validScore(score) {
+function validScore(score, complete = false) {
   const { source, start, bars, lanes, bpm } = score;
   check(
     typeof source === 'string' &&
       source.length > 0 &&
       source.length <= 32000 &&
       range(start, 0, 999999) &&
-      range(bars, 1, 16) &&
+      (complete ? [64, 128, 256].includes(bars) : range(bars, 1, 16)) &&
       Number.isFinite(bpm) &&
       bpm >= 40 &&
       bpm <= 240 &&
@@ -34,8 +34,8 @@ function validScore(score) {
         !names.has(name) &&
         typeof mute === 'boolean' &&
         Array.isArray(notes) &&
-        notes.length <= 4096 &&
-        (count += notes.length) <= 16000,
+        notes.length <= (complete ? 12288 : 4096) &&
+        (count += notes.length) <= (complete ? 32000 : 16000),
       'Voix incorrecte ou trop dense. Réduis la fenêtre.'
     );
     names.add(name);
@@ -259,6 +259,30 @@ class Atelier {
     if (op === 'connect') return this.connect();
     check(this.client && this.client === data.client && this.pilot.socket, 'Reconnecte l’atelier.');
     if (op === 'create') return this.create(data);
+    if (op === 'arrange') {
+      const song = data.song;
+      const { bars, bpm, lanes } = validScore({ ...song, source: 'Arrangement', start: 0 }, true);
+      check(
+        Array.isArray(song.sections) &&
+          song.sections.length === bars / 8 &&
+          song.sections.every((s, i) => s.start === i * 8 && typeof s.label === 'string' && s.label.length <= 80),
+        'Sections de huit mesures requises.'
+      );
+      const sections = song.sections.map((s) => s.label.replace(/[\x00-\x1f]/g, ' '));
+      return this.call(op, {
+        key: token().slice(0, 8),
+        bars,
+        bpm,
+        sections,
+        lanes,
+        followTempo: data.followTempo === true,
+        equip: data.equip === true
+      });
+    }
+    if (op === 'capture') {
+      check(range(data.scene, -1, 4095), 'Choisis une scène ou l’arrangement.');
+      return this.call(op, { scene: data.scene });
+    }
     if (op === 'library') {
       check(
         [

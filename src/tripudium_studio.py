@@ -266,6 +266,126 @@ def create(song, p, linked_lanes):
     return dict(slot=slot)
 
 
+def arrange(song, p):
+    """Append independent tracks in Arrangement, grouped in one undo step."""
+    idle(song)
+    bars, lanes, names = p["bars"], p["lanes"], p["sections"]
+    require(bars in (64, 128, 256) and len(names) == bars // 8 and
+            0 < len(lanes) <= 24 and 40 <= p["bpm"] <= 240 and
+            re.fullmatch("[a-f0-9]{8}", p["key"]), "Forme non reconnue.")
+    require(sum(len(l["notes"]) for l in lanes) <= 32000, "Trop de notes.")
+    blocks = []
+    for lane in lanes:
+        require(re.fullmatch("[a-z][a-z0-9]{0,47}", lane["name"]), "Nom de voix incorrect.")
+        groups = {}
+        for n in lane["notes"]:
+            require(len(n) == 8 and 0 <= n[0] < bars*BAR and 0 <= n[1] <= 127
+                    and 0 < n[2] <= BAR*8 and 1 <= n[3] <= 127, "Note invalide.")
+            index, local = divmod(n[0], BAR*8)
+            groups.setdefault(index, []).append([local] + n[1:])
+        blocks.append(groups)
+    first = len(song.tracks)
+    before = song.view.selected_track
+    written, verified, missing = 0, 0, []
+    song.begin_undo_step()
+    try:
+        if p.get("followTempo"):
+            song.tempo = float(p["bpm"])
+        for lane, groups in zip(lanes, blocks):
+            song.create_midi_track(-1)
+            track = song.tracks[-1]
+            track.name = "Tripu " + p["key"] + " " + lane["name"]
+            track.mixer_device.volume.value = .52
+            if track.arm:
+                track.arm = False
+            for j, rows in sorted(groups.items()):
+                start = float(j*32)
+                clip = track.create_midi_clip(start, 32.0)
+                if clip is None:
+                    clip = next(c for c in track.arrangement_clips if abs(c.start_time-start) < .0005)
+                clip.looping = False
+                clip.name = names[j] + " · " + lane["name"]
+                write_notes(clip, rows, 8)
+                written += 1
+                verified += len(read_notes(clip, 8))
+        if p.get("equip"):
+            cache = {}
+            for i, lane in enumerate(lanes):
+                track = song.tracks[first + i]
+                key = re.sub(r"\d+$", "", lane["name"])
+                drums = key in ("kick","snare","clap","hat","open","rim","tom","conga","riser","cow")
+                query = ("909 Core Kit" if drums else "Sub Sine Bass" if key == "bass" else
+                         "Acid Bass" if key == "acid" else "Analog Slow Sweep Pad" if key in
+                         ("pad","haze","satin","dub") else "FM Basic Pluck")
+                try:
+                    if query not in cache:
+                        entries = library(dict(category="drums" if drums else "instruments", query=query))["items"]
+                        item = next(v for v in entries if v["name"].endswith(query + (".adg" if drums else ".adv")))
+                        cache[query] = _library[item["id"]]
+                    tok = uuid.uuid4().hex
+                    _library[tok] = cache[query]
+                    load(song, track, dict(token=tok, empty=True))
+                    if not track.devices:
+                        missing.append(lane["name"])
+                except Exception:
+                    missing.append(lane["name"])
+    finally:
+        song.view.selected_track = before
+        song.end_undo_step()
+    try:
+        Live.Application.get_application().view.show_view("Arranger")
+    except Exception:
+        pass
+    return dict(tracks=len(lanes), clips=written, notes=verified, tempo=song.tempo, missing=missing)
+
+
+def capture(song, p):
+    """Read MIDI from any Set, without relying on Tripudium track labels."""
+    scene = p["scene"]
+    require(type(scene) is int and -1 <= scene < len(song.scenes), "Scène absente.")
+    lanes = []
+    count = 0
+    for track in song.tracks:
+        if not track.has_midi_input:
+            continue
+        if scene == -1:
+            clips = track.arrangement_clips
+        else:
+            slot = track.clip_slots[scene]
+            clips = [slot.clip] if slot.has_clip else []
+        rows = []
+        for clip in clips:
+            if not clip.is_midi_clip or clip.is_recording or clip.muted:
+                continue
+            a, b = clip.loop_start, clip.loop_end
+            offset = clip.start_marker
+            start = max(0., clip.start_time) if scene == -1 else 0.
+            length = clip.end_time - clip.start_time if scene == -1 else clip.length
+            if length <= 0 or (clip.looping and b <= a):
+                continue
+            lo = min(a, offset)
+            span = b - lo if clip.looping else offset + length - lo
+            if span <= 0:
+                continue
+            for note in clip.get_notes_extended(0, 128, lo, span):
+                if note.mute or note.probability <= 0:
+                    continue
+                at = note.start_time - offset
+                if at < 0 and clip.looping and note.start_time >= a:
+                    at += math.ceil(-at / (b-a)) * (b-a)
+                while 0 <= at < length - 0.00001:
+                    count += 1
+                    require(count <= 32000, "Exporte le passage en MIDI pour ce grand Set.")
+                    rows.append([round((start+at)*PPQ), int(note.pitch),
+                                 max(1, round(min(length-at, note.duration)*PPQ)), round(note.velocity)])
+                    if not clip.looping or note.start_time < a:
+                        break
+                    at += b-a
+        if rows:
+            lanes.append(dict(name=track.name[:90], drum=drum_pads(track) is not None, notes=sorted(rows)))
+    return dict(lanes=lanes, bpm=song.tempo)
+
+
 def run(song, p):
     op = p["op"]
     sid = _get_session_instance_id(song)
@@ -277,6 +397,10 @@ def run(song, p):
         return library(p)
     require(song.signature_numerator == 4 and song.signature_denominator == 4,
             "L’atelier utilise une grille de quatre temps.")
+    if op == "arrange":
+        return arrange(song, p)
+    if op == "capture":
+        return capture(song, p)
     require(re.fullmatch("[a-f0-9]{8}", p["key"]) and 1 <= p["bars"] <= 16
             and 1 <= len(p["lanes"]) <= 24
             and all(re.fullmatch("[a-z][a-z0-9]{0,47}", l["name"]) for l in p["lanes"]),

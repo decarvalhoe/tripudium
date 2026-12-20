@@ -106,7 +106,7 @@ class Pilot {
       const id = 'tripu-' + ++this.serial;
       const timer = setTimeout(() => {
         socket.destroy();
-      }, 10000);
+      }, type === 'tripudium_studio' && params.op === 'arrange' ? 90000 : 10000);
       this.pending.set(id, {
         type,
         resolve: (r) => {
