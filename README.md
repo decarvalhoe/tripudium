@@ -10,11 +10,14 @@
 <p align="center">
   <b><a href="https://decarvalhoe.github.io/tripudium/">Ouvrir le studio</a></b> ·
   <a href="https://decarvalhoe.github.io/tripudium/?tuto=1">Premier mix guidé</a> ·
+  <a href="https://decarvalhoe.github.io/tripudium/?atelier=1">Atelier du morceau</a> ·
   <a href="docs/manuel.md">Manuel</a> ·
   <a href="#documentation">Documentation</a>
 </p>
 
 # Un studio d’algorave dans un fichier HTML
+
+[Cartographier un titre et annoter sa partition](docs/atelier-morceau.md) · Fige un morceau, écoute une ligne en boucle et compare les retouches avant de les conserver sur sa seed. L’atelier fonctionne aussi hors connexion.
 
 [Écrire avec l’agent · API et CLI](docs/ecriture-musicale.md) · [Jouer les bus et les effets](docs/bus-et-titres.md) · [Suivi de la scène · nº 36](https://github.com/decarvalhoe/tripudium/issues/36) · [Décisions et chantiers](docs/suivi-live.md) · [Plan de jeu et critères de réception](docs/plan-live.md)
 
