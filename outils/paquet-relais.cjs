@@ -4,7 +4,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const files = [
-  'index.html', 'src/demarrage.cjs', 'src/ollama.cjs', 'src/abonnements.cjs',
+  'index.html', 'src/demarrage.cjs', 'src/atelier.cjs', 'src/ollama.cjs', 'src/abonnements.cjs',
   'src/claude.cjs', 'src/anthropic.cjs', 'outils/Relancer-Tripudium.cmd', 'docs/relais-portable.md'
 ];
 function build(destination) {

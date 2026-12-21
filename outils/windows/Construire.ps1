@@ -18,7 +18,7 @@ if (!$IsWindows -or ![Environment]::Is64BitProcess) { throw "Windows x64 requis.
 $release = $PSCmdlet.ParameterSetName -eq 'Release'
 $source = (Get-Item -LiteralPath "$PSScriptRoot\..\..").FullName
 $compiler = "$env:windir\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
-$files = @('index.html', 'src\bureau.cjs', 'src\demarrage.cjs', 'src\ollama.cjs',
+$files = @('index.html', 'src\bureau.cjs', 'src\demarrage.cjs', 'src\atelier.cjs', 'src\ollama.cjs',
     'src\abonnements.cjs', 'src\anthropic.cjs', 'src\claude.cjs')
 
 function Test-TripudiumPublisher([System.Security.Cryptography.X509Certificates.X509Certificate2]$Certificate) {
