@@ -1,0 +1,28 @@
+{
+  "style": "goaTrance",
+  "seed": 291,
+  "root": "a",
+  "mode": "hijaz",
+  "bpm": 140,
+  "swing": 0,
+  "feel": 0,
+  "energy": 4,
+  "variation": 3,
+  "length": 128,
+  "chords": [
+    0,
+    6,
+    1,
+    0
+  ],
+  "hook": [
+    4,
+    null,
+    6,
+    7,
+    null,
+    6,
+    5,
+    4
+  ]
+}

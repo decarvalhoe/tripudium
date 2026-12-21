@@ -1,6 +1,8 @@
 // node tests/goa-percussions.cjs [index.html]
 // Original synthetic seeds, built-in drum kit, offline Web Audio.
 'use strict';
+// The original synthetic fixtures exercise six separate kit profiles.
+// The active repertoire is checked independently in rythme-seeds and repertoire-goa.
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright-core');
@@ -127,6 +129,6 @@ async function checkHands(plan) {
   try {
     const page = await browser.newPage({offline:true});
     await page.goto(pathToFileURL(path.resolve(process.argv[2] || path.join(__dirname,'..','index.html'))).href);
-    console.log('Goa · percussions', await page.evaluate(checkHands, require('../sets/niches/goaTrance.json')));
+    console.log('Goa · percussions', await page.evaluate(checkHands, require('../docs/archives/goa/catalogue.json')));
   } finally { await browser.close(); }
 })().catch(e => { console.error(e.stack?.slice(0,640)); process.exitCode = 1; });

@@ -124,7 +124,7 @@ const { chromium } = require('playwright-core');
       };
     });
     assert.deepEqual(result.bad, []);
-    assert.equal(result.op, 45);
+    assert.equal(result.op, 53); // 45 niches plus 8 styles généraux
     assert.equal(result.count, 135);
     assert.equal(result.phrases, 2520);
     assert.equal(result.bpm, 140);

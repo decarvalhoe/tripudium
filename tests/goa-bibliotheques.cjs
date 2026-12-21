@@ -1,6 +1,8 @@
 // node tests/goa-bibliotheques.cjs [index.html]
 // Isolated Chrome, no network or real Ableton library. Two synthetic AIFF notes and a gzipped device.
 'use strict';
+// The original synthetic fixtures exercise six separate kit profiles.
+// The active repertoire is checked independently in rythme-seeds and repertoire-goa.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -133,7 +135,7 @@ async function instruments(plan) {
     const p = await b.newPage(), errors = [], requests = [];
     p.on('pageerror', e => errors.push(e.message));
     await p.route(/^https?:/, route => { requests.push(new URL(route.request().url()).hostname); return route.abort(); });
-    const plan = require('../sets/niches/goaTrance.json');
+    const plan = require('../docs/archives/goa/catalogue.json');
     const url = pathToFileURL(path.resolve(process.argv[2] || path.join(__dirname, '..', 'index.html')));
     await p.goto(url.href + '?live=goaTrance&instruments=1');
     await p.locator('#fileTones').waitFor();

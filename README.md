@@ -25,6 +25,8 @@ Tu écris la musique en code, deux platines la mixent, et le même programme dev
 
 Le studio s’ouvre dans le navigateur, sans compte ni installation. Il continue de jouer hors ligne.
 
+**[Psytrance · Goa](https://decarvalhoe.github.io/tripudium/?ecoute=goaTrance)** · La niche propose six morceaux à 140 BPM. Retrouve [chaque morceau et sa graine](docs/figures-rythmiques.md) dans Composition, le set et le pilote. Les [anciens plans](docs/archives/goa/README.md) sont conservés pour réécriture.
+
 **[Goa avec ta Core Library](https://decarvalhoe.github.io/tripudium/?live=goaTrance&instruments=1)** · Sélectionne le dossier de ta bibliothèque, puis **Préparer les sons Goa**. Tripudium joue les échantillons localement, même si Live est fermé. [Découvrir les six écritures et charger des instruments dans les autres niches](docs/instruments-goa.md).
 
 <p align="center">

@@ -1,0 +1,94 @@
+{
+  "bpm": 140,
+  "length": 128,
+  "tracks": [
+    {
+      "style": "goaTrance",
+      "seed": 584108,
+      "root": "g",
+      "mode": "hijaz",
+      "energy": 3,
+      "blend": "long",
+      "feel": 0,
+      "swing": 0,
+      "variation": 3
+    },
+    {
+      "style": "goaTrance",
+      "seed": 256336,
+      "root": "g",
+      "mode": "hijaz",
+      "energy": 3,
+      "blend": "long",
+      "feel": 0,
+      "swing": 0,
+      "variation": 3
+    },
+    {
+      "style": "goaTrance",
+      "seed": 28137,
+      "root": "d",
+      "mode": "hijaz",
+      "energy": 4,
+      "blend": "long",
+      "feel": 0,
+      "swing": 0,
+      "variation": 4
+    },
+    {
+      "style": "goaTrance",
+      "seed": 719290,
+      "root": "d",
+      "mode": "hijaz",
+      "energy": 4,
+      "blend": "long",
+      "feel": 0,
+      "swing": 0,
+      "variation": 4
+    },
+    {
+      "style": "goaTrance",
+      "seed": 313505,
+      "root": "a",
+      "mode": "hijaz",
+      "energy": 3,
+      "blend": "long",
+      "feel": 0,
+      "swing": 0,
+      "variation": 3
+    },
+    {
+      "style": "goaTrance",
+      "seed": 814248,
+      "root": "a",
+      "mode": "hijaz",
+      "energy": 4,
+      "blend": "long",
+      "feel": 0,
+      "swing": 0,
+      "variation": 4
+    },
+    {
+      "style": "goaTrance",
+      "seed": 512011,
+      "root": "g",
+      "mode": "hijaz",
+      "energy": 5,
+      "blend": "long",
+      "feel": 0,
+      "swing": 0,
+      "variation": 4
+    },
+    {
+      "style": "goaTrance",
+      "seed": 31074,
+      "root": "c",
+      "mode": "hijaz",
+      "energy": 4,
+      "blend": "long",
+      "feel": 0,
+      "swing": 0,
+      "variation": 4
+    }
+  ]
+}
