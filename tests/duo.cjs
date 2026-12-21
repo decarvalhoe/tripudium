@@ -119,11 +119,12 @@ async function main() {
         () => R.tracks.get('hat').main.gain.value < 0.03 && R.tracks.get('kick').audible && isDirecting()
       )
     );
-    await p.click('#duoUndo');
+    assert.equal(await p.locator('#duoFeedback').count(), 0);
+    await p.click('#duo0 .duoRail [data-voice=hat][data-off]');
     await p.waitForFunction(() => R.tracks.get('hat').audible);
     await p.click('#duo0 .duoNav [data-voice=dub]');
     await p.keyboard.press('Alt+Backspace');
-    await p.click('#duoHide');
+    assert.equal(await p.locator('#duoFeedback').count(), 0);
     await p.click('#duoBook');
     assert.equal(await p.locator('#memList button').count(), 1);
     assert.match(await p.textContent('#memCode'), /dub\s+"/);
@@ -183,7 +184,7 @@ async function main() {
     await p.click('#duo0 .duoNav [data-voice=hat]');
     await p.keyboard.press('Alt+Backspace');
     await p.waitForFunction(() => live.P.v.some(v => v.name === 'hat' && v.mute));
-    await p.click('#duoUndo');
+    await p.click('#duo0 .duoRail [data-voice=hat][data-off]');
     await p.waitForFunction(() => !live.P.v.find(v => v.name === 'hat').mute && R.tracks.get('hat').audible);
     await p.click('#duo0 .duoFree');
     assert.ok(await ev(() => $('duo0').querySelector('.duoFree').hidden));

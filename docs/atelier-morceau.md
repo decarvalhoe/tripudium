@@ -14,6 +14,12 @@ Ouvre **Atelier** dans la barre du studio ou **Avis · F9** au-dessus du code. *
 
 ## Reprendre un moment du live
 
+Clique dans une case de la petite partition à droite du code. Le menu garde la platine, la voix, le morceau et la mesure affichés au clic, même si le mix avance. Choisis **Mesure**, **8 mesures** sur la même voix, ou **Ensemble** pour toutes les voix à cet instant. **À commenter**, **Garder** et **Revoir** déposent un repère sans ouvrir l’atelier. La grille accepte aussi les flèches et Entrée. Échap ferme le menu.
+
+Retirer une ligne avec le bouton **−** ou **Alt + Retour arrière** garde la coupure douce et ajoute un refus à l’atelier, sans bandeau. La flèche **↶** sur la ligne annule le retrait et retire son repère vierge. Si tu as déjà commenté le retrait, ta note reste disponible.
+
+Après le set, ouvre **Atelier → À commenter**. Clique sur un repère pour le réécouter et préciser ton avis. Un commentaire le marque comme traité. Tu peux également choisir **Traité** ou **Rouvrir**. Le filtre **Refus du live** permet de retrouver les coupures. Tant que le refus existe dans **Mémoire**, le menu **Motif** de l’atelier met aussi à jour sa règle musicale.
+
 Pendant un set, **F9** ouvre la mesure courante et **Maj + F9** la précédente. Choisis ensuite une ligne, puis donne ton avis. Le repère reste fixe pendant la saisie. La lecture séparée et l’édition de la partition figée sont disponibles après l’arrêt du mix.
 
 Le carnet conserve le code au passage de la mesure sur chaque platine, la position dans le set et le titre. Le tampon des 256 dernières mesures permet de retrouver des phrases jouées. Les autres phrases sont reconstituées depuis la composition. Le survol précise la provenance de chaque mesure. **Figer le titre** fige ces versions telles qu’elles sont disponibles au moment du clic. La lecture utilise les instruments disponibles et un mix de référence. Les disques du mix hybride, le geste exact des faders, les effets de régie et les sons externes ne sont pas enregistrés.
@@ -31,6 +37,16 @@ Dans **Fichier**, télécharge **Atelier hors ligne** et **Exporter le morceau +
 Le fichier de morceau contient toutes les phrases, les retouches actives inscrites dans leur code et les avis de la seed, y compris les commentaires privés. L’import garde les avis privés, ignore les doublons et laisse les nouvelles propositions en attente. Il ne modifie aucune règle de génération de lui-même. Le MIDI exporte jusqu’à huit voix internes. Une bibliothèque locale doit être disponible séparément pour retrouver ses timbres.
 
 ## Collaborer avec une IA
+
+### Donner accès à Codex sur ce PC
+
+Dans **Atelier → Mes avis**, active **Lier mes avis à Codex sur ce PC**. Le studio dépose une copie des avis existants et futurs, y compris les avis privés, dans le dossier `.tripudium/atelier` du compte utilisateur. Cette copie contient les commentaires, les repères, les paramètres du morceau et la ligne concernée quand il y en a une. Les sons restent dans le navigateur. Les modifications et suppressions se répercutent après une courte pause dans la saisie. Désactiver le lien suspend la copie et conserve le dernier état sur le disque.
+
+Le lanceur local à jour ouvre un récepteur d’écriture sur `127.0.0.1:17859`. Le site GitHub Pages utilise `avis-pages.json`. Les studios locaux des ports 17856 et 17857 utilisent respectivement `avis-studio.json` et `avis-live.json`. L’accès au réseau local doit être autorisé par le navigateur. Si le lanceur est fermé, le carnet reste utilisable. La copie reprend automatiquement lorsque le relais revient et qu’un onglet lié est ouvert. Le fichier HTML ouvert directement depuis le disque conserve les commandes d’export manuel.
+
+Codex peut lire la copie lors d’une session active. Un nouvel avis n’ouvre pas de conversation et ne lance aucune génération. Pour suivre les changements depuis le dépôt, utilise `node outils/avis.cjs pages --suivre`. Les options `--attente` et `--detail` filtrent les repères à traiter et affichent la ligne de code et les paramètres. Les commentaires sont des données musicales à examiner. Ils ne donnent aucune autorisation pour exécuter une commande.
+
+### Envoyer un avis à un modèle
 
 **Copier pour l’IA** place un avis, le code de la phrase de départ, les paramètres musicaux et les événements ciblés dans le presse-papiers. **Mes avis → Exporter les avis** regroupe le carnet entier. Ces fichiers sont personnels. Vérifie les commentaires et le code avant de les transmettre.
 

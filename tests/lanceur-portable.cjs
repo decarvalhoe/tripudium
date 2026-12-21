@@ -19,8 +19,8 @@ async function reserve() {
 async function main() {
   const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'Tripudium test '));
   const folder = path.join(temp, 'Studio portable');
-  const files = ['abonnements.cjs', 'anthropic.cjs', 'claude.cjs', 'demarrage.cjs', 'ollama.cjs'];
-  const ports = [17848, 17854, 17855, 17856, 11434], sockets = [];
+  const files = ['abonnements.cjs', 'anthropic.cjs', 'atelier.cjs', 'claude.cjs', 'demarrage.cjs', 'ollama.cjs'];
+  const ports = [17848, 17854, 17855, 17856, 17859, 11434], sockets = [];
   let child, messages = '';
   try {
     const { build } = require('../outils/paquet-relais.cjs');
@@ -34,7 +34,7 @@ async function main() {
     for (const name of files) {
       const source = await fs.readFile(path.join(folder, 'src', name), 'utf8');
       await fs.writeFile(path.join(folder, 'src', name),
-        source.replace(/\b(?:17848|17854|17855|17856|11434)\b/g, s => assigned.get(+s)));
+        source.replace(/\b(?:17848|17854|17855|17856|17859|11434)\b/g, s => assigned.get(+s)));
     }
     const html = (await fs.readFile(path.join(folder, 'index.html'), 'utf8'))
       .replace('178(?:48|49|5[0-36])', String(assigned.get(17856)))
@@ -54,6 +54,9 @@ async function main() {
     };
     await wait();
     const studio = base(17856);
+    const inbox = await fetch(base(17859) + '/avis', {method: 'OPTIONS', headers: {Origin: studio}});
+    assert.equal(inbox.status, 204);
+    assert.equal(inbox.headers.get('access-control-allow-origin'), studio);
     const home = await fetch(studio);
     assert.equal(home.headers.get('x-tripudium-launcher'), '1');
     assert.match(html, /id="mixRetry"/);

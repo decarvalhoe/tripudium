@@ -6961,6 +6961,42 @@ html[data-da] #liveState strong::after {
 }
 #lcPanel #lcKeys button[data-rewritten] { border-left-color: var(--voice); }
 #lcPanel #lcKeys button:hover, #lcPanel #lcKeys button.hot { background: #2e3c47; }
+/* The live grid stays inside the performance view. The small menu never resizes a deck. */
+#lcNotes {cursor:crosshair;touch-action:manipulation}
+#lcNotes:focus-visible {outline:2px solid #a1e4ee;outline-offset:-2px}
+#liveTag[hidden],#liveTag [hidden],#feedbackDesk .fbFollow[hidden] {display:none!important}
+#liveTag {
+ position:fixed;z-index:11000;box-sizing:border-box;width:min(244px,96vw);max-height:95dvh;overflow:auto;
+ border:1px solid #47566b;border-radius:11px;background:#151e29;color:#e0eaf5;
+ font:12px/1.4 system-ui,sans-serif;padding:10px;box-shadow:0 12px 38px #000a;
+}
+#liveTag .ltTop,#liveTag .ltSpan,#liveTag .ltVotes {display:flex;gap:5px;align-items:center}
+#liveTag .ltTop {justify-content:space-between;color:#d1f0ff;font:600 13px var(--mono)}
+#ltName {margin:2px 0 9px;color:#a9bacf;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#liveTag button {flex:1;justify-content:center;height:30px;min-width:0;padding:0 6px;white-space:nowrap;font-size:12px;color:#dae7f8;border:1px solid #354456;border-radius:6px;background:#202c39}
+#liveTag #ltClose {flex:none;width:24px;height:24px;font-size:17px;background:transparent;border:0}
+#liveTag .ltSpan button {flex:auto;font-size:11px;height:25px}
+#liveTag .ltSpan button[aria-pressed=true] {background:#345064;border-color:#80c8ef;color:white}
+#liveTag #ltLater {width:100%;height:34px;margin:9px 0 5px;background:#a2e3f6;color:#10212c;font-weight:700}
+#liveTag [data-mark=keep] {color:#baf47b}
+#liveTag [data-mark=change] {color:#ffae85}
+#liveTag #ltUndo {width:100%;margin-top:5px}
+#liveTag button:hover,#liveTag button:focus-visible {filter:brightness(1.22);border-color:#a8dce7}
+#fbQueue,#fbFollowTitle {color:#8cdaff}
+#feedbackDesk .fbFollow {background:#111c27;border:1px solid #30465b;border-radius:6px;padding:7px 9px}
+#fbFollowTitle {font-size:12px;font-weight:600;flex:1}
+#fbFollow .fbRow {flex-wrap:nowrap}
+#feedbackDesk #fbDone {height:25px;font-size:11px}
+#feedbackDesk #fbCause {width:100%;margin-top:6px}
+#fbWire {display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:2px 0 7px}
+#fbWire label {display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#cee6fb;cursor:pointer}
+#fbWire input {accent-color:var(--fbGood)}
+#feedbackDesk #fbWireState[data-ok="1"] {color:var(--fbGood)}
+#feedbackDesk #fbWireState[data-ok="0"] {color:var(--fbBad)}
+#fbWireInfo {flex-basis:100%}
+#feedbackDesk #fbRetry {font-size:11px;height:24px}
+#feedbackDesk #fbList button[data-pending=true] {background-color:#1f3040}
+#fbOpen[data-count]::after,#fbStage[data-count]::after {content:attr(data-count);color:#9ee2f5;margin-left:4px;font-size:11px}
 #lcNotes { width: 100%; height: 100%; display: block; }
 #lcInsight { padding: 13px 0 10px; }
 #lcIntent { font-size: 14px; letter-spacing: -.01em; font-weight: 600; color: #e1edf9; }
@@ -7426,7 +7462,7 @@ body.playCode.stageBare #editor #writeAlerts {position:absolute;top:5px;right:56
 .duoHead,.duoNav { display:flex; align-items:center; gap:7px; padding:0 10px; min-width:0; flex:none; white-space:nowrap; background:#171f28 }
 .duoHead { height:43px; border-top:2px solid #33414d }
 [data-selected] .duoHead { border-top-color:var(--deck); background:#1b252d }
-.duoHead button, #duoBook, #duoView, #duoFeedback button { height:26px; padding:0 9px; border-radius:5px; font-size:12px; white-space:nowrap }
+.duoHead button, #duoBook, #duoView { height:26px; padding:0 9px; border-radius:5px; font-size:12px; white-space:nowrap }
 .duoHead .duoLetter { width:26px; padding:0; font:800 14px var(--mono); background:var(--deck); color:#0d1b20; border:0 }
 .duoHead .duoPlay { color:var(--deck); border-color:color-mix(in srgb,var(--deck) 40%,transparent); background:color-mix(in srgb,var(--deck) 7%,#121820) }
 .duoHead .duoPlay:hover { color:#10191c; background:var(--deck) }
@@ -7441,9 +7477,7 @@ body.playCode.stageBare #editor #writeAlerts {position:absolute;top:5px;right:56
 .duoNav button[data-muted] { color:#95a0a9; text-decoration:line-through }
 .duoNav button[data-hit] { color:#10171e; background:var(--voice) }
 #duoView[aria-pressed=true] { background:#213535; color:#8feadc; border-color:#365950 }
-#duoFeedback { display:flex; flex:none; align-items:center; gap:7px; padding:6px 10px; background:#362924; color:#ffd4af; font-size:12px }
-#duoFeedback span { flex:1 }
-#duoFeedback[hidden], #memForm[hidden], .duoHead [hidden] { display:none }
+#memForm[hidden], .duoHead [hidden] { display:none }
 #duoMemory { padding:20px; width:min(550px,95vw); overflow:auto; max-height:90vh; background:#151c24; color:#e9edf2; border-radius:12px; border:1px solid #445465 }
 #duoMemory .duoEnd { display:flex; align-items:center; justify-content:space-between }
 #duoMemory h2 { font-size:18px; margin:0 }
@@ -7477,8 +7511,6 @@ body.playCode.stageBare #editor #writeAlerts {position:absolute;top:5px;right:56
   #editor .head > * { flex-shrink:0 }
   .duoHead { height:34px }
   .duoNav { padding-bottom:4px }
-  #duoFeedback { flex-wrap:wrap; gap:4px }
-  #duoFeedback button { font-size:11px; padding:0 5px }
 }
 @container duo (max-width:510px) {
   #duoPanes .editor { --fs: calc(12px * var(--zoom)) }
@@ -7499,8 +7531,6 @@ body.playCode.stageBare #editor #writeAlerts {position:absolute;top:5px;right:56
 }
 @container module (max-width:510px) {
   #editor #editTarget { max-width:65px }
-  #duoFeedback { padding:4px 6px }
-  #duoFeedback span { font-size:11px }
   #duoPanes .duoRail button { height:1.55em; width:1.6em }
 }
 
@@ -7829,7 +7859,6 @@ body.playCode #surface .surfaceLine,body.playCode #surface .dockCell { display:b
 body.playCode #surface .surfaceLine:not(:has(#editor)),body.playCode #surface .dockCell:not(:has(#editor)),body.playCode #surface .resizer { display:none!important }
 body.playCode #surface #editor { margin:0; border:0; border-radius:0; height:100%; min-height:0; width:100% }
 body.playCode #editor>:is(.head,#lcControls,#lcPhraseBar,.bottomLine,#aiLive,#sharedNotice,#studyCompare),body.playCode #editor :is(#lcPanel,.duoHead,#lcPatch) { display:none!important }
-body.playCode #editor #duoFeedback:not([hidden]) { position:absolute;bottom:6px;left:8px;right:8px;z-index:5;border-radius:6px }
 body.playCode #editor #lcWork #lcSource { position:relative; visibility:visible; flex:1; min-width:0; }
 body.playCode:not(.stageRows) #editor .duoNav { display:none }
 body.playCode.stageRows #editor .duoNav { display:flex; padding-block:4px }
@@ -8158,7 +8187,6 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
         <h3>Jouer</h3>
         <div class="row"><button id="scratchGo" title="Page vide et décompte de neuf minutes">From Scratch · 9 min</button><button id="clipOpen">Clip vidéo</button></div>
       </div>
-      <div id="duoFeedback" hidden><span role="status"></span><button id="duoUndo">Annuler</button><button id="duoReason">Préciser le motif</button><button id="duoHide" aria-label="Fermer">×</button></div>
       <div id="lcPatch" hidden>
         <div><span id="lcTarget"></span><span id="lcAction"></span></div>
         <code id="lcChange"></code>
@@ -8169,7 +8197,7 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
       <div id="lcTones"></div>
       <div id="lcSound"><canvas id="lcOrbit" aria-label="Ondes des voix sur la mesure"></canvas><div id="lcScale"></div><button id="lcRipple" title="Projeter uniquement les voix et les notes jouées sur A et B" aria-pressed="false">Ripple</button></div>
       <div class="lcScoreHead"><span id="lcPhrase">Voix</span><button id="lcSounds" title="Écouter et changer les instruments">Sons</button><button id="lcFollow" aria-pressed="true" title="Suivre la ligne réécrite">Suivre</button></div>
-      <div id="lcVoices"><div id="lcKeys"></div><canvas id="lcNotes" aria-label="Huit mesures de la partition"></canvas></div>
+      <div id="lcVoices"><div id="lcKeys"></div><canvas id="lcNotes" tabindex="0" aria-controls="liveTag" aria-expanded="false" aria-label="Huit mesures de la partition. Clique sur une case ou utilise les flèches et Entrée pour la marquer."></canvas></div>
       <div id="lcInsight"><div id="lcIntent"></div><p id="lcWhy"></p><div id="lcDelta"></div></div>
       <div id="lcCues">
        <button data-lc="rest" title="Alléger la prochaine phrase">Aérer</button>
@@ -8640,6 +8668,20 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
     <div class="actions"><button type="button" data-instruments>Bibliothèques</button><button id="toneBoxOpen">Mes samples</button><button data-close>Annuler</button><button class="go" id="toneApply" disabled>Appliquer au titre</button></div>
   </div>
 </dialog>
+<div id="liveTag" hidden role="group" aria-label="Marquer un passage du live">
+  <div class="ltTop"><b id="ltWhere"></b><button id="ltClose" aria-label="Fermer le repère">×</button></div>
+  <div id="ltName"></div>
+  <div class="ltSpan" aria-label="Étendue du repère">
+    <button data-span="cell" aria-pressed="true">Mesure</button>
+    <button data-span="line" aria-pressed="false">8 mesures</button>
+    <button data-span="all" aria-pressed="false">Ensemble</button>
+  </div>
+  <button data-mark="note" id="ltLater">⚑ À commenter</button>
+  <div class="ltVotes">
+   <button data-mark="keep">✓ Garder</button><button data-mark="change">↻ Revoir</button>
+  </div>
+  <button id="ltUndo" hidden>Retirer ce repère</button>
+</div>
 <dialog id="feedbackDesk" data-title="Atelier · carte du morceau">
  <div class="fbWrap">
   <div class="fbToolbar">
@@ -8650,6 +8692,7 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
    <button id="fbProject" title="Ouvrir, exporter, télécharger l’atelier hors ligne" aria-expanded="false">Fichier</button>
    <button id="fbBack" title="Revenir à la mesure qui précède la sélection">−1 mes.</button>
    <button id="fbNow" title="Pointer la mesure jouée sans déplacer le mix · F9">◎ Maintenant</button>
+   <button id="fbQueue" hidden>À commenter</button>
    <button id="fbHistory" aria-expanded="false" aria-controls="fbShelf">Mes avis <b id="fbCount">0</b></button>
   </div>
   <div id="fbFiles" hidden>
@@ -8657,8 +8700,13 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
    <small id="fbFileInfo">Le fichier JSON conserve le code de toutes les phrases et les avis de cette seed, sans audio. Garde-le avec l’application HTML pour travailler hors connexion.</small>
   </div>
   <div id="fbShelf" hidden>
+   <div id="fbWire">
+     <label><input type="checkbox" id="fbConnect"> Lier mes avis à Codex sur ce PC</label>
+     <small id="fbWireState" role="status"></small><button id="fbRetry" hidden>Réessayer</button>
+     <small id="fbWireInfo">Copie locale des avis actuels et futurs, même privés, avec leurs repères musicaux. Aucun envoi au modèle du mix. Désactiver suspend la copie.</small>
+   </div>
    <div class="fbRow"><input id="fbSearch" type="search" aria-label="Chercher un avis" placeholder="Titre, seed, ligne, commentaire…">
-    <select id="fbFilter" aria-label="Filtrer les avis"><option value="all">Tous les avis</option><option value="here">Ce morceau</option><option value="keep">À garder</option><option value="change">À revoir</option><option value="proposal">Propositions</option><option value="applied">Retouches actives</option></select>
+    <select id="fbFilter" aria-label="Filtrer les avis"><option value="all">Tous les avis</option><option value="pending" id="fbPending">À commenter</option><option value="cut">Refus du live</option><option value="here">Ce morceau</option><option value="keep">À garder</option><option value="change">À revoir</option><option value="proposal">Propositions</option><option value="applied">Retouches actives</option></select>
     <button id="fbExport">Exporter les avis</button><button id="fbImport">Importer</button><input id="fbFile" hidden type="file" accept=".json,application/json">
    </div>
    <div id="fbList"></div>
@@ -8691,6 +8739,10 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
    </div>
    <div class="fbForm">
     <div class="fbRow"><b id="fbTarget"></b><button id="fbNew" title="Un autre avis sur cette sélection">+ Avis</button></div>
+    <div id="fbFollow" class="fbFollow" hidden>
+      <div class="fbRow"><span id="fbFollowTitle"></span><button id="fbDone">Traité</button></div>
+      <select id="fbCause" aria-label="Motif du refus dans la mémoire du DJ" hidden></select>
+    </div>
     <div class="fbRow fbBounds">
      <select id="fbVoice" aria-label="Ligne de l’avis"></select>
      <label>De <input id="fbFrom" type="number" min="1" aria-label="Première mesure"></label>
@@ -16174,6 +16226,8 @@ const reviewBook = (() => {
             const n = request.result || byId.get(data);
             if (!n) return;
             index(n, !request.result);
+            syncBadges();
+            syncSoon();
             notify(data);
           };
         };
@@ -16183,6 +16237,7 @@ const reviewBook = (() => {
     }
   })();
   function index(n, remove) {
+    edition++;
     const old = byId.get(n.id);
     if (old) {
       const rows = get(old.seedKey).filter((a) => a.id !== n.id);
@@ -16202,6 +16257,7 @@ const reviewBook = (() => {
   let lastWrite = Promise.resolve();
   function store(n, remove = false) {
     index(n, remove);
+    syncBadges();
     const row = structuredClone(n);
     lastWrite = lastWrite
       .then(async () => {
@@ -16216,6 +16272,7 @@ const reviewBook = (() => {
           t.onabort = t.onerror = () => no(t.error);
         });
         channel?.postMessage(row.id);
+        syncSoon();
       })
       .catch(() => {
         unavailable = true;
@@ -16292,6 +16349,7 @@ const reviewBook = (() => {
       applied: n.applied,
       setBar: s.setStart != null ? n.from - s.page - 1 + s.setStart : null,
       phraseStart: s.page + 1,
+      ...(n.marker ? {marker:n.marker,done:!!n.done,reason:n.reason??null} : {}),
     };
     if (full) {
       row.source = s;
@@ -16664,6 +16722,8 @@ const reviewBook = (() => {
       .filter(
         (n) =>
           (f === 'all' ||
+            (f === 'pending' && pendingNote(n)) ||
+            (f === 'cut' && n.marker === 'cut') ||
             (f === 'here' && n.seedKey === stamp(view)) ||
             (f === 'applied' && n.applied) ||
             (f === 'proposal' && n.fix && !n.applied) ||
@@ -16679,6 +16739,7 @@ const reviewBook = (() => {
         const a = n.source.title + ' · ' + (n.source.recipe?.seed ?? n.source.deck),
           b = (n.voice === '*' ? 'Ensemble' : n.voice) + ' · ' + barName(n.from, n.to);
         const label =
+          (n.marker ? (pendingNote(n) ? '⚑ ' : '') + markerLabel(n) + ' · ' : '') +
           (n.applied ? 'Retouche active' : n.fix ? 'Proposition' : verdicts[n.vote]) +
           ' · ' +
           (n.comment || n.tags.join(', ') || section(n.source, n.from));
@@ -16687,6 +16748,7 @@ const reviewBook = (() => {
           toggleShelf(false);
         });
         item.dataset.vote = n.vote;
+        item.dataset.pending=String(pendingNote(n));
         item.setAttribute('aria-current', String(n.id === note.id));
         item.append(node('b', a), node('span', b), node('span', label));
         return item;
@@ -16720,11 +16782,12 @@ const reviewBook = (() => {
     for (const k of ['From', 'To', 'Voice', 'Change', 'Keep', 'Note']) el(k).disabled = busy;
     el('Delete').disabled = !selected() || busy;
     el('Undo').hidden = !removed;
+    followControls();
     el('Copy').disabled = !selected();
     el('Share').disabled = !view.recipe;
     el('Privacy').textContent = note.shared
       ? 'L’agent peut lire cet avis. Un extrait peut aller au modèle choisi, y compris en ligne.'
-      : 'Privé sur ce navigateur. Les avis sont enregistrés automatiquement.';
+      : privacy();
     el('Solo').disabled = !perLine;
     if (!perLine) solo = false;
     pressed('fbSolo', solo);
@@ -17728,6 +17791,8 @@ const reviewBook = (() => {
       comment: r.comment,
       tags: tags.filter((t) => r.tags.includes(t)),
       vote: r.vote,
+      ...(['quick','cut'].includes(r.marker) ? {marker:r.marker,done:r.done===true} : {}),
+      ...(duo.reasonList().some(([key])=>key===r.reason) ? {reason:r.reason} : {}),
     };
     if (r.fix && v && recipe && n.vote === 'change') n.fix = validateAction(r.fix, v.kind);
     return n;
@@ -17839,10 +17904,414 @@ const reviewBook = (() => {
     drawForm();
     status('Repère fixe · ' + barName(t, t) + ' · la lecture continue.');
   }
+// Bind to the score as it was painted. A deck handoff cannot move an open menu.
+let sheet = null,
+  marking = null,
+  cursor = null,
+  edition = 0;
+const pendingNote = (n) => !!(n.marker && !n.done);
+const markerLabel = (n) => (n.marker === 'cut' ? 'Refus en live' : 'Repère live');
+function syncBadges() {
+  const count = [...byId.values()].filter(pendingNote).length;
+  for (const k of ['Open', 'Stage']) {
+    if (count) el(k).dataset.count = '⚑ ' + count;
+    else delete el(k).dataset.count;
+  }
+  el('Queue').textContent = 'À commenter · ' + count;
+  el('Pending').textContent = 'À commenter (' + count + ')';
+  el('Queue').hidden = !count;
+}
+const cutID = (id) => 'cut-' + id;
+function markCut(h) {
+  const { s, bar } = present(h.side);
+  const n = fresh(s, bar, bar, h.voice);
+  store({ ...n, id: cutID(h.id), vote: 'change', marker: 'cut', reason: h.reason, linked: h.id });
+}
+function cancelCut(h) {
+  const n = byId.get(cutID(h.id));
+  if (!n) return;
+  const untouched = !n.comment && !n.tags.length && !n.fix && !n.done && !n.shared;
+  if (untouched) store(n, true);
+  else store({ ...n, linked: null, marker: 'quick', updated: Date.now(), revision: rev() });
+  notify(n.id);
+}
+function rememberReason(h) {
+  const n = byId.get(cutID(h.id));
+  if (!n || n.linked !== h.id) return;
+  const changed = h.note !== n.comment.slice(0, 480);
+  store({
+    ...n,
+    reason: h.reason,
+    comment: changed ? h.note : n.comment,
+    done: !!h.note || h.reason !== 'exact',
+    updated: Date.now(),
+    revision: rev(),
+  });
+  notify(n.id);
+}
+function followControls() {
+  el('Follow').hidden = !note.marker;
+  if (!note.marker) return;
+  el('FollowTitle').textContent = markerLabel(note) + (pendingNote(note) ? ' · à commenter' : ' · traité');
+  el('Done').textContent = pendingNote(note) ? 'Traité' : 'Rouvrir';
+  const attached = note.linked && duo.reasonFor(note.linked);
+  const reason = note.marker === 'cut' && (attached || note.reason || 'exact');
+  const sel = el('Cause');
+  sel.hidden = !reason;
+  if (reason) {
+    sel.value = reason;
+    sel.title = attached ? 'Appliquer aussi ce motif dans Mémoire' : 'Motif conservé dans cet avis';
+  }
+}
+function bindFollow(click) {
+  for (const [id, name] of duo.reasonList()) el('Cause').add(new Option('Motif · ' + name, id));
+  el('Cause').onchange = () => {
+    const value = el('Cause').value;
+    if (note.marker !== 'cut') return;
+    if (update({ reason: value, done: true })) {
+      if (note.linked) duo.amendCut(note.linked, value, note.comment);
+      followControls();
+    }
+  };
+  click('Done', () => update({ done: !note.done }));
+  click('Queue', () => {
+    el('Search').value = '';
+    el('Filter').value = 'pending';
+    toggleShelf(true);
+  });
+}
+const tagsHere = (s, k, a, b) =>
+  get(stamp(s)).findLast(
+    (n) =>
+      n.marker === 'quick' &&
+      n.voice === k &&
+      n.from === a &&
+      n.to === b &&
+      n.source.deck === s.deck &&
+      n.source.setStart === s.setStart &&
+      n.source.code === s.code,
+  );
+function chooseSpan(span) {
+  const { s, column, v } = marking;
+  const k = span === 'all' ? '*' : v.name;
+  const a = s.page + (span === 'line' ? 1 : column + 1),
+    b = span === 'line' ? s.page + 8 : a;
+  const existing = tagsHere(s, k, a, b);
+  Object.assign(marking, { k, a, b, span, existing });
+  $('ltWhere').textContent = s.deck + ' · ' + (k === '*' ? 'Ensemble' : k) + ' · ' + barName(a, b);
+  $('ltName').textContent = s.title + ' · ' + (k === '*' ? section(s, a) : marking.sound);
+  for (const btn of $('liveTag').querySelectorAll('[data-span]'))
+    btn.setAttribute('aria-pressed', String(btn.dataset.span === span));
+  $('ltUndo').hidden =
+    !existing ||
+    existing.applied ||
+    existing.done ||
+    !!existing.comment ||
+    existing.shared ||
+    existing.tags.length > 0 ||
+    !!existing.fix;
+  $('ltLater').textContent = existing && pendingNote(existing) ? '⚑ Déjà marqué' : '⚑ À commenter';
+}
+function showTag(x, y, row, col, keyboard) {
+  if (!sheet) return;
+  const v = sheet.voices[row];
+  if (!v) return;
+  const m = $('liveTag');
+  marking = { s: sheet.s, v, row, column: col, sound: studioTones.label(v, sheet.side), keyboard };
+  chooseSpan('cell');
+  m.hidden = false;
+  const w = m.offsetWidth,
+    h = m.offsetHeight;
+  m.style.left = clamp(x + w + 18 > innerWidth ? x - w - 10 : x + 10, 6, innerWidth - w - 6) + 'px';
+  m.style.top = clamp(y - h / 2, 6, innerHeight - h - 6) + 'px';
+  $('lcNotes').setAttribute('aria-expanded', 'true');
+  if (keyboard) $('ltLater').focus({ preventScroll: true });
+}
+function hideTag() {
+  const back = marking?.keyboard;
+  marking = null;
+  $('liveTag').hidden = true;
+  $('lcNotes').setAttribute('aria-expanded', 'false');
+  if (back) $('lcNotes').focus({ preventScroll: true });
+}
+function tagHit(e) {
+  if (!sheet) return null;
+  const box = $('lcNotes').getBoundingClientRect();
+  if (!box.width || !box.height || !sheet.voices.length) return null;
+  const row = clamp(Math.floor(((e.clientY - box.top) * sheet.voices.length) / box.height), 0, sheet.voices.length - 1);
+  const col = clamp(Math.floor(((e.clientX - box.left) * 8) / box.width), 0, 7);
+  return { row, col };
+}
+function bindLive() {
+  const canvas = $('lcNotes'),
+    m = $('liveTag');
+  canvas.addEventListener('pointermove', (e) => {
+    const hit = tagHit(e);
+    if (!hit) return;
+    cursor = hit;
+    const v = sheet.voices[hit.row],
+      s = sheet.s;
+    canvas.title = s.deck + ' · ' + v.name + ' · m. ' + (s.page + hit.col + 1) + ' · Marquer sans interrompre le mix';
+  });
+  canvas.addEventListener('pointerleave', () => {
+    if (document.activeElement !== canvas) cursor = null;
+  });
+  canvas.addEventListener('blur', () => {
+    cursor = null;
+  });
+  canvas.addEventListener('click', (e) => {
+    const hit = tagHit(e);
+    if (hit) showTag(e.clientX, e.clientY, hit.row, hit.col, false);
+  });
+  canvas.addEventListener('keydown', (e) => {
+    if (!sheet || !['Enter', ' ', 'ArrowLeft', 'ArrowRight', 'ArrowDown', 'ArrowUp'].includes(e.key)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const { row, col } = cursor || { row: 0, col: 0 };
+    cursor = {
+      row: clamp(row + (e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0), 0, sheet.voices.length - 1),
+      col: clamp(col + (e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0), 0, 7),
+    };
+    if (e.key === 'Enter' || e.key === ' ') {
+      const rect = canvas.getBoundingClientRect();
+      showTag(
+        rect.left + (rect.width * (col + 0.5)) / 8,
+        rect.top + (rect.height * (row + 0.5)) / sheet.voices.length,
+        row,
+        col,
+        true,
+      );
+    }
+  });
+  document.addEventListener(
+    'pointerdown',
+    (e) => {
+      if (marking && !m.contains(e.target)) hideTag();
+    },
+    true,
+  );
+  document.addEventListener(
+    'keydown',
+    (e) => {
+      if (marking && e.key === 'Escape') {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        hideTag();
+      }
+    },
+    true,
+  );
+  window.addEventListener('resize', hideTag);
+  m.addEventListener('keydown', (e) => e.stopPropagation());
+  m.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!marking || !b) return;
+    if (b.dataset.span) return chooseSpan(b.dataset.span);
+    const { s, k, a, b: last, existing } = marking;
+    if (b.id === 'ltUndo' && existing && byId.get(existing.id) === existing && !b.hidden) store(existing, true);
+    if (b.dataset.mark) {
+      const vote = b.dataset.mark;
+      const old = tagsHere(s, k, a, last);
+      if (!old || old.done || old.applied || old.comment || old.shared || old.fix || old.tags.length) {
+        store({ ...fresh(s, a, last, k), marker: 'quick', vote });
+      } else if (vote !== 'note' && vote !== old.vote) {
+        store({ ...old, vote, updated: Date.now(), revision: rev() });
+      }
+    }
+    hideTag();
+  });
+}
+function traceLive(D, pos, g, slot, height, voices) {
+  const start = 8 * Math.floor(pos / 8),
+    side = editorSide;
+  if (!sheet || sheet.P !== D.P || sheet.start !== start || sheet.side !== side || sheet.live !== playing) {
+    const c = playing ? Math.max(0, start + (D.P.offset || 0)) : Math.max(0, (D.origin?.start ?? 0) + (D.age ?? 0));
+    const s = materialize(capture(side, c, !!playing));
+    sheet = { s, P: D.P, start, side, voices, live: playing, stamp: stamp(s), version: -1 };
+  }
+  if (sheet.version !== edition) {
+    sheet.version = edition;
+    sheet.marks = get(sheet.stamp).filter((n) => overlaps(n, sheet.s.page + 1, sheet.s.page + 8));
+  }
+  const page = sheet.s.page;
+  for (const n of sheet.marks) {
+    const first = Math.max(0, n.from - page - 1),
+      end = Math.min(8, n.to - page);
+    for (const [i, v] of voices.entries()) {
+      if (n.voice !== '*' && n.voice !== v.name) continue;
+      const x = first * slot + 2,
+        y = i * height + 2;
+      g.fillStyle = n.vote === 'keep' ? '#baf47b' : n.vote === 'change' ? '#ff916d' : '#74d8ff';
+      g.fillRect(x, y, Math.max(2, slot * (end - first) - 4), 2.5);
+      if (pendingNote(n)) g.fillRect(x, y, 3, Math.min(8, height * 0.4));
+    }
+  }
+  const hit = marking ? (marking.s === sheet.s ? { row: marking.row, col: marking.column } : null) : cursor;
+  if (hit && hit.row < voices.length) {
+    g.strokeStyle = '#a8eaff';
+    g.lineWidth = 1.35;
+    g.strokeRect(hit.col * slot + 1, hit.row * height + 1, slot - 2, height - 2);
+  }
+}
+// Opt-in at the browser level. Independent from sharing a note with the model.
+const inboxKey = 'tripudium.avis.pc.1',
+  inboxURL = 'http://127.0.0.1:17859/avis';
+const canLink =
+  location.origin === 'https://decarvalhoe.github.io' ||
+  ['http://127.0.0.1:17856', 'http://127.0.0.1:17857'].includes(location.origin);
+let linked = false,
+  syncTimer,
+  syncing = false,
+  dirty = false,
+  retry = 1500,
+  controller;
+function linkStatus(text, ok) {
+  const line = el('WireState');
+  line.textContent = text;
+  if (ok == null) delete line.dataset.ok;
+  else line.dataset.ok = ok ? '1' : '0';
+  el('Retry').hidden = ok !== false || !linked;
+  el('Connect').checked = linked;
+  if (desk?.open && note && !note.shared) el('Privacy').textContent = privacy();
+}
+function privacy() {
+  return linked
+    ? 'Copie pour Codex sur ce PC · privé vis-à-vis du modèle du mix.'
+    : 'Privé sur ce navigateur. Les avis sont enregistrés automatiquement.';
+}
+function syncSoon(ms = 840) {
+  if (!linked) return;
+  if (!dirty && el('WireState').dataset.ok === '1') linkStatus('Mise à jour…');
+  dirty = true;
+  clearTimeout(syncTimer);
+  if (!syncing) syncTimer = setTimeout(syncBook, ms);
+}
+function localNote(n) {
+  const row = portable(n, false),
+    s = n.source;
+  // Include the written line only. Omit comments in code and all recorded audio.
+  const line =
+    n.voice === '*' ? null : unfold(s.code).find((l) => l.text.trim().split(/\s+/)[0]?.replace(/^_/, '') === n.voice);
+  const snippet = line?.text.split('//')[0].trim().slice(0, 1600) ?? '';
+  return {
+    ...row,
+    comment: safeRemark(n.comment),
+    line: safeRemark(snippet),
+    recipe: s.recipe,
+    sourceKind: s.kind,
+    phraseStart: s.page + 1,
+  };
+}
+async function syncBook() {
+  if (!linked || syncing || !dirty || !db) return;
+  clearTimeout(syncTimer);
+  dirty = false;
+  syncing = true;
+  const task = async () => {
+    await lastWrite;
+    if (!linked) return;
+    if (unavailable) throw Error('storage');
+    // Read the latest committed set once, inside the cross-tab lock. No per-keystroke I/O over HTTP.
+    const rows = await new Promise((resolve, reject) => {
+      const r = db.transaction('avis').objectStore('avis').getAll();
+      r.onsuccess = () => resolve(r.result);
+      r.onerror = () => reject(r.error);
+    });
+    if (!linked) return;
+    const notes = rows.sort((a, b) => b.updated - a.updated).map(localNote);
+    const body = JSON.stringify({ type: 'tripudium.avis-local', version: 1, notes });
+    if (notes.length > 2500 || new Blob([body]).size > 4194304) throw Error('limit');
+    controller = new AbortController();
+    const timeout = setTimeout(() => controller?.abort(), 5500);
+    try {
+      const res = await fetch(inboxURL, {
+        method: 'POST',
+        mode: 'cors',
+        cache: 'no-store',
+        credentials: 'omit',
+        redirect: 'error',
+        referrerPolicy: 'no-referrer',
+        signal: controller.signal,
+        headers: { 'Content-Type': 'application/json', 'X-Tripudium': 'avis-v1' },
+        body,
+      });
+      if (!res.ok) throw Error('offline');
+      const result = await res.json();
+      if (result.version !== 1 || result.count !== notes.length || !result.received) throw Error('offline');
+      if (!linked) return;
+      retry = 1500;
+      linkStatus('Sur ce PC · ' + result.count + ' avis · ' + new Date(result.received).toLocaleTimeString('fr'), true);
+    } finally {
+      clearTimeout(timeout);
+      controller = null;
+    }
+  };
+  try {
+    if (navigator.locks?.request) await navigator.locks.request(inboxKey, task);
+    else await task();
+  } catch (e) {
+    if (!linked) return;
+    if (e.message === 'limit') return linkStatus('Carnet trop volumineux pour la copie locale.', false);
+    if (e.message === 'storage') return linkStatus('Mémoire du navigateur indisponible.', false);
+    linkStatus('En attente du relais local · reprise automatique', false);
+    dirty = true;
+    retry = Math.min(retry * 2, 45000);
+  } finally {
+    syncing = false;
+    if (dirty) syncSoon(retry);
+  }
+}
+function loadLink(enabled) {
+  linked = enabled && canLink;
+  clearTimeout(syncTimer);
+  if (!linked) {
+    controller?.abort();
+    dirty = false;
+    return linkStatus('Copie locale désactivée');
+  }
+  linkStatus('Connexion au relais de cet ordinateur…');
+  syncSoon(50);
+}
+function bindLink() {
+  const box = el('Connect');
+  if (!canLink) {
+    el('Wire').hidden = true;
+    return;
+  }
+  box.onchange = () => {
+    try {
+      localStorage.setItem(inboxKey, box.checked ? '1' : '0');
+    } catch {}
+    loadLink(box.checked);
+  };
+  el('Retry').onclick = () => syncSoon(0);
+  window.addEventListener('online', () => syncSoon(100));
+  window.addEventListener('storage', (e) => {
+    if (e.key === inboxKey) loadLink(e.newValue === '1');
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && dirty) syncBook();
+  });
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) syncSoon(0);
+  });
+  ready.then(() => {
+    let on = false;
+    try {
+      on = localStorage.getItem(inboxKey) === '1';
+    } catch {}
+    loadLink(on);
+    if (unavailable || !db) {
+      box.disabled = true;
+      linkStatus('Mémoire du navigateur indisponible.', false);
+    }
+  });
+}
   function init() {
     desk = $('feedbackDesk');
     let timer = null;
     function open(back = 0, composer = false, quick = false) {
+      hideTag();
       if (desk.open && player) return mark(back);
       overview = !quick;
       through = false;
@@ -17912,7 +18381,13 @@ const reviewBook = (() => {
         ),
       ),
     );
-    el('Text').oninput = () => update({ comment: el('Text').value });
+    el('Text').oninput = () => {
+      const comment=el('Text').value;
+      update({comment,...(note.marker ? {done:!!comment.trim()} : {})});
+    };
+    el('Text').onchange = () => {
+      if (note.linked && selected()) duo.amendCut(note.linked, null, note.comment);
+    };
     el('Share').onchange = () => update({ shared: el('Share').checked });
     click('History', () => toggleShelf(el('Shelf').hidden));
     el('Search').oninput = drawList;
@@ -17972,6 +18447,9 @@ const reviewBook = (() => {
     el('File').onchange = guard(readFile);
     bindGrid();
     bindFiles(click);
+    bindLive();
+    bindFollow(click);
+    bindLink();
     notify = (id) => {
       if (!desk.open) return;
       if (id === 'error') return status('');
@@ -17986,6 +18464,7 @@ const reviewBook = (() => {
       }
     };
     ready.then(() => {
+      syncBadges();
       if ([...byId.values()].some((n) => n.applied)) liveLab.refreshLibrary();
       if (desk.open) {
         drawMarks();
@@ -18000,7 +18479,7 @@ const reviewBook = (() => {
       }
     });
   }
-  return { init, landed, dress, parse, apply, api, cost, hint, ready };
+  return { init, landed, dress, parse, apply, api, cost, hint, ready, markCut, cancelCut, rememberReason, traceLive };
 })();
 
 function compile(txt) {
@@ -22519,14 +22998,12 @@ const duo = (() => {
     P.offset = data.P.offset;
     return { ...data, code, P };
   }
-  // The memory is per local browser, niche and voice. Free text never leaves
-  // this dialog. Only structured constraints are used in the musical choices.
+  // The DJ memory uses structured constraints. The linked review carries the optional comment.
   const storage = 'tripudium.dj.memory.1',
     maxRecords = 64;
   let history = [],
     saved = true,
-    selectedId = null,
-    toast = null;
+    selectedId = null;
   const rules = {
     exact: ['Cette ligne', 'Écarter ce motif avec ce son et ces réglages.'],
     harmony: [
@@ -23116,7 +23593,6 @@ const duo = (() => {
     if (run !== showRun) return;
     pending.fill(null);
     drafts.fill(null);
-    $('duoFeedback').hidden = true;
     if (editorVisible()) {
       paint();
       indicate(true);
@@ -23176,10 +23652,7 @@ const duo = (() => {
     history = history.filter(x => !(x.good && x.style === h.style && x.voice === k));
     history.unshift(h);
     save();
-    toast = { h, e };
-    const bar = $('duoFeedback');
-    bar.querySelector('span').textContent = names[i] + ' · ' + k + ' retirée' + (saved ? '' : ' · mémoire temporaire');
-    bar.hidden = false;
+    reviewBook.markCut(h);
     paint();
     updateState();
   }
@@ -23192,7 +23665,7 @@ const duo = (() => {
       if (validEntry(i) === e) silence(i, e, k, false);
     }
     history = history.filter(x => x.id !== h.id);
-    if (toast?.h.id === h.id) $('duoFeedback').hidden = true;
+    reviewBook.cancelCut(h);
     save();
     paint();
     updateState();
@@ -23220,7 +23693,6 @@ const duo = (() => {
         return;
       }
       history = history.filter(h => !rows.includes(h));
-      if (rows.includes(toast?.h)) $('duoFeedback').hidden = true;
       save();
       book(null, scope);
     };
@@ -23489,11 +23961,6 @@ const duo = (() => {
       refold();
     };
     $('duoBook').onclick = () => book();
-    $('duoHide').onclick = () => ($('duoFeedback').hidden = true);
-    $('duoUndo').onclick = () => {
-      if (toast) undoCut(toast.h, toast.e);
-    };
-    $('duoReason').onclick = () => book(toast?.h.id);
     // Choices have a separate transfer path. Never include private notes, device handles or model settings.
     $('memoryOut').onclick = () => {
       const choices = history.map(({ style, voice, side, time, bar, raw, sound, grid, count, good, reason, bias, decision }) => ({
@@ -23608,6 +24075,7 @@ const duo = (() => {
       if (h) {
         h.reason = $('memWhy').value;
         h.note = $('memNote').value.trim();
+        reviewBook.rememberReason(h);
         save();
         say(saved ? 'Mémoire du DJ mise à jour' : 'Mémoire temporaire · stockage indisponible');
       }
@@ -23618,7 +24086,6 @@ const duo = (() => {
       if (!h) return;
       // Forgetting a rule must never turn a sound back on mid-set.
       history = history.filter(x => x !== h);
-      if (toast?.h.id === h.id) $('duoFeedback').hidden = true;
       save();
       book(null, $('memScope').value);
     };
@@ -23628,7 +24095,6 @@ const duo = (() => {
   function classic(on) {
     if (!on && free) {
       pending[0] = drafts[0] = null;
-      $('duoFeedback').hidden = true;
       free = null;
     }
     if (on) free = { side: 0, start: curBar, recipe: { style: 'classic' } };
@@ -23670,6 +24136,15 @@ const duo = (() => {
       history.unshift(h);
       save();
       return h;
+    },
+    reasonList: () => Object.entries(rules).map(([k,[label]])=>[k,label]),
+    reasonFor: id => history.find(x=>x.id===id&&!x.good)?.reason,
+    amendCut(id,reason,comment) {
+      const h=history.find(x=>x.id===id&&!x.good);
+      if (!h || (reason && !Object.hasOwn(rules,reason))) return;
+      if (reason) h.reason=reason;
+      h.note=comment.trim().slice(0,480);
+      save();
     },
     refusals, decline, book, joinStudio,
     protected: e => !!(states.get(e)?.pins.size || states.get(e)?.strips.size || states.get(e)?.cuts.size || drafts[e.side]?.entry === e || pending[e.side]?.entry === e),
@@ -58787,6 +59262,7 @@ const liveLab = (() => {
       }
       g.globalAlpha = 1;
     }
+    reviewBook.traceLive(D, pos, g, slot, height, voices);
     if (playing) {
       g.fillStyle = '#ebffff';
       g.fillRect(local * slot, 0, 1.5, h);

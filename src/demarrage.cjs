@@ -63,7 +63,7 @@ function createServer(start, probe = status, home, complete) {
     if (healthy(after)) next = 0;
     return after;
   }
-  return http.createServer({ requestTimeout: 5000, headersTimeout: 4000 }, async (req, res) => {
+  const server = http.createServer({ requestTimeout: 5000, headersTimeout: 4000 }, async (req, res) => {
     const send = (code, data = {}) => {
       res.writeHead(code, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'Vary': 'Origin' });
       res.end(JSON.stringify(data));
@@ -102,6 +102,11 @@ function createServer(start, probe = status, home, complete) {
       return send(503);
     }
   });
+  // Only the launcher that owns the normal studio port owns the review receiver.
+  server.once('listening', () => {
+    if (home && server.address()?.port === port) require('./atelier.cjs').start(server);
+  });
+  return server;
 }
 
 // The shortcut and the studio share one launch lock, even if several
