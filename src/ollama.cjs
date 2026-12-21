@@ -11,6 +11,17 @@ const origins = new Set([
 const moves = ['drums', 'bass', 'chords', 'hook', 'memory', 'rest', 'keep'];
 const briefs = ['deep', 'story', 'peak'];
 const reasons = ['exact', 'harmony', 'density', 'color', 'level', 'repeat'];
+const drums = ['cascade','roll','wave','air','relay','ghost','pickup','gap','shade','hands','lift','flam','slope'];
+const figures = [...drums,'answer','arch','release','weave'];
+function planningSchema(menu,drumsOnly) {
+  if (!menu?.length) return schema;
+  const plan=structuredClone(schema), move=plan.properties.moves.items;
+  move.required.push('figure');
+  move.properties.figure={type:'string',enum:drumsOnly ? menu : ['none',...menu]};
+  if (drumsOnly) move.properties.move.enum=['drums'];
+  return plan;
+}
+const figureRules = ' figures lists preferred one-bar figures, in style order. Pick one only where useful. For drums choose cascade (descending hat triplet), roll (short double), wave (3+3+2 accents), air (hat rest), relay (hat answers clap), ghost or pickup (soft backbeat), gap or shade (rest or lighter kick), hands (percussion answer), lift (soft kick pickup), flam (grace snare), slope (two fading triplets). For hook use answer, arch, release (melodic contour) or weave (leave space for the other voice). Use none for other moves. Avoid repeated choices. Return figure inside each move.';
 const schema = {
   type: 'object',
   additionalProperties: false,
@@ -400,6 +411,10 @@ function context(body) {
     ) && cues.length === (body.accent !== undefined ? 1 : 3)
   );
   const { hint, guide } = body;
+  const menu=body.figures;
+  const drumsOnly=body.drumsOnly===true;
+  if (drumsOnly) check(!body.duet && !body.writing && Array.isArray(menu) && menu.length && menu.every(k=>drums.includes(k)));
+  if (menu!==undefined) check(!body.accent && array(menu,figures.length,v=>figures.includes(v)) && new Set(menu).size===menu.length);
   if (guide !== undefined)
     check(typeof guide === 'string' && guide.trim() && guide.length <= 220 && !/[\x00-\x1f\x7f]|sk-ant-|sk-proj-|Bearer\s+\S{12}/i.test(guide));
   if (hint !== undefined)
@@ -412,7 +427,7 @@ function context(body) {
       briefs.includes(a.brief) && !cues[0][2].includes(a.move));
     accent = { move: a.move, brief: a.brief };
   }
-  return { style, niche, guide, bpm, energy, intent, section, recent, density, refusals, pinned, cues, hint, duet, accent, writing:scoreContext(body.writing) };
+  return { style, niche, guide, bpm, energy, intent, section, recent, density, refusals, pinned, cues, hint, duet, accent, figures:menu, drumsOnly, writing:scoreContext(body.writing) };
 }
 const system =
   'You direct an evolving live DJ set. Plan exactly three upcoming 8-bar phrases in order. ' +
@@ -523,7 +538,7 @@ function createServer() {
         const session = randomBytes(24).toString('hex');
         if (sessions.size >= 32) sessions.delete(sessions.keys().next().value);
         sessions.set(session, { origin, entries, expires: Date.now() + ttl });
-        return send(200, { session, hints: true, mixProtocol: 'named-v1', targetMix: true, pulseMix: true, models: entries.map(({ id }) => ({ id })) });
+        return send(200, { session, hints: true, mixProtocol: 'named-v1', targetMix: true, pulseMix: true, figures:true, models: entries.map(({ id }) => ({ id })) });
       }
       const auth = sessions.get(token);
       if (!auth || auth.origin !== origin) fail(403);
@@ -560,7 +575,7 @@ function createServer() {
               ...schema,
               required: ['moves', ...(ctx.duet ? ['touch'] : []), ...(ctx.writing ? ['write'] : [])],
               properties: {
-                ...schema.properties,
+                ...planningSchema(ctx.figures,ctx.drumsOnly).properties,
                 ...(ctx.duet ? { touch: panel?.shape ?? touchShape(ctx.duet) } : {}),
                 ...(ctx.writing ? { write: scoreShape(ctx.writing) } : {})
               }
@@ -576,6 +591,8 @@ function createServer() {
                 role: 'system',
                 content:
                   (ctx.accent ? mixOnly : system + (ctx.hint ? liveDirection : '')) +
+                  (ctx.figures?.length ? figureRules : '') +
+                  (ctx.drumsOnly ? ' Drums-only rehearsal. Pick three different available drum figures in order. The browser will keep the score at forbidden cues.' : '') +
                   (ctx.duet?.last ? mixRecall : '') +
                   (ctx.duet ? duetRules(ctx.duet) : '') +
                   (ctx.writing?.patternOnly ? patternRules : ctx.writing ? scoreRules : '')
@@ -594,13 +611,17 @@ function createServer() {
         if (ctx.accent) return send(200, { touch: panel.resolve(data?.touch) });
         if (
           !array(data?.moves, 3, v => moves.includes(v?.move) && briefs.includes(v?.brief)) ||
-          data.moves.length !== 3
+          data.moves.length !== 3 ||
+          (ctx.drumsOnly && data.moves.some(m=>m.move!=='drums' || !ctx.figures.includes(m.figure)))
         )
           fail(422);
         send(200, {
           ...scoreReply(ctx.writing, data.write),
           ...(ctx.duet ? { touch: panel ? panel.resolve(data.touch) : choice(ctx.duet, data.touch) } : {}),
-          moves: data.moves.map(({ move, brief }) => ({ move, brief }))
+          moves: data.moves.map(({ move, brief, figure }) => {
+            const melodic = ['answer','arch','release','weave'].includes(figure);
+            return ctx.figures?.includes(figure) && move===(melodic?'hook':'drums') ? {move,brief,figure} : {move,brief};
+          })
         });
       } finally {
         busy = false;
