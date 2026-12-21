@@ -25,6 +25,8 @@ Le choix manuel d’une ligne s’écrit dans la partition sous la forme `sound 
 
 ## Six écritures Goa
 
+Le [guide de la caisse et du charleston](goa-percussions.md) détaille les six jeux, les réglages de frappe et les références de production.
+
 | Couleur | Rythme et thème | Exemple dans la Core Library |
 | --- | --- | --- |
 | Appel des vents | Appels tenus et mesures libres pour l’acide | Indian Flute |

@@ -11636,7 +11636,9 @@ const matter = (() => {
     rave: { styles: 'neoRave', top: 'batteur presse', back: 'caisse', hat: 'bord serre', bass: '-', chord: 'piano', line: '-', perc: '-', kick: 'cuir', turn: 'laiton', lift: 1.1 },
     gabber: { styles: 'gabberTek', top: 'vitesse', back: 'caisse', hat: 'serre bord', bass: '-', chord: 'voix', line: '-', perc: '-', kick: '-', turn: 'laiton', lift: 1.2 },
     brute: { styles: 'rawTrance', top: 'roulis', back: 'tamb caisse', hat: 'serre', bass: '-', chord: 'verre voix', line: '-', perc: '-', kick: '- cuir', turn: 'carillon', lift: 1 },
-    goa: { styles: 'goaTrance', top: 'orient roulis', alt: 'roulis', back: 'daf tamb', hat: 'serre', bass: '-', chord: 'verre cello', line: 'zither', kick: '-' },
+    // Goa writes both hands together. A stock loop would restore the very backbeats
+    // and closed hats they leave out. Keep the same draws for the DJ's own samples.
+    goa: { styles: 'goaTrance', top: '-', back: 'daf - -', hat: '-', bass: '-', chord: 'verre cello', line: 'zither', kick: '-' },
     soleil: { styles: 'fullOn', top: 'elan', back: 'caisse tamb', hat: 'oeuf', bass: '-', chord: 'verre', line: 'guitare', kick: '-', lift: 1.1 },
     vague: { styles: 'progPsy', top: 'elan creux', back: 'tamb snaps', hat: 'oeuf', bass: '-', chord: 'cello verre', line: 'hang', perc: 'croix', kick: '-' },
     ressort: { styles: 'offbeatPsy', top: 'elan bal', back: 'caisse', hat: 'oeuf', bass: '-', chord: 'sax', line: 'sax', kick: '-' },
@@ -13166,6 +13168,7 @@ const stageCraft = (() => {
   // Sixteenth positions before encoding. Do not fill an authored rest, a break slice, a triplet
   // or the end of a phrase. The other layers keep their own stream when one lane is locked.
   function pulse(r, part, cycle, pass) {
+    if (r.style === 'goaTrance' && !r.goaGuide) return null; // goaScore writes the hands together.
     if (!profiles[r.style] || r.style === 'bristolRoll' || peakCraft.owns(r.style) || (r.variation ?? 3) < 2) return null;
     const d = orchestration.design(r.style, familySeed(r, 0)).portrait;
     if (!d.figure || part === 0 || part === 4 || part === 7) return null;
@@ -13456,6 +13459,7 @@ const labCraft = (() => {
       start = (part * Math.max(1, (r.length ?? 64) / 64) + pass) * 8;
     const strips = P.v.map((v, i) => {
       const x = { i, v, kind: v.kind, low: LOW.includes(v.kind), has: key => !!v.p[key] };
+      if (r.style === 'goaTrance' && v.kind === 'clap') x.backbeatLocked = r.backbeatLocked;
       Object.defineProperty(x, 'line', { get: () => rows[at[i]], set: t => (rows[at[i]] = t) });
       // Written: steps before swing and transformations. Heard: the attacks that will really sound.
       lazy(x, 'written', () => Array.from({ length: 8 }, (_, b) => ask(v.n, start + b, v.seed).map(e => ({ s: e.b * 16, d: e.d * 16, v: e.v }))));
@@ -13596,7 +13600,8 @@ const labCraft = (() => {
   }
 
   // A backbeat drawn anywhere else than on two and four is the signature of its style: dembow, half-time, break.
-  const signed = x => (x.kind === 'snare' || x.kind === 'clap') && x.heard.some(g => g.some(e => !e.soft && e.t !== 4 && e.t !== 12));
+  const signed = x => (x.kind === 'snare' || x.kind === 'clap') &&
+    (x.backbeatLocked ?? x.heard.some(g => g.some(e => !e.soft && e.t !== 4 && e.t !== 12)));
   // Silence some steps of one bar, whatever mask the line already wears, an ending's one included.
   function hush(c, x, b, quiet) {
     const worn = / mask "([^"]*)"/.exec(x.line),
@@ -14104,7 +14109,13 @@ const labCraft = (() => {
       // The eight written bars, read from the pattern itself: a hat that ends on two thirty-seconds is still a hat.
       const rows = !x.v.steps.length && !/ (?:slow|fast|arp|follow|add|loop|shuttle|hocket) /.test(x.line) ? items(/"([^"]*)"/.exec(x.line)[1]) ?? c.bars(x) : null;
       if (x.kind === 'hat' && rows) {
-        rows[b] = '[[x x x]*4]';
+        if (c.r.style === 'goaTrance') {
+          // Keep the ternary turn. On a shared downbeat the back hand leads
+          // and the hat answers on the other two thirds of the beat.
+          const back = c.strips.find(y => y.kind === 'clap')?.heard[b] ?? [];
+          rows[b] = '[' + [0, 4, 8, 12].map(t =>
+            back.some(e => e.t === t) ? '[~ o x]' : '[x o o]').join(' ') + ']';
+        } else rows[b] = '[[x x x]*4]';
         c.write(x, rows);
       } else if (rows && x.plain && x.poly === 1 && !x.has('accent')) {
         // The line keeps its contour: first, middle and last note of every beat.
@@ -14162,6 +14173,9 @@ const labCraft = (() => {
     probe.chords = progression(probe);
     probe.hook = writeHook(probe);
     probe.directed = true;
+    // Choose the title gesture against its stable metrical outline. A change in
+    // shaker density must not redraw the lead, bass or acid of an existing seed.
+    if (r.style === 'goaTrance') probe.goaGuide = true;
     const passes = Math.max(1, probe.length / 64),
       phrase = (part, pass) => {
         const code = scoreCode(probe, part, 0, pass),
@@ -14285,14 +14299,17 @@ const labCraft = (() => {
 // The hook and chord fields remain editable, including for imported seeds.
 const goaScore = (() => {
   const index = (n) => ((n + 1) % 6 + 6) % 6;
+  // Four bars per hand. Hex sixteenths before the dot are accents, after it
+  // the light strokes. The alternate fingers never double the other hand.
+  // Colour is cutoff, hat length, hat tuning, backbeat tuning.
   const profiles = [
     {
       name: 'Appel des vents',
-      kit: 'round palm chick analog cloud reedpipe drip',
-      hats: '26ae 26a 26ae 269e',
-      ghost: '17d',
+      kit: 'round palm brush analog cloud reedpipe drip',
+      hats: '26a.7d 29e.36 26ae.9 27a.56d',
+      back: '4c.9 c.7 4b.f 4.9e',
+      colour: [8900, .083, -1.8, -1.5],
       hands: '[~ x ~ ~ x ~ x ~] [x ~ ~ x ~ x ~ ~]',
-      clap: '4c',
       low: '2367abef 236abe',
       lead: ['0368a', '268b', '0368ad', '268'],
       shape: 'A-ABAC-D',
@@ -14303,11 +14320,11 @@ const goaScore = (() => {
     },
     {
       name: 'Cordes sèches',
-      kit: 'tight claps tick rubber silk pizz block',
-      hats: '1369be 36ae 1369be 269d',
-      ghost: '08',
+      kit: 'tight claps seed rubber silk pizz block',
+      hats: '369e.1b 26b.59f 369.2d 16ad.37',
+      back: '4b.7 4c.e 7c.4 4.8b',
+      colour: [8850, .061, -1.3, .6],
       hands: '[x ~ ~ x ~ ~ x ~] [~ x x ~ x ~ ~ x]',
-      clap: '4bc',
       low: '12679ade 12569abe',
       lead: ['02579ce', '1358ab', '0259ce', '258ac'],
       shape: 'ABACABCD',
@@ -14318,11 +14335,11 @@ const goaScore = (() => {
     },
     {
       name: 'Orbite analogique',
-      kit: 'knock crack hiss pulse rotor coil steel',
-      hats: '2a 26ae 27ae 26be',
-      ghost: '159d',
+      kit: 'knock crack grit pulse rotor coil steel',
+      hats: '26ae.15d 27be.36 26ae.79 25a.136b',
+      back: '4c.9 4a.d 4c.3 7c.4',
+      colour: [9550, .066, -1.8, -1],
       hands: '[~ x ~ x ~ ~ ~ x] [~ ~ x ~ ~ x ~ x]',
-      clap: '4c',
       low: '12367abdef 123567abe',
       lead: ['012567abc', '125679abcde', '023578acd', '0357ac'],
       shape: 'AABCAABD',
@@ -14333,11 +14350,11 @@ const goaScore = (() => {
     },
     {
       name: 'Corde grave',
-      kit: 'deep dull dust tide ensemble resopick tok',
-      hats: '369c 26ad 36be 269e',
-      ghost: '05',
+      kit: 'deep dull sand tide ensemble resopick tok',
+      hats: '36d.79 2b.56e 37d.2a 26b.39',
+      back: '8.4e 4c.9 8.5 b.47',
+      colour: [8000, .092, -2.8, -2],
       hands: '[x ~ x ~ ~ x ~ ~] [~ x ~ ~ x ~ x x]',
-      clap: '4c',
       low: '26ae 236ae',
       lead: ['0369c', '0367ac', '069', '239b'],
       shape: 'A-B-AACD',
@@ -14348,11 +14365,11 @@ const goaScore = (() => {
     },
     {
       name: 'Contrechant',
-      kit: 'thud palm flick knot tube wind skin',
-      hats: '126ae 2a 267ae 26ae',
-      ghost: '39d',
+      kit: 'thud palm oeuf knot tube wind skin',
+      hats: '25a.39d 6ae.17 25a.16e 27b.36d',
+      back: '4c.7 9.4d 4c.b 4a.e',
+      colour: [8650, .074, -1.6, -1.1],
       hands: '[~ x ~ ~ x ~ ~ x] [x ~ ~ x ~ ~ x ~]',
-      clap: '4c',
       low: '12569ade 12569ae',
       lead: ['248b', '027ac', '1469', '28c'],
       shape: 'ABC-A-BD',
@@ -14363,11 +14380,11 @@ const goaScore = (() => {
     },
     {
       name: 'Arpège en miroir',
-      kit: 'soft claps sizzle muted halo cedar stick',
-      hats: '26a 269e 26a 136ae',
-      ghost: '48',
+      kit: 'soft solo cabasa muted halo cedar stick',
+      hats: '16a.37d 29e.56b 36be.15 269.37f',
+      back: '7c.4 4b.d 4a.7 c.5b',
+      colour: [9100, .07, -2.4, -.6],
       hands: '[~ x x ~ ~ x ~ ~] [~ ~ x ~ x ~ ~ x]',
-      clap: '4c',
       low: '2367aef 267abef',
       lead: ['024679bd', '03578acd', '1268ac', '047ac'],
       shape: 'AABB-CAD',
@@ -14391,6 +14408,82 @@ const goaScore = (() => {
     // Authored kit assignments are still made last by titleScore.
     return orchestration.override(code, changes);
   }
+  // A two-bar question returns with a different answer. Keep its identity across
+  // the whole title, even when the director is rewriting a different lane.
+  function hands(r, part, pass, cycle, { level, add, sound, hush, fill, gains }) {
+    const kit = of(r, 0), snare = kit.back.split(' '), hats = kit.hats.split(' ');
+    const [cut, length, tune, skin] = kit.colour;
+    const seed = r.fixedBand ? r.seed : familySeed(r, 0);
+    const hand = Math.floor(Math.abs(seed) / 6) % 5;
+    const motion = r.variation ?? 3, heat = clamp(r.energy ?? 3, 1, 5);
+    const turn = (part + pass + cycle + hand) % 4;
+    const bare = part === 0 || part === 7 || part === 4;
+    const cells = [
+      [0, 1, 0, 3], [2, 1, 2, 3], [1, 0, 1, 2], [3, 0, 3, 2], [2, 3, 0, 1]
+    ][hand];
+    const accent = [], breath = [];
+    for (let b = 0; b < 8; b++) {
+      const answer = b % 2 === 1, close = b === 7, lift = b >= 4;
+      const k = level(1, b), h = level(2, b);
+      let cell = cells[b % 4];
+      if (motion > 1 && answer) {
+        const call = cells[(b - 1) % 4];
+        cell = (cell + turn + Number(lift)) % 4;
+        if (cell === call || snare[cell].split('.')[0] === snare[call].split('.')[0])
+          cell = (call + 1) % 4;
+      }
+      if (motion > 2 && b === 6) cell = (cell + 2) % 4;
+      const [hit, tap] = snare[cell].split('.'), [ring, tip] = hats[cell].split('.');
+      const back = new Map(), air = new Map();
+      const room = t => !hush(b, t) && !(close && t >= (fill === 'cut' ? 12 : bare ? 10 : 15));
+      if (k) {
+        const notes = stepsOf(hit);
+        const thin = k === 1 || (close && turn === 0) || (part === 1 && !lift && !answer);
+        for (const t of thin ? notes.slice(0, 1) : notes) if (room(t)) back.set(t, 'x');
+        if (!thin && motion > 1 && (answer || heat >= 4))
+          for (const t of stepsOf(tap)) if (room(t)) back.set(t, 'o');
+        // A pickup into the next question, never a standing double hit on four.
+        if (b === 3 && motion >= 3 && heat >= 3 && !back.has(14)) back.set(14, 'o');
+      }
+      if (h) {
+        const thin = h === 1 || (bare && !answer);
+        const tones = stepsOf(ring);
+        for (const [i,t] of tones.entries()) {
+          if (!room(t) || back.has(t) || (thin && i % 2 === (answer ? 0 : 1))) continue;
+          air.set(t, 'x');
+        }
+        if (!thin && motion > 1) {
+          const flicks = stepsOf(tip);
+          const count = Math.min(flicks.length, (heat >= 4 ? 2 : 1) + Number(lift && answer));
+          for (let j = 0; j < count; j++) {
+            const t = flicks[(j + turn + b) % flicks.length];
+            if (room(t) && !back.has(t) && !air.has(t)) air.set(t, 'o');
+          }
+        }
+      }
+      add(1, [...back]);
+      add(2, [...air]);
+      accent.push(+(gains[1] * (answer ? .83 : 1) * (k === 1 ? .7 : 1)).toFixed(3));
+      breath.push(+(gains[2] * (h === 1 ? .68 : 1) * (close ? .75 : answer ? .9 : 1)).toFixed(3));
+    }
+    // Write the dynamics into the score so that replay and the live editor
+    // hear exactly the same articulation, including on a local sample.
+    const grid = (base, weights) => '[' + weights.map(v => +(base * v).toFixed(3)).join(' ') + ']';
+    const accents = turn % 2 ? [.74, 1, .94, .79] : [1, .78, .83, .97];
+    const glow = Math.round(cut * (bare ? .79 : part === 6 ? 1.04 : .98));
+    sound(1, 'clap', [perBar(accent), 'room .07 tune ' + skin +
+      ' decay "' + grid(.135, [.63, 1, .76, .86]) + '" cut "' + grid(9500, [.68, .97, .77, .9]) + '"']);
+    sound(2, 'hat', [perBar(breath.map(v => grid(v, accents))),
+      'tune ' + tune + ' cut "' + grid(glow, accents) + '" decay "' +
+      grid(length, turn % 2 ? [.61, .9, .54, 1.23, .83, .7, .65, .95] : [.64, 1, .73, .54, .8, .83, .66, 1.21]) + '"']);
+  }
+  // Used only for the silent idea chooser. Keep the original density and
+  // syncopation tests independent of the played hands and the sound library.
+  const guide = [
+    ['26ae 26a 26ae 269e', '17d'], ['1369be 36ae 1369be 269d', '08'],
+    ['2a 26ae 27ae 26be', '159d'], ['369c 26ad 36be 269e', '05'],
+    ['126ae 2a 267ae 26ae', '39d'], ['26a 269e 26a 136ae', '48']
+  ];
   function plan(r, s) {
     const kit = of(r, 0),
       bass = of(r, 1),
@@ -14404,28 +14497,11 @@ const goaScore = (() => {
       move = slot(r, 3);
     return {
       ...s,
-      gains: [0.9, [0.53, 0.59, 0.5, 0.63, 0.51, 0.58][signature], 0.84, 0.74, 0.2,
+      gains: [0.9, [0.53, 0.59, 0.5, 0.63, 0.51, 0.58][signature], 0.8, 0.74, 0.2,
         [0.34, 0.38, 0.31, 0.34, 0.35, 0.37][move], 0.35, [0.57, 0.44, 0.56, 0.59, 0.46, 0.51][move]],
       kick: { ...s.kick, masks, tail: gaps[n], fx: 'punch ' + [0.67, 0.76, 0.8, 0.59, 0.72, 0.7][signature] },
-      clap: { ...s.clap, mask: kit.clap },
-      hat: {
-        ...s.hat,
-        masks: kit.hats.split(' '),
-        ghost: kit.ghost,
-        beat: [
-          [0.24, 0.36, 1, 0.45],
-          [0.23, 0.74, 0.76, 0.56],
-          [0.18, 0.33, 1, 0.66],
-          [0.35, 0.28, 0.68, 0.9],
-          [0.19, 0.68, 1, 0.38],
-          [0.32, 0.57, 0.92, 0.62],
-        ][signature],
-        fx:
-          'cut ' +
-          [10600, 9300, 12200, 8650, 9900, 11500][signature] +
-          ' decay ' +
-          [0.071, 0.043, 0.05, 0.09, 0.062, 0.044][signature],
-      },
+      clap: { ...s.clap, mask: signature === 1 ? '4bc' : '4c' },
+      hat: { ...s.hat, masks: guide[signature][0].split(' '), ghost: guide[signature][1] },
       hand: { ...s.hand, notes: ['<' + kit.hands + '>'] },
       bass: {
         ...s.bass,
@@ -14601,7 +14677,7 @@ const goaScore = (() => {
     return '<' + songCraft.sing(r, voice.kind, home, backing, shape).map(songCraft.spell).join(' ') + '>';
   }
   const pairs = profiles.map(p => p.kit.split(' ').slice(4, 6).join('.')).join(' ');
-  return { index, pairs, plan, level, colour, motif, openSlots, of, fits, develop };
+  return { index, pairs, plan, level, hands, colour, motif, openSlots, of, fits, develop };
 })();
 
 // Concert ensembles. The slots name the actual chord, tune and optional
@@ -33607,7 +33683,7 @@ function bassSignature(roll, base, free) {
     extra = free.length > 3 && roll(2) ? rollOf(roll, free) : null;
   return { kind, step, extra: kind === 'add' && extra === step ? null : extra };
 }
-function nichePhrase(r, part, cycle, pass) {
+function nichePhrase(r, part, cycle, pass, structure) {
   const isGoa = r.style === 'goaTrance';
   const spec = isGoa ? goaScore.plan(r, niches[r.style]) : niches[r.style],
     { mode, root, energy, bpm } = r,
@@ -33686,43 +33762,50 @@ function nichePhrase(r, part, cycle, pass) {
       (row[0] === 'o' ? ' hpf 160' : '')
   ]);
 
-  // Backbeat. During a build it becomes the roll: eighths, sixteenths, thirty-seconds, then nothing.
-  const clap = spec.clap,
-    rolled = rise && spec.build === 'roll' && level(1, 7);
-  bars(b => {
-    const k = level(1, b);
-    if (rolled && b >= 4) {
-      const gap = b < 6 ? 2 : 1;
-      return add(1, Array.from({ length: 16 / gap }, (_, i) => [i * gap, b === 7 ? '[x x]' : 'x']).filter(([t]) => !hush(b, t)), gap);
-    }
-    if (!k) return add(1, []);
-    const out = nicheBits(clap.mask).filter(t => k > 1 || t > 8).map(t => [t, 'x']);
-    if (k > 1 && b % 2 && motion > 1) for (const t of nicheBits(clap.ghost)) out.push([t, 'o']);
-    if (fill === 'cut' && b === 7) out.push([14, 'x'], [15, 'o']);
-    add(1, out.filter(([t]) => !hush(b, t)));
-  });
-  sound(1, clap.name, [
-    rolled ? perBar([1, 1, 1, 1, 0.42, 0.56, 0.72, 0.9].map(v => (v * gains[1]).toFixed(3))) : gains[1],
-    clap.fx
-  ]);
+  if (isGoa && !r.goaGuide) {
+    // Only a structural backbeat or a written cut reserves the ternary turn.
+    // Do not give every ghost or displaced answer a veto on the other voices.
+    if (structure) structure.backbeatLocked = !!level(1, 7) && (spec.clap.mask === '4bc' || fill === 'cut');
+    goaScore.hands(r, part, pass, cycle, { level, add, sound, hush, fill, gains });
+  } else {
+    // Backbeat. During a build it becomes the roll: eighths, sixteenths, thirty-seconds, then nothing.
+    const clap = spec.clap,
+      rolled = rise && spec.build === 'roll' && level(1, 7);
+    bars(b => {
+      const k = level(1, b);
+      if (rolled && b >= 4) {
+        const gap = b < 6 ? 2 : 1;
+        return add(1, Array.from({ length: 16 / gap }, (_, i) => [i * gap, b === 7 ? '[x x]' : 'x']).filter(([t]) => !hush(b, t)), gap);
+      }
+      if (!k) return add(1, []);
+      const out = nicheBits(clap.mask).filter(t => k > 1 || t > 8).map(t => [t, 'x']);
+      if (k > 1 && b % 2 && motion > 1) for (const t of nicheBits(clap.ghost)) out.push([t, 'o']);
+      if (fill === 'cut' && b === 7) out.push([14, 'x'], [15, 'o']);
+      add(1, out.filter(([t]) => !hush(b, t)));
+    });
+    sound(1, clap.name, [
+      rolled ? perBar([1, 1, 1, 1, 0.42, 0.56, 0.72, 0.9].map(v => (v * gains[1]).toFixed(3))) : gains[1],
+      clap.fx
+    ]);
 
-  // Hats. The accent shape carries the swing feel; ghosts follow the energy.
-  const shade = dice(0, 70),
-    beat = spec.hat.beat.map(v => clamp(v * (0.92 + shade(17) / 100), 0.1, 1) * gains[2]),
-    ghosts = nicheBits(spec.hat.ghost),
-    kept = drawSteps(dice(0, 72), ghosts, Math.round((ghosts.length * clamp(energy + (peak ? 1 : 0), 1, 5)) / 5));
-  bars(b => {
-    const k = level(2, b);
-    if (!k) return add(2, []);
-    if (spec.hat.triplet)
-      return add(2, [0, 4, 8, 12].filter(t => !hush(b, t)).map(t => [t, k > 1 ? (t % 8 ? '[x o x]' : '[x o o]') : '[~ ~ x]']), 4);
-    const main = k > 1 ? nicheBits(spec.hat.masks[b % spec.hat.masks.length]) : [2, 6, 10, 14];
-    const out = k > 1 ? kept.filter(t => !main.includes(t)).map(t => [t, 'x']) : [];
-    out.push(...main.map(t => [t, 'x']));
-    if (k > 1 && b % 4 === 3 && motion > 2) out.push([15, '[x x]']);
-    add(2, out.filter(([t]) => !hush(b, t)));
-  });
-  sound(2, 'hat', ['"[' + beat.map(v => v.toFixed(3)).join(' ') + ']*4"', spec.hat.fx]);
+    // Hats. The accent shape carries the swing feel; ghosts follow the energy.
+    const shade = dice(0, 70),
+      beat = spec.hat.beat.map(v => clamp(v * (0.92 + shade(17) / 100), 0.1, 1) * gains[2]),
+      ghosts = nicheBits(spec.hat.ghost),
+      kept = drawSteps(dice(0, 72), ghosts, Math.round((ghosts.length * clamp(energy + (peak ? 1 : 0), 1, 5)) / 5));
+    bars(b => {
+      const k = level(2, b);
+      if (!k) return add(2, []);
+      if (spec.hat.triplet)
+        return add(2, [0, 4, 8, 12].filter(t => !hush(b, t)).map(t => [t, k > 1 ? (t % 8 ? '[x o x]' : '[x o o]') : '[~ ~ x]']), 4);
+      const main = k > 1 ? nicheBits(spec.hat.masks[b % spec.hat.masks.length]) : [2, 6, 10, 14];
+      const out = k > 1 ? kept.filter(t => !main.includes(t)).map(t => [t, 'x']) : [];
+      out.push(...main.map(t => [t, 'x']));
+      if (k > 1 && b % 4 === 3 && motion > 2) out.push([15, '[x x]']);
+      add(2, out.filter(([t]) => !hush(b, t)));
+    });
+    sound(2, 'hat', ['"[' + beat.map(v => v.toFixed(3)).join(' ') + ']*4"', spec.hat.fx]);
+  }
 
   // Bass. Families follow the kick; everything between two kicks belongs to it.
   const low = spec.bass,
@@ -41257,7 +41340,10 @@ const rite = (() => {
   return { write, keeps, title, HANDS, LOW };
 })();
 function scoreCode(r, part = 1, round = 0, second = 0) {
-  const code = matter.dress(rite.write(labCraft.decorate(writtenCode(r, part, round, second), r, part, second), r, part, second), r, part, second);
+  const form = r.style === 'goaTrance' ? {} : undefined;
+  const draft = writtenCode(r, part, round, second, form);
+  const arranged = labCraft.decorate(draft, form ? { ...r, ...form } : r, part, second);
+  const code = matter.dress(rite.write(arranged, r, part, second), r, part, second);
   const dressed = r.style === 'goaTrance' ? goaScore.colour(r, code) : code;
   const written=diskTones.loadout(r,withListening(r, dressed));
   return reviewBook.dress(r, part, second, r.motifLive ? liveCompositions.imprint(written,r,part) : written);
@@ -41267,8 +41353,8 @@ function withListening(r, code) {
   // Peak Time and București already keep their parts apart, by registers and turns of their own.
   return ['peakTek', 'roDub'].includes(r.style) || /^listen /m.test(code) ? code : code.replace(/^scale .*$/m, l => l + '\nlisten ' + ((harmonicDirector.profiles[r.style]?.edge ?? 1) < 0.55 ? 0.5 : 1));
 }
-function writtenCode(r, part, round, second) {
-  if (studies[r.style]) return orchestration.assign(r, songCraft.finish(r, studies[r.style].write(r, part, round, second), part, second), part);
+function writtenCode(r, part, round, second, form) {
+  if (studies[r.style]) return orchestration.assign(r, songCraft.finish(r, studies[r.style].write(r, part, round, second, form), part, second), part);
   const { style, energy } = r,
     spec = styles[style],
     g = grooves[style],
