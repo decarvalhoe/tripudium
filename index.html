@@ -14124,6 +14124,10 @@ const labCraft = (() => {
   // Peak Time has a written contract, measured on records: its chord and its signature take turns, both
   // stay on the triad, and the bass never enters a break. An idea that breaks it is refused.
   function keeps(r, c, text) {
+    // A wheel or an ending can move the 303 after openSlots has been written.
+    if (r.style === 'goaTrance' && !r.motifLive &&
+        c.strips.some(x => (x.kind === 'lead' || x.kind === 'acid') && x.line !== x.v.raw))
+      return goaScore.fits(compile(text), c.start);
     if (r.style !== 'peakTek') return true;
     const P = compile(text);
     return Array.from({ length: 8 }, (_, b) => b).every(b => {
@@ -14543,8 +14547,61 @@ const goaScore = (() => {
     }
     return (b, t) => !held[b].some(([step, , d]) => t >= step && t < step + d);
   }
+  // Evaluate the played patterns, including masks, displaced copies and avoid.
+  // Compare the written positions, before human feel or swing. A pickup or
+  // a ternary figure is fine. A second attack inside a held note is not.
+  function fits(P, start, count = 8) {
+    const call = P.v.find(v => v.name === 'lead'), answer = P.v.find(v => v.name === 'acid');
+    if (!call || !answer) return true;
+    for (let c = start; c < start + count; c++) {
+      const events = v => scored(v, P, c).filter(e => (e.velocity ?? 1) > 0 && (v.p.gain?.(c + e.b) ?? 1) > 0)
+        .map(e => [(e.b + v.late + 1) % 1, e.d]).sort((a, b) => a[0] - b[0]);
+      const lead = events(call);
+      if (!lead.length) continue;
+      const acid = events(answer);
+      // A sparse answer entirely a sixteenth behind beat 3 repeatedly
+      // sounded late in listening tests. Keep pickups with a real accent,
+      // dense runs and offbeats outside this very specific exchange.
+      if (lead.length >= 3 && lead.every(([t], i) => Math.abs(t * 16 - (9 + 2*i)) < 1e-6) &&
+          acid.some(([t]) => t < .5)) return false;
+      let j = 0, end = 0;
+      for (const [t, d] of lead) {
+        if (t < end - 1e-6) return false;
+        end = t + d;
+        while (j < acid.length && acid[j][0] + acid[j][1] <= t + 1e-6) j++;
+        if (j < acid.length && acid[j][0] < end - 1e-6) return false;
+      }
+    }
+    return true;
+  }
+  // Keep the actual breath and rests of this title when quoting or varying
+  // its hook. The generic trance weave fills every sixteenth, even under a
+  // flute. Only the melodic contour is borrowed from the requested phrase.
+  function develop(ctx, stage) {
+    const { program: P, age, r, lines } = ctx;
+    const voice = P.v.find(v => v.name === 'lead');
+    if (!voice || voice.steps.length || imported(r, ctx.part)) return null;
+    const grid = Array.from({length:8}, (_, i) => ask(voice.n, age + i, voice.seed)
+      .map(e => [e.b * 16, e.d * 16]).sort((a,b) => a[0] - b[0]));
+    // Leave triplet turns and compound patterns in the player's own notation.
+    if (!grid.some(bar => bar.length) || grid.some(bar => bar.some(([t,d],i) =>
+      !Number.isInteger(t) || !Number.isInteger(d) || t + d > (bar[i+1]?.[0] ?? 16)))) return null;
+    const hook = ctx.recall ? ctx.original.hook : r.hook;
+    const source = songCraft.phrase(r, { hook, stage, bars:grid.map(bar => !!bar.length) });
+    const shape = grid.map((bar,b) => {
+      const phrase = source[b];
+      if (!phrase.length) return [];
+      return bar.map(([t,d],i) => {
+        const k = i === bar.length - 1 ? phrase.length - 1 : i % phrase.length;
+        return [t, phrase[k][1], d];
+      });
+    });
+    const home = of(ctx.band ? {...r, fixedBand:true} : r, 3).home;
+    const backing = Object.entries(lines).flatMap(([name, line]) => name === voice.name ? [] : line);
+    return '<' + songCraft.sing(r, voice.kind, home, backing, shape).map(songCraft.spell).join(' ') + '>';
+  }
   const pairs = profiles.map(p => p.kit.split(' ').slice(4, 6).join('.')).join(' ');
-  return { index, pairs, plan, level, colour, motif, openSlots, of };
+  return { index, pairs, plan, level, colour, motif, openSlots, of, fits, develop };
 })();
 
 // Concert ensembles. The slots name the actual chord, tune and optional
@@ -42662,6 +42719,9 @@ const phraseDirection = (() => {
   };
   const portraits = {
     peakTek: { label: 'Peak Time · appel et résolution' },
+    // Let the next 303 answer one bar before its kick takes over. Otherwise
+    // a sparse Goa intro with only kick and acid can lose its entire call.
+    goaTrance: { label: 'Goa · réponse acide avant le relais du grave', handoff: 'early' },
     hypnotic: { label: 'Hypnotic · décalage cyclique', handoff: 'alternate', density: 0 },
     roDub: { label: 'București · espace pour le dub', group: 'echo', offbeat: 1 },
     acidTek: { label: 'Dalston · relance de la 303', handoff: 'early' }
@@ -43117,7 +43177,11 @@ const phraseRelay = (() => {
     if (P.bpm !== data.P.bpm || P.v.length !== data.P.v.length) throw Error('Partition du relais');
     for (const key of Object.keys(data.P)) if (!(key in P)) P[key] = data.P[key];
     P.offset = data.P.offset;
-    return { ...data, code, P };
+    const revised = { ...data, code, P };
+    // Masking changes both decks, even with no DJ edits. Count the final
+    // score before either deck is published, keeping the draft immutable.
+    if (P.liveInfo && data.agentEntry?.recipe) liveLab.recount(revised, age, data.agentEntry.recipe);
+    return revised;
   }
   function apply(run, item, out, c, pair) {
     const f = run.flow;
@@ -47084,6 +47148,7 @@ function thread(ctx) {
 // Develop the theme instead of drawing a new one: its head alone, then a step away, then whole.
 function development(ctx) {
   const { r, who: p } = ctx;
+  if (r.style === 'goaTrance') return goaScore.develop(ctx, 'lean');
   const backing = Object.entries(ctx.lines).flatMap(([name, line]) => name === p.voice ? [] : line);
   const list = songCraft.phrase(r, { gate: p.gate, stage: 'lean', bars: [1, 1, 0, 1, 1, 1, 0, 1].map(Boolean) });
   return '<' + songCraft.sing(r, p.voice, p.home, backing, list).map(songCraft.spell).join(' ') + '>';
@@ -47368,6 +47433,7 @@ function development(ctx) {
       sc = SC[r.mode],
       pc0 = pc(r.root);
     if (r.style === 'peakTek') return peakVoice.subject(ctx, answer);
+    if (r.style === 'goaTrance') return goaScore.develop(ctx, lean ? 'lean' : answer ? 'reply' : 'statement');
     const { voice, home, gate } = who;
     const backing = Object.entries(ctx.lines).flatMap(([name, line]) => name === voice ? [] : line);
     const shown = who.silence.filter(b => b < 8);
@@ -47417,6 +47483,10 @@ function development(ctx) {
         fx = fx.replace(/^off (\S+) -?\d+ /, (_, time) => 'off ' + time + ' ' + answerStep + ' ');
       if (!line.startsWith(v.name + ' "')) throw Error('ligne non reconnue');
       if (notes != null) line = line.replace(/"[^"]*"/, () => '"' + notes + '"');
+      // The old bends belong to the old intervals. They would smear the
+      // attack of the newly sung answer, especially on a sampled wind.
+      if (notes != null && r.style === 'goaTrance' && v.name === 'lead')
+        line = line.replace(/ bend (?:"[^"]*"|\S+)/, '');
       // The last, sparse motif attempt can still inherit two generated pre-echoes
       // per attack. Drop that ornament before asking for extra space in a full bar.
       if (form > 1 && notes != null && voice === p.voice)
@@ -47480,7 +47550,7 @@ function development(ctx) {
       // If the ordinary quotation could not be heard, write the priority
       // into the score. A saved or recompiled phrase must make the same choice.
       const priority = form && !reply && !own && data.P.listen >= 1;
-      const fx = priority ? 'theme' : peak || gentle || form || own ? '' : reply ? p.move : state === 'memory' && ctx.role % 2 === 0 ? p.echo : '';
+      const fx = priority ? 'theme' : peak || gentle || form || own || r.style === 'goaTrance' ? '' : reply ? p.move : state === 'memory' && ctx.role % 2 === 0 ? p.echo : '';
       put(p.voice, fx, { notes: motif, gain: peak || own ? null : p.gain, db: fx && !priority ? -1.35 : 0 });
       if (!peak) {
         if (r.style === 'nyDub' || r.style === 'sanJuan' || (strong && reply)) silence();
@@ -47521,13 +47591,29 @@ function development(ctx) {
       // A backwards copy of the lead obscures the first two attacks of a drop.
       // Keep the stereo mirror in the percussion for peak-time titles.
       // Keep a single pitched call in Hypnotic. Mirror its hand percussion instead.
-      put(r.style === 'peakTek' || r.style === 'hypnotic' ? p.hand : p.voice, 'jux rev', { db: -2.5 });
+      put(['peakTek', 'hypnotic', 'goaTrance'].includes(r.style) ? p.hand : p.voice, 'jux rev', { db: -2.5 });
     }
     else if (state === 'drift') put(p.hand, 'iter ' + (p.turnBars ?? (r.style === 'roDub' || r.style === 'berlinArc' ? 8 : 4)));
     else if (state === 'steps') put(p.voice, 'add "<0 0 2 2 0 0 0 0>"');
     else if (state === 'dust')
       put(p.hand, 'rarely ply seed ' + (1 + Math.floor(salt(ctx.salt0, ctx.q, 12) * 99998)), { db: -1 });
     else if (state === 'roll') put(p.hand, 'every 8 roll', { db: -1.12 });
+    else if (r.style === 'goaTrance' && (state === 'ghost' || state === 'echo')) {
+      // A send colours the end of the call without scheduling more flutes
+      // across the 303. Never overwrite a send already set by the performer.
+      const lead = find(p.voice), sends = Array(8).fill(0);
+      const size = state === 'ghost' ? 2 : 4;
+      for (const {t} of ctx.lines[lead.name]) {
+        const b = Math.floor(t);
+        for (let i = b - b % size; i < b; i++) sends[i] = 0;
+        sends[b] = size === 2 ? .11 : .17;
+      }
+      if (!lead.p.cross && sends.some(Boolean)) {
+        put(p.voice, 'cross "<' + sends.join(' ') + '>"', {db:-.4});
+        tags.add('cross');
+      }
+      annotation = 'L’écho croisé souligne les fins de phrase sans redoubler les attaques.';
+    }
     else if (state === 'ghost') put(p.voice, p.move, { db: -1.45 });
     else if (state === 'echo') {
       const id = r.style === 'peakTek' && peakCraft.identity(r.seed);
@@ -47580,7 +47666,7 @@ function development(ctx) {
       mix[voice] = { ...mix[voice], db: cap(mix[voice].db + db, -60, 6) };
     const trace = {
       ...hint(state, annotation || why),
-      title: state === 'turn' ? p.swing : labels[state],
+      title: tags.has('cross') ? 'Écho de fin de phrase' : state === 'turn' ? p.swing : labels[state],
       changed: [...changed],
       tags: [...tags],
       patch: prefix.concat(edits),
@@ -47643,6 +47729,7 @@ function development(ctx) {
     const coupled = !!after.P.listen;
     const delta = scan(after.P, age, coupled ? null : affected),
       totals = source.totals.slice();
+    if (r.style === 'goaTrance' && affected.some(k => k === 'lead' || k === 'acid') && !goaScore.fits(after.P, age)) return false;
     if (r.style === 'peakTek') {
       if (!harmonicDirector.peakFits(r, after.P, delta.lines, source.lines)) return false;
       // A generic ornament (not a requested quotation) must not insert an
@@ -47691,7 +47778,8 @@ function development(ctx) {
     if (t.motif.length && !delta.stats[t.changed[0]].count) return false;
     if (
       !t.changed.some(
-        name => delta.stats[name].hash !== source.stats[name].hash || (t.tags.includes('cut') && prior.stats[name].count)
+        name => delta.stats[name].hash !== source.stats[name].hash ||
+          ((t.tags.includes('cut') || t.tags.includes('cross')) && prior.stats[name].count)
       )
     )
       return false;
@@ -47742,6 +47830,8 @@ function development(ctx) {
       if (rite.keeps(ctx.r.style, kind)) continue;
       // In a full score the theme loses its ornament, then some notes, before it gives up.
       const theme = ['motif', 'memory', 'reply'].includes(kind);
+      if (ctx.r.style === 'goaTrance' && (theme || kind === 'walk') &&
+          (!stats.lines.lead?.length || ctx.r.motifLive?.role === 'lead')) continue;
       const peak = ctx.r.style === 'peakTek';
       if (theme && peak && (!stats.lines[ctx.signal].length || peakCraft.identity(ctx.r.seed).sign === 'accord')) continue;
       const forms = theme && !peak ? 3 : 1;
@@ -56969,6 +57059,10 @@ const liveLab = (() => {
       f.revision++;
     }, 55);
   }
+  function recount(data, age, recipe) {
+    const info = data.P.liveInfo;
+    data.P.liveInfo = { ...info, ...summary(data, age, recipe.style, info.harmony?.chords || recipe.chords) };
+  }
   function commitPhrase(run, e, bar, data) {
     const f = run.flow,
       t = data.P.liveInfo;
@@ -59819,7 +59913,7 @@ const liveLab = (() => {
     const data=run.flow.cache.get(planKey(item,c,false));
     return data && duo.arrange(run,item,data,c,true);
   }
-  return { init, refreshLibrary,
+  return { init, refreshLibrary, recount,
     openingSongs: () => opening?.run?.entries,
     openingEntry: i => opening?.P === live.P && (!i || deckB.origin === opening.run.entries[1]) ? opening.run.entries[i] : null,
     writingBase, sound:(side,name,sound)=>openTones({side,name,sound}), mixStarted, cancelBoot, frameView, create, extend, score, commitPhrase, steer, dispose, launch, clear, prepare, refresh: () => render(true) };
@@ -61445,6 +61539,7 @@ const musicalReply = (() => {
       if (allow && !allow(pattern)) continue;
       const voice = { ...v, n: parsePat(pattern, 0) },
         trial = { ...P, v: P.v.map(x => (x === v ? voice : x)) };
+      if (style === 'goaTrance' && ['lead','acid'].includes(v.name) && !goaScore.fits(trial, age)) continue;
       let penalty = 0,
         changed = 0,
         first,
@@ -61513,8 +61608,10 @@ const musicalReply = (() => {
   }
   // A free-form score is authored, never silently rewritten. Compare only
   // deteriorations caused by the new phrase, preserving intentional tensions.
-  function audit(base, P, keys, age = 0) {
+  function audit(base, P, keys, age = 0, style = '') {
     const issues = [];
+    if (style === 'goaTrance' && keys.some(k => k === 'lead' || k === 'acid') && !goaScore.fits(P, age) && goaScore.fits(base, age))
+      issues.push('Goa · vérifier le placement des réponses entre mélodie et acide');
     const harmony = keys.some(k => ['scale', 'chords', 'listen'].includes(k));
     for (const v of P.v) {
       if ((!harmony && !keys.includes(v.name)) || v.mute || !SY.includes(v.kind)) continue;
@@ -62053,7 +62150,8 @@ const writing = (() => {
       };
       ready(q, nextBar);
       if (author === 'model' || author === 'local') {
-        const review = musicalReply.audit(d.P, P, diff.map(v=>v.key), Math.max(0, (at ?? nextBar) - (d.origin?.start ?? 0)));
+        const review = musicalReply.audit(d.P, P, diff.map(v=>v.key), Math.max(0, (at ?? nextBar) - (d.origin?.start ?? 0)),
+          d.origin?.recipe?.style || showRun?.flow?.style);
         q.music = source.music;
         if (review.length) q.review = review;
         q.canRemember = diff.length === 1 && !!d.origin && P.v.some(v=>v.name===diff[0].key && !v.mute);
@@ -62103,7 +62201,8 @@ const writing = (() => {
     check(P.bpm === incoming.P.bpm, 'tempo', 'Le tempo a changé.');
     rowGuard(q.side, q.diff, P, incoming);
     if (q.author === 'model' || q.author === 'local') {
-      const concerns = musicalReply.audit(incoming.P, P, q.diff.map(v => v.key), incoming.age ?? 0);
+      const concerns = musicalReply.audit(incoming.P, P, q.diff.map(v => v.key), incoming.age ?? 0,
+        (incoming.agentEntry ?? incoming.origin)?.recipe?.style || showRun?.flow?.style);
       check( concerns.every(x=>q.review?.includes(x)), 'harmony', 'La nouvelle phrase change l’équilibre · '+concerns.join(' · '));
     }
     return { code, P };
