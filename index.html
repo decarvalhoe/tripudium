@@ -14597,6 +14597,31 @@ const goaEdition = (() => {
     if (changes.top) rows.splice(rows.findIndex(l => l.startsWith('listen ')) + 1, 0, changes.top);
     return rows.join('\n');
   }
+  // On Saffron the hats and hand drum carry the syncopation. Anchor the
+  // clap to the final kick part, including the outgoing handover. Work on the
+  // written pattern only so flams, dynamics and the DJ's overrides survive.
+  function backbeat(r,part,pass,code) {
+    if (r.seed!==876183 || !matches(r) || ![1,2,3,5,6,7].includes(part)) return code;
+    const c=labCraft.read(code,r,part,pass);
+    const lane=k=>c.strips.find(x=>x.v.name===k);
+    const clap=lane('clap'), kick=lane('kick'), hat=lane('hat'), hand=lane('conga');
+    if (!clap || !kick || clap.v.live || clap.v.mute || clap.v.retouched) return code;
+    const bars=labCraft.items(/"([^"]*)"/.exec(clap.line)?.[1]??'');
+    if (!bars) return code;
+    for (let b=0;b<8;b++) {
+      if (!clap.heard[b].length || reviewBook.protectedAt(r,'clap',c.start+b+1)) continue;
+      const plays=(x,t)=>x?.heard[b].some(e=>e.t===t);
+      const short=(part===1 && b<4 && b%2===0) || (part===3 && pass===r.length/64-1 && b===7);
+      const hits=[4,12].filter(t=>(!short || t===4) && plays(kick,t) && !plays(hat,t)).map(t=>[t,'x']);
+      if (!hits.length) continue;
+      const reply=(part===6 && b%4===0) || ((part===3 || part===5) && b%4===2);
+      const tap=part===6 && b===6 ? 11 : reply ? 7 : null;
+      if (tap!==null && hits.length===2 && !plays(hat,tap) && !plays(hand,tap)) hits.push([tap,'o']);
+      bars[b]=pattern(hits);
+    }
+    c.write(clap,bars);
+    return c.text();
+  }
   // Resolve individual seeds equally in the composer, set editor and API.
   function original(style,seed) {
     if (style!=='goaTrance') return null;
@@ -14606,7 +14631,7 @@ const goaEdition = (() => {
     return structuredClone(r);
   }
   const family=seed=>tracks.findIndex(t=>t.seed===seed);
-  return { plan, matches, write, original, family, song, label, programme, names, reserved, size:tracks.length };
+  return { plan, matches, write, backbeat, original, family, song, label, programme, names, reserved, size:tracks.length };
 })();
 
 
@@ -42107,7 +42132,7 @@ function scoreCode(r, part = 1, round = 0, second = 0) {
   const arranged = labCraft.decorate(draft, form ? { ...r, ...form } : r, part, second);
   const code = matter.dress(rite.write(arranged, r, part, second), r, part, second);
   const dressed = r.style === 'goaTrance' ? goaScore.colour(r, goaEdition.write(r, part, second, code)) : code;
-  const varied = figures.decorate(r, part, second, dressed);
+  const varied = goaEdition.backbeat(r,part,second,figures.decorate(r, part, second, dressed));
   const written=diskTones.loadout(r,withListening(r, varied));
   return reviewBook.dress(destination, part, pass, r.motifLive ? liveCompositions.imprint(written,r,part) : written);
 }
