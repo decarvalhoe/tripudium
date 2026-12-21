@@ -7177,6 +7177,194 @@ body.playCode.stageBare #editor #writeAlerts {position:absolute;top:5px;right:56
 @container module (max-height: 595px) { #lcTones { display:none; } }
 #lcPhrase { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 #lcPanel #lcSounds { height: 24px; padding: 0 10px; font-size: 11px; margin-left: auto; }
+/* Carnet d'écoute. The grid is local to a phrase. A new playhead never moves the selection. */
+#fbOpen,#fbStage,#fbCompose {height:26px;font-size:12px;padding:0 9px;color:var(--a);border-radius:5px}
+#feedbackDesk {--fbGood:#bbf46a;--fbBad:#ffab7f;--fbBlue:#7bcfff;--fbLine:#303a46;--fbSoft:#a6b5c7;width:min(1280px,97vw);max-height:96dvh;background:#11171e;color:#f0f5fa;font-size:13px;overflow:auto}
+#feedbackDesk .head {height:44px;background:#161d25;border-bottom:1px solid var(--fbLine);z-index:6}
+#feedbackDesk .head h2 {font-size:15px;font-weight:650}
+#feedbackDesk button:not(.sq) {padding:0 10px;height:31px;min-width:0;font-size:12px;white-space:nowrap;border-radius:6px}
+#feedbackDesk :is(button,select,input,textarea):focus-visible {outline:2px solid var(--fbBlue);outline-offset:1px}
+#feedbackDesk button[aria-pressed=true],#fbListen:not(:disabled),#fbApply:not(:disabled) {color:#101c12;background:var(--fbGood);border-color:var(--fbGood)}
+#feedbackDesk #fbB[aria-pressed=true],#feedbackDesk #fbNote[aria-pressed=true] {background:var(--fbBlue);border-color:var(--fbBlue)}
+#feedbackDesk #fbChange[aria-pressed=true] {background:var(--fbBad);border-color:var(--fbBad)}
+#feedbackDesk :is(select,textarea,input:not([type=checkbox])) {min-width:0;color:inherit;background:#0c1117;border:1px solid #364150;border-radius:6px;font:inherit;font-size:12px;padding:6px 8px}
+#feedbackDesk [hidden] {display:none!important}
+#feedbackDesk small,#fbPlayerHint,#fbSource {font-size:11px;color:var(--fbSoft);line-height:1.42}
+#feedbackDesk .fbWrap {padding:12px 18px}
+.fbToolbar,.fbRow,.fbBottom,.fbPair,.fbPlayer,.fbLegend {display:flex;align-items:center;gap:7px}
+.fbToolbar,.fbRow,.fbPlayer {flex-wrap:wrap}
+.fbToolbar {gap:10px;margin-bottom:14px}
+.fbPair {gap:4px}
+#feedbackDesk .fbPair button {min-width:33px}
+.fbTitle {flex:1;min-width:175px}
+.fbTitle strong {font-size:18px;line-height:1.2}
+.fbTitle small {font-family:var(--mono);display:block;margin-top:4px}
+#fbCount {font:12px var(--mono);margin-left:4px;color:var(--fbGood)}
+#feedbackDesk #fbNow {color:#9ae8e4;border-color:#396565}
+.fbLayout {display:grid;grid-template-columns:minmax(0,1fr) 318px;gap:18px}
+.fbMusic {min-width:0}
+.fbScroller {overflow:auto;scrollbar-width:thin}
+#fbSections {display:flex;gap:4px;min-width:590px}
+#feedbackDesk #fbSections button {display:flex;flex-direction:column;align-items:stretch;justify-content:center;text-align:left;gap:4px;padding:6px 8px;flex:1;min-width:0;height:54px;background:#1a222c;color:#c5d0de;border:1px solid #303a46}
+#fbSections b {font-size:11px;overflow:hidden;text-overflow:ellipsis;font-weight:540}
+#fbSections span {font:10px var(--mono);color:var(--fbSoft)}
+#feedbackDesk #fbSections button[aria-current=true] {background:#283521;border-color:#8bbc53;color:var(--fbGood)}
+#fbSections em {height:3px;background:#394654;position:relative;border-radius:3px}
+#fbSections em i {height:100%;display:block;position:absolute}
+#feedbackDesk #fbSections button:hover {border-color:#91b2d4}
+.fbRange {margin:11px 0 8px}
+#fbPhrase {font:600 12px var(--mono);color:#e5edf5}
+#fbSource {flex:1}
+#feedbackDesk .fbRange button {height:26px;font-size:11px}
+#feedbackDesk #fbPrev,#feedbackDesk #fbNext {font-size:20px}
+.fbScoreBox {max-height:clamp(250px,49vh,530px);border:1px solid var(--fbLine);border-radius:8px;background:#0d131a}
+#fbGrid {display:grid;position:relative;grid-template-columns:125px repeat(8,minmax(54px,1fr));min-width:565px;background:var(--fbLine);gap:1px;user-select:none;touch-action:pan-y}
+#feedbackDesk #fbGrid button {position:relative;height:clamp(35px,5.35vh,51px);padding:0;border-radius:0;border:0;background:#111922;overflow:hidden;color:var(--tone,#aebccd);display:block;font-family:var(--mono)}
+#feedbackDesk #fbGrid .fbLabel {position:sticky;left:0;z-index:2;text-align:left;padding:4px 9px;background:#171f29}
+#fbGrid .fbLabel small {display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:system-ui;margin-top:1px}
+#feedbackDesk #fbGrid .fbCol {position:sticky;top:0;z-index:3;height:30px;font-weight:600;background:#18202a}
+#feedbackDesk #fbGrid .fbCol:first-child {z-index:4}
+#feedbackDesk #fbGrid .fbCell {background:repeating-linear-gradient(to right,#ffffff0c 0 1px,transparent 1px 25%),#101822}
+#fbGrid .fbCell svg {position:absolute;inset:11% 0;width:100%;height:78%;pointer-events:none;fill:currentColor;opacity:.86}
+#feedbackDesk #fbGrid button:hover {background-color:#263647;box-shadow:inset 0 0 0 1px #8faccc}
+#feedbackDesk #fbGrid button[aria-pressed=true] {background-color:#283b43;box-shadow:inset 0 0 0 1.5px #a3e2f6}
+#fbGrid button[data-mark]::after {content:"";position:absolute;bottom:0;left:0;width:100%;height:3px;background:var(--fbBlue)}
+#fbGrid [data-mark=keep]::after,#fbSections [data-mark=keep],.fbLegend i:first-child {background:var(--fbGood)!important}
+#fbGrid [data-mark=change]::after,#fbSections [data-mark=change],.fbLegend i:last-child {background:var(--fbBad)!important}
+#fbGrid [data-mark=both]::after {background:linear-gradient(to right,var(--fbGood) 50%,var(--fbBad) 50%)!important}
+#fbGrid .fbCell[data-empty]::before {content:"·";opacity:.35}
+#fbPlayhead {position:absolute;z-index:1;top:0;bottom:0;width:2px;background:#f2ffca;box-shadow:0 0 8px #d4ff94;pointer-events:none}
+#feedbackDesk #fbGrid .fbCol.fbBeat {color:#fff;background:#48602e}
+.fbLegend {justify-content:space-between;margin:8px 0 10px;font-size:11px;color:var(--fbSoft)}
+.fbLegend span:last-child {white-space:nowrap}
+.fbLegend i {display:inline-block;width:7px;height:7px;border-radius:50%;margin-left:6px}
+.fbPlayer {padding:10px 0;border-top:1px solid var(--fbLine)}
+#fbPlayerHint {flex:1;min-width:100px}
+.fbForm {padding:13px;background:#1a212b;border-radius:10px;display:flex;flex-direction:column;gap:9px;border:1px solid var(--fbLine);min-width:0}
+.fbForm .fbRow {justify-content:space-between}
+#fbTarget {font-size:14px}
+#feedbackDesk #fbNew {height:24px;font-size:11px}
+#feedbackDesk .fbBounds {flex-wrap:nowrap}
+#feedbackDesk .fbBounds label,#feedbackDesk .fbCheck {width:auto;display:flex;align-items:center;gap:5px;margin:0;white-space:nowrap;font-size:12px}
+#feedbackDesk .fbBounds input {width:55px;padding:5px}
+#fbVoice {flex:1}
+.fbVerdicts button {flex:1}
+#fbTags {display:flex;gap:5px;flex-wrap:wrap}
+#feedbackDesk #fbTags button {height:23px;font-size:11px;font-weight:480;padding:0 8px;border-radius:12px}
+#feedbackDesk #fbTags [aria-pressed=true] {background:#2c424f;color:#cdeff6;border:1px solid #7296aa}
+#feedbackDesk #fbText {width:100%;font-size:13px;line-height:1.42;min-height:69px;resize:vertical;white-space:pre-wrap;user-select:text}
+#feedbackDesk .fbCheck {font-weight:550;color:#d1d8e0;cursor:pointer}
+#feedbackDesk .fbCheck input {margin:0;accent-color:var(--fbGood)}
+#fbResolution,.fbFoot {border-top:1px solid #37414e;padding-top:9px}
+#fbResolution strong {font-size:12px}
+#fbState {font-size:11px;color:var(--fbGood)}
+#fbFixPanel {display:grid;gap:7px;margin:7px 0}
+#feedbackDesk #fbPattern {width:100%;font:11px var(--mono)}
+#fbFixPanel select {width:100%}
+#feedbackDesk .fbFoot button {height:26px;font-size:11px}
+#feedbackDesk .fbFoot #fbDelete {color:#ffc1ae}
+#fbShelf {background:#161f29;padding:10px 12px;margin:0 0 12px;border:1px solid var(--fbLine);border-radius:9px}
+#fbList {display:flex;flex-direction:column;max-height:170px;overflow:auto;gap:3px;margin-top:8px}
+#feedbackDesk #fbList button {display:grid;grid-template-columns:minmax(130px,1fr) minmax(112px,1fr) minmax(140px,2fr);text-align:left;align-items:center;gap:8px;flex:none;background:#121920;border-left:3px solid var(--fbBlue)}
+#feedbackDesk #fbList button[data-vote=keep] {border-left-color:var(--fbGood)}
+#feedbackDesk #fbList button[data-vote=change] {border-left-color:var(--fbBad)}
+#feedbackDesk #fbList button:hover,#feedbackDesk #fbList button[aria-current=true] {background:#29384a}
+#fbList span,#fbList b {overflow:hidden;text-overflow:ellipsis}
+#fbList span {font-weight:400;color:#ccdae8}
+#fbSearch {flex:1}
+.fbBottom {margin-top:10px;border-top:1px solid var(--fbLine);padding-top:10px;justify-content:space-between}
+#fbStatus {font-size:12px;color:var(--fbGood)}
+#fbStatus.fbError {color:var(--fbBad)}
+@media(max-width:1020px){
+ .fbLayout {grid-template-columns:minmax(0,1fr);gap:6px}
+ .fbForm {display:grid;grid-template-columns:1fr 1fr;gap:9px 14px}
+ .fbScoreBox {max-height:40vh}
+ #fbGrid {grid-template-columns:105px repeat(8,minmax(51px,1fr));min-width:525px}
+ #feedbackDesk #fbGrid button {height:35px}
+ #fbResolution {grid-column:1/-1}
+ #fbFixPanel {grid-template-columns:1fr auto}
+ #fbPatternBox {grid-column:1/-1}
+ #fbRead {font-size:10px}
+}
+@media(max-width:660px){
+ #feedbackDesk {width:99vw;max-height:99dvh;border-radius:9px}
+ #feedbackDesk .fbWrap {padding:9px}
+ #feedbackDesk .head {height:36px;padding:0 10px}
+ .fbTitle strong {font-size:15px}
+ .fbToolbar {gap:6px;margin-bottom:8px}
+ .fbTitle {min-width:calc(100% - 100px)}
+ #fbHistory {margin-left:auto}
+ #feedbackDesk #fbSections button {height:42px}
+ #fbGrid {grid-template-columns:75px repeat(8,minmax(31px,1fr));min-width:335px}
+ #feedbackDesk #fbGrid .fbLabel {padding:1px 4px;font-size:11px}
+ #fbGrid .fbLabel small {font-size:9px}
+ #feedbackDesk #fbGrid button {height:31px}
+ #feedbackDesk .fbRange button {padding-inline:6px}
+ #fbSource {display:none}
+ .fbLegend span:last-child {display:none}
+ #feedbackDesk .fbForm {display:flex;padding:10px;gap:7px}
+ #fbFixPanel {display:flex;flex-direction:column}
+ #feedbackDesk #fbList button {grid-template-columns:1fr 1fr;height:auto;padding:5px}
+ #fbList span:last-child {grid-column:1/-1}
+ #fbPlayerHint {flex-basis:100%}
+}
+@container module (max-width:860px){#editor #fbOpen {font-size:11px;padding-inline:5px}}
+
+#feedbackDesk #fbSongs {max-width:175px;height:31px}
+#fbFiles {padding:10px;background:#19212b;border:1px solid var(--fbLine);border-radius:8px;margin:5px 0 12px}
+#fbFiles small {display:block;margin-top:8px}
+#feedbackDesk #fbForget {color:#ffad92}
+#feedbackDesk #fbSections button {cursor:pointer}
+#feedbackDesk #fbMap {position:relative;min-width:606px;touch-action:pan-y;user-select:none;isolation:isolate}
+#fbAtlas {border-radius:9px;border:1px solid var(--fbLine);max-height:51dvh;min-height:88px;background:#101820}
+.fbStrip {position:relative;display:grid;grid-template-columns:110px 1fr;background:#131c27;align-items:stretch;border-bottom:1px solid var(--fbLine);height:clamp(32px,5.18vh,52px)}
+.fbStrip:first-child {position:sticky;top:0;height:31px;z-index:3}
+.fbStrip:last-of-type {border-bottom:0}
+.fbStrip canvas {width:100%;height:100%;min-width:0;display:block;cursor:crosshair}
+#feedbackDesk .fbStrip button {display:block;text-align:left;position:sticky;left:0;z-index:2;color:var(--tone,#bed1e7);font:600 12px var(--mono);border:0;background:#1b2531;border-radius:0;height:100%;padding:0 9px;overflow:hidden}
+#feedbackDesk .fbStrip button small {display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.22;font:10.5px system-ui}
+#feedbackDesk .fbStrip button[aria-pressed=true] {background:#284555;color:#fff}
+#fbCursor,#fbMarker {position:absolute;top:0;bottom:0;pointer-events:none;z-index:1;background:#fff8cd;width:2px}
+#fbMarker {background:#91cfff;opacity:.7;width:1px}
+#fbEditPane {display:flex;flex-direction:column;gap:9px}
+#feedbackDesk #fbCode {height:clamp(220px,41dvh,510px);width:100%;resize:vertical;font:13px/1.55 var(--mono);color:#daedff;white-space:pre;overflow:auto;padding:12px;tab-size:2}
+#feedbackDesk #fbCommit {background:var(--fbGood);color:#152311}
+#fbEditLabel {margin-right:auto}
+#fbEditStatus {min-height:20px}
+#feedbackDesk #fbEditStatus.fbError {color:var(--fbBad)}
+#feedbackDesk #fbSave {border-color:#799b59;color:#c5ed87}
+#feedbackDesk #fbRead {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#fbSections b {text-overflow:ellipsis}
+@media(max-width:760px){
+ #feedbackDesk #fbMap {min-width:476px}
+ .fbStrip {height:33px;grid-template-columns:76px 1fr}
+ #feedbackDesk .fbStrip button {padding-inline:4px;font-size:11px}
+ #feedbackDesk .fbStrip button small{font-size:9px}
+ #feedbackDesk #fbSongs{max-width:144px}
+ #feedbackDesk .fbToolbar button:not(.sq) {padding-inline:6px;height:28px}
+ #feedbackDesk .fbToolbar #fbBack{display:none}
+}
+
+@media(min-width:761px){
+ .fbAligned #fbSections {margin-left:110px;min-width:0;gap:2px}
+ #feedbackDesk .fbAligned #fbSections button {padding:6px;min-width:0}
+ #feedbackDesk .fbAligned {position:relative}
+ #feedbackDesk .fbAligned::before {content:"Mouvements";position:absolute;left:10px;top:18px;font-size:12px;color:var(--fbSoft);font-weight:600}
+}
+#fbCursor {z-index:2}
+#feedbackDesk .fbStrip button {z-index:3}
+#feedbackDesk .fbStrip:first-child {z-index:4}
+#feedbackDesk .fbStrip:first-child canvas {background:#101820}
+#feedbackDesk #fbPlayerHint {white-space:nowrap}
+#fbOpen,#fbStage,#fbCompose {white-space:nowrap}
+
+@media(max-width:660px){
+ #feedbackDesk #fbSections button {height:48px;min-width:82px;gap:2px;padding:5px 6px}
+ #feedbackDesk #fbSections b {line-height:14px;min-height:14px}
+ #feedbackDesk #fbSections span {line-height:12px}
+ #feedbackDesk .fbToolbar #fbNow {min-width:128px}
+}
+
 #fileTones {width:min(760px,96vw)}
 #fileTones .body {padding:12px 18px 16px;overflow:auto}
 #fileTones .ftBar,#fileTones .ftHead,#fileTones .ftMode,#ftPager {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:9px 0}
@@ -7764,6 +7952,7 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
     <button id="djQuick" title="Préparer un set avec les disques et les créations">Mix auto</button>
     <button id="daQuick" class="flat" title="Direction artistique · écouter ou conduire un set"><i data-i="spark"></i>Direction</button>
     <button id="setLink" title="Composer et mixer un set" aria-label="Set live">Set live</button><button id="setTake" hidden>Manuel</button>
+    <button id="fbLaunch" class="flat" title="Atelier · carte et commentaires du morceau">Atelier</button>
     <button id="createMusic" aria-label="Composer" class="flat" title="Composition et agent"><i data-i="notes"></i><span>Composer</span></button>
     <button id="studio" aria-label="Studio" class="flat" title="Ouvrir le studio audio"><i data-i="sliders"></i>Studio</button>
     <button id="focusExit" class="flat" hidden><i data-i="expand"></i>Retour</button>
@@ -7859,6 +8048,7 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
       <button id="duoView" title="Isoler la platine sélectionnée ou afficher les deux" aria-pressed="true">A + B</button>
       <button id="stageOpen" title="Scène · code seul ou A + B · F2">Scène</button>
       <button id="mrOpen" aria-label="Modulation" title="Moduler une voix · cliquer aussi sur son nom" aria-expanded="false" aria-controls="modRack"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16a8 8 0 1 1 12 0M10 10l4-4"/></svg><span>Modulation</span></button>
+      <button id="fbOpen" title="Carnet d’écoute · F9 maintenant · Maj + F9 mesure précédente">Avis · F9</button>
       <button id="duoBook" title="Retraits, préférences et retours du DJ">Mémoire</button>
       <div class="spacer"></div>
       <button id="auto" title="L’autopilote joue et écrit le code" aria-pressed="false" aria-label="Autopilote">Autopilote</button>
@@ -7907,6 +8097,7 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
        <button id="stGlobals" title="Afficher ou replier les paramètres généraux · F7" aria-pressed="false"><span>Généraux</span></button>
        <button id="stRows" title="Noms des voix" aria-pressed="false">Voix</button>
        <button id="stRack" title="Modulation · F3" aria-pressed="false">Knobs</button>
+       <button id="fbStage" title="Carnet d’écoute · F9">Avis</button>
        <button id="stSound" title="Changer le son de la ligne · clic droit sur son numéro">Son</button>
       </div>
       <span id="stState"></span>
@@ -8449,6 +8640,95 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
     <div class="actions"><button type="button" data-instruments>Bibliothèques</button><button id="toneBoxOpen">Mes samples</button><button data-close>Annuler</button><button class="go" id="toneApply" disabled>Appliquer au titre</button></div>
   </div>
 </dialog>
+<dialog id="feedbackDesk" data-title="Atelier · carte du morceau">
+ <div class="fbWrap">
+  <div class="fbToolbar">
+   <div class="fbPair"><button id="fbA" title="Cibler A">A</button><button id="fbB" title="Cibler B">B</button></div>
+   <div class="fbTitle"><strong id="fbTitle"></strong><small id="fbMeta"></small></div>
+   <select id="fbSongs" aria-label="Ouvrir un titre du set ou de l’atelier"><option>Mes morceaux</option></select>
+   <button id="fbSave" title="Conserver les phrases et les retouches de ce morceau dans l’atelier">Figer le titre</button>
+   <button id="fbProject" title="Ouvrir, exporter, télécharger l’atelier hors ligne" aria-expanded="false">Fichier</button>
+   <button id="fbBack" title="Revenir à la mesure qui précède la sélection">−1 mes.</button>
+   <button id="fbNow" title="Pointer la mesure jouée sans déplacer le mix · F9">◎ Maintenant</button>
+   <button id="fbHistory" aria-expanded="false" aria-controls="fbShelf">Mes avis <b id="fbCount">0</b></button>
+  </div>
+  <div id="fbFiles" hidden>
+   <div class="fbRow"><button id="fbDownload">Exporter le morceau + avis</button><button id="fbLoad">Ouvrir un fichier</button><button id="fbMidi">MIDI multipiste</button><button id="fbOffline">Atelier hors ligne ↓</button><button id="fbForget" hidden>Retirer le titre</button></div>
+   <small id="fbFileInfo">Le fichier JSON conserve le code de toutes les phrases et les avis de cette seed, sans audio. Garde-le avec l’application HTML pour travailler hors connexion.</small>
+  </div>
+  <div id="fbShelf" hidden>
+   <div class="fbRow"><input id="fbSearch" type="search" aria-label="Chercher un avis" placeholder="Titre, seed, ligne, commentaire…">
+    <select id="fbFilter" aria-label="Filtrer les avis"><option value="all">Tous les avis</option><option value="here">Ce morceau</option><option value="keep">À garder</option><option value="change">À revoir</option><option value="proposal">Propositions</option><option value="applied">Retouches actives</option></select>
+    <button id="fbExport">Exporter les avis</button><button id="fbImport">Importer</button><input id="fbFile" hidden type="file" accept=".json,application/json">
+   </div>
+   <div id="fbList"></div>
+  </div>
+  <div class="fbLayout">
+   <div class="fbMusic">
+    <div class="fbScroller"><div id="fbSections" aria-label="Mouvements du titre"></div></div>
+    <div class="fbRow fbRange">
+      <div class="fbPair"><button id="fbOverview" aria-pressed="true">Carte</button><button id="fbDetail" aria-pressed="false">8 mesures</button></div>
+      <button id="fbPrev" aria-label="Huit mesures précédentes">‹</button>
+      <b id="fbPhrase"></b><button id="fbNext" aria-label="Huit mesures suivantes">›</button>
+      <span id="fbSource"></span>
+      <button id="fbPart">Mouvement</button><button id="fbAll">Titre entier</button><button id="fbEdit" title="Modifier le code de la phrase sélectionnée">Code</button>
+    </div>
+    <div id="fbAtlas" class="fbScroller" hidden><div id="fbMap" tabindex="0" role="group" aria-label="Carte du titre. Flèches pour déplacer la sélection, Entrée pour détailler."></div></div>
+    <div id="fbEditPane" hidden>
+     <div class="fbRow"><b id="fbEditLabel"></b><button id="fbCommit">Enregistrer la phrase</button><button id="fbRestore">Version précédente</button><button id="fbCancel">Fermer</button></div>
+     <textarea id="fbCode" spellcheck="false" aria-label="Code des huit mesures"></textarea><small id="fbEditStatus"></small>
+    </div>
+    <div class="fbScroller fbScoreBox"><div id="fbGrid" aria-label="Lignes et mesures de la partition"></div></div>
+    <div class="fbLegend"><span id="fbRead">Clique ou glisse sur une ligne. Les numéros sélectionnent toutes les voix.</span><span><i></i> Garder <i></i> Revoir</span></div>
+    <div class="fbPlayer">
+      <button id="fbListen">▶ Écouter</button>
+      <button id="fbContinue" aria-pressed="false" title="Lire depuis le début de la sélection jusqu’à la fin du morceau">Jusqu’à la fin</button>
+      <button id="fbSolo" aria-pressed="false">Solo</button>
+      <button id="fbLoop" aria-pressed="false">Boucle</button>
+      <button id="fbVersion" aria-pressed="false" hidden>Original</button>
+      <span id="fbPlayerHint"></span>
+    </div>
+   </div>
+   <div class="fbForm">
+    <div class="fbRow"><b id="fbTarget"></b><button id="fbNew" title="Un autre avis sur cette sélection">+ Avis</button></div>
+    <div class="fbRow fbBounds">
+     <select id="fbVoice" aria-label="Ligne de l’avis"></select>
+     <label>De <input id="fbFrom" type="number" min="1" aria-label="Première mesure"></label>
+     <label>à <input id="fbTo" type="number" min="1" aria-label="Dernière mesure"></label>
+    </div>
+    <div class="fbPair fbVerdicts">
+      <button id="fbKeep" title="Marquer immédiatement ce passage à garder">✓ Garder</button>
+      <button id="fbChange" title="Marquer immédiatement ce passage à retravailler">↻ Revoir</button>
+      <button id="fbNote">Note</button>
+    </div>
+    <div id="fbTags" aria-label="Motifs de l’avis"></div>
+    <textarea id="fbText" rows="3" maxlength="600" spellcheck="true" aria-label="Commentaire musical" placeholder="Le hat masque la réponse de flûte. Garde seulement les contretemps."></textarea>
+    <label class="fbCheck"><input id="fbShare" type="checkbox"> Partager cet avis avec l’agent</label>
+    <small id="fbPrivacy">Privé sur ce navigateur. Le mix continue pendant la saisie.</small>
+    <div id="fbResolution">
+     <div class="fbRow"><strong>Retouche de la seed</strong><span id="fbState"></span></div>
+     <div id="fbFixPanel">
+      <select id="fbAction" aria-label="Retouche de la ligne">
+       <option value="">Choisir une retouche…</option>
+       <option value="db:-3">Baisser de 3 dB</option><option value="db:-6">Baisser de 6 dB</option><option value="db:2">Relever de 2 dB</option>
+       <option value="thin">Espacer les attaques</option><option value="rest">Laisser un silence</option>
+       <option value="grid">Réécrire 16 pas</option>
+      </select>
+      <div id="fbPatternBox" hidden>
+       <input id="fbPattern" type="text" maxlength="100" aria-label="Motif de seize pas" spellcheck="false">
+       <small id="fbPatternHelp"></small>
+      </div>
+      <div class="fbRow"><button id="fbTry">Essayer</button><button id="fbApply">Garder sur la seed</button><button id="fbRevert" hidden>Annuler la retouche</button></div>
+     </div>
+     <small id="fbRules"></small>
+    </div>
+    <div class="fbRow fbFoot"><button id="fbCopy">Copier pour l’IA</button><button id="fbDelete">Supprimer</button><button id="fbUndo" hidden>Rétablir</button></div>
+   </div>
+  </div>
+  <div class="fbBottom"><span role="status" id="fbStatus"></span><button data-close>Fermer l’atelier</button></div>
+ </div>
+</dialog>
+
 <dialog id="fileTones" data-title="Bibliothèques d’instruments">
   <div class="body">
     <div class="ftHead"><strong>Fichiers locaux</strong><span id="ftCount"></span></div>
@@ -8681,6 +8961,7 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
     </article>
     <article id="scoreView">
      <div class="row scoreTitle">
+      <button id="fbCompose" title="Annoter ce mouvement dans le carnet d’écoute">Annoter</button>
       <button id="listenScore" title="Écouter huit mesures sur la sortie système, live à l’arrêt">▶ Écouter</button>
       <button type="button" data-instruments>Bibliothèques</button><strong id="currentSection"></strong><span id="genPreview"></span><div class="spacer"></div>
       <span id="songLength"></span>
@@ -15248,7 +15529,7 @@ const shortNumber = t =>
 // Sound first, then space. Transformations stay in the order they were written.
 const SETTINGS =
   'sound gain accent psy rumble hoover squelch hold alive decay attack gate punch tune oct bend glide color vary width cut reso pli dist crush comb disperse neuro hyper hpf veil swell dip room flood delay pan feel pocket sway pickup dubsend shuttle sweep undertow cross bloom inhale'.split(' ');
-const ARITY = { avoid: 1, hocket: 1, fill: 1, dense: 1, pas: 1, markov: 1, morph: 2, away: 1, once: 1, every: 2, chunk: 2, sometimes: 1, often: 1, rarely: 1, jux: 1, iter: 1, struct: 1, walk: 1, alea: 1, seed: 1, in: 1, mask: 1, add: 1, strum: 1, fast: 1, slow: 1, late: 1, chance: 1 };
+const ARITY = { retouch: 1, avoid: 1, hocket: 1, fill: 1, dense: 1, pas: 1, markov: 1, morph: 2, away: 1, once: 1, every: 2, chunk: 2, sometimes: 1, often: 1, rarely: 1, jux: 1, iter: 1, struct: 1, walk: 1, alea: 1, seed: 1, in: 1, mask: 1, add: 1, strum: 1, fast: 1, slow: 1, late: 1, chance: 1 };
 function settings(tk) {
   const sound = [],
     moves = [],
@@ -15583,6 +15864,2145 @@ function liveAttacks(V,c,take,traceGrid){
   }
   return events;
 }
+// Eight-bar edits travel with the score (including takes and manual code). The review itself
+// stays private. A local correction is compiled only into the phrase concerned.
+const reviewBook = (() => {
+  const byId = new Map(),
+    bySeed = new Map(),
+    recent = [[], []];
+  const verdicts = { keep: 'Garder', change: 'Revoir', note: 'Note' };
+  const tags = [
+    'Rythme',
+    'Mélodie',
+    'Accords',
+    'Timbre',
+    'Trop fort',
+    'Trop faible',
+    'Densité',
+    'Répétition',
+    'Transition',
+  ];
+  const actions = ['db:-3', 'db:-6', 'db:2', 'thin', 'rest', 'grid'];
+  const range = (start, n) => Array.from({ length: n }, (_, i) => start + i);
+  const recipeFields = 'style seed bpm root mode energy chords hook lanes variation swing feel length motifLive'.split(
+    ' ',
+  );
+  const uid = () => crypto.randomUUID?.() || Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
+  const rev = () => Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+  const key = (r) => [r.style, r.seed, r.root, r.mode, r.length ?? 64].join('/');
+  const barName = (a, b) => (a === b ? 'm. ' + a : 'm. ' + a + '–' + b);
+  const overlaps = (n, a, b) => n.from <= b && n.to >= a;
+  const fits = (n, a, b, voice) => overlaps(n, a, b) && (n.voice === '*' || voice === '*' || n.voice === voice);
+  const clean = (s) =>
+    String(s ?? '')
+      .replace(/[\x00-\x1f\x7f]/g, ' ')
+      .trim();
+  const valid = (ok, message) => {
+    if (!ok) throw Error(message);
+  };
+  const get = (k) => bySeed.get(k) ?? [];
+  const lengthOf = (s) => s.recipe?.length ?? 8;
+  const groupOf = (s, b) => (s.recipe ? Math.floor((b - 1) / (lengthOf(s) / 8)) : 0);
+  const section = (s, b) => (s.recipe ? sectionLabel(s.recipe, groupOf(s, b)) : 'Phrase libre');
+  const stamp = (s) => (s.recipe ? key(s.recipe) : 'free/' + fingerprint(s.code));
+  function fingerprint(code) {
+    let n = 17;
+    for (let i = 0; i < code.length; i++) n = Math.imul(n ^ code.charCodeAt(i), 16777619);
+    return (n >>> 0).toString(36) + '-' + code.length;
+  }
+  function baseRecipe(r) {
+    if (!r) return null;
+    try {
+      return checkRecipe(
+        structuredClone({
+          length: 64,
+          ...Object.fromEntries(recipeFields.filter((k) => r[k] !== undefined).map((k) => [k, r[k]])),
+        }),
+      );
+    } catch {
+      return null;
+    }
+  }
+  function gridTokens(text, kind) {
+    valid(typeof text === 'string' && text.length <= 100, 'Motif de seize pas attendu.');
+    const tokens = text.trim().split(/[\s,]+/);
+    valid(
+      tokens.length === 16 &&
+        tokens.every(
+          (t) =>
+            t === '~' || (DR.includes(kind) ? ['x', 'o'].includes(t) : /^-?\d{1,2}$/.test(t) && +t >= -14 && +t <= 21),
+        ),
+      DR.includes(kind)
+        ? '16 pas séparés par des espaces. Utilise x, o ou ~.'
+        : '16 degrés de −14 à 21 ou ~, séparés par des espaces.',
+    );
+    return tokens;
+  }
+  function validateAction(x, kind) {
+    valid(x && typeof x === 'object' && actions.includes(x.action), 'Retouche inconnue.');
+    if (x.action === 'grid') return { action: x.action, pattern: gridTokens(x.pattern, kind).join(' ') };
+    return { action: x.action };
+  }
+  function encode(x) {
+    return x.action === 'grid' ? 'grid:' + x.pattern.replaceAll(' ', ',') : x.action;
+  }
+  function parse(v, text) {
+    valid(!v.retouched && /^"[^"]+"$/.test(text || ''), 'Une seule retouche entre guillemets par ligne.');
+    v.retouched = [];
+    for (const op of text.slice(1, -1).split(/\s+/)) {
+      const [num, ...parts] = op.split(':');
+      valid(/^[1-8]$/.test(num) && !v.retouched[num - 1], 'Numéro de retouche en double ou hors de 1 à 8.');
+      v.retouched[num - 1] = validateAction(
+        parts[0] === 'grid' ? { action: 'grid', pattern: parts.slice(1).join(':') } : { action: parts.join(':') },
+        v.kind,
+      );
+    }
+  }
+  function apply(events, v, c, trace) {
+    const x = v.retouched?.[c % 8];
+    if (!x || v.mute) return events;
+    if (x.action === 'rest') return [];
+    if (x.action === 'thin') {
+      const hits = new Set([...new Set(events.map((e) => Math.round(e.b * 96)))].filter((_, i) => !(i % 2)));
+      return events.filter((e) => hits.has(Math.round(e.b * 96)));
+    }
+    if (x.action === 'grid') {
+      return x.pattern
+        .split(' ')
+        .flatMap((note, i) =>
+          note === '~' ? [] : [{ v: note, b: i / 16, d: 1 / 16, ...(trace ? { writtenBeat: i / 16 } : {}) }],
+        );
+    }
+    return events.map((e) => ({ ...e, velocity: (e.velocity ?? 1) * 10 ** (+x.action.split(':')[1] / 20) }));
+  }
+  function patch(code, base, notes) {
+    const ops = new Map();
+    for (const n of notes) {
+      if (!n.applied || !n.fix || !overlaps(n, base + 1, base + 8)) continue;
+      if (!ops.has(n.voice)) ops.set(n.voice, new Map());
+      const row = ops.get(n.voice);
+      for (let i = Math.max(1, n.from - base); i <= Math.min(8, n.to - base); i++) row.set(i, encode(n.fix));
+    }
+    if (!ops.size) return code;
+    return unfold(code)
+      .map(({ text, raw }) => {
+        const name = /^\s*([a-z]+\d*)\s+"/.exec(text)?.[1],
+          row = ops.get(name);
+        if (!row) return raw;
+        const items = new Map();
+        const out = (raw.includes('\n') ? text : raw).replace(/\s+retouch\s+"([^"]+)"/, (all, inside) => {
+          for (const tok of inside.split(/\s+/)) items.set(+tok[0], tok.slice(2));
+          return '';
+        });
+        for (const [n, op] of row) items.set(n, op);
+        const list = [...items]
+          .sort(([a], [b]) => a - b)
+          .map(([n, op]) => n + ':' + op)
+          .join(' ');
+        const at = out.indexOf('//');
+        const head = at < 0 ? out : out.slice(0, at);
+        return head.trimEnd() + ' retouch "' + list + '"' + (at < 0 ? '' : ' ' + out.slice(at));
+      })
+      .join('\n');
+  }
+  function dress(r, part, second, code) {
+    if (!bySeed.size) return code;
+    const rows = get(key(r));
+    if (!rows.some((n) => n.applied)) return code;
+    const base = part * ((r.length ?? 64) / 8) + second * 8;
+    const fixed = patch(
+      code,
+      base,
+      rows.filter((n) => !r.relay || n.fix?.action !== 'grid'),
+    );
+    if (fixed === code) return code;
+    try {
+      compile(fixed);
+      return fixed;
+    } catch {
+      return code;
+    }
+  }
+  // Capture lightweight references when the audio clock reaches a bar. Never read the
+  // unsaved editor or the scheduler's next program. No DOM, compilation or storage here.
+  function capture(side, c, liveBar) {
+    const d = onDeck(side),
+      entry = d.origin || liveLab.openingEntry(side),
+      cy = scores[side],
+      ref = cy || d.review;
+    const r = entry?.recipe || ref?.recipe;
+    const pos = Math.max(0, c - (d.P.offset || 0)),
+      at = pos % 8;
+    let page = 0;
+    if (r) {
+      const age = entry ? Math.max(0, c - entry.start) : Math.max(0, c - ref.start);
+      const phrase = entry
+        ? entry.playBars
+          ? hybrid.phrase(entry, Math.floor(age / 8) * 8)
+          : Math.floor(age / 8)
+        : ref.part + (cy ? Math.floor(age / 8) : 0);
+      page = 8 * (Math.floor(phrase) % ((r.length ?? 64) / 8));
+    }
+    return {
+      r,
+      side,
+      code: d.code,
+      start: pos - at,
+      page,
+      at,
+      global: liveBar ? c + 1 : null,
+      kind: liveBar ? 'live' : 'deck',
+      cross: liveBar ? Math.round(cross * 100) : null,
+      serial: entry?.serial,
+      owner: entry?.start,
+      span: entry?.span,
+      exitSpan: entry?.exitSpan,
+      relay: !!(entry && r && (page < (entry.span ?? 0) || page + 8 > r.length - (entry.exitSpan ?? 0))),
+      band: entry?.serial != null,
+    };
+  }
+  function landed(c) {
+    for (let side = 0; side < 2; side++) {
+      const q = recent[side];
+      if (!c) q.length = 0;
+      q.push(capture(side, c, true));
+      if (q.length > 256) q.shift();
+    }
+  }
+  function materialize(x) {
+    const r = baseRecipe(x.r);
+    return {
+      deck: x.side ? 'B' : 'A',
+      code: x.code,
+      recipe: r,
+      page: r ? x.page : 0,
+      start: x.start,
+      kind: x.kind,
+      title: r ? titleOf(r) : 'Code libre ' + (x.side ? 'B' : 'A'),
+      serial: x.serial ?? null,
+      band: !!x.band,
+      setStart: x.global == null ? null : x.global - x.at,
+      cross: x.cross,
+      owner: x.owner ?? null,
+      span: x.span ?? 0,
+      exitSpan: x.exitSpan ?? 0,
+      relay: !!x.relay,
+    };
+  }
+  function present(i, back = 0) {
+    const last = recent[i].at(-1 - back);
+    const x =
+      last && (playing || back) && (!playing || last.global === curBar + 1 - back)
+        ? last
+        : capture(i, Math.max(0, curBar - back), !!playing);
+    const s = materialize(x);
+    return { s, bar: s.page + x.at + 1 };
+  }
+  function at(s, bar) {
+    const page = Math.floor((bar - 1) / 8) * 8;
+    if (page === s.page) return s;
+    valid(s.recipe && page >= 0 && page < lengthOf(s), 'Mesure hors du titre.');
+    const r = s.recipe,
+      i = s.deck === 'B' ? 1 : 0;
+    const doc = docFor(s);
+    if (doc) return pageSource(doc, page / 8);
+    if (s.kind === 'live') {
+      const old = recent[i].findLast(
+        (x) =>
+          x.page === page &&
+          x.r &&
+          key(x.r) === key(r) &&
+          x.owner === s.owner &&
+          x.serial === (s.serial ?? undefined) &&
+          x.global - x.at === s.setStart + page - s.page,
+      );
+      if (old) return materialize(old);
+    }
+    const code = s.band
+      ? titleScore({ start: 0, serial: s.serial, recipe: r, span: s.span, exitSpan: s.exitSpan }, page, true).code
+      : phraseCode(r, page / 8);
+    return {
+      ...s,
+      kind: 'score',
+      page,
+      code,
+      relay: page < s.span || page + 8 > r.length - s.exitSpan,
+      start: page,
+      setStart: null,
+      cross: null,
+    };
+  }
+  function sourceForComposer() {
+    const r = checkRecipe(recipeFromControls()),
+      page = (+$('partGen').value * r.length) / 8;
+    return materialize({ r, page, start: page, side: editorSide, kind: 'score', code: phraseCode(r, page / 8) });
+  }
+  let db,
+    channel,
+    unavailable = false;
+  let notify = () => {};
+  const ready = (async () => {
+    try {
+      db = await new Promise((yes, no) => {
+        const request = indexedDB.open('tripudium-ecoute-v1', 2);
+        request.onupgradeneeded = () => {
+          for (const name of ['avis', 'titres'])
+            if (!request.result.objectStoreNames.contains(name))
+              request.result.createObjectStore(name, { keyPath: 'id' });
+        };
+        request.onsuccess = () => yes(request.result);
+        request.onerror = () => no(request.error);
+      });
+      const all = await new Promise((yes, no) => {
+        const request = db.transaction('avis').objectStore('avis').getAll();
+        request.onsuccess = () => yes(request.result);
+        request.onerror = () => no(request.error);
+      });
+      for (const n of all) if (!byId.has(n.id)) index(n, false);
+      const docs = await new Promise((yes, no) => {
+        const request = db.transaction('titres').objectStore('titres').getAll();
+        request.onsuccess = () => yes(request.result);
+        request.onerror = () => no(request.error);
+      });
+      for (const d of docs) library.set(d.id, d);
+      if (typeof BroadcastChannel === 'function') {
+        channel = new BroadcastChannel('tripudium-ecoute-v1');
+        channel.onmessage = async ({ data }) => {
+          if (typeof data !== 'string') return;
+          const request = db.transaction('avis').objectStore('avis').get(data);
+          request.onsuccess = () => {
+            const n = request.result || byId.get(data);
+            if (!n) return;
+            index(n, !request.result);
+            notify(data);
+          };
+        };
+      }
+    } catch {
+      unavailable = true;
+    }
+  })();
+  function index(n, remove) {
+    const old = byId.get(n.id);
+    if (old) {
+      const rows = get(old.seedKey).filter((a) => a.id !== n.id);
+      if (rows.length) bySeed.set(old.seedKey, rows);
+      else bySeed.delete(old.seedKey);
+    }
+    if (remove) {
+      byId.delete(n.id);
+      return;
+    }
+    byId.set(n.id, n);
+    bySeed.set(
+      n.seedKey,
+      [...get(n.seedKey), n].sort((a, b) => a.updated - b.updated),
+    );
+  }
+  let lastWrite = Promise.resolve();
+  function store(n, remove = false) {
+    index(n, remove);
+    const row = structuredClone(n);
+    lastWrite = lastWrite
+      .then(async () => {
+        await ready;
+        if (!db) throw Error('Mémoire indisponible');
+        await new Promise((yes, no) => {
+          const t = db.transaction('avis', 'readwrite'),
+            os = t.objectStore('avis');
+          if (remove) os.delete(row.id);
+          else os.put(row);
+          t.oncomplete = () => yes();
+          t.onabort = t.onerror = () => no(t.error);
+        });
+        channel?.postMessage(row.id);
+      })
+      .catch(() => {
+        unavailable = true;
+        notify('error');
+      });
+    return n;
+  }
+  function fresh(s, from, to, voice) {
+    return {
+      id: uid(),
+      revision: rev(),
+      updated: Date.now(),
+      seedKey: stamp(s),
+      source: s,
+      from,
+      to,
+      voice,
+      vote: 'note',
+      tags: [],
+      comment: '',
+      shared: false,
+      fix: null,
+      applied: false,
+    };
+  }
+  function heard(n, first = n.from, last = n.to) {
+    const music = new Map();
+    for (let i = Math.floor((first - 1) / 8); i <= Math.floor((last - 1) / 8); i++) {
+      const s = at(n.source, i * 8 + 1),
+        p = compile(s.code);
+      for (const v of p.v) {
+        if (n.voice !== '*' && v.name !== n.voice) continue;
+        if (!music.has(v.name)) music.set(v.name, { voice: v.name, sound: v.sound ?? null, bars: [] });
+        const { bars } = music.get(v.name);
+        for (let b = Math.max(s.page + 1, first); b <= Math.min(s.page + 8, last); b++) {
+          const pos = s.start + b - s.page - 1;
+          bars.push([
+            b,
+            v.mute
+              ? []
+              : cyc(v, p, pos).map((e) => [
+                  Math.round(e.b * 3840),
+                  e.liveMidi == null ? e.v : 'm' + e.liveMidi,
+                  Math.round(e.d * 3840),
+                ]),
+          ]);
+        }
+      }
+    }
+    return [...music.values()];
+  }
+  function portable(n, full = true) {
+    const s = n.source,
+      r = s.recipe;
+    const row = {
+      id: n.id,
+      revision: n.revision,
+      updated: n.updated,
+      seedKey: n.seedKey,
+      deck: s.deck,
+      title: s.title,
+      style: r?.style ?? null,
+      seed: r?.seed ?? null,
+      section: section(s, n.from),
+      movement: groupOf(s, n.from) + 1,
+      throughMovement: groupOf(s, n.to) + 1,
+      from: n.from,
+      to: n.to,
+      voice: n.voice,
+      vote: n.vote,
+      tags: n.tags,
+      comment: n.comment,
+      fix: n.fix,
+      applied: n.applied,
+      setBar: s.setStart != null ? n.from - s.page - 1 + s.setStart : null,
+      phraseStart: s.page + 1,
+    };
+    if (full) {
+      row.source = s;
+      row.events = heard(n);
+    }
+    return row;
+  }
+  function bundle(rows) {
+    return {
+      type: 'tripudium.feedback',
+      version: 1,
+      units: {
+        bars: '1-based inclusive, relative to title',
+        voice: '* = all',
+        events: '[bar, [[tick, degree or drum or m+MIDI, duration]]], 3840 ticks/bar',
+      },
+      reply: {
+        type: 'tripudium.proposals',
+        version: 1,
+        proposals: [{ id: '...', revision: '...', seedKey: '...', fix: { action: 'thin' } }],
+      },
+      actions: ['db:-3', 'db:-6', 'db:2', 'thin', 'rest', 'grid (pattern: 16 space-separated steps)'],
+      notes: rows.map((n) => portable(n)),
+    };
+  }
+  function blocked(n) {
+    return get(n.seedKey).find(
+      (x) => x.id !== n.id && (x.applied || x.vote === 'keep') && fits(x, n.from, n.to, n.voice),
+    );
+  }
+  function checkedFix(n, input) {
+    valid(
+      n.source.recipe && n.voice !== '*' && n.vote === 'change',
+      'Choisis une ligne à revoir sur un titre avec seed.',
+    );
+    const v = compile(n.source.code).v.find((v) => v.name === n.voice);
+    valid(v && !v.takes, 'Voix absente ou prise Live prioritaire.');
+    const result = validateAction(input, v.kind);
+    valid(!n.source.relay || result.action !== 'grid', 'Les transitions conservent leur motif de relais.');
+    valid(!blocked(n), 'Un avis à garder ou une retouche couvre déjà ce passage.');
+    valid(
+      (n.to <= n.source.page + 8 && n.from > n.source.page) || result.action !== 'grid',
+      'Réécris le motif dans une seule phrase de huit mesures.',
+    );
+    return result;
+  }
+  function issue(n, fix) {
+    const x = { ...n, fix: checkedFix(n, fix), applied: true };
+    const code = patch(n.source.code, n.source.page, [x]);
+    const check = compile(code).v.find((v) => v.name === n.voice);
+    valid(check?.retouched?.[n.from - n.source.page - 1], 'Impossible de cibler cette ligne.');
+    return code;
+  }
+  // The connected model receives only explicitly shared, scoped feedback. Never
+  // attach source text or personal samples to its plan, even when the sound is local.
+  const safeRemark = (t) => (/sk-ant-|Bearer\s+\S{8}|sk-[a-z\d-]{18}/i.test(t) ? '' : clean(t));
+  function hint(entry, bar) {
+    const r = entry?.recipe;
+    if (!r || !bySeed.size) return '';
+    const at = entry.playBars ? hybrid.phrase(entry, bar - entry.start) * 8 : bar - entry.start;
+    return get(key(r))
+      .filter((n) => n.shared && overlaps(n, at + 1, at + 8))
+      .reverse()
+      .slice(0, 3)
+      .map((n) =>
+        [verdicts[n.vote], n.voice, barName(n.from, n.to), n.tags.join('/'), safeRemark(n.comment)]
+          .filter(Boolean)
+          .join(' '),
+      )
+      .join(' · ')
+      .slice(0, 220);
+  }
+  const references = new WeakMap();
+  function cost(entry, bar, data) {
+    if (!bySeed.size) return 0;
+    const base = entry.playBars ? hybrid.phrase(entry, bar - entry.start) * 8 : bar - entry.start;
+    const notes = get(key(entry.recipe)).filter(
+      (n) => n.shared && !n.applied && n.vote !== 'note' && overlaps(n, base + 1, base + 8) && n.source.page === base,
+    );
+    let sum = 0;
+    for (const n of notes.slice(-6)) {
+      let ref = references.get(n);
+      if (!ref) {
+        try {
+          ref = compile(n.source.code);
+          references.set(n, ref);
+        } catch {
+          continue;
+        }
+      }
+      const voices = ref.v.filter((v) => n.voice === '*' || n.voice === v.name);
+      let same = 0,
+        total = 0;
+      const print = (p, v, t) =>
+        [
+          v.sound,
+          v.mute,
+          ...cyc(v, p, t).map((e) =>
+            [Math.round(e.b * 96), e.liveMidi ?? e.v, Math.round(e.d * 96), e.velocity ?? 1].join('/'),
+          ),
+        ].join('|');
+      for (const a of voices) {
+        const v = data.P.v.find((v) => v.name === a.name);
+        for (let i = Math.max(0, n.from - base - 1); i < Math.min(8, n.to - base); i++) {
+          total++;
+          if (v && print(ref, a, n.source.start + i) === print(data.P, v, base + i)) same++;
+        }
+      }
+      if (total) sum += ((n.vote === 'keep' ? -2.1 : 1.3) * same) / total;
+    }
+    return sum;
+  }
+  function api(r, i, allow) {
+    const deck = i ? 'B' : 'A',
+      keys = [...byId.values()].filter((n) => n.shared && n.source.deck === deck);
+    if (r.op === 'feedback.read') {
+      const rows = keys
+        .filter((n) => (!r.id || r.id === n.id) && (!r.seedKey || r.seedKey === n.seedKey))
+        .sort((a, b) => b.updated - a.updated);
+      return {
+        deck,
+        count: rows.length,
+        notes: rows.slice(0, 48).map((n) => {
+          const first = r.id && Number.isSafeInteger(r.from) ? clamp(r.from, n.from, n.to) : n.from;
+          const last = Math.min(n.to, first + (r.id ? 31 : 7));
+          return {
+            ...portable(n, false),
+            comment: safeRemark(n.comment),
+            eventsFrom: first,
+            eventsTo: last,
+            events: heard(n, first, last).map(({ voice, bars }) => ({ voice, bars })),
+          };
+        }),
+      };
+    }
+    valid(allow, 'Active Proposer ou Diriger pour cette platine.');
+    const n = keys.find((x) => x.id === r.id);
+    valid(
+      n && n.revision === r.revision && n.seedKey === r.seedKey && !n.applied,
+      'Avis périmé, privé ou déjà traité.',
+    );
+    const fix = checkedFix(n, r.fix);
+    issue(n, fix);
+    const saved = store({ ...n, fix, updated: Date.now(), revision: rev() });
+    notify(n.id);
+    return { id: n.id, revision: saved.revision, seedKey: n.seedKey, status: 'preview', fix };
+  }
+
+  const el = (id) => $('fb' + id);
+  const node = (tag, txt, cls) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (txt != null) n.textContent = txt;
+    return n;
+  };
+  const button = (label, help, action, cls) => {
+    const b = node('button', label, cls);
+    b.type = 'button';
+    b.title = help;
+    b.setAttribute('aria-label', help);
+    b.onclick = action;
+    return b;
+  };
+  let note,
+    view,
+    home,
+    program,
+    desk,
+    removed,
+    player,
+    solo = false,
+    repeat = false,
+    trial = false,
+    drag,
+    paintedBar;
+  let headers = [],
+    allCells = [],
+    dots = [];
+  const status = (msg, err = false) => {
+    el('Status').textContent = unavailable ? 'Stockage indisponible · exporte les avis avant de fermer.' : msg;
+    el('Status').classList.toggle('fbError', err || unavailable);
+  };
+  const guard =
+    (fn) =>
+    (...args) => {
+      try {
+        const out = fn(...args);
+        out?.catch?.((e) => status(e.message, true));
+        return out;
+      } catch (e) {
+        status(e.message, true);
+      }
+    };
+  const side = () => (view.deck === 'B' ? 1 : 0);
+  const selected = () => byId.has(note.id);
+  const allHere = () => get(stamp(view));
+  const tone = (v) => FAMILY_COLOR[FAMILY(v.kind)] || '#81d1ff';
+  function drawSections() {
+    const a = view.recipe ? 8 : 1,
+      size = lengthOf(view) / a;
+    dots = [];
+    el('Sections').replaceChildren(
+      ...range(0, a).map((j) => {
+        const start = j * size + 1,
+          label = section(view, start);
+        const b = button(
+          null,
+          label + ' · ' + barName(start, start + size - 1),
+          guard(() => rangePick(note.voice, start, start + size - 1)),
+        );
+        b.append(node('b', label), node('span', start + ' – ' + (start + size - 1)));
+        b.setAttribute('aria-current', String(groupOf(view, view.page + 1) === j));
+        const bar = node('em');
+        dots.push({ bar, start, size });
+        b.append(bar);
+        return b;
+      }),
+    );
+    el('Sections').hidden = !view.recipe;
+    el('Part').hidden = !view.recipe;
+  }
+  function chart(v, events) {
+    const ns = 'http://www.w3.org/2000/svg',
+      pic = document.createElementNS(ns, 'svg');
+    pic.setAttribute('viewBox', '0 0 100 36');
+    pic.setAttribute('preserveAspectRatio', 'none');
+    pic.setAttribute('aria-hidden', 'true');
+    const drum = DR.includes(v.kind);
+    for (const e of events) {
+      const mark = document.createElementNS(ns, 'rect'),
+        x = Math.max(0, e.b * 100);
+      const level = Math.min(1.25, (e.velocity ?? 1) * (e.v === 'o' ? 0.36 : 1));
+      const h = drum ? Math.max(3, level * 20) : 4.5;
+      mark.setAttribute('x', x);
+      mark.setAttribute('y', drum ? 32 - h : Math.max(1, Math.min(30, 18 - (e.pitch - v.mid) * 1.75)));
+      mark.setAttribute('height', h);
+      mark.setAttribute('width', Math.max(1.4, Math.min(100 - x, drum ? 3.6 : e.d * 96)));
+      mark.setAttribute('opacity', Math.max(0.25, Math.min(1, level)));
+      mark.setAttribute('rx', 1);
+      pic.append(mark);
+    }
+    return pic;
+  }
+  function pitches(v, at) {
+    if (v.mute) return [];
+    const events = cyc(v, program, at);
+    return events.map((e) => ({
+      ...e,
+      pitch: DR.includes(v.kind) ? 0 : (e.liveMidi ?? midi(e.v, program, v, Math.round(v.p.oct?.(at + e.b) ?? 0))),
+    }));
+  }
+  function drawGrid() {
+    leaveCode();
+    program = compile(trial && note.fix ? issue(note, note.fix) : view.code);
+    const r = view.recipe,
+      grid = el('Grid'),
+      bar = view.page + 1;
+    el('Title').textContent = view.title;
+    el('Meta').textContent =
+      (r ? styles[r.style].label + ' · seed ' + r.seed : 'Code libre') + ' · ' + program.bpm + ' BPM · ' + view.deck;
+    el('Source').textContent =
+      { live: 'Joué', score: 'Partition', deck: 'Platine', edit: 'Modifié' }[view.kind] +
+      (view.setStart != null ? ' · set ' + view.setStart + '–' + (view.setStart + 7) : '');
+    el('Phrase').textContent = barName(bar, bar + 7);
+    el('Prev').disabled = bar === 1;
+    el('Next').disabled = bar + 7 >= lengthOf(view);
+    el('Back').disabled = bar === 1 && note.from <= 1 && !(view.setStart > 1);
+    pressed('fbA', !side());
+    pressed('fbB', side());
+    drawSections();
+    grid.replaceChildren();
+    allCells = [];
+    headers = [];
+    paintedBar = null;
+    const assign = (b, k, n) => {
+      b.dataset.row = k;
+      b.dataset.bar = n;
+      b.onclick = (e) => {
+        if (e.detail === 0) pick(k, n || bar, n || bar + 7);
+      };
+      b.onkeydown = (e) => {
+        if (!['ArrowLeft', 'ArrowRight', 'ArrowDown', 'ArrowUp'].includes(e.key)) return;
+        e.preventDefault();
+        const dx = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        const dy = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
+        if (e.shiftKey && dx && n) {
+          const end = clamp(n + dx, bar, bar + 7);
+          pick(k, Math.min(note.from, end), Math.max(note.to, end), false);
+        }
+        const i = allCells.indexOf(b);
+        if ((dx && (i % 9) + dx >= 0 && (i % 9) + dx <= 8) || dy) allCells[i + dy * 9 + dx]?.focus();
+      };
+      allCells.push(b);
+      grid.append(b);
+      return b;
+    };
+    assign(button('8 mesures', 'Toutes les lignes sur huit mesures', null, 'fbLabel fbCol'), '*', 0);
+    for (let i = bar; i < bar + 8; i++)
+      headers.push(assign(button(String(i), 'Mesure ' + i + ' · toutes les lignes', null, 'fbCol'), '*', i));
+    const select = el('Voice');
+    select.replaceChildren(new Option('Ensemble', '*'));
+    for (const v of program.v) {
+      select.add(new Option(v.name, v.name));
+      const name = studioTones.label(v) || v.name;
+      const label = button(v.name, 'Ligne ' + v.name + ' · huit mesures', null, 'fbLabel');
+      label.append(node('small', name));
+      label.style.setProperty('--tone', tone(v));
+      assign(label, v.name, 0);
+      const series = range(view.start, 8).map((pos) => pitches(v, pos));
+      const pitchesHere = series.flat().map((e) => e.pitch);
+      const mid = pitchesHere.length ? (Math.min(...pitchesHere) + Math.max(...pitchesHere)) / 2 : 0;
+      for (const [i, events] of series.entries()) {
+        const n = bar + i,
+          b = button('', v.name + ' · mesure ' + n, null, 'fbCell');
+        b.title =
+          v.name + ' · ' + name + ' · m. ' + n + ' · ' + (events.length ? events.length + ' attaques' : 'silence');
+        b.style.setProperty('--tone', tone(v));
+        if (events.length) b.append(chart({ kind: v.kind, mid }, events));
+        else b.dataset.empty = '1';
+        assign(b, v.name, n);
+      }
+    }
+    const ph = node('div');
+    ph.id = 'fbPlayhead';
+    ph.hidden = true;
+    grid.append(ph);
+    drawMarks();
+    refreshSongs();
+    setView();
+  }
+  function drawMarks() {
+    const rows = allHere();
+    for (const { bar, start, size } of dots) {
+      bar.replaceChildren();
+      for (const n of rows.filter((x) => overlaps(x, start, start + size - 1))) {
+        const tick = node('i');
+        tick.dataset.mark = n.vote;
+        tick.style.background = '#7bcfff';
+        tick.style.left = (100 * Math.max(0, n.from - start)) / size + '%';
+        tick.style.width = (100 * (Math.min(n.to + 1, start + size) - Math.max(n.from, start))) / size + '%';
+        bar.append(tick);
+      }
+    }
+    for (const b of allCells) {
+      const k = b.dataset.row,
+        t = +b.dataset.bar;
+      const yes =
+        (note.voice === k || (note.voice === '*' && t)) && (t ? note.from <= t && t <= note.to : k === note.voice);
+      b.setAttribute('aria-pressed', String(!!yes));
+      if (!t) continue;
+      const matches = rows.filter((n) => fits(n, t, t, k));
+      const has = (vote) => matches.some((n) => n.vote === vote);
+      if (matches.length)
+        b.dataset.mark =
+          has('keep') && has('change') ? 'both' : has('change') ? 'change' : has('keep') ? 'keep' : 'note';
+      else delete b.dataset.mark;
+    }
+    el('Count').textContent = byId.size;
+    el('Target').textContent = (note.voice === '*' ? 'Ensemble' : note.voice) + ' · ' + barName(note.from, note.to);
+    el('Back').disabled = note.from === 1 && !(view.setStart > 1 || (playing && curBar > 0));
+    if (!el('Shelf').hidden) drawList();
+    paintMap();
+  }
+  function drawList() {
+    const q = el('Search').value.trim().toLowerCase(),
+      f = el('Filter').value;
+    const rows = [...byId.values()]
+      .reverse()
+      .sort((a, b) => b.updated - a.updated)
+      .filter(
+        (n) =>
+          (f === 'all' ||
+            (f === 'here' && n.seedKey === stamp(view)) ||
+            (f === 'applied' && n.applied) ||
+            (f === 'proposal' && n.fix && !n.applied) ||
+            f === n.vote) &&
+          [n.source.title, n.seedKey, n.voice, n.comment, section(n.source, n.from), ...n.tags]
+            .join(' ')
+            .toLowerCase()
+            .includes(q),
+      );
+    const list = el('List');
+    list.replaceChildren(
+      ...rows.map((n) => {
+        const a = n.source.title + ' · ' + (n.source.recipe?.seed ?? n.source.deck),
+          b = (n.voice === '*' ? 'Ensemble' : n.voice) + ' · ' + barName(n.from, n.to);
+        const label =
+          (n.applied ? 'Retouche active' : n.fix ? 'Proposition' : verdicts[n.vote]) +
+          ' · ' +
+          (n.comment || n.tags.join(', ') || section(n.source, n.from));
+        const item = button(null, a + ' · ' + b + ' · ' + label, () => {
+          selectNote(n);
+          toggleShelf(false);
+        });
+        item.dataset.vote = n.vote;
+        item.setAttribute('aria-current', String(n.id === note.id));
+        item.append(node('b', a), node('span', b), node('span', label));
+        return item;
+      }),
+    );
+    if (!rows.length)
+      list.append(
+        node(
+          'small',
+          q || f !== 'all' ? 'Aucun résultat.' : 'Aucun avis. Clique sur une case puis sur Garder ou Revoir.',
+        ),
+      );
+    el('Export').disabled = !byId.size;
+  }
+  function toggleShelf(open) {
+    el('Shelf').hidden = !open;
+    el('History').setAttribute('aria-expanded', String(open));
+    if (open) {
+      files(false);
+      drawList();
+    }
+  }
+  function controls() {
+    for (const [k, v] of Object.entries(verdicts)) pressed('fb' + k[0].toUpperCase() + k.slice(1), k === note.vote);
+    for (const b of el('Tags').children) b.setAttribute('aria-pressed', String(note.tags.includes(b.textContent)));
+    const busy = !!note.applied;
+    const perLine = note.voice !== '*',
+      v = program.v.find((v) => v.name === note.voice);
+    const eligible = note.vote === 'change' && perLine && view.recipe && v && !v.takes;
+    const conflict = eligible && blocked(note);
+    for (const k of ['From', 'To', 'Voice', 'Change', 'Keep', 'Note']) el(k).disabled = busy;
+    el('Delete').disabled = !selected() || busy;
+    el('Undo').hidden = !removed;
+    el('Copy').disabled = !selected();
+    el('Share').disabled = !view.recipe;
+    el('Privacy').textContent = note.shared
+      ? 'L’agent peut lire cet avis. Un extrait peut aller au modèle choisi, y compris en ligne.'
+      : 'Privé sur ce navigateur. Les avis sont enregistrés automatiquement.';
+    el('Solo').disabled = !perLine;
+    if (!perLine) solo = false;
+    pressed('fbSolo', solo);
+    pressed('fbLoop', repeat);
+    el('FixPanel').hidden = !eligible;
+    el('Action').hidden = busy;
+    el('Revert').hidden = !busy;
+    el('Try').hidden = busy;
+    el('Apply').hidden = busy;
+    el('PatternBox').hidden = busy || el('Action').value !== 'grid';
+    el('State').textContent = busy ? 'Active' : note.fix ? 'Proposition' : '';
+    el('Rules').textContent = !view.recipe
+      ? 'Code libre · avis et partition exportables. Une retouche durable demande une seed.'
+      : busy
+        ? 'Les prochaines générations reprendront cette retouche. Annuler rétablit la règle d’origine.'
+        : !perLine
+          ? 'Sélectionne une ligne pour retoucher un instrument.'
+          : note.vote !== 'change'
+            ? 'Marque « Revoir » pour modifier uniquement ce passage.'
+            : v?.takes
+              ? 'La prise MIDI de Live garde la priorité.'
+              : conflict
+                ? 'Un passage à garder ou déjà retouché couvre cette sélection.'
+                : 'Sur cette seed, tonalité, mode et durée. Le mix en cours reste intact.';
+    el('Try').disabled = !!conflict || !el('Action').value;
+    el('Apply').disabled = !!conflict || !note.fix || !sameForm() || !trial;
+    el('Version').hidden = !note.fix;
+    el('Version').textContent = trial ? 'Retouche' : 'Original';
+    pressed('fbVersion', trial);
+    playerStatus();
+  }
+  function drawForm() {
+    el('Voice').value = note.voice;
+    el('From').max = el('To').max = lengthOf(view);
+    el('From').value = note.from;
+    el('To').value = note.to;
+    el('Text').value = note.comment;
+    el('Share').checked = note.shared;
+    el('Action').value = note.fix?.action || '';
+    el('Pattern').value = note.fix?.pattern || '';
+    configurePattern(false);
+    controls();
+  }
+  function selectNote(n) {
+    stop();
+    note = n;
+    view = n.source;
+    home = view;
+    trial = false;
+    drawGrid();
+    drawForm();
+    status(section(view, n.from) + ' · avis enregistré sur ce navigateur');
+  }
+  function pick(voice, a, b, existing = true) {
+    stop();
+    const found =
+      existing &&
+      (allHere().findLast((n) => n.voice === voice && n.from === a && n.to === b) ||
+        (a === b && allHere().findLast((n) => n.voice === voice && overlaps(n, a, a))));
+    if (found) {
+      selectNote(found);
+      return;
+    }
+    const redraw = trial;
+    trial = false;
+    note = fresh(view, a, b, voice);
+    if (redraw) drawGrid();
+    else drawMarks();
+    drawForm();
+    status('Sélection fixe · ' + section(view, a) + ' · ' + barName(a, b));
+  }
+  function jump(s, b, voice = '*', origin = s) {
+    stop();
+    home = origin;
+    view = s;
+    trial = false;
+    note = fresh(s, b, b, voice);
+    drawGrid();
+    if (!program.v.some((v) => v.name === voice)) note.voice = '*';
+    drawForm();
+    drawMarks();
+    status('Sélection fixe · ' + section(view, b) + ' · ' + barName(b, b));
+  }
+  function move(bar) {
+    if (bar < 1 || bar > lengthOf(home)) return;
+    const orig = home;
+    jump(at(orig, bar), bar, note.voice, orig);
+  }
+  function now(side, back = 0, voice = '*') {
+    const p = present(side, back);
+    jump(p.s, p.bar, voice);
+    el('Grid').closest('.fbScroller').scrollTop = 0;
+  }
+  function update(patch = {}) {
+    const old = byId.get(note.id);
+    if (old && old.revision !== note.revision) {
+      status('Cet avis a changé. Rouvre-le dans Mes avis.', true);
+      return false;
+    }
+    note = { ...note, ...patch, updated: Date.now(), revision: rev() };
+    store(note);
+    drawMarks();
+    controls();
+    status(
+      note.shared
+        ? 'Avis partagé avec l’agent · ' + barName(note.from, note.to)
+        : 'Avis enregistré · ' + barName(note.from, note.to),
+    );
+    return true;
+  }
+  function vote(v) {
+    if (note.applied) return;
+    if (v !== 'change') resetFix();
+    update({ vote: v, ...(v !== 'change' ? { fix: null } : {}) });
+  }
+  function retarget() {
+    if (note.applied) return;
+    const a = clamp(Math.round(+el('From').value || 1), 1, lengthOf(view)),
+      b = clamp(Math.round(+el('To').value || a), a, lengthOf(view));
+    const k = el('Voice').value;
+    const s = a <= view.page || a > view.page + 8 ? at(home, a) : view;
+    valid(k === '*' || compile(s.code).v.some((v) => v.name === k), 'Cette ligne est absente de la nouvelle phrase.');
+    stop();
+    resetFix();
+    if (selected()) {
+      if (!update({ from: a, to: b, voice: k, source: s, fix: null })) return;
+    } else note = fresh(s, a, b, k);
+    view = s;
+    drawGrid();
+    drawForm();
+  }
+
+  // Frozen arrangements hold the score of each phrase, never a recording or a link to a device.
+  const library = new Map(),
+    drafts = new Map();
+  let overview = false,
+    through = false,
+    atlas,
+    job = 0,
+    editing = null,
+    staged = [],
+    confirmRemoval = false;
+  const docFor = (s) => library.get(s?.project);
+  const active = () => docFor(view);
+  const dateOf = (n) =>
+    new Date(n).toLocaleString('fr', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+  const phraseKey = (s) => s.project + '@' + s.page;
+  function pageSource(doc, i) {
+    const s = doc.pages[i];
+    const code = patch(
+      s.code,
+      s.page,
+      get(stamp(s)).filter((n) => !s.relay || n.fix?.action !== 'grid'),
+    );
+    return { ...s, code, project: doc.id };
+  }
+  function freeze(s) {
+    const doc = docFor(s);
+    if (doc) return doc;
+    const id = uid();
+    const pages = range(0, lengthOf(s) / 8).map((i) => {
+      const p = at(s, i * 8 + 1);
+      return { ...p, project: id };
+    });
+    return { id, updated: Date.now(), pages };
+  }
+  function refreshSongs() {
+    const list = el('Songs');
+    list.replaceChildren(new Option('Mes morceaux', ''));
+    const group = (label) => {
+      const g = node('optgroup');
+      g.label = label;
+      list.append(g);
+      return g;
+    };
+    const saved = group('Atelier · sur ce navigateur');
+    for (const doc of [...library.values()].sort((a, b) => b.updated - a.updated)) {
+      const s = doc.pages[0];
+      saved.append(new Option(s.title + ' · ' + (s.recipe?.seed ?? s.deck) + ' · ' + dateOf(doc.updated), doc.id));
+    }
+    staged = [];
+    const add = (label, entries) => {
+      if (!entries?.length) return;
+      const g = group(label);
+      for (const e of entries) {
+        if (!e.recipe || e.disc || !baseRecipe(e.recipe)) continue;
+        g.append(
+          new Option(
+            (e.index != null ? e.index + 1 : staged.length + 1) + '. ' + titleOf(e.recipe) + ' · ' + e.recipe.seed,
+            '#' + staged.push(e),
+          ),
+        );
+      }
+    };
+    add('Set en cours', showRun?.entries || liveLab.openingSongs());
+    if (showList?.tracks) add('Plan du set', setTimeline(showList, 0, 0));
+    list.value = active()?.id || '';
+    el('Save').textContent = active() ? 'Dupliquer' : 'Figer le titre';
+    el('Forget').hidden = !active();
+    el('Midi').disabled = !view.recipe || !!view.recipe?.motifLive;
+    el('Offline').hidden = location.protocol === 'file:';
+    confirmRemoval = false;
+    el('Forget').textContent = 'Retirer le titre';
+  }
+  function chooseSong() {
+    const value = el('Songs').value;
+    if (!value) return;
+    const doc = library.get(value);
+    let s;
+    if (doc) s = pageSource(doc, 0);
+    else {
+      const e = staged[+value.slice(1) - 1];
+      valid(e, 'Titre indisponible.');
+      s = materialize({
+        side: e.side,
+        r: e.recipe,
+        code: titleScore(e, e.start, true).code,
+        page: 0,
+        start: 0,
+        kind: 'score',
+        serial: e.serial,
+        band: e.serial != null,
+        span: e.span,
+        exitSpan: e.exitSpan,
+        relay: !!e.span,
+      });
+    }
+    overview = true;
+    through = false;
+    toggleShelf(false);
+    files(false);
+    jump(s, 1);
+  }
+  async function writeDoc(doc, remove = false) {
+    await ready;
+    if (remove) library.delete(doc.id);
+    else library.set(doc.id, doc);
+    try {
+      await new Promise((yes, no) => {
+        const tx = db.transaction('titres', 'readwrite'),
+          os = tx.objectStore('titres');
+        if (remove) os.delete(doc.id);
+        else os.put(doc);
+        tx.oncomplete = () => yes();
+        tx.onerror = tx.onabort = () => no(tx.error);
+      });
+    } catch {
+      unavailable = true;
+      status('');
+    }
+  }
+  async function saveTitle() {
+    const origin = home,
+      prev = docFor(origin);
+    const doc = structuredClone(freeze(origin));
+    if (prev) {
+      doc.id = uid();
+      doc.updated = Date.now();
+      for (const s of doc.pages) s.project = doc.id;
+    }
+    await writeDoc(doc);
+    if (home !== origin) return;
+    const original = note,
+      { from, to, voice } = note;
+    const s = pageSource(doc, view.page / 8);
+    jump(s, from, voice);
+    if (byId.has(original.id)) {
+      note = original;
+      if (!prev) update({ source: { ...original.source, project: doc.id } });
+      drawMarks();
+      drawForm();
+    } else pick(voice, from, to, false);
+    status(
+      'Titre conservé dans Mes morceaux · ' +
+        lengthOf(s) +
+        ' mesures. Le code est modifiable par groupes de huit mesures.',
+    );
+  }
+  function files(yes) {
+    el('Files').hidden = !yes;
+    el('Project').setAttribute('aria-expanded', String(yes));
+    if (yes) {
+      toggleShelf(false);
+      refreshSongs();
+    }
+  }
+  function exportTitle() {
+    const doc = freeze(home);
+    const data = {
+      ...bundle(get(stamp(view))),
+      type: 'tripudium.arrangement',
+      pages: doc.pages.map(({ code, previous, project, ...s }) => ({ ...s, code })),
+      source: 'Code par phrase. Les retouches validées sont aussi inscrites dans la partition exportée.',
+    };
+    for (const s of data.pages)
+      s.code = patch(
+        s.code,
+        s.page,
+        get(stamp(view)).filter((n) => !s.relay || n.fix?.action !== 'grid'),
+      );
+    download(
+      new Blob([JSON.stringify(data)], { type: 'application/json' }),
+      'Tripudium-' + (view.recipe?.style ?? 'libre') + '-' + (view.recipe?.seed ?? view.deck) + '.tripudium.json',
+    );
+    status('Fichier privé · toutes les phrases et tous les avis de cette seed sont inclus.');
+  }
+  async function importTitle(data) {
+    valid(
+      data.version === 1 &&
+        Array.isArray(data.pages) &&
+        [1, 8, 16, 32].includes(data.pages.length) &&
+        Array.isArray(data.notes) &&
+        data.notes.length <= 2000,
+      'Fichier de morceau invalide.',
+    );
+    const id = uid();
+    const pages = data.pages.map((x, i) => {
+      valid(x && typeof x.code === 'string' && x.page === i * 8, 'Phrase hors séquence.');
+      const n = imported({
+        id: uid(),
+        source: x,
+        seedKey: stamp(x),
+        voice: '*',
+        vote: 'note',
+        tags: [],
+        comment: '',
+        from: i * 8 + 1,
+        to: i * 8 + 8,
+      });
+      const s = n.source;
+      valid(
+        lengthOf(s) === data.pages.length * 8 && stamp(s) === stamp(data.pages[0]),
+        'Deux titres dans le même fichier.',
+      );
+      return { ...s, project: id };
+    });
+    const extra = data.notes
+      .filter((r) => !byId.has(r.id))
+      .map((r) => {
+        const n = imported(r);
+        valid(n.seedKey === stamp(pages[0]), 'Avis étranger au titre.');
+        n.source.project = id;
+        return n;
+      });
+    const doc = { id, updated: Date.now(), pages };
+    await writeDoc(doc);
+    for (const n of extra) store(n);
+    toggleShelf(false);
+    files(false);
+    overview = true;
+    through = false;
+    jump(pageSource(doc, 0), 1);
+    status('Morceau ouvert · ' + extra.length + ' avis privés importés. La partition du fichier reste dans l’atelier.');
+  }
+  async function offline() {
+    const r = await fetch(new URL('./index.html', location.href), { cache: 'no-store', credentials: 'omit' });
+    valid(r.ok && new URL(r.url).origin === location.origin, 'Téléchargement indisponible.');
+    const src = await r.text();
+    valid(src.includes('id="feedbackDesk"') && src.includes('<head>'), 'Atelier hors ligne indisponible.');
+    const html = src.replace('<head>', '<head><meta name="tripudium-atelier" content="1">');
+    download(new Blob([html], { type: 'text/html' }), 'Tripudium-Atelier.html');
+    status('Application téléchargée. Exporte aussi le morceau, puis ouvre-le depuis le fichier HTML.');
+  }
+  function toMidi() {
+    const doc = freeze(home),
+      pages = doc.pages.map((s, i) => pageSource(doc, i)),
+      programs = pages.map((s) => compile(s.code));
+    valid(
+      view.recipe && !view.recipe.motifLive && programs.every((p) => p.v.length <= 8 && !p.v.some((v) => v.takes)),
+      'MIDI disponible pour huit voix internes au maximum, hors prises Live.',
+    );
+    download(
+      midiSong({ programs, recipe: view.recipe, length: lengthOf(view), starts: pages.map((s) => s.start) }),
+      'Tripudium-' + view.recipe.seed + '.mid',
+    );
+  }
+  function leaveCode() {
+    if (!editing) return;
+    const raw = el('Code').value;
+    if (raw !== editing.code) drafts.set(phraseKey(editing), raw);
+    else drafts.delete(phraseKey(editing));
+    editing = null;
+    el('EditPane').hidden = true;
+  }
+  async function openCode() {
+    valid(!playing && !starting, 'Arrête le mix pour modifier le code dans l’atelier.');
+    if (editing) {
+      leaveCode();
+      setView();
+      return;
+    }
+    if (!active()) await saveTitle();
+    valid(active(), 'Rouvre le morceau dans Mes morceaux.');
+    stop();
+    if (trial) {
+      trial = false;
+      drawGrid();
+      controls();
+    }
+    editing = active().pages[view.page / 8];
+    const dbKey = phraseKey(editing);
+    el('Code').value = drafts.get(dbKey) ?? editing.code;
+    el('EditLabel').textContent = barName(editing.page + 1, editing.page + 8);
+    el('Restore').disabled = editing.previous == null;
+    el('EditStatus').classList.remove('fbError');
+    el('EditStatus').textContent =
+      'Code du titre figé · les retouches de seed s’ajoutent ensuite. Les brouillons non enregistrés restent dans cet onglet.';
+    setView();
+    el('Code').focus();
+    el('Code').setSelectionRange(0, 0);
+    el('Code').scrollTop = 0;
+  }
+  async function commitCode(restore) {
+    if (!editing) return;
+    const page = editing,
+      doc = active(),
+      code = restore ? page.previous : el('Code').value.trim();
+    try {
+      valid(
+        doc && !playing && !starting && code?.length && code.length <= 48000,
+        'Code vide, trop long ou mix en cours.',
+      );
+      const p = compile(code);
+      valid(p.v.length && p.bpm === compile(page.code).bpm, 'Garde le tempo de la phrase et au moins une voix.');
+      compile(patch(code, page.page, get(stamp(page))));
+      const changed = { ...page, code, previous: page.code, kind: 'edit' };
+      const freshDoc = { ...doc, pages: doc.pages.map((s) => (s === page ? changed : s)), updated: Date.now() };
+      await writeDoc(freshDoc);
+      drafts.delete(phraseKey(page));
+      if (editing !== page) return;
+      editing = null;
+      const bar = note.from;
+      jump(pageSource(freshDoc, page.page / 8), bar, note.voice);
+      status(
+        restore
+          ? 'Version précédente rétablie dans l’atelier.'
+          : 'Phrase enregistrée dans le titre figé. Écoute-la avant de l’exporter.',
+      );
+    } catch (e) {
+      el('EditStatus').textContent = (e.line != null ? 'Ligne ' + (e.line + 1) + ' · ' : '') + e.message;
+      el('EditStatus').classList.add('fbError');
+    }
+  }
+
+  // One canvas per voice. Fill the map in short slices, away from the live scheduler.
+  function setView() {
+    el('Atlas').hidden = !overview || !!editing;
+    el('Grid').parentElement.hidden = overview || !!editing;
+    el('EditPane').hidden = !editing;
+    pressed('fbEdit', !!editing);
+    pressed('fbOverview', overview && !editing);
+    pressed('fbDetail', !overview && !editing);
+    pressed('fbContinue', through);
+    el('Edit').disabled = !!(playing || starting);
+    el('Read').textContent = overview
+      ? 'Glisse pour cibler des mesures · double-clic pour agrandir.'
+      : 'Clique ou glisse sur une ligne. Les numéros sélectionnent toutes les voix.';
+    el('Sections').parentElement.classList.toggle('fbAligned', overview && !editing);
+    if (overview && !editing) mapTitle();
+    else {
+      job++;
+      atlas = null;
+    }
+  }
+  function mapTitle() {
+    const root = el('Map'),
+      count = lengthOf(home);
+    if (atlas && atlas.home === home && atlas.trial === trial && (!trial || atlas.program === program)) {
+      paintMap();
+      return;
+    }
+    const id = ++job;
+    const map = (atlas = { home, program, trial, count, strips: new Map(), source: [], root });
+    root.replaceChildren();
+    function row(k, v) {
+      if (map.strips.has(k)) return;
+      const line = node('div', null, 'fbStrip'),
+        canvas = node('canvas');
+      const b = button(
+        v ? k : 'Mesures',
+        (v ? k : 'Ensemble') + ' · titre entier',
+        guard(() => rangePick(k, 1, count)),
+      );
+      if (v) {
+        b.style.setProperty('--tone', tone(v));
+        b.append(node('small', studioTones.label(v)));
+      }
+      canvas.dataset.voice = k;
+      canvas.setAttribute('aria-hidden', 'true');
+      canvas.width = Math.min(4096, Math.max(1536, count * 14));
+      canvas.height = v ? 94 : 60;
+      line.append(b, canvas);
+      root.append(line);
+      map.strips.set(k, { canvas, b, counts: Array(count).fill(null), color: v ? tone(v) : '#c5d0de' });
+    }
+    row('*');
+    const cursor = node('div');
+    cursor.id = 'fbCursor';
+    cursor.hidden = true;
+    root.append(cursor);
+    const marker = node('div');
+    marker.id = 'fbMarker';
+    marker.hidden = true;
+    root.append(marker);
+    let i = 0;
+    const slice = () => {
+      if (id !== job || !desk.open || atlas !== map) return;
+      try {
+        const start = performance.now();
+        do {
+          const s = at(home, i * 8 + 1);
+          map.source[i] = s;
+          const p =
+            i * 8 === view.page
+              ? program
+              : compile(trial && note.fix ? patch(s.code, s.page, [{ ...note, applied: true }]) : s.code);
+          for (const v of p.v) {
+            row(v.name, v);
+            const strip = map.strips.get(v.name);
+            for (let k = 0; k < 8; k++) {
+              const events = v.mute ? [] : cyc(v, p, s.start + k);
+              strip.counts[i * 8 + k] = {
+                n: events.length,
+                ink: events.reduce((a, e) => a + (e.v === 'o' ? 0.35 : 1) * (e.velocity ?? 1), 0),
+              };
+            }
+          }
+          i++;
+        } while (i < count / 8 && performance.now() - start < 6);
+        if (i < count / 8) requestAnimationFrame(slice);
+        else {
+          root.dataset.bars = count;
+          root.setAttribute('aria-busy', 'false');
+        }
+        paintMap();
+      } catch (e) {
+        status(e.message, true);
+      }
+    };
+    root.setAttribute('aria-busy', 'true');
+    delete root.dataset.bars;
+    requestAnimationFrame(slice);
+  }
+  function paintMap(selection = note) {
+    if (!atlas || !overview) return;
+    const { strips, count } = atlas,
+      rows = allHere();
+    for (const [k, { canvas, b, counts, color }] of strips) {
+      const c = canvas.getContext('2d'),
+        w = canvas.width / count,
+        h = canvas.height,
+        ruler = k === '*';
+      const match = selection.voice === '*' || ruler || selection.voice === k;
+      b.setAttribute('aria-pressed', String(selection.voice === k));
+      c.clearRect(0, 0, w * count, h);
+      const max = Math.max(4, ...counts.map((a) => a?.ink || 0));
+      for (let i = 0; i < count; i++) {
+        const x = i * w,
+          r = counts[i];
+        c.fillStyle = Math.floor(i / (count / 8)) % 2 ? '#17212c' : '#111922';
+        c.fillRect(x, 0, w + 1, h);
+        if (i % (count / 8) === 0 || i % 8 === 0) {
+          c.fillStyle = i % (count / 8) === 0 ? '#687d95' : '#384957';
+          c.fillRect(x, 0, 2, h);
+        }
+        if (ruler) {
+          const src = atlas.source[Math.floor(i / 8)];
+          c.fillStyle = { live: '#94e1d9', deck: '#7bcfff', edit: '#e8b3ff' }[src?.kind] || '#354150';
+          c.fillRect(x, 0, w, 5);
+        } else if (r?.n) {
+          const amount = Math.min(1, Math.sqrt(r.ink / max));
+          c.fillStyle = color;
+          c.globalAlpha = 0.45 + amount * 0.5;
+          const high = 9 + amount * 56;
+          c.fillRect(x + 2, h - 13 - high, Math.max(2, w - 3), high);
+          c.globalAlpha = 1;
+        } else if (r) {
+          c.fillStyle = '#33404d';
+          c.fillRect(x + 2, h - 16, Math.max(1, w - 4), 2);
+        }
+      }
+      if (ruler) {
+        const step = count === 8 ? 1 : count / 16;
+        c.font = Math.max(20, Math.round(canvas.width / (innerWidth < 760 ? 43 : 76))) + 'px monospace';
+        c.fillStyle = '#dce5f0';
+        for (let i = 0; i < count; i += step) c.fillText(i + 1, i * w + 7, 39);
+      }
+      if (match) {
+        const x = (selection.from - 1) * w,
+          width = (selection.to + 1 - selection.from) * w;
+        c.fillStyle = '#addfff30';
+        c.fillRect(x, 0, width, h);
+        c.strokeStyle = '#b6e9ff';
+        c.lineWidth = 3;
+        c.strokeRect(x + 1, 1, width - 2, h - 2);
+      }
+      for (const n of rows) {
+        if (!ruler && n.voice !== '*' && n.voice !== k) continue;
+        c.fillStyle = { keep: '#c0ff6b', change: '#ff9765', note: '#7bcfff' }[n.vote];
+        c.fillRect((n.from - 1) * w, h - (n.vote === 'change' ? 7 : 13), (n.to - n.from + 1) * w, 7);
+      }
+    }
+  }
+  function rangePick(k, a, b) {
+    leaveCode();
+    const resume = !!player;
+    const found =
+      allHere().findLast((n) => n.voice === k && n.from === a && n.to === b) ||
+      (a === b && allHere().findLast((n) => n.voice === k && overlaps(n, a, a)));
+    const scroll = el('Atlas').scrollTop;
+    if (found) selectNote(found);
+    else {
+      const s = atlas?.source[Math.floor((a - 1) / 8)] ?? at(home, a);
+      if (s.page !== view.page || trial) {
+        stop();
+        view = s;
+        trial = false;
+        note = fresh(s, a, b, k);
+        drawGrid();
+      }
+      if (k !== '*' && !program.v.some((v) => v.name === k)) k = '*';
+      pick(k, a, b, false);
+    }
+    el('Atlas').scrollTop = scroll;
+    if (el('EditPane').hidden && el('Grid').parentElement.hidden && el('Atlas').hidden) setView();
+    if (resume) return listen();
+  }
+  function cursorAt(id, b) {
+    if (!atlas) return;
+    const canvas = atlas.strips.get('*')?.canvas,
+      marker = $(id);
+    if (!canvas || !marker) return;
+    marker.hidden = b == null || b < 1 || b > atlas.count + 1;
+    if (!marker.hidden) marker.style.left = canvas.offsetLeft + (canvas.clientWidth * (b - 1)) / atlas.count + 'px';
+  }
+  function bindMap() {
+    const root = el('Map');
+    let drag = null;
+    const barAt = (e) => {
+      const rect = atlas.strips.get('*').canvas.getBoundingClientRect();
+      return clamp(1 + Math.floor(((e.clientX - rect.left) * atlas.count) / rect.width), 1, atlas.count);
+    };
+    root.onpointerdown = (e) => {
+      if (!e.isPrimary || e.button !== 0 || !e.target.dataset.voice || !atlas) return;
+      const k = e.target.dataset.voice,
+        bar = barAt(e);
+      drag = { voice: k, id: e.pointerId, from: e.shiftKey ? note.from : bar };
+      root.setPointerCapture(e.pointerId);
+    };
+    root.onpointermove = (e) => {
+      const k = drag?.voice || e.target.dataset.voice;
+      if (!k || !atlas) return;
+      const t = barAt(e),
+        from = drag ? Math.min(t, drag.from) : t,
+        to = drag ? Math.max(t, drag.from) : t;
+      cursorAt('fbMarker', t);
+      const src = atlas.source[Math.floor((t - 1) / 8)],
+        n = atlas.strips.get(k)?.counts[t - 1]?.n;
+      el('Read').textContent =
+        (k === '*' ? 'Ensemble' : k) +
+        ' · ' +
+        barName(from, to) +
+        ' · ' +
+        section(home, t) +
+        (n != null ? ' · ' + n + ' attaques' : '') +
+        ' · ' +
+        { score: 'partition', deck: 'platine', live: 'capturé', edit: 'modifié' }[src?.kind];
+      if (drag) {
+        paintMap({ from, to, voice: k });
+      }
+    };
+    root.onpointerup = guard((e) => {
+      if (!drag || drag.id !== e.pointerId || !atlas) return;
+      const { voice, from } = drag,
+        t = barAt(e);
+      drag = null;
+      return rangePick(voice, Math.min(t, from), Math.max(t, from));
+    });
+    root.onlostpointercapture = () => {
+      if (drag) {
+        drag = null;
+        paintMap();
+      }
+    };
+    root.onpointerleave = () => cursorAt('fbMarker', null);
+    root.ondblclick = (e) => {
+      if (e.target.dataset.voice) {
+        overview = false;
+        setView();
+      }
+    };
+    root.onkeydown = guard((e) => {
+      if (e.target !== root || !atlas) return;
+      if (e.key === 'Enter') {
+        overview = false;
+        setView();
+        return;
+      }
+      if (!['ArrowLeft', 'ArrowRight', 'ArrowDown', 'ArrowUp'].includes(e.key)) return;
+      e.preventDefault();
+      const keys = [...atlas.strips.keys()];
+      const k = clamp(
+        keys.indexOf(note.voice) + (e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0),
+        0,
+        keys.length - 1,
+      );
+      const t = clamp(note.from + (e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0), 1, atlas.count);
+      return rangePick(keys[k], t, t);
+    });
+  }
+  function bindFiles(click) {
+    bindMap();
+    click('Project', () => files(el('Files').hidden));
+    click('Save', saveTitle);
+    click('Download', exportTitle);
+    click('Offline', offline);
+    click('Midi', toMidi);
+    click('Forget', async () => {
+      if (!confirmRemoval) {
+        confirmRemoval = true;
+        el('Forget').textContent = 'Confirmer le retrait';
+        return;
+      }
+      const doc = active();
+      if (!doc) return;
+      await writeDoc(doc, true);
+      files(false);
+      now(side());
+      status('Titre retiré de Mes morceaux. Les avis restent dans le carnet.');
+    });
+    click('Load', () => el('File').click());
+    el('Songs').onchange = guard(chooseSong);
+    click('Overview', () => {
+      leaveCode();
+      overview = true;
+      setView();
+    });
+    click('Detail', () => {
+      leaveCode();
+      overview = false;
+      setView();
+    });
+    click('All', () => rangePick(note.voice, 1, lengthOf(home)));
+    click('Continue', () => {
+      const resume = !!player;
+      stop();
+      through = !through;
+      pressed('fbContinue', through);
+      playerStatus();
+      if (resume) return listen();
+    });
+    click('Edit', openCode);
+    click('Commit', () => commitCode(false));
+    click('Restore', () => commitCode(true));
+    click('Cancel', () => {
+      leaveCode();
+      setView();
+    });
+  }
+
+  function sameForm() {
+    return (
+      note.fix &&
+      el('Action').value === note.fix.action &&
+      (note.fix.action !== 'grid' ||
+        el('Pattern')
+          .value.trim()
+          .replace(/[\s,]+/g, ' ') === note.fix.pattern)
+    );
+  }
+  function resetFix() {
+    stop();
+    el('Action').value = el('Pattern').value = '';
+    if (trial) {
+      trial = false;
+      drawGrid();
+    }
+  }
+  function configurePattern(make) {
+    const v = program.v.find((v) => v.name === note.voice);
+    if (!v || el('Action').value !== 'grid') return;
+    const drum = DR.includes(v.kind);
+    el('PatternHelp').textContent =
+      '16 pas · ' + (drum ? 'x frappe, o légère' : 'degrés −14 à 21') + ', ~ silence. Un seul son par pas.';
+    if (!make) return;
+    const list = Array(16).fill('~');
+    const P = compile(view.code),
+      line = P.v.find((x) => x.name === note.voice);
+    for (const e of cyc(line, P, view.start + note.from - view.page - 1)) {
+      const t = String(e.v);
+      if (drum || (/^-?\d+$/.test(t) && +t >= -14 && +t <= 21))
+        list[Math.round(e.b * 16) % 16] = drum ? (t === 'o' ? 'o' : 'x') : t;
+    }
+    el('Pattern').value = list.join(' ');
+  }
+  function saveFix(applyNow) {
+    const fix = checkedFix(note, { action: el('Action').value, pattern: el('Pattern').value });
+    valid(!applyNow || (sameForm() && trial), 'Compare la retouche avant de la garder.');
+    issue(note, fix);
+    stop();
+    if (!update({ fix, applied: applyNow })) return;
+    trial = true;
+    drawGrid();
+    drawForm();
+    if (applyNow) {
+      liveLab.refreshLibrary();
+      status('Retouche active sur cette seed à sa prochaine génération. Le set en cours reste inchangé.');
+    } else {
+      status('Proposition à comparer · clique sur Retouche pour revenir à l’original.');
+      if (!playing && !starting) return listen();
+    }
+  }
+  const listenEnd = () => (through ? lengthOf(view) : note.to);
+  function playerStatus() {
+    const busy = playing || starting;
+    el('Listen').disabled = !!busy;
+    el('Now').textContent = player ? '◎ Marquer · F9' : '◎ Maintenant';
+    el('Listen').textContent = player ? '■ Arrêter' : '▶ Écouter';
+    el('PlayerHint').textContent = busy
+      ? 'Écoute isolée une fois le mix arrêté.'
+      : (player ? 'Lecture · ' : '') +
+        (solo ? note.voice : 'Ensemble') +
+        ' · ' +
+        barName(note.from, listenEnd()) +
+        (trial ? ' · retouche' : '');
+  }
+  function stop() {
+    if (!player) return;
+    const { x, unit, timer } = player;
+    player = null;
+    clearInterval(timer);
+    if (unit) unit.vol.gain.setTargetAtTime(0, x.currentTime, 0.008);
+    setTimeout(() => x.close().catch(() => {}), 70);
+    playerStatus();
+  }
+  async function listen() {
+    if (player || playing || starting) return stop();
+    endAudition();
+    const first = note.from,
+      end = listenEnd(),
+      subject = note,
+      isTrial = trial,
+      origin = home,
+      isolated = solo;
+    const x = new AudioContext({ latencyHint: 'interactive' }),
+      a = (player = { x, from: first, to: end, origin });
+    playerStatus();
+    try {
+      await x.resume();
+      if (player !== a) return;
+      const seconds = 240 / program.bpm;
+      const unit = (a.unit = referenceMix(
+        x,
+        { recipe: { seed: program.seed || view.recipe?.seed || 1, bpm: program.bpm }, programs: [program] },
+        Math.min(0.77, +$('vol').value),
+      ));
+      await prepareMaster(unit);
+      if (a !== player) return;
+      const cache = new Map([[view.page, { p: program, s: view }]]);
+      let next = (a.first = x.currentTime + 0.06),
+        b = first;
+      a.seconds = seconds;
+      const pump = () => {
+        if (a !== player || playing || starting || !desk.open) return stop();
+        if (b > end && repeat) b = first;
+        if (b > end && x.currentTime >= next + 0.14) return stop();
+        try {
+          while (next < x.currentTime + 0.4 && b <= end) {
+            const page = Math.floor((b - 1) / 8) * 8;
+            if (!cache.has(page)) {
+              const s = at(origin, b);
+              const code = isTrial && subject.fix ? patch(s.code, s.page, [{ ...subject, applied: true }]) : s.code;
+              cache.set(page, { s, p: compile(code) });
+            }
+            const { s, p } = cache.get(page),
+              pos = s.start + b - s.page - 1;
+            const P = isolated ? { ...p, top: null, cues: null, aura: null } : p;
+            for (const v of p.v) {
+              if (v.mute || (isolated && v.name !== subject.voice)) continue;
+              for (const e of cyc(v, p, pos))
+                hit(unit, P, v, e, next + seconds * e.b, seconds, pos + e.b, bus(v, unit));
+            }
+            next += seconds;
+            b++;
+          }
+        } catch (e) {
+          stop();
+          status(e.message, true);
+        }
+      };
+      a.timer = setInterval(pump, 40);
+      pump();
+    } catch (e) {
+      if (player === a) {
+        stop();
+        throw e;
+      }
+    }
+  }
+  function switchVersion() {
+    if (!note.fix) return;
+    if (!trial) issue(note, note.fix);
+    const resume = !!player;
+    stop();
+    trial = !trial;
+    drawGrid();
+    controls();
+    if (resume) return listen();
+  }
+  function clock() {
+    if (!desk.open || !note) return;
+    if (player && (starting || playing)) stop();
+    if (el('Listen').disabled !== !!(playing || starting)) playerStatus();
+    let b,
+      part = 0;
+    if (player?.first) {
+      const pos = Math.max(0, (player.x.currentTime - player.first) / player.seconds),
+        len = player.to - player.from + 1;
+      if (pos < len || repeat) {
+        b = player.from + (Math.floor(pos) % len);
+        part = pos % 1;
+        player.bar = b;
+        el('Now').textContent = '◎ Marquer m. ' + b;
+      }
+    } else if (playing) {
+      const h = recent[side()].at(-1);
+      if (h && (h.r ? key(h.r) === stamp(view) : h.code === view.code)) b = h.page + h.at + 1;
+    }
+    cursorAt('fbCursor', b ? b + part : null);
+    el('Edit').disabled = !!(playing || starting);
+    const i = b - view.page - 1,
+      col = headers[i],
+      ph = el('Playhead');
+    if (paintedBar !== b) {
+      paintedBar = b;
+      headers.forEach((c) => c.classList.toggle('fbBeat', c === col));
+    }
+    ph.hidden = !col;
+    if (col) ph.style.left = col.offsetLeft + part * col.offsetWidth + 'px';
+  }
+  function saveJSON(rows) {
+    download(
+      new Blob([JSON.stringify(bundle(rows))], { type: 'application/json' }),
+      'tripudium-avis-' + new Date().toISOString().slice(0, 10) + '.json',
+    );
+  }
+  // Only allow the descriptive data of a review to cross a file boundary.
+  // Imported notes are always private and any edits are unapproved.
+  function imported(r) {
+    const x = r?.source;
+    valid(
+      x &&
+        typeof x.code === 'string' &&
+        x.code.length <= 48000 &&
+        ['A', 'B'].includes(x.deck) &&
+        ['live', 'score', 'deck', 'edit'].includes(x.kind) &&
+        /^[a-z0-9-]{1,72}$/i.test(r.id) &&
+        typeof r.id === 'string' &&
+        Number.isSafeInteger(x.start) &&
+        x.start >= 0 &&
+        x.start < 1e8 &&
+        Number.isInteger(x.page) &&
+        x.page % 8 === 0 &&
+        x.page >= 0 &&
+        typeof r.comment === 'string' &&
+        r.comment.length <= 600 &&
+        Object.hasOwn(verdicts, r.vote) &&
+        Array.isArray(r.tags),
+      'Avis invalide.',
+    );
+    const recipe = x.recipe ? checkRecipe(x.recipe) : null;
+    const s = materialize({
+      side: +(x.deck === 'B'),
+      r: recipe,
+      code: x.code,
+      start: x.start,
+      page: x.page,
+      kind: x.kind,
+      serial: Number.isSafeInteger(x.serial) ? x.serial : null,
+      band: !!x.band,
+    });
+    s.relay = !!x.relay;
+    if (Number.isSafeInteger(x.setStart) && x.setStart > 0) s.setStart = x.setStart;
+    valid(
+      r.seedKey === stamp(s) &&
+        Number.isInteger(r.from) &&
+        Number.isInteger(r.to) &&
+        r.from > s.page &&
+        r.from <= s.page + 8 &&
+        r.to >= r.from &&
+        r.to <= lengthOf(s) &&
+        x.page === s.page,
+      'Coordonnées invalides.',
+    );
+    const p = compile(s.code),
+      v = p.v.find((v) => v.name === r.voice);
+    valid(r.voice === '*' || v, 'Ligne absente de la partition.');
+    const n = {
+      ...fresh(s, r.from, r.to, r.voice),
+      id: r.id,
+      comment: r.comment,
+      tags: tags.filter((t) => r.tags.includes(t)),
+      vote: r.vote,
+    };
+    if (r.fix && v && recipe && n.vote === 'change') n.fix = validateAction(r.fix, v.kind);
+    return n;
+  }
+  async function readFile() {
+    const file = el('File').files[0];
+    el('File').value = '';
+    if (!file) return;
+    valid(file.size <= 16000000, 'Fichier limité à 16 Mo.');
+    const data = JSON.parse(await file.text());
+    if (data?.type === 'tripudium.arrangement') return importTitle(data);
+    const replies = data?.type === 'tripudium.proposals',
+      list = replies ? data.proposals : data?.notes;
+    valid(
+      (replies || data?.type === 'tripudium.feedback') &&
+        data.version === 1 &&
+        Array.isArray(list) &&
+        list.length <= 2000,
+      'Format du carnet inconnu.',
+    );
+    const rows = new Map();
+    for (const row of list) {
+      if (rows.has(row.id)) continue;
+      const n = byId.get(row.id);
+      if (replies) {
+        valid(
+          n && !n.applied && n.revision === row.revision && n.seedKey === row.seedKey,
+          'Proposition périmée ou sans avis correspondant.',
+        );
+        const fix = checkedFix(n, row.fix);
+        issue(n, fix);
+        rows.set(n.id, { ...n, fix, revision: rev(), updated: Date.now() });
+      } else if (!n) rows.set(row.id, imported(row));
+    }
+    for (const n of rows.values()) store(n);
+    if (rows.size) selectNote(rows.values().next().value);
+    el('Filter').value = replies ? 'proposal' : 'all';
+    el('Search').value = '';
+    drawMarks();
+    drawList();
+    controls();
+    status(
+      rows.size + (replies ? ' proposition(s) en attente d’écoute.' : ' avis importé(s) en privé. Doublons ignorés.'),
+    );
+  }
+  function bindGrid() {
+    const grid = el('Grid');
+    const target = (e) => document.elementFromPoint(e.clientX, e.clientY)?.closest('#fbGrid [data-bar]');
+    grid.addEventListener('pointerdown', (e) => {
+      if (!e.isPrimary || e.button !== 0) return;
+      const cell = target(e);
+      if (!cell) return;
+      const n = +cell.dataset.bar,
+        k = cell.dataset.row;
+      drag = {
+        id: e.pointerId,
+        k,
+        start: e.shiftKey && n && note.from > view.page && note.from <= view.page + 8 ? note.from : n,
+        end: n,
+      };
+      grid.setPointerCapture(e.pointerId);
+    });
+    grid.addEventListener('pointermove', (e) => {
+      if (!drag || drag.id !== e.pointerId || !drag.start) return;
+      const cell = target(e),
+        n = +cell?.dataset.bar;
+      if (!n || n === drag.end) return;
+      drag.end = n;
+      for (const b of allCells) {
+        const t = +b.dataset.bar;
+        b.setAttribute(
+          'aria-pressed',
+          String(
+            (drag.k === '*' || b.dataset.row === drag.k) &&
+              t >= Math.min(n, drag.start) &&
+              t <= Math.max(n, drag.start),
+          ),
+        );
+      }
+      el('Target').textContent =
+        (drag.k === '*' ? 'Ensemble' : drag.k) + ' · ' + barName(Math.min(n, drag.start), Math.max(n, drag.start));
+    });
+    grid.addEventListener('lostpointercapture', () => {
+      if (drag) {
+        drag = null;
+        drawMarks();
+      }
+    });
+    grid.addEventListener(
+      'pointerup',
+      guard((e) => {
+        if (!drag || drag.id !== e.pointerId) return;
+        const { k, start, end } = drag;
+        drag = null;
+        pick(k, start ? Math.min(start, end) : view.page + 1, start ? Math.max(start, end) : view.page + 8);
+      }),
+    );
+  }
+  function mark(back = 0) {
+    if (!player) return now(side(), back);
+    const t = Math.max(1, (player.bar ?? player.from) - back);
+    home = player.origin;
+    view = at(home, t);
+    const k = note.voice;
+    trial = false;
+    note = fresh(view, t, t, k);
+    if (!compile(view.code).v.some((v) => v.name === k)) note.voice = '*';
+    drawGrid();
+    drawForm();
+    status('Repère fixe · ' + barName(t, t) + ' · la lecture continue.');
+  }
+  function init() {
+    desk = $('feedbackDesk');
+    let timer = null;
+    function open(back = 0, composer = false, quick = false) {
+      if (desk.open && player) return mark(back);
+      overview = !quick;
+      through = false;
+      files(false);
+      if (composer) {
+        const s = sourceForComposer();
+        jump(s, s.page + 1);
+      } else now(desk.open ? side() : playing ? masterSide() : editorSide, back);
+      toggleShelf(false);
+      if (!desk.open) {
+        desk.showModal();
+        timer = setInterval(clock, 60);
+      }
+      setView();
+      el('Now').focus({ preventScroll: true });
+    }
+    desk.addEventListener('close', () => {
+      stop();
+      leaveCode();
+      job++;
+      atlas = null;
+      clearInterval(timer);
+      drag = null;
+    });
+    for (const k of ['Open', 'Stage', 'Launch']) el(k).onclick = guard(() => open());
+    el('Compose').onclick = guard(() => open(0, true));
+    document.addEventListener(
+      'keydown',
+      guard((e) => {
+        if (e.key !== 'F9' || e.altKey || e.metaKey || e.ctrlKey || e.repeat) return;
+        if (document.querySelector('dialog[open]') && !desk.open) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        open(+e.shiftKey, false, true);
+      }),
+      true,
+    );
+    desk.addEventListener('keydown', (e) => e.stopPropagation());
+    const click = (k, fn) => (el(k).onclick = guard(fn));
+    click('A', () => now(0));
+    click('B', () => now(1));
+    click('Now', () => mark());
+    click('Back', () => {
+      if (note.from > 1) return move(note.from - 1);
+      const h = recent[side()].findLast((x) => x.global === view.setStart - 1);
+      if (h) {
+        const s = materialize(h);
+        jump(s, s.page + h.at + 1, note.voice);
+      } else status('Aucune mesure antérieure en mémoire.');
+    });
+    click('Prev', () => move(view.page - 7));
+    click('Next', () => move(view.page + 9));
+    click('Part', () => {
+      const size = lengthOf(view) / 8,
+        start = groupOf(view, view.page + 1) * size + 1,
+        k = note.voice;
+      if (start !== view.page + 1) move(start);
+      pick(program.v.some((v) => v.name === k) ? k : '*', start, start + size - 1);
+    });
+    click('New', () => pick(note.voice, note.from, note.to, false));
+    for (const k of ['From', 'To', 'Voice']) el(k).onchange = guard(retarget);
+    for (const k of Object.keys(verdicts)) click(k[0].toUpperCase() + k.slice(1), () => vote(k));
+    el('Tags').replaceChildren(
+      ...tags.map((t) =>
+        button(t, t, () =>
+          update({ tags: note.tags.includes(t) ? note.tags.filter((v) => v !== t) : [...note.tags, t] }),
+        ),
+      ),
+    );
+    el('Text').oninput = () => update({ comment: el('Text').value });
+    el('Share').onchange = () => update({ shared: el('Share').checked });
+    click('History', () => toggleShelf(el('Shelf').hidden));
+    el('Search').oninput = drawList;
+    el('Filter').onchange = drawList;
+    click('Delete', () => {
+      if (!selected() || note.applied) return;
+      removed = note;
+      store(note, true);
+      pick(note.voice, note.from, note.to, false);
+      status('Avis supprimé. Tu peux le rétablir.');
+    });
+    click('Undo', () => {
+      if (!removed) return;
+      const n = removed;
+      removed = null;
+      selectNote(store({ ...n, revision: rev(), updated: Date.now() }));
+    });
+    click('Listen', listen);
+    click('Loop', () => {
+      repeat = !repeat;
+      controls();
+    });
+    click('Solo', () => {
+      const resume = !!player;
+      stop();
+      solo = !solo;
+      controls();
+      if (resume) return listen();
+    });
+    click('Version', switchVersion);
+    el('Action').onchange = guard(() => {
+      configurePattern(true);
+      controls();
+    });
+    el('Pattern').oninput = controls;
+    click('Try', () => saveFix(false));
+    click('Apply', () => saveFix(true));
+    click('Revert', () => {
+      resetFix();
+      update({ applied: false, fix: null });
+      drawForm();
+      liveLab.refreshLibrary();
+      status('Retouche retirée des prochaines générations.');
+    });
+    click('Copy', async () => {
+      const snapshot = note;
+      try {
+        await navigator.clipboard.writeText(JSON.stringify(bundle([snapshot])));
+        status('Avis et partition copiés. Colle-les dans ta conversation.');
+      } catch {
+        saveJSON([snapshot]);
+        status('Presse-papiers indisponible. Avis exporté en JSON.');
+      }
+    });
+    click('Export', () => saveJSON([...byId.values()]));
+    click('Import', () => el('File').click());
+    el('File').onchange = guard(readFile);
+    bindGrid();
+    bindFiles(click);
+    notify = (id) => {
+      if (!desk.open) return;
+      if (id === 'error') return status('');
+      if (note.id === id) {
+        if (byId.has(id)) {
+          selectNote(byId.get(id));
+          status('Avis actualisé · compare la proposition avant de la garder.');
+        } else pick(note.voice, note.from, note.to, false);
+      } else {
+        drawMarks();
+        controls();
+      }
+    };
+    ready.then(() => {
+      if ([...byId.values()].some((n) => n.applied)) liveLab.refreshLibrary();
+      if (desk.open) {
+        drawMarks();
+        refreshSongs();
+        controls();
+      } else if (demoQuery.get('atelier') === '1' || document.querySelector('meta[name=tripudium-atelier]')) {
+        guard(open)();
+        if (!demoQuery.has('set') && library.size && desk.open) {
+          el('Songs').value = [...library.values()].sort((a, b) => b.updated - a.updated)[0].id;
+          guard(chooseSong)();
+        }
+      }
+    });
+  }
+  return { init, landed, dress, parse, apply, api, cost, hint, ready };
+})();
+
 function compile(txt) {
   if (txt.length > 32000) throw Error('Code trop long');
   const P = { bpm: 130, root: 9, scale: SC.minor, swing: 0, duck: 0.6, visu: 'flux', pal: 'lime', v: [], seed: 0 };
@@ -15682,6 +18102,7 @@ function compile(txt) {
         for (let j = 2; j < tk.length; j++) {
           const k = tk[j];
           if (NUM.includes(k)) V.p[k] = parseVal(tk[++j], k);
+          else if (k === 'retouch') reviewBook.parse(V, tk[++j]);
           else if (k === 'sound') {
             const label = tk[++j];
             if (!studioTones.options(kind).includes(label) && !samples.named(label)) throw Error('Instrument incompatible avec ' + name);
@@ -15719,6 +18140,7 @@ function compile(txt) {
         const roll = V.steps.filter(x => x.fx === 'roll').length * 4,
           tones = !LOWKINDS.includes(kind) && (V.follow || /[A-G]/.test(tk[1])) ? 4 : 1;
         V.limit = ((V.struct ?? n.limit) * V.grow + roll) * tones + (V.arp?.steps ?? 0) * 2 + (V.arp?.n?.limit ?? 0) * 8 + (V.dense ? 16 * (SY.includes(kind) ? 4 : 1) : 0) + (V.morph?.n.limit ?? 0) * tones;
+        if (V.retouched?.some(x => x?.action === 'grid')) V.limit = Math.max(V.limit, 16);
         P.v.push(V);
         if (P.v.reduce((s, v) => s + v.limit, 0) > 512)
           throw Error('Plus de 512 notes par mesure');
@@ -16398,7 +18820,7 @@ function cyc(V, P, c, performed = V, traceGrid = false) {
       if (hijaz && plain) z.lean = [0, 14, -14][((+z.v % size) + size) % size] ?? 0;
     }
   }
-  return played;
+  return V.retouched ? reviewBook.apply(played, V, c, traceGrid) : played;
 }
 // prettier-ignore
 const REGISTER = {
@@ -22607,6 +25029,7 @@ function commitB(data) {
     code: data.code,
     P: data.P,
     origin: data.agentEntry,
+    review: data.review,
     source: data.source,
     age: data.age,
     mix: data.mix
@@ -23590,6 +26013,7 @@ function advance(now) {
     wear.count(0, live.P, Math.max(0, curBar - (live.P.offset || 0)));
     wear.count(1, deckB.P, Math.max(0, curBar - (deckB.P.offset || 0)));
     duo.heard(curBar);
+    reviewBook.landed(curBar);
     tidyAbsences(curBar);
     if (!curBar && duo.active()) duo.frameVoices();
     if (!locked && !isDirecting() && live.P.scenes) {
@@ -23986,7 +26410,7 @@ function updateState() {
 function commit(data, c = 0) {
   duo.committed(0, data);
   if ((data.generated || data.quiet) && ta.value === live.code) draft(data.code, false);
-  live = { code: data.code, P: data.P, origin: data.agentEntry, age: data.age, source: data.source };
+  live = { code: data.code, P: data.P, origin: data.agentEntry, age: data.age, source: data.source, review: data.review };
   scores[0] = data.score || null;
   if (data.agentEntry) paint();
   if (data.mix) mix = structuredClone(data.mix);
@@ -38304,7 +40728,7 @@ function scoreCode(r, part = 1, round = 0, second = 0) {
   const code = matter.dress(rite.write(labCraft.decorate(writtenCode(r, part, round, second), r, part, second), r, part, second), r, part, second);
   const dressed = r.style === 'goaTrance' ? goaScore.colour(r, code) : code;
   const written=diskTones.loadout(r,withListening(r, dressed));
-  return r.motifLive ? liveCompositions.imprint(written,r,part) : written;
+  return reviewBook.dress(r, part, second, r.motifLive ? liveCompositions.imprint(written,r,part) : written);
 }
 function withListening(r, code) {
   // Where the style lives on tension, only the chords open. The tunes keep their friction.
@@ -38946,7 +41370,7 @@ function arrangement(r, part = null) {
 }
 function visitMeasure(song, bar, visit) {
   const p = song.programs[bar >> 3];
-  for (const [i, v] of p.v.entries()) for (const e of cyc(v, p, bar + (song.previewStart || 0))) visit(p, v, e, i);
+  for (const [i, v] of p.v.entries()) for (const e of cyc(v, p, song.starts ? song.starts[bar >> 3] + bar % 8 : bar + (song.previewStart || 0))) visit(p, v, e, i);
 }
 // One source of timing and score coordinates for live inspection and the offline CLI.
 // These are written attacks, independent of faders, synth envelopes and the master.
@@ -41399,9 +43823,9 @@ function freezeScore(i) {
   }
   refreshStudio();
 }
-function setB(code, name, m = {}, score = null, phrase = false) {
+function setB(code, name, m = {}, score = null, phrase = false, review = null) {
   takeControl();
-  const data = { code, P: compile(code), name, mix: m, score };
+  const data = { code, P: compile(code), name, mix: m, score, review };
   data.arm = !consoleMix[1].on;
   if (playing) {
     data.target = Math.ceil(nextBar / +$('quant').value) * +$('quant').value;
@@ -41418,11 +43842,11 @@ function useScore(side, recipe, cycle, keep = $('keepMix').checked) {
   const code = phraseCode(recipe, part),
     start = playing ? Math.ceil(nextBar / +$('quant').value) * +$('quant').value : 0;
   const score = cycle ? { part, recipe, start } : null;
-  if (side) setB(code, titleOf(recipe), levels, score, true);
+  if (side) setB(code, titleOf(recipe), levels, score, true, {part, recipe, start});
   else {
     hand();
     draft(code);
-    evaluate(code, { mix: levels, score, phrase: true });
+    evaluate(code, { mix: levels, score, phrase: true, review: {part, recipe, start} });
   }
   selectStudio('mix');
   studioNote(
@@ -43733,7 +46157,7 @@ function consoleFrame() {
 }
 /* ---------- Départ muet, sans ouvrir d’écran ni de périphérique ---------- */
 // Audition links are isolated. Opening a demo must never rewrite the artist's saved session.
-const demoQuery = new URLSearchParams(location.search);
+const demoQuery = new URLSearchParams(location.search || document.querySelector('meta[name=tripudium-atelier]')?.dataset.opening || '');
 // Only these four bounded musical settings can enter a shared opening.
 // Never serialize an editor, the current URL, local history or a session snapshot.
 const publicStudio = 'https://decarvalhoe.github.io/tripudium/';
@@ -53948,6 +56372,7 @@ const liveLab = (() => {
         const cost =
           fit +
           duo.cost(e, v, stat) +
+          (cue || blending ? 0 : reviewBook.cost(e, bar, v)) +
           (directed ? harmonicDirector.rank(f.style, stat.harmony, prior?.harmony) : 0) +
           (Math.abs(stat.sum - density) / Math.max(40, density)) * 4 +
           (f.history.slice(-12).some(p => p.print === stat.print) ? 5 : 0) +
@@ -55008,6 +57433,11 @@ const liveLab = (() => {
       ...(order ? { accent: { move: order.move, brief: order.brief } } : {}),
       cues: slots.map(s => [s.part, s.energy, s.blocked])
     };
+    if (!order && (p.kind !== 'local' || p.hints)) {
+      const first = locateSet(run, slots[0].bar).item;
+      const tip = first && reviewBook.hint(first, slots[0].bar);
+      if (tip) music.hint = [music.hint, 'Avis DJ · ' + tip].filter(Boolean).join(' · ').slice(0, 240);
+    }
     const bundle = hint?.targets && !p.targetMix ? null :
       modSurface.agreement.options(run, p, slots[0], hint?.targets ?? []);
     if (bundle) music.duet = bundle.data;
@@ -56760,7 +59190,7 @@ const liveLab = (() => {
     // On the public site only, greet a new visitor with both live decks.
     // Explicit links still win, and a returning DJ keeps the saved layout.
     let query = practice ? '1' : demoQuery.get('live');
-    if (!query && document.querySelector('meta[name=tripudium-offline]')) query = '1';
+    if (!query && (document.querySelector('meta[name=tripudium-offline],meta[name=tripudium-atelier]') || demoQuery.get('atelier')==='1')) query = '1';
     const published = location.href.startsWith(publicStudio);
     const downloaded = location.protocol === 'file:' && location.pathname.endsWith('/Tripudium.html');
     let fresh = false;
@@ -56913,7 +59343,10 @@ const liveLab = (() => {
     const data=run.flow.cache.get(planKey(item,c,false));
     return data && duo.arrange(run,item,data,c,true);
   }
-  return { init, refreshLibrary, writingBase, sound:(side,name,sound)=>openTones({side,name,sound}), mixStarted, cancelBoot, frameView, create, extend, score, commitPhrase, steer, dispose, launch, clear, prepare, refresh: () => render(true) };
+  return { init, refreshLibrary,
+    openingSongs: () => opening?.run?.entries,
+    openingEntry: i => opening?.P === live.P && (!i || deckB.origin === opening.run.entries[1]) ? opening.run.entries[i] : null,
+    writingBase, sound:(side,name,sound)=>openTones({side,name,sound}), mixStarted, cancelBoot, frameView, create, extend, score, commitPhrase, steer, dispose, launch, clear, prepare, refresh: () => render(true) };
 })();
 
 // Keep the lesson outside the transport. It follows the same controls as the DJ.
@@ -58985,6 +61418,8 @@ const writing = (() => {
   }
   const operations = [
     'capabilities.list',
+    'feedback.read',
+    'feedback.propose',
     'language.schema',
     'direction.read',
     'title.compose',
@@ -59015,6 +61450,9 @@ const writing = (() => {
         return ok({
           operations,
           roles: rights,
+          feedback: { scope: 'shared reviews only', target: ['deck','id','seedKey','revision'],
+            bars: '1-based, inclusive, relative to title', actions: ['db:-3','db:-6','db:2','thin','rest','grid'],
+            example: { op: 'feedback.propose', fix: { action: 'thin' } }, approval: 'DJ only' },
           identity: ['session', 'deck', 'title', 'revision'],
           address: 'voice or global',
           composition: { op: 'title.compose', styles: Object.keys(studies), lengths: [64, 128, 256],
@@ -59057,6 +61495,8 @@ const writing = (() => {
         return ok(structuredClone(setState(q, 'cancelled')));
       }
       const i = sideOf(r.deck);
+      if (op === 'feedback.read' || op === 'feedback.propose')
+        return ok(structuredClone(reviewBook.api(r, i, access[i] > 0)));
       if (op === 'score.read') return ok(structuredClone(inspect(i)));
       if (op === 'meters.read') return ok(levels(i));
       if (op === 'knobs.read') return ok(structuredClone({...identity(i), ...agreement.readKnobs(i,source?.author||'api')}));
@@ -60618,6 +63058,7 @@ if (liveStudy) {
   say('Étude '+liveStudy.id+' · '+liveGestures.labels[liveStudy.key]+' · '+liveStudy.key+' · session isolée, exporte pour conserver tes modifications.');
 }
 setupFileTones();
+reviewBook.init();
 codeTakes.init();
 modSurface.launchView();
 studioTones.ready.then(() => liveLab.refresh());
