@@ -50,18 +50,20 @@ async function inspect({long, album}) {
   const kept=figures.place(r,2,0,song.code,['shade']);
   check(kept?.reused && kept.code===song.code && kept.bar===3,'pas de doublon');
   const arranged=checkSetPlan(JSON.parse(JSON.stringify(setFigures(album,'more'))));
-  const rich=setTimeline(arranged,0,0), ref=setTimeline(album,0,0), enabled=[];
+  const rich=setTimeline(arranged,0,0), ref=setTimeline(setFigures(album,'off'),0,0), enabled=[];
   for (const e of rich) {
     const events=[];
     for(let b=0;b<128;b+=8) {
       const at=e.start+b, code=titleScore(e,at).code, before=titleScore(ref[e.index],at).code;
       check(code.replace(/ figure [1-8]:[a-z]+/g,'')===before,'édition modifiée '+e.index+' '+b);
       if (code===before) continue;
-      const P=compile(code), v=P.v.find(v=>v.figure);
+      const P=compile(code);
+      for(const v of P.v.filter(v=>v.figure)) {
       check(!!v && !figures.melodic(v.figure.name) && b>=e.span && b+8<=128-(e.exitSpan??0),'édition hors champ');
       const where=b+v.figure.bar+1;
       check(e.index!==3 || ![60,108].includes(where),'triolet déjà écrit');
       events.push([where,v.figure.name]);
+      }
     }
     check(events.length>0,'aucune variation sur '+e.index);
     enabled.push(events);
@@ -104,19 +106,19 @@ async function inspect({long, album}) {
         check(code===titleScore(e,age,true).code,'relecture '+style);
         const P=compile(code), Q=compile(code.replace(/ figure [1-8]:[a-z]+/g,''));
         const v=P.v.filter(v=>v.figure);
-        check(v.length===1,style+' plus d’une figure');
-        const who=v[0], bit=who.figure;
-        check(!figures.melodic(bit.name) && who.kind!=='bass',style+' autre piste');
+        check(v.length>=1 && v.length<=2 && new Set(v.map(w=>w.figure.bar)).size===v.length,style+' empilement');
+        for (const w of v) check(!figures.melodic(w.figure.name) && w.kind!=='bass',style+' autre piste');
         let changed=0;
         for(let j=0;j<8;j++)for(const [i,w] of P.v.entries()){
           const got=read(P,w,age+j), old=read(Q,Q.v[i],age+j);
           if(same(got,old))continue;
-          check(w.name===who.name && bit.bar===j,style+' débordement '+bit.name+' '+w.name);
+          check(w.figure && w.figure.bar===j,style+' débordement '+w.name);
           check(got.length && got.every(([t,,d,vel])=>t>=0&&t<1&&d>0&&vel>0),style+' horloge');
           changed++;
         }
-        check(changed===1,style+' figure sans effet '+bit.name);
-        found++; stats.changed+=changed;stats.automatic++;counts[bit.name]=(counts[bit.name]||0)+1;
+        check(changed===v.length,style+' figure sans effet');
+        found++; stats.changed+=changed;stats.automatic+=v.length;
+        for(const {figure:{name}} of v) counts[name]=(counts[name]||0)+1;
       }
       if (!found) (absent[style]??=[]).push(length);
     }
@@ -138,7 +140,9 @@ async function inspect({long, album}) {
       const entries=setTimeline(showList,0,0), changes=[];
       for(const e of entries)for(let b=0;b<128;b+=8){
         const p=titleScore(e,e.start+b), P=compile(p.code);
-        if(P.v.some(v=>v.figure)||p.code.includes('@al-')) throw Error('H · attribution imprévue');
+        if(p.code.includes('@al-')) throw Error('instrument privé');
+        if(P.v.some(v=>v.figure) && (b<16 || b>=112 || (b>=64 && b<80))) throw Error('entrée, sortie ou pause');
+        if(!goaScore.fits(P,b)) throw Error('superposition acide · '+e.recipe.seed+' · '+(b+1));
         if(e.index===3 && [56,104].includes(b)) {
           const hits=cyc(P.v.find(v=>v.name==='hat'),P,b+3);
           changes.push(hits.map(h=>Math.round(h.b*12)));
@@ -149,7 +153,7 @@ async function inspect({long, album}) {
     assert.equal(edition.end,688);
     assert.deepEqual(edition.changes,[[0,1,2,4,5,6,7,8,9,10,11],[0,1,2,4,5,6,7,8,10,11]]);
     const report=await p.evaluate(inspect,{long:process.argv.includes('--long'),album});
-    console.log('Goa H · 96 phrases, 688 mesures avec fondus. Figures',JSON.stringify(report));
+    console.log('96 phrases, 688 mesures avec fondus. Figures',JSON.stringify(report.stats),JSON.stringify(report.counts));
     assert.ok(report.stats.automatic>0);
     assert.deepEqual(report.absent,{});
     assert.deepEqual(errors,[]);

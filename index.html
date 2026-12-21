@@ -8998,7 +8998,8 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
     <label>Gamme<select id="scaleGen"></select></label>
     <button id="matchKey" title="Copier le tempo, la tonique et le mode de la platine A">Suivre A</button>
     <label>Durée<select id="formGen"><option value="64">64 mesures</option><option value="128">128 mesures</option><option value="256">256 mesures</option></select></label>
-    <label>Graine<input id="seed" type="number" min="1" max="999999" value="164"></label>
+    <label>Graine<input id="seed" type="number" min="1" max="999999" value="164" autocomplete="off"></label>
+    <datalist id="goaSeeds"></datalist>
     <button class="go" id="reroll" title="Réécrire toutes les parties non verrouillées">Nouvelle idée</button>
     <button id="undoGen" title="Retrouver la version précédente" disabled>Annuler</button>
    </div>
@@ -9051,10 +9052,10 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
     <label>BPM<input id="setTempo" type="number" min="70" max="220" value="126"></label>
     <label>Par titre<select id="setLength"><option value="64">64 mesures</option><option value="128">128 mesures</option><option value="256">256 mesures</option></select></label>
     <label>Graine<input type="number" id="setSeed" min="1" max="999999" value="513"></label>
-    <label>Batterie<select id="setFigures" title="Variations ponctuelles sur les lignes existantes, hors des fondus"><option value="">Partition</option><option value="more">Plus de figures</option><option value="off">Sans ajout</option><option value="mixed" disabled>Par titre</option></select></label>
+    <label>Batterie<select id="setFigures" title="Variations ponctuelles sur les lignes existantes, hors des fondus"><option value="">Rythme du titre</option><option value="more">Plus de figures</option><option value="off">Sans ornements</option><option value="mixed" disabled>Par titre</option></select></label>
     <button id="rollSet" aria-label="Nouvelle graine" title="Nouvelle graine et nouveau plan">↻</button>
     <button id="makeSet">Composer le set</button>
-    <button id="goaSetH" hidden title="Charger les six titres Goa de l’Atelier à 140 BPM">Goa H · 6 titres</button>
+    <button id="goaSetH" hidden title="Charger les six titres Goa de l’Atelier à 140 BPM">6 originaux Goa</button>
    </div>
    <div id="djCard">
     <div class="setLine"><b id="setMode">PRÊT</b><strong id="setTitle"></strong><span id="setTime"></span></div>
@@ -14295,7 +14296,7 @@ const labCraft = (() => {
       y = b && words(style, b);
     return x && y ? (x.idea && x.idea === y.idea ? 5 : 0) + (x.ending && x.ending === y.ending ? 2 : 0) : 0;
   }
-  return { ideas, endings, book, identity, choose, stage, decorate, read, play, close, breathe, tilt, twelve, djembe, tiltBar, period, wheels, tint, describe, price };
+  return { ideas, endings, book, identity, choose, stage, decorate, read, items, play, close, breathe, tilt, twelve, djembe, tiltBar, period, wheels, tint, describe, price };
 })();
 // A title owns its ensemble, accent pattern and register. The seeds for
 // individual edits must never accidentally replace the instruments on stage.
@@ -14392,7 +14393,7 @@ const goaEdition = (() => {
         clap: 'clap "<[~@4 x ~@7 x ~@3] [~@4 x ~@7 x ~@3] [~@4 x ~@7 x ~@3] [~@4 x ~@7 x ~@3] [~@4 x ~@7 x ~@3] [~@4 x ~@7 x ~@3] [~@4 x ~@7 x ~@3] [~@4 x ~@7 x ~@3]>" gain 0.530 room .12 decay .16 feel 0 layer daf 0.46',
         hat: 'hat "<[~@2 x ~@3 x x ~@2 x ~@2 x x ~] [~@2 x ~@3 x x ~@2 x ~@2 x ~@2] [~@2 x ~@3 x x ~@2 x ~@2 x x ~] [~@2 x ~@3 x x ~ x ~@3 x x [x x]] [~@2 x ~@3 x x ~@2 x ~@2 x x ~] [~@2 x ~@3 x x ~@2 x ~@2 x ~@2] [~@2 x ~@3 x x ~@2 x ~@2 x x ~] [~@2 x ~@3 x x ~ x ~@3 x x [x x]]>" gain "[0.214 0.305 0.840 0.389]*4" cut 10600 decay 0.071 feel 0 late 0.0018 vary .18 layer serre 0.24',
         lead: 'lead "<[-3 ~@3 -3 ~ -2 ~ -1 ~@3 -1 ~ 0 ~]!2 ~ [-2 ~@3 -2 ~ -2 ~ -1 ~@3 -1 ~ 0 ~] [-3 ~@3 -3 ~ -2 ~ -1 ~@3 -1 ~ 0 ~]!2 ~ [-1 ~@3 -1 ~ -2 ~ -1 ~@3 -1 ~ -1@2]>" gain .376 decay .33 bend "<[0@3 0@3 0@2 0@2 0@6] [0@3 -3@3 0@2 0@2 5@3 0@3] [0@2 0@6 -7@3 0@5] [0@2 0@4 -2@2 0@3 0@5] [0@3 0@3 0@2 0@2 0@6] [0@3 -5@3 0@2 0@2 5@3 0@3] 0 [0 0@2 -7 0@4]>" color .39 vary .12 width .22 cut 891..4891/16:sin reso 4 room .19 delay .27 pan .08 layer zither .27',
-        acid: 'acid "<[~@14 11 7] ~ [10 8 ~@4 9 8 ~@6 12 8] [10 8 ~@12 12 8] [~@14 11 7] ~ [15 13 ~ 20 13 ~ 14 13 ~ 15 ~ 13 15 ~ 17 13] [15 13 ~@9 13 15 ~ 17 20]>" gain ".57 .342 .342 .57 .342 .342 .57 .342 .342 .57 .342 .342 .57 .342 .57 .342" accent "1 0 0 1 0 0 1 0 0 1 0 0 1 0 1 0" bend "<[0@14 0 0] 0 [0 0@5 0 0@7 -7 0] [0 0@13 -7 0] [0@14 0 0] 0 [0 0@2 -12 0@2 0 0@2 -3@2 0 0@2 -4 0] [0 0@10 0 0@2 -4 0]>" vary .18 cut 386..2178/16:sin reso 8 dist .09 delay .25 pan -.23 avoid lead',
+        acid: 'acid "<[~@14 11 7] ~ [10 8 ~@4 9 8 ~@6 12 8] [10 8 ~@12 12 8] [~@14 11 7] ~ [15 13 ~ 20 13 ~ 14 13 ~ 15 ~ 13 15 ~ 17 13] [15 13 ~@9 13 15 ~@3]>" gain ".57 .342 .342 .57 .342 .342 .57 .342 .342 .57 .342 .342 .57 .342 .57 .342" accent "1 0 0 1 0 0 1 0 0 1 0 0 1 0 1 0" bend "<[0@14 0 0] 0 [0 0@5 0 0@7 -7 0] [0 0@13 -7 0] [0@14 0 0] 0 [0 0@2 -12 0@2 0 0@2 -3@2 0 0@2 -4 0] [0 0@10 0 0@2 -4 0]>" vary .18 cut 386..2178/16:sin reso 8 dist .09 delay .25 pan -.23 avoid lead',
       },
     },
     // Hill Top
@@ -14579,7 +14580,16 @@ const goaEdition = (() => {
     if (changes.top) rows.splice(rows.findIndex(l => l.startsWith('listen ')) + 1, 0, changes.top);
     return rows.join('\n');
   }
-  return { plan, matches, write };
+  // Resolve individual seeds equally in the composer, set editor and API.
+  function original(style,seed) {
+    if (style!=='goaTrance') return null;
+    const t=tracks.find(t=>t.seed===seed);
+    if(!t) return null;
+    const {blend,...r}=t;
+    return structuredClone(r);
+  }
+  const family=seed=>tracks.findIndex(t=>t.seed===seed);
+  return { plan, matches, write, original, family };
 })();
 
 
@@ -14670,10 +14680,10 @@ const figures = (() => {
       if (seq.length<3 || seq[0].b!==0) return E;
       if (name==='gap') return last.b>=.75 ? seq.slice(0,-1) : E;
       const hit = seq.find(e=>e.b>=.25 && e.b<.75);
-      return hit ? seq.map(e=>e===hit ? {...e,weight:.78}:e) : E;
+      return hit ? seq.map(e=>e===hit ? {...e,weight:.49}:e) : E;
     }
     if (name==='wave') return seq.length < 3 ? E : seq.map(e=>({...e,
-      weight:[1,.63,.76,.98,.67,.69,.94,.6][Math.floor(e.b*8)]}));
+      weight:[1.13,.42,.68,1.08,.44,.67,1.12,.42][Math.floor(e.b*8)]}));
     if (name==='air') return seq.length>1 && seq[0].b<.75 ? seq.filter(e=>e.b<.75) : E;
     const busy = other([...back,...high,'conga','tom','cow']);
     const allowed = t => t>=0 && t<1 && !busy.some(e=>close(e.b,t)) &&
@@ -14704,7 +14714,7 @@ const figures = (() => {
       if (!hit || seq.length>5) return E;
       const t=hit.b-P.bpm*0.019/240;
       return allowed(t) && !seq.some(e=>e!==hit && Math.abs(e.b-t)<1/16)
-        ? seq.concat(note(t,'o',.64,hit.b-t)).sort((a,b)=>a.b-b.b) : E;
+        ? seq.concat(note(t,'o',1.16,hit.b-t)).sort((a,b)=>a.b-b.b) : E;
     }
     if (name==='lift') {
       if (seq.length>4 || seq[0].b!==0 || last.b>.75) return E;
@@ -14729,7 +14739,7 @@ const figures = (() => {
     if (name==='roll') {
       const t = last.b+1/32;
       if (P.bpm>165 || !allowed(t) || last.b<.5 || Math.round(last.b*16)%2) return E;
-      return [...seq.slice(0,-1),{...last,d:1/32},note(t,'o',.91,1/32)];
+      return [...seq.slice(0,-1),{...last,d:1/32},note(t,'o',1.46,1/32)];
     }
     const kick = other(['kick']);
     const free = t => t>=1/16 && allowed(t) && !seq.some(e=>close(e.b,t)) && !kick.some(e=>close(e.b,t));
@@ -14743,21 +14753,153 @@ const figures = (() => {
     const hit = taps.findLast(e=>e.v!=='o' && straight(e) && e.b>=.25);
     if (!hit || taps.length>10) return E;
     const t = hit.b+(name==='pickup'?-1:1)/16;
-    return free(t) ? seq.concat(note(t,'o',.87)).sort((a,b)=>a.b-b.b) : E;
+    return free(t) ? seq.concat(note(t,'o',1.34)).sort((a,b)=>a.b-b.b) : E;
+  }
+  // The four players share a sentence. The numbers address sixteenths in a
+  // bar, never samples or a global clock. The same seed can recall a question
+  // after a break, and change its answer without transposing the whole bass.
+  const families = [
+    // Bass question, bass reply, two backbeats, hat openings, release.
+    ['2367abef','2679abe', '4b','7c','26a','26ae','push'],
+    ['12679ae','2369abde','4c','49','2ae','26a','cut'],
+    ['13679abde','12569ae','7c','4b','26e','26ae','roll'],
+    ['123679abef','235679ade','49','7c','26ae','26a','turn'],
+    ['267abe','1236abde','4b','5c','26a','2ae','cut'],
+    ['1256abe','2679adef','5c','4b','26ae','6ae','push']
+  ];
+  const steps = mask => [...mask].map(d=>parseInt(d,16));
+  function core(r,part,pass,code,except=-1) {
+    if (r.style!=='goaTrance' || r.relay || r.goaGuide || r.lab!=null || r.motifLive ||
+        (r.variation??3)<2 || ![1,2,3,5,6].includes(part)) return code;
+    const c=labCraft.read(code,r,part,pass);
+    const group=['kick','clap','hat','bass'].map(k=>c.strips.find(x=>x.kind===k));
+    if (group.some(x=>!x || x.v.mute || x.v.live || x.v.loop || x.v.once || x.v.arp || x.v.follow ||
+        x.v.steps.length || x.v.add || x.v.retouched || x.v.late || x.v.chance<1 || x.v.figure)) return code;
+    const rows=group.map(x=>labCraft.items(/"([^"]*)"/.exec(x.line)?.[1]??''));
+    if (rows.some(p=>!p)) return code;
+    const [drum,snare,hat,low]=rows;
+    const seed=familySeed(r,0), bassSeed=familySeed(r,1), width=(r.length??64)/64;
+    const seat=n=>{
+      const composed=goaEdition.family(n);
+      return composed>=0 ? composed : (n+Math.floor(n/37))%families.length;
+    };
+    const voice=seat(seed), lowVoice=seat(bassSeed);
+    const family=families[voice], bass=families[lowVoice];
+    const locked=(b,x)=>reviewBook.protectedAt(r,x.v.name,c.start+b+1);
+    const phase=part*width+pass;
+    const stretch=(part===3 || part===6) && pass===width-1;
+    const turn=(part+pass+Math.floor(seed/19))%4;
+    // Preserve the original interlock as a unit, including breaths around the
+    // pitched voices. Do not quantise any previously written compound rhythm.
+    const playable=b=>{
+      const at=c.start+b;
+      if (r.seed===168889 && (at===59||at===107)) return false;
+      if (group.some(x=>locked(b,x) || x.written[b].some(e=>!Number.isInteger(e.s)||!Number.isInteger(e.d)))) return false;
+      const kicks=group[0].heard[b];
+      return kicks.length===4 && kicks.every((e,i)=>e.t===4*i) &&
+        group[3].heard[b].length>=4 && group[2].heard[b].length>=1 &&
+        group[3].written[b].every(e=>/^-?\d+$/.test(e.v) && e.s%4);
+    };
+    const on=(x,b,t)=>!x.v.mask || !['0',null].includes(held(x.v.mask,c.start+b,t/16));
+    const clapAt=(b,t)=>group[1].heard[b].length && on(group[1],b,t);
+    const hinge=(voice+Number(part===3 || part===5))%2+1;
+    const positions=[hinge,3,hinge+4];
+    // Sections of a long form change direction on the second eight.
+    if ((part===2||part===5) && ((pass+voice)%2)) positions[1]=4;
+    if (!playable(positions[1])) {
+      const space=[4,2,5,1].find(b=>!positions.includes(b) && playable(b));
+      if (space!==undefined) positions[1]=space;
+    }
+    const splitBass = bassSeed!==seed;
+    let touched=false;
+    for (const [index,b] of positions.entries()) {
+      if (b===except || !playable(b)) continue;
+      const reply=index===1, recall=index===2;
+      const original=group[3].written[b], root=Number(original[0].v);
+      if (original.some(e=>Number(e.v)!==root)) continue;
+      const stableLow=!splitBass && !group[3].v.mask && !group[3].v.avoid;
+      // A single compound turnaround per eligible seed. Pick the quietest
+      // half of the bar and pass the accent between the two hands. Keep any
+      // sixteenth-note lead out of the turn. Only the last two beats change.
+      const wantsTriplet=reply && stableLow && r.seed!==168889 && (r.bpm??140)<=160 &&
+        part===(voice%2?5:2) && pass===width-1 &&
+        !c.strips.slice(4).some(x=>x.heard[b].filter(e=>e.t>=8 && e.t%4).length>2);
+      const press=reply && (part===6 || part===2 && pass===width-1);
+      const shift=press && stableLow && family[6]==='push';
+      const skip=press && stableLow && family[6]==='turn';
+      const rush=press && stableLow && family[6]==='roll';
+      const gap=press && stableLow && family[6]==='cut';
+      const cut=gap || shift || skip || rush;
+      const head=steps(family[reply ? 3 : 2]);
+      const claps=head.filter(t=>clapAt(b,t)).map(t=>[t,'x']);
+      const occupied=t=>claps.some(x=>x[0]===t);
+      const ringing=steps(family[reply?5:4]).filter(t=>on(group[2],b,t) && !occupied(t));
+      const hats=ringing.map(t=>[t,'x']);
+      if (!hats.length) continue;
+      // Write alternate hard and soft strokes. A ghost follows its anchor,
+      // never one sixteenth before an isolated upbeat.
+      for(const t of ringing) {
+        if ((t===6 && !recall || t===10 && recall || reply && t===2) && !occupied(t+1) && on(group[2],b,t+1))
+          hats.push([t+1,'o']);
+      }
+      if (recall && clapAt(b,3) && !hats.some(([s])=>s===3) && !occupied(3)) claps.push([3,'o']);
+      const notes=steps(bass[reply?1:0]).filter(t=>!cut || t<12);
+      if (recall) {
+        // Vary one accented cell, leave the rest recognisable.
+        const s=1+4*((phase+lowVoice)%3);
+        if (notes.includes(s)) notes.splice(notes.indexOf(s),1);
+        else notes.push(s);
+      }
+      if (shift) notes.push(13);
+      if (skip) {
+        // Bring beat four forward, then answer it with a three-note tail.
+        while(notes.length && notes.at(-1)>=10) notes.pop();
+        notes.push(13,14,15);
+      }
+      if (rush) notes.push(12,13,14);
+      const leap=recall && (part===2 || part===5) && (turn===1 || turn===2);
+      const pitch=midi(String(root),c.P,group[3].v,0);
+      const octave=pitch>=31 && pitch<=41 ? 7 : pitch>=44 && pitch<=53 ? -7 : 0;
+      const leadIn=notes.filter(t=>t<12).sort((a,b)=>a-b).at(-1);
+      const lows=notes.map(t=>[t,leap && t===leadIn ? root+octave : root]);
+      if (wantsTriplet) {
+        const left=events=>events.filter(([t])=>t<8);
+        low[b]=pattern([...left(lows),[8,'[~ '+root+' '+root+']'],[12,'[~ '+root+' '+root+']']],
+          [...left(lows).map(()=>1),4,4]);
+        hat[b]=pattern([...left(hats),[8,'[x o o]'],[12,'[~ o x]']],[...left(hats).map(()=>1),4,4]);
+        snare[b]=pattern([...left(claps),...(clapAt(b,12)?[[12,'x']]:[])]);
+      } else {
+        if (cut) {
+          const push=shift ? 14 : skip ? 10 : null;
+          drum[b]=pattern([[0,'x'],[4,'x'],[8,'x'],...(push?[[push,'x']]:[])],4);
+          if(push) { const j=hats.findIndex(([t])=>t===push); if(j>=0) hats.splice(j,1); }
+        }
+        if (stableLow) {
+          lows.sort((a,b)=>a[0]-b[0]);
+          // A long offbeat against staccato sixteenths in the next cell.
+          low[b]=pattern(lows,lows.map(([t],i)=>!reply && t%4===2 &&
+            t===2+4*((phase+voice)%3) && lows[i+1]?.[0]!==t+1 ? 2 : 1));
+        }
+        // Deliberate space for a one-beat stop. The snare plays across it.
+        if (reply && turn===2 && hats.filter(([,v])=>v==='x').length>2) {
+          const j=hats.findLastIndex(([,v])=>v==='x');
+          hats.splice(j,1);
+        }
+        hat[b]=pattern(hats.filter(([t,v])=>v!=='o'||hats.some(([u])=>u===t-1)));
+        snare[b]=pattern(claps);
+      }
+      touched=true;
+    }
+    if (!touched) return code;
+    group.forEach((x,i)=>c.write(x,rows[i]));
+    return c.text();
   }
   function option(r,part,pass) {
-    // Two or three landmarks per title, on different turns of the form. The draw
-    // is independent of instrument selection. Never alter the transition, bass,
-    // an imported take, or an audition used to select another gesture.
-    const more = r.figures === 'more';
     if (r.lab!=null || r.goaGuide || r.relay || r.motifLive || r.figures==='off' ||
-        (!more && ((r.variation??3)<2 || goaEdition.matches(r)))) return null;
-    const seed = familySeed(r,0), length=(r.length??64)/64;
-    const first = 2+(seed%2), last=5+(Math.floor(seed/2)%2);
-    if (more ? ![1,2,3,5,6].includes(part) : part!==first && part!==last && !(length>=2 && part===3 && first!==3)) return null;
-    if (pass!==Math.floor(seed/7+part)%length) return null;
-    const pref=menu(r.style), i=(Math.floor(seed/11)+part*3+pass)%Math.min(more?13:7,pref.length);
-    return [...pref.slice(i),...pref.slice(0,i)].filter(n=>!melodic(n));
+        (r.variation??3)<2 || ![1,2,3,5,6].includes(part)) return null;
+    const seed=familySeed(r,0), pref=menu(r.style).filter(n=>!melodic(n));
+    const i=(Math.floor(seed/11)+part*3+pass*5)%pref.length;
+    return pref.slice(i).concat(pref.slice(0,i));
   }
   function place(r,part,pass,code,wishes,blocked=()=>false,exactBar) {
     if (!wishes?.length || r.relay || r.motifLive) return null;
@@ -14779,6 +14921,7 @@ const figures = (() => {
           if (P.v.some(w=>w.figure?.bar===b)) continue;
           if (reviewBook.protectedAt(r,v.name,at+1)) continue;
           // The original ternary interlock, including its clap, owns this bar.
+          if (r.style==='goaTrance' && r.seed===168889 && (at===59 || at===107)) continue;
           if (r.style!=='tribalPsy' && P.v.some(w=>['bass','kick','hat','clap','snare'].includes(w.kind) &&
             notesOf(w,P,at).some(e=>Math.abs(e.b*12-Math.round(e.b*12))<1e-6 && !straight(e)))) continue;
           const prior=cyc(v,P,at);
@@ -14798,16 +14941,42 @@ const figures = (() => {
     return null;
   }
   function decorate(r,part,pass,code) {
+    const source=code;
+    code=core(r,part,pass,source);
     if (Array.isArray(r.figures)) {
       const phrase=part*((r.length??64)/64)+pass+1;
       const row=r.figures.find(a=>a[0]===phrase);
-      return row ? place(r,part,pass,code,[row[2]],undefined,row[1])?.code ?? code : code;
+      if (!row) return code;
+      const placed=place(r,part,pass,code,[row[2]],undefined,row[1]);
+      if (placed || source===code) return placed?.code ?? code;
+      // Preserve old JSON decisions that predate the new bass and drum part.
+      // Restore just their bar if a newly written response occupies its slot.
+      const free=core(r,part,pass,source,row[1]-1);
+      return place(r,part,pass,free,[row[2]],undefined,row[1])?.code ?? code;
     }
     const wishes = option(r,part,pass);
     if (!wishes) return code;
-    return place(r,part,pass,code,wishes)?.code ?? code;
+    const first=place(r,part,pass,code,wishes);
+    if(!first || (r.figures!=='more' && (part+pass+familySeed(r,0))%2)) return first?.code ?? code;
+    // An answer in a different register on a different bar. Never stack
+    // two turns on a single beat, even on a dense preset.
+    const other=wishes.filter(n=>!book[n][0].some(k=>book[first.name][0].includes(k)));
+    return place(r,part,pass,first.code,other)?.code ?? first.code;
   }
-  return {book,keys,parse,play,valid,menu,melodic,decorate,place};
+  // An explicit cue can take the place of an automatic ornament on its
+  // instrument. Never displace a saved decision, a protected line or a take.
+  function request(r,part,pass,code,name,blocked=()=>false,bar) {
+    const result=place(r,part,pass,code,[name],blocked,bar);
+    if(result || Array.isArray(r.figures) || !valid(name) || !code.includes(' figure '))return result;
+    const lines=code.split('\n'), base=part*((r.length??64)/8)+pass*8;
+    for (const v of compile(code).v) {
+      if (!v.figure || !book[name][0].includes(v.kind) && v.figure.bar+1!==bar) continue;
+      if (blocked(v.name) || v.retouched || v.live || reviewBook.protectedAt(r,v.name,base+v.figure.bar+1)) return null;
+      lines[v.line]=lines[v.line].replace(/ figure [1-8]:[a-z]+(?= |$)/,'');
+    }
+    return place(r,part,pass,lines.join('\n'),[name],blocked,bar);
+  }
+  return {book,keys,parse,play,valid,menu,melodic,decorate,place,request};
 })();
 
 
@@ -41877,6 +42046,12 @@ const rite = (() => {
   return { write, keeps, title, HANDS, LOW };
 })();
 function scoreCode(r, part = 1, round = 0, second = 0) {
+  // The same authored movement is also available to a plain phraseCode()
+  // call, with the title's energy curve applied exactly once.
+  if (!r.goaH && goaEdition.matches(r)) {
+    const intensity=[-1,0,0,0,-1,0,1,-1][part];
+    r={...r,goaH:true,directed:true,fixedBand:true,energy:clamp(r.energy+intensity,1,5)};
+  }
   const form = r.style === 'goaTrance' ? {} : undefined;
   const draft = writtenCode(r, part, round, second, form);
   const arranged = labCraft.decorate(draft, form ? { ...r, ...form } : r, part, second);
@@ -42274,6 +42449,16 @@ function refreshRecipe() {
   const r = recipeFromControls(),
     part = +$('partGen').value,
     program = compile(scoreCode(r, part));
+  if (r.style==='goaTrance') {
+    const menu=$('goaSeeds');
+    if (!menu.options.length) for (const song of goaEdition.plan().tracks) {
+      const item=document.createElement('option');
+      item.value=song.seed;
+      item.label=titleOf(song)+' · '+(song.root==='g'?'sol':'ré');
+      menu.append(item);
+    }
+    $('seed').setAttribute('list','goaSeeds');
+  } else $('seed').removeAttribute('list');
   $('energyRead').textContent = r.energy + ' / 5';
   $('motionRead').textContent = r.variation + ' / 5';
   $('swingRead').textContent = r.swing + ' %';
@@ -42410,6 +42595,11 @@ function initComposer() {
     locks.forEach((lock, i) => {
       if (!lock) freeGroup(i);
     });
+    const song=goaEdition.original($('genre').value,+$('seed').value);
+    if(song && !locks.some(Boolean) && !customLiveMotif) {
+      showRecipe({recipe:{...song,bpm:+$('tempoGen').value,length:128},part:+$('partGen').value,locks:locks.slice()});
+      return;
+    }
     refreshRecipe();
   };
   for (const [id, k] of [
@@ -42963,10 +43153,13 @@ const setClock = (bars, bpm) => {
 };
 function setRecipe(list, entry, round = 0) {
   const { blend, ...fields } = entry;
+  const source=goaEdition.original(fields.style,fields.seed);
+  const original=source && !fields.lanes && !fields.motifLive && list.length===128 && (!fields.mode || fields.mode===source.mode);
   const r = {
     mode: styles[fields.style].mode,
     variation: 3,
     feel: studies[fields.style]?.feel ?? 54,
+    ...(original ? source : {}),
     ...fields,
     bpm: list.bpm,
     length: list.length
@@ -43143,8 +43336,11 @@ function titleScore(entry, bar, directed = false) {
     recipe.roIn = entry.serial > 0 ? entry.span : 0;
     recipe.roOut = entry.roOut;
   }
-  if (entry.goaH) recipe.goaH = true;
-  if (directed || entry.goaH) recipe.directed = true;
+  if (goaEdition.matches(r)) {
+    recipe.goaH=true;
+    recipe.fixedBand=true;
+  }
+  if (directed || recipe.goaH) recipe.directed = true;
   // While two titles overlap, ideas leave the low end to the handoff. A note for this phrase only.
   if (!entry.playBars && (age < (entry.span ?? 0) || age + 8 > (r.length ?? 64) - (entry.exitSpan ?? 0))) recipe.relay = true;
   const code = orchestration.override(phraseCode(recipe, phase), entry.instruments);
@@ -48547,7 +48743,7 @@ const liveStudy = demoStyle && !daShowcase && demoQuery.getAll('etude').length==
 function loadGoaH(mode='') {
   loadSetList(setFigures(goaEdition.plan(),mode));
   $('loopSet').checked = false;
-  studioNote('Goa H · 6 titres · 140 BPM · 19 min 39 s · modifie les titres ou lance le set.');
+  studioNote('Goa · 6 titres originaux · 140 BPM · 19 min 39 s · modifie les titres ou lance le set.');
 }
 function openDemo() {
   const spec = studies[demoStyle],
@@ -48561,11 +48757,27 @@ function openDemo() {
   $('genre').onchange();
   $('seed').value = spec.seed;
   refreshRecipe();
+  const seed=Number(demoQuery.get('seed'));
+  const original=goaEdition.original(demoStyle,seed);
   const album = demoStyle === 'goaTrance' && demoQuery.get('edition') === 'H';
+  if (original || album) {
+    const song=original ?? goaEdition.original(demoStyle,goaEdition.plan().tracks[0].seed);
+    showRecipe({recipe:{...song,bpm:spec.bpm,length:128},part:2});
+  }
   if (album) loadGoaH(demoQuery.get('groove')==='1'?'more':'');
   else loadSetList(localSet());
   $('vol').value = 0.32;
   $('vol').oninput();
+  if (original && !album && !liveStudy) {
+    $('partGen').value='0';
+    $('scoreMode').value='cycle';
+    refreshRecipe();
+    useScore(0,recipeFromControls(),true,false);
+    crossTo(0);
+    studioPage('compose');
+    studioNote(titleOf(original)+' · graine '+seed+' · titre entier prêt sur A depuis la mesure 1.');
+    return;
+  }
   if (liveStudy) {
     const full=liveGestures.score(liveStudy);
     const code=arranged(liveGestures.dry(full,liveStudy.key));
@@ -48577,7 +48789,7 @@ function openDemo() {
   }
   studioPage('set');
   studioNote(
-    (album ? 'Goa H · 6 titres · ' : 'Écoute isolée · ') +
+    (album ? 'Goa · 6 titres originaux · ' : 'Écoute isolée · ') +
       spec.label +
       ' · master à 32 % · session habituelle préservée. Exporte pour garder les modifications.'
   );
@@ -57569,7 +57781,7 @@ const liveLab = (() => {
           draft.recipe.hook = e.subject.slice();
           draft.cycleRecall = true;
         }
-        const placed = explicit && figures.place(e.recipe,part,phraseAt(e.recipe,age/8).second,base.code,[requested],
+        const placed = explicit && figures.request(e.recipe,part,phraseAt(e.recipe,age/8).second,base.code,requested,
           name => duo.kept(e.side,name) || duo.silenced(base.P,name));
         if (explicit && !placed) continue;
         const next = placed ? {...base,code:placed.code,P:{...placed.P,offset:base.P.offset}} :
@@ -62745,13 +62957,22 @@ const writing = (() => {
     let recipe, blend;
     if (r.recipe !== undefined) {
       check(r.recipe && Object.hasOwn(styles, r.recipe.style) &&
-        !['style', 'planSeed', 'slot', 'arc', 'bpm', 'length'].some(k => Object.hasOwn(r, k)),
+        !['style', 'planSeed', 'seed', 'slot', 'arc', 'bpm', 'length'].some(k => Object.hasOwn(r, k)),
         'recipe', 'Envoie la recette seule avec le numéro de phrase.');
       try {
         recipe = checkRecipe({ length: 128, ...structuredClone(r.recipe) });
       } catch {
         check(false, 'recipe', 'Recette de titre invalide.');
       }
+    } else if (r.seed!==undefined) {
+      const {style,seed,length=128}=r;
+      check(typeof style==='string' && Object.hasOwn(styles,style),'style','Style inconnu.');
+      check(integer(seed,1,999999) && !['planSeed','slot','arc'].some(k=>Object.hasOwn(r,k)),
+        'seed','Indique la graine du morceau ou le plan du set.');
+      const spec=styles[style], bpm=r.bpm??spec.bpm;
+      check(integer(bpm,70,220) && [64,128,256].includes(length),'recipe','Tempo ou longueur invalide.');
+      const track=goaEdition.original(style,seed) ?? {style,seed,root:spec.root,energy:3};
+      recipe=setRecipe({bpm,length},track);
     } else {
       const { style, planSeed, slot = 1, arc = 'wave', length = 128 } = r;
       check(typeof style === 'string' && Object.hasOwn(styles, style), 'style', 'Niche inconnue.');
@@ -62777,7 +62998,7 @@ const writing = (() => {
     check(r.bar === undefined || r.figure !== undefined, 'figure', 'Précise la figure à placer.');
     if (r.figure !== undefined) {
       check(figures.valid(r.figure) && (r.bar === undefined || integer(r.bar,1,8)), 'figure', 'Figure ou mesure inconnue.');
-      placed=figures.place(recipe,part,section.second,source,[r.figure],undefined,r.bar);
+      placed=figures.request(recipe,part,section.second,source,r.figure,undefined,r.bar);
       check(placed,'figure','Aucune place compatible sur cette phrase.');
       code=placed.code;
     }
@@ -62828,6 +63049,7 @@ const writing = (() => {
           identity: ['session', 'deck', 'title', 'revision'],
           address: 'voice or global',
           composition: { op: 'title.compose', styles: Object.keys(styles), figures:figures.keys.slice(), lengths: [64, 128, 256],
+            bySeed:{style:'goaTrance',seed:168889,phrase:8},
             example: { style: 'ldnSoul', planSeed: 64117, slot: 3, phrase: 6 }, readOnly: true },
           patch: {
             edits: [

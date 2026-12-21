@@ -1,11 +1,22 @@
-# Faire varier la batterie sans perdre le pas
+# Le rythme des morceaux et les figures de batterie
 
-Une danse repose autant sur le retour prévisible d’un appui que sur la surprise qui le précède. On peut l’entendre sans toucher à la basse. Dans [Goa H](https://decarvalhoe.github.io/tripudium/?ecoute=goaTrance&edition=H), prendre pour repères les mesures **60 et 108 de Third Serpent**, comptées depuis le début du titre. Le charleston et la basse y passent déjà ensemble en triolets. Une caisse remplace un des accents attendus. Les deux fins divergent. Ces mesures restent telles qu’elles étaient dans la partition de référence.
+Dans **Composition**, choisir **Psytrance Goa**, puis la **Graine** du morceau. Avec les groupes déverrouillés, chaque graine ci-dessous rappelle la tonalité, les accords, le thème et les 128 mesures du titre. Un lien direct prépare la platine A à la première mesure. Appuyer sur **Jouer** pour écouter.
 
-## Comparer dans le studio
+| Titre | Sol | Ré |
+| --- | --- | --- |
+| Last Monsoon | [743375](https://decarvalhoe.github.io/tripudium/?ecoute=goaTrance&seed=743375) | [481919](https://decarvalhoe.github.io/tripudium/?ecoute=goaTrance&seed=481919) |
+| Hill Top | [794238](https://decarvalhoe.github.io/tripudium/?ecoute=goaTrance&seed=794238) | [696090](https://decarvalhoe.github.io/tripudium/?ecoute=goaTrance&seed=696090) |
+| Saffron | [876183](https://decarvalhoe.github.io/tripudium/?ecoute=goaTrance&seed=876183) | |
+| Third Serpent | | [168889](https://decarvalhoe.github.io/tripudium/?ecoute=goaTrance&seed=168889) |
 
-- [Édition de référence](https://decarvalhoe.github.io/tripudium/?ecoute=goaTrance&edition=H) ou [même set enrichi](https://decarvalhoe.github.io/tripudium/?ecoute=goaTrance&edition=H&groove=1). Dans **Set live**, sélectionner Psytrance Goa puis **Goa H · 6 titres**. Le plan est aussi dans [sets/Goa-H-140.json](../sets/Goa-H-140.json). Les six titres font 128 mesures chacun. Les cinq passages de relais de 16 mesures laissent 688 mesures de musique à 140 BPM.
-- **Batterie → Partition** suit la recette. Les nouvelles compositions peuvent avoir deux ou trois mesures variées. Les six prises de référence conservent leur arrangement. **Plus de figures** ouvre cinq endroits possibles par titre. **Sans ajout** coupe l’intervention automatique. Les notes écrites à la main et les triolets d’origine restent en place.
+Pour entendre le dialogue du kick et de la basse, comparer les mesures **41 à 48** de deux titres. Dans les phrases Goa qui s’y prêtent, quatre lignes partagent un appel, une réponse et un rappel modifié. Selon le morceau, la basse prolonge un contretemps, change de registre ou laisse un vide au kick. Le clap déplace sa réponse et le charleston alterne accents et coups faibles. Ce travail est écrit dans les motifs du code. Le générateur s’en sert aussi pour de nouvelles graines Goa. Il laisse de la place aux breaks, aux prises importées et aux mesures protégées.
+
+Dans **Third Serpent**, retrouver les deux passages en triolets aux mesures **60 et 108** du titre. Le charleston et la basse changent ensemble de subdivision. La caisse prend un accent différent à chaque fin. Les deux mesures conservent leur écriture d’origine.
+
+## Écouter et modifier
+
+- Dans **Set live**, sélectionner Psytrance Goa puis **6 originaux Goa** pour [enchaîner les mêmes titres](https://decarvalhoe.github.io/tripudium/?ecoute=goaTrance&edition=H). L’ancien lien et le [plan JSON](../sets/Goa-H-140.json) restent utilisables. Les cinq fondus de 16 mesures laissent 688 mesures de musique à 140 BPM.
+- **Batterie → Rythme du titre** ajoute automatiquement une ou deux figures dans les phrases compatibles. **Plus de figures** cherche une deuxième réponse sur une autre voix et une autre mesure. **Sans ornements** retire les ajouts automatiques et conserve les motifs écrits dans les lignes, y compris les deux passages en triolets. Ces commandes sont partagées par les 53 styles. Le dialogue de basse décrit ci-dessus est propre à la Goa.
 - **Rythme IA** charge les modèles du relais Ollama. Choisir un modèle, puis **Écrire la batterie** avant de lancer la lecture. Tripudium cherche trois endroits qui respirent dans chaque titre. Le modèle reçoit le style et des possibilités par phrase. Il propose les gestes. Le studio vérifie chaque placement et conserve au plus trois gestes distincts. Survoler le titre dans le graphique pour lire les mesures. **Plan JSON** emporte les choix utilisables sans IA. Changer le réglage Batterie remplace cette sélection sur tout le plan. Exporter avant de comparer.
 - En **code live continu**, ouvrir **Agent → IA locale**, charger les modèles et cocher **Batterie seule**. La prochaine planification Ollama porte sur la batterie. Les autres lignes suivent leur partition et le DJ peut toujours intervenir. Les demandes précédentes en attente sont annulées. Le relais *src/ollama.cjs* doit être à jour. L’option reste cachée avec un ancien relais.
 - Les 45 niches et les huit styles généraux utilisent le même langage et peuvent figurer dans un plan préparé par Ollama. La direction continue garde ses 45 profils de niche. Les échantillons Ableton restent sur le poste qui les fournit. La version en ligne peut jouer avec ses propres timbres.
@@ -50,19 +61,21 @@ Le premier chiffre désigne la mesure dans le bloc de huit. Si on boucle ce bloc
 
 ```js
 const vocabulaire = TripudiumLive.request({op:'language.schema'}).figures
+const serpent = TripudiumLive.request({op:'title.compose', style:'goaTrance', seed:168889, phrase:8})
 const essai = TripudiumLive.request({
   op:'title.compose', style:'goaTrance', planSeed:38191,
   slot:1, phrase:5, figure:'shade', bar:3
 })
 ```
 
-Le résultat est une proposition de partition. Un refus de placement garde la source intacte. Pour reprendre un titre existant, envoyer `recipe` avec `phrase` et omettre les paramètres de génération du titre. Un plan peut conserver `figures` sous la forme `[[6,6,"cascade"],[7,6,"relay"]]`. Les deux nombres sont la phrase et la mesure, comptées depuis un. Le premier geste tombe donc à la mesure 46 du titre.
+Utiliser `seed` pour demander le morceau directement. La phrase 8 de Third Serpent couvre les mesures 57 à 64. Utiliser `planSeed` et `slot` pour choisir une place dans un plan généré. Le résultat est une proposition de partition. Un refus de placement garde la source intacte. Pour reprendre un titre existant, envoyer `recipe` avec `phrase` et omettre les paramètres de génération du titre. Un plan peut conserver `figures` sous la forme `[[6,6,"cascade"],[7,6,"relay"]]`. Les deux nombres sont la phrase et la mesure, comptées depuis un. Le premier geste tombe donc à la mesure 46 du titre. Si une nouvelle réponse rythmique empêche de relire un choix déjà enregistré, le moteur réessaie avec le motif antérieur de cette seule mesure.
 
 L’automatisation exclut les prises Live importées et les relais du plan. Elle tient compte des marques Garder et des corrections appliquées. Une figure incompatible peut être écartée. Une proposition déjà présente reste en un seul exemplaire. En préparation locale, une décision incompatible avec la phrase proposée peut être déplacée vers une autre des trois phrases disponibles. Le plan enregistre l’emplacement effectivement retenu. Aucun appel au modèle n’est nécessaire pour le relire.
 
 ### Vérifier la musique
 
-- `node tests/figures.cjs --long` parcourt les 53 styles sur 64, 128 et 256 mesures et vérifie les variantes de Goa H. Les mesures de référence sont testées dans les deux versions.
+- `node tests/figures.cjs --long` parcourt les 53 styles sur 64, 128 et 256 mesures et vérifie les figures automatiques.
+- `node tests/rythme-seeds.cjs` compare les 768 mesures des six originaux dans le compositeur, le set et l’API. Il vérifie les deux triolets et les motifs distincts de basse.
 - `node tests/goa-percussions.cjs` et `node tests/goa-temps.cjs` contrôlent les contretemps et le jeu entre les lignes.
 - `node tests/figures-ollama.cjs nom-du-modèle` demande des propositions à un Ollama déjà installé, avec des partitions de test. Ne nécessite aucun abonnement.
 - Pour une écoute critique, garder les mêmes sons, comparer huit mesures avant et après le geste, puis écouter la reprise. Noter séparément dans l’Atelier le placement, la dynamique et l’envie de retrouver le motif. Ces contrôles musicaux restent à faire à l’oreille.
