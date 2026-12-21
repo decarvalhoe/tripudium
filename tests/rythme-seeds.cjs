@@ -22,6 +22,7 @@ async function inspect(plan) {
     const song=arrangement(native);
     check(song.length===128 && native.root===r.root && eq(native.hook,r.hook) && eq(native.chords,r.chords),'seed '+seed);
     const kick=new Set(),bass=new Set(),clap=new Set(),hat=new Set(),pattern=[];
+    const saffron={active:0,full:0,singles:[],soft:0};
     let full=0, turns=0;
     for(let age=0;age<128;age+=8){
       const a=titleScore(e,e.start+age), P=compile(a.code), plain=compile(a.code.replace(/ figure [1-8]:[a-z]+/g,''));
@@ -35,6 +36,15 @@ async function inspect(plan) {
         const raw=lines(plain,j);
         check(!hits.kick.some(([t])=>hits.bass.some(([s])=>s===t)),'kick sur basse '+seed+' m.'+(j+1));
         check(!hits.clap.some(([t])=>hits.hat.some(([s])=>s===t)),'mains doublées '+seed+' m.'+(j+1));
+        if(seed===876183 && hits.clap.length) {
+          const strong=hits.clap.filter(([,v])=>v!=='o').map(([t])=>t);
+          check(strong.length && strong.every(t=>(t===2400 || t===7200) &&
+            hits.kick.some(([s])=>s===t)),'Saffron · clap sans appui m.'+(j+1));
+          saffron.active++;
+          if(strong.length===2) saffron.full++;
+          else saffron.singles.push(j+1);
+          saffron.soft+=hits.clap.length-strong.length;
+        }
         if (j>=16 && j<112 && hits.bass.length) {
           for (const [name,seen] of Object.entries({kick,bass,hat,clap}))seen.add(raw[name].map(([t])=>t).join());
           pattern.push(raw.bass.map(([t])=>t).join());
@@ -52,6 +62,10 @@ async function inspect(plan) {
     }
     check(bass.size>=5 && hat.size>=5 && clap.size>=4 && kick.size>=2 && full>=38,'variété '+JSON.stringify([seed,kick.size,bass.size,clap.size,hat.size,full]));
     check(turns===(seed===168889 ? 2 : 0),'rappels');
+    if(seed===876183) {
+      check(saffron.active===70 && saffron.full===63 && saffron.soft>0,'Saffron · silences et réponses');
+      check(eq(saffron.singles,[25,27,64,88,100,108,120]),'Saffron · appuis simples');
+    }
     signatures.add(pattern.join('/'));
     report.push([seed,kick.size,bass.size,clap.size,hat.size]);
   }
