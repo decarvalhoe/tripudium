@@ -36,6 +36,16 @@ Le choix manuel d’une ligne s’écrit dans la partition sous la forme `sound 
 
 La pulsation commune reste à 140 BPM dans le set de référence. La graine choisit les timbres, les attaques du charleston, le placement de la basse, le rythme des réponses, les silences du thème et les entrées dans le break. L’autopilote pénalise les ensembles des trois titres précédents. Un geste sur une ligne peut faire varier la phrase en gardant l’ensemble du titre. La ligne acide écoute les attaques du thème avec `avoid lead`.
 
+## Placement du thème et réponses de la 303
+
+Le pilote garde les attaques, les notes tenues et les silences du titre lorsqu’il développe le thème. Il change les hauteurs en fonction de la progression d’accords. Les six profils gardent ainsi leur débit propre. Les fins de phrase peuvent alimenter un écho croisé. Le miroir stéréo porte sur la percussion.
+
+Le contrôle des propositions automatiques vérifie la durée des notes du solo et de l’acide sur huit mesures. Il repère aussi une réponse qui commence juste après le troisième temps et se poursuit entièrement une double croche derrière les croches. Une entrée syncopée suivie d’un appui reste possible. Tu peux écrire librement ta ligne dans le code. Une demande du modèle qui introduit un conflit de placement passe par la validation du DJ.
+
+Quand le dialogue entre platines est actif, la nouvelle ligne acide peut répondre une mesure avant le transfert du grave. L’agent relit les deux partitions après les coupures du mix. Un titre enregistré conserve ses notes. La correction du générateur s’entend sur les nouvelles phrases.
+
+Le test `node tests/goa-temps.cjs --long` utilise des partitions synthétiques. Il contrôle les six profils, trois intentions, la relecture et les passages entre platines. Le contrôle porte sur les événements musicaux. Le temps de montée propre à un échantillon reste à juger à l’écoute.
+
 ## Ce que lit le navigateur
 
 - Le lecteur accepte les fichiers AIFF et AIFC PCM pris en charge, ainsi que WAV et les formats audio que le navigateur sait décoder. Pour les fichiers isolés, la convention de la Core Library associe C3 au do central, note MIDI 60. Une note fondamentale explicite dans un preset prime.

@@ -110,18 +110,22 @@ async function main() {
           ok(P.v.length === 8 && P.bpm === studies[id].bpm && P.offset === item.start, msg + ' score');
           const rebuilt = compile(d.code),
             stats = artDirection.scan(rebuilt, c - item.start);
-          ok(
-            stats.sum > 0 &&
-              stats.sum === meta.sum &&
-              P.v.every(v => stats.stats[v.name].hash === meta.voices.find(x => x.name === v.name).hash),
-            msg + ' notes'
-          );
+          const matches = (scan, info) => scan.sum === info.sum &&
+            scan.totals.every((n,j) => n === info.totals[j]) &&
+            info.voices.every(v => scan.stats[v.name]?.hash === v.hash);
+          ok(matches(stats, meta), msg + ' notes');
+          // A relay can deliberately mask the incoming kick and its only
+          // melodic voice. Then the outgoing deck must carry all eight bars.
+          if (!stats.sum) ok(blending && meta.relay?.names[item.side].length, msg + ' empty without handoff');
           if (meta.different.length) {
             changes++;
             for (const v of meta.voices) if (meta.different.includes(v.name)) families.add(v.family);
           }
           if (blending) {
             ok(out && pair[out.side] && pair[out.side].agentEntry === out, msg + ' two decks');
+            const old = pair[out.side], other = artDirection.scan(compile(old.code), c - out.start);
+            ok(matches(other, old.P.liveInfo), msg + ' outgoing notes');
+            if (!stats.sum) ok(other.totals.every(n => n > 0), msg + ' empty relay');
             transitions++;
           }
           for (const t of [c, c + 3.75, c + 7.99]) {
