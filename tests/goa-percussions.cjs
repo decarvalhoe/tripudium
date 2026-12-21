@@ -40,6 +40,18 @@ async function checkHands(plan) {
         }
         if (a.filter(t => t[1] === 'x').length === 1) stats.singles++;
         stats.ghost += both.filter(t => t[1] === 'o').length;
+        for (const e of cyc(hat, P, b, hat, true)) {
+          check(Math.abs(e.b - e.writtenBeat) < 1e-7, label + ' décalage du charleston');
+        }
+        const main = h.filter(([,v]) => v === 'x').map(([t]) => t);
+        const ghost = h.filter(([,v]) => v === 'o').map(([t]) => t);
+        check(main.every(t => t % 4 === 2), label + ' faux contretemps');
+        for (const t of ghost) {
+          const anchor = Math.floor(t / 4) * 4 + 2;
+          check(main.includes(anchor) && Math.abs(anchor - t) === 1, label + ' frappe sans appui');
+          check(t > anchor || main.includes(anchor - 4), label + ' anticipation après un vide');
+          check(!ghost.includes(2 * anchor - t), label + ' ornement doublé');
+        }
         for (const [t] of h) {
           const at = b + t / 16, cut = hat.p.cut(at);
           check(cut >= 3000 && cut <= 10000 && hat.p.tune(at) < 0, label + ' brillance');
@@ -57,6 +69,7 @@ async function checkHands(plan) {
     const entry = {recipe:r, start:0, serial:0};
     const code = titleScore(entry, 96, true).code;
     check(!/^top (?:roulis|orient)\b|^hat .* layer serre /m.test(code), 'Doublure ' + slot);
+    check(!/^hat .* late /m.test(code), 'Retard de régie ' + slot);
     const picked = titleScore({...entry, instruments: {hat:'dust', clap:'palm'}}, 96, true).code;
     check(line(compile(picked), 'hat').sound === 'dust' && line(compile(picked), 'clap').sound === 'palm', 'Choix DJ');
     const strip = code.split('\n').find(l => l.startsWith('hat '));
@@ -95,6 +108,14 @@ async function checkHands(plan) {
     const pair = planSetBar(run,c), {item} = locateSet(run,c);
     const d = pair[item.side], P = compile(d.code);
     check(d.P.liveInfo && line(P, 'hat') && line(P, 'clap'), 'Pilote ' + c);
+    const hat = line(P, 'hat'), bass = line(P,'bass');
+    for (let b = c-item.start; b < c-item.start+8; b++) {
+      const tri = cyc(bass,P,b,bass,true).some(e => Math.abs(e.writtenBeat*16-Math.round(e.writtenBeat*16)) > 1e-5);
+      if (tri) continue;
+      for (const e of cyc(hat,P,b,hat,true)) if (e.v === 'x') {
+        check(Math.abs(e.b*16%4-2) < .001, 'Contretemps du pilote ' + item.recipe.seed + ' m.' + (b+1) + ' ' + e.b);
+      }
+    }
     check(!/^top roulis\b|^hat .* layer serre /m.test(d.code), 'Boucle parasite ' + c);
     stats.live++;
   }
