@@ -14589,6 +14589,49 @@ const goaEdition = (() => {
       },
     },
   };
+  // The short and extended arrangements select whole pages of the same score.
+  const half=(r,part,pass)=>r.length===64
+    ? Number((r.seed===743375 ? [2,5,7] : [2,3,6,7]).includes(part))
+    : pass%2;
+  function page(r,age) {
+    const {part,second}=phraseAt(r,Math.floor(age/8));
+    return parts[r.seed]?.[part*16+half(r,part,second)*8+1];
+  }
+  // A commissioned theme is a variation on this title. On a page rewritten
+  // in the studio, recall its own harmony as well as its melody. Never infer
+  // this relationship from a seed alone for imports or DJ edits.
+  function recipeAt(entry,age) {
+    const r=entry.recipe, source=entry.external && entry.goaH && entry.beforeTheme?.recipe;
+    if (!source || source.seed!==r.seed || source.length!==r.length || source.style!==r.style ||
+        source.root!==r.root || source.mode!==r.mode || r.lanes || r.motifLive || !matches(source)) return r;
+    if (!page(source,age) && !reserved(source,age)) {
+      // A new melodic subject does not invalidate the drum arrangement.
+      return {...r,goaVariation:true};
+    }
+    return source.bpm===r.bpm ? source : {...source,bpm:r.bpm};
+  }
+  // The director can change the mix, filter and sends. Compare the events
+  // after listen/avoid too: a different lead can erase an untouched acid reply.
+  function keeps(r,age,before,after) {
+    if (r.style!=='goaTrance' || (!r.goaVariation && !matches(r))) return true;
+    if (reserved(r,age)) return before.v.every((v,i)=>v.raw===after.v[i]?.raw);
+    const changes=page(r,age) ?? {};
+    const lockClap=r.seed===876183;
+    if (!lockClap && !Object.keys(changes).length) return true;
+    const dialogue=changes.lead || changes.acid;
+    for (const v of before.v) {
+      if (!Object.hasOwn(changes,v.name) && !(lockClap && v.name==='clap') &&
+          !(dialogue && (v.name==='lead'||v.name==='acid'))) continue;
+      const w=after.v.find(x=>x.name===v.name);
+      if (!w || v.sound!==w.sound) return false;
+      for (let m=age;m<age+8;m++) {
+        const a=cyc(v,before,m), b=cyc(w,after,m);
+        if (a.length!==b.length || a.some((e,i)=>e.b!==b[i].b || e.d!==b[i].d ||
+            e.v!==b[i].v || (e.velocity??1)!==(b[i].velocity??1))) return false;
+      }
+    }
+    return true;
+  }
   function write(r, section, pass, code) {
     const first = section * 16 + pass * 8 + 1;
     const changes = parts[r.seed]?.[first];
@@ -14601,7 +14644,7 @@ const goaEdition = (() => {
   // clap to the final kick part, including the outgoing handover. Work on the
   // written pattern only so flams, dynamics and the DJ's overrides survive.
   function backbeat(r,part,pass,code) {
-    if (r.seed!==876183 || !matches(r) || ![1,2,3,5,6,7].includes(part)) return code;
+    if (r.seed!==876183 || (!r.goaVariation && !matches(r)) || ![1,2,3,5,6,7].includes(part)) return code;
     const c=labCraft.read(code,r,part,pass);
     const lane=k=>c.strips.find(x=>x.v.name===k);
     const clap=lane('clap'), kick=lane('kick'), hat=lane('hat'), hand=lane('conga');
@@ -14631,7 +14674,8 @@ const goaEdition = (() => {
     return structuredClone(r);
   }
   const family=seed=>tracks.findIndex(t=>t.seed===seed);
-  return { plan, matches, write, backbeat, original, family, song, label, programme, names, reserved, size:tracks.length };
+  return { plan, matches, write, backbeat, original, family, song, label, programme, names, reserved,
+    half, recipeAt, keeps, size:tracks.length };
 })();
 
 
@@ -14964,6 +15008,10 @@ const figures = (() => {
           if (reviewBook.protectedAt(r,v.name,at+1)) continue;
           // The original ternary interlock, including its clap, owns this bar.
           if (r.style==='goaTrance' && r.seed===168889 && (at===59 || at===107)) continue;
+          // Saffron follows the last kick with its clap. When choosing a
+          // break, leave both in place or use a bar the clap already rests on.
+          if (!exactBar && name==='gap' && r.seed===876183 && (r.goaVariation || goaEdition.matches(r)) &&
+              P.v.some(w=>w.kind==='clap' && cyc(w,P,at).length)) continue;
           if (r.style!=='tribalPsy' && P.v.some(w=>['bass','kick','hat','clap','snare'].includes(w.kind) &&
             notesOf(w,P,at).some(e=>Math.abs(e.b*12-Math.round(e.b*12))<1e-6 && !straight(e)))) continue;
           const prior=cyc(v,P,at);
@@ -42120,8 +42168,7 @@ function scoreCode(r, part = 1, round = 0, second = 0) {
   if (r.goaH && r.length!==128 && goaEdition.matches(r)) {
     const width=r.length/64;
     // The short Last Monsoon uses the straight halves of the drum breaks.
-    const latter=r.seed===743375 ? [2,5,7] : [2,3,6,7];
-    second=width===1 ? Number(latter.includes(part)) : pass%2;
+    second=goaEdition.half(r,part,pass);
     const figures=Array.isArray(r.figures) ? r.figures
       .filter(([p])=>p===part*width+pass+1)
       .map(([,b,k])=>[part*2+second+1,b,k]) : r.figures;
@@ -43417,7 +43464,7 @@ const titleOnAir = entry => playing && !!showRun?.entries.includes(entry) && nex
 // any metering, audition, live mixing or assignment to a deck.
 function titleScore(entry, bar, directed = false) {
   const age = bar - entry.start,
-    r = entry.recipe,
+    r = goaEdition.recipeAt(entry,age),
     phase = entry.playBars ? hybrid.phrase(entry, age) : age / 8,
     section = phraseAt(r, phase);
   const part = section.part;
@@ -48178,7 +48225,8 @@ function development(ctx) {
     return ((x ^ (x >>> 16)) >>> 0) / 4294967296;
   };
   function context(run, item, bar, brief) {
-    const { recipe: r, round, index } = item,
+    const { round, index } = item,
+      r = goaEdition.recipeAt(item,bar-item.start),
       who = profile(r.style),
       tracks = run.list.tracks;
     const age = bar - item.start,
@@ -48680,6 +48728,7 @@ function development(ctx) {
   function accept(before, after, source, age, r) {
     // Recount answers that depend on an edited attack, without claiming the
     // director rewrote those lines or changing ownership of the DJ's code.
+    if (r.style==='goaTrance' && !goaEdition.keeps(r,age,before.P,after.P)) return false;
     const t = after.trace, affected = t.changed.slice();
     for (const v of after.P.v)
       if (v.avoid && t.changed.includes(v.avoid) && !affected.includes(v.name)) affected.push(v.name);
@@ -48767,7 +48816,7 @@ function development(ctx) {
     if (run.flow && item.serial != null) {
       ctx.band = orchestration.design(ctx.r.style, ctx.r.seed).band;
       ctx.timbre = data.P.v[ctx.band.solo].sound;
-      const source = data.agentEntry?.recipe || item.recipe;
+      const source = data.agentEntry?.recipe ? goaEdition.recipeAt(data.agentEntry,ctx.age) : ctx.r;
       ctx.titleHead = titleArt.motif(ctx.band, source, ctx.fingerprint, false).head;
       ctx.recall = !!item.cycleRecall;
     }
@@ -57908,7 +57957,8 @@ const liveLab = (() => {
       canvas = { ...e, recipe: r };
     }
     const prior = f.history.findLast(p => p.serial === e.serial);
-    const raw = summary(base, age, f.style, e.recipe.chords);
+    const scoreRecipe=goaEdition.recipeAt(e,age);
+    const raw = summary(base, age, f.style, scoreRecipe.chords);
     const references = f.fingerprints.filter(t => t.serial !== e.serial && t.part === part);
     const mean = f.history.slice(-5).reduce((v, p) => v + p.sum, 0) / Math.max(1, Math.min(f.history.length, 5));
     const pressure = mean > 0 && raw.sum > mean * 1.33;
@@ -57922,8 +57972,8 @@ const liveLab = (() => {
     const requested = cue && order?.figure && figures.valid(order.figure) &&
       cue === (figures.melodic(order.figure) ? 'hook' : 'drums') ? order.figure : null;
     const rhythm = !manual && rhythmOnly(f.pilot);
-    const repertoire=goaEdition.matches(e.recipe);
-    const reserved=goaEdition.reserved(e.recipe,age) && !manual;
+    const repertoire=scoreRecipe.goaVariation || goaEdition.matches(scoreRecipe);
+    const reserved=goaEdition.reserved(scoreRecipe,age) && !manual;
     const pool = blending || reserved || (repertoire && !cue) || (rhythm && (!requested || cue!=='drums'))
       ? ['keep']
       : cue
@@ -57958,15 +58008,17 @@ const liveLab = (() => {
           draft.recipe.hook = e.subject.slice();
           draft.cycleRecall = true;
         }
-        const placed = explicit && figures.request(e.recipe,part,phraseAt(e.recipe,age/8).second,base.code,requested,
+        const placed = explicit && figures.request(scoreRecipe,part,phraseAt(scoreRecipe,age/8).second,base.code,requested,
           name => duo.kept(e.side,name) || duo.silenced(base.P,name));
         if (explicit && !placed) continue;
+        if (placed && repertoire && !order?.hinted && !goaEdition.keeps(scoreRecipe,age,base.P,placed.P)) continue;
         const next = placed ? {...base,code:placed.code,P:{...placed.P,offset:base.P.offset}} :
           type === 'keep' ? base : writeSetPhrase(draft, bar, directed);
         next.agentEntry = e;
         // The subject must follow this candidate's reharmonisation, not the original entry.
-        const v = blending || rhythm || placed || requested || reserved ? next : artDirection.direct(run, draft, bar, { ...next, P: { ...next.P } }, brief);
-        const stat = summary(v, age, f.style, draft.recipe.chords);
+        const v = blending || rhythm || placed || requested || reserved || (repertoire && cue==='keep')
+          ? next : artDirection.direct(run, draft, bar, { ...next, P: { ...next.P } }, brief);
+        const stat = summary(v, age, f.style, draft===e ? scoreRecipe.chords : draft.recipe.chords);
         if (
           v.P.bpm !== run.list.bpm ||
           v.P.v.length !== 8 ||
@@ -63382,6 +63434,7 @@ const writing = (() => {
       ready(q, nextBar);
       q.at ??= Math.ceil(nextBar / (+$('quant').value || 1)) * (+$('quant').value || 1);
       ready(q, q.at);
+      q.approvedByDJ = true;
       setState(q, 'ready');
     } catch (e) {
       setState(q, e.reason || 'conflict', e);
@@ -63422,6 +63475,12 @@ const writing = (() => {
       if (incoming && !incoming.agentEntry && !incoming.automatic && !incoming.score)
         fail('changed', 'Envoi du DJ prioritaire.');
       const { code, P } = compose(q, d);
+      const entry = d.agentEntry || d.origin;
+      if (q.author==='model' && !q.approvedByDJ && !q.order?.hinted && entry?.recipe?.style==='goaTrance') {
+        const age = Math.floor(Math.max(0,c-entry.start)/8)*8;
+        check(goaEdition.keeps(goaEdition.recipeAt(entry,age),age,d.P,P),
+          'changed','Passage réécrit dans la partition Goa. La proposition modifierait ses notes.');
+      }
       q.previous = d.code;
       P.offset = P.formText !== d.P.formText && P.form ? c : d.P.offset;
       if (d.P.liveInfo) P.liveInfo = { ...d.P.liveInfo };
