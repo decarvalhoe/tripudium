@@ -8862,6 +8862,7 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
      <div class="lcForm"><button id="localList">Voir les modèles</button><select id="localModel" aria-label="Modèle Ollama" disabled><option>Non connecté</option></select></div>
      <div class="lcForm"><button class="go" id="localStart" disabled>Activer en continu</button></div>
      <div class="lcForm"><label>Gestes du modèle<select id="localDepth" title="Amplitude des prochaines courbes Ollama. Les potentiomètres du DJ restent indépendants."><option value="studio">Dosés par réglage</option><option value="raw">Amplitude brute</option></select></label></div>
+     <label id="localDrumsRow" hidden><input id="localDrums" type="checkbox"> Batterie seule · les nouvelles consignes Ollama portent sur le rythme. Les autres lignes suivent la partition.</label>
      <div id="localPulseRow" hidden>
       <label><input type="checkbox" id="localPulse" checked> Relancer le mix toutes les 8 mesures</label>
       <label title="Évite les prochains gestes de panoramique, réverbération et délai sur le kick et la basse. Tu peux les demander via + Cible."><input type="checkbox" id="localAnchor" checked> Garder le grave stable en jeu libre</label>
@@ -9050,8 +9051,10 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
     <label>BPM<input id="setTempo" type="number" min="70" max="220" value="126"></label>
     <label>Par titre<select id="setLength"><option value="64">64 mesures</option><option value="128">128 mesures</option><option value="256">256 mesures</option></select></label>
     <label>Graine<input type="number" id="setSeed" min="1" max="999999" value="513"></label>
+    <label>Batterie<select id="setFigures" title="Variations ponctuelles sur les lignes existantes, hors des fondus"><option value="">Partition</option><option value="more">Plus de figures</option><option value="off">Sans ajout</option><option value="mixed" disabled>Par titre</option></select></label>
     <button id="rollSet" aria-label="Nouvelle graine" title="Nouvelle graine et nouveau plan">↻</button>
     <button id="makeSet">Composer le set</button>
+    <button id="goaSetH" hidden title="Charger les six titres Goa de l’Atelier à 140 BPM">Goa H · 6 titres</button>
    </div>
    <div id="djCard">
     <div class="setLine"><b id="setMode">PRÊT</b><strong id="setTitle"></strong><span id="setTime"></span></div>
@@ -9063,6 +9066,7 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
    <div class="setLine" id="setFiles">
     <button id="daEdit" aria-label="Direction artistique" title="Composer avec un motif et piloter le suivi visuel">Direction</button>
     <a class="daBook" href="recherche/index.html" target="_blank" rel="noopener noreferrer">Carnet ↗</a>
+    <select hidden id="setDrumModel" aria-label="Modèle Ollama pour la batterie"></select><button id="setDrumAI" title="Préparer les figures de chaque titre avec Ollama sur ce poste">Rythme IA</button>
     <button id="setAgent">Avec un modèle</button>
     <button id="readSet">Ouvrir</button><input type="file" hidden id="setFile" accept=".json,application/json">
     <button id="writeSet">Plan JSON</button>
@@ -14298,6 +14302,515 @@ const labCraft = (() => {
 // A title keeps its ensemble and rhythmic grammar through its sections.
 // Instrument changes are applied before the performer's per-line overrides.
 // The hook and chord fields remain editable, including for imported seeds.
+// Goa H. The set is a normal plan. Only the phrases rewritten at the desk
+// are scored here. Each key is the first bar, counted from one. Kit names,
+// sample IDs, personal reviews and per-deck controls stay outside the score.
+const goaEdition = (() => {
+  const tracks = [
+    [743375, 'g', 2, 3, [0,1,0,6], [4,3,4,null,6,null,7,7]], // Last Monsoon
+    [794238, 'g', 3, 3, [0,0,1,6], [0,null,0,0,1,-4,-4,-3]], // Hill Top
+    [876183, 'g', 3, 4, [0,6,1,3], [0,null,-1,7,null,7,9,7]], // Saffron
+    [168889, 'd', 3, 3, [0,1,1,6], [4,null,3,2,1,0,0,0]], // Third Serpent
+    [481919, 'd', 2, 3, [0,0,1,0], [0,-1,0,2,null,0,0,null]], // Last Monsoon Re
+    [696090, 'd', 4, 4, [0,1,0,6], [4,null,4,4,null,5,7,4]], // Hill Top Re
+  ].map(([seed, root, energy, variation, chords, hook]) =>
+    ({style:'goaTrance', seed, root, mode:'hijaz', energy, variation, chords, hook, swing:0, feel:0, blend:'long'}));
+  function plan() {
+    return {bpm:140, length:128, tracks: structuredClone(tracks)};
+  }
+  // A new progression, custom melody or Live lane belongs to its author.
+  function matches(r) {
+    if (r.style !== 'goaTrance' || r.length !== 128 || r.mode !== 'hijaz' || r.motifLive || r.lanes || r.goaGuide || r.lab === false) return false;
+    const t = tracks.find(t => t.seed === r.seed);
+    return !!t && r.root === t.root && r.variation === t.variation && !r.swing && !r.feel &&
+      t.chords.every((n,i) => n === r.chords[i]) && t.hook.every((n,i) => n === r.hook[i]);
+  }
+  // Open, muted, low, high and slap. Sustain the last articulation between
+  // strokes so the filter and decay do not reset in the middle of a hit.
+  const cells = {
+    air: '..L..o.S..m..lH. .o.H..L....m.S.o ..L..o.S.l.m..H. .....m.o..L..... ..L..o.S..l.o.H. .m.H.l...o.S..Lo ..L..o.S..mH..l. .m.o.L.H.m.S....',
+    rise: '.oL..m.S..L..lH. .m.H..Lo...m.S.l ..L..m.S.ol.m.H. .m..o.HL.m.S...o ..L..m.S..LH.oH. .m.H.l.o.mLS..Lo ..L..m.S.oHL..oH .L.m.H.oLHmS....',
+    coast: '.m.S..lo.L.H..m. ...L.m.H..o..SL. .m.S..lo.L.H.m.o ..l..m.H.oL....S .m.S..lo.L.H.oH. .l.o.m.H.mL..S.o .m.S.oLH.m.L..Ho ..L..m.S..lH....',
+    shore: '..L..m.H.o.S..lo .m.H..L..o.l.SH. ..L..m.H..oS.l.H ...o.L.m.H.S...o ..L..m.H.o.S.l.H .o.H..Lm..oS.l.o ..L..m.H.oHS..lH .m.L.oSH.L.mS...',
+    snake: '...L..m...H..oS. .o.l.H...m.S..L. ...L..m...H.o.Sl ..l..o.S..LH.... ...L..m..oH..lS. .m.H..lo.m.S.oL. ...L.om...H..oSH .L.m.H.o.m.L....',
+    saffron: '...L.m.....H.o.. .m...l.S.o....H. ...L.m.H...S.l.. ..oL.H...m...SH. ...L.m...l.H..S. .m.H.l...o.S...o ...L.m.H.o.S.l.H .m.L...H.l.S....',
+  };
+  const touch = {
+    '.':['~',.14,.09,0,2100], o:['o',.22,.047,.45,1900], m:['x',.132,.059,-.35,2800],
+    l:['x',.198,.101,-1.2,4700], L:['x',.303,.174,-1.2,7600],
+    H:['x',.269,.128,1.8,8400], S:['x',.319,.076,2.2,11000]
+  };
+  function hands(name) {
+    const bars = cells[name].split(' ').map(bar => [...bar].map(x => touch[x]));
+    function lane(i) {
+      const rows = bars.map(bar => {
+        const events = [];
+        for (const stroke of bar) {
+          const last = events.at(-1);
+          if (i && last && (stroke[0] === '~' || stroke[i] === last.v)) last.n++;
+          else events.push({v:stroke[i], n:1});
+        }
+        return '[' + events.map(({v,n}) => String(v).replace(/^0\./,'.') + (n > 1 ? '@'+n : '')).join(' ') + ']';
+      });
+      return '"<' + rows.join(' ') + '>"';
+    }
+    return ['conga','gain','decay','tune','cut'].map((key,i) => key+' '+lane(i)).join(' ') +
+      ' pan .28 room .15 feel ' + (name === 'saffron' ? '0' : '.15') + ' vary .04';
+  }
+  const parts = {
+    // Last Monsoon
+    743375: {
+      9: {
+        conga: 'conga "<[~ x ~ o ~ x ~@10] [~@3 x ~ ~ o ~ ~ x ~@6] [~@6 x ~ ~ o ~ x ~@4] [~@9 x ~@3 o ~ x] [~ x ~ o ~ x ~@10] [~@3 x ~ ~ o ~ ~ x ~@6] [~@6 x ~ ~ o ~ x ~@4] ~>" gain .35 vary .18 room .15 pan .28 mask "<~ x>"',
+      },
+      25: {
+        lead: 'lead "<[4@4 ~@2 3 4 ~ 6 7@2 ~ 6@2 4] [3@3 2 ~ 1@2 0 ~ -1@3 0@4] [5@4 ~@2 4 5 ~ 6 7@2 ~ 8@2 7] [5@3 4 ~ 3@2 1 -2@4 ~@2 -3 -2] [-3@3 -2 ~ -1@2 0 ~@2 4 7 6@2 4@2] [3 ~ 2@2 0@4 ~ -1 -3 0 ~ 1@2 2] [3@3 ~@2 1 3@2 -1@3 ~ -4 ~ -1@2] [-3@2 -2 -1 0@2 -1 ~ -3@4 ~@4]>" gain .34 decay .33 color .39 vary .12 width .22 cut 999..5483/16:sin reso 4 room .19 delay .27 pan .08 layer zither .27',
+      },
+      57: {
+        top: 'top roulis "<0.34 0.34 0.34 0.34 0.34 0.34 0.34 0.34>"',
+        clap: 'clap "<[~@4 x ~@7 x ~@3] [~@4 x ~@7 x ~@3] [~@4 x ~@7 x ~@3] [~@4 x ~@7 x ~@3] [~@4 x ~@7 x ~@3] [~@4 x ~@7 x ~@3] [~@4 x ~@7 x ~@3] [~@4 x ~@7 x ~@3]>" gain 0.530 room .12 decay .16 feel 0 layer daf 0.46',
+        hat: 'hat "<[~@2 x ~@3 x x ~@2 x ~@3 x ~] [~@2 x ~@3 x x ~@2 x ~@5] [~@2 x ~@3 x x ~@2 x ~@3 x ~] [~@2 x ~@3 x x ~ x ~@4 x [x x]] [~@2 x ~@3 x x ~@2 x ~@3 x ~] [~@2 x ~@3 x x ~@2 x ~@5] [~@2 x ~@3 x x ~@2 x ~@3 x ~] [~@2 x ~@3 x x ~ x ~@4 x [x x]]>" gain "[0.214 0.305 0.840 0.389]*4" cut 10600 decay 0.071 feel 0 late 0.0018 vary .18 layer serre 0.24',
+      },
+      65: {
+        conga: hands('air'),
+      },
+      73: {
+        conga: hands('rise'),
+      },
+      81: {
+        top: 'top roulis "<0.34 0.34 0.34 0.34 0.34 0.34 0.34 0>"',
+        clap: 'clap "<[~@4 x ~@7 x ~@3] [~@4 x ~@7 x ~@3] [~@4 x ~@7 x ~@3] [~@4 x ~@7 x ~@3] [~@4 x ~@7 x ~@3] [~@4 x ~@7 x ~@3] [~@4 x ~@7 x ~@3] [~@4 x ~@7 x ~@3]>" gain 0.530 room .12 decay .16 feel 0 layer daf 0.46',
+        hat: 'hat "<[~@2 x ~@3 x x ~@2 x ~@3 x ~] [~@2 x ~@3 x x ~@2 x ~@5] [~@2 x ~@3 x x ~@2 x ~@3 x ~] [~@2 x ~@3 x x ~ x ~@4 x [x x]] [~@2 x ~@3 x x ~@2 x ~@3 x ~] [~@2 x ~@3 x x ~@2 x ~@5] [~@2 x ~@3 x x ~@2 x ~@3 x ~] [~@2 x ~@3 x x ~ x ~@4 x [x x]]>" gain "[0.214 0.305 0.840 0.389]*4" cut 10600 decay 0.071 feel 0 late 0.0018 vary .18 layer serre 0.24',
+      },
+      97: {
+        reel: 'reel "[~@6 -1@2, ~@2 5@2 ~@2 5@2, 9@2 10@2 9@2 10@2]" gain 0.136 width .8 room .4 cut 1243..3277/32:tri feel 0 slow 8 hold .8 dip .35 inhale 0.85 layer cello 0.5',
+        lead: 'lead "<[4@2 ~ 4 5@2 6 ~ 7@2 ~@6] [~@5 4 7@2 ~ 6@2 5 4@2 ~@2] [~@8 5@2 6 ~ 8 ~ 10@2] [8@2 ~ 6 5@2 ~@10] [4@2 ~ 6 7@2 6 ~ 4 ~@7] [~@5 4@2 5 6@2 ~ 7 ~ 6 4@2] [~@8 -4 ~ 1@2 3 ~ 1@2] [3 ~ 0 1 3@2 1 ~@9]>" gain .376 decay .33 color .39 vary .12 width .22 cut 891..4891/16:sin reso 4 room .19 delay .27 pan .08 layer zither .27',
+        acid: 'acid "<[~@11 9 11 ~ 13 14] [13 ~ 11 9 ~@11 9] [12 ~ 10 12 14 ~ 12 10 ~@8] [~@7 12 ~ 10 12 14 ~ 14 12 10] [~@11 14 13 ~ 11 9] [9@2 8 7 ~@12] [10 ~ 12 14 15 ~ 14 10 ~@8] [~@8 10 ~ 12 6 ~@4]>" gain ".57 .342 .342 .57 .342 .342 .57 .342 .342 .57 .342 .342 .57 .342 .57 .342" accent "1 0 0 1 0 0 1 0 0 1 0 0 1 0 1 0" vary .18 cut 386..2178/16:sin reso 8 dist .09 delay .25 pan -.23 avoid lead',
+      },
+      105: {
+        top: 'top roulis "<0.34 0.34 0.34 0.34 0.34 0.34 0.34 0.34>"',
+        clap: 'clap "<[~@4 x ~@7 x ~@3] [~@4 x ~@7 x ~@3] [~@4 x ~@7 x ~@3] [~@4 x ~@7 x ~@3] [~@4 x ~@7 x ~@3] [~@4 x ~@7 x ~@3] [~@4 x ~@7 x ~@3] [~@4 x ~@7 x ~@3]>" gain 0.530 room .12 decay .16 feel 0 layer daf 0.46',
+        hat: 'hat "<[~@2 x ~@3 x x ~@2 x ~@2 x x ~] [~@2 x ~@3 x x ~@2 x ~@2 x ~@2] [~@2 x ~@3 x x ~@2 x ~@2 x x ~] [~@2 x ~@3 x x ~ x ~@3 x x [x x]] [~@2 x ~@3 x x ~@2 x ~@2 x x ~] [~@2 x ~@3 x x ~@2 x ~@2 x ~@2] [~@2 x ~@3 x x ~@2 x ~@2 x x ~] [~@2 x ~@3 x x ~ x ~@3 x x [x x]]>" gain "[0.214 0.305 0.840 0.389]*4" cut 10600 decay 0.071 feel 0 late 0.0018 vary .18 layer serre 0.24',
+        lead: 'lead "<[-3 ~@3 -3 ~ -2 ~ -1 ~@3 -1 ~ 0 ~]!2 ~ [-2 ~@3 -2 ~ -2 ~ -1 ~@3 -1 ~ 0 ~] [-3 ~@3 -3 ~ -2 ~ -1 ~@3 -1 ~ 0 ~]!2 ~ [-1 ~@3 -1 ~ -2 ~ -1 ~@3 -1 ~ -1@2]>" gain .376 decay .33 bend "<[0@3 0@3 0@2 0@2 0@6] [0@3 -3@3 0@2 0@2 5@3 0@3] [0@2 0@6 -7@3 0@5] [0@2 0@4 -2@2 0@3 0@5] [0@3 0@3 0@2 0@2 0@6] [0@3 -5@3 0@2 0@2 5@3 0@3] 0 [0 0@2 -7 0@4]>" color .39 vary .12 width .22 cut 891..4891/16:sin reso 4 room .19 delay .27 pan .08 layer zither .27',
+        acid: 'acid "<[~@14 11 7] ~ [10 8 ~@4 9 8 ~@6 12 8] [10 8 ~@12 12 8] [~@14 11 7] ~ [15 13 ~ 20 13 ~ 14 13 ~ 15 ~ 13 15 ~ 17 13] [15 13 ~@9 13 15 ~ 17 20]>" gain ".57 .342 .342 .57 .342 .342 .57 .342 .342 .57 .342 .342 .57 .342 .57 .342" accent "1 0 0 1 0 0 1 0 0 1 0 0 1 0 1 0" bend "<[0@14 0 0] 0 [0 0@5 0 0@7 -7 0] [0 0@13 -7 0] [0@14 0 0] 0 [0 0@2 -12 0@2 0 0@2 -3@2 0 0@2 -4 0] [0 0@10 0 0@2 -4 0]>" vary .18 cut 386..2178/16:sin reso 8 dist .09 delay .25 pan -.23 avoid lead',
+      },
+    },
+    // Hill Top
+    794238: {
+      25: {
+        lead: 'lead "<[0@2 ~ 4 ~ 2@2 ~ 1@2 0@2 ~@4] [~@3 2 ~ 4@2 ~@5 3@2 2 ~] [2@2 ~ 4 ~ 6@2 ~ 4@2 3 2 ~@4] [~@3 4 ~ 3 2 ~@4 1 0@3 ~] [~] [~] [~] [~]>" gain 0.380 decay 0.16 reso 4 width .22 room .19 delay .18 pan .08 cut 828..4545/16:sin feel 0 color .61 vary .24 layer zither 0.29',
+      },
+      33: {
+        lead: 'lead "<[0@2 ~ 4 2 ~ 1 ~ 0@2 ~@6] [~@2 4@2 3 2 1 ~ 0 ~@7] [~@11 0 ~ 1 2@2] [4@2 ~ 3 2@2 4 ~ 0@2 ~@6] [1@2 ~ 5 3@2 ~ 2 1@2 ~@6] [~@2 5@2 4 ~ 3 2 1 ~@7] [~@8 4@2 3 ~ -1 ~ 1@2] [-1 ~ 0 1 3@2 ~ -1 ~@8]>" gain .376 decay .16 color .61 vary .24 width .22 cut 936..5138/16:sin reso 4 room .19 delay .18 pan .08 layer zither .29',
+        acid: 'acid "<[~@12 11 ~ 9 8] [7 ~@10 7 11 9 ~ 11] [14 ~ 11 13 14@2 11 9 ~ 8 ~@6] [~@11 11 ~ 9 8 7] [~@12 12 ~ 10 9] [8 ~@10 8 ~ 10 12 11] [13 ~ 10 12 13@2 12 10 ~@8] [~@9 10 8 6 ~ 7 ~@2]>" gain ".44 .264 .264 .44 .264 .264 .44 .264 .264 .44 .264 .264 .44 .264 .44 .264" accent "1 0 0 1 0 0 1 0 0 1 0 0 1 0 1 0" vary .36 cut 433..1803/8:sin reso 6 dist .16 delay .11 pan -.18 avoid lead',
+      },
+      41: {
+        lead: 'lead "<[~@8 4@2 ~ 3 2 ~ 0@2] [~@8 0 ~ 1 2 4@2 3 ~] [2@2 ~ 4 7@2 6 ~ 4 ~@7] [~@11 0 ~ 1 2 4] [5@2 ~ 4 3@2 1 ~@9] [~@3 1 3@2 5 4 3 ~ 2 1 ~@4] [~@8 6@2 ~ 5 3 ~ -1@2] [1@2 3 ~ -1 ~@8 -3 -1 0]>" gain 0.380 decay 0.16 reso 4 width .22 room .19 delay .18 pan .08 cut 828..4545/16:sin feel 0 color .61 vary .24 layer zither 0.29',
+        acid: 'acid "<[7 ~ 11 9 8 7 ~ 14 ~@8] [~ 7 ~ 11 9 8 ~ 7 ~@8] [~@11 14 13 ~ 11 9] [8 ~ 7 ~ 11@2 9 8 7@2 ~@6] [~@8 12 ~ 10 12 14 ~ 12 10] [8 ~@12 8 10 12] [13 ~ 10 12 13@2 14 ~@9] [~@7 10 8 ~ 6 7 ~@4]>" gain ".264 .264 .44 .264 .264 .264 .44 .264 .264 .264 .44 .264 .264 .44 .264 .264" accent "0 0 1 0 0 0 1 0 0 0 1 0 0 1 0 0" vary .36 cut 445..1855/8:sin reso 6 dist .16 delay .11 pan -.18 avoid lead',
+      },
+      49: {
+        lead: 'lead "<[0@2 ~ 4 ~ 2 ~ 3 4@2 6 ~ 4@2 3 2] [0 ~ 4@2 3 ~ 2 ~ 4@2 2 1 0 ~@3] [~] [~] [~] [~] [3@2 ~@3 1@2 ~ -1@2 0 1 3@2 ~ 1] [~@2 -1@2 ~ 1@2 ~ 3@2 1 -1 ~ 0@2 ~]>" gain 0.380 decay 0.16 reso 4 width .22 room 0.076 delay .18 pan .08 cut 828..4545/16:sin feel 0 color .61 vary .24 bloom 0.72 layer zither 0.29',
+      },
+      65: {
+        lead: 'lead "<[0@4 ~ -3@2 -1 ~@2 1@2 2 ~ 1@2] [0@3 ~@3 -1 -3 -4@2 ~@2 -3@4] [~@2 -3 0 1@3 ~ 2 ~ 3 2 0@4] [~@2 2 1 0@2 ~ -1 -3 ~@2 -4 -3 ~ -1@2] [1@3 ~@2 -2@2 1 ~@2 3@2 5@2 4 ~] [3@2 ~ 1 -2 ~@4 -3 -2 1 3@4] [-1@3 ~@2 -4 1@2 ~ 3 ~ 1 0 ~ -1@2] [-4@3 -1 ~ 1@3 0@2 ~@6]>" gain .38 decay .16 color .61 vary .24 width .22 cut 828..4545/16:sin reso 4 room .19 delay .18 pan .08 layer zither .29',
+        conga: hands('coast'),
+        acid: 'acid "<[~@16] [~@16] [~@16] [~@16] [~@16] [~@16] [~@16] [~@13 6 7 8]>" gain "[0.264 0.264 0.440 0.264 0.264 0.264 0.440 0.264 0.264 0.264 0.440 0.264 0.264 0.440 0.264 0.264]"  accent "[0 0 1 0 0 0 1 0 0 0 1 0 0 1 0 0]" avoid lead reso 6 dist .16 delay .11 pan -.18 cut 445..1855/8:sin feel 0 vary .36',
+      },
+      73: {
+        reel: 'reel "<[[0,4]@3 ~@5]!2 [[2,5]@3 ~@5]!2 [[1,5]@3 ~@5]!2 [[-1,3]@3 ~@5]!2>" gain .2 width .8 cut 1100..5800/8:up room .4 inhale "<.4!4 .55 .7 .85 1>" layer cello .55',
+        lead: 'lead "<[0@2 ~ 4 2@2 ~ 1 0@4 ~@4] [~@5 -1 -3 0 1@3 2 0@3 ~] [2@3 ~@2 4@2 5 6 ~ 5@2 2@4] [~@8 2 ~@2 4 5@2 4 ~] [1@2 ~ 5 3@2 ~ 2 1@2 ~@6] [~@8 3@2 1 ~@2 -2 1 3] [-1 ~ 3@2 1@2 ~ -1 ~@8] [~@8 0 ~ -1 -3 -1 ~@3]>" gain .38 decay .16 color .61 vary .24 width .22 cut 828..4545/16:sin reso 4 room .19 delay .18 pan .08 layer zither .29',
+        conga: hands('shore'),
+        acid: 'acid "<[~@14 9 8] [7 ~@15] [~@16] [~@2 12 9 ~ 12@2 11 ~@8] [~@12 12 ~ 10 9] [8 ~@2 12 10 ~ 12 11 ~@8] [~@10 10 12 13 ~ 12 10] [8 ~ 6 ~ 10@2 8 6 ~@8]>" gain "[0.264 0.264 0.440 0.264 0.264 0.264 0.440 0.264 0.264 0.264 0.440 0.264 0.264 0.440 0.264 0.264]"  accent "[0 0 1 0 0 0 1 0 0 0 1 0 0 1 0 0]" avoid lead reso 6 dist .16 delay .11 pan -.18 cut 445..1855/8:sin feel 0 vary .36',
+      },
+      81: {
+        lead: 'lead "<[~@16] [~@8 4@2 2 ~@2 1 0 ~] [0@2 ~ 4 2 ~ 1 ~ 0 ~@7] [~@8 2 ~ 3 ~ 4@2 7 ~] [5@2 ~ 4 3 ~ 1@2 ~@8] [~@8 1@2 3 ~ 5@2 4 ~] [6@2 ~ 5 3@2 ~ 1 -1 ~@7] [~@8 4 ~ 3 1 -1 ~@3]>" gain .38 decay .16 color .61 vary .24 width .22 cut 828..4545/16:sin reso 4 room .19 delay .18 pan .08 layer zither .29',
+        acid: 'acid "<[7@2 ~ 11 9@2 ~ 8 7 ~@2 11 ~ 9 7 14] [13 ~ 11 9 ~ 8 7 14 ~@8] [~@11 11 9 ~ 8 7] [14 ~ 13@2 11 ~ 9 7 ~@8] [~@8 12 ~@2 10 ~ 8 12 14] [15 ~ 14 12 10 ~ 8 ~@9] [~@11 10 8 ~ 6 10] [13 ~ 10 12 14@2 13 ~@8 7]>" gain ".264 .264 .44 .264 .264 .264 .44 .264 .264 .264 .44 .264 .264 .44 .264 .264" accent "0 0 1 0 0 0 1 0 0 0 1 0 0 1 0 0" vary .36 cut 445..1855/8:sin reso 6 dist .16 delay .11 pan -.18 avoid lead',
+      },
+      89: {
+        lead: 'lead "<[~@8 0@2 4 2 ~ 1@2 0] [~@8 2 ~ 4 7 6 ~ 4@2] [3 ~ 2 1 0 ~@11] [0@2 1 2 4 ~ 6 4 ~@8] [1 ~@7 1@2 3 5 4 ~ 3 1] [~@8 1 ~ 3 5 6 ~ 5 4] [3 ~ 1 -1 ~@12] [-1 ~ 0 1 3 ~ 5 3 -1@2 ~@6]>" gain .38 decay .16 color .61 vary .24 width .22 cut 828..4545/16:sin reso 4 room .076 delay .18 pan .08 bloom .432 layer zither .29',
+        acid: 'acid "<[7 ~ 11 9 8 7 ~ 11 ~@8] [11 ~ 9 7 14 ~ 13 11 ~@8] [~@7 11 9 8 ~ 7 14 ~ 11 9] [~@9 14 13 11 9 ~ 8 7] [~@2 12 10 8 ~ 12 10 ~@8] [12 ~ 10 14 15 ~ 14 12 ~@8] [~@5 10 8 6 13 ~ 10 14 13 ~ 12 10] [~@13 6 7 8]>" gain ".264 .264 .44 .264 .264 .264 .44 .264 .264 .264 .44 .264 .264 .44 .264 .264" accent "0 0 1 0 0 0 1 0 0 0 1 0 0 1 0 0" vary .36 cut 445..1855/8:sin reso 6 dist .16 delay .11 pan -.18 avoid lead',
+      },
+      105: {
+        lead: 'lead "<[4@2 ~ 2 ~ 4@2 6 7@3 6 4@2 2 3] [4@2 6 ~@2 7 4 ~ 2@2 3 4 2@2 1 0] [0 ~ 2 4 ~ 6@2 ~ 7@2 6 4 ~@4] [2@2 3 ~@2 4@2 ~ 6@2 7 4 3@2 2 ~] [3@2 ~ 1 ~ 3@2 5 6@2 5 3 1@2 3 ~] [5@2 6 ~@2 5 3 ~ 1@2 3 5 3@2 1 ~] [3@2 ~@3 6@2 ~ 3@2 1 ~ -1 ~ 0 1] [~@2 3@2 ~ 1@2 ~ -1@2 0@2 ~@4]>" gain 0.380 decay 0.16 reso 4 width .22 room 0.076 delay .18 pan .08 cut 828..4545/16:sin feel 0 color .61 vary .24 bloom 0.612 layer zither 0.29',
+      },
+    },
+    // Saffron
+    876183: {
+      9: {
+        conga: hands('saffron'),
+      },
+      17: {
+        lead: 'lead "<[~@16] [~@12 7@4] [6@2 4@2 5@4 3@4 ~@4] [~@12 0@4] [1@2 3@2 5@3 ~@9] [5@4 3@2 1@2 ~@8] [3@4 5@2 6@2 7@4 ~@4] [~@8 5@2 4@2 3@4]>" gain .35 decay .37 color .39 vary .07 width .22 cut 990..5434/16:sin reso 4 room .19 delay .11 pan .08 gate .91',
+        acid: 'acid "<[7 ~ 11 9 7 ~@2 14 13 ~ 11 7 ~@2 9 7] [7 ~ 11 9 7 ~ 6 7 ~ 9 ~ 11 ~@4] [~@13 10 14 12] [10 ~ 6 10 12 ~@2 13 ~ 12 10 6 ~@4] [~@9 10 ~ 12 14 ~ 12 10] [~@9 7 10 12 ~ 14 12 10] [~@14 10 12] [10 ~ 7 12 ~ 10 14 ~@9]>" gain "[0.460 0.276 0.276 0.460 0.276 0.276 0.460 0.276 0.276 0.460 0.276 0.276 0.460 0.276 0.460 0.276]"  accent "[1 0 0 1 0 0 1 0 0 1 0 0 1 0 1 0]" avoid lead reso 7 dist .12 delay .24 pan -.21 cut 456..1972/8:sin feel 0 vary .18',
+      },
+      25: {
+        lead: 'lead "<[7@4 6@2 4@2 2@4 ~@4] [~@8 4@2 2@2 4@4] [6@4 5@2 3@2 0@4 ~@4] [~@8 3@2 5@2 6@4] [8@4 7@2 5@2 3@4 ~@4] [~@8 5@2 3@2 1@4] [3@4 4@2 5@2 7@4 ~@4] [~@8 4@2 3@3 ~@3]>" gain .35 decay .37 color .39 vary .07 width .22 cut 990..5434/16:sin reso 4 room .19 delay .11 pan .08 gate .91',
+        acid: 'acid "<[~@13 9 7 14] [11 ~ 9 7 14 ~ 11 9 ~@8] [~@13 6 10 13] [12 ~ 10 6 10 ~ 12 13 ~@8] [~@13 10 12 14] [12 ~ 10 14 15 ~ 14 12 ~@8] [~@13 14 10 12] [10 ~ 14 13 ~ 10 12 14 ~@7 9]>" gain "[0.460 0.276 0.276 0.460 0.276 0.276 0.460 0.276 0.276 0.460 0.276 0.276 0.460 0.276 0.460 0.276]"  accent "[1 0 0 1 0 0 1 0 0 1 0 0 1 0 1 0]" avoid lead reso 7 dist .12 delay .24 pan -.21 cut 456..1972/8:sin feel 0 vary .18',
+      },
+      33: {
+        lead: 'lead "<[7@3 6@2 7@3 4@2 2@2 ~@4] [9@4 7@2 4@2 ~@8] [6@3 5@2 6@3 3@2 1@2 ~@4] [3@3 5@2 6@3 ~@8] [8@3 7@2 8@3 5@2 3@2 ~@4] [10@4 8@2 5@2 ~@8] [7@3 5@2 3@3 0@3 ~@5] [6@2 5@2 3@4 ~@8]>" gain 0.350 decay .37 reso 4 width .22 room .19 delay .11 pan .08 cut 990..5434/16:sin feel 0 color .39 vary .07 gate .91',
+        acid: 'acid "<[~@13 9 11 14] [~@9 14 13 11 ~ 9 7 11] [~@13 10 12 14] [~@9 14 10 12 ~ 10 6 10] [~@13 10 12 15] [~@9 15 14 12 ~ 10 7 12] [~@13 7 10 12] [~@9 14 10 12 ~ 10 6 7]>" gain "[0.460 0.276 0.276 0.460 0.276 0.276 0.460 0.276 0.276 0.460 0.276 0.276 0.460 0.276 0.460 0.276]"  accent "[1 0 0 1 0 0 1 0 0 1 0 0 1 0 1 0]" avoid lead reso 7 dist .12 delay .24 pan -.21 cut 456..1972/8:sin feel 0 vary .18',
+      },
+      41: {
+        lead: 'lead "<[~@8 0@2 2@2 4@4] [7@2 6@2 4@2 2@2 ~@8] [~@8 3@2 5@2 6@4] [7@2 6@2 5@2 3@2 ~@8] [~@8 1@2 3@2 5@4] [8@2 7@2 5@2 3@2 ~@8] [3@3 5@2 7@3 6@2 5@2 ~@4] [3@4 ~@12]>" gain .35 decay .37 color .39 vary .07 width .22 cut 990..5434/16:sin reso 4 room .19 delay .11 pan .08 gate .91',
+        acid: 'acid "<[14 ~ 13 11 ~ 14 11 9 ~@8] [~@9 14 13 11 ~ 9 7 11] [14 ~ 12 10 ~ 14 12 10 ~@8] [~@9 14 10 12 ~ 10 6 10] [15 ~ 14 12 ~ 15 12 10 ~@8] [~@9 15 14 12 ~ 10 7 12] [~@13 12 10 7] [~@5 14 10 12 ~ 7 10 6 7 ~@3]>" gain "[0.460 0.276 0.276 0.460 0.276 0.276 0.460 0.276 0.276 0.460 0.276 0.276 0.460 0.276 0.460 0.276]"  accent "[1 0 0 1 0 0 1 0 0 1 0 0 1 0 1 0]" avoid lead reso 7 dist .12 delay .24 pan -.21 cut 456..1972/8:sin feel 0 vary .18',
+      },
+      57: {
+        lead: 'lead "<[7@3 6@2 7@3 4@2 ~@6] [9@2 7@2 4@4 ~@8] [6@3 5@2 6@3 3@2 ~@6] [7@2 6@2 5@4 ~@8] [8@3 7@2 8@3 5@2 ~@6] [10@2 8@2 7@4 ~@8] [7@2 6@2 5@2 4@2 3@2 ~@6] [0@2 3@2 5@2 7@2 6@4 ~@4]>" gain .35 decay .37 color .39 vary .07 width .22 cut 990..5434/16:sin reso 4 room .19 delay .11 pan .08 gate .91',
+        acid: 'acid "<[~@12 9 ~ 11 14] [~@9 7 9 11 14 ~ 13 11] [~@12 10 ~ 12 13] [~@9 6 10 12 13 ~ 12 10] [~@12 12 ~ 10 14] [~@9 10 12 14 15 ~ 14 12] [~@13 7 10 12] [~@16]>" gain "[0.460 0.276 0.276 0.460 0.276 0.276 0.460 0.276 0.276 0.460 0.276 0.276 0.460 0.276 0.460 0.276]"  accent "[1 0 0 1 0 0 1 0 0 1 0 0 1 0 1 0]" avoid lead reso 7 dist .12 delay .24 pan -.21 cut 456..1972/8:sin feel 0 vary .18',
+      },
+      65: {
+        lead: 'lead "<[4@4 6@2 7@4 6@2 4@2 2@2] [0@3 2@2 4@3 ~@3 6@2 4@3] [3@4 5@2 6@4 5@2 3@2 1@2] [0@3 3@2 5@3 6@3 ~@3 3@2] [5@3 7@3 5@2 3@4 ~@4] [~@2 0@2 3@3 5@3 6@2 5@2 3@2] [5@3 7@3 6@2 5@4 ~@4] [3@3 0@3 3@2 5@4 ~@4]>" gain .35 decay .37 color .39 vary .07 width .22 cut 990..5434/16:sin reso 4 room .19 delay .11 pan .08 gate .91',
+        conga: hands('air'),
+        acid: 'acid "<[~@16] [~@16] [~@16] [~@16] [~@16] [~@16] [~@16] [~@15 10]>" gain "[0.460 0.276 0.276 0.460 0.276 0.276 0.460 0.276 0.276 0.460 0.276 0.276 0.460 0.276 0.460 0.276]"  accent "[1 0 0 1 0 0 1 0 0 1 0 0 1 0 1 0]" avoid lead reso 7 dist .12 delay .24 pan -.21 cut 456..1972/8:sin feel 0 vary .18',
+      },
+      73: {
+        lead: 'lead "<[7@3 6@2 7@3 4@4 ~@4] [2@2 4@2 6@2 4@2 0@4 ~@4] [6@3 5@2 6@3 3@4 ~@4] [3@2 5@2 6@2 5@2 1@4 ~@4] [8@3 7@2 8@3 5@4 ~@4] [3@2 5@2 7@2 5@2 1@4 ~@4] [0@2 3@2 5@2 6@2 7@4 ~@4] [6@4 5@2 3@2 ~@8]>" gain .35 decay .37 color .39 vary .07 width .22 cut 990..5434/16:sin reso 4 room .19 delay .11 pan .08 gate .91',
+        conga: hands('shore'),
+        acid: 'acid "<[~@14 9 7] [~@13 7 11 9] [~@14 10 6] [~@13 6 10 12] [~@14 12 10] [~@13 10 12 14] [~@13 14 10 12] [~@9 12 10 7 ~ 10 ~@2]>" gain "[0.460 0.276 0.276 0.460 0.276 0.276 0.460 0.276 0.276 0.460 0.276 0.276 0.460 0.276 0.460 0.276]"  accent "[1 0 0 1 0 0 1 0 0 1 0 0 1 0 1 0]" avoid lead reso 7 dist .12 delay .24 pan -.21 cut 456..1972/8:sin feel 0 vary .18',
+      },
+      81: {
+        reel: 'reel "[0@7 ~, ~@2 5@5 ~, ~ 9 10@5 ~]" gain 0.109 width .8 room .4 cut 1056..2784/32:tri feel 0 slow 8 hold .8 dip .35 layer zither 0.3',
+        lead: 'lead "<[~@8 0@2 2@2 4@4] [7@4 6@2 4@2 ~@8] [~@8 3@2 5@2 6@4] [7@4 6@2 5@2 ~@8] [~@8 1@2 3@2 5@4] [8@4 7@2 5@2 ~@8] [7@2 5@2 3@4 ~@8] [0@2 3@2 5@4 ~@8]>" gain .35 decay .37 color .39 vary .07 width .22 cut 990..5434/16:sin reso 4 room .19 delay .11 pan .08 gate .91',
+        acid: 'acid "<[14 ~ 13 11 14 ~ 11 9 ~@8] [~@8 11 ~ 9 7 9 ~ 11 14] [14 ~ 12 10 12 ~ 10 6 ~@8] [~@8 12 ~ 10 6 10 ~ 12 14] [15 ~ 14 12 15 ~ 12 10 ~@8] [~@8 12 ~ 10 14 10 ~ 12 15] [~@8 10 ~ 7 12 14 ~ 12 10] [~@8 12 ~ 10 7 ~ 10 14 13]>" gain "[0.460 0.276 0.276 0.460 0.276 0.276 0.460 0.276 0.276 0.460 0.276 0.276 0.460 0.276 0.460 0.276]"  accent "[1 0 0 1 0 0 1 0 0 1 0 0 1 0 1 0]" avoid lead reso 7 dist .12 delay .24 pan -.21 cut 456..1972/8:sin feel 0 vary .18',
+      },
+      89: {
+        lead: 'lead "<[7@2 6@2 7@4 ~@8] [2@2 4@2 7@2 6@2 4@4 ~@4] [6@2 5@2 6@4 ~@8] [3@2 5@2 7@2 6@2 5@4 ~@4] [8@2 7@2 8@4 ~@8] [3@2 5@2 8@2 7@2 5@4 ~@4] [3@2 5@2 6@2 7@2 ~@8] [7@2 6@2 5@2 3@2 ~@8]>" gain .35 decay .37 color .39 vary .07 width .22 cut 990..5434/16:sin reso 4 room .19 delay .11 pan .08 gate .91',
+        acid: 'acid "<[~@8 14 ~ 13 11 9 ~ 7 11] [~@12 11 ~ 9 11] [~@8 13 ~ 12 10 6 ~ 10 12] [~@12 12 ~ 10 13] [~@8 15 ~ 14 12 10 ~ 7 12] [~@12 12 ~ 10 15] [~@8 14 ~ 12 10 ~ 7 10 12] [~@8 12 ~ 10 7 ~@4]>" gain "[0.460 0.276 0.276 0.460 0.276 0.276 0.460 0.276 0.276 0.460 0.276 0.276 0.460 0.276 0.460 0.276]"  accent "[1 0 0 1 0 0 1 0 0 1 0 0 1 0 1 0]" avoid lead reso 7 dist .12 delay .24 pan -.21 cut 456..1972/8:sin feel 0 vary .18',
+      },
+      97: {
+        lead: 'lead "<[7@2 6@2 7@2 4@2 2@2 ~@6] [~@8 9@2 7@2 4@4] [6@2 5@2 6@2 3@2 1@2 ~@6] [~@8 7@2 6@2 5@4] [8@2 7@2 8@2 5@2 3@2 ~@6] [~@8 10@2 8@2 7@4] [7@2 5@2 3@2 5@2 ~@8] [0@2 3@2 5@2 7@2 ~@8]>" gain 0.350 decay .37 reso 4 width .22 room .19 delay .11 pan .08 cut 990..5434/16:sin feel 0 color .39 vary .07 gate .91',
+        acid: 'acid "<[~@11 11 ~ 14 11 9] [7 ~ 9 11 14 ~ 13 11 ~@8] [~@11 10 ~ 14 12 10] [6 ~ 10 12 14 ~ 12 10 ~@8] [~@11 12 ~ 15 14 12] [10 ~ 12 14 15 ~ 14 12 ~@8] [~@9 10 12 14 13 ~ 12 10] [~@9 14 13 12 10 ~ 7 ~]>" gain "[0.460 0.276 0.276 0.460 0.276 0.276 0.460 0.276 0.276 0.460 0.276 0.276 0.460 0.276 0.460 0.276]"  accent "[1 0 0 1 0 0 1 0 0 1 0 0 1 0 1 0]" avoid lead reso 7 dist .12 delay .24 pan -.21 cut 456..1972/8:sin feel 0 vary .18',
+      },
+      105: {
+        lead: 'lead "<[~@8 7@3 6@2 4@3] [2@2 4@2 7@4 ~@8] [~@8 6@3 5@2 3@3] [0@2 3@2 6@4 ~@8] [~@8 8@3 7@2 5@3] [3@2 5@2 8@4 ~@8] [7@3 6@2 5@3 3@3 0@2 ~@3] [~@8 0@4 ~@4]>" gain 0.350 decay .37 reso 4 width .22 room .19 delay .11 pan .08 cut 990..5434/16:sin feel 0 color .39 vary .07 gate .91',
+        acid: 'acid "<[14 ~ 13 11 9 ~ 7 14 ~@8] [~@9 14 13 11 9 ~ 7 11] [14 ~ 12 10 6 ~ 10 14 ~@8] [~@9 14 12 10 6 ~ 10 14] [15 ~ 14 12 10 ~ 12 15 ~@8] [~@9 15 14 12 10 ~ 12 14] [~@15 10] [12 ~ 10 14 13 ~ 12 10 ~@8]>" gain "[0.460 0.276 0.276 0.460 0.276 0.276 0.460 0.276 0.276 0.460 0.276 0.276 0.460 0.276 0.460 0.276]"  accent "[1 0 0 1 0 0 1 0 0 1 0 0 1 0 1 0]" avoid lead reso 7 dist .12 delay .24 pan -.21 cut 456..1972/8:sin feel 0 vary .18',
+      },
+    },
+    // Third Serpent
+    168889: {
+      9: {
+        conga: hands('snake'),
+      },
+      25: {
+        lead: 'lead "<[4@2 3 ~@3 2@2 ~ 0 1 ~ 0 ~@3] [2@2 ~ 4 3 ~@2 2 ~ 0@2 ~ -1 0 ~@2] [~ 5 ~@2 3 ~@2 1 ~ 3 5 ~ 3 ~ 1@2] [3@2 ~ 5 6 ~@2 5 ~ 4 3 ~ 1@2 ~@2] [~] [~] [~] [~]>" gain 0.310 decay 0.13 reso 4 width .22 room .19 delay .18 pan .08 cut 963..5286/16:sin feel 0 color .61 vary .24 layer zither 0.29',
+      },
+      33: {
+        lead: 'lead "<[4 ~ 3 2 ~ 0@2 4 3 ~ 2 ~@5] [2@2 0 ~ 4 ~ 6 4 ~@8] [~@8 1 ~ 3 5 6 ~ 3 1] [~ 5 3@2 1 ~@7 0@2 1 ~] [5 ~ 4 3 ~ 1@2 5 4 ~ 3 ~@5] [3@2 1 ~ 5 ~ 4 3 ~@8] [~@8 -1 ~ 1 3 5 ~ 3 1] [-1 ~ 3 1 0 ~ -1 ~@9]>" gain .376 decay .13 color .61 vary .24 width .22 cut 1516..4407/4:arc reso 4 room .19 delay .18 pan .08',
+        acid: 'acid "<[~@12 11 ~ 9 7] [~@9 11 9 7 7 6 ~ 7] [10 ~ 7 12 10@2 14 ~@9] [~@7 10 7 12 ~ 10 ~@4] [~@12 12 ~ 10 7] [~@9 12 10 14 7 12 ~ 10] [13 ~ 10 6 7 ~ 14 10 ~@8] [~@8 10 ~ 14 6 7 ~@3]>" gain "[0.560 0.336 0.336 0.560 0.336 0.336 0.560 0.336 0.560 0.336 0.336 0.560 0.336 0.336 0.560 0.336]"  accent "[1 0 0 1 0 0 1 0 1 0 0 1 0 0 1 0]" avoid lead reso 11 dist .08 delay .2 pan -.24 cut 529..3038/32:tri feel 0 vary .36',
+      },
+      97: {
+        lead: 'lead "<[4 ~ 2 0 ~ 4@2 2 0 ~@7] [7 ~ 6 4 2 ~@2 0 ~@8] [~@8 3 ~ 5 7 ~ 5 3@2] [1@2 3 5 7 ~ 5 3 ~@8] [5 ~ 3 1 ~ 5@2 3 1 ~@7] [8 ~ 7 5 3 ~@2 1 ~@8] [~@8 3 ~ 5 7 6 ~ 5 3] [-1 ~ 3 1 0 ~ -1 ~@9]>" gain .376 decay .13 color .61 vary .24 width .22 cut 963..5286/16:sin reso 4 room .19 delay .18 pan .08 layer zither .29',
+        acid: 'acid "<[~@10 11 9 ~ 7 11 9] [~@9 14 11 9 7 ~ 11 9] [12 ~ 10 14 15 ~ 12 10 ~@8] [~@9 12 10 14 15 ~ 14 12] [~@10 12 10 ~ 7 12 10] [~@9 15 14 12 10 ~ 14 12] [13 ~ 10 14 13 ~ 10 12 ~@8] [~@8 10 ~ 14 13 10 ~@3]>" gain "[0.560 0.336 0.336 0.560 0.336 0.336 0.560 0.336 0.560 0.336 0.336 0.560 0.336 0.336 0.560 0.336]"  accent "[1 0 0 1 0 0 1 0 1 0 0 1 0 0 1 0]" avoid lead reso 11 dist .08 delay .2 pan -.24 cut 481..2503/4:arc feel 0 vary .36',
+      },
+    },
+    // Last Monsoon Re
+    481919: {
+      65: {
+        lead: 'lead "<[7@3 6 ~ 4@2 6 7@2 4 ~ 2@4] [~ 0@2 -1 0@3 2 4@2 ~ 3 2@2 ~ 0] [4@3 6 7@2 ~ 4 ~ 2 4@2 6@2 4 ~] [2@2 ~ 0 ~@2 -1 0 ~ 2@2 4 0@4] [8@3 7 ~ 5@2 6 8@2 5 ~ 3@4] [~ 1@2 0 1@3 3 5@2 ~ 4 3@2 ~ 1] [2@3 4 6@2 ~@2 4 ~ 2 0 -1@3 ~] [-3@3 ~@2 -1@2 0 2@3 ~@3 4 2]>" gain .34 decay .33 color .39 vary .12 width .22 cut 1017..5582/16:sin reso 4 room .19 delay .27 pan .08',
+        conga: hands('shore'),
+        acid: 'acid "<[~@16] [~@16] [~@16] [~@16] [~@16] [~@16] [~@16] [~@16]>" gain "[0.342 0.342 0.570 0.342 0.342 0.342 0.570 0.342 0.342 0.342 0.570 0.342 0.342 0.570 0.342 0.342]"  accent "[0 0 1 0 0 0 1 0 0 0 1 0 0 1 0 0]" avoid lead reso 8 dist .09 delay .25 pan -.23 cut 394..2222/16:sin feel 0 vary .36',
+      },
+      73: {
+        lead: 'lead "<[0@2 -1 0 2@2 ~ 4 ~ 6@2 4 2@4] [~ 4@2 2 0@3 ~ -1 ~ 2@2 4@3 ~] [7@3 6 ~ 4@2 6 7@2 4 ~ 2@3 0] [4@2 3 2 0@2 ~@2 -1 ~ 0 2 ~ 4@2 6] [8@2 7 8 5@2 ~ 3 ~ 1@2 3 5@4] [~ 3@2 1 -2@3 ~ 0 ~ 1 3 5@3 ~] [4@3 2 0@2 ~ -1 ~@2 -3 2 0@2 -1 ~] [-3@2 ~ -1 0 ~ 2@2 4@3 ~@5]>" gain 0.340 decay 0.33 reso 4 width .22 room .19 delay .27 pan .08 cut 1017..5582/16:sin feel 0 color .39 vary .12',
+        conga: hands('coast'),
+        acid: 'acid "<[~@16] [~@16] [~@16] [~@16] [~@16] [~@16] [~@16] [~@16]>" gain "[0.342 0.342 0.570 0.342 0.342 0.342 0.570 0.342 0.342 0.342 0.570 0.342 0.342 0.570 0.342 0.342]"  accent "[0 0 1 0 0 0 1 0 0 0 1 0 0 1 0 0]" avoid lead reso 8 dist .09 delay .25 pan -.23 cut 394..2222/16:sin feel 0 vary .36',
+      },
+      97: {
+        reel: 'reel "[4@4 5@2 4@2, 9@4 10@2 9@2]" gain 0.136 width .8 room .4 cut 1166..3074/32:tri feel 0 slow 8 hold .8 dip .35 layer cello 0.57',
+        lead: 'lead "<[7@2 ~ 6 4 ~ 6 7 ~@8] [4 ~ 2 0 -1@3 ~@9] [~@8 4@2 6 ~ 7@2 6 ~] [4 ~@8 4@2 2 0 ~ -1 0] [8@2 ~ 7 5 ~ 6 8 ~@8] [3 ~ 1 0 -2@3 ~@9] [~@8 4@2 2 ~ 0@2 -1 ~] [-3 ~ -1 0 2@2 4 ~@9]>" gain .376 decay .33 color .39 vary .12 width .22 cut 810..4446/16:sin reso 4 room .19 delay .27 pan .08 cross "<0!3 [0@21 .85@2 0@9] 0 [0@25 .85@2 0@5] 0 [0@15 .85@2 0@15]>"',
+        acid: 'acid "<[~@9 14 13 11 9 ~ 7 ~] [~@7 7 ~ 6 7 14 11 ~ 9 ~] [7 ~ 6 7 9 ~ 11 ~@9] [~@3 14 13 ~ 11 9 ~@8] [~@9 15 12 10 8 ~ 12 ~] [~@7 10 ~ 7 12 15 12 ~ 10 ~] [14 ~ 13 11 9 ~ 11 7 ~@8] [~@8 14 ~ 11 9 7 ~@3]>" gain "[0.342 0.342 0.570 0.342 0.342 0.342 0.570 0.342 0.342 0.342 0.570 0.342 0.342 0.570 0.342 0.342]"  accent "[0 0 1 0 0 0 1 0 0 0 1 0 0 1 0 0]" avoid lead reso 8 dist .09 delay .25 pan -.23 cut 394..2222/16:sin feel 0 vary .36',
+      },
+    },
+    // Hill Top Re
+    696090: {
+      25: {
+        lead: 'lead "<[4@2 ~@3 3 2 ~@2 0@2 ~@3 2 4] [6@2 ~@3 4@2 ~@5 3 2 1 0] [1@2 ~@3 3 5 ~@2 6@2 ~@3 5 3] [5@2 ~@3 3 1 ~@5 -1@2 1 0] [~] [~] [~] [~]>" gain 0.380 decay 0.16 reso 4 width .22 room .19 delay .18 pan .08 cut 945..5187/16:sin feel 0 color .61 vary .24',
+      },
+      33: {
+        lead: 'lead "<[4@2 ~ 3 2@2 0 ~@2 2 4 ~ 6@2 4 3] [~ 2@2 4 6 ~ 4@2 3@2 2 1 0@2 ~@2] [1@2 ~ 3 5@2 6 5 ~ 3@2 ~ 1@2 -1 ~] [1@2 3 5 3@2 ~ 1 ~ -1@2 ~@2 1 3 5] [4@3 2 ~ 0@2 2 4@2 6 ~ 7@3 6] [~ 4@2 6 7@2 4 6 4@2 3 2 0@2 ~@2] [3@2 ~ 6 5@2 3 1 ~ -1@2 ~ 3@2 1 ~] [~ -1 1 3 6@2 5 3 1@2 ~ -1 0@2 ~@2]>" gain "[0.342 0.342 0.342 0.342 0.342 0.342 0.342 0.342 0.552 0.552 0.342 0.342 0.342 0.342 0.342 0.342]" decay 0.16 reso 4 width .22 room .19 delay .18 pan .08 cut 1462..4250/4:arc feel 0 color .61 vary .24',
+      },
+      41: {
+        lead: 'lead "<[4@2 ~ 6 7@2 4 2 ~ 0@2 ~@5] [9 ~ 7@2 6 ~ 4@2 ~@8] [5@2 ~ 7 8@2 5 3 ~ 1@2 ~@5] [10 ~ 8@2 7 ~ 5@2 ~@8] [4@2 ~ 6 7@2 4 2 ~@8] [~@7 2 4@2 6 4 7@4] [6@2 3 5 6 ~ 7@2 ~@8] [1@2 3 ~ -1@2 ~@7 0@2 2]>" gain .38 decay .16 color .61 vary .24 width .22 cut 945..5187/16:sin reso 4 room .19 delay .18 pan .08',
+        acid: 'acid "<[~@12 9 ~ 11 14] [~@9 14 13 11 ~ 9 7 14] [~@12 12 ~ 10 14] [~@9 15 14 12 ~ 10 7 12] [~@9 7 ~ 9 11 ~ 14 13] [11 ~ 9 7 14 ~@11] [~@9 13 10 12 ~ 10 6 10] [~@7 10 ~ 7 ~ 6 ~@4]>" gain "[0.440 0.264 0.264 0.440 0.264 0.264 0.440 0.264 0.440 0.264 0.264 0.440 0.264 0.264 0.440 0.264]"  accent "[1 0 0 1 0 0 1 0 1 0 0 1 0 0 1 0]" avoid lead reso 6 dist .16 delay .11 pan -.18 cut 580..1688/4:arc feel 0 vary .36',
+      },
+      49: {
+        reel: 'reel "<[[4,7] ~@2 [4,7] [4,7] ~ [4,7] ~ 7 ~@2 [4,7] [4,7] ~ [4,7] ~] [[4,7] ~@2 [4,7] [4,7] ~ [4,7] ~ [4,7] ~@2 [4,7] [4,7] ~ [4,7] ~] [[5,8] ~@2 [5,8] [5,8] ~ [5,8] ~ [5,8] ~@2 [5,8] [5,8] ~ [5,8] ~] [[5,8] ~@2 [5,8] [5,8] ~ [5,8] ~ [5,8] ~@2 [5,8] [5,8] ~ [5,8] ~] [[4,7] ~@2 [4,7] [4,7] ~ [4,7] ~ [4,7] ~@2 [4,7] [4,7] ~ [4,7] ~] [[4,7] ~@2 [4,7] [4,7] ~ [4,7] ~ [4,7] ~@2 [4,7] [4,7] ~ [4,7] ~] [[3,6] ~@2 [3,6] [3,6] ~ [3,6] ~ [3,6] ~@2 [3,6] [3,6] ~ [3,6] ~] [[3,6] ~@2 [3,6] [3,6] ~ [3,6] ~ [3,6] ~@2 [3,6] [3,6] ~ [3,6] ~]>" gain 0.200 width .8 room .4 cut 968..2552/32:tri feel 0 layer cello 0.52',
+        lead: 'lead "<[~@8 4@2 6 7 6@2 4 ~] [2 ~@7 9 ~ 7 4 ~ 2@2 0] [~@8 5@2 7 8 7@2 5 ~] [3 ~@7 10 ~ 8 5 ~ 3@2 1] [4 ~@8 2@2 4 7 ~ 6 4] [0 ~ 2@2 4 ~ 7 6 ~@8] [6 ~ 5 3 1 ~@8 -1 3 1] [-1 ~ 0 1 3@2 ~ 6 ~@8]>" gain .38 decay .16 color .61 vary .24 width .22 cut 945..5187/16:sin reso 4 room .19 delay .18 pan .08',
+        acid: 'acid "<[11 ~ 13 14 11 ~ 9 ~@9] [~@3 7 9 ~ 11 14 ~@8] [12 ~ 14 15 12 ~ 10 ~@9] [~@3 8 10 ~ 12 14 ~@8] [~@3 11 9 ~ 14 11 ~@8] [~@9 11 14 9 11 ~ 9 7] [~@7 10 13 ~ 12 10 ~@4] [~@9 14 13 10 6 ~ 7 ~]>" gain "[0.440 0.264 0.264 0.440 0.264 0.264 0.440 0.264 0.440 0.264 0.264 0.440 0.264 0.264 0.440 0.264]"  accent "[1 0 0 1 0 0 1 0 1 0 0 1 0 0 1 0]" avoid lead reso 6 dist .16 delay .11 pan -.18 cut 493..3434/4:arc feel 0 vary .36',
+      },
+      57: {
+        lead: 'lead "<[4 ~@3 4 ~ 6 7 ~@4 2 ~ 0@2] [~@8 7 ~ 6 4 9 ~ 7 4] [5 ~@3 5 ~ 7 8 ~@4 3 ~ 1@2] [~@8 8 ~ 7 5 10 ~ 8 5] [4 ~ 6 7 ~@4 9 ~ 7 6 ~@4] [4 ~ 7 4 2 ~@3 6 ~ 4 2 ~@4] [6 ~ 3 6 1 ~@3 7 ~ 6 3 ~@4] [3 ~ 6 7 6@2 5 3 -1@2 ~@6]>" gain .38 decay .16 color .61 vary .24 width .22 cut 945..5187/16:sin reso 4 room .19 delay .18 pan .08',
+        acid: 'acid "<[~@2 13 14 ~@5 14 13 11 ~@4] [11 ~ 9 7 14 ~ 13 11 ~@8] [~@2 14 15 ~@5 15 14 12 ~@4] [12 ~ 10 7 14 ~ 12 10 ~@8] [~@5 11 9 14 ~@5 14 11 9] [~@6 11 14 ~@5 7 9 11] [~@6 10 12 ~@5 13 10 12] [~@16]>" gain "[0.440 0.264 0.264 0.440 0.264 0.264 0.440 0.264 0.440 0.264 0.264 0.440 0.264 0.264 0.440 0.264]"  accent "[1 0 0 1 0 0 1 0 1 0 0 1 0 0 1 0]" avoid lead reso 6 dist .16 delay .11 pan -.18 cut 493..3436/4:arc feel 0 vary .36',
+      },
+      65: {
+        lead: 'lead "<[4@4 ~ 6@2 7 ~ 4@2 2 0@3 ~] [~@2 0@2 2@3 4 6@2 ~ 2 4@4] [5@4 ~ 7@2 8 ~ 5@2 3 1@3 ~] [~@2 1@2 3@3 5 7@2 ~ 3 5@4] [4@2 6@2 7@4 6 ~ 4@2 2@2 0 ~] [-1@2 0@2 2 ~ 4@2 7@3 6 ~ 4@3] [~@2 6@2 5@3 3 1@2 ~ 3 -1@4] [1 ~ 3@2 -1@2 0 ~@2 -3@2 -1 0@4]>" gain .38 decay .16 color .61 vary .24 width .22 cut 945..5187/16:sin reso 4 room .19 delay .18 pan .08',
+        acid: 'acid "<[~@16] [~@16] [~@16] [~@16] [~@16] [~@16] [~@16] [~@16]>" gain "[0.440 0.264 0.264 0.440 0.264 0.264 0.440 0.264 0.440 0.264 0.264 0.440 0.264 0.264 0.440 0.264]"  accent "[1 0 0 1 0 0 1 0 1 0 0 1 0 0 1 0]" avoid lead reso 6 dist .16 delay .11 pan -.18 cut 433..1803/8:sin feel 0 vary .36',
+      },
+      73: {
+        lead: 'lead "<[7@4 ~@2 6 4 ~ 3@2 2 0@4] [~@2 2@2 ~ 4@2 6 4@3 ~@2 2@2 3] [5@4 ~@2 6 8 ~ 7@2 6 5@4] [~@2 3@2 1@3 ~@2 -1@2 1 3@2 5 ~] [4@2 6 ~ 7@4 ~@2 6 4 2@2 3 ~] [0@3 2 4@2 ~ 3 2@3 ~@2 1 0@2] [6@3 ~@3 5 3 ~ 1@2 3 -1@4] [~@2 -1 1 3@2 -1 ~ 0@3 ~@5]>" gain 0.235 decay 0.16 reso 4 width .22 room .19 delay .18 pan .08 cut 945..5187/16:sin feel 0 color .61 vary .24',
+      },
+      81: {
+        reel: 'reel "<[[4,7] ~@3 [4,7] ~@3 [4,7] ~@3 [4,7] ~@3] [[4,7] ~@3 [4,7] ~@3 [4,7] ~@3 [4,7] ~@3] [[5,8] ~@3 [5,8] ~@3 [5,8] ~@3 [5,8] ~@3] [[5,8] ~@3 [5,8] ~@3 [5,8] ~@3 [5,8] ~@3] [[4,7] ~@3 [4,7] ~@3 [4,7] ~@3 [4,7] ~@3] [[4,7] ~@3 [4,7] ~@3 7 ~@3 [4,7] ~@3] [[3,6] ~@3 [3,6] ~@3 [3,6] ~@3 [3,6] ~@3] [[3,6] ~@3 [3,6] ~@3 [3,6] ~@3 [3,6] ~@3]>" gain 0.200 width .8 room .4 cut 968..2552/32:tri feel 0 mask "<[~ x x x] x x x x x x x>" layer cello 0.52',
+        lead: 'lead "<[~@8 0 ~ 2 ~ 4@2 7 ~] [~@8 6 ~ 4@2 2@2 0 ~] [~@8 1 ~ 3 ~ 5@2 8 ~] [~@8 7 ~ 5@2 3@2 1 ~] [4@2 ~ 6 7 ~ 4 2 0 ~@7] [9 ~ 7@2 6 ~ 4 ~@9] [6@2 ~ 3 5 ~ 6 7 ~@8] [3 ~ 1 -1 -4@2 -1 ~@9]>" gain .38 decay .16 color .61 vary .24 width .22 cut 945..5187/16:sin reso 4 room .19 delay .18 pan .08',
+        acid: 'acid "<[11 ~ 13 14 11 ~ 9 ~@9] [14 ~ 11 9 7 ~ 11 14 ~@8] [12 ~ 14 15 12 ~ 10 ~@9] [15 ~ 12 10 8 ~ 10 12 ~@8] [~@10 7 ~ 9 ~ 11 14] [~@8 14 ~ 13 11 ~ 9 7 11] [~@9 13 10 12 6 ~ 10 7] [~@8 10 ~ 14 6 7 ~@3]>" gain "[0.440 0.264 0.264 0.440 0.264 0.264 0.440 0.264 0.440 0.264 0.264 0.440 0.264 0.264 0.440 0.264]"  accent "[1 0 0 1 0 0 1 0 1 0 0 1 0 0 1 0]" avoid lead reso 6 dist .16 delay .11 pan -.18 cut 433..1803/8:sin feel 0 vary .36',
+      },
+      89: {
+        lead: 'lead "<[4 ~ 7 6 4 ~@4 7@2 6 4 ~ 2 0] [~@8 4 ~ 7@2 9 ~ 7 4] [5 ~ 8 7 5 ~@4 8@2 7 5 ~ 3 1] [~@8 5 ~ 8@2 10 ~ 8 5] [4 ~ 7 6 4 ~ 2 0 ~@8] [0 ~ 4 7 9 ~ 7 4 ~@8] [6 ~ 7 5 3 ~ 1 -1 ~@8] [1 ~ 3 6 7@2 6 ~ 3 ~ 1 -1 ~@4]>" gain .38 decay .16 color .61 vary .24 width .22 cut 945..5187/16:sin reso 4 room .19 delay .18 pan .08',
+        acid: 'acid "<[~@6 9 11 ~@8] [11 ~ 14 13 11 ~ 9 7 ~@8] [~@6 10 12 ~@8] [12 ~ 15 14 12 ~ 10 7 ~@8] [~@9 11 9 7 14 ~ 13 11] [~@9 14 13 11 ~ 9 7 11] [~@9 10 12 14 13 ~ 12 10] [~@13 7 6 7]>" gain "[0.440 0.264 0.264 0.440 0.264 0.264 0.440 0.264 0.440 0.264 0.264 0.440 0.264 0.264 0.440 0.264]"  accent "[1 0 0 1 0 0 1 0 1 0 0 1 0 0 1 0]" avoid lead reso 6 dist .16 delay .11 pan -.18 cut 573..1835/4:arc feel 0 vary .36',
+      },
+      97: {
+        lead: 'lead "<[4@2 ~ 6 7 ~ 4 2 0 ~@7] [~@8 7@2 6 4 2 ~ 0 ~] [5@2 ~ 7 8 ~ 5 3 1 ~@7] [~@8 8 ~ 7 5 3 ~ 1 ~] [4 ~ 2 4 7 ~ 6 4 ~@8] [7 ~ 9 7 6 ~ 4@2 ~@8] [6 ~ 3 5 7 ~ 6 3 ~@8] [1 ~ 3 6 5 ~ 3 -1 ~@8]>" gain .376 decay .16 color .61 vary .24 width .22 cut 927..5088/16:sin reso 4 room .19 delay .18 pan .08',
+        acid: 'acid "<[~@10 11 14 ~ 13 11 9] [7 ~ 9 11 14 ~ 9 11 ~@8] [~@10 12 15 ~ 14 12 10] [8 ~ 10 12 15 ~ 12 10 ~@8] [~@9 7 9 11 14 ~ 11 9] [~@8 9 ~ 7 11 ~ 14 9 11] [~@9 6 10 13 6 ~ 10 13] [~@8 10 ~ 14 6 ~ 7 ~@2]>" gain "[0.440 0.264 0.264 0.440 0.264 0.264 0.440 0.264 0.440 0.264 0.264 0.440 0.264 0.264 0.440 0.264]"  accent "[1 0 0 1 0 0 1 0 1 0 0 1 0 0 1 0]" avoid lead reso 6 dist .16 delay .11 pan -.18 cut 451..2349/4:arc feel 0 vary .36',
+      },
+      105: {
+        lead: 'lead "<[~@8 7@3 6 4 ~ 2@2] [0@2 ~ 2 4 ~ 6 7 ~@8] [~@8 8@3 7 5 ~ 3@2] [1@2 ~ 3 5 ~ 8 10 ~@8] [4@2 ~ 6 7@3 4 2 ~ 0@2 ~@4] [0@2 2 4 6 ~ 7@2 4 ~@7] [6@2 3 ~ 1 ~ -1@2 ~@8] [-1@4 ~@12]>" gain .38 decay .16 color .61 vary .24 width .22 cut 945..5187/16:sin reso 4 room .19 delay .18 pan .08',
+        acid: 'acid "<[14 ~ 13 11 9 ~ 7 11 ~@8] [~@9 13 11 9 7 ~ 11 14] [15 ~ 14 12 10 ~ 15 12 ~@8] [~@9 14 12 10 8 ~ 10 12] [~@13 7 11 9] [~@11 14 9 ~ 11 7] [~@9 10 12 13 ~ 14 10 6] [~@5 7 10 9 7 ~@7]>" gain "[0.440 0.264 0.264 0.440 0.264 0.264 0.440 0.264 0.440 0.264 0.264 0.440 0.264 0.264 0.440 0.264]"  accent "[1 0 0 1 0 0 1 0 1 0 0 1 0 0 1 0]" avoid lead reso 6 dist .16 delay .11 pan -.18 cut 449..2339/4:arc feel 0 vary .36',
+      },
+    },
+  };
+  function write(r, section, pass, code) {
+    const first = section * 16 + pass * 8 + 1;
+    const changes = parts[r.seed]?.[first];
+    if (!changes || !matches(r)) return code;
+    // The archived Last Monsoon drum takes belong to this edition alone.
+    if (!r.goaH && changes.top) return code;
+    const rows = code.split('\n').map(line => changes[line.split(' ',1)[0]] ?? line);
+    if (changes.top) rows.splice(rows.findIndex(l => l.startsWith('listen ')) + 1, 0, changes.top);
+    return rows.join('\n');
+  }
+  return { plan, matches, write };
+})();
+
+
+// Small answers inside an eight-bar phrase. A figure is part of the score:
+// the editor, performer, inspector, event export and replay read the same notes.
+const figures = (() => {
+  const back = ['clap','snare','rim'], high = ['hat','open'];
+  const solo = ['lead','pluck','fm','wood','tine','reed','ping','wire','mutehorn','brass','chime','clav','cipher','felt','aerial','prism','vowel'];
+  const book = {
+    cascade: [high,'Triolet descendant','Trois frappes de plus en plus légères sur le temps ou son contretemps.'],
+    roll: [high,'Double de charleston','Un doublé très court en fin de motif, puis retour au pas initial.'],
+    wave: [high,'Accents 3 + 3 + 2','Trois appuis de vélocité sur les croches existantes.'],
+    air: [high,'Suspension','Le charleston libère la fin de mesure.'],
+    relay: [high,'Réponse au clap','Une frappe légère dans un trou après la caisse.'],
+    ghost: [back,'Note fantôme','Un écho de caisse en retrait sans doubler le charleston.'],
+    pickup: [back,'Levée de caisse','Une approche faible avant le dernier appui.'],
+    gap: [['kick'],'Suspension du kick','Une respiration avant le retour sur le un.'],
+    shade: [['kick'],'Appui allégé','Retenir une frappe intérieure en conservant la grille.'],
+    hands: [['conga','tom','cow'],'Phrase de mains','Appel grave et réponse plus légère dans les espaces libres.'],
+    lift: [['kick'],'Levée du kick','Une frappe faible dans un silence de basse avant le retour du un.'],
+    flam: [back,'Flam de caisse','Une touche légère juste avant la frappe principale.'],
+    slope: [high,'Pente ternaire','Deux groupes de trois en diminuendo sur la fin de la mesure.'],
+    answer: [solo,'Contrechant','Détour conjoint entre deux appuis du thème.'],
+    arch: [solo,'Arche','Un sommet différent avant le retour du motif.'],
+    release: [solo,'Résolution','Rejoindre la note finale par degrés conjoints.'],
+    weave: [['acid',...solo],'Dialogue','Rendre au thème ses notes tenues, répondre dans ses silences.']
+  };
+  const melodic = name => ['answer','arch','release','weave'].includes(name);
+  const keys = Object.keys(book);
+  const valid = name => typeof name === 'string' && Object.hasOwn(book,name);
+  const groups = [
+    ['garage ldnSoul breaks brokenTek bristolRoll liquid psyBreaks croydon','ghost relay roll pickup wave shade cascade air gap'],
+    ['gauteng afro sanJuan tribalPsy','hands wave relay pickup shade air ghost cascade gap'],
+    ['roDub nyDub dusk vienna psychill minimalTek deepTek','air relay wave shade ghost hands pickup'],
+    ['house parisCut detroit techSoul hardgroove','pickup relay wave hands ghost roll gap shade cascade'],
+    ['peakTek hypnotic pulse acidTek bleepTek ebmTek brumTek berlinArc melodicTek acid','wave air roll pickup relay ghost shade gap cascade'],
+    ['hiTechPsy psycore schranz gabberTek hardTek neoRave','air shade wave ghost gap relay pickup'],
+  ];
+  const stems = Object.fromEntries(groups.flatMap(([styles,moves]) => styles.split(' ').map(k=>[k,moves])));
+  function menu(style) {
+    const order = (stems[style] || 'cascade relay roll air shade ghost pickup wave gap hands').split(' ');
+    if (['goaTrance','fullOn','psyBreaks','tribalPsy'].includes(style)) order.splice(3,0,'slope');
+    if (['ldnSoul','garage','breaks','liquid','bristolRoll'].includes(style)) order.splice(1,0,'lift');
+    if (['house','detroit','hardgroove','berlinArc'].includes(style)) order.splice(2,0,'flam');
+    return [...order,...keys.filter(k => !order.includes(k))].filter(k => style !== 'peakTek' || k !== 'gap');
+  }
+  function parse(v, token) {
+    const m = /^([1-8]):([a-z]+)$/.exec(token || '');
+    if (v.figure || !m || !valid(m[2]) || !book[m[2]][0].includes(v.kind))
+      throw Error('Figure incompatible ou en double. Exemple sur le charleston · figure 4:cascade');
+    v.figure = { bar:Number(m[1])-1, name:m[2] };
+  }
+  const straight = e => Math.abs(e.b*16-Math.round(e.b*16)) < 1e-6;
+  const note = (t,v,weight,d=1/16) => ({b:t,d,v,weight});
+  const close = (a,b) => Math.abs(a-b) < 1/32 - 1e-6;
+  function play(E,V,P,c) {
+    const name = V.figure.name;
+    if (!E.length || V.retouched?.[c%8] || V.mute) return E;
+    const seq = [...E].sort((a,b)=>a.b-b.b);
+    const last = seq.at(-1);
+    // Never rely on another figure's result. Mutual references are one level deep.
+    const other = kinds => P.v.filter(w => w!==V && !w.mute && kinds.includes(w.kind) &&
+      (!w.in || w.in.includes(held(P.form,c,0)))).flatMap(w => notesOf(w,P,c,true));
+    if (melodic(name)) {
+      if (name === 'weave') {
+        const calls = other(V.kind === 'acid' ? solo : ['acid']);
+        const answer = seq.filter(e => !calls.some(a => e.b < a.b+a.d-1e-6 && a.b < e.b+e.d-1e-6));
+        return answer.length ? answer : E;
+      }
+      if (seq.length < 3 || seq.some((e,i)=>!(/^-?\d+$/.test(e.v)) || (i && seq[i-1].b+seq[i-1].d>e.b+1e-6))) return E;
+      // Preserve meter, first and last pitches, register and all held durations.
+      const dir = Number(last.v) >= Number(seq[0].v) ? 1 : -1;
+      const size = P.scale.length;
+      return seq.map((e,i) => {
+        if (!i || i === seq.length-1 || Math.round(e.b*16)%4===0) return e;
+        const left = seq.length-1-i;
+        const step = name==='release' ? Number(last.v)+Math.min(3,left) :
+          name==='arch' ? Number(seq[0].v)+Math.min(3,i,left) : Number(seq[0].v)+dir*(i%2 ? 1 : -1);
+        if (Math.abs(step-Number(e.v))>Math.min(size-1,4)) return e;
+        return {...e,v:String(step)};
+      });
+    }
+    if (seq.length>16) return E;
+    // A ternary ostinato can breathe without re-quantising the attacks.
+    const tris = seq.some(e=>!straight(e));
+    if (tris && !['wave','air','shade'].includes(name)) return E;
+    if (name==='shade' || name==='gap') {
+      if (seq.length<3 || seq[0].b!==0) return E;
+      if (name==='gap') return last.b>=.75 ? seq.slice(0,-1) : E;
+      const hit = seq.find(e=>e.b>=.25 && e.b<.75);
+      return hit ? seq.map(e=>e===hit ? {...e,weight:.78}:e) : E;
+    }
+    if (name==='wave') return seq.length < 3 ? E : seq.map(e=>({...e,
+      weight:[1,.63,.76,.98,.67,.69,.94,.6][Math.floor(e.b*8)]}));
+    if (name==='air') return seq.length>1 && seq[0].b<.75 ? seq.filter(e=>e.b<.75) : E;
+    const busy = other([...back,...high,'conga','tom','cow']);
+    const allowed = t => t>=0 && t<1 && !busy.some(e=>close(e.b,t)) &&
+      (!V.mask || !['0',null].includes(held(V.mask,c,t)));
+    if (name==='slope') {
+      // On an offbeat pattern divide two eighths. The strong offbeats stay
+      // exactly halfway between kicks. Leave the rest of the bar untouched.
+      if (P.bpm>165 || seq.filter(e=>e.b>=.5).length>5) return E;
+      const tail=[];
+      for (const q of [.5,.75]) {
+        const upbeat=seq.find(e=>e.b===q+1/8 && e.v==='x');
+        const start=upbeat?.b ?? q;
+        if (!upbeat && !seq.some(e=>e.b===q && e.v==='x')) return E;
+        const d=upbeat ? 1/24 : 1/12;
+        for (let i=0;i<3;i++) {
+          const t=start+i*d;
+          if (!allowed(t)) {
+            if (i || upbeat) return E;
+            continue; // The clap can supply the first accent.
+          }
+          tail.push(note(t,i?'o':'x',(.5===q ? 1 : .77)*[.95,1.36,.76][i],d));
+        }
+      }
+      return seq.filter(e=>e.b<.5).concat(tail);
+    }
+    if (name==='flam') {
+      const hit=seq.findLast(e=>e.v==='x' && e.b>=.25 && straight(e));
+      if (!hit || seq.length>5) return E;
+      const t=hit.b-P.bpm*0.019/240;
+      return allowed(t) && !seq.some(e=>e!==hit && Math.abs(e.b-t)<1/16)
+        ? seq.concat(note(t,'o',.64,hit.b-t)).sort((a,b)=>a.b-b.b) : E;
+    }
+    if (name==='lift') {
+      if (seq.length>4 || seq[0].b!==0 || last.b>.75) return E;
+      const low=other(['bass','throat']), t=7/8;
+      if (!allowed(t) || low.some(e=>e.b<1 && e.b+e.d>t+1e-6)) return E;
+      return seq.concat(note(t,'o',.91,1/16));
+    }
+    if (name==='cascade') {
+      // Replace a beat, never add a second grid over it. Keep the next downbeat.
+      const beat = Math.floor(last.b*4)/4;
+      if (beat < .5 || seq.filter(e=>e.b>=beat).length>3) return E;
+      // On an offbeat hat the accent must remain halfway between the kicks.
+      // Subdivide only its eighth note. A slower straight pattern can answer
+      // a backbeat over a whole quarter instead.
+      const upbeat = seq.find(e=>e.b===beat+1/8 && e.v==='x');
+      if (upbeat && P.bpm>165) return E;
+      const start = upbeat?.b ?? beat, step=upbeat ? 1/24 : 1/12;
+      const tail = [0,1,2].map(i=>note(start+i*step,upbeat&&i?'o':'x',
+        (upbeat?[.95,1.36,.76]:[.94,.62,.34])[i],step)).filter(e=>allowed(e.b));
+      return tail.length>1 ? seq.filter(e=>e.b<beat).concat(tail) : E;
+    }
+    if (name==='roll') {
+      const t = last.b+1/32;
+      if (P.bpm>165 || !allowed(t) || last.b<.5 || Math.round(last.b*16)%2) return E;
+      return [...seq.slice(0,-1),{...last,d:1/32},note(t,'o',.91,1/32)];
+    }
+    const kick = other(['kick']);
+    const free = t => t>=1/16 && allowed(t) && !seq.some(e=>close(e.b,t)) && !kick.some(e=>close(e.b,t));
+    if (name==='hands') {
+      if (seq.length>7) return E;
+      const pickup = c%2 ? [1,7,9,14] : [3,5,11,13];
+      const add = pickup.filter(s=>free(s/16)).slice(0,3).map((s,i)=>note(s/16,i%2?'o':'x',i?.71:.87));
+      return seq.concat(add).sort((a,b)=>a.b-b.b);
+    }
+    const taps = name==='relay' ? other(back) : seq;
+    const hit = taps.findLast(e=>e.v!=='o' && straight(e) && e.b>=.25);
+    if (!hit || taps.length>10) return E;
+    const t = hit.b+(name==='pickup'?-1:1)/16;
+    return free(t) ? seq.concat(note(t,'o',.87)).sort((a,b)=>a.b-b.b) : E;
+  }
+  function option(r,part,pass) {
+    // Two or three landmarks per title, on different turns of the form. The draw
+    // is independent of instrument selection. Never alter the transition, bass,
+    // an imported take, or an audition used to select another gesture.
+    const more = r.figures === 'more';
+    if (r.lab!=null || r.goaGuide || r.relay || r.motifLive || r.figures==='off' ||
+        (!more && ((r.variation??3)<2 || goaEdition.matches(r)))) return null;
+    const seed = familySeed(r,0), length=(r.length??64)/64;
+    const first = 2+(seed%2), last=5+(Math.floor(seed/2)%2);
+    if (more ? ![1,2,3,5,6].includes(part) : part!==first && part!==last && !(length>=2 && part===3 && first!==3)) return null;
+    if (pass!==Math.floor(seed/7+part)%length) return null;
+    const pref=menu(r.style), i=(Math.floor(seed/11)+part*3+pass)%Math.min(more?13:7,pref.length);
+    return [...pref.slice(i),...pref.slice(0,i)].filter(n=>!melodic(n));
+  }
+  function place(r,part,pass,code,wishes,blocked=()=>false,exactBar) {
+    if (!wishes?.length || r.relay || r.motifLive) return null;
+    const base = part*((r.length??64)/8)+pass*8;
+    const P=compile(code), offset=(r.seed+part+pass)%4;
+    const bars = exactBar ? [exactBar-1] : [3,6,5,2].map((_,i,a)=>a[(i+offset)%4]);
+    for (const name of wishes) {
+      if (!valid(name) || (r.style==='peakTek' && (name==='gap'||melodic(name)))) continue;
+      const existing=P.v.find(v=>v.figure?.name===name && (!exactBar || v.figure.bar===exactBar-1));
+      if (existing && !existing.mute && !blocked(existing.name) &&
+          !reviewBook.protectedAt(r,existing.name,base+existing.figure.bar+1))
+        return {code,P,name,voice:existing.name,bar:existing.figure.bar+1,reused:true};
+      for (const v of P.v) {
+        if (!book[name][0].includes(v.kind) || v.mute || v.figure || v.live || v.loop || v.away || v.once || Math.abs(v.late)>.004 ||
+            v.retouched || v.raw.includes('\n') || v.raw.includes('//') || blocked(v.name) ||
+            (melodic(name) && (v.follow || v.arp || v.steps.length || v.add))) continue;
+        for (const b of bars) {
+          const at=base+b;
+          if (P.v.some(w=>w.figure?.bar===b)) continue;
+          if (reviewBook.protectedAt(r,v.name,at+1)) continue;
+          // The original ternary interlock, including its clap, owns this bar.
+          if (r.style!=='tribalPsy' && P.v.some(w=>['bass','kick','hat','clap','snare'].includes(w.kind) &&
+            notesOf(w,P,at).some(e=>Math.abs(e.b*12-Math.round(e.b*12))<1e-6 && !straight(e)))) continue;
+          const prior=cyc(v,P,at);
+          if (!prior.length) continue;
+          const line=code.split('\n');
+          line[v.line]+=' figure '+(b+1)+':'+name;
+          if (line[v.line].length>2400) continue;
+          const text=line.join('\n'), out=compile(text), changed=out.v.find(w=>w.name===v.name);
+          const after=cyc(changed,out,at);
+          if (!after.length || after.length>Math.max(16,prior.length) ||
+              (after.length===prior.length && after.every((e,i)=>e.v===prior[i].v && e.b===prior[i].b && e.velocity===prior[i].velocity))) continue;
+          if (r.style==='goaTrance' && melodic(name) && !goaScore.fits(out,base)) continue;
+          return {code:text,P:out,name,voice:v.name,bar:b+1};
+        }
+      }
+    }
+    return null;
+  }
+  function decorate(r,part,pass,code) {
+    if (Array.isArray(r.figures)) {
+      const phrase=part*((r.length??64)/64)+pass+1;
+      const row=r.figures.find(a=>a[0]===phrase);
+      return row ? place(r,part,pass,code,[row[2]],undefined,row[1])?.code ?? code : code;
+    }
+    const wishes = option(r,part,pass);
+    if (!wishes) return code;
+    return place(r,part,pass,code,wishes)?.code ?? code;
+  }
+  return {book,keys,parse,play,valid,menu,melodic,decorate,place};
+})();
+
+
 const goaScore = (() => {
   const index = (n) => ((n + 1) % 6 + 6) % 6;
   // Four bars per hand. Hex sixteenths before the dot are accents, after it
@@ -16077,7 +16590,7 @@ const reviewBook = (() => {
   ];
   const actions = ['db:-3', 'db:-6', 'db:2', 'thin', 'rest', 'grid'];
   const range = (start, n) => Array.from({ length: n }, (_, i) => start + i);
-  const recipeFields = 'style seed bpm root mode energy chords hook lanes variation swing feel length motifLive'.split(
+  const recipeFields = 'style seed bpm root mode energy chords hook lanes variation swing feel length motifLive figures'.split(
     ' ',
   );
   const uid = () => crypto.randomUUID?.() || Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
@@ -16252,6 +16765,7 @@ const reviewBook = (() => {
       exitSpan: entry?.exitSpan,
       relay: !!(entry && r && (page < (entry.span ?? 0) || page + 8 > r.length - (entry.exitSpan ?? 0))),
       band: entry?.serial != null,
+      goaH: entry?.goaH,
     };
   }
   function landed(c) {
@@ -16274,6 +16788,7 @@ const reviewBook = (() => {
       title: r ? titleOf(r) : 'Code libre ' + (x.side ? 'B' : 'A'),
       serial: x.serial ?? null,
       band: !!x.band,
+      ...(x.goaH ? {goaH:true} : {}),
       setStart: x.global == null ? null : x.global - x.at,
       cross: x.cross,
       owner: x.owner ?? null,
@@ -16312,7 +16827,7 @@ const reviewBook = (() => {
       if (old) return materialize(old);
     }
     const code = s.band
-      ? titleScore({ start: 0, serial: s.serial, recipe: r, span: s.span, exitSpan: s.exitSpan }, page, true).code
+      ? titleScore({ start: 0, serial: s.serial, goaH:s.goaH, recipe: r, span: s.span, exitSpan: s.exitSpan }, page, true).code
       : phraseCode(r, page / 8);
     return {
       ...s,
@@ -17151,6 +17666,7 @@ const reviewBook = (() => {
         kind: 'score',
         serial: e.serial,
         band: e.serial != null,
+        goaH: e.goaH,
         span: e.span,
         exitSpan: e.exitSpan,
         relay: !!e.span,
@@ -17909,6 +18425,7 @@ const reviewBook = (() => {
       kind: x.kind,
       serial: Number.isSafeInteger(x.serial) ? x.serial : null,
       band: !!x.band,
+      goaH: x.goaH === true && recipe && goaEdition.matches(recipe),
     });
     s.relay = !!x.relay;
     if (Number.isSafeInteger(x.setStart) && x.setStart > 0) s.setStart = x.setStart;
@@ -18620,7 +19137,9 @@ function bindLink() {
       }
     });
   }
-  return { init, landed, dress, parse, apply, api, cost, hint, ready, markCut, cancelCut, rememberReason, traceLive };
+  const protectedAt = (r,voice,bar) => get(key(r)).some(n => (n.applied || n.vote==='keep') &&
+    (n.voice==='*' || n.voice===voice) && overlaps(n,bar,bar));
+  return { init, landed, dress, parse, apply, api, cost, hint, ready, markCut, cancelCut, rememberReason, traceLive, protectedAt };
 })();
 
 function compile(txt) {
@@ -18722,6 +19241,7 @@ function compile(txt) {
         for (let j = 2; j < tk.length; j++) {
           const k = tk[j];
           if (NUM.includes(k)) V.p[k] = parseVal(tk[++j], k);
+          else if (k === 'figure') figures.parse(V, tk[++j]);
           else if (k === 'retouch') reviewBook.parse(V, tk[++j]);
           else if (k === 'sound') {
             const label = tk[++j];
@@ -18760,6 +19280,7 @@ function compile(txt) {
         const roll = V.steps.filter(x => x.fx === 'roll').length * 4,
           tones = !LOWKINDS.includes(kind) && (V.follow || /[A-G]/.test(tk[1])) ? 4 : 1;
         V.limit = ((V.struct ?? n.limit) * V.grow + roll) * tones + (V.arp?.steps ?? 0) * 2 + (V.arp?.n?.limit ?? 0) * 8 + (V.dense ? 16 * (SY.includes(kind) ? 4 : 1) : 0) + (V.morph?.n.limit ?? 0) * tones;
+        if (V.figure) V.limit += V.figure.name==='hands' ? 3 : V.figure.name==='cascade' ? 2 : 1;
         if (V.retouched?.some(x => x?.action === 'grid')) V.limit = Math.max(V.limit, 16);
         P.v.push(V);
         if (P.v.reduce((s, v) => s + v.limit, 0) > 512)
@@ -19111,7 +19632,7 @@ function arpeggio(E, V, P, c) {
     );
   });
 }
-function notesOf(V, P, c) {
+function notesOf(V, P, c, plain = false) {
   const loop = V.loop,
     start = loop ? loop.start + (c % loop.n) : c;
   const at = (i, x) => {
@@ -19138,7 +19659,7 @@ function notesOf(V, P, c) {
     );
   if (V.chance < 1) E = E.filter((e, i) => luck(V.seed, 3, start, i) < V.chance);
   if (V.mask) E = E.filter(e => !['0', null].includes(held(V.mask, c, e.b)));
-  return E;
+  return !plain && V.figure?.bar === c%8 ? figures.play(E,V,P,c) : E;
 }
 // The notes of a strip as written, before it listens to the others.
 function scored(V, P, c) {
@@ -19402,6 +19923,7 @@ function cyc(V, P, c, performed = V, traceGrid = false) {
     }
     return { ...e, b: Math.min(b, 0.9999) };
   }).sort((a, b) => a.b - b.b);
+  if (V.figure) for (const e of played) if (e.weight != null) e.velocity = (e.velocity ?? 1)*e.weight;
   if (V.p.pickup) liveGestures.steps(V, played, c);
   if (accented) {
     // Count each audible attack once. Empty steps, gated notes and the other deck cannot charge the filter.
@@ -24874,6 +25396,7 @@ function turnKnob(tok) {
 }
 /* Words offered while typing. */
 const WORDS = {
+  figure: ['variation sur une mesure de la phrase (1 à 8)', 'figure 4:cascade'],
   sound: ['instrument de la piste', 'sound '],
   gain: ['niveau', 'gain .8'], pan: ['gauche −1, droite 1', 'pan -.3'], cut: ['filtre, en hertz', 'cut 300..3000/8:tri'], reso: ['résonance du filtre', 'reso 12'],
   dist: ['saturation', 'dist .3'], delay: ['envoi d’écho', 'delay .35'], room: ['réverbération', 'room .3'], decay: ['longueur du son', 'decay .2'], hpf: ['coupe-bas', 'hpf 180'],
@@ -40232,7 +40755,9 @@ const liveCompositions = (() => {
   function full(entry){
     const r=checkRecipe(entry.recipe),bars=r.length||64, byName=new Map(),sections=[];
     for(let start=0;start<bars;start+=8){
-      const code=phraseCode(r,start/8);
+      const code=goaEdition.matches(r)
+        ? titleScore({recipe:r,start:0,serial:0,goaH:true,span:16,exitSpan:16},start,true).code
+        : phraseCode(r,start/8);
       const part=sharedScore(code,start,8,null,true);
       const section={start,label:scoreName({recipe:r,start:0,part:0},start),count:0};
       sections.push(section);
@@ -40744,7 +41269,7 @@ const liveCompositions = (() => {
 })();
 function checkRecipe(r) {
   const int = (n, l, h) => Number.isInteger(n) && n >= l && n <= h;
-  const fields = 'style seed bpm root mode energy chords hook lanes variation swing feel length motifLive'.split(' ');
+  const fields = 'style seed bpm root mode energy chords hook lanes variation swing feel length motifLive figures'.split(' ');
   if (r && 'motifLive' in Object(r)) {
     const m=r.motifLive;
     if(!m || !['drums','bass','lead'].includes(m.role) || ![1,2,4,8].includes(m.bars) ||
@@ -40773,6 +41298,10 @@ function checkRecipe(r) {
     ('swing' in r && !int(r.swing, 0, 65)) ||
     ('feel' in r && !int(r.feel, 0, 100)) ||
     ('variation' in r && !int(r.variation, 1, 5)) ||
+    ('figures' in r && !['off','more'].includes(r.figures) &&
+      !(Array.isArray(r.figures) && r.figures.length>=1 && r.figures.length<=3 &&
+        r.figures.every((a,i)=>Array.isArray(a) && a.length===3 && int(a[0],1,(r.length??64)/8) &&
+          (!i || r.figures[i-1][0]<a[0]) && int(a[1],1,8) && figures.valid(a[2]) && !figures.melodic(a[2])))) ||
     ('length' in r && ![64, 128, 256].includes(r.length)) ||
     Object.keys(r).some(k => !fields.includes(k))
   )
@@ -41352,8 +41881,9 @@ function scoreCode(r, part = 1, round = 0, second = 0) {
   const draft = writtenCode(r, part, round, second, form);
   const arranged = labCraft.decorate(draft, form ? { ...r, ...form } : r, part, second);
   const code = matter.dress(rite.write(arranged, r, part, second), r, part, second);
-  const dressed = r.style === 'goaTrance' ? goaScore.colour(r, code) : code;
-  const written=diskTones.loadout(r,withListening(r, dressed));
+  const dressed = r.style === 'goaTrance' ? goaScore.colour(r, goaEdition.write(r, part, second, code)) : code;
+  const varied = figures.decorate(r, part, second, dressed);
+  const written=diskTones.loadout(r,withListening(r, varied));
   return reviewBook.dress(r, part, second, r.motifLive ? liveCompositions.imprint(written,r,part) : written);
 }
 function withListening(r, code) {
@@ -42466,7 +42996,7 @@ function checkSetPlan(list) {
     list.tracks.length > 32
   )
     throw Error('Prévois 2 à 32 titres, 64, 128 ou 256 mesures et un tempo de 70 à 220 BPM.');
-  const keys = 'style seed root mode energy blend hook chords variation feel swing lanes motifLive'.split(' ');
+  const keys = 'style seed root mode energy blend hook chords variation feel swing lanes motifLive figures'.split(' ');
   for (const [index, item] of list.tracks.entries()) {
     try {
       if (
@@ -42564,7 +43094,9 @@ function setTimeline(list, start, side, first = 0, round = 0, join = false) {
       span = entries.length || join ? overlap(item) : 0;
     if (entries.length) start += list.length - span;
     if (entries.length) entries.at(-1).exitSpan = span;
-    entries.push({ index, round, side, start, span, blend: item.blend, recipe: setRecipe(list, item, round) });
+    const recipe = setRecipe(list, item, round);
+    const edition = goaEdition.matches(recipe) ? { goaH: true, serial: index } : {};
+    entries.push({ index, round, side, start, span, blend: item.blend, recipe, ...edition });
     side = 1 - side;
   }
   return entries;
@@ -42611,7 +43143,8 @@ function titleScore(entry, bar, directed = false) {
     recipe.roIn = entry.serial > 0 ? entry.span : 0;
     recipe.roOut = entry.roOut;
   }
-  if (directed) recipe.directed = true;
+  if (entry.goaH) recipe.goaH = true;
+  if (directed || entry.goaH) recipe.directed = true;
   // While two titles overlap, ideas leave the low end to the handoff. A note for this phrase only.
   if (!entry.playBars && (age < (entry.span ?? 0) || age + 8 > (r.length ?? 64) - (entry.exitSpan ?? 0))) recipe.relay = true;
   const code = orchestration.override(phraseCode(recipe, phase), entry.instruments);
@@ -43861,19 +44394,23 @@ function showSection(side) {
   return scoreName({ recipe: e.recipe, start: e.start, part: 0 }, curBar);
 }
 /* ---------- Set live · préparation et suivi ---------- */
+function setFigures(list, value) {
+  if (value==='mixed') return list;
+  return {...list,tracks:list.tracks.map(({figures,...track})=>value ? {...track,figures:value} : track)};
+}
 function localSet() {
   const number = (id, min, max) => clamp(Math.round(+$(id).value), min, max);
   const route = $('setRoute').value,
     seed = number('setSeed', 1, 999999);
   $('setSeed').value = seed;
-  return buildSet(
+  return setFigures(buildSet(
     route,
     number('setCount', 2, 32),
     number('setTempo', 70, 220),
     +$('setLength').value,
     seed,
     $('setArc').value
-  );
+  ),$('setFigures').value);
 }
 function loadSetList(data) {
   if (showRun?.flow) throw Error('Quitte le set continu dans Code live → Agent avant de remplacer le plan.');
@@ -43902,6 +44439,9 @@ function chooseSetValue(options, selected, label, apply) {
 }
 function drawSetList() {
   const list = showRun?.hybrid || showRun?.flow ? showRun.list : showList;
+  const figureModes = new Set(list.tracks.map(t=>Array.isArray(t.figures)?'mixed':t.figures ?? ''));
+  $('setFigures').value = figureModes.size===1 ? [...figureModes][0] : 'mixed';
+  $('goaSetH').hidden = $('setRoute').value !== 'goaTrance' || !!showRun;
   $('setCount').value = list.tracks.length;
   $('setTempo').value = list.bpm;
   $('setLength').value = list.length;
@@ -43938,6 +44478,8 @@ function drawSetList() {
         track.root.toUpperCase() +
         ' ' +
         (track.mode ?? styles[track.style].mode);
+      if (Array.isArray(track.figures)) visual.title += '\n' + track.figures.map(([p,b,k])=>
+        'Mes. '+((p-1)*8+b)+' · '+figures.book[k][1]).join(' / ');
       const memory = showRun?.flow?.cast?.get(showRun.entries[index]?.serial);
       if (memory?.arc) {
         visual.title += '\n' + roJourney.caption(memory.arc);
@@ -44217,6 +44759,8 @@ function updateSetView(full = false) {
     const frozen = !!run;
     if (document.activeElement !== $('setTempo')) $('setTempo').value = list.bpm;
     for (const el of document.querySelectorAll('#setTop input,#setTop select,#setTop button')) el.disabled = frozen;
+    $('setDrumAI').disabled = frozen;
+    $('setDrumModel').disabled = frozen || $('setDrumAI').textContent==='Annuler';
     $('readSet').disabled = frozen;
     $('loopSet').disabled = frozen;
     $('forgetSet').hidden = !held || !!run?.hybrid || !!run?.flow;
@@ -44267,6 +44811,8 @@ function initSet() {
   };
   for (const id of ['setArc', 'setCount', 'setLength', 'setSeed']) $(id).onchange = () => loadSetList(localSet());
   $('setTempo').onchange = () => loadSetList({ ...showList, bpm: clamp(Math.round(+$('setTempo').value), 70, 220) });
+  $('setFigures').onchange = () => setStatus(() => loadSetList(setFigures(showList,$('setFigures').value)));
+  $('goaSetH').onclick = () => setStatus(() => loadGoaH($('setFigures').value));
   $('rollSet').onclick = () => {
     $('setSeed').value = randomSeed(+$('setSeed').value);
     loadSetList(localSet());
@@ -47998,6 +48544,11 @@ const daShowcase = Object.hasOwn(artDirection.briefs, demoQuery.get('direction')
 const demoStyle = Object.hasOwn(studies, demoQuery.get('ecoute')) ? demoQuery.get('ecoute') : daShowcase ? 'roDub' : null;
 const liveStudy = demoStyle && !daShowcase && demoQuery.getAll('etude').length===1 &&
   [...liveGestures.examples,...liveGestures.workshop].find(s=>s.id===demoQuery.get('etude') && (s.style??'roDub')===demoStyle);
+function loadGoaH(mode='') {
+  loadSetList(setFigures(goaEdition.plan(),mode));
+  $('loopSet').checked = false;
+  studioNote('Goa H · 6 titres · 140 BPM · 19 min 39 s · modifie les titres ou lance le set.');
+}
 function openDemo() {
   const spec = studies[demoStyle],
     long = demoQuery.get('long') === '1';
@@ -48010,7 +48561,9 @@ function openDemo() {
   $('genre').onchange();
   $('seed').value = spec.seed;
   refreshRecipe();
-  loadSetList(localSet());
+  const album = demoStyle === 'goaTrance' && demoQuery.get('edition') === 'H';
+  if (album) loadGoaH(demoQuery.get('groove')==='1'?'more':'');
+  else loadSetList(localSet());
   $('vol').value = 0.32;
   $('vol').oninput();
   if (liveStudy) {
@@ -48024,7 +48577,7 @@ function openDemo() {
   }
   studioPage('set');
   studioNote(
-    'Écoute isolée · ' +
+    (album ? 'Goa H · 6 titres · ' : 'Écoute isolée · ') +
       spec.label +
       ' · master à 32 % · session habituelle préservée. Exporte pour garder les modifications.'
   );
@@ -56981,10 +57534,13 @@ const liveLab = (() => {
     const order = blending || manual ? null : planFor(run, e, bar, part);
     const cue = manual || order?.move;
     const brief = order?.brief ?? (cue === 'rest' ? 'deep' : cue === 'drums' ? 'peak' : cue === 'memory' ? 'story' : f.intent);
-    const pool = blending
+    const requested = cue && order?.figure && figures.valid(order.figure) &&
+      cue === (figures.melodic(order.figure) ? 'hook' : 'drums') ? order.figure : null;
+    const rhythm = !manual && rhythmOnly(f.pilot);
+    const pool = blending || (rhythm && (!requested || cue!=='drums'))
       ? ['keep']
       : cue
-        ? [cue, 'keep', 'hook']
+        ? requested ? [cue,'keep'] : [cue, 'keep', 'hook']
         : part === 0
           ? ['keep', 'drums']
           : part === 4 || (pressure && f.intent === 'deep')
@@ -57007,15 +57563,20 @@ const liveLab = (() => {
     for (const type of pool) {
       if (blocked.includes(type)) continue;
       try {
-        const draft = type === 'keep' ? e : structural(cue || type === 'memory' ? e : canvas, bar, type);
+        const explicit = requested && type===cue;
+        const draft = type === 'keep' || explicit ? e : structural(cue || type === 'memory' ? e : canvas, bar, type);
         if (cue === 'memory' && type === 'memory') {
           draft.recipe.hook = e.subject.slice();
           draft.cycleRecall = true;
         }
-        const next = type === 'keep' ? base : writeSetPhrase(draft, bar, directed);
+        const placed = explicit && figures.place(e.recipe,part,phraseAt(e.recipe,age/8).second,base.code,[requested],
+          name => duo.kept(e.side,name) || duo.silenced(base.P,name));
+        if (explicit && !placed) continue;
+        const next = placed ? {...base,code:placed.code,P:{...placed.P,offset:base.P.offset}} :
+          type === 'keep' ? base : writeSetPhrase(draft, bar, directed);
         next.agentEntry = e;
         // The subject must follow this candidate's reharmonisation, not the original entry.
-        const v = blending ? next : artDirection.direct(run, draft, bar, { ...next, P: { ...next.P } }, brief);
+        const v = blending || rhythm || placed || requested ? next : artDirection.direct(run, draft, bar, { ...next, P: { ...next.P } }, brief);
         const stat = summary(v, age, f.style, draft.recipe.chords);
         if (
           v.P.bpm !== run.list.bpm ||
@@ -57054,7 +57615,7 @@ const liveLab = (() => {
                   hook: type === 'hook' ? r.hook.slice() : null
                 }
               : null;
-          best = { v, stat, type, cost, different, changed, carry, fit };
+          best = { v, stat, type, cost, different, changed, carry, fit, placed };
         }
       } catch {}
     }
@@ -57098,8 +57659,9 @@ const liveLab = (() => {
       part,
       changed,
       different,
-      label,
-      why,
+      label: best?.placed ? figures.book[requested][1] : label,
+      why: best?.placed?.reused ? 'Figure déjà dans la partition, conservée.' : best?.placed ? figures.book[requested][2] : why,
+      ...(best?.placed ? {figure:requested,figureVoice:best.placed.voice,figureBar:best.placed.bar,reused:!!best.placed.reused} : {}),
       brief,
       connection: handoff ? {
         phase: handoff.phase, bars: handoff.bars,
@@ -58000,6 +58562,20 @@ const liveLab = (() => {
   }
   let pulseRevision = 0;
   function bindBrief() {
+    $('localDrums').onchange = () => {
+      const run = active(), p = run?.flow.pilot;
+      if (p?.kind === 'local' && p.figures) {
+        pulseRevision++;
+        p.generation = (p.generation || 0)+1;
+        p.plan.clear();
+        p.preview = '';
+        p.job?.abort();
+        modSurface.agreement.cancelPilot(p);
+        replan(run);
+        resumeBrief(run,p);
+      }
+      render(true);
+    };
     $('localPulse').onchange = () => {
       pulseRevision++;
       if (!$('localPulse').checked) modSurface.agreement.cancelPilot(active()?.flow.pilot, true);
@@ -58100,6 +58676,16 @@ const liveLab = (() => {
       const first = locateSet(run, slots[0].bar).item;
       const tip = first && reviewBook.hint(first, slots[0].bar);
       if (tip) music.hint = [music.hint, 'Avis DJ · ' + tip].filter(Boolean).join(' · ').slice(0, 240);
+    }
+    if (!order && p.kind==='local' && p.figures && (!hint?.targets || rhythmOnly(p))) {
+      const recent = new Set(f.history.slice(-4).map(h => h.figure));
+      music.figures = figures.menu(f.style).filter(k => !recent.has(k) && !figures.book[k][0].every(v=>music.pinned.includes(v)));
+      if (rhythmOnly(p)) {
+        if (order) return null;
+        music.drumsOnly=true;
+        music.figures=music.figures.filter(k=>!figures.melodic(k));
+        return music.figures.length ? {slots,music} : null;
+      }
     }
     const bundle = hint?.targets && !p.targetMix ? null :
       modSurface.agreement.options(run, p, slots[0], hint?.targets ?? []);
@@ -58259,7 +58845,7 @@ const liveLab = (() => {
     } else if (p.kind === 'local') {
       const data = await localPost('local-models', 'models', {}, clock);
       if (!currentRun() || clock.aborted || !data.session || !data.models?.some(m => m.id === p.model)) return false;
-      localSession = { session: data.session, hints: data.hints === true, namedMix: data.mixProtocol === 'named-v1', targetMix: data.targetMix === true, pulseMix: data.pulseMix === true };
+      localSession = { session: data.session, hints: data.hints === true, namedMix: data.mixProtocol === 'named-v1', targetMix: data.targetMix === true, pulseMix: data.pulseMix === true, figures:data.figures===true };
       Object.assign(p, localSession);
     } else {
       const data = await (await modelDesk.call('models', {}, 'models', clock, f.bridge)).json();
@@ -58430,6 +59016,101 @@ const liveLab = (() => {
     checkLater(run, !ready.length || (free() && mode !== 'ready'));
     cloudButtons();
   }
+  // One voluntary, local planning pass for a finite set. No audio, files, cue
+  // names, notes or history leave the page. Playback needs no model or token.
+  let drumJob = null;
+  async function scoreDrums() {
+    const button=$('setDrumAI'), picker=$('setDrumModel');
+    if (drumJob) { drumJob.abort(); return; }
+    if (showRun) return studioNote('Arrête le set avant de préparer la batterie.', true);
+    const job=drumJob=new AbortController(), original=showList, snapshot=JSON.stringify(original);
+    const stale=()=>job.signal.aborted || showRun || original!==showList || snapshot!==JSON.stringify(showList);
+    const idleLabel=()=>picker.hidden?'Rythme IA':'Écrire la batterie';
+    try {
+      button.textContent='Annuler';
+      if (picker.hidden || !localSession?.figures) {
+        if (!localSession && !await listLocal(job.signal)) throw Error('Relais local indisponible. Vérifie Ollama et ton relais Tripudium.');
+        if (stale()) return;
+        if (!localSession?.figures) throw Error('Relance le relais Ollama à jour pour préparer les figures.');
+        picker.replaceChildren(...[...$('localModel').options].map(o=>new Option(o.text,o.value)));
+        picker.value=$('localModel').value;
+        picker.hidden=false;
+        studioNote('Choisis ton modèle local puis « Écrire la batterie ». Une demande par titre. Le plan sera prêt à exporter.');
+        return;
+      }
+      picker.disabled=true;
+      const {session}=localSession, model=picker.value;
+      // Plan against the dry score. The same gestures will be rechecked at
+      // playback in case the DJ has since saved a correction or a Live take.
+      const draft=setFigures(original,'off'), entries=setTimeline(draft,0,0);
+      const history=[];
+      for (const e of entries) {
+        if (stale()) throw Error('Plan modifié pendant la préparation.');
+        const r=e.recipe, menu=figures.menu(r.style).filter(n=>!figures.melodic(n));
+        if (r.motifLive) continue;
+        studioNote(model+' · batterie · titre '+(e.index+1)+' / '+entries.length);
+        const slots=[], span=r.length/64;
+        for (const part of [2,3,5,1,6]) {
+          const pass=(r.seed+part)%span, age=part*8*span+pass*8;
+          const score=titleScore(e,e.start+age);
+          if (score.recipe.relay) continue;
+          const choices=new Map();
+          for (const name of menu) {
+            const a=figures.place(r,part,pass,score.code,[name]);
+            if (a) choices.set(name,a.bar);
+          }
+          if (choices.size) slots.push({part,phrase:age/8+1,choices});
+          if (slots.length===3) break;
+        }
+        if (!slots.length) continue;
+        slots.sort((a,b)=>a.phrase-b.phrase);
+        const available=menu.filter(n=>slots.some(s=>s.choices.has(n)));
+        const preferred=available.filter(n=>!history.slice(-6).includes(n));
+        const pool=preferred.length>=3 && slots.every(s=>preferred.some(k=>s.choices.has(k))) ? preferred : available;
+        const pivot=r.seed%Math.min(5,pool.length);
+        const options=pool.slice(pivot).concat(pool.slice(0,pivot));
+        const cue=slots.map(s=>[s.part,r.energy,[]]);
+        while(cue.length<3) cue.push(cue.at(-1));
+        const hint=slots.map((s,i)=>(i+1)+' '+options.filter(n=>s.choices.has(n)).slice(0,7).join(' ')).join(' / ');
+        const result=await localPost('direct',session,{
+          model,style:r.style,niche:styles[r.style].label??r.style,bpm:r.bpm,energy:r.energy,
+          intent:'story',section:slots[0].part,recent:[],density:0,pinned:[],refusals:[],cues:cue,
+          drumsOnly:true,figures:options,hint:('Choose by phrase. '+hint).slice(0,230)
+        },AbortSignal.any([job.signal,AbortSignal.timeout(95000)]));
+        // Keep the order when possible. An incompatible suggestion may still
+        // fit an unclaimed phrase. Never invent an alternative in the model's name.
+        const plan=[], pending=[];
+        const putChoice=(slot,n)=>{
+          if (!slot?.choices.has(n) || plan.some(a=>a[0]===slot.phrase||a[2]===n)) return false;
+          plan.push([slot.phrase,slot.choices.get(n),n]); return true;
+        };
+        for (const [i,m] of result.moves.entries()) {
+          if (m.move!=='drums' || !options.includes(m.figure)) throw Error('Réponse hors de la sélection rythmique.');
+          if (!putChoice(slots[i],m.figure)) pending.push(m.figure);
+        }
+        for (const n of pending) slots.some(s=>putChoice(s,n));
+        if (plan.length) {
+          draft.tracks[e.index].figures=plan.sort((a,b)=>a[0]-b[0]);
+          history.push(...plan.map(row=>row[2]));
+        }
+      }
+      if (stale()) throw Error('Le plan a changé. Nouvelle batterie ignorée.');
+      if (!history.length) throw Error('Aucune proposition compatible. Partition conservée.');
+      // Preserve the original setting for titles the model could not cover.
+      for (const [i,t] of draft.tracks.entries()) if(t.figures==='off') draft.tracks[i]=original.tracks[i];
+      loadSetList(draft);
+      studioNote(model+' · '+history.length+' figures sur '+draft.tracks.filter(t=>Array.isArray(t.figures)).length+
+        ' titres · survole le titre pour voir les mesures. « Plan JSON » conserve les décisions.');
+    } catch (err) {
+      studioNote(job.signal.aborted ? 'Préparation annulée. Plan conservé.' :
+        (err.status ? 'Relais local · '+err.status+' · reconnecte Ollama. Plan conservé.' : err.message),true);
+      if (err.status===403) { localSession=null; picker.hidden=true; }
+    } finally {
+      drumJob=null;
+      button.textContent=idleLabel();
+      picker.disabled=!!showRun;
+    }
+  }
   async function listLocal(signal) {
     if (discovering) return;
     discovering = true;
@@ -58442,7 +59123,7 @@ const liveLab = (() => {
     try {
       if (!signal && canBoot && !temporaryStudio) await wakeRelays().catch(() => {});
       const timeout = AbortSignal.timeout(23000);
-      const { session, models, hints, mixProtocol, targetMix, pulseMix } = await localPost('local-models', 'models', {}, signal ? AbortSignal.any([timeout, signal]) : timeout);
+      const { session, models, hints, mixProtocol, targetMix, pulseMix, figures:canVary } = await localPost('local-models', 'models', {}, signal ? AbortSignal.any([timeout, signal]) : timeout);
       if (signal?.aborted) return;
       const list = models.filter(m => typeof m.id === 'string' && /^[-\w.][-\w.:/]{0,159}$/.test(m.id));
       if (!session || !list.length) throw Error('empty');
@@ -58454,7 +59135,7 @@ const liveLab = (() => {
       menu.replaceChildren(...list.map(m => new Option(m.id, m.id)));
       const preferred = signal && chosen?.kind === 'local' ? chosen.model : undefined;
       menu.value = [preferred, previous, saved, 'lfm2.5:8b', list[0].id].find(id => list.some(m => m.id === id));
-      localSession = { session, hints: hints === true, namedMix: mixProtocol === 'named-v1', targetMix: targetMix === true, pulseMix: pulseMix === true };
+      localSession = { session, hints: hints === true, namedMix: mixProtocol === 'named-v1', targetMix: targetMix === true, pulseMix: pulseMix === true, figures:canVary===true };
       put(
         'localMsg',
         list.length +
@@ -58604,8 +59285,11 @@ const liveLab = (() => {
       p.gesture = gestureReport(ctx.bundle.data.deck, order.bar, gesture, count, p.legacyMix);
     }
   }
+  function rhythmOnly(p) {
+    return p?.kind==='local' && p.figures && $('localDrums').checked;
+  }
   function pulseEnabled(p) {
-    return p.kind === 'local' && p.pulseMix && $('localPulse').checked;
+    return p.kind === 'local' && p.pulseMix && !rhythmOnly(p) && $('localPulse').checked;
   }
   async function localTurn(p, music, signal) {
     // Only retry a local rejection before inference, never a lost response.
@@ -58710,7 +59394,9 @@ const liveLab = (() => {
             skipped++;
             continue;
           }
-          p.plan.set(s.bar, { bar: s.bar, serial: s.serial, part: s.part, move, brief, hinted: !!p.hint });
+          const figure = local && ctx.music.figures?.includes(steps[i].figure) ? steps[i].figure : undefined;
+          if (rhythmOnly(p) && (move!=='drums'||!figure||figures.melodic(figure))) { skipped++; continue; }
+          p.plan.set(s.bar, { bar: s.bar, serial: s.serial, part: s.part, move, brief, hinted: !!p.hint, ...(figure ? {figure} : {}) });
           const order = p.plan.get(s.bar);
           if (i === 0) {
             receiveGesture(p, ctx, result, order);
@@ -58757,7 +59443,9 @@ const liveLab = (() => {
       p.hasHint = false;
       p.note = p.preview = '';
     }
-    if (t.director) p.heard = (t.director === t.type ? verbs[t.type] : 'Adaptation autonome') + ' · mes. ' + (bar + 1);
+    if (t.director) p.heard = t.figure
+      ? figures.book[t.figure][1] + (t.reused?' conservé':'') + ' · ' + t.figureVoice + ' · mes. ' + (bar + t.figureBar)
+      : (t.director === t.type ? verbs[t.type] : 'Partition conservée') + ' · mes. ' + (bar + 1);
     if (!t.age && (p.kind === 'cloud' || (byPlan(p) && p.mode === 'themes'))) p.needTheme = true;
     queueMicrotask(() => conduct(run, p));
   }
@@ -58857,14 +59545,15 @@ const liveLab = (() => {
       detail + (f?.billed ? ' · ' + f.billed + (f.billed === 1 ? ' demande' : ' demandes') + ' Claude API sur ce set' : '')
     );
     $('pilotNext').hidden = !q;
-    if (q) put('pilotPreview', 'Mes. ' + (q.bar + 1) + ' · ' + verbs[q.move] + ' / ' + motions[q.brief]);
+    if (q) put('pilotPreview', 'Mes. ' + (q.bar + 1) + ' · ' + (figures.book[q.figure]?.[1] || verbs[q.move]) + ' / ' + motions[q.brief]);
     $('pilotTheme').hidden = !theme;
     if (theme) put('pilotHead', 'Titre ' + pad(theme.serial + 1) + ' · thème ' + (theme.directorName || 'Claude') + ' · ' + blends[theme.blend]);
     $('lcDisable').hidden = !state && !finite;
     const localAgent=p?.kind==='local'?p:null;
     const mixInfo=$('localMixStatus');
     mixInfo.hidden=!localSession&&!localAgent;
-    $('localPulseRow').hidden = !(localAgent || localSession)?.pulseMix;
+    $('localDrumsRow').hidden = !(localAgent || localSession)?.figures;
+    $('localPulseRow').hidden = !(localAgent || localSession)?.pulseMix || !$('localDrumsRow').hidden && $('localDrums').checked;
     if (!mixInfo.hidden) {
       const state=localAgent || localSession;
       const protocol=state.targetMix?'Commandes nommées · + Cible pour limiter le mix (@ligne.réglage, + ou - facultatif)':state.namedMix?'Commandes nommées':
@@ -58892,6 +59581,7 @@ const liveLab = (() => {
     $('duoMemory').addEventListener('close', () => {
       if ($('lcDesk').open) cloudButtons();
     });
+    $('setDrumAI').onclick = scoreDrums;
     $('localList').onclick = () => { cancelBoot(); listLocal(); };
     $('localModel').onchange = cloudButtons;
     $('localStart').onclick = () => {
@@ -61023,6 +61713,7 @@ function scoreLanguage() {
     globals: GLOBALS,
     numeric: NUM,
     ranges: LIM,
+    figures: Object.fromEntries(figures.keys.map(k=>[k,{voices:figures.book[k][0],label:figures.book[k][1],move:figures.melodic(k)?'hook':'drums'}])),
     instruments,
     scales: SC,
     spaces: Object.keys(SPACES),
@@ -62053,7 +62744,7 @@ const writing = (() => {
     const integer = (n, min, max) => Number.isInteger(n) && n >= min && n <= max;
     let recipe, blend;
     if (r.recipe !== undefined) {
-      check(r.recipe && Object.hasOwn(studies, r.recipe.style) &&
+      check(r.recipe && Object.hasOwn(styles, r.recipe.style) &&
         !['style', 'planSeed', 'slot', 'arc', 'bpm', 'length'].some(k => Object.hasOwn(r, k)),
         'recipe', 'Envoie la recette seule avec le numéro de phrase.');
       try {
@@ -62063,23 +62754,37 @@ const writing = (() => {
       }
     } else {
       const { style, planSeed, slot = 1, arc = 'wave', length = 128 } = r;
-      check(typeof style === 'string' && Object.hasOwn(studies, style), 'style', 'Niche inconnue.');
-      const bpm = r.bpm ?? studies[style].bpm;
+      check(typeof style === 'string' && Object.hasOwn(styles, style), 'style', 'Niche inconnue.');
+      const bpm = r.bpm ?? styles[style].bpm;
       check(integer(planSeed, 1, 999999), 'planSeed', 'Graine de plan entre 1 et 999999.');
       check(integer(slot, 1, 8), 'slot', 'Position de titre entre 1 et 8.');
       check(['wave', 'rise', 'peak'].includes(arc), 'arc', 'Trajectoire inconnue.');
       check(integer(bpm, 70, 220), 'bpm', 'Tempo entre 70 et 220 BPM.');
       check([64, 128, 256].includes(length), 'length', 'Durée de 64, 128 ou 256 mesures.');
-      const track = studies[style].plan(8, planSeed, arc)[slot - 1];
+      const track = studies[style] ? studies[style].plan(8, planSeed, arc)[slot - 1] : {
+        style, root:styles[style].root, mode:styles[style].mode, seed:1+(planSeed-1+(slot-1)*7919)%999999,
+        blend:'long', energy:arc==='peak'?4:arc==='rise'?2+Math.floor((slot-1)/2):3, variation:3,
+        swing:Math.round(styles[style].swing*100)
+      };
       blend = track.blend;
       recipe = setRecipe({ bpm, length }, track);
     }
     const phrase = r.phrase ?? 1;
     check(integer(phrase, 1, recipe.length / 8), 'phrase', 'Cette phrase dépasse le titre.');
-    const { code, part } = titleScore({ recipe, start: 0 }, (phrase - 1) * 8);
+    const edition=goaEdition.matches(recipe) ? {goaH:true,serial:0,span:16,exitSpan:16} : {};
+    const { code:source, part, section } = titleScore({recipe, start:0, ...edition}, (phrase - 1)*8);
+    let code=source, placed;
+    check(r.bar === undefined || r.figure !== undefined, 'figure', 'Précise la figure à placer.');
+    if (r.figure !== undefined) {
+      check(figures.valid(r.figure) && (r.bar === undefined || integer(r.bar,1,8)), 'figure', 'Figure ou mesure inconnue.');
+      placed=figures.place(recipe,part,section.second,source,[r.figure],undefined,r.bar);
+      check(placed,'figure','Aucune place compatible sur cette phrase.');
+      code=placed.code;
+    }
     parseCode(code);
     return structuredClone({
       name: titleOf(recipe), recipe, phrase, phrases: recipe.length / 8, section: sectionLabel(recipe, part),
+      ...(placed ? {figure:placed.name, bar:placed.bar, voice:placed.voice} : {}),
       ...(blend ? { blend } : {}), code
     });
   }
@@ -62122,7 +62827,7 @@ const writing = (() => {
             example: { op: 'feedback.propose', fix: { action: 'thin' } }, approval: 'DJ only' },
           identity: ['session', 'deck', 'title', 'revision'],
           address: 'voice or global',
-          composition: { op: 'title.compose', styles: Object.keys(studies), lengths: [64, 128, 256],
+          composition: { op: 'title.compose', styles: Object.keys(styles), figures:figures.keys.slice(), lengths: [64, 128, 256],
             example: { style: 'ldnSoul', planSeed: 64117, slot: 3, phrase: 6 }, readOnly: true },
           patch: {
             edits: [
@@ -63123,6 +63828,7 @@ const liveEditions = [
   ["Croydon-140",{"bpm":140,"length":64,"tracks":[{"style":"croydon","seed":864426,"root":"d#","mode":"minor","energy":2,"blend":"drop","feel":54,"swing":28,"variation":3},{"style":"croydon","seed":291874,"root":"d#","mode":"minor","energy":3,"blend":"drop","feel":62,"swing":28,"variation":3},{"style":"croydon","seed":430943,"root":"g#","mode":"minor","energy":2,"blend":"drop","feel":60,"swing":27,"variation":3}]}],
   ["Detroit-136",{"bpm":136,"length":64,"tracks":[{"style":"detroit","seed":989945,"root":"g","mode":"minor","energy":2,"blend":"duel","feel":0,"swing":0,"variation":3},{"style":"detroit","seed":251358,"root":"g","mode":"minor","energy":3,"blend":"duel","feel":0,"swing":0,"variation":3},{"style":"detroit","seed":134167,"root":"d","mode":"minor","energy":3,"blend":"duel","feel":0,"swing":0,"variation":3}]}],
   ["Gauteng-112",{"bpm":112,"length":64,"tracks":[{"style":"gauteng","seed":914160,"root":"g","mode":"major","energy":2,"blend":"piano","feel":70,"swing":19,"variation":3},{"style":"gauteng","seed":241441,"root":"g","mode":"major","energy":3,"blend":"piano","feel":74,"swing":20,"variation":3},{"style":"gauteng","seed":106961,"root":"c","mode":"major","energy":3,"blend":"piano","feel":70,"swing":25,"variation":3}]}],
+  ["Goa-H-140",{"bpm":140,"length":128,"tracks":[{"style":"goaTrance","seed":743375,"root":"g","mode":"hijaz","energy":2,"chords":[0,1,0,6],"hook":[4,3,4,null,6,null,7,7],"variation":3,"swing":0,"feel":0,"blend":"long"},{"style":"goaTrance","seed":794238,"root":"g","mode":"hijaz","energy":3,"chords":[0,0,1,6],"hook":[0,null,0,0,1,-4,-4,-3],"variation":3,"swing":0,"feel":0,"blend":"long"},{"style":"goaTrance","seed":876183,"root":"g","mode":"hijaz","energy":3,"chords":[0,6,1,3],"hook":[0,null,-1,7,null,7,9,7],"variation":4,"swing":0,"feel":0,"blend":"long"},{"style":"goaTrance","seed":168889,"root":"d","mode":"hijaz","energy":3,"chords":[0,1,1,6],"hook":[4,null,3,2,1,0,0,0],"variation":3,"swing":0,"feel":0,"blend":"long"},{"style":"goaTrance","seed":481919,"root":"d","mode":"hijaz","energy":2,"chords":[0,0,1,0],"hook":[0,-1,0,2,null,0,0,null],"variation":3,"swing":0,"feel":0,"blend":"long"},{"style":"goaTrance","seed":696090,"root":"d","mode":"hijaz","energy":4,"chords":[0,1,0,6],"hook":[4,null,4,4,null,5,7,4],"variation":4,"swing":0,"feel":0,"blend":"long"}]}],
   ["London-132",{"bpm":132,"length":64,"tracks":[{"style":"ldnSoul","seed":989945,"root":"f","mode":"minor","energy":2,"blend":"reply","feel":67,"swing":45,"variation":3},{"style":"ldnSoul","seed":908316,"root":"f","mode":"minor","energy":3,"blend":"reply","feel":72,"swing":43,"variation":3},{"style":"ldnSoul","seed":500066,"root":"a#","mode":"minor","energy":3,"blend":"reply","feel":69,"swing":42,"variation":3}]}],
   ["New-York-108",{"bpm":108,"length":64,"tracks":[{"style":"nyDub","seed":896398,"root":"f","mode":"dorian","energy":2,"blend":"dubplate","feel":70,"swing":14,"variation":3},{"style":"nyDub","seed":372570,"root":"f","mode":"dorian","energy":3,"blend":"dubplate","feel":70,"swing":13,"variation":3},{"style":"nyDub","seed":637789,"root":"a#","mode":"dorian","energy":2,"blend":"dubplate","feel":60,"swing":18,"variation":3}]}],
   ["Paris-126",{"bpm":126,"length":64,"tracks":[{"style":"parisCut","seed":468089,"root":"a","mode":"dorian","energy":2,"blend":"vinyl","feel":63,"swing":22,"variation":3},{"style":"parisCut","seed":504684,"root":"a","mode":"dorian","energy":3,"blend":"vinyl","feel":64,"swing":20,"variation":3},{"style":"parisCut","seed":906886,"root":"d","mode":"minor","energy":2,"blend":"vinyl","feel":64,"swing":22,"variation":3}]}],

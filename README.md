@@ -267,6 +267,7 @@ Les tests demandent Node.js 22 et Chrome. [Vérifier Tripudium](docs/verificatio
 | [Nuit à Bucarest](docs/nuit-bucuresti.md) | Séquences du set, comparaison à l’écoute, relais, mesure du temps réel et reprise manuelle |
 | [Cinq études modifiables](docs/gestes-du-live.md) | Basse, écho, charley, accord et pièce du kick dans Composition → Techniques. Comparaison A/B et décisions du directeur de București |
 | [Bibliothèque du live](docs/atelier-bucuresti.md) | Deconstruct Lab, techniques de production, sources et banc d’écoute pour Bucarest |
+| [Batterie et figures rythmiques](docs/figures-rythmiques.md) | Comparer Goa H, programmer les 13 gestes et préparer un plan avec Ollama |
 | [Atelier des 45 niches](docs/atelier.md) | La méthode pour en ajouter une |
 | [Vérifier Tripudium](docs/verification.md) | Les tests et les outils de mesure |
 
