@@ -9,7 +9,7 @@ Dans **Composition**, écoute huit mesures de **Retour** ou de **Sommet**. Coupe
 | Profil | Ligne `clap` | Ligne `hat` | Geste à écouter |
 | --- | --- | --- | --- |
 | Appel des vents | Clap feutré | Charleston fermé | La caisse laisse une fin de mesure à la réponse. |
-| Cordes sèches | Claps de groupe | Petit shaker | Des groupes de trois doubles croches se décalent autour de la caisse. |
+| Cordes sèches | Claps de groupe | Petit shaker | Le shaker marque les contretemps et glisse une note douce avant ou après certains appuis. |
 | Orbite analogique | Caisse claire de machine | Shaker de synthèse | Les contretemps restent lisibles entre les petites frappes. |
 | Corde grave | Tom étouffé | Grand shaker | Un appui au troisième temps donne une impression de demi-tempo. |
 | Contrechant | Clap feutré | Œuf shaker | Les appels courts du shaker laissent passer la réponse de la caisse. |
@@ -18,6 +18,14 @@ Dans **Composition**, écoute huit mesures de **Retour** ou de **Sommet**. Coupe
 La colonne des sons décrit le kit interne. Une banque locale peut substituer ses propres sons et le choix explicite du DJ garde la priorité. Un charleston fermé très court ne s’allonge pas au-delà du fichier disponible.
 
 Chaque profil possède quatre cellules de deux lignes. La graine choisit une des cinq façons de les enchaîner. Dans une phrase de huit mesures, le premier appel revient, sa réponse se déplace et la fin laisse de la place à la reprise. La section, le passage, l’énergie et la variation influencent le nombre de frappes douces et les accents. Le début d’un set et sa sortie restent légers. Certains breaks gardent le silence sur les deux lignes.
+
+## Où tombe le charleston
+
+Compte « un et deux et trois et quatre et ». Sur une mesure binaire, un `x` de charleston tombe sur un « et ». Dans la grille interne à seize pas numérotés depuis zéro, ce sont les positions 2, 6, 10 et 14. À 140 BPM, le milieu d’un temps arrive environ 214 ms après le kick. Confondre la deuxième double croche avec ce milieu fait arriver la frappe 107 ms trop tôt.
+
+Le générateur peut laisser des contretemps vides. Chaque petite frappe `o` accompagne un appui dans le même temps et un seul ornement peut l’entourer. Après un trou, le charleston revient sur son appui avant de jouer une levée. La régie n’ajoute plus de retard automatique à cette ligne Goa. Les réglages explicites du musicien restent disponibles.
+
+L’exception prévue est le passage où la basse joue en triolets. Le charleston passe alors lui aussi en trois et s’efface si la caisse prend le premier tiers. Pour vérifier le placement, isole kick, basse et charleston, puis remets la caisse. Une attaque absente sur les trois pistes au retour peut aussi être un silence écrit pour laisser entrer le soliste.
 
 ## Modifier le jeu pendant le live
 
