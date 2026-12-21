@@ -3,7 +3,7 @@
 const {chromium}=require('playwright-core');
 const {pathToFileURL}=require('node:url');
 const path=require('node:path'),assert=require('node:assert/strict');
-const plan=require('../sets/Goa-H-140.json');
+const plan=require('../sets/niches/goaTrance.json');
 async function inspect(plan) {
   const check=(ok,why)=>{if(!ok)throw Error(why)};
   const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);

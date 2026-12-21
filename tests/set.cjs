@@ -61,9 +61,13 @@ async function main() {
         check(setRoutes[id].pool.join() === id && styles[id] === studies[id], 'study route');
         for (let seed = 1; seed <= 64; seed++) {
           const { tracks } = buildSet(id, 32, studies[id].bpm, 64, seed, 'wave');
-          const labels = tracks.map(titleOf);
-          for (let n = 7; n < labels.length; n++)
-            check(new Set(labels.slice(n - 7, n + 1)).size === 8, 'duplicate name in ' + id);
+          // The Goa catalogue is six authored titles, including two pairs
+          // with the same name in G and D. Check every sliding rotation.
+          const goa = id === 'goaTrance', window = goa ? 6 : 8;
+          const labels = tracks.map(goa ? goaEdition.label : titleOf);
+          if (goa) check(tracks.every(t=>goaEdition.family(t.seed)>=0),'unpublished Goa title');
+          for (let n = window; n <= labels.length; n++)
+            check(new Set(labels.slice(n-window,n)).size===window, 'duplicate name in ' + id);
         }
       }
       const themeGap = (a, b) => Math.min(...Object.keys(a).filter(k => b[k] && FAMILY(k.replace(/\d+$/, '')) === 'melodie').map(k => a[k].db - b[k].db));
@@ -201,7 +205,9 @@ async function main() {
             extendSet(loop, time);
             const first = loop.entries.find(e => e.round === prev.round + 1);
             check(
-              first.side !== prev.side && first.start === prev.start + length - first.span && first.recipe.lanes,
+              first.side !== prev.side && first.start === prev.start + length - first.span &&
+              (route==='goaTrance' ? goaEdition.matches(first.recipe) && !first.recipe.lanes &&
+                first.recipe.seed===list.tracks[0].seed : first.recipe.lanes),
               'continuous loop'
             );
             check(loop.entries.length <= list.tracks.length * 2, 'unbounded history');

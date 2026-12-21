@@ -1,6 +1,6 @@
 # Le rythme des morceaux et les figures de batterie
 
-Dans **Composition**, choisir **Psytrance Goa**, puis la **Graine** du morceau. Avec les groupes déverrouillés, chaque graine ci-dessous rappelle la tonalité, les accords, le thème et les 128 mesures du titre. Un lien direct prépare la platine A à la première mesure. Appuyer sur **Jouer** pour écouter.
+Dans **Composition**, choisir **Psytrance · Goa**, puis le menu **Morceau** ou la **Graine**. Avec les groupes déverrouillés, chaque graine ci-dessous rappelle la tonalité, les accords, le thème et les 128 mesures du titre. Un lien direct prépare la platine A à la première mesure. Appuyer sur **Jouer** pour écouter.
 
 | Titre | Sol | Ré |
 | --- | --- | --- |
@@ -15,7 +15,9 @@ Dans **Third Serpent**, retrouver les deux passages en triolets aux mesures **60
 
 ## Écouter et modifier
 
-- Dans **Set live**, sélectionner Psytrance Goa puis **6 originaux Goa** pour [enchaîner les mêmes titres](https://decarvalhoe.github.io/tripudium/?ecoute=goaTrance&edition=H). L’ancien lien et le [plan JSON](../sets/Goa-H-140.json) restent utilisables. Les cinq fondus de 16 mesures laissent 688 mesures de musique à 140 BPM.
+- Dans **Set live**, sélectionner **Psytrance · Goa** pour [enchaîner les six titres](https://decarvalhoe.github.io/tripudium/?ecoute=goaTrance). Les cinq fondus de 16 mesures laissent 688 mesures de musique à 140 BPM. Le [plan de la niche](../sets/niches/goaTrance.json) alimente aussi la liste de compositions pour Ableton. L’ancien lien d’écoute H ouvre cette même sélection.
+- En [code live](https://decarvalhoe.github.io/tripudium/?live=goaTrance), le pilote prépare quatre titres à la fois et parcourt les six en continu. Il écoute le mix et module les phrases sur la partition de chaque titre. Le tempo, les variations jouées en direct et les décisions du DJ peuvent changer le rendu. Les mesures 60 et 108 de Third Serpent restent réservées dans le format de 128 mesures. Les formats 64 et 256 adaptent des phrases entières du même morceau.
+- Le choix d’une nouvelle graine de **set** change le point de départ. La graine du **morceau** identifie la composition. Les [anciennes partitions](archives/goa/README.md) restent récupérables pour les retravailler. Les plans personnalisés et les fichiers importés gardent leurs choix.
 - **Batterie → Rythme du titre** ajoute automatiquement une ou deux figures dans les phrases compatibles. **Plus de figures** cherche une deuxième réponse sur une autre voix et une autre mesure. **Sans ornements** retire les ajouts automatiques et conserve les motifs écrits dans les lignes, y compris les deux passages en triolets. Ces commandes sont partagées par les 53 styles. Le dialogue de basse décrit ci-dessus est propre à la Goa.
 - **Rythme IA** charge les modèles du relais Ollama. Choisir un modèle, puis **Écrire la batterie** avant de lancer la lecture. Tripudium cherche trois endroits qui respirent dans chaque titre. Le modèle reçoit le style et des possibilités par phrase. Il propose les gestes. Le studio vérifie chaque placement et conserve au plus trois gestes distincts. Survoler le titre dans le graphique pour lire les mesures. **Plan JSON** emporte les choix utilisables sans IA. Changer le réglage Batterie remplace cette sélection sur tout le plan. Exporter avant de comparer.
 - En **code live continu**, ouvrir **Agent → IA locale**, charger les modèles et cocher **Batterie seule**. La prochaine planification Ollama porte sur la batterie. Les autres lignes suivent leur partition et le DJ peut toujours intervenir. Les demandes précédentes en attente sont annulées. Le relais *src/ollama.cjs* doit être à jour. L’option reste cachée avec un ancien relais.
@@ -75,6 +77,7 @@ L’automatisation exclut les prises Live importées et les relais du plan. Elle
 ### Vérifier la musique
 
 - `node tests/figures.cjs --long` parcourt les 53 styles sur 64, 128 et 256 mesures et vérifie les figures automatiques.
+- `node tests/repertoire-goa.cjs` contrôle le catalogue, les sélecteurs, deux tours du pilote et la récupération des anciens plans.
 - `node tests/rythme-seeds.cjs` compare les 768 mesures des six originaux dans le compositeur, le set et l’API. Il vérifie les deux triolets et les motifs distincts de basse.
 - `node tests/goa-percussions.cjs` et `node tests/goa-temps.cjs` contrôlent les contretemps et le jeu entre les lignes.
 - `node tests/figures-ollama.cjs nom-du-modèle` demande des propositions à un Ollama déjà installé, avec des partitions de test. Ne nécessite aucun abonnement.

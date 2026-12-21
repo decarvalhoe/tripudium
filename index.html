@@ -4312,6 +4312,22 @@ footer {
 #writer .scoreHeader input {
   height: 32px;
 }
+#writer #goaPicker[hidden] { display:none; }
+#writer .scoreHeader:has(#goaPicker:not([hidden])) {
+  grid-template-columns: 1.4fr minmax(152px,1.6fr) 62px 62px 1fr auto 1.1fr 82px auto auto;
+}
+#writer .scoreHeader:has(#goaPicker:not([hidden])) label { min-width:0; }
+@media (max-width:1120px) {
+  #writer .scoreHeader:has(#goaPicker:not([hidden])) {
+    grid-template-columns: 1.25fr minmax(152px,1.3fr) 0.7fr 1fr 1fr;
+  }
+}
+@media (max-width:700px) {
+  #writer .scoreHeader:has(#goaPicker:not([hidden])) {
+    grid-template-columns: minmax(0,1fr) minmax(0,1.22fr);
+  }
+  #writer #goaSong { font-size:12px; }
+}
 #writer .scoreMain {
   display: grid;
   grid-template-columns: 260px 1fr;
@@ -8440,6 +8456,7 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
   </div>
   <p id="importMsg" role="status"></p>
   <button id="previousStudio" hidden>Exporter le studio précédent</button>
+  <button id="goaArchive" hidden>Exporter mon ancien plan Goa</button>
   <div id="rescueBox" hidden>
    <p>Une session précédente n’a pas pu être relue. Elle est conservée telle quelle dans ce navigateur.</p>
    <div class="actions"><button id="rescue"><i data-i="download"></i>Exporter la copie de secours</button></div>
@@ -8609,7 +8626,7 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
    </div>
    <div class="daRow" id="daPicker">
     <label>Intention<select id="daBrief"></select></label>
-    <label>Parcours<select id="daLength"><option value="3">3 titres · 128 mes.</option><option value="8">8 titres · club</option></select></label>
+    <label>Parcours<select id="daLength"><option value="3">3 titres · 128 mes.</option><option value="6" hidden>6 titres · Goa</option><option value="8">8 titres · club</option></select></label>
     <label>Graine<input type="number" id="daSeed" min="1" max="999999" step="1"></label>
     <label>Image<select id="daVideo"><option value="on">Liée au thème</option><option value="off">VJ d’origine</option></select></label>
    </div>
@@ -8993,6 +9010,7 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
 <section data-pane="compose" id="writer" hidden>
    <div class="scoreHeader">
     <label>Style<select id="genre"></select></label>
+    <label id="goaPicker" hidden>Morceau<select id="goaSong" aria-label="Morceau Goa"></select></label>
     <label>BPM<input id="tempoGen" type="number" min="70" max="220" value="124"></label>
     <label>Tonique<select id="keyGen"></select></label>
     <label>Gamme<select id="scaleGen"></select></label>
@@ -9055,7 +9073,6 @@ body.playCode.stageBare #editor #stShow:hover,body.playCode.stageBare #editor #s
     <label>Batterie<select id="setFigures" title="Variations ponctuelles sur les lignes existantes, hors des fondus"><option value="">Rythme du titre</option><option value="more">Plus de figures</option><option value="off">Sans ornements</option><option value="mixed" disabled>Par titre</option></select></label>
     <button id="rollSet" aria-label="Nouvelle graine" title="Nouvelle graine et nouveau plan">↻</button>
     <button id="makeSet">Composer le set</button>
-    <button id="goaSetH" hidden title="Charger les six titres Goa de l’Atelier à 140 BPM">6 originaux Goa</button>
    </div>
    <div id="djCard">
     <div class="setLine"><b id="setMode">PRÊT</b><strong id="setTitle"></strong><span id="setTime"></span></div>
@@ -14303,25 +14320,27 @@ const labCraft = (() => {
 // A title keeps its ensemble and rhythmic grammar through its sections.
 // Instrument changes are applied before the performer's per-line overrides.
 // The hook and chord fields remain editable, including for imported seeds.
-// Goa H. The set is a normal plan. Only the phrases rewritten at the desk
-// are scored here. Each key is the first bar, counted from one. Kit names,
-// sample IDs, personal reviews and per-deck controls stay outside the score.
+// Goa uses the same six compositions for the studio, the stage and the agent.
+// The embedded score comes from sets/niches/goaTrance.json via catalogue-live.
 const goaEdition = (() => {
-  const tracks = [
-    [743375, 'g', 2, 3, [0,1,0,6], [4,3,4,null,6,null,7,7]], // Last Monsoon
-    [794238, 'g', 3, 3, [0,0,1,6], [0,null,0,0,1,-4,-4,-3]], // Hill Top
-    [876183, 'g', 3, 4, [0,6,1,3], [0,null,-1,7,null,7,9,7]], // Saffron
-    [168889, 'd', 3, 3, [0,1,1,6], [4,null,3,2,1,0,0,0]], // Third Serpent
-    [481919, 'd', 2, 3, [0,0,1,0], [0,-1,0,2,null,0,0,null]], // Last Monsoon Re
-    [696090, 'd', 4, 4, [0,1,0,6], [4,null,4,4,null,5,7,4]], // Hill Top Re
-  ].map(([seed, root, energy, variation, chords, hook]) =>
-    ({style:'goaTrance', seed, root, mode:'hijaz', energy, variation, chords, hook, swing:0, feel:0, blend:'long'}));
-  function plan() {
-    return {bpm:140, length:128, tracks: structuredClone(tracks)};
+  const library = /* goa-repertoire */ {"bpm":140,"length":128,"tracks":[{"style":"goaTrance","seed":743375,"root":"g","mode":"hijaz","energy":2,"chords":[0,1,0,6],"hook":[4,3,4,null,6,null,7,7],"variation":3,"swing":0,"feel":0,"blend":"long"},{"style":"goaTrance","seed":794238,"root":"g","mode":"hijaz","energy":3,"chords":[0,0,1,6],"hook":[0,null,0,0,1,-4,-4,-3],"variation":3,"swing":0,"feel":0,"blend":"long"},{"style":"goaTrance","seed":876183,"root":"g","mode":"hijaz","energy":3,"chords":[0,6,1,3],"hook":[0,null,-1,7,null,7,9,7],"variation":4,"swing":0,"feel":0,"blend":"long"},{"style":"goaTrance","seed":168889,"root":"d","mode":"hijaz","energy":3,"chords":[0,1,1,6],"hook":[4,null,3,2,1,0,0,0],"variation":3,"swing":0,"feel":0,"blend":"long"},{"style":"goaTrance","seed":481919,"root":"d","mode":"hijaz","energy":2,"chords":[0,0,1,0],"hook":[0,-1,0,2,null,0,0,null],"variation":3,"swing":0,"feel":0,"blend":"long"},{"style":"goaTrance","seed":696090,"root":"d","mode":"hijaz","energy":4,"chords":[0,1,0,6],"hook":[4,null,4,4,null,5,7,4],"variation":4,"swing":0,"feel":0,"blend":"long"}]};
+  const tracks = library.tracks;
+  const names = ['Last Monsoon','Hill Top','Saffron','Third Serpent','Last Monsoon','Hill Top'];
+  const plan = () => structuredClone(library);
+  const song = index => structuredClone(tracks[(index % tracks.length + tracks.length) % tracks.length]);
+  const label = t => names[family(t.seed)] + ' · ' + ({g:'sol',d:'ré'}[t.root] ?? t.root.toUpperCase());
+  const reserved = (r,age) => r.seed===168889 && r.style==='goaTrance' && r.length===128 &&
+    (age===56 || age===104) && matches(r);
+  // Changing the running order never redraws notes, instruments or tonics.
+  // Every order is a complete rotation with no successive duplicate kits.
+  function programme(count, seed, arc) {
+    const order = arc === 'peak' ? [5,3,0,1,4,2] : arc === 'rise' ? [0,1,4,2,3,5] : [0,1,2,3,4,5];
+    const offset = [1999,513,393256].includes(seed) ? 0 : seeded(seed)(order.length);
+    return Array.from({length:count}, (_,i) => song(order[(i+offset)%order.length]));
   }
   // A new progression, custom melody or Live lane belongs to its author.
   function matches(r) {
-    if (r.style !== 'goaTrance' || r.length !== 128 || r.mode !== 'hijaz' || r.motifLive || r.lanes || r.goaGuide || r.lab === false) return false;
+    if (r.style !== 'goaTrance' || ![64,128,256].includes(r.length) || r.mode !== 'hijaz' || r.motifLive || r.lanes || r.goaGuide || r.lab === false) return false;
     const t = tracks.find(t => t.seed === r.seed);
     return !!t && r.root === t.root && r.variation === t.variation && !r.swing && !r.feel &&
       t.chords.every((n,i) => n === r.chords[i]) && t.hook.every((n,i) => n === r.hook[i]);
@@ -14574,8 +14593,6 @@ const goaEdition = (() => {
     const first = section * 16 + pass * 8 + 1;
     const changes = parts[r.seed]?.[first];
     if (!changes || !matches(r)) return code;
-    // The archived Last Monsoon drum takes belong to this edition alone.
-    if (!r.goaH && changes.top) return code;
     const rows = code.split('\n').map(line => changes[line.split(' ',1)[0]] ?? line);
     if (changes.top) rows.splice(rows.findIndex(l => l.startsWith('listen ')) + 1, 0, changes.top);
     return rows.join('\n');
@@ -14589,7 +14606,7 @@ const goaEdition = (() => {
     return structuredClone(r);
   }
   const family=seed=>tracks.findIndex(t=>t.seed===seed);
-  return { plan, matches, write, original, family };
+  return { plan, matches, write, original, family, song, label, programme, names, reserved, size:tracks.length };
 })();
 
 
@@ -17809,6 +17826,8 @@ const reviewBook = (() => {
     };
     add('Set en cours', showRun?.entries || liveLab.openingSongs());
     if (showList?.tracks) add('Plan du set', setTimeline(showList, 0, 0));
+    const visible=new Set(staged.filter(e=>goaEdition.matches(e.recipe)&&e.recipe.length===128).map(e=>e.recipe.seed));
+    add('Psytrance · Goa',setTimeline(goaEdition.plan(),0,0).filter(e=>!visible.has(e.recipe.seed)));
     list.value = active()?.id || '';
     el('Save').textContent = active() ? 'Dupliquer' : 'Figer le titre';
     el('Forget').hidden = !active();
@@ -28463,7 +28482,7 @@ $('pre').onchange = e => {
   const niche = studies[val];
   if (niche) {
     // One full phrase of the style, ready to be taken apart.
-    const r = setRecipe({ bpm: niche.bpm, length: 128 }, { style: val, mode: niche.mode, root: niche.root, energy: 4, seed: niche.seed ?? 541 });
+    const r = setRecipe({ bpm: niche.bpm, length: 128 }, goaEdition.original(val,niche.seed) ?? { style: val, mode: niche.mode, root: niche.root, energy: 4, seed: niche.seed ?? 541 });
     draft(arranged(phraseCode(r, 12)));
   } else {
     step = SET.slice(0, +val + 1).flatMap(t => t.s).length % (STEPS.length + 8);
@@ -33039,7 +33058,7 @@ const niches = {
     bpm: 140, mode: 'hijaz', root: 'a', swing: 0, duck: 0.2, blend: 'long',
     form: FORMS.goa, parts: psyParts, visu: ['kaleido ambre', 'orbite jaune', 'fractale rose'],
     gains: [0.84, 0.746, 0.937, 0.684, 0.183, 0.376, 0.302, 0.915],
-    titles: 'Anjuna Sunrise|Third Serpent|Banyan|Saffron|Moon Tide|Astral Ferry|Hill Top|Copper Temple|Disco Valley|Night Market|Solar Monk|Last Monsoon',
+    titles: goaEdition.names.join('|'),
     roots: [0, 0, 1, 3, 6, 5], hook: { n: [5, 7], from: [0, 4, 7], moves: [0, 0, 1, -1, 1, -1, 2] },
     kick: { masks: ['048c'], fx: 'punch .78', tail: 1.7, fills: ['none', 'cut', 'none'] },
     clap: { name: 'clap', mask: '4c', ghost: '', fx: 'room .12 decay .16' },
@@ -34761,7 +34780,7 @@ for (const [id, spec] of Object.entries(niches))
     mode: spec.mode,
     root: spec.root,
     swing: spec.swing,
-    seed: 100 + (nicheSalt(id) % 800),
+    seed: id==='goaTrance' ? goaEdition.song(0).seed : 100 + (nicheSalt(id) % 800),
     demo: 1999,
     sections: spec.parts,
     titles: spec.titles.split('|'),
@@ -34775,7 +34794,7 @@ for (const [id, spec] of Object.entries(niches))
     harmony: nicheHarmony,
     melody: nicheHook,
     write: nichePhrase,
-    plan: planFor(id, {
+    plan: id==='goaTrance' ? goaEdition.programme : planFor(id, {
       homes: [0, 10, 5].map(n => (pc(spec.root) + n) % 12),
       keys: nicheKeys,
       contour: spec.form === FORMS.slow ? [1, 2, 3, 3, 2, 4, 3, 2] : spec.form === FORMS.loop ? [2, 3, 3, 4, 3, 4, 4, 2] : [3, 3, 4, 4, 3, 5, 5, 3]
@@ -35717,6 +35736,13 @@ function sectionLabel(r, part) {
 }
 function titleOf(r) {
   const study = studies[r.style];
+  if (r.style==='goaTrance') {
+    const index=goaEdition.family(r.seed);
+    // Earlier seed names are retained for scores opened explicitly by the DJ.
+    if (index>=0) return goaEdition.names[index];
+    const old='Anjuna Sunrise|Third Serpent|Banyan|Saffron|Moon Tide|Astral Ferry|Hill Top|Copper Temple|Disco Valley|Night Market|Solar Monk|Last Monsoon'.split('|');
+    return old[r.seed%old.length];
+  }
   return study ? study.titles[r.seed % study.titles.length] : styles[r.style].label;
 }
 // The code enters the picture where the form turns: it tears during the rise, drifts in the break,
@@ -37552,7 +37578,7 @@ function studyPlan(style, count, seed, arc, form) {
     roll = seeded(seed),
     tracks = [],
     home = rollOf(roll, form.homes),
-    names = spec.titles.length,
+    names = form.names ?? spec.titles.length,
     tune = form.tuning?.(seed),
     cycle = (row, i) => row?.[i % row.length];
   let prev = 2;
@@ -40912,10 +40938,11 @@ const liveCompositions = (() => {
       checkSetPlan(list);
       for(const [i,track] of list.tracks.entries()){
         const r=setRecipe(list,track);
-        items.push({id:name+'-'+(i+1),title:label(r,'Titre '+(i+1)),recipe:r});
+        items.push({id:name+'-'+(i+1),title:label(r,r.style==='goaTrance'?goaEdition.label(r):'Titre '+(i+1)),recipe:r});
       }
     }
     for(const style of Object.keys(styles)){
+      if(style==='goaTrance') continue;
       const r=example(style);
       items.push({id:style+'-demo',title:label(r,'Exemple'),recipe:r});
     }
@@ -41285,6 +41312,16 @@ const liveCompositions = (() => {
       const set=showList?.tracks?.flatMap((t,i)=>t.style===style?[{id:'set-'+i,title:'Set actif · '+(i+1)+' · '+t.seed,recipe:setRecipe(showList,t)}]:[])||[];
       entries=[...mine,...c.catalogue().filter(e=>e.recipe.style===style),...set];
       if($('genre').value===style)entries.push({id:'current',title:'Composition en cours · '+$('seed').value,recipe:recipeFromControls()});
+      if(style==='goaTrance') {
+        const seen=new Set();
+        entries=entries.filter(e=>{
+          if(!goaEdition.matches(e.recipe)||mine.includes(e))return true;
+          const id=JSON.stringify([e.recipe.seed,e.recipe.bpm,e.recipe.length,e.recipe.energy,e.recipe.figures]);
+          if(seen.has(id))return false;
+          seen.add(id);
+          return true;
+        });
+      }
       options('Title',entries.map((e,i)=>[i,e.title]));
       q('Title').value=String(Math.max(0,entries.findIndex(e=>e.id===id)));
       q('Target').value=style;
@@ -42052,6 +42089,19 @@ function scoreCode(r, part = 1, round = 0, second = 0) {
     const intensity=[-1,0,0,0,-1,0,1,-1][part];
     r={...r,goaH:true,directed:true,fixedBand:true,energy:clamp(r.energy+intensity,1,5)};
   }
+  // Cut or extend complete eight-bar phrases, including the rhythm section.
+  // The source page and the location of DJ edits are different coordinates.
+  const destination=r, pass=second;
+  if (r.goaH && r.length!==128 && goaEdition.matches(r)) {
+    const width=r.length/64;
+    // The short Last Monsoon uses the straight halves of the drum breaks.
+    const latter=r.seed===743375 ? [2,5,7] : [2,3,6,7];
+    second=width===1 ? Number(latter.includes(part)) : pass%2;
+    const figures=Array.isArray(r.figures) ? r.figures
+      .filter(([p])=>p===part*width+pass+1)
+      .map(([,b,k])=>[part*2+second+1,b,k]) : r.figures;
+    r={...r,length:128,figures};
+  }
   const form = r.style === 'goaTrance' ? {} : undefined;
   const draft = writtenCode(r, part, round, second, form);
   const arranged = labCraft.decorate(draft, form ? { ...r, ...form } : r, part, second);
@@ -42059,7 +42109,7 @@ function scoreCode(r, part = 1, round = 0, second = 0) {
   const dressed = r.style === 'goaTrance' ? goaScore.colour(r, goaEdition.write(r, part, second, code)) : code;
   const varied = figures.decorate(r, part, second, dressed);
   const written=diskTones.loadout(r,withListening(r, varied));
-  return reviewBook.dress(r, part, second, r.motifLive ? liveCompositions.imprint(written,r,part) : written);
+  return reviewBook.dress(destination, part, pass, r.motifLive ? liveCompositions.imprint(written,r,part) : written);
 }
 function withListening(r, code) {
   // Where the style lives on tension, only the chords open. The tunes keep their friction.
@@ -42449,15 +42499,18 @@ function refreshRecipe() {
   const r = recipeFromControls(),
     part = +$('partGen').value,
     program = compile(scoreCode(r, part));
+  $('goaPicker').hidden=r.style!=='goaTrance';
   if (r.style==='goaTrance') {
     const menu=$('goaSeeds');
     if (!menu.options.length) for (const song of goaEdition.plan().tracks) {
       const item=document.createElement('option');
       item.value=song.seed;
-      item.label=titleOf(song)+' · '+(song.root==='g'?'sol':'ré');
+      item.label=goaEdition.label(song);
+      $('goaSong').add(new Option(item.label,song.seed));
       menu.append(item);
     }
     $('seed').setAttribute('list','goaSeeds');
+    $('goaSong').value=String(r.seed);
   } else $('seed').removeAttribute('list');
   $('energyRead').textContent = r.energy + ' / 5';
   $('motionRead').textContent = r.variation + ' / 5';
@@ -42474,6 +42527,8 @@ function refreshRecipe() {
   [...$('partGrid').children].forEach((b, i) => b.setAttribute('aria-pressed', i === part));
   $('undoGen').disabled = !recipeHistory.length;
   $('reroll').disabled = locks.every(Boolean);
+  $('reroll').textContent=r.style==='goaTrance' ? 'Suivant' : 'Nouvelle idée';
+  $('reroll').title=r.style==='goaTrance' ? 'Morceau Goa suivant · garder les lignes verrouillées' : 'Réécrire toutes les parties non verrouillées';
   for (const [i, el] of [...$('families').children].entries()) {
     el.firstChild.disabled = locks[i];
     el.lastChild.setAttribute('aria-pressed', locks[i]);
@@ -42514,7 +42569,7 @@ function initComposer() {
     $('genre').value = style;
     $('genre').onchange();
     $('seed').value = examples[style];
-    $('driveGen').value = style === 'dusk' ? 3 : 4;
+    $('driveGen').value = goaEdition.original(style,examples[style])?.energy ?? (style === 'dusk' ? 3 : 4);
     $('motionGen').value = 3;
     $('feelGen').value = studies[style]?.feel ?? 54;
     $('formGen').value = studies[style]?.length ?? 64;
@@ -42576,7 +42631,10 @@ function initComposer() {
       freeGroup(i);
       locks[i] = false;
     }
-    refreshRecipe();
+    if ($('genre').value==='goaTrance') {
+      $('seed').value=spec.seed;
+      $('seed').oninput();
+    } else refreshRecipe();
     studioNote(spec.note || 'Nouveau style · tempo, tonalité, swing et familles réinitialisés.');
   };
   for (const id of [
@@ -42610,9 +42668,14 @@ function initComposer() {
       $(id).value = recipeFromControls()[k];
       refreshRecipe();
     };
+  $('goaSong').onchange = () => {
+    keepRecipe();
+    $('seed').value=$('goaSong').value;
+    $('seed').oninput();
+  };
   $('reroll').onclick = () => {
     keepRecipe();
-    $('seed').value = randomSeed(+$('seed').value);
+    $('seed').value = $('genre').value==='goaTrance' ? goaEdition.song(goaEdition.family(+$('seed').value)+1).seed : randomSeed(+$('seed').value);
     $('seed').oninput();
   };
   $('undoGen').onclick = () => {
@@ -43166,7 +43229,7 @@ function setRecipe(list, entry, round = 0) {
   };
   r.chords ??= progression(r);
   r.hook ??= writeHook(r);
-  if (round) {
+  if (round && !goaEdition.matches(r)) {
     // Keep the harmonic progression recognizable, answer with new drums, bass and melody.
     r.lanes = [0, 1, 2, 3].map(i =>
       i === 2 ? familySeed(r, i) : 1 + ((familySeed(r, i) + round * (3239 + 809 * i)) % 999999)
@@ -43233,6 +43296,13 @@ function buildSet(route, count, bpm, length, seed, arc) {
   const roll = seeded(seed),
     base = recipeFromControls(),
     fromWriter = route === 'writer';
+  if (fromWriter && base.style==='goaTrance') {
+    const start=goaEdition.family(base.seed);
+    const tracks=Array.from({length:count},(_,i)=>goaEdition.song(start+i));
+    const {bpm:tempo,length:bars,...first}=base;
+    tracks[0]={...first,blend:'long'};
+    return checkSetPlan({bpm,length,tracks});
+  }
   const pool = fromWriter ? [base.style] : setRoutes[route].pool;
   let key = pc(fromWriter ? base.root : styles[pool[0]].root),
     last = '',
@@ -44047,7 +44117,7 @@ function planSetBar(run, c) {
   const { item, out, blending, next } = locateSet(run, c);
   if (!item || c >= endMeasure(run)) return pair;
   pair[item.side] = run.flow ? liveLab.score(run, item, c, blending) : writeSetPhrase(item, c);
-  if (!run.flow && artDirection.policy.brief !== 'source' && !blending)
+  if (!run.flow && artDirection.policy.brief !== 'source' && !blending && !goaEdition.reserved(item.recipe,c-item.start))
     pair[item.side] = artDirection.direct(run, item, c, pair[item.side]);
   if (blending && out) pair[out.side] = run.flow ? liveLab.score(run, out, c, true) : writeSetPhrase(out, c);
   if (run.hybrid) hybrid.orchestrate(pair, item, out, c, blending);
@@ -44237,7 +44307,11 @@ function reviseTitle(index, fields, rewrite = false) {
   if (!canRevise(index)) return false;
   const item = showList.tracks[index];
   const changed = { ...item, ...fields };
-  if (rewrite) for (const key of ['hook', 'chords', 'lanes']) delete changed[key];
+  if (rewrite) {
+    for (const key of ['hook','chords','lanes']) delete changed[key];
+    const original=goaEdition.original(changed.style,changed.seed);
+    if(original && !changed.motifLive) Object.assign(changed,original);
+  }
   if (isDirecting()) {
     const run = showRun,
       { item: current } = locateSet(run, agentPosition());
@@ -44254,7 +44328,7 @@ function reviseTitle(index, fields, rewrite = false) {
     run.list = updated;
   }
   if (rewrite) for (const key of ['hook', 'chords', 'lanes']) delete item[key];
-  Object.assign(item, fields);
+  Object.assign(item, changed);
   saveSoon();
   return true;
 }
@@ -44637,7 +44711,6 @@ function drawSetList() {
   const list = showRun?.hybrid || showRun?.flow ? showRun.list : showList;
   const figureModes = new Set(list.tracks.map(t=>Array.isArray(t.figures)?'mixed':t.figures ?? ''));
   $('setFigures').value = figureModes.size===1 ? [...figureModes][0] : 'mixed';
-  $('goaSetH').hidden = $('setRoute').value !== 'goaTrance' || !!showRun;
   $('setCount').value = list.tracks.length;
   $('setTempo').value = list.bpm;
   $('setLength').value = list.length;
@@ -44664,7 +44737,7 @@ function drawSetList() {
     text.append(label, trackName);
     needle.hidden = true;
     const paint = () => {
-      trackName.textContent = ' ' + titleOf(track);
+      trackName.textContent = ' ' + (track.style==='goaTrance' && goaEdition.family(track.seed)>=0 ? goaEdition.label(track) : titleOf(track));
       height.style.height = track.energy * 16 + 10 + '%';
       visual.title =
         label +
@@ -44693,7 +44766,12 @@ function drawSetList() {
       paint();
       updateSetView(true);
     }
-    const style = chooseSetValue(stylesByKey, track.style, 'Style ' + label, v => edit('style', v));
+    const style = chooseSetValue(stylesByKey, track.style, 'Style ' + label, v => {
+      if(v==='goaTrance' && !track.motifLive) {
+        reviseTitle(index,{...goaEdition.song(index),blend:track.blend},true);
+        drawSetList();
+      } else edit('style', v);
+    });
     const key = document.createElement('div');
     key.append(
       chooseSetValue(roots, track.root, 'Tonique ' + label, v => edit('root', v)),
@@ -44728,6 +44806,7 @@ function drawSetList() {
         drawSetList();
         return;
       }
+      if (track.style==='goaTrance') return drawSetList();
       seed.value = n;
       paint();
       updateSetView(true);
@@ -44736,7 +44815,16 @@ function drawSetList() {
     reroll.textContent = '↻';
     reroll.title = 'Réécrire le titre ' + label;
     reroll.setAttribute('aria-label', reroll.title);
-    reroll.onclick = () => rewrite(randomSeed(track.seed));
+    if(track.style==='goaTrance'){
+      const id='goaChoices'+index;
+      const choices=document.createElement('datalist');
+      choices.id=id;
+      for(const t of goaEdition.plan().tracks)choices.append(new Option(goaEdition.label(t),t.seed));
+      seed.setAttribute('list',id);
+      row.append(choices);
+      reroll.title='Morceau Goa suivant';
+      reroll.onclick=()=>rewrite(goaEdition.song(goaEdition.family(track.seed)+1).seed);
+    } else reroll.onclick = () => rewrite(randomSeed(track.seed));
     if (showRun?.hybrid) {
       const e = showRun.entries.find(v => v.index === index);
       if (e) {
@@ -45000,15 +45088,24 @@ function initSet() {
   fillGrouped($('setRoute'), Object.entries(setRoutes).map(([k, v]) => [k, v.title]));
   $('setRoute').onchange = () => {
     const study = studies[$('setRoute').value];
+    if ($('setRoute').value==='goaTrance') {
+      $('setCount').value=goaEdition.size;
+      $('setSeed').value=study.demo;
+      $('setArc').value='wave';
+      $('setFigures').value='';
+    }
     $('setLength').value = study?.length ?? 64;
     $('setTempo').value = setRoutes[$('setRoute').value].tempo ?? recipeFromControls().bpm;
     if (study) studioNote(study.note);
     loadSetList(localSet());
+    if ($('setRoute').value==='goaTrance' && !showRun && !playing && $('lcStyle').options.length) {
+      $('lcStyle').value='goaTrance';
+      $('lcLength').value='128';
+    }
   };
   for (const id of ['setArc', 'setCount', 'setLength', 'setSeed']) $(id).onchange = () => loadSetList(localSet());
   $('setTempo').onchange = () => loadSetList({ ...showList, bpm: clamp(Math.round(+$('setTempo').value), 70, 220) });
   $('setFigures').onchange = () => setStatus(() => loadSetList(setFigures(showList,$('setFigures').value)));
-  $('goaSetH').onclick = () => setStatus(() => loadGoaH($('setFigures').value));
   $('rollSet').onclick = () => {
     $('setSeed').value = randomSeed(+$('setSeed').value);
     loadSetList(localSet());
@@ -48740,11 +48837,6 @@ const daShowcase = Object.hasOwn(artDirection.briefs, demoQuery.get('direction')
 const demoStyle = Object.hasOwn(studies, demoQuery.get('ecoute')) ? demoQuery.get('ecoute') : daShowcase ? 'roDub' : null;
 const liveStudy = demoStyle && !daShowcase && demoQuery.getAll('etude').length===1 &&
   [...liveGestures.examples,...liveGestures.workshop].find(s=>s.id===demoQuery.get('etude') && (s.style??'roDub')===demoStyle);
-function loadGoaH(mode='') {
-  loadSetList(setFigures(goaEdition.plan(),mode));
-  $('loopSet').checked = false;
-  studioNote('Goa · 6 titres originaux · 140 BPM · 19 min 39 s · modifie les titres ou lance le set.');
-}
 function openDemo() {
   const spec = studies[demoStyle],
     long = demoQuery.get('long') === '1';
@@ -48759,16 +48851,18 @@ function openDemo() {
   refreshRecipe();
   const seed=Number(demoQuery.get('seed'));
   const original=goaEdition.original(demoStyle,seed);
-  const album = demoStyle === 'goaTrance' && demoQuery.get('edition') === 'H';
-  if (original || album) {
-    const song=original ?? goaEdition.original(demoStyle,goaEdition.plan().tracks[0].seed);
-    showRecipe({recipe:{...song,bpm:spec.bpm,length:128},part:2});
+  const album = demoStyle === 'goaTrance';
+  if (album) {
+    if(original)showRecipe({recipe:{...original,bpm:spec.bpm,length:128},part:2});
+    $('setCount').value=goaEdition.size;
+    $('setLength').value=spec.length;
+    $('setFigures').value=demoQuery.get('groove')==='1'?'more':'';
+    $('loopSet').checked=false;
   }
-  if (album) loadGoaH(demoQuery.get('groove')==='1'?'more':'');
-  else loadSetList(localSet());
+  loadSetList(localSet());
   $('vol').value = 0.32;
   $('vol').oninput();
-  if (original && !album && !liveStudy) {
+  if (original && !liveStudy) {
     $('partGen').value='0';
     $('scoreMode').value='cycle';
     refreshRecipe();
@@ -48794,6 +48888,37 @@ function openDemo() {
       ' · master à 32 % · session habituelle préservée. Exporte pour garder les modifications.'
   );
 }
+// Upgrade only a browser's untouched, machine-generated set. Never reinterpret
+// imported plans, edited recipes, drafts, saved code or Atelier annotations.
+function restoreGoaDefaults(studio) {
+  const key=SESSION_KEY+'.goa.before-repertoire';
+  const prefs=studio?.showPrefs, list=studio?.showList;
+  try {
+    const backup=$('goaArchive');
+    backup.hidden=!localStorage.getItem(key);
+    backup.onclick=()=>{
+      const prior=localStorage.getItem(key);
+      if(prior)download(new Blob([prior],{type:'application/json'}),'Tripudium-Goa-ancien-plan.json');
+    };
+    if (prefs?.route!=='goaTrance' || !list || list.bpm!==140 ||
+        list.tracks.some(t=>t.style!=='goaTrance' || t.hook || t.chords || t.lanes || t.motifLive || t.figures)) return;
+    const old = studyPlan('goaTrance',list.tracks.length,prefs.seed,prefs.arc,{
+      names:12, homes:[9,7,2], keys:nicheKeys, contour:[3,3,4,4,3,5,5,3]
+    });
+    if (!old.every((t,i)=>Object.keys(t).length===Object.keys(list.tracks[i]).length &&
+      Object.keys(t).every(k=>t[k]===list.tracks[i][k]))) return;
+    // Keep the first backup intact if an older tab later saves a different plan.
+    const data=JSON.stringify(list);
+    if(!backup.hidden && localStorage.getItem(key)!==data) return;
+    localStorage.setItem(key,data);
+    backup.hidden=false;
+    studio.showList=goaEdition.plan();
+    prefs.seed=studies.goaTrance.demo;
+    prefs.arc='wave';
+  } catch {
+    // Storage full or disabled. Leave the original plan in place.
+  }
+}
 function boot() {
   initStudio();
   initVisual();
@@ -48817,7 +48942,10 @@ function boot() {
       }
   }
   $('rescueBox').hidden = !rescues().length;
-  if (saved) restore(saved);
+  if (saved) {
+    restoreGoaDefaults(saved.studio);
+    restore(saved);
+  }
   else {
     ta.value = scenes[0].code;
     evaluate();
@@ -48830,6 +48958,12 @@ function boot() {
   showRepl();
   canSave = safe && !demoStyle && !temporaryStudio;
   if (demoStyle) openDemo();
+  else if (!saved && demoQuery.get('live')==='goaTrance') {
+    $('setRoute').value='goaTrance';
+    $('setRoute').onchange();
+    $('genre').value='goaTrance';
+    $('genre').onchange();
+  }
   if (glFailed) say('WebGL2 indisponible · aperçu simplifié, projection désactivée.', true);
   else if (warning) say(warning, true);
   else say(saved ? 'Session restaurée' : 'Prêt à jouer');
@@ -49240,8 +49374,12 @@ const daUI = (() => {
     putText('daManifesto', p.thesis);
   }
   function prepare(reset = true, current = null) {
-    const n = +$('daLength').value,
-      spec = studies[id];
+    const sizes=$('daLength');
+    const goa = id==='goaTrance';
+    sizes.querySelector('option[value="6"]').hidden=!goa;
+    if (reset && goa) sizes.value=String(goaEdition.size);
+    if (!goa && sizes.value==='6') sizes.value='3';
+    const n = +sizes.value, spec = studies[id];
     stop();
     headline(id);
     listScenes();
@@ -49374,7 +49512,7 @@ const daUI = (() => {
     if (!liveMode) {
       if (!prepared) {
         const route = $('setRoute').value, count = showList?.tracks.length;
-        const resume = Object.hasOwn(profiles, route) && [3, 8].includes(count) &&
+        const resume = Object.hasOwn(profiles, route) && ([3, 8].includes(count) || (route==='goaTrance' && count===6)) &&
           showList.length === (count === 8 ? studies[route].length : 128) &&
           showList.tracks.every(t => t.style === route);
         if (resume) {
@@ -52924,6 +53062,11 @@ const hybrid = (() => {
         mode: neighbor?.minor ? 'minor' : 'major',
         blend: e.span >= 16 ? 'long' : e.method === 'relay' ? 'swap' : 'filter'
       };
+      if (style==='goaTrance' && !e.disc) {
+        // A generated interlude must stay a Goa composition, including its
+        // Hijaz scale, instead of receiving the adjacent disc's major/minor.
+        Object.assign(item,base ?? goaEdition.song(gen),{blend:item.blend});
+      }
       if (setting === 'auto' && !e.disc && ['driving', 'peak', 'hard', 'hypnotic'].includes(family)) {
         // Reduce the melodic footprint and keep the bass on a common pedal.
         item.chords = [0, 0, 0, energy >= 4 ? 3 : 0];
@@ -57320,21 +57463,24 @@ const liveLab = (() => {
     // independent seeds. Adjacent pieces inhabit nearby tonal centres.
     const seed = salt(f.seed, serial),
       roll = seeded(seed);
-    const t = spec.plan(8, seed, f.intent === 'peak' ? 'peak' : 'wave')[serial % 8],
+    const repertoire = style==='goaTrance';
+    const t = repertoire ? goaEdition.song(serial) : spec.plan(8, seed, f.intent === 'peak' ? 'peak' : 'wave')[serial % 8],
       drawn = t.seed,
       arc = style === 'roDub' ? roJourney.next(f, serial, salt) : null;
     const note = { arc };
     f.cast.set(serial, note);
-    const choice = orchestration.select(f, t, salt);
+    const choice = repertoire
+      ? {identity:orchestration.design(style,t.seed),title:titleOf(t)}
+      : orchestration.select(f, t, salt);
     Object.assign(note, { identity: choice.identity, name: choice.title });
     f.cast.delete(serial - (arc ? 36 : 9));
     const prior = last?.recipe;
     const index = tracks.length;
     const goal = arc?.goal ?? targetLevel(f, serial);
-    t.energy = prior ? clamp(goal, prior.energy - 1, prior.energy + 1) : goal;
+    if(!repertoire) t.energy = prior ? clamp(goal, prior.energy - 1, prior.energy + 1) : goal;
     const home = pc(prior?.root ?? t.root);
     const step = serial === 0 || serial % 3 === 1 ? 0 : rollOf(roll, [0, 5, 7, 7, 5]);
-    t.root = keysList[(home + step) % 12];
+    if(!repertoire) t.root = keysList[(home + step) % 12];
     // Peak time keeps its low note between F and A sharp, a tone at most from the last one.
     if (peakCraft.owns(style)) t.root = keysList[peakCraft.root(prior ? home : 7, roll)];
     const pool = spec.titles.length;
@@ -57353,7 +57499,7 @@ const liveLab = (() => {
     if (last) last.exitSpan = span;
     if (style === 'roDub' && last) last.roOut = span;
     const turn = serial % 4;
-    const recipe = composeTitle(list, t, turn, f.subject);
+    const recipe = repertoire ? setRecipe(list,t) : composeTitle(list, t, turn, f.subject);
     if (!f.subject || turn === 0) f.subject = recipe.hook.slice();
     t.hook = recipe.hook.slice();
     t.chords = recipe.chords.slice();
@@ -57366,6 +57512,7 @@ const liveLab = (() => {
       blend: t.blend,
       recipe,
       serial,
+      ...(repertoire?{goaH:true}:{}),
       subject: f.subject.slice(),
       role: turn,
       external: false
@@ -57496,6 +57643,7 @@ const liveLab = (() => {
       mine = await hearTitle(first, f.intent);
     if (e.recipe !== first) return;
     settle(run, e, mine);
+    if (goaEdition.matches(first)) return; // Analyse the mix, keep the selected score.
     const note = f.cast.get(e.serial),
       past = [];
     for (let i = 1; i <= 4 && f.cast.get(e.serial - i)?.print; i++) past.push(f.cast.get(e.serial - i));
@@ -57749,7 +57897,9 @@ const liveLab = (() => {
     const requested = cue && order?.figure && figures.valid(order.figure) &&
       cue === (figures.melodic(order.figure) ? 'hook' : 'drums') ? order.figure : null;
     const rhythm = !manual && rhythmOnly(f.pilot);
-    const pool = blending || (rhythm && (!requested || cue!=='drums'))
+    const repertoire=goaEdition.matches(e.recipe);
+    const reserved=goaEdition.reserved(e.recipe,age) && !manual;
+    const pool = blending || reserved || (repertoire && !cue) || (rhythm && (!requested || cue!=='drums'))
       ? ['keep']
       : cue
         ? requested ? [cue,'keep'] : [cue, 'keep', 'hook']
@@ -57776,8 +57926,10 @@ const liveLab = (() => {
       if (blocked.includes(type)) continue;
       try {
         const explicit = requested && type===cue;
-        const draft = type === 'keep' || explicit ? e : structural(cue || type === 'memory' ? e : canvas, bar, type);
-        if (cue === 'memory' && type === 'memory') {
+        // A structural redraw changes the lane seeds and discards the authored
+        // parts. On those titles improvise on the existing score instead.
+        const draft = type === 'keep' || explicit || (repertoire && !manual) ? e : structural(cue || type === 'memory' ? e : canvas, bar, type);
+        if (cue === 'memory' && type === 'memory' && draft!==e) {
           draft.recipe.hook = e.subject.slice();
           draft.cycleRecall = true;
         }
@@ -57788,7 +57940,7 @@ const liveLab = (() => {
           type === 'keep' ? base : writeSetPhrase(draft, bar, directed);
         next.agentEntry = e;
         // The subject must follow this candidate's reharmonisation, not the original entry.
-        const v = blending || rhythm || placed || requested ? next : artDirection.direct(run, draft, bar, { ...next, P: { ...next.P } }, brief);
+        const v = blending || rhythm || placed || requested || reserved ? next : artDirection.direct(run, draft, bar, { ...next, P: { ...next.P } }, brief);
         const stat = summary(v, age, f.style, draft.recipe.chords);
         if (
           v.P.bpm !== run.list.bpm ||
@@ -60756,6 +60908,7 @@ const liveLab = (() => {
     // On the public site only, greet a new visitor with both live decks.
     // Explicit links still win, and a returning DJ keeps the saved layout.
     let query = practice ? '1' : demoQuery.get('live');
+    if (demoStyle==='goaTrance') query='goaTrance';
     if (!query && (document.querySelector('meta[name=tripudium-offline],meta[name=tripudium-atelier]') || demoQuery.get('atelier')==='1')) query = '1';
     const published = location.href.startsWith(publicStudio);
     const downloaded = location.protocol === 'file:' && location.pathname.endsWith('/Tripudium.html');
@@ -60777,13 +60930,15 @@ const liveLab = (() => {
         ? cfg.style
         : fallback;
     if ([64, 128, 256].includes(cfg.length)) len.value = String(cfg.length);
+    if (query==='goaTrance' && !sharedStart) len.value='128';
     if (Object.hasOwn(motions, cfg.intent)) dir.value = cfg.intent;
     setupPracticeExit();
     setupSharing();
     for (let i = 0; i < 32; i++) $('lcBeats').append(document.createElement('i'));
     for (const a of [ta, tb])
       a.addEventListener('wheel', () => (lastScroll = performance.now() + 8000), { passive: true });
-    style.onchange = len.onchange = () => {
+    style.onchange = len.onchange = e => {
+      if(e?.target===style && style.value==='goaTrance')len.value='128';
       remember();
       previewOpening();
       render(true);
@@ -64050,7 +64205,6 @@ const liveEditions = [
   ["Croydon-140",{"bpm":140,"length":64,"tracks":[{"style":"croydon","seed":864426,"root":"d#","mode":"minor","energy":2,"blend":"drop","feel":54,"swing":28,"variation":3},{"style":"croydon","seed":291874,"root":"d#","mode":"minor","energy":3,"blend":"drop","feel":62,"swing":28,"variation":3},{"style":"croydon","seed":430943,"root":"g#","mode":"minor","energy":2,"blend":"drop","feel":60,"swing":27,"variation":3}]}],
   ["Detroit-136",{"bpm":136,"length":64,"tracks":[{"style":"detroit","seed":989945,"root":"g","mode":"minor","energy":2,"blend":"duel","feel":0,"swing":0,"variation":3},{"style":"detroit","seed":251358,"root":"g","mode":"minor","energy":3,"blend":"duel","feel":0,"swing":0,"variation":3},{"style":"detroit","seed":134167,"root":"d","mode":"minor","energy":3,"blend":"duel","feel":0,"swing":0,"variation":3}]}],
   ["Gauteng-112",{"bpm":112,"length":64,"tracks":[{"style":"gauteng","seed":914160,"root":"g","mode":"major","energy":2,"blend":"piano","feel":70,"swing":19,"variation":3},{"style":"gauteng","seed":241441,"root":"g","mode":"major","energy":3,"blend":"piano","feel":74,"swing":20,"variation":3},{"style":"gauteng","seed":106961,"root":"c","mode":"major","energy":3,"blend":"piano","feel":70,"swing":25,"variation":3}]}],
-  ["Goa-H-140",{"bpm":140,"length":128,"tracks":[{"style":"goaTrance","seed":743375,"root":"g","mode":"hijaz","energy":2,"chords":[0,1,0,6],"hook":[4,3,4,null,6,null,7,7],"variation":3,"swing":0,"feel":0,"blend":"long"},{"style":"goaTrance","seed":794238,"root":"g","mode":"hijaz","energy":3,"chords":[0,0,1,6],"hook":[0,null,0,0,1,-4,-4,-3],"variation":3,"swing":0,"feel":0,"blend":"long"},{"style":"goaTrance","seed":876183,"root":"g","mode":"hijaz","energy":3,"chords":[0,6,1,3],"hook":[0,null,-1,7,null,7,9,7],"variation":4,"swing":0,"feel":0,"blend":"long"},{"style":"goaTrance","seed":168889,"root":"d","mode":"hijaz","energy":3,"chords":[0,1,1,6],"hook":[4,null,3,2,1,0,0,0],"variation":3,"swing":0,"feel":0,"blend":"long"},{"style":"goaTrance","seed":481919,"root":"d","mode":"hijaz","energy":2,"chords":[0,0,1,0],"hook":[0,-1,0,2,null,0,0,null],"variation":3,"swing":0,"feel":0,"blend":"long"},{"style":"goaTrance","seed":696090,"root":"d","mode":"hijaz","energy":4,"chords":[0,1,0,6],"hook":[4,null,4,4,null,5,7,4],"variation":4,"swing":0,"feel":0,"blend":"long"}]}],
   ["London-132",{"bpm":132,"length":64,"tracks":[{"style":"ldnSoul","seed":989945,"root":"f","mode":"minor","energy":2,"blend":"reply","feel":67,"swing":45,"variation":3},{"style":"ldnSoul","seed":908316,"root":"f","mode":"minor","energy":3,"blend":"reply","feel":72,"swing":43,"variation":3},{"style":"ldnSoul","seed":500066,"root":"a#","mode":"minor","energy":3,"blend":"reply","feel":69,"swing":42,"variation":3}]}],
   ["New-York-108",{"bpm":108,"length":64,"tracks":[{"style":"nyDub","seed":896398,"root":"f","mode":"dorian","energy":2,"blend":"dubplate","feel":70,"swing":14,"variation":3},{"style":"nyDub","seed":372570,"root":"f","mode":"dorian","energy":3,"blend":"dubplate","feel":70,"swing":13,"variation":3},{"style":"nyDub","seed":637789,"root":"a#","mode":"dorian","energy":2,"blend":"dubplate","feel":60,"swing":18,"variation":3}]}],
   ["Paris-126",{"bpm":126,"length":64,"tracks":[{"style":"parisCut","seed":468089,"root":"a","mode":"dorian","energy":2,"blend":"vinyl","feel":63,"swing":22,"variation":3},{"style":"parisCut","seed":504684,"root":"a","mode":"dorian","energy":3,"blend":"vinyl","feel":64,"swing":20,"variation":3},{"style":"parisCut","seed":906886,"root":"d","mode":"minor","energy":2,"blend":"vinyl","feel":64,"swing":22,"variation":3}]}],
@@ -64067,7 +64221,7 @@ const liveEditions = [
   ["forestPsy",{"bpm":150,"length":64,"tracks":[{"style":"forestPsy","seed":989945,"root":"d#","mode":"phrygian","energy":3,"blend":"dub","feel":0,"swing":0,"variation":3},{"style":"forestPsy","seed":251358,"root":"d#","mode":"phrygian","energy":3,"blend":"dub","feel":0,"swing":0,"variation":3},{"style":"forestPsy","seed":134167,"root":"a#","mode":"phrygian","energy":3,"blend":"dub","feel":0,"swing":0,"variation":3}]}],
   ["fullOn",{"bpm":145,"length":64,"tracks":[{"style":"fullOn","seed":989945,"root":"f","mode":"minor","energy":3,"blend":"long","feel":0,"swing":0,"variation":3},{"style":"fullOn","seed":251358,"root":"f","mode":"minor","energy":3,"blend":"long","feel":0,"swing":0,"variation":3},{"style":"fullOn","seed":134167,"root":"c","mode":"minor","energy":3,"blend":"long","feel":0,"swing":0,"variation":3}]}],
   ["gabberTek",{"bpm":174,"length":64,"tracks":[{"style":"gabberTek","seed":989945,"root":"d#","mode":"minor","energy":3,"blend":"drop","feel":13,"swing":0,"variation":3},{"style":"gabberTek","seed":134166,"root":"d#","mode":"minor","energy":3,"blend":"drop","feel":9,"swing":0,"variation":3},{"style":"gabberTek","seed":963619,"root":"a#","mode":"minor","energy":3,"blend":"drop","feel":14,"swing":0,"variation":3}]}],
-  ["goaTrance",{"bpm":140,"length":64,"tracks":[{"style":"goaTrance","seed":989945,"root":"g","mode":"hijaz","energy":3,"blend":"long","feel":0,"swing":0,"variation":3},{"style":"goaTrance","seed":251358,"root":"g","mode":"hijaz","energy":3,"blend":"long","feel":0,"swing":0,"variation":3},{"style":"goaTrance","seed":134167,"root":"d","mode":"hijaz","energy":3,"blend":"long","feel":0,"swing":0,"variation":3}]}],
+  ["goaTrance",goaEdition.plan()],
   ["hardTek",{"bpm":150,"length":64,"tracks":[{"style":"hardTek","seed":989945,"root":"d#","mode":"phrygian","energy":3,"blend":"drop","feel":13,"swing":0,"variation":3},{"style":"hardTek","seed":134166,"root":"d#","mode":"phrygian","energy":3,"blend":"drop","feel":9,"swing":0,"variation":3},{"style":"hardTek","seed":963619,"root":"a#","mode":"phrygian","energy":3,"blend":"drop","feel":14,"swing":0,"variation":3}]}],
   ["hardgroove",{"bpm":138,"length":64,"tracks":[{"style":"hardgroove","seed":989945,"root":"f","mode":"dorian","energy":3,"blend":"filter","feel":13,"swing":28,"variation":3},{"style":"hardgroove","seed":908316,"root":"f","mode":"dorian","energy":3,"blend":"filter","feel":18,"swing":26,"variation":3},{"style":"hardgroove","seed":500066,"root":"c","mode":"dorian","energy":3,"blend":"filter","feel":15,"swing":25,"variation":3}]}],
   ["hiTechPsy",{"bpm":188,"length":64,"tracks":[{"style":"hiTechPsy","seed":989945,"root":"f","mode":"phrygian","energy":3,"blend":"splice","feel":0,"swing":0,"variation":3},{"style":"hiTechPsy","seed":251358,"root":"f","mode":"phrygian","energy":3,"blend":"splice","feel":0,"swing":0,"variation":3},{"style":"hiTechPsy","seed":134167,"root":"c","mode":"phrygian","energy":3,"blend":"splice","feel":0,"swing":0,"variation":3}]}],

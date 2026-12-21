@@ -34,8 +34,11 @@ async function run() {
         throw Error('demo guard');
       return showList;
     });
-    assert.equal(plan.tracks.length, 3);
-    assert.equal(plan.length, 64);
+    if(id==='goaTrance') assert.deepEqual(plan,require('../sets/niches/goaTrance.json'));
+    else {
+      assert.equal(plan.tracks.length,3);
+      assert.equal(plan.length,64);
+    }
     assert.ok(plan.tracks.every(t => t.style === id));
     if (process.argv[5]) require('node:fs').writeFileSync(process.argv[5], JSON.stringify(plan, null, 2) + '\n');
     await page.click('#setGo');
@@ -64,14 +67,15 @@ async function run() {
         if (!v) throw Error(msg);
       };
       const s = studies[demoStyle];
-      check(showList.length === s.length && showList.tracks.length === 8, 'long format');
+      const expected=demoStyle==='goaTrance'?6:8;
+      check(showList.length === s.length && showList.tracks.length === expected, 'long format');
       const patterns = new Set(),
         labels = new Set();
       for (const t of showList.tracks) {
         const r = setRecipe(showList, t),
           song = arrangement(r),
           phrases = new Set();
-        labels.add(titleOf(r));
+        labels.add(demoStyle==='goaTrance'?goaEdition.label(r):titleOf(r));
         for (const [n, p] of song.programs.entries()) {
           const code = phraseCode(r, n);
           check(code === phraseCode(structuredClone(r), n), 'repeatability');
@@ -85,7 +89,7 @@ async function run() {
         check(phrases.size >= song.programs.length * 0.75, 'static arrangement');
         patterns.add(phraseCode(r, 2).split('\n').slice(-8).join('\n'));
       }
-      check(labels.size === 8 && patterns.size === 8, 'title diversity');
+      check(labels.size === expected && patterns.size === expected, 'title diversity');
       return {
         style: demoStyle,
         bpm: showList.bpm,
