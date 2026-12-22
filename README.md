@@ -233,7 +233,7 @@ node tests/composition.cjs
 node outils/rendu.cjs sortie.wav --niche peakTek --duree 64 --mesures 128
 ```
 
-Les tests demandent Node.js 22 et Chrome. [Vérifier Tripudium](docs/verification.md) décrit chacun d’eux et les outils de mesure. Pour ajouter ou approfondir une niche, commence par [l’atelier](docs/atelier.md#prochaine-niche). Chaque fusion dans `main` met le site à jour.
+Les tests demandent Node.js 22 et Chrome. [Vérifier Tripudium](docs/verification.md) décrit chacun d’eux et les outils de mesure. GitHub joue une suite rapide sur chaque pull request et tous les tests sur `main` : voir [Intégration continue](docs/verification.md#intégration-continue). `node outils/suite.cjs --rapide` lance la même suite en local. Pour ajouter ou approfondir une niche, commence par [l’atelier](docs/atelier.md#prochaine-niche). Chaque fusion dans `main` met le site à jour.
 
 ## Ce qui manque encore
 
